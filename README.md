@@ -6,11 +6,11 @@ The auction loops (bid collection, winner determination) run as checked, human-a
 
 Background: the auction design builds on the author's doctoral thesis at TUM ([mediaTUM 1070477](https://mediatum.ub.tum.de/1070477)).
 
-Status: **step 2 of 5**. The bid language with its checker (step 1) and the bidder side in ase (step 2): translation, plain-language check, confirmation. No solver yet.
+Status: **step 3 of 5**. Bid language and checker (1), the bidder side in ase: translation, plain-language check, confirmation (2), winner determination on HiGHS at the auctioneer (3).
 
 ## Try it
 
-Python 3.11 or newer, no dependencies.
+Python 3.11 or newer; for winner determination `pip install -r requirements.txt` (HiGHS).
 
 ```
 $ python3 bin/auction.py validate examples/lanes/auction.json examples/lanes/bids/acme/bid.json
@@ -31,6 +31,10 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `check-draft AUCTION DIR` | a translation result is acceptable: `questions.md` alone, or a valid `bid.json` | same |
 | `confirm AUCTION BID OUT` | writes the confirmation (auction, bidder, hash) | same |
 | `check-confirm AUCTION BID CONFIRM` | the confirmation matches this bid (auctioneer side) | same |
+| `close AUCTION BIDS OUT` | collects confirmed bids into a round file | same |
+| `solve AUCTION ROUND OUT` | winner determination on HiGHS, checked before it is written | same |
+| `check-award AUCTION ROUND AWARD` | checks an award without the solver | same |
+| `report AUCTION ROUND AWARD [OUT]` | the result in plain language | same |
 
 Language reference: [docs/bid-language.md](docs/bid-language.md). Tests: `python3 -m unittest discover -s tests`.
 
@@ -44,11 +48,15 @@ The translation runs **at the bidder**, in the bidder's own container with the b
 4. `explain` shows the bid in plain sentences with its hash. Only if the bidder types `CONFIRM`, `confirm` writes `confirm.txt`.
 5. The bidder submits `bid.json` and `confirm.txt`. The auctioneer checks them with `check-confirm`; a bid changed after confirmation is not accepted.
 
+## How the winners are found
+
+At the auctioneer, the ase flow [ase/round.flow.json](ase/round.flow.json) closes the round, solves it and checks the award, with no agent step: no model sees any bid. Example with three bidders: [the bids](examples/lanes/round/bids) → [the result](examples/lanes/round/report.md). Details: [docs/winner-determination.md](docs/winner-determination.md).
+
 ## Plan
 
 1. **Bid language**, `validate`, `explain` (done).
 2. **Bid flow** in ase at the bidder: translation agent step with `check-draft` as check, `explain`, confirmation; bidder container (done, see status in docs/bidding.md).
-3. **Winner determination**: MIP on HiGHS (SCIP as alternative), independent solution check, prices; round flow with `--approve <hash> --no-ask`.
+3. **Winner determination**: MIP on HiGHS, independent check of the award, pay-as-bid; round flow with `--approve <hash> --no-ask` (done).
 4. **Translation measurement**: 20–30 requests with known correct bids, n = 10 runs each; count exact, asked back, and wrong-but-valid.
 5. **Pilot** on synthetic auctions and the thesis instances.
 

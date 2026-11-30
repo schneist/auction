@@ -51,6 +51,54 @@
         "bin/auction.py",
         "auction"
       ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "close"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "solve"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "check-award"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "report"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
     }
   ],
   "explainDenials": [

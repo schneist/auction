@@ -1,0 +1,12 @@
+{
+  "auction": "lanes-2027-q1",
+  "bidder": "carla",
+  "bid": {
+    "type": "Or",
+    "bids": [
+      { "type": "Atomic", "bundle": { "vie-muc": 10 }, "price": 880000 },
+      { "type": "Atomic", "bundle": { "sbg-lnz": 10 }, "price": 380000 },
+      { "type": "Atomic", "bundle": { "sbg-lnz": 5 }, "price": 210000 }
+    ]
+  }
+}

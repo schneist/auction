@@ -1,0 +1,11 @@
+{
+  "auction": "lanes-2027-q1",
+  "bidder": "bora",
+  "bid": {
+    "type": "Xor",
+    "bids": [
+      { "type": "Atomic", "bundle": { "muc-vie": 20 }, "price": 1800000 },
+      { "type": "Atomic", "bundle": { "muc-vie": 10, "vie-muc": 10 }, "price": 1650000 }
+    ]
+  }
+}

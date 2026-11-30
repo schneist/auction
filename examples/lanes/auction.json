@@ -5,9 +5,9 @@
   "currency": "EUR",
   "minorUnits": 2,
   "items": [
-    { "id": "muc-vie", "name": "Truckload Munich to Vienna", "unit": "loads/week", "max": 20 },
-    { "id": "vie-muc", "name": "Truckload Vienna to Munich", "unit": "loads/week", "max": 20 },
-    { "id": "sbg-lnz", "name": "Truckload Salzburg to Linz", "unit": "loads/week", "max": 10 }
+    { "id": "muc-vie", "name": "Truckload Munich to Vienna", "unit": "loads/week", "quantity": 20 },
+    { "id": "vie-muc", "name": "Truckload Vienna to Munich", "unit": "loads/week", "quantity": 20 },
+    { "id": "sbg-lnz", "name": "Truckload Salzburg to Linz", "unit": "loads/week", "quantity": 10 }
   ],
   "rules": { "maxDepth": 2, "maxAtoms": 50, "operators": ["Or", "Xor"] }
 }

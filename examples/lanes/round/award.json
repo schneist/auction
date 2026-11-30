@@ -1,0 +1,58 @@
+{
+  "auction": "lanes-2027-q1",
+  "round": "sha256:42e845a4541b95fd209b413f9e8356ea1e258c16aba9e9bbd5317efe1c5e6b1f",
+  "solver": {
+    "name": "HiGHS",
+    "seed": 0,
+    "threads": 1,
+    "version": "1.16.0"
+  },
+  "status": "optimal",
+  "total": 3730000,
+  "winners": [
+    {
+      "atoms": [
+        {
+          "atom": "1.2",
+          "bundle": {
+            "muc-vie": 10,
+            "vie-muc": 10
+          },
+          "price": 1700000
+        }
+      ],
+      "bidder": "acme",
+      "hash": "sha256:05eb0bf8ed26797681690a05ac75b54e27b06d363806a158b145a461efe7fdc5",
+      "total": 1700000
+    },
+    {
+      "atoms": [
+        {
+          "atom": "2",
+          "bundle": {
+            "muc-vie": 10,
+            "vie-muc": 10
+          },
+          "price": 1650000
+        }
+      ],
+      "bidder": "bora",
+      "hash": "sha256:ef5862caf6d616a0ef8fe534e02217c2148e826f8279d92636f02e9c4b992459",
+      "total": 1650000
+    },
+    {
+      "atoms": [
+        {
+          "atom": "2",
+          "bundle": {
+            "sbg-lnz": 10
+          },
+          "price": 380000
+        }
+      ],
+      "bidder": "carla",
+      "hash": "sha256:377a7c7e19e260c120c0715e2d1cd8cc2c0ac41fb3c0116dd1a4e2f8fa173b2a",
+      "total": 380000
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "auction": "lanes-2027-q1",
+  "bids": [
+    {
+      "bid": {
+        "auction": "lanes-2027-q1",
+        "bid": {
+          "bids": [
+            {
+              "bids": [
+                {
+                  "bundle": {
+                    "muc-vie": 10
+                  },
+                  "price": 950000,
+                  "type": "Atomic"
+                },
+                {
+                  "bundle": {
+                    "muc-vie": 10,
+                    "vie-muc": 10
+                  },
+                  "price": 1700000,
+                  "type": "Atomic"
+                }
+              ],
+              "type": "Xor"
+            },
+            {
+              "bundle": {
+                "sbg-lnz": 5
+              },
+              "price": 200000,
+              "type": "Atomic"
+            }
+          ],
+          "type": "Or"
+        },
+        "bidder": "acme"
+      },
+      "bidder": "acme",
+      "hash": "sha256:05eb0bf8ed26797681690a05ac75b54e27b06d363806a158b145a461efe7fdc5"
+    },
+    {
+      "bid": {
+        "auction": "lanes-2027-q1",
+        "bid": {
+          "bids": [
+            {
+              "bundle": {
+                "muc-vie": 20
+              },
+              "price": 1800000,
+              "type": "Atomic"
+            },
+            {
+              "bundle": {
+                "muc-vie": 10,
+                "vie-muc": 10
+              },
+              "price": 1650000,
+              "type": "Atomic"
+            }
+          ],
+          "type": "Xor"
+        },
+        "bidder": "bora"
+      },
+      "bidder": "bora",
+      "hash": "sha256:ef5862caf6d616a0ef8fe534e02217c2148e826f8279d92636f02e9c4b992459"
+    },
+    {
+      "bid": {
+        "auction": "lanes-2027-q1",
+        "bid": {
+          "bids": [
+            {
+              "bundle": {
+                "vie-muc": 10
+              },
+              "price": 880000,
+              "type": "Atomic"
+            },
+            {
+              "bundle": {
+                "sbg-lnz": 10
+              },
+              "price": 380000,
+              "type": "Atomic"
+            },
+            {
+              "bundle": {
+                "sbg-lnz": 5
+              },
+              "price": 210000,
+              "type": "Atomic"
+            }
+          ],
+          "type": "Or"
+        },
+        "bidder": "carla"
+      },
+      "bidder": "carla",
+      "hash": "sha256:377a7c7e19e260c120c0715e2d1cd8cc2c0ac41fb3c0116dd1a4e2f8fa173b2a"
+    }
+  ],
+  "rejected": []
+}

@@ -20,8 +20,9 @@ Status: generic OR/XOR bid language. Extensions from the underlying thesis model
 | `items`      | list of items, at least one    | what is auctioned |
 | `rules`      | object                         | limits for bids |
 
-Item: `{ "id": id, "name": string, "unit": string, "max": integer ≥ 1 }`. `max` is the
-largest quantity of this item one atomic bid may contain.
+Item: `{ "id": id, "name": string, "unit": string, "quantity": integer ≥ 1 }`. In a
+procurement, `quantity` is what the auctioneer needs; in a sale, what is on offer. It is
+also the largest quantity of this item one atomic bid may contain.
 
 Rules: `{ "maxDepth": 0–8, "maxAtoms": 1–10000, "operators": ["Or", "Xor"] }`.
 `maxDepth` counts nested operators (an atomic bid alone has depth 0).
@@ -44,7 +45,7 @@ An id matches `^[a-z0-9][a-z0-9-]{0,39}$`.
 
 - `price` is the **total** for the bundle, in minor units. 10 loads at 950.00 EUR each
   is `"price": 950000`.
-- Quantities are integers from 1 to the item's `max`.
+- Quantities are integers from 1 to the item's `quantity`.
 - Every object has exactly the listed fields: unknown fields, missing fields,
   duplicate keys, floats, `NaN`, booleans in place of numbers are all errors.
 

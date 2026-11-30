@@ -8,6 +8,10 @@
                                         or a valid DIR/bid.json
   confirm       AUCTION BID OUT         write the confirmation (auction, bidder, hash)
   check-confirm AUCTION BID CONFIRM     the confirmation matches this valid bid
+  close         AUCTION BIDS OUT        collect confirmed bids from BIDS/<bidder>/ into OUT
+  solve         AUCTION ROUND OUT       winner determination (HiGHS) into OUT
+  check-award   AUCTION ROUND AWARD     the award is feasible and adds up (independent of the solver)
+  report        AUCTION ROUND AWARD [OUT]  the result in plain language
 
 Exit codes: 0 valid, 1 invalid input (issues on stdout), 2 wrong usage.
 """
@@ -20,6 +24,9 @@ from pathlib import Path
 from .canonical import bid_hash
 from .explain import explain
 from .model import ID_RE, Issue, load_json, parse_auction, parse_bid
+from . import winner
+from .canonical import canonical
+from .explain import money
 
 USAGE = __doc__.split("\n\nExit")[0].split("\n\n", 1)[1]
 
@@ -60,6 +67,7 @@ def _load(auction_path: str, bid_path: str | None):
 
 def _write(path: str, text: str, out) -> int | None:
     try:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
         Path(path).write_text(text, encoding="utf-8")
     except OSError as e:
         return _fail([Issue("FileUnwritable", path, str(e))], out)
@@ -150,8 +158,92 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
             return _fail(wrong, out)
         print(f"ok sealed {digest}", file=out)
         return 0
+    if cmd == "close" and len(args) == 3:
+        auction, _, _, issues = _load(args[0], None)
+        if issues:
+            return _fail(issues, out)
+        data, issues = winner.close(auction, args[1])
+        if issues:
+            return _fail(issues, out)
+        failed = _write(args[2], _json(data), out)
+        if failed is not None:
+            return failed
+        for r in data["rejected"]:
+            print(f"rejected {r['folder']}: {r['reason']}", file=out)
+        print(f"ok closed {len(data['bids'])} bids, {len(data['rejected'])} rejected, round {winner.round_hash(data)} -> {args[2]}", file=out)
+        return 0
+    if cmd in ("solve", "check-award", "report") and len(args) in ((3,) if cmd == "solve" or cmd == "check-award" else (3, 4)):
+        auction, _, _, issues = _load(args[0], None)
+        if issues:
+            return _fail(issues, out)
+        data, issues = _read(args[1])
+        if issues:
+            return _fail(issues, out)
+        bids, issues = winner.load_bids(data, auction, args[1])
+        if issues:
+            return _fail(issues, out)
+        rh = winner.round_hash(data)
+        if cmd == "solve":
+            award = winner.solve(auction, bids, rh)
+            issues = winner.check_award(auction, bids, rh, award, args[2])
+            if issues:  # never write an award that does not pass the independent check
+                return _fail(issues, out)
+            failed = _write(args[2], _json(award), out)
+            if failed is not None:
+                return failed
+            print(f"ok {award['status']} total {money(award['total'], auction)}, {len(award['winners'])} winners -> {args[2]}", file=out)
+            return 0
+        award, issues = _read(args[2])
+        if issues:
+            return _fail(issues, out)
+        issues = winner.check_award(auction, bids, rh, award, args[2])
+        if issues:
+            return _fail(issues, out)
+        if cmd == "check-award":
+            print(f"ok award {award['status']} total {money(award['total'], auction)}", file=out)
+            return 0
+        text = report(auction, award, rh)
+        if len(args) == 4:
+            failed = _write(args[3], text, out)
+            if failed is not None:
+                return failed
+            print(f"ok report -> {args[3]}", file=out)
+        else:
+            out.write(text)
+        return 0
     print("usage:\n" + USAGE, file=err)
     return 2
+
+
+def _json(data: object) -> str:
+    import json
+    return json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+
+
+def report(auction, award: dict, rh: str) -> str:
+    verb = "supplies" if auction.kind == "procurement" else "buys"
+    flow = "receives" if auction.kind == "procurement" else "pays"
+    lines = [
+        f"auction   {auction.id} · {auction.title} ({auction.kind}, {auction.currency})",
+        f"round     {rh}",
+        f"solver    {award['solver']['name']} {award['solver']['version']}, threads {award['solver']['threads']}, seed {award['solver']['seed']}",
+        f"status    {award['status']}",
+        "",
+    ]
+    if award["status"] == "infeasible":
+        lines += ["The submitted bids cannot cover what the auction asks for. Nobody wins this round."]
+        return "\n".join(lines) + "\n"
+    for w in award["winners"]:
+        lines.append(f"{w['bidder']} {flow} {money(w['total'], auction)} (bid {w['hash'][:15]}…)")
+        for a in w["atoms"]:
+            parts = ", ".join(f"{q} {auction.item(i).unit} {auction.item(i).name} [{i}]" for i, q in sorted(a["bundle"].items()))
+            lines.append(f"   option {a['atom']}: {verb} {parts} for {money(a['price'], auction)}")
+    lines += ["", f"total     {money(award['total'], auction)} (pay-as-bid)", ""]
+    for item in auction.items:
+        got = sum(a["bundle"].get(item.id, 0) for w in award["winners"] for a in w["atoms"])
+        need = "needed" if auction.kind == "procurement" else "on offer"
+        lines.append(f"{item.id:<10}{got} of {item.quantity} {item.unit} {need}")
+    return "\n".join(lines) + "\n"
 
 
 __all__ = ["main", "confirmation", "parse_confirmation", "ID_RE"]

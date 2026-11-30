@@ -1,0 +1,17 @@
+{
+  "auction": "lanes-2027-q1",
+  "bidder": "acme",
+  "bid": {
+    "type": "Or",
+    "bids": [
+      {
+        "type": "Xor",
+        "bids": [
+          { "type": "Atomic", "bundle": { "muc-vie": 10 }, "price": 950000 },
+          { "type": "Atomic", "bundle": { "muc-vie": 10, "vie-muc": 10 }, "price": 1700000 }
+        ]
+      },
+      { "type": "Atomic", "bundle": { "sbg-lnz": 5 }, "price": 200000 }
+    ]
+  }
+}

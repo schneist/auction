@@ -32,7 +32,7 @@ class Item:
     id: str
     name: str
     unit: str
-    max: int
+    quantity: int
 
 
 @dataclass(frozen=True)
@@ -199,13 +199,13 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
         seen: set[str] = set()
         for i, raw in enumerate(raw_items):
             p = f"$.items[{i}]"
-            it = _fields(raw, p, ("id", "name", "unit", "max"), issues)
+            it = _fields(raw, p, ("id", "name", "unit", "quantity"), issues)
             if it is None:
                 continue
             iid = _string(it, "id", p, issues, ID_RE)
             name = _string(it, "name", p, issues)
             unit = _string(it, "unit", p, issues)
-            mx = _int(it, "max", p, issues, 1)
+            mx = _int(it, "quantity", p, issues, 1)
             if iid is not None and iid in seen:
                 issues.append(Issue("DuplicateItem", f"{p}.id", f"item {iid!r} is defined twice"))
                 continue
@@ -318,8 +318,8 @@ def _bundle(data: object, path: str, auction: Auction, issues: list[Issue]) -> t
         elif not _is_int(q):
             issues.append(Issue("WrongType", p, "quantity must be an integer"))
             ok = False
-        elif q < 1 or q > item.max:
-            issues.append(Issue("OutOfRange", p, f"quantity {q} must be between 1 and {item.max} {item.unit}"))
+        elif q < 1 or q > item.quantity:
+            issues.append(Issue("OutOfRange", p, f"quantity {q} must be between 1 and {item.quantity} {item.unit}"))
             ok = False
     if not ok:
         return None

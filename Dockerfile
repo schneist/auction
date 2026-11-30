@@ -1,4 +1,5 @@
-# Bidder container: ase + this repository. The bidder's own files stay in a mounted folder:
+# Container with ase + this repository, for bidders (bin/bid, default) and auctioneers
+# (entrypoint override: ase plan/run with ase/round.flow.json). The bidder's own files stay in a mounted folder:
 #   docker build -t auction-bidder .
 #   docker run --rm -it -e ANTHROPIC_API_KEY -v "$PWD/auctions:/work/auctions" auction-bidder lanes-2027-q1 acme
 FROM eclipse-temurin:21-jdk
@@ -19,6 +20,10 @@ RUN git clone https://github.com/schneist/agentic-step-engine /opt/ase \
  && test -s /opt/ase/target/ase-classpath.txt
 
 WORKDIR /work
+COPY requirements.txt .
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip \
+ && rm -rf /var/lib/apt/lists/* \
+ && pip3 install --break-system-packages -r requirements.txt
 COPY auction ./auction
 COPY bin ./bin
 COPY docs ./docs
