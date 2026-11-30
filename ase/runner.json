@@ -55,13 +55,6 @@
   ],
   "explainDenials": [
     {
-      "binary": "python3",
-      "requiredPrefixArgs": [
-        "bin/auction.py",
-        "check-confirm"
-      ]
-    },
-    {
       "binary": "git",
       "requiredPrefixArgs": [
         "push"

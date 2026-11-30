@@ -173,85 +173,86 @@
         },
         "elseT": {
           "type": "Seq",
-          "steps": [
-            {
-              "type": "Shell",
-              "cmd": "python3",
-              "args": [
-                "bin/auction.py",
-                "explain",
-                "auctions/${auction}/auction.json",
-                "auctions/${auction}/bid/bid.json",
-                "auctions/${auction}/bid/explain.md"
-              ],
-              "origin": "Human"
-            },
-            {
-              "type": "Shell",
-              "cmd": "python3",
-              "args": [
-                "bin/auction.py",
-                "explain",
-                "auctions/${auction}/auction.json",
-                "auctions/${auction}/bid/bid.json"
-              ],
-              "origin": "Human"
-            },
-            {
-              "type": "Ask",
-              "question": "This is your bid as it will be submitted, word for word. Type CONFIRM to sign exactly this hash; anything else stops without a bid.",
-              "origin": "Human"
-            },
-            {
-              "type": "If",
-              "pred": {
-                "type": "LastOutputContains",
-                "text": "CONFIRM"
-              },
-              "thenT": {
-                "type": "Seq",
-                "steps": [
-                  {
-                    "type": "Shell",
-                    "cmd": "python3",
-                    "args": [
-                      "bin/auction.py",
-                      "confirm",
-                      "auctions/${auction}/auction.json",
-                      "auctions/${auction}/bid/bid.json",
-                      "auctions/${auction}/bid/confirm.txt"
-                    ],
-                    "origin": "Human"
-                  },
-                  {
-                    "type": "If",
-                    "pred": {
-                      "type": "LastExitCode",
-                      "code": 0
-                    },
-                    "thenT": {
-                      "type": "Done",
-                      "summary": "Bid confirmed. Submit auctions/${auction}/bid/bid.json and auctions/${auction}/bid/confirm.txt; nothing else leaves this machine.",
-                      "origin": "Human"
-                    },
-                    "elseT": {
-                      "type": "Abort",
-                      "reason": "Writing confirm.txt failed; see the output above.",
-                      "origin": "Human"
-                    },
-                    "origin": "Human"
-                  }
-                ],
-                "origin": "Human"
-              },
-              "elseT": {
-                "type": "Done",
-                "summary": "Not confirmed; nothing to submit. Change request.md, move bid.json away and run again.",
-                "origin": "Human"
-              },
-              "origin": "Human"
-            }
-          ],
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "explain",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/bid/bid.json",
+          "auctions/${auction}/bid/explain.md"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "explain",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/bid/bid.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "Ask",
+        "question": "This is your bid as it will be submitted, word for word. Type CONFIRM to sign exactly this hash; anything else stops without a bid.",
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "origin": "Human",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastOutputContains",
+            "text": "CONFIRM"
+          }
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Not confirmed; nothing to submit. Change request.md, move bid.json away and run again.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        }
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "confirm",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/bid/bid.json",
+          "auctions/${auction}/bid/confirm.txt"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Bid confirmed. Submit auctions/${auction}/bid/bid.json and auctions/${auction}/bid/confirm.txt; nothing else leaves this machine.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "Writing confirm.txt failed; see the output above.",
           "origin": "Human"
         },
         "origin": "Human"

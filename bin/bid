@@ -16,8 +16,11 @@ for f in "$dir/auction.json" "$dir/bid/request.md"; do
 done
 ase=${ASE:-ase}
 config=${ASE_CONFIG:-ase/runner.json}
+# ase keeps its record log outside the workspace
+records=${ASE_RECORDS:-$HOME/.ase-records}
+mkdir -p "$records"
 
 "$ase" plan --flow ase/bid.flow.json "auction=$auction" "bidder=$bidder" \
   --envelope ase/envelope.json --config "$config" --workspace . --out "$dir/bid.plan.json"
 "$ase" run --plan "$dir/bid.plan.json" --envelope ase/envelope.json --config "$config" --workspace . \
-  --record "$dir/record.log" --summary "$dir/summary.json"
+  --record "$records/$auction-$bidder-$(date -u +%Y%m%dT%H%M%SZ).log" --summary "$dir/summary.json"

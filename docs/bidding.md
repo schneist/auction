@@ -49,13 +49,20 @@ wrong bid in the bid folder, which the bidder sees in plain language before conf
 
 ## Status and limits
 
-- The flow passes ase's static check (Tor 1) against this configuration: see the commit
-  message for the ase version it was checked with.
-- No measurement of translation quality yet (step 4 of the plan).
-- The Docker image is not yet built and tested end to end. ase's sandbox (bubblewrap)
-  needs user namespaces inside the container; if `ase run` reports the sandbox
-  unavailable, the configuration needs `"sandbox": false` for that environment, which
-  ase then states in the first line of every run.
+Checked on 2026-11-30 with agentic-step-engine `76dd071`, model claude-opus-5-5 via the `claude` CLI, sandbox off:
+
+- **Tor 1** (static check): passes, worst case 32 steps, depth 1.
+- **Clear request** ([examples/lanes/inbox/acme](../examples/lanes/inbox/acme/request.md)): one model call, check passed on the first try, the bid is byte-for-byte the hand-written reference (same hash `sha256:05eb0bf8…`), `CONFIRM` → `confirm.txt`, `check-confirm` → `ok sealed`. 13 steps, 16.2k tokens.
+- **Vague request** ([examples/lanes/inbox/acme-vague](../examples/lanes/inbox/acme-vague/request.md)): no bid, [four questions](../examples/lanes/inbox/acme-vague/questions.md) instead (vague quantity, vague price, a lane the auction does not have, replace or add). 9 steps.
+
+These are two single runs, not a measurement; that is step 4 of the plan.
+
+- The Docker image is not yet built and tested. ase's sandbox (bubblewrap) needs user
+  namespaces inside the container; if `ase run` reports the sandbox unavailable, the
+  configuration needs `"sandbox": false` for that environment, which ase then states in
+  the first line of every run.
+- ase refuses a record log inside the workspace; `bin/bid` writes it to `$ASE_RECORDS`
+  (default `~/.ase-records`). In Docker, mount a folder there to keep it.
 - `CONFIRM` is checked as "the answer contains CONFIRM".
 - Submission is in the clear; sealed submission (commit-reveal) comes with the
   auctioneer side.
