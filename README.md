@@ -6,7 +6,7 @@ The auction loops (bid collection, winner determination) run as checked, human-a
 
 Background: bidding language (LESS) and selection model (SQS) are those of the author's doctoral thesis, S. Schneider, *Compact Bidding Languages and Supplier Selection for Markets with Economies of Scale and Scope*, TUM 2011 ([mediaTUM 1070477](https://mediatum.ub.tum.de/1070477)).
 
-Status: **LESS in place of the first XOR/OR language.** LESS bids with `validate` and `explain` (prices at example quantities), SQS on HiGHS with an independent check, both ase flows. The translation measurement M1 was made with the XOR/OR language and is archived; the LESS measurement (M2) is next.
+Status: **LESS in place of the first XOR/OR language.** LESS bids with `validate` and `explain` (prices at example quantities), SQS on HiGHS with an independent check, both ase flows. Translation into LESS measured: 309 of 310 runs correct, 0 dangerous ([M2](measure/results/m2-2026-12-01.md)).
 
 ## Try it
 
@@ -57,7 +57,7 @@ At the auctioneer, the ase flow [ase/round.flow.json](ase/round.flow.json) close
 1. **Bid language**, `validate`, `explain` (done).
 2. **Bid flow** in ase at the bidder: translation agent step with `check-draft` as check, `explain`, confirmation; bidder container (done, see status in docs/bidding.md).
 3. **Winner determination**: SQS (thesis ch. 4) on HiGHS, independent check of the award, pay-as-bid; round flow with `--approve <hash> --no-ask` (done).
-4. **Translation measurement**: M1 (XOR/OR language, [archived](measure/archive-xor-or/results/m1-2026-11-30.md)): 179/180 exact, 80/80 asked back. M2 for LESS: open.
+4. **Translation measurement**: M1 (XOR/OR language, [archived](measure/archive-xor-or/results/m1-2026-11-30.md)): 179/180 exact, 80/80 asked back. M2 for LESS: 31 cases × 10: 209/210 exact, 100/100 asked back, 0 wrong-but-valid ([M2](measure/results/m2-2026-12-01.md)).
 5. **Pilot** with bids generated from the thesis' cost model (ch. 5), compared with its results (ch. 6).
 
 Open: scenario constraints and price feedback (thesis §4.2); sealed submission (commit-reveal); tie-breaking rule.

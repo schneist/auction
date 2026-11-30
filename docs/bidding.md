@@ -55,7 +55,7 @@ Checked on 2026-12-01 with agentic-step-engine `76dd071` (engine code), model cl
 - **Request with three kinds of rules** ([examples/lanes/inbox/acme](../examples/lanes/inbox/acme/request.md): total quantity discount, spend-based lump sum, markup above 8 loads): one model call, check passed on the first try, 18.0k tokens. The bid differs from the hand-written [reference](../examples/lanes/bids/acme/bid.json) only in rule names and in a markup condition ("at least 8" instead of 9, which charges nothing more at 8); **its price equals the reference at all 4,851 quantity combinations**. Confirmed, `check-confirm` → `ok sealed`.
 - **Round flow** on the three example bids: 7 steps, 0 model calls, award identical to [the example](../examples/lanes/round/report.md).
 
-A single run is not a measurement. The first language (XOR/OR) was measured in [M1](../measure/archive-xor-or/results/m1-2026-11-30.md); for LESS the series M2 is open. It will compare price functions over all quantities, not JSON, since equal bids can be written differently.
+Measured in [M2](../measure/results/m2-2026-12-01.md), 31 cases × 10 runs: 209 of 210 bids with the exact price function, 100 of 100 unclear requests asked back, no wrong but valid bid.
 
 - The Docker image is not yet built and tested. ase's sandbox (bubblewrap) needs user
   namespaces inside the container; if `ase run` reports the sandbox unavailable, the
