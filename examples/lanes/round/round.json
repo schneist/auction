@@ -4,104 +4,187 @@
     {
       "bid": {
         "auction": "lanes-2027-q1",
-        "bid": {
-          "bids": [
-            {
-              "bids": [
-                {
-                  "bundle": {
-                    "muc-vie": 10
-                  },
-                  "price": 950000,
-                  "type": "Atomic"
-                },
-                {
-                  "bundle": {
-                    "muc-vie": 10,
-                    "vie-muc": 10
-                  },
-                  "price": 1700000,
-                  "type": "Atomic"
-                }
-              ],
-              "type": "Xor"
-            },
-            {
-              "bundle": {
-                "sbg-lnz": 5
-              },
-              "price": 200000,
-              "type": "Atomic"
-            }
-          ],
-          "type": "Or"
+        "bidder": "acme",
+        "exclusive": [],
+        "items": {
+          "muc-vie": {
+            "max": 20,
+            "price": 95000
+          },
+          "sbg-lnz": {
+            "max": 10,
+            "price": 40000
+          },
+          "vie-muc": {
+            "max": 20,
+            "price": 90000
+          }
         },
-        "bidder": "acme"
+        "rules": [
+          {
+            "id": "volume-mv",
+            "if": [
+              {
+                "atLeast": 10,
+                "items": [
+                  "muc-vie"
+                ],
+                "type": "MinQuantity"
+              }
+            ],
+            "then": {
+              "items": [
+                "muc-vie"
+              ],
+              "perUnit": 5000,
+              "type": "TotalQuantityDiscount"
+            }
+          },
+          {
+            "id": "spend-bonus",
+            "if": [
+              {
+                "atLeast": 2500000,
+                "items": [
+                  "muc-vie",
+                  "vie-muc"
+                ],
+                "type": "MinSpend"
+              }
+            ],
+            "then": {
+              "amount": 100000,
+              "type": "LumpSumDiscount"
+            }
+          },
+          {
+            "id": "subcontractor",
+            "if": [
+              {
+                "atLeast": 9,
+                "items": [
+                  "sbg-lnz"
+                ],
+                "type": "MinQuantity"
+              }
+            ],
+            "then": {
+              "above": 8,
+              "items": [
+                "sbg-lnz"
+              ],
+              "perUnit": 6000,
+              "type": "Markup"
+            }
+          }
+        ]
       },
       "bidder": "acme",
-      "hash": "sha256:05eb0bf8ed26797681690a05ac75b54e27b06d363806a158b145a461efe7fdc5"
+      "hash": "sha256:389de56d528f05d60e63b32c992d55a12bd7bb486803b22579f5938fc0f85e89"
     },
     {
       "bid": {
         "auction": "lanes-2027-q1",
-        "bid": {
-          "bids": [
-            {
-              "bundle": {
-                "muc-vie": 20
-              },
-              "price": 1800000,
-              "type": "Atomic"
-            },
-            {
-              "bundle": {
-                "muc-vie": 10,
-                "vie-muc": 10
-              },
-              "price": 1650000,
-              "type": "Atomic"
-            }
-          ],
-          "type": "Xor"
+        "bidder": "bora",
+        "exclusive": [],
+        "items": {
+          "muc-vie": {
+            "max": 20,
+            "price": 92000
+          },
+          "vie-muc": {
+            "max": 20,
+            "price": 94000
+          }
         },
-        "bidder": "bora"
+        "rules": [
+          {
+            "id": "big-volume",
+            "if": [
+              {
+                "atLeast": 21,
+                "items": [
+                  "muc-vie",
+                  "vie-muc"
+                ],
+                "type": "MinQuantity"
+              }
+            ],
+            "then": {
+              "above": 20,
+              "items": [
+                "muc-vie",
+                "vie-muc"
+              ],
+              "perUnit": 8000,
+              "type": "IncrementalDiscount"
+            }
+          }
+        ]
       },
       "bidder": "bora",
-      "hash": "sha256:ef5862caf6d616a0ef8fe534e02217c2148e826f8279d92636f02e9c4b992459"
+      "hash": "sha256:375905f988eedf88ccd6bba330af4ce0425e53d4a3d9e74efa87dea1093e07ca"
     },
     {
       "bid": {
         "auction": "lanes-2027-q1",
-        "bid": {
-          "bids": [
-            {
-              "bundle": {
-                "vie-muc": 10
-              },
-              "price": 880000,
-              "type": "Atomic"
-            },
-            {
-              "bundle": {
-                "sbg-lnz": 10
-              },
-              "price": 380000,
-              "type": "Atomic"
-            },
-            {
-              "bundle": {
-                "sbg-lnz": 5
-              },
-              "price": 210000,
-              "type": "Atomic"
-            }
-          ],
-          "type": "Or"
+        "bidder": "carla",
+        "exclusive": [
+          [
+            "linz-bonus",
+            "linz-volume"
+          ]
+        ],
+        "items": {
+          "sbg-lnz": {
+            "max": 10,
+            "price": 38000
+          },
+          "vie-muc": {
+            "max": 10,
+            "price": 87000
+          }
         },
-        "bidder": "carla"
+        "rules": [
+          {
+            "id": "linz-bonus",
+            "if": [
+              {
+                "atLeast": 300000,
+                "items": [
+                  "sbg-lnz"
+                ],
+                "type": "MinSpend"
+              }
+            ],
+            "then": {
+              "amount": 30000,
+              "type": "LumpSumDiscount"
+            }
+          },
+          {
+            "id": "linz-volume",
+            "if": [
+              {
+                "atLeast": 8,
+                "items": [
+                  "sbg-lnz"
+                ],
+                "type": "MinQuantity"
+              }
+            ],
+            "then": {
+              "items": [
+                "sbg-lnz"
+              ],
+              "perUnit": 2000,
+              "type": "TotalQuantityDiscount"
+            }
+          }
+        ]
       },
       "bidder": "carla",
-      "hash": "sha256:377a7c7e19e260c120c0715e2d1cd8cc2c0ac41fb3c0116dd1a4e2f8fa173b2a"
+      "hash": "sha256:5ca886b2efa4c684368401ce816ab114110ecd749d308a73e1a5dcf518d3e9c1"
     }
   ],
   "rejected": []

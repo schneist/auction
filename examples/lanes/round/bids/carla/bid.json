@@ -1,12 +1,21 @@
 {
   "auction": "lanes-2027-q1",
   "bidder": "carla",
-  "bid": {
-    "type": "Or",
-    "bids": [
-      { "type": "Atomic", "bundle": { "vie-muc": 10 }, "price": 880000 },
-      { "type": "Atomic", "bundle": { "sbg-lnz": 10 }, "price": 380000 },
-      { "type": "Atomic", "bundle": { "sbg-lnz": 5 }, "price": 210000 }
-    ]
-  }
+  "items": {
+    "vie-muc": { "price": 87000, "max": 10 },
+    "sbg-lnz": { "price": 38000, "max": 10 }
+  },
+  "rules": [
+    {
+      "id": "linz-bonus",
+      "if": [{ "type": "MinSpend", "items": ["sbg-lnz"], "atLeast": 300000 }],
+      "then": { "type": "LumpSumDiscount", "amount": 30000 }
+    },
+    {
+      "id": "linz-volume",
+      "if": [{ "type": "MinQuantity", "items": ["sbg-lnz"], "atLeast": 8 }],
+      "then": { "type": "TotalQuantityDiscount", "items": ["sbg-lnz"], "perUnit": 2000 }
+    }
+  ],
+  "exclusive": [["linz-bonus", "linz-volume"]]
 }

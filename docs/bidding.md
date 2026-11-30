@@ -49,13 +49,13 @@ wrong bid in the bid folder, which the bidder sees in plain language before conf
 
 ## Status and limits
 
-Checked on 2026-11-30 with agentic-step-engine `76dd071`, model claude-opus-5-5 via the `claude` CLI, sandbox off:
+Checked on 2026-12-01 with agentic-step-engine `76dd071` (engine code), model claude-opus-5-5 via the `claude` CLI, sandbox off, LESS language:
 
-- **Tor 1** (static check): passes, worst case 32 steps, depth 1.
-- **Clear request** ([examples/lanes/inbox/acme](../examples/lanes/inbox/acme/request.md)): one model call, check passed on the first try, the bid is byte-for-byte the hand-written reference (same hash `sha256:05eb0bf8…`), `CONFIRM` → `confirm.txt`, `check-confirm` → `ok sealed`. 13 steps, 16.2k tokens.
-- **Vague request** ([examples/lanes/inbox/acme-vague](../examples/lanes/inbox/acme-vague/request.md)): no bid, [four questions](../examples/lanes/inbox/acme-vague/questions.md) instead (vague quantity, vague price, a lane the auction does not have, replace or add). 9 steps.
+- **Tor 1** (static check): both flows pass (bid flow worst case 32 steps, round flow 11).
+- **Request with three kinds of rules** ([examples/lanes/inbox/acme](../examples/lanes/inbox/acme/request.md): total quantity discount, spend-based lump sum, markup above 8 loads): one model call, check passed on the first try, 18.0k tokens. The bid differs from the hand-written [reference](../examples/lanes/bids/acme/bid.json) only in rule names and in a markup condition ("at least 8" instead of 9, which charges nothing more at 8); **its price equals the reference at all 4,851 quantity combinations**. Confirmed, `check-confirm` → `ok sealed`.
+- **Round flow** on the three example bids: 7 steps, 0 model calls, award identical to [the example](../examples/lanes/round/report.md).
 
-Measured since: [M1](../measure/results/m1-2026-11-30.md), 26 cases × 10 runs: 179 of 180 bids exact, 80 of 80 unclear requests asked back, no wrong but valid bid.
+A single run is not a measurement. The first language (XOR/OR) was measured in [M1](../measure/archive-xor-or/results/m1-2026-11-30.md); for LESS the series M2 is open. It will compare price functions over all quantities, not JSON, since equal bids can be written differently.
 
 - The Docker image is not yet built and tested. ase's sandbox (bubblewrap) needs user
   namespaces inside the container; if `ase run` reports the sandbox unavailable, the

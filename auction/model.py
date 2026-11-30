@@ -1,7 +1,12 @@
-"""Auction announcement and bid language: strict parsing into typed values.
+"""Auction announcement and LESS bids: strict parsing into typed values.
 
-Parsing never guesses. Every deviation from the language in docs/bid-language.md
-is reported as an Issue with a stable code; nothing is coerced or defaulted.
+LESS is the bidding language of S. Schneider, "Compact Bidding Languages and Supplier Selection
+for Markets with Economies of Scale and Scope" (TUM 2011), ch. 3: base unit prices and maximum
+quantities per item, discount rules (conjunctions of spend or quantity conditions that unlock a
+discount or markup), and groups of rules that exclude each other.
+
+Parsing never guesses. Every deviation from docs/bid-language.md is reported as an Issue with a
+stable code; nothing is coerced or defaulted.
 """
 
 from __future__ import annotations
@@ -9,12 +14,15 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Union
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
-OPERATORS = ("Xor", "Or")
-KINDS = ("procurement", "sale")
+MAX_RULES_LIMIT = 16          # explain and check enumerate subsets of discounts
+MAX_CONDITIONS_LIMIT = 8
+
+PER_UNIT_DISCOUNTS = ("TotalQuantityDiscount", "IncrementalDiscount")
+EFFECTS = PER_UNIT_DISCOUNTS + ("Markup", "LumpSumDiscount", "LumpSumMarkup")
+CONDITIONS = ("MinQuantity", "MinSpend")
 
 
 @dataclass(frozen=True)
@@ -32,25 +40,24 @@ class Item:
     id: str
     name: str
     unit: str
-    quantity: int
+    quantity: int  # demand W_i
 
 
 @dataclass(frozen=True)
 class Rules:
-    max_depth: int
-    max_atoms: int
-    operators: tuple[str, ...]
+    max_rules: int
+    max_conditions: int
 
 
 @dataclass(frozen=True)
 class Auction:
     id: str
     title: str
-    kind: str
     currency: str
     minor_units: int
     items: tuple[Item, ...]
     rules: Rules
+    kind: str = "procurement"
 
     def item(self, item_id: str) -> Item | None:
         for it in self.items:
@@ -60,29 +67,52 @@ class Auction:
 
 
 @dataclass(frozen=True)
-class Atomic:
-    bundle: tuple[tuple[str, int], ...]  # sorted by item id
-    price: int
+class Offer:
+    price: int  # base unit price P_i,s in minor units
+    max: int    # maximum quantity E_i,s
 
 
 @dataclass(frozen=True)
-class Xor:
-    bids: tuple["Expr", ...]
+class Condition:
+    kind: str                 # MinQuantity | MinSpend
+    items: tuple[str, ...]
+    at_least: int
 
 
 @dataclass(frozen=True)
-class Or:
-    bids: tuple["Expr", ...]
+class Effect:
+    kind: str                 # one of EFFECTS
+    items: tuple[str, ...]    # empty for lump sums
+    per_unit: int             # 0 for lump sums
+    above: int                # threshold of the volume; 0 for total quantity discounts and lump sums
+    amount: int               # lump sum; 0 for per-unit effects
+
+    @property
+    def is_discount(self) -> bool:
+        return self.kind in PER_UNIT_DISCOUNTS or self.kind == "LumpSumDiscount"
+
+    @property
+    def per_unit_kind(self) -> bool:
+        return self.kind in PER_UNIT_DISCOUNTS or self.kind == "Markup"
 
 
-Expr = Union[Atomic, Xor, Or]
+@dataclass(frozen=True)
+class Rule:
+    id: str
+    conditions: tuple[Condition, ...]
+    effect: Effect
 
 
 @dataclass(frozen=True)
 class Bid:
     auction: str
     bidder: str
-    expr: Expr
+    offers: tuple[tuple[str, Offer], ...]          # sorted by item id
+    rules: tuple[Rule, ...]
+    exclusive: tuple[tuple[str, ...], ...]
+
+    def offer(self, item_id: str) -> Offer | None:
+        return dict(self.offers).get(item_id)
 
 
 # ---------------------------------------------------------------- JSON loading
@@ -94,7 +124,7 @@ class _Reject(Exception):
 
 
 def _no_float(text: str):
-    raise _Reject(Issue("FloatNotAllowed", "$", f"number {text} is not an integer; prices are integers in minor units"))
+    raise _Reject(Issue("FloatNotAllowed", "$", f"number {text} is not an integer; amounts are integers in minor units"))
 
 
 def _no_constant(text: str):
@@ -128,7 +158,6 @@ def _is_int(v: object) -> bool:
 
 
 def _fields(obj: object, path: str, required: tuple[str, ...], issues: list[Issue]) -> dict | None:
-    """Object with exactly the required fields; reports unknown and missing ones."""
     if not isinstance(obj, dict):
         issues.append(Issue("WrongType", path, "expected an object"))
         return None
@@ -172,30 +201,35 @@ def _int(obj: dict, key: str, path: str, issues: list[Issue], low: int, high: in
     return v
 
 
+def _list(obj: dict, key: str, path: str, issues: list[Issue], low: int, high: int | None = None) -> list | None:
+    v = obj[key]
+    p = f"{path}.{key}"
+    if not isinstance(v, list):
+        issues.append(Issue("WrongType", p, "expected a list"))
+        return None
+    if len(v) < low or (high is not None and len(v) > high):
+        bound = f"at least {low}" if high is None else f"between {low} and {high}"
+        issues.append(Issue("EmptyList" if len(v) < low else "TooMany", p, f"{len(v)} entries, must be {bound}"))
+        return None
+    return v
+
+
 # ---------------------------------------------------------------- auction
 
 
 def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
     issues: list[Issue] = []
-    obj = _fields(data, "$", ("id", "title", "kind", "currency", "minorUnits", "items", "rules"), issues)
+    obj = _fields(data, "$", ("id", "title", "currency", "minorUnits", "items", "rules"), issues)
     if obj is None:
         return None, issues
     aid = _string(obj, "id", "$", issues, ID_RE)
     title = _string(obj, "title", "$", issues)
-    kind = _string(obj, "kind", "$", issues)
-    if kind is not None and kind not in KINDS:
-        issues.append(Issue("InvalidValue", "$.kind", f"{kind!r} is not one of {', '.join(KINDS)}"))
-        kind = None
     currency = _string(obj, "currency", "$", issues, CURRENCY_RE)
     minor = _int(obj, "minorUnits", "$", issues, 0, 4)
 
     items: list[Item] = []
-    raw_items = obj["items"]
-    if not isinstance(raw_items, list):
-        issues.append(Issue("WrongType", "$.items", "expected a list"))
-    elif not raw_items:
-        issues.append(Issue("EmptyList", "$.items", "an auction needs at least one item"))
-    else:
+    raw_items = _list(obj, "items", "$", issues, 1)
+    if raw_items is not None:
         seen: set[str] = set()
         for i, raw in enumerate(raw_items):
             p = f"$.items[{i}]"
@@ -205,35 +239,25 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
             iid = _string(it, "id", p, issues, ID_RE)
             name = _string(it, "name", p, issues)
             unit = _string(it, "unit", p, issues)
-            mx = _int(it, "quantity", p, issues, 1)
+            qty = _int(it, "quantity", p, issues, 1)
             if iid is not None and iid in seen:
                 issues.append(Issue("DuplicateItem", f"{p}.id", f"item {iid!r} is defined twice"))
                 continue
-            if None not in (iid, name, unit, mx):
+            if None not in (iid, name, unit, qty):
                 seen.add(iid)
-                items.append(Item(iid, name, unit, mx))
+                items.append(Item(iid, name, unit, qty))
 
     rules = None
-    r = _fields(obj["rules"], "$.rules", ("maxDepth", "maxAtoms", "operators"), issues)
+    r = _fields(obj["rules"], "$.rules", ("maxRules", "maxConditions"), issues)
     if r is not None:
-        depth = _int(r, "maxDepth", "$.rules", issues, 0, 8)
-        atoms = _int(r, "maxAtoms", "$.rules", issues, 1, 10000)
-        ops = r["operators"]
-        if not isinstance(ops, list) or not all(isinstance(o, str) for o in ops):
-            issues.append(Issue("WrongType", "$.rules.operators", "expected a list of strings"))
-            ops = None
-        else:
-            for o in ops:
-                if o not in OPERATORS:
-                    issues.append(Issue("InvalidValue", "$.rules.operators", f"{o!r} is not one of {', '.join(OPERATORS)}"))
-                    ops = None
-                    break
-        if None not in (depth, atoms, ops):
-            rules = Rules(depth, atoms, tuple(sorted(set(ops))))
+        mr = _int(r, "maxRules", "$.rules", issues, 0, MAX_RULES_LIMIT)
+        mc = _int(r, "maxConditions", "$.rules", issues, 1, MAX_CONDITIONS_LIMIT)
+        if None not in (mr, mc):
+            rules = Rules(mr, mc)
 
     if issues:
         return None, issues
-    return Auction(aid, title, kind, currency, minor, tuple(items), rules), []
+    return Auction(aid, title, currency, minor, tuple(items), rules), []
 
 
 # ---------------------------------------------------------------- bid
@@ -241,101 +265,174 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
 
 def parse_bid(data: object, auction: Auction) -> tuple[Bid | None, list[Issue]]:
     issues: list[Issue] = []
-    obj = _fields(data, "$", ("auction", "bidder", "bid"), issues)
+    obj = _fields(data, "$", ("auction", "bidder", "items", "rules", "exclusive"), issues)
     if obj is None:
         return None, issues
     aid = _string(obj, "auction", "$", issues, ID_RE)
     if aid is not None and aid != auction.id:
         issues.append(Issue("AuctionMismatch", "$.auction", f"bid is for {aid!r}, this auction is {auction.id!r}"))
     bidder = _string(obj, "bidder", "$", issues, ID_RE)
-    expr = _expr(obj["bid"], "$.bid", auction, 0, issues)
-    if expr is not None:
-        n = count_atoms(expr)
-        if n > auction.rules.max_atoms:
-            issues.append(Issue("TooManyAtoms", "$.bid", f"{n} atomic bids, the auction allows at most {auction.rules.max_atoms}"))
+
+    offers = _offers(obj["items"], "$.items", auction, issues)
+    rules: list[Rule] = []
+    raw_rules = _list(obj, "rules", "$", issues, 0, auction.rules.max_rules)
+    if raw_rules is not None and offers is not None:
+        ids: set[str] = set()
+        for i, raw in enumerate(raw_rules):
+            rule = _rule(raw, f"$.rules[{i}]", auction, dict(offers), issues)
+            if rule is None:
+                continue
+            if rule.id in ids:
+                issues.append(Issue("DuplicateRule", f"$.rules[{i}].id", f"rule {rule.id!r} is defined twice"))
+                continue
+            ids.add(rule.id)
+            rules.append(rule)
+
+    exclusive: list[tuple[str, ...]] = []
+    groups = _list(obj, "exclusive", "$", issues, 0)
+    if groups is not None and raw_rules is not None:
+        by_id = {r.id: r for r in rules}
+        for g, group in enumerate(groups):
+            p = f"$.exclusive[{g}]"
+            if not isinstance(group, list) or not all(isinstance(x, str) for x in group):
+                issues.append(Issue("WrongType", p, "expected a list of rule ids"))
+                continue
+            if len(group) < 2 or len(set(group)) != len(group):
+                issues.append(Issue("InvalidValue", p, "a group names at least two different rules"))
+                continue
+            for rid in group:
+                if rid not in by_id:
+                    issues.append(Issue("UnknownRule", p, f"{rid!r} is not a rule of this bid"))
+                elif not by_id[rid].effect.is_discount:
+                    issues.append(Issue("InvalidValue", p, f"{rid!r} is a markup; only discounts can exclude each other"))
+            exclusive.append(tuple(sorted(group)))
+
+    if offers is not None and not issues:
+        _check_amounts(offers, rules, issues)
     if issues:
         return None, issues
-    return Bid(aid, bidder, expr), []
+    return Bid(aid, bidder, offers, tuple(rules), tuple(sorted(exclusive))), []
 
 
-def _expr(data: object, path: str, auction: Auction, depth: int, issues: list[Issue]) -> Expr | None:
+def _offers(data: object, path: str, auction: Auction, issues: list[Issue]) -> tuple[tuple[str, Offer], ...] | None:
     if not isinstance(data, dict):
-        issues.append(Issue("WrongType", path, "expected an object"))
-        return None
-    kind = data.get("type")
-    if kind == "Atomic":
-        obj = _fields(data, path, ("type", "bundle", "price"), issues)
-        if obj is None:
-            return None
-        price = _int(obj, "price", path, issues, 1)
-        bundle = _bundle(obj["bundle"], f"{path}.bundle", auction, issues)
-        if price is None or bundle is None:
-            return None
-        return Atomic(bundle, price)
-    if kind in OPERATORS:
-        obj = _fields(data, path, ("type", "bids"), issues)
-        if obj is None:
-            return None
-        if kind not in auction.rules.operators:
-            issues.append(Issue("OperatorNotAllowed", f"{path}.type", f"this auction does not allow {kind}"))
-            return None
-        if depth + 1 > auction.rules.max_depth:
-            issues.append(Issue("TooDeep", path, f"operators nest deeper than the auction allows ({auction.rules.max_depth})"))
-            return None
-        raw = obj["bids"]
-        if not isinstance(raw, list):
-            issues.append(Issue("WrongType", f"{path}.bids", "expected a list"))
-            return None
-        if len(raw) < 2:
-            issues.append(Issue("EmptyList", f"{path}.bids", f"{kind} needs at least two bids"))
-            return None
-        children = [_expr(c, f"{path}.bids[{i}]", auction, depth + 1, issues) for i, c in enumerate(raw)]
-        if any(c is None for c in children):
-            return None
-        return Xor(tuple(children)) if kind == "Xor" else Or(tuple(children))
-    if "type" not in data:
-        issues.append(Issue("MissingField", f"{path}.type", "field is required"))
-    else:
-        issues.append(Issue("InvalidValue", f"{path}.type", f"{kind!r} is not one of Atomic, {', '.join(OPERATORS)}"))
-    return None
-
-
-def _bundle(data: object, path: str, auction: Auction, issues: list[Issue]) -> tuple[tuple[str, int], ...] | None:
-    if not isinstance(data, dict):
-        issues.append(Issue("WrongType", path, "expected an object of item id to quantity"))
+        issues.append(Issue("WrongType", path, "expected an object of item id to {price, max}"))
         return None
     if not data:
-        issues.append(Issue("EmptyList", path, "a bundle needs at least one item"))
+        issues.append(Issue("EmptyList", path, "a bid offers at least one item"))
         return None
-    ok = True
+    out, ok = [], True
     for item_id in sorted(data):
-        q = data[item_id]
         p = f"{path}.{item_id}"
         item = auction.item(item_id)
         if item is None:
             issues.append(Issue("UnknownItem", p, f"{item_id!r} is not an item of this auction"))
             ok = False
-        elif not _is_int(q):
-            issues.append(Issue("WrongType", p, "quantity must be an integer"))
+            continue
+        o = _fields(data[item_id], p, ("price", "max"), issues)
+        if o is None:
             ok = False
-        elif q < 1 or q > item.quantity:
-            issues.append(Issue("OutOfRange", p, f"quantity {q} must be between 1 and {item.quantity} {item.unit}"))
+            continue
+        price = _int(o, "price", p, issues, 1)
+        mx = _int(o, "max", p, issues, 1, item.quantity)
+        if price is None or mx is None:
             ok = False
-    if not ok:
+            continue
+        out.append((item_id, Offer(price, mx)))
+    return tuple(out) if ok else None
+
+
+def _item_set(obj: dict, path: str, offers: dict, issues: list[Issue]) -> tuple[str, ...] | None:
+    raw = _list(obj, "items", path, issues, 1)
+    if raw is None:
         return None
-    return tuple((k, data[k]) for k in sorted(data))
+    if not all(isinstance(x, str) for x in raw) or len(set(raw)) != len(raw):
+        issues.append(Issue("InvalidValue", f"{path}.items", "expected different item ids"))
+        return None
+    for x in raw:
+        if x not in offers:
+            issues.append(Issue("UnknownItem", f"{path}.items", f"{x!r} is not offered in this bid"))
+            return None
+    return tuple(sorted(raw))
 
 
-def count_atoms(expr: Expr) -> int:
-    if isinstance(expr, Atomic):
-        return 1
-    return sum(count_atoms(c) for c in expr.bids)
+def _rule(data: object, path: str, auction: Auction, offers: dict, issues: list[Issue]) -> Rule | None:
+    obj = _fields(data, path, ("id", "if", "then"), issues)
+    if obj is None:
+        return None
+    rid = _string(obj, "id", path, issues, ID_RE)
+    conds: list[Condition] = []
+    raw = _list(obj, "if", path, issues, 1, auction.rules.max_conditions)
+    ok = raw is not None
+    for i, c in enumerate(raw or []):
+        p = f"{path}.if[{i}]"
+        if not isinstance(c, dict) or c.get("type") not in CONDITIONS:
+            issues.append(Issue("InvalidValue", f"{p}.type", f"expected one of {', '.join(CONDITIONS)}"))
+            ok = False
+            continue
+        co = _fields(c, p, ("type", "items", "atLeast"), issues)
+        if co is None:
+            ok = False
+            continue
+        items = _item_set(co, p, offers, issues)
+        at_least = _int(co, "atLeast", p, issues, 1)
+        if items is None or at_least is None:
+            ok = False
+            continue
+        conds.append(Condition(co["type"], items, at_least))
+    effect = _effect(obj["then"], f"{path}.then", offers, issues)
+    if not ok or effect is None or rid is None:
+        return None
+    if not effect.is_discount and any(c.kind == "MinSpend" for c in conds):
+        issues.append(Issue("InvalidValue", f"{path}.if", "markups take quantity conditions only (thesis, constraint 8m)"))
+        return None
+    return Rule(rid, tuple(conds), effect)
 
 
-def max_value(expr: Expr) -> int:
-    """Upper bound of the total price of everything this bid can win."""
-    if isinstance(expr, Atomic):
-        return expr.price
-    if isinstance(expr, Xor):
-        return max(max_value(c) for c in expr.bids)
-    return sum(max_value(c) for c in expr.bids)
+def _effect(data: object, path: str, offers: dict, issues: list[Issue]) -> Effect | None:
+    if not isinstance(data, dict) or data.get("type") not in EFFECTS:
+        issues.append(Issue("InvalidValue", f"{path}.type", f"expected one of {', '.join(EFFECTS)}"))
+        return None
+    kind = data["type"]
+    if kind in ("LumpSumDiscount", "LumpSumMarkup"):
+        o = _fields(data, path, ("type", "amount"), issues)
+        if o is None:
+            return None
+        amount = _int(o, "amount", path, issues, 1)
+        return None if amount is None else Effect(kind, (), 0, 0, amount)
+    fields = ("type", "items", "perUnit") if kind == "TotalQuantityDiscount" else ("type", "items", "perUnit", "above")
+    o = _fields(data, path, fields, issues)
+    if o is None:
+        return None
+    items = _item_set(o, path, offers, issues)
+    per_unit = _int(o, "perUnit", path, issues, 1)
+    above = 0 if kind == "TotalQuantityDiscount" else _int(o, "above", path, issues, 1 if kind == "IncrementalDiscount" else 0)
+    if None in (items, per_unit, above):
+        return None
+    return Effect(kind, items, per_unit, above, 0)
+
+
+def _check_amounts(offers, rules: list[Rule], issues: list[Issue]) -> None:
+    """Discounts may not make a unit or the whole bid cost nothing or less."""
+    prices = dict(offers)
+    for i, r in enumerate(rules):
+        e = r.effect
+        if e.kind in PER_UNIT_DISCOUNTS:
+            cheapest = min(prices[x].price for x in e.items)
+            stacked = sum(q.effect.per_unit for q in rules
+                          if q.effect.kind in PER_UNIT_DISCOUNTS and set(q.effect.items) & set(e.items))
+            if stacked >= cheapest:
+                issues.append(Issue("DiscountTooHigh", f"$.rules[{i}].then.perUnit",
+                                    f"per-unit discounts on these items add up to {stacked}, not below the base price {cheapest}"))
+    lumps = [(i, r) for i, r in enumerate(rules) if r.effect.kind == "LumpSumDiscount"]
+    if lumps:
+        total = sum(r.effect.amount for _, r in lumps)
+        for i, r in lumps:
+            spend = [c.at_least for c in r.conditions if c.kind == "MinSpend"]
+            if not spend or max(spend) <= total:
+                issues.append(Issue("DiscountTooHigh", f"$.rules[{i}].then.amount",
+                                    f"a lump-sum discount needs a MinSpend condition above all lump-sum discounts together ({total})"))
+
+
+def offered_items(bid: Bid) -> list[str]:
+    return [i for i, _ in bid.offers]

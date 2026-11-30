@@ -87,7 +87,7 @@ class BidderCommandsTest(unittest.TestCase):
         conf = str(self.dir / "confirm.txt")
         self.cli("confirm", self.auction, bid, conf)
         changed = json.loads(json.dumps(BID))
-        changed["bid"]["bids"][1]["price"] = 199999
+        changed["items"]["muc-vie"]["price"] = 94999
         changed_path = self.put("bid.json", json.dumps(changed))
         code, out = self.cli("check-confirm", self.auction, changed_path, conf)
         self.assertEqual(code, 1)

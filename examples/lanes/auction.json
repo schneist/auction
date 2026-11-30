@@ -1,7 +1,6 @@
 {
   "id": "lanes-2027-q1",
   "title": "Truckload lanes Q1 2027 (synthetic example)",
-  "kind": "procurement",
   "currency": "EUR",
   "minorUnits": 2,
   "items": [
@@ -9,5 +8,5 @@
     { "id": "vie-muc", "name": "Truckload Vienna to Munich", "unit": "loads/week", "quantity": 20 },
     { "id": "sbg-lnz", "name": "Truckload Salzburg to Linz", "unit": "loads/week", "quantity": 10 }
   ],
-  "rules": { "maxDepth": 2, "maxAtoms": 50, "operators": ["Or", "Xor"] }
+  "rules": { "maxRules": 8, "maxConditions": 3 }
 }

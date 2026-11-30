@@ -22,30 +22,41 @@ auctions/<auction>/round/report.md           written by report
 
 ## Model
 
-One binary variable per atomic bid and per operator node of every bid tree.
+Supplier and quantity selection (SQS), thesis chapter 4, §4.1: the buyer meets the demand of
+every item at minimum total payment, given every supplier's LESS price function. Integer
+variables throughout:
 
-- **Xor** node: the sum of its children is at most the node.
-- **Or** node: each child is at most the node.
-- **Procurement**: for every item, the chosen atoms cover at least `quantity`; minimise the total price.
-- **Sale**: for every item, the chosen atoms use at most `quantity`; maximise the total price.
-- **Payment**: pay-as-bid. Every winner is paid (procurement) or pays (sale) the prices of its winning atoms.
+- x_i,s quantity of item i from supplier s, 0 ≤ x ≤ `max` (constraint 2); Σ_s x_i,s ≥ W_i (1);
+- y_r volume of each per-unit rule, exactly max(0, Σx − `above`) when the rule fires (3d, 3m, 4d);
+- c_r whether rule r fires; j_n whether condition n holds (5, 6, 7, 8);
+- discounts: c_r ≤ j_n for each condition (optional for the buyer);
+  markups: c_r = AND of its conditions (forced);
+- exclusive groups: Σ c_r ≤ 1;
+- objective: Σ P·x − Σ discounts + Σ markups − lump-sum discounts + lump-sum markups.
 
-If the bids cannot cover a procurement, the round is `infeasible` and nobody wins.
+Big-M constants are always quantities (at most the sum of maximum quantities), never amounts,
+so the floating-point solver is not asked to compare cents against millions. Payment is
+pay-as-bid: every winner receives p_s(x_s) of its own bid. If the bids cannot cover the
+demand, the round is `infeasible` and nobody wins.
+
+The thesis' side constraints for scenario analysis (§4.2, 9–13) and its price feedback
+(§4.2.1) are not part of this yet.
 
 ## Trust
 
 - The award names the hash of `round.json`, and every winner the hash of its bid.
-- `check-award` does not use the solver. It checks that every awarded atom is in the
-  bid as submitted, that the combination respects the bid's Xor/Or structure, that every
-  quantity is covered (procurement) or not exceeded (sale), and that all totals add up, in
-  exact integer arithmetic.
+- `check-award` does not use the solver. For every winner it takes the quantities and the
+  rules the award says were applied, and checks in exact integer arithmetic: quantities within
+  the offer, every applied rule's conditions hold, every markup that applies is applied, no two
+  rules of an exclusive group, and the payment equals the bid's price function. Then demand
+  coverage and the total.
 - Optimality is the solver's claim (HiGHS with zero gap, one thread, fixed seed, version
-  in the award). The tests compare it with brute-force enumeration on 60 random rounds.
+  in the award). The tests compare it with brute-force enumeration over all integer allocations on 160 random
+  rounds (all five rule types fire among them) and on the example.
 - Ties between equally cheap awards are broken by the solver, reproducibly for the same
   input and version, but not by a published rule yet.
 
 ## Open
 
-- The thesis's full bid language and model (constraints, volume discounts, per-unit
-  prices) and its payment rule.
+- Scenario constraints (§4.2) and price feedback (§4.2.1).
 - Sealed submission (commit-reveal) and a published tie-breaking rule.

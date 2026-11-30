@@ -1,12 +1,14 @@
-"""Winner determination: closing a round, solving it with HiGHS, checking the award independently.
+"""Supplier and quantity selection (SQS, thesis ch. 4): closing a round, solving it with HiGHS,
+checking the award independently.
 
-Model (procurement): choose atomic bids to cover every item's quantity at minimum total price.
-Model (sale): choose atomic bids within every item's quantity at maximum total price.
-In both, a bid tree is respected: under Xor at most one child wins, under Or any combination.
-
-Pay-as-bid: every winner is paid (procurement) or pays (sale) the price of its winning atoms.
-All amounts are integers; the solver works in floating point, so its result is re-derived and
-checked in exact integer arithmetic before it is written.
+The buyer meets the demand of every item at minimum total payment, given every supplier's LESS
+price function. Formulation after §4.1, with these precisions (docs/winner-determination.md):
+  - every variable is integer; quantities x, volumes y, indicators c (rules) and j (conditions);
+  - a fired per-unit discount or markup applies to its exact volume max(0, Σx - above);
+  - conditions use exact indicators; markups (quantity conditions only) fire iff they hold;
+  - big-M constants are quantities (at most the sum of maximum quantities), never amounts.
+The solver works in floating point; its solution is rounded and then re-derived and checked in
+exact integer arithmetic (less.py) before it is written.
 """
 
 from __future__ import annotations
@@ -14,40 +16,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from .canonical import bid_hash, canonical
-from .model import Atomic, Auction, Expr, Issue, Or, Xor, load_json, parse_bid
+from .canonical import bid_hash
+from .less import consistency_issues, payment
+from .model import PER_UNIT_DISCOUNTS, Auction, Bid, Issue, load_json, parse_bid
 
 SOLVER_THREADS = 1
 SOLVER_SEED = 0
-
-
-# ---------------------------------------------------------------- atoms
-
-
-def atoms(expr: Expr, label: str = "") -> list[tuple[str, Atomic]]:
-    """Atomic bids with their labels as explain numbers them ("1", "1.2", …; a lone atom is "1")."""
-    if isinstance(expr, Atomic):
-        return [(label or "1", expr)]
-    out = []
-    for i, child in enumerate(expr.bids, start=1):
-        out += atoms(child, f"{label}.{i}" if label else str(i))
-    return out
-
-
-def respects_tree(expr: Expr, chosen: set[str], label: str = "") -> bool:
-    """The chosen atom labels are a combination this bid allows."""
-    return _active(expr, chosen, label)[1]
-
-
-def _active(expr: Expr, chosen: set[str], label: str) -> tuple[bool, bool]:
-    if isinstance(expr, Atomic):
-        return (label or "1") in chosen, True
-    results = [_active(c, chosen, f"{label}.{i}" if label else str(i)) for i, c in enumerate(expr.bids, start=1)]
-    ok = all(r[1] for r in results)
-    n = sum(1 for r in results if r[0])
-    if isinstance(expr, Xor) and n > 1:
-        ok = False
-    return n > 0, ok
 
 
 # ---------------------------------------------------------------- close
@@ -57,7 +31,7 @@ def _active(expr: Expr, chosen: set[str], label: str) -> tuple[bool, bool]:
 class Entry:
     bidder: str
     hash: str
-    data: dict  # the bid file as submitted
+    data: dict
 
 
 def close(auction: Auction, folder: str) -> tuple[dict, list[Issue]]:
@@ -94,7 +68,7 @@ def close(auction: Auction, folder: str) -> tuple[dict, list[Issue]]:
     return {"auction": auction.id, "bids": accepted, "rejected": rejected}, []
 
 
-def load_bids(data: object, auction: Auction, path: str) -> tuple[list[tuple[Entry, Expr]] | None, list[Issue]]:
+def load_bids(data: object, auction: Auction, path: str) -> tuple[list[tuple[Entry, Bid]] | None, list[Issue]]:
     """Re-check a closed round file: every bid valid, hashes right, one bid per bidder."""
     if not isinstance(data, dict) or set(data) != {"auction", "bids", "rejected"} or data["auction"] != auction.id:
         return None, [Issue("InvalidRound", path, "expected {auction, bids, rejected} for this auction")]
@@ -113,7 +87,7 @@ def load_bids(data: object, auction: Auction, path: str) -> tuple[list[tuple[Ent
             issues.append(Issue("InvalidRound", p, f"second bid of {e['bidder']!r}"))
         else:
             seen.add(e["bidder"])
-            out.append((Entry(e["bidder"], e["hash"], e["bid"]), bid.expr))
+            out.append((Entry(e["bidder"], e["hash"], e["bid"]), bid))
     return (None, issues) if issues else (out, [])
 
 
@@ -140,67 +114,115 @@ def _highs():
     return h, highspy
 
 
-def solve(auction: Auction, bids: list[tuple[Entry, Expr]], round_hash: str) -> dict:
+class _Model:
+    def __init__(self, highspy):
+        self.hs = highspy
+        self.inf = highspy.kHighsInf
+        self.lb, self.ub, self.cost = [], [], []
+        self.rows: list[tuple[float, float, dict[int, float]]] = []
+
+    def var(self, lb: int, ub: int, cost: float = 0.0) -> int:
+        self.lb.append(float(lb))
+        self.ub.append(float(ub))
+        self.cost.append(float(cost))
+        return len(self.lb) - 1
+
+    def row(self, terms: dict[int, float], lo: float | None = None, hi: float | None = None) -> None:
+        self.rows.append((-self.inf if lo is None else float(lo), self.inf if hi is None else float(hi), terms))
+
+
+def _add(terms: dict[int, float], var: int, coef: float) -> dict[int, float]:
+    terms[var] = terms.get(var, 0.0) + coef
+    return terms
+
+
+def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int]]:
+    """Variables and constraints of one supplier's price function. Returns x and c variable ids."""
+    x = {i: m.var(0, o.max, o.price) for i, o in bid.offers}
+    qmax = {i: o.max for i, o in bid.offers}
+
+    def qsum(items) -> dict[int, float]:
+        return {x[i]: 1.0 for i in items}
+
+    c, y = {}, {}
+    for r in bid.rules:
+        e = r.effect
+        c[r.id] = m.var(0, 1)
+        if e.per_unit_kind:
+            u = max(0, sum(qmax[i] for i in e.items) - e.above)          # largest possible volume
+            sign = -1.0 if e.kind in PER_UNIT_DISCOUNTS else 1.0
+            y[r.id] = m.var(0, u, sign * e.per_unit)
+            big = sum(qmax[i] for i in e.items) + e.above + 1
+            m.row({y[r.id]: 1.0, c[r.id]: -float(u)}, hi=0)                          # y <= u*c
+            # y >= Σx - above - big*(1-c)
+            m.row(_add(_add(qsum(e.items), y[r.id], -1.0), c[r.id], float(big)), hi=e.above + big)
+            if e.kind in PER_UNIT_DISCOUNTS:
+                # y <= Σx - above*c   (3d): with c = 1 the volume is exact and Σx >= above
+                m.row(_add(_add(qsum(e.items), y[r.id], -1.0), c[r.id], -float(e.above)), lo=0)
+            else:
+                # markup volume is max(0, Σx - above): z = [Σx > above]
+                z = m.var(0, 1)
+                m.row(_add(qsum(e.items), z, -float(e.above + 1)), lo=0)            # z=1 -> Σx >= above+1
+                m.row(_add(qsum(e.items), z, -float(big)), hi=e.above)              # z=0 -> Σx <= above
+                m.row({y[r.id]: 1.0, z: -float(u)}, hi=0)                           # z=0 -> y = 0
+                m.row(_add(_add(qsum(e.items), y[r.id], -1.0), z, -float(big)), lo=e.above - big)  # y <= Σx-above
+        else:
+            sign = -1.0 if e.kind == "LumpSumDiscount" else 1.0
+            m.cost[c[r.id]] = sign * e.amount
+
+    for r in bid.rules:
+        js = []
+        for k in r.conditions:
+            j = m.var(0, 1)
+            js.append(j)
+            if k.kind == "MinQuantity":
+                m.row(_add(qsum(k.items), j, -float(k.at_least)), lo=0)            # j=1 -> Σx >= T
+                big = sum(qmax[i] for i in k.items) - k.at_least + 1
+                if big <= 0:
+                    m.row({j: 1.0}, hi=0)                                           # can never hold
+                else:
+                    m.row(_add(qsum(k.items), j, -float(big)), hi=k.at_least - 1)  # j=0 -> Σx <= T-1
+            else:  # MinSpend, discounts only: j=1 -> spend >= T   (6)
+                terms = {x[i]: float(dict(bid.offers)[i].price) for i in k.items}
+                for q in bid.rules:
+                    if q.effect.per_unit_kind and set(q.effect.items) <= set(k.items):
+                        sign = -1.0 if q.effect.kind in PER_UNIT_DISCOUNTS else 1.0
+                        _add(terms, y[q.id], sign * q.effect.per_unit)
+                m.row(_add(terms, j, -float(k.at_least)), lo=0)
+        for j in js:
+            m.row({c[r.id]: 1.0, j: -1.0}, hi=0)                                    # c <= j
+        if not r.effect.is_discount:                                                # markups are forced (5m)
+            m.row(_add({c[r.id]: 1.0}, js[0], 0.0) | {j: -1.0 for j in js}, lo=1 - len(js))
+    for g in bid.exclusive:
+        m.row({c[rid]: 1.0 for rid in g}, hi=1)
+    return x, c
+
+
+def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str) -> dict:
     h, highspy = _highs()
     for name, value in (("output_flag", False), ("threads", SOLVER_THREADS), ("random_seed", SOLVER_SEED),
-                        ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0)):
+                        ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
         h.setOptionValue(name, value)
-    inf = highspy.kHighsInf
+    m = _Model(highspy)
+    xs, cs = {}, {}
+    for entry, bid in bids:
+        xs[entry.bidder], cs[entry.bidder] = _build_bidder(m, bid)
+    for item in auction.items:                                                      # demand (1)
+        m.row({xs[b][item.id]: 1.0 for b in xs if item.id in xs[b]}, lo=item.quantity)
 
-    cols: list[tuple[str, str, Atomic | None]] = []  # (bidder, label, atom or None for operator nodes)
-    rows: list[tuple[float, float, list[int], list[float]]] = []
-
-    def var(bidder: str, label: str, atom: Atomic | None) -> int:
-        cols.append((bidder, label, atom))
-        return len(cols) - 1
-
-    def build(bidder: str, expr: Expr, label: str) -> int:
-        if isinstance(expr, Atomic):
-            return var(bidder, label or "1", expr)
-        me = var(bidder, label or "root", None)
-        kids = [build(bidder, c, f"{label}.{i}" if label else str(i)) for i, c in enumerate(expr.bids, start=1)]
-        if isinstance(expr, Xor):            # sum(children) <= me
-            rows.append((-inf, 0.0, kids + [me], [1.0] * len(kids) + [-1.0]))
-        else:                                 # child <= me, for each child
-            for k in kids:
-                rows.append((-inf, 0.0, [k, me], [1.0, -1.0]))
-        return me
-
-    for entry, expr in bids:
-        build(entry.bidder, expr, "")
-
-    procurement = auction.kind == "procurement"
-    for item in auction.items:
-        idx, val = [], []
-        for j, (_, _, atom) in enumerate(cols):
-            if atom is not None:
-                q = dict(atom.bundle).get(item.id, 0)
-                if q:
-                    idx.append(j)
-                    val.append(float(q))
-        if procurement:
-            rows.append((float(item.quantity), inf, idx, val))
-        elif idx:
-            rows.append((-inf, float(item.quantity), idx, val))
-
-    for j, (_, _, atom) in enumerate(cols):
-        h.addVar(0.0, 1.0)
+    for j in range(len(m.lb)):
+        h.addVar(m.lb[j], m.ub[j])
         h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
-        h.changeColCost(j, float(atom.price) if atom is not None else 0.0)
-    for lo, hi, idx, val in rows:
-        h.addRow(lo, hi, len(idx), idx, val)
-    h.changeObjectiveSense(highspy.ObjSense.kMinimize if procurement else highspy.ObjSense.kMaximize)
+        h.changeColCost(j, m.cost[j])
+    for lo, hi, terms in m.rows:
+        idx = list(terms)
+        h.addRow(lo, hi, len(idx), idx, [terms[i] for i in idx])
+    h.changeObjectiveSense(highspy.ObjSense.kMinimize)
     h.run()
 
     status = h.getModelStatus()
-    result = {
-        "auction": auction.id,
-        "round": round_hash,
-        "status": "",
-        "total": 0,
-        "winners": [],
-        "solver": {"name": "HiGHS", "version": h.version(), "threads": SOLVER_THREADS, "seed": SOLVER_SEED},
-    }
+    result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [],
+              "solver": {"name": "HiGHS", "version": h.version(), "threads": SOLVER_THREADS, "seed": SOLVER_SEED}}
     if status == highspy.HighsModelStatus.kInfeasible:
         result["status"] = "infeasible"
         return result
@@ -208,28 +230,28 @@ def solve(auction: Auction, bids: list[tuple[Entry, Expr]], round_hash: str) -> 
         result["status"] = "failed: " + h.modelStatusToString(status)
         return result
 
-    values = h.getSolution().col_value
-    hashes = {e.bidder: e.hash for e, _ in bids}
-    winners: dict[str, list] = {}
-    for j, (bidder, label, atom) in enumerate(cols):
-        if atom is not None and values[j] > 0.5:
-            winners.setdefault(bidder, []).append(
-                {"atom": label, "bundle": dict(atom.bundle), "price": atom.price})
+    v = h.getSolution().col_value
+    winners = []
+    for entry, bid in bids:
+        q = {i: int(round(v[k])) for i, k in xs[entry.bidder].items() if round(v[k]) > 0}
+        if not q:
+            continue
+        fired = sorted(rid for rid, k in cs[entry.bidder].items() if round(v[k]) == 1)
+        winners.append({"bidder": entry.bidder, "hash": entry.hash, "quantities": q, "rules": fired,
+                        "payment": payment(bid, q, set(fired))})
     result["status"] = "optimal"
-    result["winners"] = [
-        {"bidder": b, "hash": hashes[b], "atoms": a, "total": sum(x["price"] for x in a)}
-        for b, a in sorted(winners.items())
-    ]
-    result["total"] = sum(w["total"] for w in result["winners"])
+    result["winners"] = sorted(winners, key=lambda w: w["bidder"])
+    result["total"] = sum(w["payment"] for w in winners)
     return result
 
 
 # ---------------------------------------------------------------- check
 
 
-def check_award(auction: Auction, bids: list[tuple[Entry, Expr]], round_hash: str, award: object, path: str) -> list[Issue]:
-    """Independent of the solver: the award uses only submitted atoms, respects every bid tree,
-    covers (procurement) or stays within (sale) every quantity, and its totals add up."""
+def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, award: object, path: str) -> list[Issue]:
+    """Independent of the solver: quantities within each offer, every applied rule's conditions hold,
+    every markup that applies is applied, exclusive rules respected, payments recomputed exactly,
+    demand covered."""
     issues: list[Issue] = []
     keys = {"auction", "round", "status", "total", "winners", "solver"}
     if not isinstance(award, dict) or set(award) != keys:
@@ -243,51 +265,43 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Expr]], round_hash: st
     if award["status"] != "optimal":
         return issues + [Issue("NotSolved", path, f"status {award['status']!r}")]
 
-    by_bidder = {e.bidder: (e, expr) for e, expr in bids}
-    used = {item.id: 0 for item in auction.items}
-    total = 0
-    seen = set()
-    for i, w in enumerate(award["winners"]):
-        p = f"{path}:$.winners[{i}]"
-        if w.get("bidder") not in by_bidder or w["bidder"] in seen:
-            issues.append(Issue("UnknownWinner", p, f"{w.get('bidder')!r} has no bid in this round or appears twice"))
+    by_bidder = {e.bidder: (e, b) for e, b in bids}
+    covered = {item.id: 0 for item in auction.items}
+    total, seen = 0, set()
+    for n, w in enumerate(award["winners"]):
+        p = f"{path}:$.winners[{n}]"
+        if not isinstance(w, dict) or set(w) != {"bidder", "hash", "quantities", "rules", "payment"}:
+            issues.append(Issue("InvalidAward", p, "expected {bidder, hash, quantities, rules, payment}"))
+            continue
+        if w["bidder"] not in by_bidder or w["bidder"] in seen:
+            issues.append(Issue("UnknownWinner", p, f"{w['bidder']!r} has no bid in this round or appears twice"))
             continue
         seen.add(w["bidder"])
-        entry, expr = by_bidder[w["bidder"]]
-        if w.get("hash") != entry.hash:
+        entry, bid = by_bidder[w["bidder"]]
+        if w["hash"] != entry.hash:
             issues.append(Issue("AwardMismatch", p, "hash differs from the submitted bid"))
-        offered = {label: a for label, a in atoms(expr)}
-        chosen = set()
-        subtotal = 0
-        for a in w.get("atoms", []):
-            label = a.get("atom")
-            atom = offered.get(label)
-            if atom is None or dict(atom.bundle) != a.get("bundle") or atom.price != a.get("price"):
-                issues.append(Issue("UnknownAtom", p, f"atom {label!r} is not in the bid as submitted"))
-                continue
-            chosen.add(label)
-            subtotal += atom.price
-            for item_id, q in atom.bundle:
-                used[item_id] += q
-        if not chosen:
-            issues.append(Issue("InvalidAward", p, "a winner without atoms"))
-        if not respects_tree(expr, chosen):
-            issues.append(Issue("TreeViolated", p, f"atoms {sorted(chosen)} are not a combination the bid allows"))
-        if w.get("total") != subtotal:
-            issues.append(Issue("WrongTotal", p, f"total {w.get('total')} but the atoms add up to {subtotal}"))
-        total += subtotal
+        x = w["quantities"]
+        bad_q = [i for i, q in x.items() if bid.offer(i) is None or not isinstance(q, int) or isinstance(q, bool)
+                 or not 1 <= q <= bid.offer(i).max]
+        if bad_q or not x:
+            issues.append(Issue("OverOffer", p, f"quantities {sorted(bad_q) or '{}'} are not within the offer"))
+            continue
+        fired = set(w["rules"])
+        for problem in consistency_issues(bid, x, fired):
+            issues.append(Issue("RuleViolated", p, problem))
+        expected = payment(bid, x, fired)
+        if w["payment"] != expected:
+            issues.append(Issue("WrongTotal", p, f"payment {w['payment']} but the bid gives {expected} for these quantities and rules"))
+        total += w["payment"]
+        for i, q in x.items():
+            covered[i] += q
     if award["total"] != total:
         issues.append(Issue("WrongTotal", path, f"total {award['total']} but the winners add up to {total}"))
     for item in auction.items:
-        if auction.kind == "procurement" and used[item.id] < item.quantity:
-            issues.append(Issue("NotCovered", path, f"{item.id}: {used[item.id]} of {item.quantity} {item.unit} covered"))
-        if auction.kind == "sale" and used[item.id] > item.quantity:
-            issues.append(Issue("OverAllocated", path, f"{item.id}: {used[item.id]} awarded, {item.quantity} {item.unit} on offer"))
+        if covered[item.id] < item.quantity:
+            issues.append(Issue("NotCovered", path, f"{item.id}: {covered[item.id]} of {item.quantity} {item.unit} covered"))
     return issues
 
 
 def round_hash(round_data: object) -> str:
     return bid_hash(round_data)
-
-
-__all__ = ["atoms", "respects_tree", "close", "load_bids", "solve", "check_award", "round_hash", "canonical"]

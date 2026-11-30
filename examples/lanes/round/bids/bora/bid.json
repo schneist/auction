@@ -1,11 +1,16 @@
 {
   "auction": "lanes-2027-q1",
   "bidder": "bora",
-  "bid": {
-    "type": "Xor",
-    "bids": [
-      { "type": "Atomic", "bundle": { "muc-vie": 20 }, "price": 1800000 },
-      { "type": "Atomic", "bundle": { "muc-vie": 10, "vie-muc": 10 }, "price": 1650000 }
-    ]
-  }
+  "items": {
+    "muc-vie": { "price": 92000, "max": 20 },
+    "vie-muc": { "price": 94000, "max": 20 }
+  },
+  "rules": [
+    {
+      "id": "big-volume",
+      "if": [{ "type": "MinQuantity", "items": ["muc-vie", "vie-muc"], "atLeast": 21 }],
+      "then": { "type": "IncrementalDiscount", "items": ["muc-vie", "vie-muc"], "perUnit": 8000, "above": 20 }
+    }
+  ],
+  "exclusive": []
 }

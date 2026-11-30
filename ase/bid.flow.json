@@ -1,5 +1,5 @@
 {
-  "description": "Bidder side: translate a natural-language request into a checked bid, show it in plain language, and sign its hash on the bidder's CONFIRM. Runs at the bidder with the bidder's own model key.",
+  "description": "Bidder side: translate a natural-language request into a checked LESS bid, show it in plain language, and sign its hash on the bidder's CONFIRM. Runs at the bidder with the bidder's own model key.",
   "params": {
     "auction": "^[a-z0-9][a-z0-9-]{0,39}$",
     "bidder": "^[a-z0-9][a-z0-9-]{0,39}$"
@@ -110,7 +110,7 @@
       },
       {
         "type": "Hole",
-        "goal": "Translate the bidder's request (auctions/${auction}/bid/request.md, shown above) into the bid language (docs/bid-language.md, shown above) for the auction announced in auctions/${auction}/auction.json (shown above). Write the result to auctions/${auction}/bid/bid.json with \"auction\": \"${auction}\" and \"bidder\": \"${bidder}\". Prices are the total for each bundle in minor units: multiply per-unit prices out. Use only items, quantities and prices the request states; never invent or round them. If the request is ambiguous, contradicts the announcement, or needs something the language cannot express, do not write bid.json: write auctions/${auction}/bid/questions.md instead, one numbered question per open point, each quoting the part of the request it is about. If a check reports issues, fix the file you wrote. End with Done and one sentence on what you wrote.",
+        "goal": "Translate the supplier's request (auctions/${auction}/bid/request.md, shown above) into a LESS bid (docs/bid-language.md, shown above) for the auction announced in auctions/${auction}/auction.json (shown above). Write it to auctions/${auction}/bid/bid.json with \"auction\": \"${auction}\" and \"bidder\": \"${bidder}\". Amounts are integers in minor units (cents). Give every offered item its base unit price and maximum quantity. Turn every discount, markup or lump sum into one rule: a discount on all units once a threshold is reached is a TotalQuantityDiscount, a discount only on the units above a threshold is an IncrementalDiscount. Use only numbers the request states; never invent, round or guess them. If the request is ambiguous (for example whether a discount applies to all units or only to those above a threshold, or whether a price is per unit or in total), contradicts the announcement, or needs something the language cannot express, do not write bid.json: write auctions/${auction}/bid/questions.md instead, one numbered question per open point, each quoting the part of the request it is about. If a check reports issues, fix the file you wrote. End with Done and one sentence on what you wrote.",
         "envelope": {
           "allowedOps": [
             "ReadFile",

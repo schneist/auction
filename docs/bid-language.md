@@ -1,80 +1,107 @@
-# Bid language
+# Bid language: LESS
 
-A bid is a small, strict JSON document. It has no variables, no expressions and no
-floating-point numbers. Every valid bid is a finite tree, so checking it always
-terminates. `python3 bin/auction.py validate AUCTION BID` is the reference checker:
-whatever it accepts is a valid bid, whatever it rejects is not.
+The bidding language is LESS from S. Schneider, *Compact Bidding Languages and Supplier
+Selection for Markets with Economies of Scale and Scope*, TUM 2011
+([mediaTUM 1070477](https://mediatum.ub.tum.de/1070477)), chapter 3. A supplier describes a
+price function instead of listing packages: a base unit price and a maximum quantity per item,
+plus rules that grant discounts or charge markups when conditions on quantity or spend hold.
 
-Status: generic OR/XOR bid language. Extensions from the underlying thesis model
-(e.g. additional constraints or price rules) are still to be added.
+`python3 bin/auction.py validate AUCTION BID` is the reference checker: whatever it accepts is
+a valid bid, whatever it rejects is not. All amounts are integers in minor units (cents); there
+are no floating-point numbers anywhere.
 
 ## Auction announcement (`auction.json`)
 
-| field        | type                           | meaning |
-|--------------|--------------------------------|---------|
-| `id`         | id                             | auction identifier |
-| `title`      | string                         | human-readable title |
-| `kind`       | `"procurement"` \| `"sale"`    | procurement: bidders offer to supply; sale: bidders offer to buy |
-| `currency`   | 3 capital letters              | e.g. `EUR` |
-| `minorUnits` | integer 0–4                    | prices are integers in this many decimal places (`2` → cents) |
-| `items`      | list of items, at least one    | what is auctioned |
-| `rules`      | object                         | limits for bids |
+```json
+{ "id": "lanes-2027-q1", "title": "…", "currency": "EUR", "minorUnits": 2,
+  "items": [ { "id": "muc-vie", "name": "Truckload Munich to Vienna", "unit": "loads/week", "quantity": 20 } ],
+  "rules": { "maxRules": 8, "maxConditions": 3 } }
+```
 
-Item: `{ "id": id, "name": string, "unit": string, "quantity": integer ≥ 1 }`. In a
-procurement, `quantity` is what the auctioneer needs; in a sale, what is on offer. It is
-also the largest quantity of this item one atomic bid may contain.
-
-Rules: `{ "maxDepth": 0–8, "maxAtoms": 1–10000, "operators": ["Or", "Xor"] }`.
-`maxDepth` counts nested operators (an atomic bid alone has depth 0).
-
-An id matches `^[a-z0-9][a-z0-9-]{0,39}$`.
+- `quantity` is the demand W_i the buyer needs; it is also the largest `max` a bid may offer.
+- `maxRules` (0–16) and `maxConditions` (1–8) bound each bid. The bound on rules keeps the
+  exact price evaluation (by enumeration of discount choices) small.
+- An id matches `^[a-z0-9][a-z0-9-]{0,39}$`.
 
 ## Bid (`bid.json`)
 
 ```json
-{ "auction": "<auction id>", "bidder": "<id>", "bid": <expr> }
+{ "auction": "lanes-2027-q1", "bidder": "acme",
+  "items": { "muc-vie": { "price": 95000, "max": 20 } },
+  "rules": [ { "id": "volume-mv",
+               "if":   [ { "type": "MinQuantity", "items": ["muc-vie"], "atLeast": 10 } ],
+               "then": { "type": "TotalQuantityDiscount", "items": ["muc-vie"], "perUnit": 5000 } } ],
+  "exclusive": [] }
 ```
 
-`<expr>` is one of:
+| part | thesis | meaning |
+|---|---|---|
+| `items.<id>.price` | P_i,s | base price per unit |
+| `items.<id>.max` | E_i,s | the most the supplier can deliver; the buyer may award 0 to `max` |
+| `rules[]` | discount rule F (Def. 12) | `if` all conditions hold, `then` the effect |
+| `exclusive[]` | disjunctions K (Def. 13) | at most one rule of each group applies |
 
-| type     | fields                                       | meaning |
-|----------|----------------------------------------------|---------|
-| `Atomic` | `bundle`: item id → quantity, `price`: integer ≥ 1 | the whole bundle for this total price, all or nothing |
-| `Xor`    | `bids`: list of at least two exprs           | at most one of them can win |
-| `Or`     | `bids`: list of at least two exprs           | any combination of them can win, each at its own price |
+**Conditions** (`if`, joined by AND, at least one):
 
-- `price` is the **total** for the bundle, in minor units. 10 loads at 950.00 EUR each
-  is `"price": 950000`.
-- Quantities are integers from 1 to the item's `quantity`.
-- Every object has exactly the listed fields: unknown fields, missing fields,
-  duplicate keys, floats, `NaN`, booleans in place of numbers are all errors.
+| type | holds when |
+|---|---|
+| `MinQuantity` | the awarded quantity of `items` together is at least `atLeast` |
+| `MinSpend` | the spend on `items` is at least `atLeast` (see below) |
 
-## Checks and error codes
+**Effects** (`then`):
 
-`validate` reports every issue as `error <Code> at <file>:<json path>: <message>` and
-exits with 1. Codes: `InvalidJson`, `FloatNotAllowed`, `DuplicateKey`, `WrongType`,
-`UnknownField`, `MissingField`, `InvalidValue`, `OutOfRange`, `EmptyList`,
-`DuplicateItem`, `UnknownItem`, `OperatorNotAllowed`, `TooDeep`, `TooManyAtoms`,
-`AuctionMismatch`, `FileUnreadable`, `FileUnwritable`.
+| type | fields | effect on the price |
+|---|---|---|
+| `TotalQuantityDiscount` | `items`, `perUnit` | minus `perUnit` for **every** unit of `items` |
+| `IncrementalDiscount` | `items`, `perUnit`, `above` ≥ 1 | minus `perUnit` for each unit of `items` **above** `above` |
+| `Markup` | `items`, `perUnit`, `above` ≥ 0 | plus `perUnit` for each unit above `above` (0: every unit) |
+| `LumpSumDiscount` | `amount` | minus `amount` once |
+| `LumpSumMarkup` | `amount` | plus `amount` once |
+
+## Semantics
+
+For awarded quantities x the bid asks
+
+  p(x) = Σ price·x − Σ fired discounts + Σ fired markups
+
+where a set of fired rules is allowed when every fired rule's conditions hold, every markup
+whose conditions hold is fired, and no exclusive group has two fired rules.
+
+- **Discounts are optional for the buyer**: of all allowed sets, the buyer takes the cheapest.
+  `explain` shows which rules that is at example quantities.
+- **Markups are not optional**: they apply whenever their conditions hold. A markup takes only
+  `MinQuantity` conditions (thesis, constraint 8m), so whether it applies depends on the
+  quantities alone.
+- **Spend** on a set of items is their base price times quantity, minus fired per-unit
+  discounts and plus fired markups whose `items` lie within that set; lump sums are not
+  counted (thesis, constraint 6). A discount can therefore remove its own spend condition;
+  such a choice is not allowed.
+- **Exclusive groups** may only contain discounts; the buyer picks at most one of them.
+
+## Checks
+
+Beyond types and fields, `validate` rejects:
+
+- items not in the auction, `max` above the auction's `quantity`, rules on items the bid does
+  not offer, unknown rule ids in `exclusive`, duplicate ids;
+- per-unit discounts on an item that together reach its base price (`DiscountTooHigh`);
+- a lump-sum discount without a `MinSpend` condition above all lump-sum discounts together,
+  so a bid can never ask a negative price (`DiscountTooHigh`);
+- markups with `MinSpend` conditions, markups in exclusive groups.
+
+Every issue is reported as `error <Code> at <file>:<json path>: <message>`, exit code 1.
 
 ## Hash
 
-The bid hash is `sha256:` + SHA-256 of the canonical JSON of the bid file (keys
-sorted, no whitespace, UTF-8). For this language that equals RFC 8785 (JCS), the
-form agentic-step-engine uses for its term hash. Key order and formatting do not
-change the hash; any change of content does. The bidder confirms a bid by
-committing exactly this hash.
+The bid hash is `sha256:` + SHA-256 of the canonical JSON of the bid file (keys sorted, no
+whitespace, UTF-8). For this language that equals RFC 8785 (JCS), the form
+agentic-step-engine uses for its term hash. The bidder confirms a bid by committing exactly
+this hash.
 
 ## From natural language to a bid
 
-The bidder writes a free-text request (`inbox/<bidder>/request.md`). An agent step
-in agentic-step-engine translates it into `bids/<bidder>/bid.json` and may only write
-under that folder. The translation is accepted only if `validate` passes; the
-bidder then reads `explain.md` and confirms the hash. Rules for the translation:
-
-- Per-unit prices are multiplied out into the bundle's total price.
-- "Either … or", "instead", "only one of" → `Xor`. "Also", "in addition", "either
-  way" → `Or`.
-- If the request is ambiguous or needs something the language cannot express, the
-  agent writes `bids/<bidder>/questions.md` instead of guessing, and no bid is
-  produced.
+The supplier writes a free-text request; an agent step in agentic-step-engine translates it
+into `bid.json` (see [bidding.md](bidding.md)). The translation is accepted only if `validate`
+passes, and the supplier then checks `explain`: the rules in sentences and the price at
+example quantities. The hardest distinction is total versus incremental discount ("from 10
+loads, 50 less per load"): when the request does not say, the agent asks instead of guessing.

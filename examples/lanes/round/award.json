@@ -1,6 +1,6 @@
 {
   "auction": "lanes-2027-q1",
-  "round": "sha256:42e845a4541b95fd209b413f9e8356ea1e258c16aba9e9bbd5317efe1c5e6b1f",
+  "round": "sha256:958282f6ace45e11551e033e438d8c58cb6cabb6a406e82d0dac6f56084fb3a9",
   "solver": {
     "name": "HiGHS",
     "seed": 0,
@@ -8,51 +8,32 @@
     "version": "1.16.0"
   },
   "status": "optimal",
-  "total": 3730000,
+  "total": 3820000,
   "winners": [
     {
-      "atoms": [
-        {
-          "atom": "1.2",
-          "bundle": {
-            "muc-vie": 10,
-            "vie-muc": 10
-          },
-          "price": 1700000
-        }
-      ],
       "bidder": "acme",
-      "hash": "sha256:05eb0bf8ed26797681690a05ac75b54e27b06d363806a158b145a461efe7fdc5",
-      "total": 1700000
+      "hash": "sha256:389de56d528f05d60e63b32c992d55a12bd7bb486803b22579f5938fc0f85e89",
+      "payment": 2600000,
+      "quantities": {
+        "muc-vie": 20,
+        "vie-muc": 10
+      },
+      "rules": [
+        "spend-bonus",
+        "volume-mv"
+      ]
     },
     {
-      "atoms": [
-        {
-          "atom": "2",
-          "bundle": {
-            "muc-vie": 10,
-            "vie-muc": 10
-          },
-          "price": 1650000
-        }
-      ],
-      "bidder": "bora",
-      "hash": "sha256:ef5862caf6d616a0ef8fe534e02217c2148e826f8279d92636f02e9c4b992459",
-      "total": 1650000
-    },
-    {
-      "atoms": [
-        {
-          "atom": "2",
-          "bundle": {
-            "sbg-lnz": 10
-          },
-          "price": 380000
-        }
-      ],
       "bidder": "carla",
-      "hash": "sha256:377a7c7e19e260c120c0715e2d1cd8cc2c0ac41fb3c0116dd1a4e2f8fa173b2a",
-      "total": 380000
+      "hash": "sha256:5ca886b2efa4c684368401ce816ab114110ecd749d308a73e1a5dcf518d3e9c1",
+      "payment": 1220000,
+      "quantities": {
+        "sbg-lnz": 10,
+        "vie-muc": 10
+      },
+      "rules": [
+        "linz-bonus"
+      ]
     }
   ]
 }

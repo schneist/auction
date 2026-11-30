@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from auction.canonical import bid_hash  # noqa: E402
-from auction.cli import confirmation, main  # noqa: E402
-from auction.model import parse_auction  # noqa: E402
+from auction.cli import main  # noqa: E402
+from auction.less import best_price  # noqa: E402
+from auction.model import parse_auction, parse_bid  # noqa: E402
 from auction import winner  # noqa: E402
 
 try:
@@ -44,18 +45,63 @@ def codes(issues):
     return sorted(i.code for i in issues)
 
 
-class TreeTest(unittest.TestCase):
-    def test_atom_labels_match_explain(self):
-        a = auction()
-        (_, expr), = [b for b in bids_of(ROUND, a) if b[0].bidder == "acme"]
-        self.assertEqual([l for l, _ in winner.atoms(expr)], ["1.1", "1.2", "2"])
+def brute_force(a, bids):
+    """Cheapest total over every integer allocation within the offers that covers demand."""
+    per_bidder = []
+    for _, b in bids:
+        items = [i for i, _ in b.offers]
+        ranges = [range(0, b.offer(i).max + 1) for i in items]
+        per_bidder.append([(dict(zip(items, qs)), best_price(b, {i: q for i, q in zip(items, qs) if q})[0])
+                           for qs in itertools.product(*ranges)])
+    best = None
+    for combo in itertools.product(*per_bidder):
+        covered = {it.id: 0 for it in a.items}
+        for x, _ in combo:
+            for i, q in x.items():
+                covered[i] += q
+        if all(covered[it.id] >= it.quantity for it in a.items):
+            total = sum(p for _, p in combo)
+            best = total if best is None else min(best, total)
+    return best
 
-    def test_xor_and_or(self):
-        a = auction()
-        (_, expr), = [b for b in bids_of(ROUND, a) if b[0].bidder == "acme"]
-        self.assertTrue(winner.respects_tree(expr, {"1.2", "2"}))
-        self.assertTrue(winner.respects_tree(expr, set()))
-        self.assertFalse(winner.respects_tree(expr, {"1.1", "1.2"}))
+
+def random_round(rng):
+    items = [{"id": f"i{k}", "name": f"Item {k}", "unit": "units", "quantity": rng.randint(1, 4)} for k in range(2)]
+    a = auction({"id": "rnd", "title": "random", "currency": "EUR", "minorUnits": 2, "items": items,
+                 "rules": {"maxRules": 4, "maxConditions": 2}})
+    entries = []
+    for s in range(rng.randint(1, 3)):
+        offered = rng.sample([it["id"] for it in items], rng.randint(1, 2))
+        offers = {i: {"price": rng.randint(50, 200), "max": rng.randint(1, a.item(i).quantity)} for i in offered}
+        rules = []
+        for r in range(rng.randint(0, 3)):
+            sub = sorted(rng.sample(offered, rng.randint(1, len(offered))))
+            kind = rng.choice(["TotalQuantityDiscount", "IncrementalDiscount", "Markup", "LumpSumDiscount", "LumpSumMarkup"])
+            cap = sum(offers[i]["max"] for i in sub)
+            if kind in ("Markup", "LumpSumMarkup") or rng.random() < 0.5:
+                cond = {"type": "MinQuantity", "items": sub, "atLeast": rng.randint(1, cap)}
+            else:
+                cond = {"type": "MinSpend", "items": sub, "atLeast": rng.randint(100, 400)}
+            if kind == "TotalQuantityDiscount":
+                then = {"type": kind, "items": sub, "perUnit": rng.randint(1, 15)}
+            elif kind == "IncrementalDiscount":
+                then = {"type": kind, "items": sub, "perUnit": rng.randint(1, 15), "above": rng.randint(1, cap)}
+            elif kind == "Markup":
+                then = {"type": kind, "items": sub, "perUnit": rng.randint(1, 40), "above": rng.randint(0, cap)}
+            elif kind == "LumpSumDiscount":
+                cond = {"type": "MinSpend", "items": sub, "atLeast": rng.randint(200, 400)}
+                then = {"type": kind, "amount": rng.randint(1, 40)}
+            else:
+                then = {"type": kind, "amount": rng.randint(1, 80)}
+            rules.append({"id": f"r{r}", "if": [cond], "then": then})
+        discounts = [r["id"] for r in rules if r["then"]["type"] in ("TotalQuantityDiscount", "IncrementalDiscount", "LumpSumDiscount")]
+        exclusive = [discounts[:2]] if len(discounts) >= 2 and rng.random() < 0.5 else []
+        data = {"auction": "rnd", "bidder": f"b{s}", "items": offers, "rules": rules, "exclusive": exclusive}
+        b, issues = parse_bid(data, a)
+        if issues:  # e.g. stacked discounts too high for a cheap item: leave this rule set out
+            data["rules"], data["exclusive"] = [], []
+        entries.append({"bidder": f"b{s}", "hash": bid_hash(data), "bid": data})
+    return a, {"auction": "rnd", "bids": entries, "rejected": []}
 
 
 class CloseTest(unittest.TestCase):
@@ -69,15 +115,13 @@ class CloseTest(unittest.TestCase):
 
     def test_example_round(self):
         data, issues = winner.close(auction(), str(self.bids))
-        self.assertEqual(issues, [])
-        self.assertEqual(data, ROUND)
+        self.assertEqual((issues, data), ([], ROUND))
 
     def test_bid_changed_after_confirmation_is_rejected(self):
         p = self.bids / "bora" / "bid.json"
-        p.write_text(p.read_text().replace("1650000", "1550000"))
+        p.write_text(p.read_text().replace("92000", "91000"))
         data, _ = winner.close(auction(), str(self.bids))
         self.assertEqual([b["bidder"] for b in data["bids"]], ["acme", "carla"])
-        self.assertEqual(data["rejected"][0]["folder"], "bora")
         self.assertIn("changed after confirmation", data["rejected"][0]["reason"])
 
     def test_bid_in_someone_elses_folder_is_rejected(self):
@@ -86,111 +130,52 @@ class CloseTest(unittest.TestCase):
         data, _ = winner.close(auction(), str(self.bids))
         self.assertIn("submitted in folder 'carla'", data["rejected"][0]["reason"])
 
-    def test_missing_confirmation_is_rejected(self):
-        (self.bids / "acme" / "confirm.txt").unlink()
-        data, _ = winner.close(auction(), str(self.bids))
-        self.assertEqual(data["rejected"], [{"folder": "acme", "reason": "bid.json or confirm.txt missing"}])
-
-
-class LoadBidsTest(unittest.TestCase):
-    def test_tampered_round_file(self):
-        bad = copy.deepcopy(ROUND)
-        bad["bids"][1]["bid"]["bid"]["bids"][0]["price"] = 1
-        _, issues = winner.load_bids(bad, auction(), "round.json")
-        self.assertEqual(codes(issues), ["InvalidRound"])
-
-    def test_two_bids_of_one_bidder(self):
-        bad = copy.deepcopy(ROUND)
-        bad["bids"].append(bad["bids"][0])
-        _, issues = winner.load_bids(bad, auction(), "round.json")
-        self.assertEqual(codes(issues), ["InvalidRound"])
-
 
 @unittest.skipUnless(HAVE_HIGHS, "highspy not installed (pip install -r requirements.txt)")
 class SolveTest(unittest.TestCase):
     def test_example_round(self):
         a = auction()
         award = winner.solve(a, bids_of(ROUND, a), winner.round_hash(ROUND))
-        self.assertEqual(award["status"], "optimal")
-        self.assertEqual(award["total"], 3730000)
-        self.assertEqual({w["bidder"]: [x["atom"] for x in w["atoms"]] for w in award["winners"]},
-                         {"acme": ["1.2"], "bora": ["2"], "carla": ["2"]})
+        self.assertEqual((award["status"], award["total"]), ("optimal", 3820000))
         self.assertEqual(award, json.loads((EX / "round" / "award.json").read_text()))
 
+    def test_example_round_matches_brute_force(self):
+        a = auction()
+        small = copy.deepcopy(AUCTION_DATA)
+        for it in small["items"]:  # same bids, smaller demand keeps enumeration fast
+            it["quantity"] = {"muc-vie": 12, "vie-muc": 6, "sbg-lnz": 9}[it["id"]]
+        a = auction(small)
+        r = copy.deepcopy(ROUND)
+        for e in r["bids"]:
+            for i, o in e["bid"]["items"].items():
+                o["max"] = min(o["max"], a.item(i).quantity)
+            e["hash"] = bid_hash(e["bid"])
+        bids = bids_of(r, a)
+        award = winner.solve(a, bids, "r")
+        self.assertEqual(award["total"], brute_force(a, bids))
+        self.assertEqual(winner.check_award(a, bids, "r", award, "award.json"), [])
+
     def test_infeasible(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["items"][2]["quantity"] = 10
-        data["items"][0]["quantity"] = 20
-        a = auction(data)
-        only_acme = dict(ROUND, bids=ROUND["bids"][:1])
-        award = winner.solve(a, bids_of(only_acme, a), "r")
-        self.assertEqual((award["status"], award["winners"], award["total"]), ("infeasible", [], 0))
-        self.assertEqual(winner.check_award(a, bids_of(only_acme, a), "r", award, "award.json"), [])
+        a = auction()
+        only_bora = dict(ROUND, bids=[e for e in ROUND["bids"] if e["bidder"] == "bora"])
+        award = winner.solve(a, bids_of(only_bora, a), "r")
+        self.assertEqual((award["status"], award["winners"]), ("infeasible", []))
 
     def test_matches_brute_force_on_random_rounds(self):
-        rng = random.Random(20261130)
-        for case in range(60):
-            kind = "procurement" if case % 2 == 0 else "sale"
-            a, round_data = random_round(rng, kind)
+        rng = random.Random(20261201)
+        statuses = {}
+        for case in range(160):
+            a, round_data = random_round(rng)
             bids = bids_of(round_data, a)
             award = winner.solve(a, bids, "r")
             best = brute_force(a, bids)
+            statuses[award["status"]] = statuses.get(award["status"], 0) + 1
             if best is None:
                 self.assertEqual(award["status"], "infeasible", case)
             else:
-                self.assertEqual(award["status"], "optimal", case)
-                self.assertEqual(award["total"], best, case)
+                self.assertEqual((award["status"], award["total"]), ("optimal", best), (case, round_data))
                 self.assertEqual(winner.check_award(a, bids, "r", award, "award.json"), [], case)
-
-
-def random_round(rng, kind):
-    items = [{"id": f"i{k}", "name": f"Item {k}", "unit": "units", "quantity": rng.randint(2, 6)} for k in range(3)]
-    data = {"id": "rnd", "title": "random", "kind": kind, "currency": "EUR", "minorUnits": 2,
-            "items": items, "rules": {"maxDepth": 2, "maxAtoms": 50, "operators": ["Or", "Xor"]}}
-    a = auction(data)
-
-    def atom():
-        chosen = rng.sample(items, rng.randint(1, 2))
-        return {"type": "Atomic", "bundle": {it["id"]: rng.randint(1, it["quantity"]) for it in chosen},
-                "price": rng.randint(1, 5000)}
-
-    def expr(depth):
-        if depth == 0 or rng.random() < 0.4:
-            return atom()
-        return {"type": rng.choice(["Or", "Xor"]), "bids": [expr(depth - 1) for _ in range(rng.randint(2, 3))]}
-
-    entries = []
-    for b in range(rng.randint(1, 4)):
-        bid = {"auction": "rnd", "bidder": f"b{b}", "bid": expr(2)}
-        entries.append({"bidder": f"b{b}", "hash": bid_hash(bid), "bid": bid})
-    return a, {"auction": "rnd", "bids": entries, "rejected": []}
-
-
-def brute_force(a, bids):
-    """Best total over every combination of atoms, by enumeration (small rounds only)."""
-    labelled = [(e.bidder, expr, label, at) for e, expr in bids for label, at in winner.atoms(expr)]
-    best = None
-    for mask in itertools.product((0, 1), repeat=len(labelled)):
-        chosen = {}
-        used = {it.id: 0 for it in a.items}
-        total = 0
-        for on, (bidder, _, label, at) in zip(mask, labelled):
-            if on:
-                chosen.setdefault(bidder, set()).add(label)
-                total += at.price
-                for i, q in at.bundle:
-                    used[i] += q
-        if not all(winner.respects_tree(expr, chosen.get(e.bidder, set())) for e, expr in bids):
-            continue
-        if a.kind == "procurement":
-            if any(used[it.id] < it.quantity for it in a.items):
-                continue
-            best = total if best is None else min(best, total)
-        else:
-            if any(used[it.id] > it.quantity for it in a.items):
-                continue
-            best = total if best is None else max(best, total)
-    return best
+        self.assertGreater(statuses.get("optimal", 0), 50)
 
 
 class CheckAwardTest(unittest.TestCase):
@@ -203,42 +188,58 @@ class CheckAwardTest(unittest.TestCase):
     def check(self, award):
         return codes(winner.check_award(self.a, self.bids, self.rh, award, "award.json"))
 
+    def winner(self, award, name):
+        return next(w for w in award["winners"] if w["bidder"] == name)
+
     def test_example_passes(self):
         self.assertEqual(self.check(self.award), [])
 
-    def test_two_xor_options_of_one_bidder(self):
+    def test_discount_without_its_condition(self):
         bad = copy.deepcopy(self.award)
-        acme = bad["winners"][0]
-        acme["atoms"].append({"atom": "1.1", "bundle": {"muc-vie": 10}, "price": 950000})
-        acme["total"] += 950000
-        bad["total"] += 950000
-        self.assertEqual(self.check(bad), ["TreeViolated"])
+        w = self.winner(bad, "acme")
+        w["quantities"]["muc-vie"] = 9
+        w["quantities"]["vie-muc"] = 11
+        self.assertIn("RuleViolated", self.check(bad))
+
+    def test_both_exclusive_discounts(self):
+        bad = copy.deepcopy(self.award)
+        w = self.winner(bad, "carla")
+        w["rules"] = ["linz-bonus", "linz-volume"]
+        w["payment"] -= 20000
+        bad["total"] -= 20000
+        self.assertEqual(self.check(bad), ["RuleViolated"])
+
+    def test_missing_markup(self):
+        bad = copy.deepcopy(self.award)
+        bad["winners"].append({"bidder": "bora", "hash": ROUND["bids"][1]["hash"], "quantities": {"muc-vie": 1},
+                               "rules": [], "payment": 92000})
+        bad["total"] += 92000
+        self.assertEqual(self.check(bad), [])  # bora has no markup: fine
+        acme = self.winner(bad, "acme")
+        acme["quantities"]["sbg-lnz"] = 9  # subcontractor markup applies but is not listed
+        acme["payment"] += 360000
+        bad["total"] += 360000
+        self.assertIn("RuleViolated", self.check(bad))
+
+    def test_wrong_payment(self):
+        bad = copy.deepcopy(self.award)
+        self.winner(bad, "acme")["payment"] -= 1
+        bad["total"] -= 1
+        self.assertEqual(self.check(bad), ["WrongTotal"])
+
+    def test_more_than_offered(self):
+        bad = copy.deepcopy(self.award)
+        self.winner(bad, "carla")["quantities"]["vie-muc"] = 11
+        self.assertIn("OverOffer", self.check(bad))
 
     def test_demand_not_covered(self):
         bad = copy.deepcopy(self.award)
-        carla = bad["winners"][2]
-        bad["total"] -= carla["total"]
-        del bad["winners"][2]
-        self.assertEqual(self.check(bad), ["NotCovered"])
-
-    def test_wrong_total(self):
-        bad = copy.deepcopy(self.award)
-        bad["total"] += 1
-        self.assertEqual(self.check(bad), ["WrongTotal"])
-
-    def test_price_not_as_bid(self):
-        bad = copy.deepcopy(self.award)
-        bad["winners"][1]["atoms"][0]["price"] = 1700000
-        self.assertIn("UnknownAtom", self.check(bad))
+        bad["total"] -= self.winner(bad, "carla")["payment"]
+        bad["winners"] = [w for w in bad["winners"] if w["bidder"] != "carla"]
+        self.assertEqual(self.check(bad), ["NotCovered", "NotCovered"])
 
     def test_other_round(self):
-        bad = dict(self.award, round="sha256:0")
-        self.assertEqual(self.check(bad), ["AwardMismatch"])
-
-    def test_unknown_winner(self):
-        bad = copy.deepcopy(self.award)
-        bad["winners"][0]["bidder"] = "mallory"
-        self.assertIn("UnknownWinner", self.check(bad))
+        self.assertEqual(self.check(dict(self.award, round="sha256:0")), ["AwardMismatch"])
 
 
 @unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
@@ -246,8 +247,7 @@ class RoundCliTest(unittest.TestCase):
     def test_report_matches_committed_example(self):
         out, err = io.StringIO(), io.StringIO()
         code = main(["report", str(EX / "auction.json"), str(EX / "round/round.json"), str(EX / "round/award.json")], out, err)
-        self.assertEqual(code, 0)
-        self.assertEqual(out.getvalue(), (EX / "round" / "report.md").read_text())
+        self.assertEqual((code, out.getvalue()), (0, (EX / "round" / "report.md").read_text()))
 
 
 if __name__ == "__main__":

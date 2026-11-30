@@ -221,8 +221,6 @@ def _json(data: object) -> str:
 
 
 def report(auction, award: dict, rh: str) -> str:
-    verb = "supplies" if auction.kind == "procurement" else "buys"
-    flow = "receives" if auction.kind == "procurement" else "pays"
     lines = [
         f"auction   {auction.id} · {auction.title} ({auction.kind}, {auction.currency})",
         f"round     {rh}",
@@ -231,18 +229,17 @@ def report(auction, award: dict, rh: str) -> str:
         "",
     ]
     if award["status"] == "infeasible":
-        lines += ["The submitted bids cannot cover what the auction asks for. Nobody wins this round."]
+        lines += ["The submitted bids cannot cover the demand. Nobody wins this round."]
         return "\n".join(lines) + "\n"
     for w in award["winners"]:
-        lines.append(f"{w['bidder']} {flow} {money(w['total'], auction)} (bid {w['hash'][:15]}…)")
-        for a in w["atoms"]:
-            parts = ", ".join(f"{q} {auction.item(i).unit} {auction.item(i).name} [{i}]" for i, q in sorted(a["bundle"].items()))
-            lines.append(f"   option {a['atom']}: {verb} {parts} for {money(a['price'], auction)}")
+        lines.append(f"{w['bidder']} receives {money(w['payment'], auction)} (bid {w['hash'][:15]}…)")
+        for i, q in sorted(w["quantities"].items()):
+            lines.append(f"   {q} {auction.item(i).unit} {auction.item(i).name} [{i}]")
+        lines.append(f"   rules applied: {', '.join(w['rules']) if w['rules'] else 'none'}")
     lines += ["", f"total     {money(award['total'], auction)} (pay-as-bid)", ""]
     for item in auction.items:
-        got = sum(a["bundle"].get(item.id, 0) for w in award["winners"] for a in w["atoms"])
-        need = "needed" if auction.kind == "procurement" else "on offer"
-        lines.append(f"{item.id:<10}{got} of {item.quantity} {item.unit} {need}")
+        got = sum(w["quantities"].get(item.id, 0) for w in award["winners"])
+        lines.append(f"{item.id:<10}{got} of {item.quantity} {item.unit} needed")
     return "\n".join(lines) + "\n"
 
 

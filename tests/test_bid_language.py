@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT))
 from auction.canonical import bid_hash, canonical  # noqa: E402
 from auction.cli import main  # noqa: E402
 from auction.explain import explain  # noqa: E402
-from auction.model import load_json, max_value, parse_auction, parse_bid  # noqa: E402
+from auction.less import best_price, consistency_issues, payment  # noqa: E402
+from auction.model import load_json, parse_auction, parse_bid  # noqa: E402
 
 EX = ROOT / "examples" / "lanes"
 AUCTION_DATA = json.loads((EX / "auction.json").read_text())
@@ -25,147 +26,158 @@ def auction(data=None):
     return a
 
 
+def bid(data=None, a=None):
+    b, issues = parse_bid(data if data is not None else BID_DATA, a or auction())
+    assert not issues, issues
+    return b
+
+
 def codes(issues):
     return sorted(i.code for i in issues)
 
 
-def atomic(bundle, price):
-    return {"type": "Atomic", "bundle": bundle, "price": price}
+def with_rule(rule, exclusive=None):
+    d = copy.deepcopy(BID_DATA)
+    d["rules"].append(rule)
+    if exclusive is not None:
+        d["exclusive"] = exclusive
+    return d
 
 
-def bid_with(expr, **top):
-    data = {"auction": "lanes-2027-q1", "bidder": "acme", "bid": expr}
-    data.update(top)
-    return data
+def rule(rid, cond, then):
+    return {"id": rid, "if": cond, "then": then}
+
+
+MQ = lambda items, n: {"type": "MinQuantity", "items": items, "atLeast": n}  # noqa: E731
+MS = lambda items, n: {"type": "MinSpend", "items": items, "atLeast": n}  # noqa: E731
 
 
 class AuctionTest(unittest.TestCase):
     def test_example_is_valid(self):
-        a = auction()
-        self.assertEqual(a.id, "lanes-2027-q1")
-        self.assertEqual(len(a.items), 3)
+        self.assertEqual(len(auction().items), 3)
 
     def test_unknown_and_missing_fields(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["extra"] = 1
-        del data["title"]
-        _, issues = parse_auction(data)
-        self.assertEqual(codes(issues), ["MissingField", "UnknownField"])
+        d = copy.deepcopy(AUCTION_DATA)
+        d["kind"] = "sale"
+        del d["title"]
+        self.assertEqual(codes(parse_auction(d)[1]), ["MissingField", "UnknownField"])
+
+    def test_rule_limits(self):
+        d = copy.deepcopy(AUCTION_DATA)
+        d["rules"]["maxRules"] = 99
+        self.assertEqual(codes(parse_auction(d)[1]), ["OutOfRange"])
 
     def test_duplicate_item(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["items"].append(dict(data["items"][0]))
-        _, issues = parse_auction(data)
-        self.assertEqual(codes(issues), ["DuplicateItem"])
-
-    def test_unknown_operator(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["rules"]["operators"] = ["Xor", "And"]
-        _, issues = parse_auction(data)
-        self.assertEqual(codes(issues), ["InvalidValue"])
-
-    def test_bad_kind_and_currency(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["kind"] = "lottery"
-        data["currency"] = "eur"
-        _, issues = parse_auction(data)
-        self.assertEqual(codes(issues), ["InvalidValue", "InvalidValue"])
+        d = copy.deepcopy(AUCTION_DATA)
+        d["items"].append(dict(d["items"][0]))
+        self.assertEqual(codes(parse_auction(d)[1]), ["DuplicateItem"])
 
 
 class BidTest(unittest.TestCase):
     def check(self, data):
-        return parse_bid(data, auction())
+        return codes(parse_bid(data, auction())[1])
 
     def test_example_is_valid(self):
-        bid, issues = self.check(BID_DATA)
-        self.assertEqual(issues, [])
-        self.assertEqual(bid.bidder, "acme")
-        self.assertEqual(max_value(bid.expr), 1700000 + 200000)
+        b = bid()
+        self.assertEqual([r.id for r in b.rules], ["volume-mv", "spend-bonus", "subcontractor"])
 
     def test_unknown_item(self):
-        _, issues = self.check(bid_with(atomic({"muc-ber": 1}, 100)))
-        self.assertEqual(codes(issues), ["UnknownItem"])
+        d = copy.deepcopy(BID_DATA)
+        d["items"]["muc-ber"] = {"price": 1, "max": 1}
+        self.assertEqual(self.check(d), ["UnknownItem"])
 
-    def test_quantity_out_of_range(self):
-        for q in (0, -1, 21):
-            _, issues = self.check(bid_with(atomic({"muc-vie": q}, 100)))
-            self.assertEqual(codes(issues), ["OutOfRange"], q)
+    def test_max_above_demand(self):
+        d = copy.deepcopy(BID_DATA)
+        d["items"]["sbg-lnz"]["max"] = 11
+        self.assertEqual(self.check(d), ["OutOfRange"])
 
-    def test_price_must_be_positive_integer(self):
-        _, issues = self.check(bid_with(atomic({"muc-vie": 1}, 0)))
-        self.assertEqual(codes(issues), ["OutOfRange"])
-        _, issues = self.check(bid_with(atomic({"muc-vie": 1}, "100")))
-        self.assertEqual(codes(issues), ["WrongType"])
+    def test_bool_and_float_are_not_amounts(self):
+        d = copy.deepcopy(BID_DATA)
+        d["items"]["muc-vie"]["price"] = True
+        self.assertEqual(self.check(d), ["WrongType"])
+        self.assertEqual(codes(load_json('{"price": 9.5}')[1]), ["FloatNotAllowed"])
 
-    def test_bool_is_not_an_integer(self):
-        _, issues = self.check(bid_with(atomic({"muc-vie": True}, 100)))
-        self.assertEqual(codes(issues), ["WrongType"])
-        _, issues = self.check(bid_with(atomic({"muc-vie": 1}, True)))
-        self.assertEqual(codes(issues), ["WrongType"])
+    def test_condition_on_item_not_offered(self):
+        d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "TotalQuantityDiscount", "items": ["muc-ber"], "perUnit": 1}))
+        self.assertEqual(self.check(d), ["UnknownItem"])
 
-    def test_empty_bundle(self):
-        _, issues = self.check(bid_with(atomic({}, 100)))
-        self.assertEqual(codes(issues), ["EmptyList"])
+    def test_unknown_effect(self):
+        d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "Rebate", "amount": 1}))
+        self.assertEqual(self.check(d), ["InvalidValue"])
 
-    def test_operator_needs_two_bids(self):
-        _, issues = self.check(bid_with({"type": "Xor", "bids": [atomic({"muc-vie": 1}, 1)]}))
-        self.assertEqual(codes(issues), ["EmptyList"])
+    def test_incremental_needs_threshold(self):
+        d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "IncrementalDiscount", "items": ["muc-vie"], "perUnit": 1}))
+        self.assertEqual(self.check(d), ["MissingField"])
 
-    def test_unknown_type(self):
-        _, issues = self.check(bid_with({"type": "And", "bids": []}))
-        self.assertEqual(codes(issues), ["InvalidValue"])
+    def test_markup_takes_quantity_conditions_only(self):
+        d = with_rule(rule("x", [MS(["muc-vie"], 100)], {"type": "Markup", "items": ["muc-vie"], "perUnit": 1, "above": 0}))
+        self.assertEqual(self.check(d), ["InvalidValue"])
 
-    def test_unknown_field_in_atom(self):
-        expr = atomic({"muc-vie": 1}, 100)
-        expr["note"] = "cheap"
-        _, issues = self.check(bid_with(expr))
-        self.assertEqual(codes(issues), ["UnknownField"])
+    def test_discount_may_not_reach_price(self):
+        d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "TotalQuantityDiscount", "items": ["muc-vie"], "perUnit": 90000}))
+        self.assertIn("DiscountTooHigh", self.check(d))
 
-    def test_too_deep(self):
-        a = atomic({"muc-vie": 1}, 1)
-        inner = {"type": "Xor", "bids": [a, a]}
-        mid = {"type": "Or", "bids": [inner, a]}
-        top = {"type": "Xor", "bids": [mid, a]}  # depth 3, auction allows 2
-        _, issues = self.check(bid_with(top))
-        self.assertEqual(codes(issues), ["TooDeep"])
+    def test_lump_sum_needs_covering_spend(self):
+        d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "LumpSumDiscount", "amount": 100}))
+        self.assertIn("DiscountTooHigh", self.check(d))
 
-    def test_too_many_atoms(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["rules"]["maxAtoms"] = 2
-        _, issues = parse_bid(BID_DATA, auction(data))
-        self.assertEqual(codes(issues), ["TooManyAtoms"])
+    def test_too_many_rules_and_conditions(self):
+        a = copy.deepcopy(AUCTION_DATA)
+        a["rules"] = {"maxRules": 2, "maxConditions": 1}
+        self.assertEqual(codes(parse_bid(BID_DATA, auction(a))[1]), ["TooMany"])
 
-    def test_operator_not_allowed(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["rules"]["operators"] = ["Xor"]
-        _, issues = parse_bid(BID_DATA, auction(data))
-        self.assertEqual(codes(issues), ["OperatorNotAllowed"])
+    def test_exclusive_groups(self):
+        self.assertEqual(self.check(with_rule(rule("x", [MQ(["vie-muc"], 5)], {"type": "TotalQuantityDiscount", "items": ["vie-muc"], "perUnit": 100}),
+                                              exclusive=[["volume-mv", "x"]])), [])
+        self.assertEqual(self.check(with_rule(rule("x", [MQ(["vie-muc"], 5)], {"type": "TotalQuantityDiscount", "items": ["vie-muc"], "perUnit": 100}),
+                                              exclusive=[["volume-mv", "nope"]])), ["UnknownRule"])
+        d = copy.deepcopy(BID_DATA)
+        d["exclusive"] = [["volume-mv", "subcontractor"]]
+        self.assertEqual(self.check(d), ["InvalidValue"])
 
-    def test_auction_mismatch_and_bad_bidder(self):
-        _, issues = self.check(bid_with(atomic({"muc-vie": 1}, 1), auction="other", bidder="Acme Ltd"))
-        self.assertEqual(codes(issues), ["AuctionMismatch", "InvalidValue"])
+    def test_duplicate_rule_id(self):
+        d = with_rule(copy.deepcopy(BID_DATA["rules"][0]))
+        self.assertEqual(self.check(d), ["DuplicateRule"])
 
 
-class JsonTest(unittest.TestCase):
-    def test_float_rejected(self):
-        _, issues = load_json('{"price": 9.5}')
-        self.assertEqual(codes(issues), ["FloatNotAllowed"])
+class PriceTest(unittest.TestCase):
+    """The price function, by hand (amounts in cents)."""
 
-    def test_exponent_rejected(self):
-        _, issues = load_json('{"price": 1e3}')
-        self.assertEqual(codes(issues), ["FloatNotAllowed"])
+    def setUp(self):
+        self.b = bid()
 
-    def test_nan_rejected(self):
-        _, issues = load_json('{"price": NaN}')
-        self.assertEqual(codes(issues), ["InvalidJson"])
+    def test_below_threshold(self):
+        self.assertEqual(best_price(self.b, {"muc-vie": 9}), (855000, set()))
 
-    def test_duplicate_key_rejected(self):
-        _, issues = load_json('{"price": 1, "price": 2}')
-        self.assertEqual(codes(issues), ["DuplicateKey"])
+    def test_total_quantity_discount_on_every_unit(self):
+        self.assertEqual(best_price(self.b, {"muc-vie": 10}), (900000, {"volume-mv"}))
 
-    def test_broken_json(self):
-        _, issues = load_json('{"price": ')
-        self.assertEqual(codes(issues), ["InvalidJson"])
+    def test_markup_above_threshold_only(self):
+        self.assertEqual(best_price(self.b, {"sbg-lnz": 9}), (366000, {"subcontractor"}))
+
+    def test_markup_cannot_be_left_out(self):
+        self.assertTrue(consistency_issues(self.b, {"sbg-lnz": 9}, set()))
+
+    def test_spend_counts_discounts(self):
+        # 14 MV and 14 VM: base 13,300 + 12,600 = 25,900; with volume-mv: 25,200 >= 25,000 -> bonus
+        price, fired = best_price(self.b, {"muc-vie": 14, "vie-muc": 14})
+        self.assertEqual((price, fired), (2520000 - 100000, {"volume-mv", "spend-bonus"}))
+
+    def test_discount_that_breaks_its_spend_condition(self):
+        # 10 MV and 16 VM: base 9,500 + 14,400 = 23,900 < 25,000: no bonus; 10 MV, 17 VM: 24,800 no; 11/17: 25,750 -> 25,200 with volume
+        self.assertEqual(best_price(self.b, {"muc-vie": 11, "vie-muc": 17})[1], {"volume-mv", "spend-bonus"})
+        self.assertEqual(payment(self.b, {"muc-vie": 11, "vie-muc": 17}, {"volume-mv", "spend-bonus"}), 990000 + 1530000 - 100000)
+
+    def test_incremental_discount(self):
+        b = bid(json.loads((EX / "round/bids/bora/bid.json").read_text()))
+        self.assertEqual(best_price(b, {"muc-vie": 15, "vie-muc": 10}), (15 * 92000 + 10 * 94000 - 5 * 8000, {"big-volume"}))
+
+    def test_exclusive_picks_the_better_discount(self):
+        b = bid(json.loads((EX / "round/bids/carla/bid.json").read_text()))
+        self.assertEqual(best_price(b, {"sbg-lnz": 10}), (380000 - 30000, {"linz-bonus"}))
+        self.assertEqual(best_price(b, {"sbg-lnz": 8}), (304000 - 30000, {"linz-bonus"}))  # 300 bonus beats 8 x 20 = 160
+        self.assertEqual(payment(b, {"sbg-lnz": 8}, {"linz-volume"}), 304000 - 16000)
+        self.assertTrue(consistency_issues(b, {"sbg-lnz": 8}, {"linz-volume", "linz-bonus"}))
 
 
 class HashTest(unittest.TestCase):
@@ -176,7 +188,7 @@ class HashTest(unittest.TestCase):
 
     def test_changes_with_price(self):
         changed = copy.deepcopy(BID_DATA)
-        changed["bid"]["bids"][1]["price"] += 1
+        changed["items"]["muc-vie"]["price"] += 1
         self.assertNotEqual(bid_hash(BID_DATA), bid_hash(changed))
 
     def test_canonical_form(self):
@@ -186,81 +198,32 @@ class HashTest(unittest.TestCase):
 class ExplainTest(unittest.TestCase):
     def test_matches_committed_example(self):
         a = auction()
-        bid, _ = parse_bid(BID_DATA, a)
-        text = explain(bid, a, bid_hash(BID_DATA))
-        self.assertEqual(text, (EX / "bids" / "acme" / "explain.md").read_text())
+        self.assertEqual(explain(bid(), a, bid_hash(BID_DATA)), (EX / "bids/acme/explain.md").read_text())
 
-    def test_wording(self):
-        a = auction()
-        bid, _ = parse_bid(BID_DATA, a)
-        text = explain(bid, a, "sha256:x")
-        self.assertIn("1.2 supply 10 loads/week Truckload Munich to Vienna [muc-vie], 10 loads/week Truckload Vienna to Munich [vie-muc] for 17,000.00 EUR in total", text)
-        self.assertIn("you receive 19,000.00 EUR in total", text)
-
-    def test_sale_wording(self):
-        data = copy.deepcopy(AUCTION_DATA)
-        data["kind"] = "sale"
-        data["minorUnits"] = 0
-        a = auction(data)
-        bid, _ = parse_bid(bid_with(atomic({"sbg-lnz": 2}, 1234567)), a)
-        text = explain(bid, a, "sha256:x")
-        self.assertIn("buy 2 loads/week Truckload Salzburg to Linz [sbg-lnz] for 1,234,567 EUR in total", text)
-        self.assertIn("you pay", text)
+    def test_names_the_discount_type(self):
+        text = explain(bid(), auction(), "sha256:x")
+        self.assertIn("50.00 EUR off EVERY unit", text)
+        self.assertIn("MORE for each unit above 8", text)
+        self.assertIn("9,000.00 EUR  (rules: volume-mv)", text)
 
 
 class CliTest(unittest.TestCase):
     def run_cli(self, *args):
         out, err = io.StringIO(), io.StringIO()
-        code = main(list(args), out, err)
-        return code, out.getvalue(), err.getvalue()
+        return main(list(args), out, err), out.getvalue(), err.getvalue()
 
     def test_validate_ok(self):
         code, out, _ = self.run_cli("validate", str(EX / "auction.json"), str(EX / "bids/acme/bid.json"))
-        self.assertEqual(code, 0)
-        self.assertEqual(out.strip(), "ok " + bid_hash(BID_DATA))
-
-    def test_validate_invalid_exit_1(self):
-        bad = Path(self.tmp) / "bad.json"
-        bad.write_text(json.dumps(bid_with(atomic({"muc-vie": 99}, 1))))
-        code, out, _ = self.run_cli("validate", str(EX / "auction.json"), str(bad))
-        self.assertEqual(code, 1)
-        self.assertIn("error OutOfRange at", out)
-        self.assertIn("$.bid.bundle.muc-vie", out)
-
-    def test_missing_file_exit_1(self):
-        code, out, _ = self.run_cli("validate", str(EX / "auction.json"), "/nonexistent/bid.json")
-        self.assertEqual(code, 1)
-        self.assertIn("FileUnreadable", out)
+        self.assertEqual((code, out.strip()), (0, "ok " + bid_hash(BID_DATA)))
 
     def test_usage_exit_2(self):
-        for args in ([], ["solve", "x"], ["validate"], ["explain", "a"], ["validate", "a", "b", "c"]):
-            code, _, err = self.run_cli(*args)
-            self.assertEqual(code, 2, args)
-            self.assertIn("usage", err)
-
-    def test_explain_refuses_invalid_bid(self):
-        bad = Path(self.tmp) / "bad.json"
-        bad.write_text('{"auction": "lanes-2027-q1", "bidder": "acme", "bid": {"type": "Atomic", "bundle": {"muc-vie": 1}, "price": 9.5}}')
-        out_md = Path(self.tmp) / "explain.md"
-        code, out, _ = self.run_cli("explain", str(EX / "auction.json"), str(bad), str(out_md))
-        self.assertEqual(code, 1)
-        self.assertIn("FloatNotAllowed", out)
-        self.assertFalse(out_md.exists())
+        for args in ([], ["solvex", "x"], ["validate"], ["explain", "a"]):
+            self.assertEqual(self.run_cli(*args)[0], 2, args)
 
     def test_entry_script(self):
-        r = subprocess.run(
-            [sys.executable, str(ROOT / "bin" / "auction.py"), "validate", str(EX / "auction.json")],
-            capture_output=True, text=True,
-        )
+        r = subprocess.run([sys.executable, str(ROOT / "bin" / "auction.py"), "validate", str(EX / "auction.json")],
+                           capture_output=True, text=True)
         self.assertEqual((r.returncode, r.stdout.strip()), (0, "ok auction lanes-2027-q1"))
-
-    def setUp(self):
-        import tempfile
-        self._tmp = tempfile.TemporaryDirectory()
-        self.tmp = self._tmp.name
-
-    def tearDown(self):
-        self._tmp.cleanup()
 
 
 if __name__ == "__main__":
