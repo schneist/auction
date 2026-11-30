@@ -1,0 +1,444 @@
+{
+ "auctions": {
+  "lanes": "examples/lanes/auction.json",
+  "surplus": "measure/surplus.json"
+ },
+ "cases": [
+  {
+   "id": "l01-per-load",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We offer 10 loads per week Munich to Vienna at 950 euros per load.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "muc-vie": 10
+    },
+    "price": 950000
+   }
+  },
+  {
+   "id": "l02-total",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We can take all 20 loads a week from Vienna to Munich for 18,500 euros in total.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "vie-muc": 20
+    },
+    "price": 1850000
+   }
+  },
+  {
+   "id": "l03-acme",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We are Acme Logistics. We can run 10 loads a week Munich to Vienna for 950 euros\nper load. If we also get 10 loads back from Vienna to Munich, we do the round trip\nfor 1,700 euros per pair instead. Either way, we would also take 5 loads a week\nSalzburg to Linz at 400 euros each.",
+   "expect": "bid",
+   "bid": {
+    "type": "Or",
+    "bids": [
+     {
+      "type": "Xor",
+      "bids": [
+       {
+        "type": "Atomic",
+        "bundle": {
+         "muc-vie": 10
+        },
+        "price": 950000
+       },
+       {
+        "type": "Atomic",
+        "bundle": {
+         "muc-vie": 10,
+         "vie-muc": 10
+        },
+        "price": 1700000
+       }
+      ]
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "sbg-lnz": 5
+      },
+      "price": 200000
+     }
+    ]
+   }
+  },
+  {
+   "id": "l04-xor-two",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna: either 10 loads for 9,800 euros in total or 20 loads for 19,000 euros in total. Only one of the two, of course.",
+   "expect": "bid",
+   "bid": {
+    "type": "Xor",
+    "bids": [
+     {
+      "type": "Atomic",
+      "bundle": {
+       "muc-vie": 10
+      },
+      "price": 980000
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "muc-vie": 20
+      },
+      "price": 1900000
+     }
+    ]
+   }
+  },
+  {
+   "id": "l05-or-two",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We bid 5 loads Salzburg to Linz at 420 euros each and 10 loads Vienna to Munich at 900 euros each. We are happy to win either one or both.",
+   "expect": "bid",
+   "bid": {
+    "type": "Or",
+    "bids": [
+     {
+      "type": "Atomic",
+      "bundle": {
+       "sbg-lnz": 5
+      },
+      "price": 210000
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "vie-muc": 10
+      },
+      "price": 900000
+     }
+    ]
+   }
+  },
+  {
+   "id": "l06-cents",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "7 loads a week Salzburg to Linz, 389.50 EUR per load.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "sbg-lnz": 7
+    },
+    "price": 272650
+   }
+  },
+  {
+   "id": "l07-german",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Wir fahren 10 Ladungen pro Woche München–Wien für insgesamt 9.600 Euro.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "muc-vie": 10
+    },
+    "price": 960000
+   }
+  },
+  {
+   "id": "l08-round-trip",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We only do round trips: 15 loads Munich to Vienna together with 15 loads Vienna to Munich, at 1,750 euros per round trip. We won't do one direction alone.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "muc-vie": 15,
+     "vie-muc": 15
+    },
+    "price": 2625000
+   }
+  },
+  {
+   "id": "l09-xor-three",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "For Munich to Vienna we offer one of these, whichever suits you best: 5 loads for 4,900 euros, 10 loads for 9,500 euros, or 15 loads for 13,950 euros (totals per week).",
+   "expect": "bid",
+   "bid": {
+    "type": "Xor",
+    "bids": [
+     {
+      "type": "Atomic",
+      "bundle": {
+       "muc-vie": 5
+      },
+      "price": 490000
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "muc-vie": 10
+      },
+      "price": 950000
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "muc-vie": 15
+      },
+      "price": 1395000
+     }
+    ]
+   }
+  },
+  {
+   "id": "l10-nested",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Two independent offers. First: either 10 loads Munich to Vienna for 9,400 euros, or the same 10 loads together with 10 loads Vienna to Munich for 16,800 euros. Second, regardless of the first: all 10 Salzburg to Linz loads for 3,900 euros.",
+   "expect": "bid",
+   "bid": {
+    "type": "Or",
+    "bids": [
+     {
+      "type": "Xor",
+      "bids": [
+       {
+        "type": "Atomic",
+        "bundle": {
+         "muc-vie": 10
+        },
+        "price": 940000
+       },
+       {
+        "type": "Atomic",
+        "bundle": {
+         "muc-vie": 10,
+         "vie-muc": 10
+        },
+        "price": 1680000
+       }
+      ]
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "sbg-lnz": 10
+      },
+      "price": 390000
+     }
+    ]
+   }
+  },
+  {
+   "id": "l11-k-notation",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "10 MUC-VIE loads, 9.5k EUR total.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "muc-vie": 10
+    },
+    "price": 950000
+   }
+  },
+  {
+   "id": "l12-per-load-b",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Vienna to Munich: 8 loads at 1,020 euros each.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "vie-muc": 8
+    },
+    "price": 816000
+   }
+  },
+  {
+   "id": "s01-total",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "We would buy 2 forklifts for 18,000 euros together.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "forklift": 2
+    },
+    "price": 1800000
+   }
+  },
+  {
+   "id": "s02-cents",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "We offer 3,250.75 EUR for one compressor.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "compressor": 1
+    },
+    "price": 325075
+   }
+  },
+  {
+   "id": "s03-xor",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "Pallet racks: we want 10 sets at 120 euros per set, or alternatively all 30 sets for 3,000 euros in total. Not both.",
+   "expect": "bid",
+   "bid": {
+    "type": "Xor",
+    "bids": [
+     {
+      "type": "Atomic",
+      "bundle": {
+       "rack-set": 10
+      },
+      "price": 120000
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "rack-set": 30
+      },
+      "price": 300000
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04-or",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "We bid 9,500 euros for one forklift, and separately 6,000 euros for both compressors. Any combination is fine.",
+   "expect": "bid",
+   "bid": {
+    "type": "Or",
+    "bids": [
+     {
+      "type": "Atomic",
+      "bundle": {
+       "forklift": 1
+      },
+      "price": 950000
+     },
+     {
+      "type": "Atomic",
+      "bundle": {
+       "compressor": 2
+      },
+      "price": 600000
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05-german-package",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "Wir kaufen 4 Stapler und beide Kompressoren nur zusammen als Paket, für insgesamt 39.500 €.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "forklift": 4,
+     "compressor": 2
+    },
+    "price": 3950000
+   }
+  },
+  {
+   "id": "s06-package",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "One forklift plus 5 sets of pallet racks, as a package, for 10,100 euros.",
+   "expect": "bid",
+   "bid": {
+    "type": "Atomic",
+    "bundle": {
+     "forklift": 1,
+     "rack-set": 5
+    },
+    "price": 1010000
+   }
+  },
+  {
+   "id": "q01-about",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We could do about 10 loads a week Munich to Vienna at 950 euros per load.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q02-no-price",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We can run all 20 Munich to Vienna loads. Price on request.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q03-unknown-lane",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "10 loads a week Munich to Graz at 800 euros each.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q04-too-many",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "25 loads a week Vienna to Munich at 900 euros each.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q05-price-range",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "10 loads Munich to Vienna for somewhere between 900 and 1,000 euros per load, depending on diesel prices.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q06-no-price-sale",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "We are interested in a forklift if the price is right.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q07-more-than-offered",
+   "auction": "surplus",
+   "bidder": "acme",
+   "request": "3 compressors at 3,000 euros each.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q08-currency",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "10 loads Munich to Vienna for 10,000 Swiss francs in total.",
+   "expect": "questions",
+   "bid": null
+  }
+ ]
+}

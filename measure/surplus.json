@@ -1,0 +1,13 @@
+{
+  "id": "surplus-2027",
+  "title": "Surplus equipment sale 2027 (synthetic example)",
+  "kind": "sale",
+  "currency": "EUR",
+  "minorUnits": 2,
+  "items": [
+    { "id": "forklift", "name": "Used forklift", "unit": "units", "quantity": 4 },
+    { "id": "rack-set", "name": "Pallet rack set", "unit": "sets", "quantity": 30 },
+    { "id": "compressor", "name": "Air compressor", "unit": "units", "quantity": 2 }
+  ],
+  "rules": { "maxDepth": 2, "maxAtoms": 50, "operators": ["Or", "Xor"] }
+}
