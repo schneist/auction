@@ -1,0 +1,21 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "WriteFile",
+    "EditFile",
+    "Shell",
+    "Ask",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 40,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "python3",
+      "requiredPrefixArgs": [
+        "bin/auction.py"
+      ]
+    }
+  ]
+}

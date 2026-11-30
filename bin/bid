@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Bidder side: bin/bid AUCTION BIDDER
+# Translates auctions/AUCTION/bid/request.md into a checked bid with ase (flow ase/bid.flow.json),
+# shows it in plain language and signs its hash when the bidder types CONFIRM.
+# Needs: ase (ASE=path to its bin/ase, default "ase" in PATH), python3, ANTHROPIC_API_KEY of the bidder.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")/.."
+
+if [ $# -ne 2 ]; then echo "usage: bin/bid AUCTION BIDDER" >&2; exit 2; fi
+auction=$1 bidder=$2
+id='^[a-z0-9][a-z0-9-]{0,39}$'
+[[ $auction =~ $id && $bidder =~ $id ]] || { echo "bid: AUCTION and BIDDER must match $id" >&2; exit 2; }
+dir="auctions/$auction"
+for f in "$dir/auction.json" "$dir/bid/request.md"; do
+  [ -f "$f" ] || { echo "bid: $f is missing" >&2; exit 2; }
+done
+ase=${ASE:-ase}
+config=${ASE_CONFIG:-ase/runner.json}
+
+"$ase" plan --flow ase/bid.flow.json "auction=$auction" "bidder=$bidder" \
+  --envelope ase/envelope.json --config "$config" --workspace . --out "$dir/bid.plan.json"
+"$ase" run --plan "$dir/bid.plan.json" --envelope ase/envelope.json --config "$config" --workspace . \
+  --record "$dir/record.log" --summary "$dir/summary.json"

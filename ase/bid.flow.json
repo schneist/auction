@@ -1,0 +1,262 @@
+{
+  "description": "Bidder side: translate a natural-language request into a checked bid, show it in plain language, and sign its hash on the bidder's CONFIRM. Runs at the bidder with the bidder's own model key.",
+  "params": {
+    "auction": "^[a-z0-9][a-z0-9-]{0,39}$",
+    "bidder": "^[a-z0-9][a-z0-9-]{0,39}$"
+  },
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "WriteFile",
+      "EditFile",
+      "Shell",
+      "Ask",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 40,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "bin/auction.py"
+        ]
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "FileExists",
+                "path": "auctions/${auction}/bid/bid.json"
+              }
+            },
+            "q": {
+              "type": "Not",
+              "p": {
+                "type": "FileExists",
+                "path": "auctions/${auction}/bid/questions.md"
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "A previous result is still in auctions/${auction}/bid/ (bid.json or questions.md). Move it away and run again.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "validate",
+          "auctions/${auction}/auction.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The auction announcement auctions/${auction}/auction.json is not valid; see the check above.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "docs/bid-language.md",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "auctions/${auction}/auction.json",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "auctions/${auction}/bid/request.md",
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Translate the bidder's request (auctions/${auction}/bid/request.md, shown above) into the bid language (docs/bid-language.md, shown above) for the auction announced in auctions/${auction}/auction.json (shown above). Write the result to auctions/${auction}/bid/bid.json with \"auction\": \"${auction}\" and \"bidder\": \"${bidder}\". Prices are the total for each bundle in minor units: multiply per-unit prices out. Use only items, quantities and prices the request states; never invent or round them. If the request is ambiguous, contradicts the announcement, or needs something the language cannot express, do not write bid.json: write auctions/${auction}/bid/questions.md instead, one numbered question per open point, each quoting the part of the request it is about. If a check reports issues, fix the file you wrote. End with Done and one sentence on what you wrote.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "WriteFile",
+            "EditFile"
+          ],
+          "pathPrefix": "auctions/${auction}/bid/",
+          "scopePrefix": ".",
+          "maxSteps": 4,
+          "maxDepth": 0,
+          "shellAllowlist": []
+        },
+        "verify": {
+          "cmd": "python3",
+          "args": [
+            "bin/auction.py",
+            "check-draft",
+            "auctions/${auction}/auction.json",
+            "auctions/${auction}/bid"
+          ],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "No acceptable translation after three attempts; see the last check above.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "FileExists",
+          "path": "auctions/${auction}/bid/questions.md"
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "The request needs answers first: see auctions/${auction}/bid/questions.md. Answer them in request.md, delete questions.md and run again.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "bin/auction.py",
+                "explain",
+                "auctions/${auction}/auction.json",
+                "auctions/${auction}/bid/bid.json",
+                "auctions/${auction}/bid/explain.md"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "Shell",
+              "cmd": "python3",
+              "args": [
+                "bin/auction.py",
+                "explain",
+                "auctions/${auction}/auction.json",
+                "auctions/${auction}/bid/bid.json"
+              ],
+              "origin": "Human"
+            },
+            {
+              "type": "Ask",
+              "question": "This is your bid as it will be submitted, word for word. Type CONFIRM to sign exactly this hash; anything else stops without a bid.",
+              "origin": "Human"
+            },
+            {
+              "type": "If",
+              "pred": {
+                "type": "LastOutputContains",
+                "text": "CONFIRM"
+              },
+              "thenT": {
+                "type": "Seq",
+                "steps": [
+                  {
+                    "type": "Shell",
+                    "cmd": "python3",
+                    "args": [
+                      "bin/auction.py",
+                      "confirm",
+                      "auctions/${auction}/auction.json",
+                      "auctions/${auction}/bid/bid.json",
+                      "auctions/${auction}/bid/confirm.txt"
+                    ],
+                    "origin": "Human"
+                  },
+                  {
+                    "type": "If",
+                    "pred": {
+                      "type": "LastExitCode",
+                      "code": 0
+                    },
+                    "thenT": {
+                      "type": "Done",
+                      "summary": "Bid confirmed. Submit auctions/${auction}/bid/bid.json and auctions/${auction}/bid/confirm.txt; nothing else leaves this machine.",
+                      "origin": "Human"
+                    },
+                    "elseT": {
+                      "type": "Abort",
+                      "reason": "Writing confirm.txt failed; see the output above.",
+                      "origin": "Human"
+                    },
+                    "origin": "Human"
+                  }
+                ],
+                "origin": "Human"
+              },
+              "elseT": {
+                "type": "Done",
+                "summary": "Not confirmed; nothing to submit. Change request.md, move bid.json away and run again.",
+                "origin": "Human"
+              },
+              "origin": "Human"
+            }
+          ],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

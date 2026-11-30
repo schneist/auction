@@ -1,0 +1,75 @@
+{
+  "model": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "programs": [
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "validate"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "explain"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "check-draft"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "confirm"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    }
+  ],
+  "explainDenials": [
+    {
+      "binary": "python3",
+      "requiredPrefixArgs": [
+        "bin/auction.py",
+        "check-confirm"
+      ]
+    },
+    {
+      "binary": "git",
+      "requiredPrefixArgs": [
+        "push"
+      ]
+    },
+    {
+      "binary": "curl",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

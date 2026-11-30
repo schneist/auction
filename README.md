@@ -6,7 +6,7 @@ The auction loops (bid collection, winner determination) run as checked, human-a
 
 Background: the auction design builds on the author's doctoral thesis at TUM ([mediaTUM 1070477](https://mediatum.ub.tum.de/1070477)).
 
-Status: **step 1 of 5**, the bid language with `validate` and `explain`. No solver yet.
+Status: **step 2 of 5**. The bid language with its checker (step 1) and the bidder side in ase (step 2): translation, plain-language check, confirmation. No solver yet.
 
 ## Try it
 
@@ -28,25 +28,31 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `validate AUCTION` | checks an auction announcement | 0 ok, 1 invalid, 2 usage |
 | `validate AUCTION BID` | checks a bid, prints its hash | same |
 | `explain AUCTION BID [OUT]` | plain-language rendering of a valid bid | same |
+| `check-draft AUCTION DIR` | a translation result is acceptable: `questions.md` alone, or a valid `bid.json` | same |
+| `confirm AUCTION BID OUT` | writes the confirmation (auction, bidder, hash) | same |
+| `check-confirm AUCTION BID CONFIRM` | the confirmation matches this bid (auctioneer side) | same |
 
 Language reference: [docs/bid-language.md](docs/bid-language.md). Tests: `python3 -m unittest discover -s tests`.
 
 ## How a bid gets in
 
-1. The bidder writes `inbox/<bidder>/request.md` in plain language.
-2. An ase agent step translates it into `bids/<bidder>/bid.json`. It may only write under that folder and only sees that bidder's files. `validate` must pass, otherwise it gets up to three tries. If the request is ambiguous, it writes `questions.md` instead of guessing.
-3. `explain` writes `explain.md` with the hash. The bidder reads it and confirms by committing the hash.
-4. A sealing flow checks the confirmed hash against the bid. A changed bid is not sealed.
+The translation runs **at the bidder**, in the bidder's own container with the bidder's own model key. Only the checked, confirmed bid leaves the bidder's machine. Details: [docs/bidding.md](docs/bidding.md).
+
+1. The bidder puts the announcement into `auctions/<auction>/auction.json` and writes `auctions/<auction>/bid/request.md` in plain language.
+2. `bin/bid <auction> <bidder>` runs the ase flow [ase/bid.flow.json](ase/bid.flow.json). The bidder approves the flow's hash once.
+3. One agent step translates the request into `bid.json`. It may only write in `auctions/<auction>/bid/` and has no shell. `check-draft` must pass, otherwise it gets up to three tries. If the request is ambiguous, it writes `questions.md` instead and the run ends there.
+4. `explain` shows the bid in plain sentences with its hash. Only if the bidder types `CONFIRM`, `confirm` writes `confirm.txt`.
+5. The bidder submits `bid.json` and `confirm.txt`. The auctioneer checks them with `check-confirm`; a bid changed after confirmation is not accepted.
 
 ## Plan
 
 1. **Bid language**, `validate`, `explain` (done).
-2. **Bid flow** in ase: translation agent step with `validate` as check, `explain`, confirmation, sealing; container with ase, Python, HiGHS.
+2. **Bid flow** in ase at the bidder: translation agent step with `check-draft` as check, `explain`, confirmation; bidder container (done, see status in docs/bidding.md).
 3. **Winner determination**: MIP on HiGHS (SCIP as alternative), independent solution check, prices; round flow with `--approve <hash> --no-ask`.
 4. **Translation measurement**: 20–30 requests with known correct bids, n = 10 runs each; count exact, asked back, and wrong-but-valid.
 5. **Pilot** on synthetic auctions and the thesis instances.
 
-Open: the thesis's own bid language and model extensions; whether translation runs at the auctioneer or on the bidder's side (confidential prices).
+Open: the thesis's full bid language (constraints, volume discounts, per-unit prices); sealed submission to the auctioneer (commit-reveal).
 
 ## License
 
