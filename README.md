@@ -6,7 +6,7 @@ The auction loops (bid collection, winner determination) run as checked, human-a
 
 Background: the auction design builds on the author's doctoral thesis at TUM ([mediaTUM 1070477](https://mediatum.ub.tum.de/1070477)).
 
-Status: **step 3 of 5**. Bid language and checker (1), the bidder side in ase: translation, plain-language check, confirmation (2), winner determination on HiGHS at the auctioneer (3).
+Status: **step 4 of 5**. Bid language and checker (1), the bidder side in ase: translation, plain-language check, confirmation (2), winner determination on HiGHS at the auctioneer (3), translation measured: 259 of 260 runs correct, 0 dangerous ([M1](measure/results/m1-2026-11-30.md)) (4).
 
 ## Try it
 
@@ -57,7 +57,7 @@ At the auctioneer, the ase flow [ase/round.flow.json](ase/round.flow.json) close
 1. **Bid language**, `validate`, `explain` (done).
 2. **Bid flow** in ase at the bidder: translation agent step with `check-draft` as check, `explain`, confirmation; bidder container (done, see status in docs/bidding.md).
 3. **Winner determination**: MIP on HiGHS, independent check of the award, pay-as-bid; round flow with `--approve <hash> --no-ask` (done).
-4. **Translation measurement**: 20–30 requests with known correct bids, n = 10 runs each; count exact, asked back, and wrong-but-valid.
+4. **Translation measurement**: 26 requests with known answers, n = 10: 179/180 exact, 80/80 asked back, 0 wrong-but-valid ([M1](measure/results/m1-2026-11-30.md)) (done).
 5. **Pilot** on synthetic auctions and the thesis instances.
 
 Open: the thesis's full bid language (constraints, volume discounts, per-unit prices); sealed submission to the auctioneer (commit-reveal).

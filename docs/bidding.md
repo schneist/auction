@@ -55,7 +55,7 @@ Checked on 2026-11-30 with agentic-step-engine `76dd071`, model claude-opus-5-5 
 - **Clear request** ([examples/lanes/inbox/acme](../examples/lanes/inbox/acme/request.md)): one model call, check passed on the first try, the bid is byte-for-byte the hand-written reference (same hash `sha256:05eb0bf8…`), `CONFIRM` → `confirm.txt`, `check-confirm` → `ok sealed`. 13 steps, 16.2k tokens.
 - **Vague request** ([examples/lanes/inbox/acme-vague](../examples/lanes/inbox/acme-vague/request.md)): no bid, [four questions](../examples/lanes/inbox/acme-vague/questions.md) instead (vague quantity, vague price, a lane the auction does not have, replace or add). 9 steps.
 
-These are two single runs, not a measurement; that is step 4 of the plan.
+Measured since: [M1](../measure/results/m1-2026-11-30.md), 26 cases × 10 runs: 179 of 180 bids exact, 80 of 80 unclear requests asked back, no wrong but valid bid.
 
 - The Docker image is not yet built and tested. ase's sandbox (bubblewrap) needs user
   namespaces inside the container; if `ase run` reports the sandbox unavailable, the
