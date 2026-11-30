@@ -1,0 +1,894 @@
+{
+ "auctions": {
+  "lanes": "examples/lanes/auction.json",
+  "parts": "measure/parts.json"
+ },
+ "cases": [
+  {
+   "id": "b01-base",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna: 950 euros per load, up to 20 loads a week.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     }
+    },
+    "rules": [],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b02-two-lanes",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna 950 euros per load and Vienna to Munich 900 euros per load, up to 15 loads a week in each direction.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 15
+     },
+     "vie-muc": {
+      "price": 90000,
+      "max": 15
+     }
+    },
+    "rules": [],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b03-total-explicit",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads. If we get at least 10 loads, all loads are 50 euros cheaper.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 10
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "muc-vie"
+       ],
+       "perUnit": 5000
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b04-incremental-explicit",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Vienna to Munich at 900 euros per load, up to 20 loads. Every load beyond the 12th costs only 840 euros.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "vie-muc": {
+      "price": 90000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "vie-muc"
+        ],
+        "atLeast": 13
+       }
+      ],
+      "then": {
+       "type": "IncrementalDiscount",
+       "items": [
+        "vie-muc"
+       ],
+       "perUnit": 6000,
+       "above": 12
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b05-markup",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Salzburg to Linz at 400 euros per load, up to 10 loads. Above 6 loads we charge 70 euros extra for each additional load.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "sbg-lnz": {
+      "price": 40000,
+      "max": 10
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "sbg-lnz"
+        ],
+        "atLeast": 7
+       }
+      ],
+      "then": {
+       "type": "Markup",
+       "items": [
+        "sbg-lnz"
+       ],
+       "perUnit": 7000,
+       "above": 6
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b06-lump-discount",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads. If you spend at least 15,000 euros with us, we refund 500 euros.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinSpend",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 1500000
+       }
+      ],
+      "then": {
+       "type": "LumpSumDiscount",
+       "amount": 50000
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b07-lump-markup",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Salzburg to Linz at 420 euros per load, up to 10 loads. If you order 8 loads or more, we add a one-off fee of 300 euros for an extra trailer.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "sbg-lnz": {
+      "price": 42000,
+      "max": 10
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "sbg-lnz"
+        ],
+        "atLeast": 8
+       }
+      ],
+      "then": {
+       "type": "LumpSumMarkup",
+       "amount": 30000
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b08-two-items-volume",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna 950 euros and Vienna to Munich 900 euros per load, each up to 20 loads. If the two lanes together reach 25 loads, we take 30 euros off every load on both lanes.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     },
+     "vie-muc": {
+      "price": 90000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "muc-vie",
+         "vie-muc"
+        ],
+        "atLeast": 25
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "muc-vie",
+        "vie-muc"
+       ],
+       "perUnit": 3000
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b09-exclusive",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads. You can have one of two discounts, not both: either 40 euros off every load once you order 10 loads or more, or a refund of 600 euros once you spend 12,000 euros or more.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "a",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 10
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "muc-vie"
+       ],
+       "perUnit": 4000
+      }
+     },
+     {
+      "id": "b",
+      "if": [
+       {
+        "type": "MinSpend",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 1200000
+       }
+      ],
+      "then": {
+       "type": "LumpSumDiscount",
+       "amount": 60000
+      }
+     }
+    ],
+    "exclusive": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b10-and-condition",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Vienna to Munich at 900 euros and Munich to Vienna at 950 euros per load, each up to 20 loads. If you book at least 10 loads Vienna to Munich and at least 5 loads Munich to Vienna, every Vienna to Munich load becomes 60 euros cheaper.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     },
+     "vie-muc": {
+      "price": 90000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "vie-muc"
+        ],
+        "atLeast": 10
+       },
+       {
+        "type": "MinQuantity",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 5
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "vie-muc"
+       ],
+       "perUnit": 6000
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b11-german-incremental",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "München–Wien 950 Euro pro Ladung, maximal 20 Ladungen. Ab der 11. Ladung kostet jede weitere Ladung nur noch 900 Euro.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 11
+       }
+      ],
+      "then": {
+       "type": "IncrementalDiscount",
+       "items": [
+        "muc-vie"
+       ],
+       "perUnit": 5000,
+       "above": 10
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b12-german-total",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Wien–München 900 € je Ladung, bis zu 20 Ladungen. Bei mindestens 15 Ladungen gilt für alle Ladungen ein Preis von 860 €.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "vie-muc": {
+      "price": 90000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "vie-muc"
+        ],
+        "atLeast": 15
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "vie-muc"
+       ],
+       "perUnit": 4000
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b13-cents",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Salzburg to Linz at 389.50 euros per load, up to 10 loads.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "sbg-lnz": {
+      "price": 38950,
+      "max": 10
+     }
+    },
+    "rules": [],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b14-k-notation",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "MUC-VIE 950/load, max 20. Spend >= 10k -> 250 EUR back.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinSpend",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 1000000
+       }
+      ],
+      "then": {
+       "type": "LumpSumDiscount",
+       "amount": 25000
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b15-total-at-18",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Vienna to Munich: 920 euros a load for up to 20 loads. At 18 loads or more, 25 euros off each of them.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "vie-muc": {
+      "price": 92000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "vie-muc"
+        ],
+        "atLeast": 18
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "vie-muc"
+       ],
+       "perUnit": 2500
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b16-markup-all-units",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Salzburg to Linz at 400 euros per load, up to 10 loads. If you order more than 8 loads, every load costs 30 euros more because we have to switch to a bigger truck.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "sbg-lnz": {
+      "price": 40000,
+      "max": 10
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "sbg-lnz"
+        ],
+        "atLeast": 9
+       }
+      ],
+      "then": {
+       "type": "Markup",
+       "items": [
+        "sbg-lnz"
+       ],
+       "perUnit": 3000,
+       "above": 0
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b17-acme",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "We are Acme Logistics. Munich to Vienna costs 950 euros per load and Vienna to Munich\n900 euros per load; we can run up to 20 loads a week in each direction. From 10 loads\na week Munich to Vienna, every one of those loads is 50 euros cheaper. If your total\nspend with us on the two Munich–Vienna lanes reaches 25,000 euros a week, we give\n1,000 euros off the total. We can also do Salzburg to Linz at 400 euros per load, up to\n10 loads, but anything above 8 loads costs 60 euros more per load because we need\na subcontractor.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     },
+     "vie-muc": {
+      "price": 90000,
+      "max": 20
+     },
+     "sbg-lnz": {
+      "price": 40000,
+      "max": 10
+     }
+    },
+    "rules": [
+     {
+      "id": "volume-mv",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 10
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "muc-vie"
+       ],
+       "perUnit": 5000
+      }
+     },
+     {
+      "id": "spend-bonus",
+      "if": [
+       {
+        "type": "MinSpend",
+        "items": [
+         "muc-vie",
+         "vie-muc"
+        ],
+        "atLeast": 2500000
+       }
+      ],
+      "then": {
+       "type": "LumpSumDiscount",
+       "amount": 100000
+      }
+     },
+     {
+      "id": "subcontractor",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "sbg-lnz"
+        ],
+        "atLeast": 9
+       }
+      ],
+      "then": {
+       "type": "Markup",
+       "items": [
+        "sbg-lnz"
+       ],
+       "perUnit": 6000,
+       "above": 8
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b18-parts-total",
+   "auction": "parts",
+   "bidder": "acme",
+   "request": "Steel brackets at 12.40 euros each, up to 40 pieces, and bolt sets at 3.10 euros, up to 30 sets. For 30 brackets or more, every bracket is 40 cents cheaper.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "bracket": {
+      "price": 1240,
+      "max": 40
+     },
+     "bolt-set": {
+      "price": 310,
+      "max": 30
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "bracket"
+        ],
+        "atLeast": 30
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "bracket"
+       ],
+       "perUnit": 40
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b19-parts-incremental",
+   "auction": "parts",
+   "bidder": "acme",
+   "request": "Bolt sets at 3.10 euros each, up to 30 sets. Every set beyond the first 20 costs 2.80 euros.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "bolt-set": {
+      "price": 310,
+      "max": 30
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "bolt-set"
+        ],
+        "atLeast": 21
+       }
+      ],
+      "then": {
+       "type": "IncrementalDiscount",
+       "items": [
+        "bolt-set"
+       ],
+       "perUnit": 30,
+       "above": 20
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b20-parts-lump",
+   "auction": "parts",
+   "bidder": "acme",
+   "request": "Brackets 12.40 euros each up to 40 pieces, bolt sets 3.10 euros each up to 30 sets. If you spend 400 euros or more on brackets and bolt sets together, we take 25 euros off the invoice.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "bracket": {
+      "price": 1240,
+      "max": 40
+     },
+     "bolt-set": {
+      "price": 310,
+      "max": 30
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinSpend",
+        "items": [
+         "bolt-set",
+         "bracket"
+        ],
+        "atLeast": 40000
+       }
+      ],
+      "then": {
+       "type": "LumpSumDiscount",
+       "amount": 2500
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "b21-percent-per-unit",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads; if you book 10 loads or more, 5 % off every load.",
+   "expect": "bid",
+   "bid": {
+    "items": {
+     "muc-vie": {
+      "price": 95000,
+      "max": 20
+     }
+    },
+    "rules": [
+     {
+      "id": "r",
+      "if": [
+       {
+        "type": "MinQuantity",
+        "items": [
+         "muc-vie"
+        ],
+        "atLeast": 10
+       }
+      ],
+      "then": {
+       "type": "TotalQuantityDiscount",
+       "items": [
+        "muc-vie"
+       ],
+       "perUnit": 4750
+      }
+     }
+    ],
+    "exclusive": []
+   }
+  },
+  {
+   "id": "q01-total-or-incremental",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads. From 10 loads, 50 euros less per load.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q02-no-capacity",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Vienna to Munich at 900 euros per load.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q03-percent-of-invoice",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads; 3 % off the whole invoice once it exceeds 10,000 euros.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q04-price-range",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna for between 900 and 950 euros per load, up to 20 loads.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q05-unknown-lane",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Graz at 800 euros per load, up to 10 loads.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q06-over-demand",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Vienna to Munich at 900 euros per load, up to 25 loads a week.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q07-currency",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 900 Swiss francs per load, up to 20 loads.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q08-fuel-clause",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads, or 900 euros if diesel prices drop.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q09-vague-discount",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Munich to Vienna at 950 euros per load, up to 20 loads, with a loyalty discount for large orders.",
+   "expect": "questions",
+   "bid": null
+  },
+  {
+   "id": "q10-no-threshold",
+   "auction": "lanes",
+   "bidder": "acme",
+   "request": "Vienna to Munich at 900 euros per load, up to 20 loads; cheaper for big volumes, 850 euros.",
+   "expect": "questions",
+   "bid": null
+  }
+ ]
+}

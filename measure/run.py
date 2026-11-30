@@ -8,7 +8,8 @@ ase/runner.json. DIR receives one folder per run (workspace, plan, summary, reco
 and results.json; nothing is written into this repository.
 
 Outcome per run:
-  exact      expected a bid, got one with the same content (order of Xor/Or branches ignored)
+  exact      expected a bid, got one with the same price function (same items and maxima,
+             same price at every quantity combination)
   wrong      expected a bid, got a valid but different one            <- the dangerous case
   asked      expected a bid, got questions.md instead                  (over-cautious)
   questions  expected questions, got questions.md                      (correct)
@@ -19,6 +20,7 @@ Outcome per run:
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import shutil
 import subprocess
@@ -30,18 +32,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from auction.canonical import canonical  # noqa: E402
+from auction.less import best_price  # noqa: E402
 from auction.model import load_json, parse_auction, parse_bid  # noqa: E402
 
 
-def normalize(expr: dict) -> dict:
-    """Same content, independent of branch order and of nesting an operator in itself."""
-    if expr["type"] == "Atomic":
-        return {"type": "Atomic", "bundle": dict(sorted(expr["bundle"].items())), "price": expr["price"]}
-    kids = []
-    for c in (normalize(c) for c in expr["bids"]):
-        kids += c["bids"] if c["type"] == expr["type"] else [c]
-    return {"type": expr["type"], "bids": sorted(kids, key=canonical)}
+def same_price_function(auction, got, expected_data: dict) -> tuple[bool, str]:
+    """Equal bids can be written differently (rule names, an equivalent threshold). Two bids are the
+    same when they offer the same items with the same maximum quantities and ask the same price at
+    every quantity combination within those maxima."""
+    exp, issues = parse_bid({"auction": auction.id, "bidder": got.bidder, **expected_data}, auction)
+    if issues:
+        raise ValueError(f"expected bid invalid: {issues}")
+    if dict(got.offers).keys() != dict(exp.offers).keys():
+        return False, f"items {sorted(dict(got.offers))} instead of {sorted(dict(exp.offers))}"
+    for i, o in exp.offers:
+        g = got.offer(i)
+        if g.max != o.max:
+            return False, f"{i}: max {g.max} instead of {o.max}"
+    items = [i for i, _ in exp.offers]
+    for qs in itertools.product(*(range(exp.offer(i).max + 1) for i in items)):
+        x = {i: q for i, q in zip(items, qs) if q}
+        a, b = best_price(got, x)[0], best_price(exp, x)[0]
+        if a != b:
+            return False, f"at {x}: {a} instead of {b}"
+    return True, ""
 
 
 def score(case: dict, auction, bid_dir: Path) -> tuple[str, str]:
@@ -60,14 +74,15 @@ def score(case: dict, auction, bid_dir: Path) -> tuple[str, str]:
         if has_q:
             return "questions", ""
         if bid is not None:
-            return "bid", json.dumps(data["bid"], separators=(",", ":"))
+            return "bid", json.dumps(data, separators=(",", ":"))[:600]
         return "failed", "no result"
     if bid is not None:
-        same = (data["bidder"] == case["bidder"] and data["auction"] == auction.id
-                and normalize(data["bid"]) == normalize(case["bid"]))
-        return ("exact", "") if same else ("wrong", json.dumps(data["bid"], separators=(",", ":")))
+        if data["bidder"] != case["bidder"] or data["auction"] != auction.id:
+            return "wrong", "auction or bidder"
+        same, why = same_price_function(auction, bid, case["bid"])
+        return ("exact", "") if same else ("wrong", why + " | " + json.dumps(data, separators=(",", ":"))[:500])
     if has_q:
-        return "asked", questions.read_text(encoding="utf-8")[:400]
+        return "asked", questions.read_text(encoding="utf-8")[:600]
     return "failed", "no result"
 
 

@@ -1,0 +1,11 @@
+{
+  "id": "parts-2027",
+  "title": "Brackets and bolt sets 2027 (synthetic example)",
+  "currency": "EUR",
+  "minorUnits": 2,
+  "items": [
+    { "id": "bracket", "name": "Steel bracket", "unit": "pieces", "quantity": 40 },
+    { "id": "bolt-set", "name": "Bolt set", "unit": "sets", "quantity": 30 }
+  ],
+  "rules": { "maxRules": 8, "maxConditions": 3 }
+}
