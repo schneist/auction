@@ -93,3 +93,21 @@ def best_price(bid: Bid, x: Quantities) -> tuple[int, set[str]]:
                 best = key
     # the empty choice is always consistent: markups follow from x, no discount is fired
     return best[0], markups | set(best[2])
+
+
+def lowest_possible_price(bid: Bid, x: Quantities) -> int:
+    """A lower bound of p(x): every discount whose conditions can hold at x applied at once
+    (exclusions ignored), plus the markups that must apply (they depend on quantities only).
+    A spend condition can hold only if the spend without any discount reaches it."""
+    markups = forced_markups(bid, x)
+
+    def can_hold(r: Rule) -> bool:
+        for c in r.conditions:
+            if c.kind == "MinQuantity" and sum(x.get(i, 0) for i in c.items) < c.at_least:
+                return False
+            if c.kind == "MinSpend" and spend(bid, c.items, x, markups) < c.at_least:
+                return False
+        return True
+
+    return base(bid, x) + sum(effect_amount(r.effect, x) for r in bid.rules
+                              if (r.effect.is_discount and can_hold(r)) or r.id in markups)

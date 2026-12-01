@@ -198,8 +198,11 @@ def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int]]:
     return x, c
 
 
-def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str) -> dict:
+def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None) -> dict:
+    """time_limit (seconds): stop early and return the best solution found, status \"time-limit\"."""
     h, highspy = _highs()
+    if time_limit is not None:
+        h.setOptionValue("time_limit", float(time_limit))
     for name, value in (("output_flag", False), ("threads", SOLVER_THREADS), ("random_seed", SOLVER_SEED),
                         ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
         h.setOptionValue(name, value)
@@ -226,7 +229,8 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str) -> d
     if status == highspy.HighsModelStatus.kInfeasible:
         result["status"] = "infeasible"
         return result
-    if status != highspy.HighsModelStatus.kOptimal:
+    timed_out = status == highspy.HighsModelStatus.kTimeLimit and h.getInfo().primal_solution_status == 2
+    if status != highspy.HighsModelStatus.kOptimal and not timed_out:
         result["status"] = "failed: " + h.modelStatusToString(status)
         return result
 
@@ -239,7 +243,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str) -> d
         fired = sorted(rid for rid, k in cs[entry.bidder].items() if round(v[k]) == 1)
         winners.append({"bidder": entry.bidder, "hash": entry.hash, "quantities": q, "rules": fired,
                         "payment": payment(bid, q, set(fired))})
-    result["status"] = "optimal"
+    result["status"] = "time-limit" if timed_out else "optimal"
     result["winners"] = sorted(winners, key=lambda w: w["bidder"])
     result["total"] = sum(w["payment"] for w in winners)
     return result

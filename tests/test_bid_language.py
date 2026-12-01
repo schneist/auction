@@ -117,9 +117,18 @@ class BidTest(unittest.TestCase):
         d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "TotalQuantityDiscount", "items": ["muc-vie"], "perUnit": 90000}))
         self.assertIn("DiscountTooHigh", self.check(d))
 
-    def test_lump_sum_needs_covering_spend(self):
-        d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "LumpSumDiscount", "amount": 100}))
-        self.assertIn("DiscountTooHigh", self.check(d))
+    def test_lump_sum_may_not_exceed_the_price(self):
+        self.assertEqual(self.check(with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "LumpSumDiscount", "amount": 100}))), [])
+        d = with_rule(rule("x", [MQ(["muc-vie"], 1)], {"type": "LumpSumDiscount", "amount": 96000}))
+        self.assertIn("DiscountTooHigh", self.check(d))  # one load costs 950.00, the discount is 960.00
+
+    def test_markup_before_a_discount_counts(self):
+        # up then down: +300 above 5, -500 above 10 on a base of 400 stays positive everywhere
+        d = copy.deepcopy(BID_DATA)
+        d["items"]["sbg-lnz"]["price"] = 400
+        d["rules"] = [rule("up", [MQ(["sbg-lnz"], 6)], {"type": "Markup", "items": ["sbg-lnz"], "perUnit": 300, "above": 5}),
+                      rule("down", [MQ(["sbg-lnz"], 9)], {"type": "IncrementalDiscount", "items": ["sbg-lnz"], "perUnit": 500, "above": 8})]
+        self.assertEqual(self.check(d), [])
 
     def test_too_many_rules_and_conditions(self):
         a = copy.deepcopy(AUCTION_DATA)

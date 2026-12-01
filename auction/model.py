@@ -412,8 +412,31 @@ def _effect(data: object, path: str, offers: dict, issues: list[Issue]) -> Effec
     return Effect(kind, items, per_unit, above, 0)
 
 
+EXACT_CHECK_LIMIT = 200_000  # quantity combinations evaluated exactly; above, the conservative rule applies
+
+
 def _check_amounts(offers, rules: list[Rule], issues: list[Issue]) -> None:
-    """Discounts may not make a unit or the whole bid cost nothing or less."""
+    """A bid may never ask nothing or less. Exact where the quantity combinations are few enough:
+    at every combination, even with every discount applied whose conditions can hold there
+    (exclusions ignored) and the markups that must apply, the price stays positive. Otherwise conservative:
+    per-unit discounts on an item stay below its base price, lump-sum discounts are covered by a
+    MinSpend condition."""
+    from itertools import product
+    from math import prod
+
+    from .less import lowest_possible_price  # local import: less imports this module
+
+    sizes = [o.max + 1 for _, o in offers]
+    if prod(sizes) <= EXACT_CHECK_LIMIT:
+        items = [i for i, _ in offers]
+        probe = Bid("", "", tuple(offers), tuple(rules), ())
+        for qs in product(*(range(n) for n in sizes)):
+            x = {i: q for i, q in zip(items, qs) if q}
+            if x and lowest_possible_price(probe, x) <= 0:
+                issues.append(Issue("DiscountTooHigh", "$.rules",
+                                    f"with every discount applied the bid asks {lowest_possible_price(probe, x)} at {x}"))
+                return
+        return
     prices = dict(offers)
     for i, r in enumerate(rules):
         e = r.effect
