@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier bid</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1 data-t="title">Your bid</h1>
+  <div class="lang"><button type="button" id="lang-en">EN</button><button type="button" id="lang-de">DE</button></div>
+</header>
+<main>
+  <p class="lead" data-t="lead">Write your offer in your own words. A language model running on this machine with your key turns it into a bid; a program checks it; you read it back and sign exactly that bid. Nothing leaves this machine until you export it.</p>
+  <div id="error" class="error" hidden></div>
+
+  <section id="s-auction">
+    <h2><span class="n">1</span><span data-t="s1">Auction</span></h2>
+    <div class="row">
+      <select id="auction-select"></select>
+      <details>
+        <summary data-t="addAuction">Add an announcement</summary>
+        <textarea id="announcement" rows="8" spellcheck="false" data-tp="announcementPh"></textarea>
+        <button type="button" id="create-auction" data-t="add">Add</button>
+      </details>
+    </div>
+    <table id="items"><thead><tr><th data-t="item">Item</th><th data-t="demand">Demand</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="s-request">
+    <h2><span class="n">2</span><span data-t="s2">Your offer in your own words</span></h2>
+    <label><span data-t="bidderId">Your bidder id</span> <input id="bidder" pattern="[a-z0-9][a-z0-9-]{0,39}" placeholder="acme"></label>
+    <textarea id="request" rows="8" data-tp="requestPh"></textarea>
+    <button type="button" id="save-request" data-t="save">Save</button>
+  </section>
+
+  <section id="s-translate">
+    <h2><span class="n">3</span><span data-t="s3">Translate</span></h2>
+    <p data-t="planHelp">The translation runs as a checked procedure. Read what it may do, then approve it once.</p>
+    <button type="button" id="show-plan" data-t="showPlan">Show the procedure</button>
+    <div id="plan" hidden>
+      <pre id="plan-text"></pre>
+      <label class="check"><input type="checkbox" id="approve"> <span data-t="approve">I approve this procedure, hash</span> <code id="plan-hash"></code></label>
+      <button type="button" id="translate" data-t="translate" disabled>Translate my offer</button>
+    </div>
+    <p id="running" class="running" hidden data-t="running">Translating … this takes a few seconds.</p>
+  </section>
+
+  <section id="s-result" hidden>
+    <h2><span class="n">4</span><span data-t="s4">Check</span></h2>
+    <div id="questions" hidden>
+      <p class="warn" data-t="questionsHelp">The translation needs answers first. Answer them in your offer (step 2) and translate again.</p>
+      <pre id="questions-text"></pre>
+    </div>
+    <div id="invalid" hidden><pre id="invalid-text"></pre></div>
+    <div id="bid" hidden>
+      <h3 data-t="prices">Base prices</h3>
+      <table id="offers"><thead><tr><th data-t="item">Item</th><th data-t="unitPrice">Price per unit</th><th data-t="max">At most</th></tr></thead><tbody></tbody></table>
+      <h3 data-t="rules">Rules</h3>
+      <ul id="rules"></ul>
+      <h3 data-t="chart">What you receive, by quantity</h3>
+      <div id="charts"></div>
+      <h3 data-t="examples">Examples</h3>
+      <table id="examples"><thead><tr><th data-t="quantities">Quantities</th><th data-t="receive">You receive</th><th data-t="applied">Rules applied</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="s-confirm" hidden>
+    <h2><span class="n">5</span><span data-t="s5">Sign and export</span></h2>
+    <div id="to-confirm">
+      <p><span data-t="hashIs">Hash of this bid:</span> <code id="bid-hash"></code></p>
+      <label><span data-t="typeHash">To sign exactly this bid, type the first 8 characters after sha256:</span> <input id="hash-prefix" maxlength="8" autocomplete="off" spellcheck="false"></label>
+      <button type="button" id="confirm" data-t="sign" disabled>Sign this bid</button>
+    </div>
+    <div id="confirmed" hidden>
+      <p class="ok"><span data-t="signed">Signed:</span> <code id="confirmed-hash"></code></p>
+      <a id="export" class="button" data-t="export">Download bid.json and confirm.txt</a>
+    </div>
+    <button type="button" id="restart" class="secondary" data-t="restart">Start a new bid for this auction</button>
+  </section>
+</main>
+</body>
+</html>

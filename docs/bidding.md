@@ -17,6 +17,22 @@ Without Docker: a checkout of agentic-step-engine, `ASE=<path>/bin/ase bin/bid l
 
 `auctions/` is in `.gitignore`: requests and bids are never committed to this repository.
 
+## With the GUI
+
+```
+python3 gui/server.py            # then open http://127.0.0.1:8765/
+```
+
+Five steps on one page, in English or German: (1) add the announcement, (2) write the offer
+in your own words, (3) read the translation procedure and approve its hash once, then
+translate, (4) check the bid: base prices, rules in sentences, a price chart per item (total
+and per unit) and example quantities, or the questions the translation needs answered,
+(5) sign by typing the first 8 characters of the bid's hash, and download `bid.json` and
+`confirm.txt`. The server listens on 127.0.0.1 only, refuses other Host headers and cross-site
+requests, and computes no price itself: everything comes from `bin/auction.py`'s package and
+from ase. Signing is not part of the ase flow; the server checks that the hash you signed is
+the hash of the file at that moment.
+
 ## What the flow does
 
 [ase/bid.flow.json](../ase/bid.flow.json), parameters `auction` and `bidder`. ase shows the
@@ -31,8 +47,6 @@ whole flow before anything runs; the bidder approves its hash.
 |   | check `check-draft`, up to 3 tries | invalid bid → the agent gets the errors and fixes its file |
 | 5 | `questions.md` written → end | the bidder answers in `request.md` and runs again |
 | 6 | `explain` → `explain.md` and on screen | the bid in plain sentences, with hash and upper bound |
-| 7 | ask: type `CONFIRM` | anything else ends without a bid |
-| 8 | `confirm` → `confirm.txt` | auction, bidder, hash |
 
 Submit `bid.json` and `confirm.txt`. The auctioneer runs
 `python3 bin/auction.py check-confirm auction.json bid.json confirm.txt`.
@@ -63,6 +77,5 @@ Measured in [M2](../measure/results/m2-2026-12-01.md), 31 cases × 10 runs: 209 
   the first line of every run.
 - ase refuses a record log inside the workspace; `bin/bid` writes it to `$ASE_RECORDS`
   (default `~/.ase-records`). In Docker, mount a folder there to keep it.
-- `CONFIRM` is checked as "the answer contains CONFIRM".
 - Submission is in the clear; sealed submission (commit-reveal) comes with the
   auctioneer side.

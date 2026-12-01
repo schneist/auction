@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Bidder side: bin/bid AUCTION BIDDER
 # Translates auctions/AUCTION/bid/request.md into a checked bid with ase (flow ase/bid.flow.json),
-# shows it in plain language and signs its hash when the bidder types CONFIRM.
+# shows it in plain language and signs its hash only when the bidder types the first 8 characters of
+# that hash exactly. The GUI (python3 gui/server.py) does the same with a button.
 # Needs: ase (ASE=path to its bin/ase, default "ase" in PATH), python3, ANTHROPIC_API_KEY of the bidder.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
@@ -24,3 +25,23 @@ mkdir -p "$records"
   --envelope ase/envelope.json --config "$config" --workspace . --out "$dir/bid.plan.json"
 "$ase" run --plan "$dir/bid.plan.json" --envelope ase/envelope.json --config "$config" --workspace . \
   --record "$records/$auction-$bidder-$(date -u +%Y%m%dT%H%M%SZ).log" --summary "$dir/summary.json"
+
+bid="$dir/bid/bid.json"
+if [ -f "$dir/bid/questions.md" ]; then
+  echo; cat "$dir/bid/questions.md"; echo
+  echo "bid: answer the questions in $dir/bid/request.md, move questions.md away and run again."
+  exit 0
+fi
+[ -f "$bid" ] || { echo "bid: no bid.json was written" >&2; exit 1; }
+echo; cat "$dir/bid/explain.md"
+hash=$(python3 bin/auction.py validate "$dir/auction.json" "$bid" | awk '/^ok sha256:/{print $2}')
+[ -n "$hash" ] || { echo "bid: bid.json does not validate" >&2; exit 1; }
+short=${hash#sha256:}; short=${short:0:8}
+printf 'To sign exactly this bid, type the first 8 characters of its hash (%s…): ' "${hash:0:15}"
+IFS= read -r answer || answer=""
+if [ "$answer" = "$short" ]; then
+  python3 bin/auction.py confirm "$dir/auction.json" "$bid" "$dir/bid/confirm.txt"
+  echo "bid: confirmed. Submit $bid and $dir/bid/confirm.txt; nothing else leaves this machine."
+else
+  echo "bid: not confirmed; nothing to submit."
+fi

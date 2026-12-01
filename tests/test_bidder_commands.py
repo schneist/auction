@@ -137,11 +137,11 @@ class FlowFileTest(unittest.TestCase):
         self.assertNotIn("Shell", env["allowedOps"])
         self.assertEqual(holes[0]["verify"]["args"][:2], ["bin/auction.py", "check-draft"])
 
-    def test_confirm_only_after_ask(self):
-        steps = [t for t in self.walk(self.flow["term"])]
-        order = [("ask" if t["type"] == "Ask" else "confirm") for t in steps
-                 if t["type"] == "Ask" or (t["type"] == "Shell" and t["args"][1:2] == ["confirm"])]
-        self.assertEqual(order, ["ask", "confirm"])
+    def test_flow_never_confirms(self):
+        """Signing is a human action outside the flow (GUI button or bin/bid), never a step of it."""
+        steps = list(self.walk(self.flow["term"]))
+        self.assertFalse([t for t in steps if t["type"] == "Shell" and t["args"][1:2] == ["confirm"]])
+        self.assertFalse([t for t in steps if t["type"] == "Ask"])
 
     def test_programs_cover_every_shell_call(self):
         cfg = json.loads((ROOT / "ase" / "runner.json").read_text())

@@ -1,5 +1,5 @@
 {
-  "description": "Bidder side: translate a natural-language request into a checked LESS bid, show it in plain language, and sign its hash on the bidder's CONFIRM. Runs at the bidder with the bidder's own model key.",
+  "description": "Bidder side: translate a natural-language request into a checked LESS bid and show it in plain language. Confirmation is not part of the flow: the supplier confirms the exact hash afterwards (GUI or bin/bid). Runs at the bidder with the bidder's own model key.",
   "params": {
     "auction": "^[a-z0-9][a-z0-9-]{0,39}$",
     "bidder": "^[a-z0-9][a-z0-9-]{0,39}$"
@@ -202,60 +202,9 @@
         "origin": "Human"
       },
       {
-        "type": "Ask",
-        "question": "This is your bid as it will be submitted, word for word. Type CONFIRM to sign exactly this hash; anything else stops without a bid.",
-        "origin": "Human"
-      },
-      {
-        "type": "If",
+        "type": "Done",
         "origin": "Human",
-        "pred": {
-          "type": "Not",
-          "p": {
-            "type": "LastOutputContains",
-            "text": "CONFIRM"
-          }
-        },
-        "thenT": {
-          "type": "Done",
-          "summary": "Not confirmed; nothing to submit. Change request.md, move bid.json away and run again.",
-          "origin": "Human"
-        },
-        "elseT": {
-          "type": "Seq",
-          "steps": [],
-          "origin": "Human"
-        }
-      },
-      {
-        "type": "Shell",
-        "cmd": "python3",
-        "args": [
-          "bin/auction.py",
-          "confirm",
-          "auctions/${auction}/auction.json",
-          "auctions/${auction}/bid/bid.json",
-          "auctions/${auction}/bid/confirm.txt"
-        ],
-        "origin": "Human"
-      },
-      {
-        "type": "If",
-        "pred": {
-          "type": "LastExitCode",
-          "code": 0
-        },
-        "thenT": {
-          "type": "Done",
-          "summary": "Bid confirmed. Submit auctions/${auction}/bid/bid.json and auctions/${auction}/bid/confirm.txt; nothing else leaves this machine.",
-          "origin": "Human"
-        },
-        "elseT": {
-          "type": "Abort",
-          "reason": "Writing confirm.txt failed; see the output above.",
-          "origin": "Human"
-        },
-        "origin": "Human"
+        "summary": "Translated. Read auctions/${auction}/bid/explain.md; to sign it, confirm its exact hash (GUI, or bin/bid). Nothing has been confirmed yet."
       }
     ],
     "origin": "Human"

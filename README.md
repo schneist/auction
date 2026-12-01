@@ -45,8 +45,12 @@ The translation runs **at the bidder**, in the bidder's own container with the b
 1. The bidder puts the announcement into `auctions/<auction>/auction.json` and writes `auctions/<auction>/bid/request.md` in plain language.
 2. `bin/bid <auction> <bidder>` runs the ase flow [ase/bid.flow.json](ase/bid.flow.json). The bidder approves the flow's hash once.
 3. One agent step translates the request into `bid.json`. It may only write in `auctions/<auction>/bid/` and has no shell. `check-draft` must pass, otherwise it gets up to three tries. If the request is ambiguous, it writes `questions.md` instead and the run ends there.
-4. `explain` shows the bid in plain sentences with its hash. Only if the bidder types `CONFIRM`, `confirm` writes `confirm.txt`.
+4. `explain` shows the bid in plain sentences with its hash. The flow ends there; the supplier signs by typing the first 8 characters of that hash (GUI or `bin/bid`), and only then `confirm` writes `confirm.txt`.
 5. The bidder submits `bid.json` and `confirm.txt`. The auctioneer checks them with `check-confirm`; a bid changed after confirmation is not accepted.
+
+## Supplier GUI
+
+`python3 gui/server.py`, then http://127.0.0.1:8765/: offer in your own words → translation → check with price chart → sign → export. Local only, German and English. Details in [docs/bidding.md](docs/bidding.md).
 
 ## How the winners are found
 
