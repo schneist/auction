@@ -179,7 +179,7 @@ def _string(obj: dict, key: str, path: str, issues: list[Issue], pattern: re.Pat
     if not isinstance(v, str):
         issues.append(Issue("WrongType", p, "expected a string"))
         return None
-    if pattern is not None and not pattern.match(v):
+    if pattern is not None and not pattern.fullmatch(v):  # match() would let "$" accept a trailing newline
         issues.append(Issue("InvalidValue", p, f"{v!r} does not match {pattern.pattern}"))
         return None
     if pattern is None and not v.strip():

@@ -1,9 +1,11 @@
 # Container with ase + this repository, for bidders (bin/bid, default) and auctioneers
 # (entrypoint override: ase plan/run with ase/round.flow.json).
-# Supplier GUI: docker run --rm -e ANTHROPIC_API_KEY -v "$PWD/auctions:/work/auctions" -p 127.0.0.1:8765:8765 \
-#   --entrypoint python3 auction-bidder gui/server.py --bind 0.0.0.0 The bidder's own files stay in a mounted folder:
+# The bidder's own files stay in a mounted folder:
 #   docker build -t auction-bidder .
 #   docker run --rm -it -e ANTHROPIC_API_KEY -v "$PWD/auctions:/work/auctions" auction-bidder lanes-2027-q1 acme
+# Supplier GUI (then open http://127.0.0.1:8765/; any host port works):
+#   docker run --rm -e ANTHROPIC_API_KEY -v "$PWD/auctions:/work/auctions" -p 127.0.0.1:8765:8765 \
+#     --entrypoint python3 auction-bidder gui/server.py --bind 0.0.0.0
 FROM eclipse-temurin:21-jdk
 
 ARG SBT_VERSION=1.10.7

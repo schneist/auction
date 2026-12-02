@@ -16,10 +16,18 @@ function copy(src, dst) {
 (async () => {
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), "gui-e2e-"));
   for (const d of ["auction", "bin", "docs", "ase"]) copy(path.join(ROOT, d), path.join(ws, d));
+  // Windows starts no script by its shebang: wrap the stand-in for ase
+  const fake = path.join(ROOT, "tests/fake_ase.py");
+  let ase = fake;
+  if (process.platform === "win32") {
+    ase = path.join(ws, "fake_ase.cmd");
+    fs.writeFileSync(ase, `@python "${fake}" %*
+`);
+  }
   const port = 18000 + Math.floor(Math.random() * 1000);
-  const env = { ...process.env, ASE: path.join(ROOT, "tests/fake_ase.py"), ASE_RECORDS: path.join(ws, "records"),
+  const env = { ...process.env, ASE: ase, ASE_RECORDS: path.join(ws, "records"),
                 FAKE_ASE_MODE: "bid", FAKE_ASE_BID: path.join(ROOT, "examples/lanes/bids/acme/bid.json") };
-  const srv = spawn("python3", [path.join(ROOT, "gui/server.py"), "--port", String(port), "--workspace", ws], { env, stdio: "pipe" });
+  const srv = spawn(process.platform === "win32" ? "python" : "python3", [path.join(ROOT, "gui/server.py"), "--port", String(port), "--workspace", ws], { env, stdio: "pipe" });
   await new Promise((res) => srv.stdout.on("data", (d) => { if (String(d).includes("Supplier GUI")) res(); }));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: shots ? 2 : 1 });
@@ -39,7 +47,7 @@ function copy(src, dst) {
     await page.fill("#bidder", "acme");
     await page.fill("#request", fs.readFileSync(path.join(ROOT, "examples/lanes/inbox/acme/request.md"), "utf8"));
     await page.click("#save-request");
-    await page.waitForFunction(() => !document.querySelector("#show-plan").disabled);
+    await page.waitForSelector("#show-plan:not([disabled])");  // no waitForFunction: the CSP forbids eval
     await page.click("#show-plan");
     await page.waitForSelector("#plan:not([hidden])");
     await step("procedure shown with hash", /^[0-9a-f]{64}$/.test(await page.textContent("#plan-hash")));
@@ -48,6 +56,10 @@ function copy(src, dst) {
     await page.click("#translate");
     await page.waitForSelector("#bid:not([hidden])", { timeout: 20000 });
     await step("three rules shown", (await page.locator("#rules li").count()) === 3);
+    const rules = await page.textContent("#rules");
+    await step("rules in German, German amounts", rules.includes("Nachlass auf JEDE Einheit") && rules.includes("1.000,00 EUR")
+      && !rules.includes(" off "));
+    await step("chart note for several items", (await page.locator("#charts p.note").count()) === 1);
     await step("one chart per item", (await page.locator("#charts svg").count()) === 3);
     await step("examples shown", (await page.locator("#examples tbody tr").count()) > 5);
     if (shots) await page.screenshot({ path: path.join(shots, "g1-check.png"), fullPage: true });

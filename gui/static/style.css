@@ -33,12 +33,14 @@ button.secondary { background: transparent; color: var(--accent); border: 1px so
 table { border-collapse: collapse; width: 100%; margin: 8px 0; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 td.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (min-width: 601px) { td.num { white-space: nowrap; } }
 pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-size: 13px; max-height: 420px; overflow: auto; }
 code { font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; }
 .error { border: 1px solid var(--err); color: var(--err); padding: 10px; border-radius: 6px; }
 .warn { color: var(--warn); }
 .ok { color: var(--ok); }
 .running { color: var(--muted); }
+.note { color: var(--muted); font-size: 13px; margin: 4px 0; }
 #rules li { margin: 4px 0; }
 #rules .markup { color: var(--warn); }
 .chart { margin: 8px 0 16px; }

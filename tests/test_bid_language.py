@@ -81,6 +81,15 @@ class BidTest(unittest.TestCase):
         b = bid()
         self.assertEqual([r.id for r in b.rules], ["volume-mv", "spend-bonus", "subcontractor"])
 
+    def test_id_with_trailing_newline(self):
+        """'$' in the id pattern also matches before a final newline; such an id would break confirm.txt."""
+        d = copy.deepcopy(BID_DATA)
+        d["bidder"] = "acme\n"
+        self.assertEqual(self.check(d), ["InvalidValue"])
+        a = copy.deepcopy(AUCTION_DATA)
+        a["id"], a["currency"] = "lanes\n", "EUR\n"
+        self.assertEqual(codes(parse_auction(a)[1]), ["InvalidValue", "InvalidValue"])
+
     def test_unknown_item(self):
         d = copy.deepcopy(BID_DATA)
         d["items"]["muc-ber"] = {"price": 1, "max": 1}

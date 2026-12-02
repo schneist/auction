@@ -18,6 +18,10 @@ const T = {
     announcementPh: "Paste the auction.json you received from the buyer", requestPh: "e.g. Munich to Vienna 950 euros per load, up to 20 loads a week. From 10 loads, every load is 50 euros cheaper.",
     noAuction: "No auction yet: add the announcement you received.", confirmRestart: "Move the current result into the history and start again?",
     invalid: "The translation left an invalid bid:",
+    staleHelp: "This bid cannot be signed:",
+    chartNote: "Each chart prices this item alone. Rules that depend on other items, or on spend across several items, do not show in the charts; the examples below include them.",
+    sampled: (n) => `Computed at ${n} quantities, every threshold included.`,
+    chartLabel: (name) => `${name}: price by quantity`,
   },
   de: {
     title: "Ihr Gebot", s1: "Ausschreibung", s2: "Ihr Angebot in eigenen Worten", s3: "Übersetzen", s4: "Prüfen", s5: "Unterschreiben und exportieren",
@@ -35,6 +39,10 @@ const T = {
     announcementPh: "auction.json einfügen, die Sie vom Einkauf erhalten haben", requestPh: "z. B. München–Wien 950 Euro je Ladung, bis zu 20 Ladungen pro Woche. Ab 10 Ladungen ist jede Ladung 50 Euro günstiger.",
     noAuction: "Noch keine Ausschreibung: Fügen Sie die erhaltene Ausschreibung hinzu.", confirmRestart: "Aktuelles Ergebnis in die Historie verschieben und neu beginnen?",
     invalid: "Die Übersetzung hat ein ungültiges Gebot hinterlassen:",
+    staleHelp: "Dieses Gebot kann nicht unterschrieben werden:",
+    chartNote: "Jedes Diagramm zeigt den Preis, wenn nur diese Position vergeben wird. Regeln, die von anderen Positionen oder vom Umsatz über mehrere Positionen abhängen, fehlen in den Diagrammen; die Beispiele unten berücksichtigen sie.",
+    sampled: (n) => `An ${n} Mengen berechnet, jede Schwelle eingeschlossen.`,
+    chartLabel: (name) => `${name}: Preis nach Menge`,
   },
 };
 
@@ -42,6 +50,7 @@ let lang = "en";
 try { lang = localStorage.getItem("lang") || (navigator.language.startsWith("de") ? "de" : "en"); } catch (e) { /* storage unavailable */ }
 let current = null;      // state of the selected auction
 let planHash = null;     // hash shown for the procedure
+let polling = null;      // id of the job this page is waiting for
 
 const $ = (id) => document.getElementById(id);
 const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
@@ -80,11 +89,55 @@ function el(tag, text, cls) {
   return e;
 }
 
+// Amounts are integers in minor units, sent as strings of digits (a JSON number above 2**53 loses
+// digits) and computed with BigInt; only their notation follows the language
+// (in German "1,000.00" would read as one euro).
 function money(cents, a) {
-  const neg = cents < 0, v = Math.abs(cents), d = 10 ** a.minorUnits;
-  const units = Math.floor(v / d).toLocaleString("en-US");
-  const minor = a.minorUnits ? "." + String(v % d).padStart(a.minorUnits, "0") : "";
+  const [group, dec] = lang === "de" ? [".", ","] : [",", "."];
+  const c = BigInt(typeof cents === "number" ? Math.round(cents) : cents);
+  const neg = c < 0n, v = neg ? -c : c, d = 10n ** BigInt(a.minorUnits);
+  const units = String(v / d).replace(/\B(?=(\d{3})+(?!\d))/g, group);
+  const minor = a.minorUnits ? dec + String(v % d).padStart(a.minorUnits, "0") : "";
   return `${neg ? "-" : ""}${units}${minor} ${a.currency}`;
+}
+
+// ---- rules in German, from the same data explain's English sentences come from
+const itemsText = (items) => items.map((i) => `${i.name} [${i.id}]`).join(" + ");
+function unitText(items) {
+  const u = new Set(items.map((i) => i.unit));
+  return u.size === 1 ? [...u][0] : "Einheiten";
+}
+// "Auftragswert": what the buyer pays for these items in this award, base prices with the
+// per-unit discounts and markups on them (explain: "spend on").
+function conditionDe(c, a) {
+  if (c.kind === "MinQuantity") return `mindestens ${c.atLeast} ${unitText(c.items)} von ${itemsText(c.items)}`;
+  if (c.kind === "MinSpend") return `Auftragswert für ${itemsText(c.items)} mindestens ${money(c.atLeast, a)}`;
+  return null;
+}
+function effectDe(e, a) {
+  switch (e.kind) {
+    case "TotalQuantityDiscount":
+      return `${money(e.perUnit, a)} Nachlass auf JEDE Einheit von ${itemsText(e.items)} (Mengenrabatt auf alle Einheiten)`;
+    case "IncrementalDiscount":
+      return `${money(e.perUnit, a)} Nachlass auf jede Einheit von ${itemsText(e.items)} ÜBER ${e.above} (Staffelrabatt nur auf die Einheiten darüber)`;
+    case "Markup": {
+      const where = e.above === 0 ? "jede Einheit" : `jede Einheit über ${e.above}`;
+      return `${money(e.perUnit, a)} MEHR für ${where} von ${itemsText(e.items)} (Aufschlag, gilt immer, wenn die Bedingung erfüllt ist)`;
+    }
+    case "LumpSumDiscount":
+      return `${money(e.amount, a)} Nachlass auf die Gesamtsumme (Pauschalrabatt)`;
+    case "LumpSumMarkup":
+      return `${money(e.amount, a)} zusätzlich auf die Gesamtsumme (Pauschalaufschlag, gilt immer, wenn die Bedingung erfüllt ist)`;
+    default:
+      return null;
+  }
+}
+function ruleText(r, a) {
+  const en = `if ${r.if.join(" and ")}: ${r.then}`;  // explain's sentences, word for word
+  if (lang !== "de") return en;
+  const conds = r.conditions.map((c) => conditionDe(c, a)), eff = effectDe(r.effect, a);
+  // a kind this page does not know is shown in explain's English rather than guessed
+  return conds.includes(null) || eff === null ? en : `wenn ${conds.join(" und ")}: ${eff}`;
 }
 
 async function loadAuctions(select) {
@@ -130,21 +183,26 @@ function render(s) {
   }
   if (document.activeElement !== $("request")) $("request").value = s.request || "";
   if (document.activeElement !== $("bidder") && s.bidder) $("bidder").value = s.bidder;
-  const locked = s.status === "confirmed";
+  const running = s.status === "running";
+  const locked = s.status === "confirmed" || running;
   $("request").disabled = locked;
   $("save-request").disabled = locked;
   $("show-plan").disabled = locked || !s.request;
+  $("running").hidden = !running;
+  if (running) $("translate").disabled = true;
 
-  const hasResult = ["questions", "bid", "confirmed", "invalid"].includes(s.status);
+  const hasResult = ["questions", "bid", "confirmed", "invalid", "stale"].includes(s.status);
   $("s-result").hidden = !hasResult;
   $("questions").hidden = s.status !== "questions";
   $("invalid").hidden = s.status !== "invalid";
+  $("stale").hidden = s.status !== "stale";
+  if (s.status === "stale") $("stale-text").textContent = s.stale;
   $("bid").hidden = !s.bid;
   if (s.status === "questions") $("questions-text").textContent = s.questions;
   if (s.status === "invalid") $("invalid-text").textContent = t("invalid") + "\n" + s.invalid.join("\n");
   if (s.bid) renderBid(s.bid, a);
 
-  $("s-confirm").hidden = !(s.status === "bid" || s.status === "confirmed" || hasResult);
+  $("s-confirm").hidden = !hasResult;
   $("to-confirm").hidden = s.status !== "bid";
   $("confirmed").hidden = s.status !== "confirmed";
   if (s.bid) $("bid-hash").textContent = s.bid.hash;
@@ -154,15 +212,17 @@ function render(s) {
     $("export").href = `/api/auction/${encodeURIComponent(a.id)}/export`;
   }
   checkPrefix();
+  if (running && s.job && polling !== s.job) guard(() => follow(s.job));  // e.g. after a reload
 }
 
 function renderBid(b, a) {
+  const itemName = Object.fromEntries(a.items.map((i) => [i.id, i]));
   const tb = $("offers").querySelector("tbody");
   tb.replaceChildren();
   for (const o of b.offers) {
     const tr = el("tr");
     tr.appendChild(el("td", `${o.name} [${o.item}]`));
-    tr.appendChild(el("td", `${o.priceText} / ${o.unit}`, "num"));
+    tr.appendChild(el("td", `${money(o.price, a)} / ${o.unit}`, "num"));
     tr.appendChild(el("td", `${o.max} ${o.unit}`, "num"));
     tb.appendChild(tr);
   }
@@ -172,21 +232,26 @@ function renderBid(b, a) {
   for (const r of b.rules) {
     const li = el("li", null, r.markup ? "markup" : "");
     li.appendChild(el("strong", r.id + ": "));
-    li.appendChild(document.createTextNode(`if ${r.if.join(" and ")}: ${r.then}`));
+    li.appendChild(document.createTextNode(ruleText(r, a)));
     ul.appendChild(li);
   }
   for (const g of b.exclusive) ul.appendChild(el("li", `${t("exclusive")} ${g.join(", ")}`));
 
   const charts = $("charts");
   charts.replaceChildren();
+  if (b.offers.length > 1) charts.appendChild(el("p", t("chartNote"), "note"));
   for (const o of b.offers) charts.appendChild(chart(o, a));
 
   const ex = $("examples").querySelector("tbody");
   ex.replaceChildren();
   for (const e of b.examples) {
     const tr = el("tr");
-    tr.appendChild(el("td", Object.entries(e.quantities).map(([i, q]) => `${q} ${i}`).join(", ")));
-    tr.appendChild(el("td", e.priceText, "num"));
+    const qs = Object.entries(e.quantities).map(([i, q]) => {
+      const it = itemName[i];
+      return it ? `${q} ${it.unit} ${it.name} [${i}]` : `${q} ${i}`;
+    });
+    tr.appendChild(el("td", qs.join(", ")));
+    tr.appendChild(el("td", money(e.price, a), "num"));
     tr.appendChild(el("td", e.rules.length ? e.rules.join(", ") : t("none")));
     ex.appendChild(tr);
   }
@@ -200,19 +265,21 @@ function svg(tag, attrs, text) {
   return e;
 }
 
+const largest = (xs) => xs.reduce((m, v) => (v > m ? v : m), 1);  // no spread: arrays may be long
+
 function chart(o, a) {
   // total price (left axis) and price per unit (right axis) when only this item is awarded
   const W = 640, H = 240, L = 70, R = 70, Tp = 16, B = 32;
   const pts = o.curve.filter((p) => p.q > 0);
-  const maxTotal = Math.max(...pts.map((p) => p.price), 1);
+  const maxTotal = largest(pts.map((p) => p.price));
   const units = pts.map((p) => p.price / p.q);
-  const maxUnit = Math.max(...units, 1);
+  const maxUnit = largest(units);
   const x = (q) => L + (q / o.max) * (W - L - R);
   const yT = (v) => H - B - (v / maxTotal) * (H - B - Tp);
   const yU = (v) => H - B - (v / maxUnit) * (H - B - Tp);
   const box = el("div", null, "chart");
   box.appendChild(el("h4", `${o.name} [${o.item}]`));
-  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${o.name}: price by quantity` });
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": t("chartLabel")(o.name) });
   s.appendChild(svg("line", { x1: L, y1: H - B, x2: W - R, y2: H - B, class: "axis" }));
   s.appendChild(svg("line", { x1: L, y1: Tp, x2: L, y2: H - B, class: "axis" }));
   s.appendChild(svg("line", { x1: W - R, y1: Tp, x2: W - R, y2: H - B, class: "axis" }));
@@ -221,24 +288,47 @@ function chart(o, a) {
   s.appendChild(svg("text", { x: L - 6, y: Tp + 4, "text-anchor": "end" }, money(maxTotal, a).split(" ")[0]));
   s.appendChild(svg("text", { x: L - 6, y: H - B, "text-anchor": "end" }, "0"));
   s.appendChild(svg("text", { x: W - R + 6, y: Tp + 4 }, money(Math.round(maxUnit), a).split(" ")[0]));
-  s.appendChild(svg("text", { x: L, y: H - 10 }, "1"));
+  s.appendChild(svg("text", { x: L, y: H - 10 }, "0"));
   s.appendChild(svg("text", { x: W - R, y: H - 10, "text-anchor": "end" }, `${o.max} ${o.unit}`));
   box.appendChild(s);
   const legend = el("div", null, "legend");
   legend.appendChild(el("span", `${t("totalLegend")} (${a.currency})`, "t"));
   legend.appendChild(el("span", `${t("unitLegend")} (${a.currency})`, "u"));
   box.appendChild(legend);
+  if (o.sampled) box.appendChild(el("p", t("sampled")(pts.length), "note"));
   return box;
 }
 
+const typedPrefix = () => $("hash-prefix").value.trim();
+
 function checkPrefix() {
   const h = current && current.bid ? current.bid.hash.replace("sha256:", "").slice(0, 8) : null;
-  $("confirm").disabled = !h || $("hash-prefix").value.trim() !== h;
+  $("confirm").disabled = !h || current.status !== "bid" || typedPrefix() !== h;
 }
 
 async function guard(fn) {
   showError("");
   try { await fn(); } catch (e) { showError(e.message); }
+}
+
+// Wait for a translation job, then show what it left on disk.
+async function follow(jobId) {
+  polling = jobId;
+  try {
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 1500));
+      const j = await api("GET", `/api/job/${jobId}`);
+      if (j.state === "running") continue;
+      await loadState();
+      if (j.state === "failed") throw new Error(j.error + (j.log ? "\n" + j.log : ""));
+      $("s-result").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+  } finally {
+    polling = null;
+    $("running").hidden = true;
+    $("translate").disabled = !$("approve").checked;
+  }
 }
 
 function wire() {
@@ -268,27 +358,15 @@ function wire() {
   $("approve").addEventListener("change", () => { $("translate").disabled = !$("approve").checked; });
   $("translate").addEventListener("click", () => guard(async () => {
     $("translate").disabled = true;
-    $("running").hidden = false;
-    try {
-      const { job } = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/translate`,
-        { bidder: $("bidder").value.trim(), approvedHash: planHash });
-      for (;;) {
-        await new Promise((r) => setTimeout(r, 1500));
-        const j = await api("GET", `/api/job/${job}`);
-        if (j.state === "running") continue;
-        if (j.state === "failed") throw new Error(j.error + (j.log ? "\n" + j.log : ""));
-        break;
-      }
-      await loadState();
-      $("s-result").scrollIntoView({ behavior: "smooth" });
-    } finally {
-      $("running").hidden = true;
-      $("translate").disabled = !$("approve").checked;
-    }
+    const { job } = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/translate`,
+      { bidder: $("bidder").value.trim(), approvedHash: planHash });
+    await loadState();             // status "running": results hidden, offer locked
+    if (polling !== job) await follow(job);
   }));
   $("hash-prefix").addEventListener("input", checkPrefix);
   $("confirm").addEventListener("click", () => guard(async () => {
-    current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/confirm`, { hash: current.bid.hash });
+    current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/confirm`,
+      { hash: current.bid.hash, prefix: typedPrefix() });
     $("hash-prefix").value = "";
     render(current);
   }));

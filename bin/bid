@@ -21,27 +21,83 @@ config=${ASE_CONFIG:-ase/runner.json}
 records=${ASE_RECORDS:-$HOME/.ase-records}
 mkdir -p "$records"
 
+req="$dir/bid/request.md"
+signed="$dir/bid/confirm.txt"
+[ ! -e "$signed" ] || { echo "bid: $signed is left from an earlier bid; move it away (with bid.json) first" >&2; exit 2; }
+
 "$ase" plan --flow ase/bid.flow.json "auction=$auction" "bidder=$bidder" \
   --envelope ase/envelope.json --config "$config" --workspace . --out "$dir/bid.plan.json"
+
+# The translation may write anywhere in $dir/bid/, where the supplier's request.md (and the GUI's
+# bidder.txt) live too: keep copies in $dir (outside its reach), and refuse the result of a run
+# that changed them or left a confirm.txt.
+keep=$(mktemp -d "$dir/.keep.XXXXXX"); draft=""
+trap 'rm -rf "$keep"; [ -z "$draft" ] || rm -f "$draft"' EXIT
+for f in request.md bidder.txt; do
+  [ ! -f "$dir/bid/$f" ] || cp "$dir/bid/$f" "$keep/$f"
+done
+rc=0
 "$ase" run --plan "$dir/bid.plan.json" --envelope ase/envelope.json --config "$config" --workspace . \
-  --record "$records/$auction-$bidder-$(date -u +%Y%m%dT%H%M%SZ).log" --summary "$dir/summary.json"
+  --record "$records/$auction-$bidder-$(date -u +%Y%m%dT%H%M%SZ).log" --summary "$dir/summary.json" || rc=$?
+tampered=""
+for f in request.md bidder.txt; do
+  if [ -f "$keep/$f" ]; then
+    { [ -f "$dir/bid/$f" ] && [ ! -L "$dir/bid/$f" ] && cmp -s "$keep/$f" "$dir/bid/$f"; } || tampered="$tampered $f"
+  elif [ -e "$dir/bid/$f" ] || [ -L "$dir/bid/$f" ]; then
+    tampered="$tampered $f"
+  fi
+done
+{ [ ! -e "$signed" ] && [ ! -L "$signed" ]; } || tampered="$tampered confirm.txt"
+if [ -n "$tampered" ]; then
+  # history/ lies outside bid/, where the translation cannot put anything in the way;
+  # everything in bid/ but the supplier's files goes there
+  rejected="$dir/history/$(date -u +%Y%m%dT%H%M%SZ)-rejected"
+  mkdir -p "$rejected"
+  for p in "$dir/bid/"* "$dir/bid/".[!.]*; do
+    [ -e "$p" ] || [ -L "$p" ] || continue
+    case "${p##*/}" in request.md|bidder.txt) continue ;; esac
+    mv "$p" "$rejected/" 2>/dev/null || rm -rf "$p"
+  done
+  for f in request.md bidder.txt; do
+    rm -rf "${dir:?}/bid/$f"
+    [ ! -f "$keep/$f" ] || cp "$keep/$f" "$dir/bid/$f"
+  done
+  echo "bid: the translation wrote$tampered, which only you may write." >&2
+  echo "bid: its result is in $rejected; your files were restored. Nothing to sign." >&2
+  exit 1
+fi
+[ "$rc" -eq 0 ] || exit "$rc"
 
 bid="$dir/bid/bid.json"
 if [ -f "$dir/bid/questions.md" ]; then
   echo; cat "$dir/bid/questions.md"; echo
-  echo "bid: answer the questions in $dir/bid/request.md, move questions.md away and run again."
+  echo "bid: answer the questions in $req, move questions.md away and run again."
   exit 0
 fi
 [ -f "$bid" ] || { echo "bid: no bid.json was written" >&2; exit 1; }
-echo; cat "$dir/bid/explain.md"
-hash=$(python3 bin/auction.py validate "$dir/auction.json" "$bid" | awk '/^ok sha256:/{print $2}')
-[ -n "$hash" ] || { echo "bid: bid.json does not validate" >&2; exit 1; }
-short=${hash#sha256:}; short=${short:0:8}
-printf 'To sign exactly this bid, type the first 8 characters of its hash (%s…): ' "${hash:0:15}"
+# Show the bid as it is now and sign only the hash shown here, for the announcement shown here.
+cp "$dir/auction.json" "$keep/auction.json"
+text=$(python3 bin/auction.py explain "$dir/auction.json" "$bid") || { echo "$text"; echo "bid: bid.json does not validate" >&2; exit 1; }
+shown=$(printf '%s\n' "$text" | awk '$1 == "hash" { print $2; exit }')
+[[ $shown =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "bid: no hash in the explanation" >&2; exit 1; }
+for_bidder=$(printf '%s\n' "$text" | awk '$1 == "bidder" { print $2; exit }')
+[ "$for_bidder" = "$bidder" ] || { echo "bid: the translation wrote a bid for bidder '$for_bidder', not '$bidder'; nothing to sign" >&2; exit 1; }
+echo; printf '%s\n' "$text"; echo
+printf 'To sign exactly this bid, type the first 8 characters after "sha256:" of the hash shown above: '
 IFS= read -r answer || answer=""
-if [ "$answer" = "$short" ]; then
-  python3 bin/auction.py confirm "$dir/auction.json" "$bid" "$dir/bid/confirm.txt"
-  echo "bid: confirmed. Submit $bid and $dir/bid/confirm.txt; nothing else leaves this machine."
-else
+answer=${answer%$'\r'}; answer=${answer//[[:space:]]/}   # CRLF terminals, stray spaces
+short=${shown#sha256:}; short=${short:0:8}
+if [ "$answer" != "$short" ]; then
   echo "bid: not confirmed; nothing to submit."
+  exit 0
 fi
+# write it beside (same folder, so the rename is atomic), and put it in place only if it signs
+# the hash that was shown and the announcement is still the one shown
+draft=$(mktemp "$dir/.confirm.XXXXXX")
+python3 bin/auction.py confirm "$dir/auction.json" "$bid" "$draft" >/dev/null
+if [ "$(awk '$1 == "hash" { print $2 }' "$draft")" != "$shown" ] || ! cmp -s "$keep/auction.json" "$dir/auction.json"; then
+  echo "bid: bid.json or auction.json changed after it was shown; nothing was signed. Run again." >&2
+  exit 1
+fi
+mv "$draft" "$signed"; draft=""
+echo "bid: confirmed $shown. Submit $bid and $signed; nothing else leaves this machine."
