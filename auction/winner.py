@@ -218,7 +218,16 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
         xs[entry.bidder], cs[entry.bidder] = _build_bidder(m, bid)
     for item in auction.items:                                                      # demand (1)
         m.row({xs[b][item.id]: 1.0 for b in xs if item.id in xs[b]}, lo=item.quantity)
-    for coefs, bound in requirement_rows(auction, bids) + tuple(side):                                                       # buyer side constraints
+    for r in auction.requirements:                                                  # requirements of the announcement
+        coefs, bound, largest = _requirement_row(r, bids)
+        terms = {xs[b][i]: c for (b, i), c in coefs.items()}
+        if r.miss_cost is not None:  # the buyer may take an award that misses it, at this cost
+            terms[m.var(0, 1, r.miss_cost)] = -max(largest - bound, 0.0)
+        m.row(terms, hi=bound)
+    for entry, bid in bids:                                                         # capacities of the bidders
+        for c in bid.capacity:
+            m.row({xs[entry.bidder][i]: 1.0 for i in c.items}, hi=c.max)
+    for coefs, bound in side:                                                       # further rows from code
         m.row({xs[b][i]: float(c) for (b, i), c in coefs.items() if b in xs and i in xs[b]}, hi=bound)
 
     for j in range(len(m.lb)):
@@ -254,42 +263,70 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     result["status"] = "time-limit" if timed_out else "optimal"
     result["winners"] = sorted(winners, key=lambda w: w["bidder"])
     result["total"] = sum(w["payment"] for w in winners)
+    if any(r.miss_cost is not None for r in auction.requirements):
+        waivable = {r.id for r in auction.requirements if r.miss_cost is not None}
+        result["missed"] = sorted(rid for rid, _ in missed_requirements(auction, bids, winners) if rid in waivable)
     return result
 
 
-def requirement_rows(auction: Auction, bids: list[tuple[Entry, Bid]]) -> tuple[tuple[dict[tuple[str, str], float], float], ...]:
-    """The auction's requirements as side constraints. A product of rates becomes a sum of logarithms;
-    the tolerance on its bound is for the floating-point solver only, check_award decides exactly."""
+def _requirement_row(r, bids: list[tuple[Entry, Bid]]) -> tuple[dict[tuple[str, str], float], float, float]:
+    """One requirement as a row over quantities: coefficients, bound, and the largest value the row can take.
+    A product of rates becomes a sum of logarithms; the tolerance on its bound is for the floating-point
+    solver only, check_award decides exactly."""
     import math
 
-    rows = []
-    for r in auction.requirements:
-        pairs = [(e.bidder, i, o.attribute(r.attribute)) for e, bid in bids for i, o in bid.offers if i in r.items]
-        if r.combine == "sum":
-            rows.append(({(b, i): float(a) for b, i, a in pairs}, float(r.bound)))
-        else:
-            rows.append(({(b, i): -math.log(a / PPM) for b, i, a in pairs}, -math.log(r.bound / PPM) + 1e-9))
-    return tuple(rows)
+    offers = [(e.bidder, i, o) for e, bid in bids for i, o in bid.offers if i in r.items]
+    if r.combine == "sum":
+        coefs, bound = {(b, i): float(o.attribute(r.attribute)) for b, i, o in offers}, float(r.bound)
+    else:
+        coefs = {(b, i): -math.log(o.attribute(r.attribute) / PPM) for b, i, o in offers}
+        bound = -math.log(r.bound / PPM) + 1e-9
+    return coefs, bound, sum(coefs[(b, i)] * o.max for b, i, o in offers)
 
 
-def requirement_issues(auction: Auction, bids: list[tuple[Entry, Bid]], award: dict, path: str) -> list[Issue]:
-    """Independent of the solver and in exact arithmetic: every requirement of the auction holds for the award."""
+def missed_requirements(auction: Auction, bids: list[tuple[Entry, Bid]], winners: list[dict]) -> list[tuple[str, str]]:
+    """Independent of the solver and in exact arithmetic: the requirements the award does not meet, with the reason."""
     from fractions import Fraction
 
     by = {e.bidder: bid for e, bid in bids}
-    issues = []
+    out = []
     for r in auction.requirements:
-        got = [(by[w["bidder"]].offer(i).attribute(r.attribute), q) for w in award["winners"] for i, q in w["quantities"].items() if i in r.items]
+        got = [(by[w["bidder"]].offer(i).attribute(r.attribute), q) for w in winners for i, q in w["quantities"].items() if i in r.items]
         if r.combine == "sum":
             value = sum(a * q for a, q in got)
             if value > r.bound:
-                issues.append(Issue("RequirementNotMet", path, f"{r.id}: {r.attribute} adds up to {value}, at most {r.bound} allowed"))
+                out.append((r.id, f"{r.attribute} adds up to {value}, at most {r.bound} allowed"))
         else:
             value = Fraction(1)
             for a, q in got:
                 value *= Fraction(a, PPM) ** q
             if value < Fraction(r.bound, PPM):
-                issues.append(Issue("RequirementNotMet", path, f"{r.id}: {r.attribute} multiplies to {float(value):.6f}, at least {r.bound / PPM} required"))
+                out.append((r.id, f"{r.attribute} multiplies to {float(value):.6f}, at least {r.bound / PPM} required"))
+    return out
+
+
+def miss_cost(auction: Auction, missed: list[str]) -> int:
+    return sum(r.miss_cost for r in auction.requirements if r.id in missed and r.miss_cost is not None)
+
+
+def requirement_issues(auction: Auction, bids: list[tuple[Entry, Bid]], award: dict, path: str) -> list[Issue]:
+    """Every requirement holds, or it has a missCost and the award lists it under `missed`; capacities hold."""
+    issues = []
+    waivable = {r.id for r in auction.requirements if r.miss_cost is not None}
+    missed = missed_requirements(auction, bids, award["winners"])
+    for rid, why in missed:
+        if rid not in waivable:
+            issues.append(Issue("RequirementNotMet", path, f"{rid}: {why}"))
+    if waivable and award.get("missed") != sorted(rid for rid, _ in missed if rid in waivable):
+        issues.append(Issue("InvalidAward", path, f"missed is {award.get('missed')}, the award misses {sorted(rid for rid, _ in missed if rid in waivable)}"))
+    if not waivable and "missed" in award:
+        issues.append(Issue("InvalidAward", path, "missed is only part of an award when a requirement has a missCost"))
+    by = {e.bidder: bid for e, bid in bids}
+    for w in award["winners"]:
+        for c in by[w["bidder"]].capacity:
+            used = sum(q for i, q in w["quantities"].items() if i in c.items)
+            if used > c.max:
+                issues.append(Issue("CapacityExceeded", path, f"{w['bidder']}, {c.id}: {used} awarded, at most {c.max} offered"))
     return issues
 
 
@@ -313,7 +350,7 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     demand covered."""
     issues: list[Issue] = []
     keys = {"auction", "round", "status", "total", "winners", "solver"}
-    if not isinstance(award, dict) or set(award) != keys:
+    if not isinstance(award, dict) or set(award) - {"missed"} != keys:
         return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)}")]
     if award["auction"] != auction.id or award["round"] != round_hash:
         issues.append(Issue("AwardMismatch", path, "award is for another auction or another set of bids"))

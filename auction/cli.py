@@ -240,9 +240,14 @@ def report(auction, award: dict, rh: str) -> str:
     for item in auction.items:
         got = sum(w["quantities"].get(item.id, 0) for w in award["winners"])
         lines.append(f"{item.id:<10}{got} of {item.quantity} {item.unit} needed")
+    missed = award.get("missed", [])
     for r in auction.requirements:
         limit = f"at most {r.bound}" if r.combine == "sum" else f"at least {r.bound} of 1000000"
-        lines.append(f"requirement {r.id}: {r.attribute} ({r.combine} over {', '.join(r.items)}) {limit}, met")
+        state = f"missed, counted at {money(r.miss_cost, auction)}" if r.id in missed else "met"
+        lines.append(f"requirement {r.id}: {r.attribute} ({r.combine} over {', '.join(r.items)}) {limit}, {state}")
+    if missed:
+        cost = winner.miss_cost(auction, missed)
+        lines += ["", f"missed requirements count {money(cost, auction)} for the buyer; with the payments {money(award['total'] + cost, auction)}"]
     return "\n".join(lines) + "\n"
 
 

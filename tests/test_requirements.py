@@ -137,6 +137,40 @@ class AwardTest(unittest.TestCase):
         floor = auction(changed(AUCTION, requirements__0__max=70000, requirements__1__min=950000))
         self.assertEqual(codes(winner.check_award(floor, entries(floor, SLOW, FAST), "r", award, "award")), ["RequirementNotMet"])
 
+    def test_a_requirement_with_miss_cost_is_missed_when_that_is_cheaper(self):
+        # tight deadline 40000: fast-fast costs 916, slow-slow 85. Missing is cheaper up to a missCost of 830.
+        cheap = self.solve(requirements__0__max=40000, requirements__0__missCost=830)
+        self.assertEqual((self.assignment(cheap), cheap["missed"], cheap["total"]), (("slow", "slow"), ["deadline"], 85))
+        dear = self.solve(requirements__0__max=40000, requirements__0__missCost=832)
+        self.assertEqual((self.assignment(dear), dear["missed"], dear["total"]), (("fast", "fast"), [], 916))
+        impossible = self.solve(requirements__0__max=30000, requirements__0__missCost=5)   # without missCost: infeasible
+        self.assertEqual((impossible["status"], impossible["missed"]), ("optimal", ["deadline"]))
+        self.assertNotIn("missed", self.solve())                                            # no missCost anywhere: award as before
+
+    def test_the_check_compares_missed_with_the_award(self):
+        a = auction(changed(AUCTION, requirements__0__max=40000, requirements__0__missCost=830))
+        bids = entries(a, SLOW, FAST)
+        award = winner.solve(a, bids, "r")
+        self.assertEqual(codes(winner.check_award(a, bids, "r", dict(award, missed=[]), "award")), ["InvalidAward"])
+        hard = auction(changed(AUCTION, requirements__0__max=40000))
+        self.assertEqual(codes(winner.check_award(hard, entries(hard, SLOW, FAST), "r", award, "award")), ["InvalidAward", "RequirementNotMet"])
+
+    def test_capacity_of_a_bidder(self):
+        a = auction(changed(AUCTION, requirements__0__max=40000))                            # needs fast-fast
+        cap = dict(FAST, capacity=[{"id": "slots", "items": ["fix", "report"], "max": 1}])
+        self.assertEqual(winner.solve(a, entries(a, SLOW, cap), "r")["status"], "infeasible")
+        free = winner.solve(a, entries(a, SLOW, FAST), "r")
+        self.assertEqual(codes(winner.check_award(a, entries(a, SLOW, cap), "r",
+                                                  dict(free, winners=[dict(w, hash=bid_hash(cap)) for w in free["winners"]]), "award")),
+                         ["CapacityExceeded"])
+        loose = auction(changed(AUCTION, requirements__0__max=50000))                        # fast-slow fits one slot
+        award = winner.solve(loose, entries(loose, SLOW, cap), "r")
+        self.assertEqual(self.assignment(award), ("fast", "slow"))
+        self.assertEqual(winner.check_award(loose, entries(loose, SLOW, cap), "r", award, "award"), [])
+        self.assertEqual(codes(parse_bid(dict(FAST, capacity=[{"id": "slots", "items": ["fix", "nope"], "max": 1}]), a)[1]), ["UnknownItem"])
+        plain, _ = parse_bid(FAST, a)
+        self.assertEqual(plain.capacity, ())
+
     def test_through_the_command_line(self):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)

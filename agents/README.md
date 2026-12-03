@@ -207,7 +207,8 @@ With a success floor of 0.95: haiku-opus from 56 s, opus-opus from 34 s, nothing
 # Trial 4: orders compete for scarce capacity (2026-12-03)
 
 Coordination between agents proper: several orders want the same fast bidder, and it cannot serve
-them all. `auftraege.py round3 round4/orders.json round4/capacity.json` puts three runs of the same
+them all. The first version of `auftraege.py` (commit fa11aeb; since rewritten for trial 6, which
+gives the same awards; `round4/capacity.json` is its output) put three runs of the same
 flow into one auction, each with its own deadline and with what missing it costs the buyer, and
 limits the number of stages opus may win. No new model runs; prices and seconds are those of trial 3.
 The orders are an assumed scenario: a 40 s / 0.50 USD, b 60 s / 0.05 USD, c 60 s / 0.02 USD.
@@ -257,3 +258,23 @@ measured (10 of 10 accepted).
   `explain` shows the attributes; the GUI does not show or edit them, and the translation flow for
   bids in natural language does not know them. Auctions without requirements are unchanged
   (114 tests pass; the new tests fail when solver, check or parser ignore requirements).
+
+# Trial 6: capacity and late orders in the language (2026-12-03)
+
+What trial 4 did with rows from code and a bid of the buyer against itself is now language
+([docs/bid-language.md](../docs/bid-language.md)): a bid may state a `capacity` (at most N units over
+some of its items together), and a requirement may carry a `missCost` (the buyer takes an award that
+misses it and counts that amount). The award lists what it misses under `missed`; `check-award`
+recomputes that exactly and rejects an award over a bidder's capacity.
+
+`auftraege.py round3 round6/orders.json round6` builds the round of trial 4 this way: one requirement
+per order (deadline, `missCost` = what being late costs), the capacity in the bid of opus. For every
+capacity from 0 to 5 the awards and totals equal those of trial 4 (`round6/capacity.json`). With
+three opus stages the round is written as files and ran through `close`, `solve`, `check-award` and
+`report` of the command line (`round6/`): a by opus-opus, b by haiku-opus, c late, counted at
+0.02 USD per run.
+
+- Limits: a capacity counts units, not seconds or parallel calls. `missCost` is all or nothing, not
+  per second late. Nobody is paid a `missCost`, and a bidder is still paid its bid, not what its
+  capacity was worth. This round went through the command line, not through the round flow.
+  117 tests pass; the new tests fail when solver or check ignore capacity or `missCost`.

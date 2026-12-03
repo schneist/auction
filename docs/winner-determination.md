@@ -38,8 +38,11 @@ variables throughout:
   is the row Σ a_i,s · x_i,s ≤ max; a `product` of rates becomes Σ −ln(a_i,s) · x_i,s ≤ −ln(min).
   The solver sees logarithms in floating point; `check-award` multiplies the rates as fractions and
   rejects an award that misses a requirement (`RequirementNotMet`), so it is never written.
-  `winner.solve(..., side=…)` takes further rows from code (capacity of a bidder, several orders:
-  [agents/README.md](../agents/README.md), trials 3 and 4); those are not in the language.
+  A requirement with `missCost` gets a 0/1 variable with that cost that lifts its row (the
+  constant is the largest value the row can take, in units of the attribute, never an amount);
+  the award lists what it misses under `missed`, recomputed exactly, and `check-award` compares.
+- capacities of a bid: Σ x over its items ≤ `max`; `check-award` rejects `CapacityExceeded`.
+  `winner.solve(..., side=…)` still takes further rows from code; nothing in the language needs it.
 
 Big-M constants are always quantities (at most the sum of maximum quantities), never amounts,
 so the floating-point solver is not asked to compare cents against millions. Payment is

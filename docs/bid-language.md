@@ -38,6 +38,9 @@ are no floating-point numbers anywhere.
   attributes required for that item, no others. `explain` shows them; the winner determination
   awards only what meets every requirement, and `check-award` checks that in exact arithmetic.
   An auction without `requirements` and its bids are unchanged, hashes included.
+  With `"missCost": 500000` a requirement may be missed: the buyer counts that amount (minor units)
+  for an award that misses it, and the winner determination minimises payments plus these amounts.
+  The award then lists the missed requirements under `missed`; nobody is paid a `missCost`.
   What a bid states is a claim of the bidder. For agents as bidders the attributes are measured by
   the auctioneer and written into the bid from the measurement ([agents/README.md](../agents/README.md)).
 
@@ -76,6 +79,14 @@ are no floating-point numbers anywhere.
 | `LumpSumDiscount` | `amount` | minus `amount` once |
 | `LumpSumMarkup` | `amount` | plus `amount` once |
 
+A bid may limit what the bidder can deliver over several items together (optional):
+
+```json
+"capacity": [ { "id": "slots", "items": ["a-reparatur", "a-bericht", "b-bericht"], "max": 2 } ]
+```
+
+At most `max` units are awarded over these items in total. A bid without `capacity` keeps its hash.
+
 ## Semantics
 
 For awarded quantities x the bid asks
@@ -106,6 +117,7 @@ Beyond types and fields, `validate` rejects:
 - a lump-sum discount without a `MinSpend` condition above all lump-sum discounts together,
   so a bid can never ask a negative price (`DiscountTooHigh`);
 - markups with `MinSpend` conditions, markups in exclusive groups;
+- a capacity over items the bid does not offer, duplicate capacity ids;
 - a required attribute missing from an offer (`MissingAttribute`), an attribute the auction does
   not require for that item (`UnknownAttribute`), a rate outside 1 to 1000000 (`OutOfRange`).
 
