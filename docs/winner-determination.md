@@ -34,6 +34,11 @@ variables throughout:
 - exclusive groups: Σ c_r ≤ 1;
 - objective: Σ P·x − Σ discounts + Σ markups − lump-sum discounts + lump-sum markups.
 
+- side constraints of the buyer (thesis §4.2), optional and only through `winner.solve(..., side=…)`,
+  not yet through the CLI or the round flow: Σ a_i,s · x_i,s ≤ b, where a describes the supply
+  (seconds per unit, −log of a success rate), never money. `side_issues` checks them on the
+  award without the solver. First use: [agents/README.md](../agents/README.md), trial 3.
+
 Big-M constants are always quantities (at most the sum of maximum quantities), never amounts,
 so the floating-point solver is not asked to compare cents against millions. Payment is
 pay-as-bid: every winner receives p_s(x_s) of its own bid. If the bids cannot cover the
