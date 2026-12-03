@@ -72,7 +72,7 @@ At the auctioneer, the ase flow [ase/round.flow.json](ase/round.flow.json) close
 4. **Translation measurement**: M1 (XOR/OR language, [archived](measure/archive-xor-or/results/m1-2026-11-30.md)): 179/180 exact, 80/80 asked back. M2 for LESS: 31 cases × 10: 209/210 exact, 100/100 asked back, 0 wrong-but-valid ([M2](measure/results/m2-2026-12-01.md)).
 5. **Pilot** with bids generated from the thesis' cost model (ch. 5), compared with its results (ch. 6): single item, 960 instances, all optimal within 16 s, independently checked ([P1](pilot/results/p1-2026-12-01.md)). Multi-item and approximation-error bidding open.
 
-Open: scenario constraints and price feedback (thesis §4.2); sealed submission (commit-reveal); tie-breaking rule.
+Open: sealed submission (commit-reveal); tie-breaking rule; multi-item pilot; adopting a scenario as the official award.
 
 ## License
 
