@@ -41,9 +41,8 @@ def ase_plan(auction_id: str, out: Path) -> dict:
 
 
 def _run_ase(plan_file: Path, approved: str, auction_id: str, summary: Path, job: dict) -> None:
-    ase, config, records = s._ase_env()
-    if records.resolve().is_relative_to(s.ROOT.resolve()):
-        raise s.Problem(500, f"ASE_RECORDS ({records}) lies inside the workspace; ase keeps its record logs outside it")
+    ase, config, _ = s._ase_env()
+    records = s._records_dir()
     records.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     try:
@@ -227,6 +226,7 @@ def run_round(auction_id: str, body: dict) -> dict:
     approved = body.get("approvedHash")
     if not isinstance(approved, str):
         raise s.Problem(400, "approve the round procedure first")
+    s._records_dir()
     if (d / "round").exists():
         raise s.Problem(409, "this round has been run; its result stays as it is")
     if not _accepted_now(_announcement(d), d)["bids"]:

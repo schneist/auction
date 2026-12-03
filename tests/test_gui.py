@@ -147,6 +147,23 @@ class GuiApiTest(unittest.TestCase):
 
     # --- what must not happen
 
+    def test_record_log_inside_workspace_is_refused_before_the_run(self):
+        aid = self.create()
+        self.translate(aid)
+        before = self.file_hash(aid)
+        saved = os.environ["ASE_RECORDS"]
+        os.environ["ASE_RECORDS"] = str(self.ws / "records")
+        try:
+            _, plan = self.call("POST", f"/api/auction/{aid}/plan", {"bidder": "acme"})
+            status, body = self.call("POST", f"/api/auction/{aid}/translate", {"bidder": "acme", "approvedHash": plan["hash"]})
+        finally:
+            os.environ["ASE_RECORDS"] = saved
+        self.assertEqual(status, 500)
+        self.assertIn("inside the workspace", body["error"])
+        _, s = self.call("GET", f"/api/auction/{aid}")
+        self.assertEqual((s["status"], self.file_hash(aid)), ("bid", before))  # nothing archived, nothing locked
+        self.assertEqual(self.translate(aid)["state"], "done")
+
     def test_confirm_requires_the_hash_that_was_shown(self):
         aid = self.create()
         self.translate(aid)

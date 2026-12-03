@@ -229,9 +229,11 @@ class AuctioneerApiTest(unittest.TestCase):
         aid = self.announce()
         self.import_all(aid)
         os.environ["ASE_RECORDS"] = str(self.ws / "records")
-        j = self.run_round(aid)
-        self.assertEqual(j["state"], "failed")
-        self.assertIn("inside the workspace", j["error"])
+        _, p = self.call("POST", f"/api/auction/{aid}/plan", {})
+        status, body = self.call("POST", f"/api/auction/{aid}/run", {"approvedHash": p["hash"]})
+        self.assertEqual(status, 500)  # refused before a job starts
+        self.assertIn("inside the workspace", body["error"])
+        self.assertFalse((self.ws / "auctions" / aid / "round").exists())
 
     def test_foreign_host_is_refused(self):
         self.assertEqual(self.call("GET", "/api/auctions", host="evil.example")[0], 403)

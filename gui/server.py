@@ -126,6 +126,16 @@ def _ase_env() -> tuple[str, str, Path]:
     return ase, config, records
 
 
+def _records_dir() -> Path:
+    """ASE_RECORDS as ase will take it: outside the workspace, or ase refuses the run (and the page
+    would only see its exit code). Checked before a run starts, so nothing is moved or locked."""
+    _, _, records = _ase_env()
+    if records.resolve().is_relative_to(ROOT.resolve()):
+        raise Problem(500, f"ASE_RECORDS ({records}) lies inside the workspace; ase keeps its record logs "
+                           "outside it. Point ASE_RECORDS elsewhere and restart the GUI.")
+    return records
+
+
 @contextmanager
 def _idle():
     """Writes to bid/ only while no translation runs, so nothing is signed or moved under a run."""
@@ -476,6 +486,7 @@ def translate(auction_id: str, body: dict) -> dict:
     approved = body.get("approvedHash")
     if not isinstance(approved, str):
         raise Problem(400, "approve the translation procedure first")
+    _records_dir()
     if not RUN_LOCK.acquire(blocking=False):
         raise Problem(409, "a translation is already running")
     try:
@@ -499,7 +510,8 @@ def translate(auction_id: str, body: dict) -> dict:
             _archive(d)
             before = {f: ((b / f).read_bytes() if (b / f).is_file() else None) for f in SUPPLIER_FILES}
             announced = _file_sha(d / "auction.json")
-            ase, config, records = _ase_env()
+            ase, config, _ = _ase_env()
+            records = _records_dir()
             records.mkdir(parents=True, exist_ok=True)
             r = subprocess.run([ase, "run", "--plan", str(d / RUN_PLAN), "--envelope", "ase/envelope.json",
                                 "--config", config, "--workspace", ".", "--approve", approved, "--no-ask",
