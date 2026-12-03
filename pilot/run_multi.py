@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Pilot P3: multi-item Cost of Production instances (thesis §6.2.3, Table 6.4) through SQS.
+
+  python3 pilot/run_multi.py --out DIR [--suppliers 10,30] [--items 10,30,50] [--seeds 1-10]
+                             [--intervals 5] [--time-limit 60] [--overhead 5000] [--parallel 4]
+
+Per instance: LESS bids with fixed intervals from pilot/multi.py, SQS on HiGHS with a time limit,
+the award checked independently when proven optimal. Recorded: status, MIP gap, time, spend, the
+split award (reference of Table 6.4) and the winners' true cost.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from auction.canonical import bid_hash  # noqa: E402
+from auction.model import Auction, Item, Rules, parse_bid  # noqa: E402
+from auction import winner  # noqa: E402
+from pilot import cop, multi  # noqa: E402
+
+
+def one(job: tuple) -> dict:
+    seed, n_sup, n_items, policy, variant, k, time_limit, overhead = job
+    # built directly: the bids need about 5 rules per item, above the language's limit of 16 per
+    # bid (set so that explain can enumerate prices); every other check of parse_bid applies
+    a = Auction("multi", "P3", "USD", 2, tuple(Item(f"i{j:02d}", f"Item {j}", "units", multi.W) for j in range(n_items)),
+                Rules(10_000, 1))
+    ss = multi.suppliers(seed, n_items, n_sup, overhead)
+    bids, entries = [], []
+    for s_i, s in enumerate(ss):
+        data = multi.bid(s, f"s{s_i:02d}", policy, k, variant)
+        b, issues = parse_bid(data, a)
+        if issues:
+            return {"job": list(job), "error": issues[0].render()}
+        e = winner.Entry(data["bidder"], bid_hash(data), data)
+        bids.append((e, b))
+        entries.append({"bidder": e.bidder, "hash": e.hash, "bid": data})
+    rh = winner.round_hash({"auction": "multi", "bids": entries, "rejected": []})
+    info: dict = {}
+    t0 = time.perf_counter()
+    award = winner.solve(a, bids, rh, time_limit=time_limit, info=info)
+    seconds = time.perf_counter() - t0
+    out = {"seed": seed, "suppliers": n_sup, "items": n_items, "policy": policy, "variant": variant,
+           "intervals": k, "overhead": overhead, "status": award["status"], "seconds": round(seconds, 2),
+           "gap": info.get("mipGap"), "nodes": info.get("nodes"),
+           "rulesPerBid": max(len(b.rules) for _, b in bids), "split": cop.cents(multi.split_award(ss))}
+    if award["status"] in ("optimal", "time-limit"):
+        if award["status"] == "optimal":
+            out["checked"] = not winner.check_award(a, bids, rh, award, "award")
+        out["spend"] = award["total"]
+        out["winners"] = len(award["winners"])
+        by = {f"s{i:02d}": s for i, s in enumerate(ss)}
+        out["trueCost"] = cop.cents(sum(multi.cost(by[w["bidder"]], w["quantities"]) for w in award["winners"]))
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--suppliers", default="10,30")
+    ap.add_argument("--items", default="10,30,50")
+    ap.add_argument("--seeds", default="1-10")
+    ap.add_argument("--intervals", type=int, default=5)
+    ap.add_argument("--time-limit", type=float, default=60.0)
+    ap.add_argument("--overhead", type=float, default=5000.0)
+    ap.add_argument("--parallel", type=int, default=4)
+    a = ap.parse_args()
+    lo, hi = (int(v) for v in a.seeds.split("-"))
+    jobs = [(seed, s, i, policy, variant, a.intervals, a.time_limit, a.overhead)
+            for s in (int(v) for v in a.suppliers.split(",")) for i in (int(v) for v in a.items.split(","))
+            for policy in ("total", "incremental") for variant in ("A", "B") for seed in range(lo, hi + 1)]
+    a.out.mkdir(parents=True, exist_ok=False)
+    results = []
+    with ProcessPoolExecutor(a.parallel) as ex:
+        for r in ex.map(one, jobs):
+            results.append(r)
+            if len(results) % 20 == 0:
+                print(f"{len(results)}/{len(jobs)}", flush=True)
+    (a.out / "results.json").write_text(json.dumps({"timeLimit": a.time_limit, "overhead": a.overhead,
+                                                    "intervals": a.intervals, "runs": results}, indent=1))
+    print(f"done: {len(results)} instances, {sum('error' in r for r in results)} errors")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

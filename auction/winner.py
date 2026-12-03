@@ -225,7 +225,7 @@ def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
 
 
 def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None,
-          scenario_data: dict | None = None) -> dict:
+          scenario_data: dict | None = None, info: dict | None = None) -> dict:
     """time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
     scenario_data: side constraints (auction/scenario.py); the award then records them."""
     from .scenario import parse_scenario
@@ -260,6 +260,9 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     h.run()
 
     status = h.getModelStatus()
+    if info is not None:  # for measurements; not part of the award
+        hi = h.getInfo()
+        info.update({"mipGap": hi.mip_gap, "bound": hi.mip_dual_bound, "nodes": hi.mip_node_count})
     result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [],
               "solver": {"name": "HiGHS", "version": h.version(), "threads": SOLVER_THREADS, "seed": SOLVER_SEED}}
     if scenario_data is not None:

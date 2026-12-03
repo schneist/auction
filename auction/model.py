@@ -426,16 +426,45 @@ def _check_amounts(offers, rules: list[Rule], issues: list[Issue]) -> None:
 
     from .less import lowest_possible_price  # local import: less imports this module
 
-    sizes = [o.max + 1 for _, o in offers]
-    if prod(sizes) <= EXACT_CHECK_LIMIT:
-        items = [i for i, _ in offers]
-        probe = Bid("", "", tuple(offers), tuple(rules), ())
-        for qs in product(*(range(n) for n in sizes)):
-            x = {i: q for i, q in zip(items, qs) if q}
-            if x and lowest_possible_price(probe, x) <= 0:
-                issues.append(Issue("DiscountTooHigh", "$.rules",
-                                    f"with every discount applied the bid asks {lowest_possible_price(probe, x)} at {x}"))
-                return
+    # Items tied together by a discount (its effect or conditions) form a group; each group is
+    # checked on its own. A markup across groups is left out: it only raises the price, and no spend
+    # condition counts it (a condition counts per-unit effects within its own items, which lie in
+    # one group). So the sum of the groups' lower bounds is a lower bound of the whole price.
+    parent = {i: i for i, _ in offers}
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for r in rules:
+        if r.effect.is_discount:
+            tied = list(r.effect.items) + [i for c in r.conditions for i in c.items]
+            for i in tied[1:]:
+                parent[find(i)] = find(tied[0])
+    groups: dict[str, list[str]] = {}
+    for i, _ in offers:
+        groups.setdefault(find(i), []).append(i)
+    offer_of = dict(offers)
+    plans = []
+    for items in groups.values():
+        sizes = [offer_of[i].max + 1 for i in items]
+        if prod(sizes) > EXACT_CHECK_LIMIT:
+            plans = None
+            break
+        mine = set(items)
+        within = [r for r in rules if set(r.effect.items) | {i for c in r.conditions for i in c.items} <= mine]
+        plans.append((items, sizes, within))
+    if plans is not None:
+        for items, sizes, within in plans:
+            probe = Bid("", "", tuple((i, offer_of[i]) for i in items), tuple(within), ())
+            for qs in product(*(range(n) for n in sizes)):
+                x = {i: q for i, q in zip(items, qs) if q}
+                if x and lowest_possible_price(probe, x) <= 0:
+                    issues.append(Issue("DiscountTooHigh", "$.rules",
+                                        f"with every discount applied the bid asks {lowest_possible_price(probe, x)} at {x}"))
+                    return
         return
     prices = dict(offers)
     for i, r in enumerate(rules):
