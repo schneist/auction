@@ -84,3 +84,63 @@ Limits found on the way:
 - The first version of the report check accepted only "0 failed"; reports saying
   "0 fehlgeschlagen" failed it (3 of 10 opus runs). Fixed, counter-tested, and the report
   series and both comparisons repeated; the numbers above are from the repeated runs.
+
+# Trial 2: the price of the whole flow (2026-12-03)
+
+Question from trial 1: the price that decides is the price of the whole flow, and that is not the sum
+of the cheapest lot prices if there are economies of scale or scope. Here the price of an assignment
+(which bidder fills which lot) is measured on the whole flow:
+
+    price = (mean cost per attempt + time value x mean duration per attempt) / share of accepted runs
+
+Cost counts tokens by kind (input, output, cache write, cache read; ase D#113, commit 38b949f) at the
+tariff of that kind (`tarif-arten.json`), failed attempts included. Dividing by the pass rate is the
+expected number of attempts when a failed run is repeated in full.
+
+## What was run
+
+`belegung.sh` ran the four assignments of haiku and opus to the lots reparatur and bericht
+(`folge/belegung-*.folge.json`), ten runs each, in parallel per assignment, through `claude --print`.
+`preis.py tarif-arten.json RUNS results-belegung/preis.json` computed the prices. The run directories
+(record logs) are not in the repository.
+
+## Results
+
+| reparatur-bericht | accepted | cost per attempt | price (time value 0) | seconds until accepted |
+|---|---|---|---|---|
+| haiku-haiku | 9/10  | 0.0083 | 0.0093 | 87 |
+| haiku-opus  | 10/10 | 0.0276 | 0.0276 | 70 |
+| opus-haiku  | 9/10  | 0.0731 | 0.0812 | 64 |
+| opus-opus   | 10/10 | 0.0913 | 0.0913 | 44 |
+
+USD per accepted result. Mean cost of a stage by who filled it and who filled the other one:
+
+| stage | bidder | other stage by haiku | other stage by opus |
+|---|---|---|---|
+| reparatur | haiku | 0.0056 | 0.0062 |
+| reparatur | opus  | 0.0705 | 0.0702 |
+| bericht   | haiku | 0.0027 | 0.0026 |
+| bericht   | opus  | 0.0214 | 0.0211 |
+
+## What this does and does not show
+
+- No economy of scope in cost between these two stages: what a stage costs does not depend on who
+  filled the other one (differences of 0.0001 to 0.0006 USD, within the spread of ten runs). The
+  cache read of a stage is the same in every assignment (12,611 tokens in bericht by opus, 46,395 in
+  reparatur by opus): each stage is a fresh `claude --print` call whose cached prefix comes from the
+  harness and from the parallel runs of the same stage, not from the stage before. So here the cost of
+  the flow is the sum of the costs of its stages.
+- Where the flow price departs from that sum is failure and time. Both failed runs were the stage
+  bericht filled by haiku (aborted after a rejection at gate 2 and a runtime error); the money spent on
+  reparatur before it was lost with them. One failure in ten is weak evidence (9/10 is compatible with
+  a true rate between roughly 55 % and 100 %).
+- The time value decides the winner. With these numbers haiku-haiku is cheapest up to about 3.9 USD
+  per hour of waiting, haiku-opus between 3.9 and 8.9, opus-opus above. The mixed assignment
+  haiku-opus wins a band that no per-lot ranking finds: per lot, haiku is cheapest in both. opus-haiku
+  is never best.
+- Limits: ten runs per assignment; durations taken with ten runs in parallel; cache write priced at an
+  assumed 1.25 x input and haiku cache read at an assumed 0.1 x input (see `tarif-arten.json`); cache
+  write is 0.029 of the 0.070 USD of reparatur by opus, so that assumption matters. The cached prefix
+  is shared between parallel runs, so sequential runs would pay more cache write and less cache read.
+- Not built: bids for packages in the auction from these prices, and a reliability floor on the whole
+  flow as a side constraint of the buyer.

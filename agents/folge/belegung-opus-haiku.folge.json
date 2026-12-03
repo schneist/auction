@@ -1,0 +1,20 @@
+{
+  "description": "Assignment for the flow price trial: reparatur by opus, bericht by haiku",
+  "params": {},
+  "stufen": [
+    {
+      "name": "reparatur",
+      "flow": "../lots/reparatur/lot.flow.json",
+      "envelope": "../lots/reparatur/envelope.json",
+      "config": "../configs/opus.json",
+      "werte": {}
+    },
+    {
+      "name": "bericht",
+      "flow": "../lots/bericht/lot.flow.json",
+      "envelope": "../lots/bericht/envelope.json",
+      "config": "../configs/haiku.json",
+      "werte": {}
+    }
+  ]
+}
