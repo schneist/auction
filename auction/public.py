@@ -26,6 +26,8 @@ FORMAT = 1
 
 
 def publish(auction: Auction, announcement: dict, round_data: dict, award: dict) -> tuple[dict | None, list[Issue]]:
+    if isinstance(award, dict) and "scenario" in award:
+        return None, [Issue("ScenarioAward", "award.json", "this is a what-if award of a scenario; only the round's award is published")]
     bids, issues = winner.load_bids(round_data, auction, "round.json")
     if issues:
         return None, issues

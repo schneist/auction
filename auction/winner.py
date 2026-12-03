@@ -136,7 +136,7 @@ def _add(terms: dict[int, float], var: int, coef: float) -> dict[int, float]:
     return terms
 
 
-def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int]]:
+def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
     """Variables and constraints of one supplier's price function. Returns x and c variable ids."""
     x = {i: m.var(0, o.max, o.price) for i, o in bid.offers}
     qmax = {i: o.max for i, o in bid.offers}
@@ -195,11 +195,45 @@ def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int]]:
             m.row(_add({c[r.id]: 1.0}, js[0], 0.0) | {j: -1.0 for j in js}, lo=1 - len(js))
     for g in bid.exclusive:
         m.row({c[rid]: 1.0 for rid in g}, hi=1)
-    return x, c
+    return x, c, y
 
 
-def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None) -> dict:
-    """time_limit (seconds): stop early and return the best solution found, status \"time-limit\"."""
+def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
+    """Side constraints of thesis §4.2: (9) quantity per supplier, (10) per supplier and item,
+    (11) spend per supplier (lump sums not counted), (12, 13) number of winners."""
+    for bidder, lim in scenario.suppliers.items():
+        bid, x, y = bids[bidder], xs[bidder], ys[bidder]
+        if lim.min_quantity is not None or lim.max_quantity is not None:
+            m.row({v: 1.0 for v in x.values()}, lo=lim.min_quantity, hi=lim.max_quantity)
+        for item, (lo, hi) in lim.items.items():
+            m.row({x[item]: 1.0}, lo=lo, hi=hi)
+        if lim.min_spend is not None or lim.max_spend is not None:
+            terms = {x[i]: float(o.price) for i, o in bid.offers}
+            for r in bid.rules:
+                if r.effect.per_unit_kind:
+                    sign = -1.0 if r.effect.kind in PER_UNIT_DISCOUNTS else 1.0
+                    _add(terms, y[r.id], sign * r.effect.per_unit)
+            m.row(terms, lo=lim.min_spend, hi=lim.max_spend)
+    if scenario.max_winners is not None:
+        wins = []
+        for bidder, x in xs.items():
+            a = m.var(0, 1)
+            big = sum(o.max for _, o in bids[bidder].offers)
+            m.row(_add({v: 1.0 for v in x.values()}, a, -float(big)), hi=0)     # any quantity -> a = 1
+            wins.append(a)
+        m.row({a: 1.0 for a in wins}, hi=scenario.max_winners)
+
+
+def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None,
+          scenario_data: dict | None = None) -> dict:
+    """time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
+    scenario_data: side constraints (auction/scenario.py); the award then records them."""
+    from .scenario import parse_scenario
+    scenario = None
+    if scenario_data is not None:
+        scenario, issues = parse_scenario(scenario_data, {e.bidder: b for e, b in bids})
+        if issues:
+            raise ValueError("; ".join(i.render() for i in issues))
     h, highspy = _highs()
     if time_limit is not None:
         h.setOptionValue("time_limit", float(time_limit))
@@ -207,9 +241,11 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
                         ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
         h.setOptionValue(name, value)
     m = _Model(highspy)
-    xs, cs = {}, {}
+    xs, cs, ys = {}, {}, {}
     for entry, bid in bids:
-        xs[entry.bidder], cs[entry.bidder] = _build_bidder(m, bid)
+        xs[entry.bidder], cs[entry.bidder], ys[entry.bidder] = _build_bidder(m, bid)
+    if scenario is not None:
+        _scenario_rows(m, scenario, {e.bidder: b for e, b in bids}, xs, ys)
     for item in auction.items:                                                      # demand (1)
         m.row({xs[b][item.id]: 1.0 for b in xs if item.id in xs[b]}, lo=item.quantity)
 
@@ -226,6 +262,8 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     status = h.getModelStatus()
     result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [],
               "solver": {"name": "HiGHS", "version": h.version(), "threads": SOLVER_THREADS, "seed": SOLVER_SEED}}
+    if scenario_data is not None:
+        result["scenario"] = scenario_data
     if status == highspy.HighsModelStatus.kInfeasible:
         result["status"] = "infeasible"
         return result
@@ -258,8 +296,14 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     demand covered."""
     issues: list[Issue] = []
     keys = {"auction", "round", "status", "total", "winners", "solver"}
-    if not isinstance(award, dict) or set(award) != keys:
-        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)}")]
+    if not isinstance(award, dict) or set(award) - {"scenario"} != keys:
+        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario)")]
+    scenario = None
+    if "scenario" in award:
+        from .scenario import parse_scenario
+        scenario, s_issues = parse_scenario(award["scenario"], {e.bidder: b for e, b in bids})
+        if s_issues:
+            return [Issue(i.code, f"{path}:scenario{i.path[1:]}", i.message) for i in s_issues]
     if award["auction"] != auction.id or award["round"] != round_hash:
         issues.append(Issue("AwardMismatch", path, "award is for another auction or another set of bids"))
     if award["status"] == "infeasible":
@@ -304,7 +348,30 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     for item in auction.items:
         if covered[item.id] < item.quantity:
             issues.append(Issue("NotCovered", path, f"{item.id}: {covered[item.id]} of {item.quantity} {item.unit} covered"))
+    if scenario is not None:
+        from .scenario import scenario_issues
+        issues += scenario_issues(scenario, {e.bidder: b for e, b in bids}, award, path)
     return issues
+
+
+def ask_price(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, bidder: str, want: dict) -> dict:
+    """Price feedback (thesis §4.2.1): the lump-sum discount `bidder` would have needed for the
+    buyer to award it exactly `want`: the cheapest total with `want` fixed, minus the cheapest
+    total without. 0 if that award is already optimal."""
+    from .scenario import fixing
+    by = {e.bidder: b for e, b in bids}
+    if bidder not in by:
+        raise ValueError(f"{bidder!r} has no bid in this round")
+    base = solve(auction, bids, round_hash)
+    fixed = solve(auction, bids, round_hash, scenario_data=fixing(by[bidder], want))
+    out = {"bidder": bidder, "want": {i: q for i, q in want.items() if q}, "baseTotal": base["total"],
+           "status": fixed["status"]}
+    if base["status"] != "optimal" or fixed["status"] != "optimal":
+        return out
+    mine = next((w for w in fixed["winners"] if w["bidder"] == bidder), None)
+    out.update({"totalWithWant": fixed["total"], "ask": fixed["total"] - base["total"],
+                "theirPayment": mine["payment"] if mine else 0})
+    return out
 
 
 def round_hash(round_data: object) -> str:

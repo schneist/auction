@@ -172,7 +172,7 @@ def round_view(auction, d: Path, closed_now: dict) -> dict | None:
     return {"status": award.get("status"), "total": str(award.get("total", 0)),
             "solver": award.get("solver"), "roundHash": rh, "checked": not problems, "problems": problems,
             "stale": stale, "winners": winners, "coverage": coverage, "rejected": round_data.get("rejected", []),
-            "report": report, "published": published.is_file(),
+            "report": report, "published": published.is_file(), "scenarios": _scenarios(d),
             "publishedPath": f"public/{d.name}/public.json"}
 
 
@@ -274,6 +274,84 @@ def publish(auction_id: str, body: dict) -> dict:
     return state(auction_id)
 
 
+def _round_for_analysis(auction_id: str):
+    d = s._dir(auction_id)
+    rd = d / "round"
+    if not (rd / "award.json").is_file():
+        raise s.Problem(409, "run the round first")
+    auction = _announcement(d)
+    round_data, i1 = load_json(s._read(rd / "round.json"))
+    award, i2 = load_json(s._read(rd / "award.json"))
+    if i1 or i2:
+        raise s.Problem(422, "round files are not valid JSON")
+    bids, issues = winner.load_bids(round_data, auction, "round.json")
+    if issues:
+        raise s.Problem(422, "; ".join(i.render() for i in issues))
+    if award.get("status") != "optimal":
+        raise s.Problem(409, "the round has no award to compare with")
+    return d, auction, bids, winner.round_hash(round_data), award
+
+
+def _scenarios(d: Path) -> list[dict]:
+    out = []
+    sd = d / "round" / "scenarios"
+    for f in sorted(sd.glob("*.json"), key=lambda f: int(f.stem)) if sd.is_dir() else []:
+        a, issues = load_json(s._read(f))
+        if not issues:
+            out.append({"n": int(f.stem), "scenario": a.get("scenario"), "status": a.get("status"),
+                        "total": str(a.get("total", 0)),
+                        "winners": [{**w, "payment": str(w["payment"])} for w in a.get("winners", [])]})
+    return out
+
+
+def run_scenario(auction_id: str, body: dict) -> dict:
+    """A what-if award under side constraints (thesis §4.2). Solved here, without ase: no model is
+    involved and the official award does not change. Checked like the award, then kept in
+    round/scenarios/<n>.json."""
+    from auction.scenario import parse_scenario
+    d, auction, bids, rh, _ = _round_for_analysis(auction_id)
+    data = body.get("scenario")
+    _, issues = parse_scenario(data, {e.bidder: b for e, b in bids})
+    if issues:
+        raise s.Problem(422, "; ".join(i.render() for i in issues))
+    if not ROUND_LOCK.acquire(blocking=False):
+        raise s.Problem(409, "the solver is busy")
+    try:
+        award = winner.solve(auction, bids, rh, time_limit=60, scenario_data=data)
+    finally:
+        ROUND_LOCK.release()
+    if award["status"] not in ("optimal", "infeasible"):
+        raise s.Problem(504, f"no answer within 60 s ({award['status']})")
+    problems = winner.check_award(auction, bids, rh, award, "scenario")
+    if problems:
+        raise s.Problem(500, "the scenario's award fails the check: " + "; ".join(i.render() for i in problems))
+    sd = d / "round" / "scenarios"
+    sd.mkdir(exist_ok=True)
+    n = 1 + max((int(f.stem) for f in sd.glob("*.json") if f.stem.isdigit()), default=0)
+    (sd / f"{n}.json").write_text(json.dumps(award, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return state(auction_id)
+
+
+def ask(auction_id: str, body: dict) -> dict:
+    """Price feedback (thesis §4.2.1) for one supplier and the quantities it would like to win."""
+    d, auction, bids, rh, _ = _round_for_analysis(auction_id)
+    bidder = s._id(body.get("bidder"), "bidder")
+    by = {e.bidder: b for e, b in bids}
+    if bidder not in by:
+        raise s.Problem(404, f"{bidder!r} has no bid in this round")
+    want = body.get("want")
+    if not isinstance(want, dict) or any(by[bidder].offer(i) is None or not isinstance(q, int) or isinstance(q, bool)
+                                         or not 0 <= q <= by[bidder].offer(i).max for i, q in want.items()):
+        raise s.Problem(400, f"want: quantities within {bidder}'s offer")
+    if not ROUND_LOCK.acquire(blocking=False):
+        raise s.Problem(409, "the solver is busy")
+    try:
+        r = winner.ask_price(auction, bids, rh, bidder, want)
+    finally:
+        ROUND_LOCK.release()
+    return {k: (str(v) if k in ("baseTotal", "totalWithWant", "ask", "theirPayment") else v) for k, v in r.items()}
+
+
 def download(auction_id: str, what: str) -> tuple[bytes, str, str]:
     d = s._dir(auction_id)
     files = {"announcement": (d / "auction.json", "application/json", f"{auction_id}.json"),
@@ -285,7 +363,8 @@ def download(auction_id: str, what: str) -> tuple[bytes, str, str]:
     return f.read_bytes(), ctype, name
 
 
-POST_AUCTION = {"import": import_bid, "remove": remove_bid, "plan": plan_round, "run": run_round, "publish": publish}
+POST_AUCTION = {"import": import_bid, "remove": remove_bid, "plan": plan_round, "run": run_round, "publish": publish,
+                "scenario": run_scenario, "ask": ask}
 
 
 def get(h, parts: list[str]):

@@ -37,6 +37,8 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `report AUCTION ROUND AWARD [OUT]` | the result in plain language | same |
 | `publish AUCTION ROUND AWARD OUT` | what of the round may be public (`public.json`) | same |
 | `verify-own AUCTION PUBLIC BID` | as a supplier: your bid was considered, and if it won, the payment is right | same |
+| `scenario AUCTION ROUND SCENARIO OUT` | what-if award under side constraints (thesis §4.2) | same |
+| `ask-price AUCTION ROUND BIDDER WANT` | price feedback: the lump-sum discount needed to win WANT (§4.2.1) | same |
 
 Language reference: [docs/bid-language.md](docs/bid-language.md). Tests: `python3 -m unittest discover -s tests`.
 
@@ -55,7 +57,7 @@ The translation runs **at the bidder**, in the bidder's own container with the b
 Local only, German and English, no dependencies beyond the standard library.
 
 - **Suppliers:** `python3 gui/server.py`, then http://127.0.0.1:8765/: offer in your own words → translation → check with price chart → sign → export. Details in [docs/bidding.md](docs/bidding.md).
-- **Auctioneer:** `python3 gui/server.py --role auctioneer`: announcement → bid inbox → run the round → award with spend and coverage. Details in [docs/winner-determination.md](docs/winner-determination.md).
+- **Auctioneer:** `python3 gui/server.py --role auctioneer`: announcement → bid inbox → run the round → award with spend and coverage → scenarios and price feedback. Details in [docs/winner-determination.md](docs/winner-determination.md).
 - **Public results:** a static page built from `public/` (`python3 site/build.py _site`), deployed to GitHub Pages; suppliers check their own bid with `verify-own`. Details in [docs/winner-determination.md](docs/winner-determination.md#publishing).
 
 ## How the winners are found

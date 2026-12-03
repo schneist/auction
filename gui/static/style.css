@@ -89,3 +89,7 @@ main { overflow-wrap: anywhere; }
 .checks li.ok { color: var(--ok); }
 .checks li.bad { color: var(--err); }
 #auction-select[hidden] { display: none; }
+#sc-suppliers th:nth-child(1), #sc-suppliers td:nth-child(1) { width: 22%; }
+#sc-suppliers th:nth-child(2), #sc-suppliers td:nth-child(2) { width: 16%; }
+#sc-suppliers th { overflow-wrap: normal; hyphens: auto; }
+#sc-suppliers input[type="checkbox"] { width: auto; }

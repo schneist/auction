@@ -83,6 +83,22 @@
     <button type="button" id="publish" data-t="publish">Publish results</button>
     <p id="published" class="ok" hidden></p>
   </section>
+
+  <section id="s-analysis" hidden>
+    <h2><span class="n">5</span><span data-t="s5">Scenarios and price feedback</span></h2>
+    <p data-t="scenarioHelp">What would the award cost under other rules? A scenario adds side constraints and is solved next to the official award, which does not change.</p>
+    <label><span data-t="maxWinners">At most this many winners (empty: any)</span> <input id="sc-max-winners" type="number" min="1"></label>
+    <table id="sc-suppliers"><thead><tr><th data-t="bidder">Supplier</th><th data-t="exclude">Exclude</th><th data-t="minQty">Min. quantity</th><th data-t="maxQty">Max. quantity</th><th data-t="maxSpend">Max. spend</th></tr></thead><tbody></tbody></table>
+    <button type="button" id="sc-run" data-t="scRun">Solve this scenario</button>
+    <table id="sc-results"><thead><tr><th>#</th><th data-t="scWhat">Scenario</th><th data-t="total">Total</th><th data-t="scDiff">vs. award</th><th data-t="winners">Winners</th></tr></thead><tbody></tbody></table>
+
+    <h3 data-t="askTitle">Price feedback</h3>
+    <p data-t="askHelp">What lump-sum discount would a supplier have needed to win the quantities it wants?</p>
+    <div class="row"><select id="ask-bidder"></select></div>
+    <div id="ask-items" class="grid"></div>
+    <button type="button" id="ask-run" data-t="askRun">Compute</button>
+    <p id="ask-result"></p>
+  </section>
 </main>
 </body>
 </html>

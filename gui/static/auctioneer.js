@@ -16,7 +16,15 @@ const T = {
     rulesApplied: "Rules applied", payment: "Payment", spend: "Spend by supplier", coverage: "Demand covered",
     report: "Download report", awardFile: "Download award.json", publishTitle: "Publish", publish: "Publish results",
     publishHelp: "Writes what may be public into the repository: the announcement, the award, and the hashes of all bids considered. Bids that did not win appear only as their hash. Commit and push it to update the results page.",
-    publishedAt: "Published to", commitHint: "commit and push it to update the results page.", none: "none", optimal: "optimal", infeasible: "infeasible: the bids cannot cover the demand",
+    publishedAt: "Published to", commitHint: "commit and push it to update the results page.",
+    s5: "Scenarios and price feedback", scenarioHelp: "What would the award cost under other rules? A scenario adds side constraints and is solved next to the official award, which does not change.",
+    maxWinners: "At most this many winners (empty: any)", exclude: "Exclude", minQty: "Min. quantity", maxQty: "Max. quantity", maxSpend: "Max. spend",
+    scRun: "Solve this scenario", scWhat: "Scenario", scDiff: "vs. award", askTitle: "Price feedback",
+    askHelp: "What lump-sum discount would a supplier have needed to win the quantities it wants?", askRun: "Compute",
+    noLimits: "no limits", excluded: "excluded", atMostWinners: "at most {n} winners", spendMax: "spend at most", qtyRange: "quantity",
+    scInfeasible: "no award possible", askNeeded: "{b} would have needed a lump-sum discount of {ask} to win {want}. Its bid asks {pay} for that; the total would be {with} instead of {base}.",
+    askZero: "{b} already wins exactly {want} in the award: no discount needed.", askImpossible: "No award is possible with {b} winning exactly {want}.",
+    badAmount: "amounts: digits with at most {n} decimal places, e.g. 20000 or 20000,50", none: "none", optimal: "optimal", infeasible: "infeasible: the bids cannot cover the demand",
     checkedOk: "checked independently: ok", checkedBad: "independent check FAILED", total: "Total", solver: "Solver", round: "Round",
     noAuction: "No announcement yet: create one.", removeItem: "remove", confirmRemove: "Move this bid out of the inbox?",
     noBids: "No bids yet.", of: "of", noRules: "No rules: base prices only.", totalLegend: "total", unitLegend: "per unit",
@@ -35,7 +43,15 @@ const T = {
     rulesApplied: "Angewandte Regeln", payment: "Zahlung", spend: "Ausgaben je Lieferant", coverage: "Gedeckter Bedarf",
     report: "Bericht herunterladen", awardFile: "award.json herunterladen", publishTitle: "Veröffentlichen", publish: "Ergebnis veröffentlichen",
     publishHelp: "Schreibt, was öffentlich sein darf, ins Repository: die Ausschreibung, den Zuschlag und die Hashes aller berücksichtigten Gebote. Gebote, die nicht gewonnen haben, erscheinen nur als Hash. Committen und pushen Sie es, um die Ergebnisseite zu aktualisieren.",
-    publishedAt: "Veröffentlicht nach", commitHint: "committen und pushen Sie es, um die Ergebnisseite zu aktualisieren.", none: "keine", optimal: "optimal", infeasible: "unlösbar: Die Gebote decken den Bedarf nicht",
+    publishedAt: "Veröffentlicht nach", commitHint: "committen und pushen Sie es, um die Ergebnisseite zu aktualisieren.",
+    s5: "Szenarien und Preis-Feedback", scenarioHelp: "Was würde der Zuschlag unter anderen Regeln kosten? Ein Szenario fügt Nebenbedingungen hinzu und wird neben dem offiziellen Zuschlag gelöst; dieser ändert sich nicht.",
+    maxWinners: "Höchstens so viele Gewinner (leer: beliebig)", exclude: "Ausschließen", minQty: "Mindestmenge", maxQty: "Höchstmenge", maxSpend: "Höchstens Ausgaben",
+    scRun: "Szenario lösen", scWhat: "Szenario", scDiff: "ggü. Zuschlag", askTitle: "Preis-Feedback",
+    askHelp: "Welchen Pauschalrabatt hätte ein Lieferant gebraucht, um die gewünschten Mengen zu gewinnen?", askRun: "Berechnen",
+    noLimits: "keine Einschränkung", excluded: "ausgeschlossen", atMostWinners: "höchstens {n} Gewinner", spendMax: "Ausgaben höchstens", qtyRange: "Menge",
+    scInfeasible: "kein Zuschlag möglich", askNeeded: "{b} hätte einen Pauschalrabatt von {ask} gebraucht, um {want} zu gewinnen. Sein Gebot verlangt dafür {pay}; die Summe wäre {with} statt {base}.",
+    askZero: "{b} gewinnt im Zuschlag bereits genau {want}: kein Rabatt nötig.", askImpossible: "Mit {b} als Gewinner von genau {want} ist kein Zuschlag möglich.",
+    badAmount: "Beträge: Ziffern mit höchstens {n} Nachkommastellen, z. B. 20000 oder 20000,50", none: "keine", optimal: "optimal", infeasible: "unlösbar: Die Gebote decken den Bedarf nicht",
     checkedOk: "unabhängig geprüft: in Ordnung", checkedBad: "unabhängige Prüfung FEHLGESCHLAGEN", total: "Summe", solver: "Solver", round: "Runde",
     noAuction: "Noch keine Ausschreibung: Legen Sie eine an.", removeItem: "entfernen", confirmRemove: "Dieses Gebot aus dem Eingang nehmen?",
     noBids: "Noch keine Gebote.", of: "von", noRules: "Keine Regeln: nur Grundpreise.", totalLegend: "gesamt", unitLegend: "je Einheit",
@@ -221,6 +237,116 @@ function render(s) {
   $("s-round").hidden = !!s.round || accepted === 0;
   $("s-award").hidden = !s.round;
   if (s.round) renderAward(s.round, s.auction);
+  renderAnalysis(s);
+}
+
+const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+
+function toMinor(text, a) {
+  // an amount typed in currency units -> minor units, exactly (no floating point)
+  const v = text.trim();
+  if (!v) return null;
+  const m = a.minorUnits === 0 ? v.match(/^(\d+)$/) : v.match(new RegExp(`^(\\d+)(?:[.,](\\d{1,${a.minorUnits}}))?$`));
+  if (!m) throw new Error(fill(t("badAmount"), { n: a.minorUnits }));
+  return Number(BigInt(m[1]) * 10n ** BigInt(a.minorUnits) + BigInt((m[2] || "").padEnd(a.minorUnits, "0") || "0"));
+}
+
+function describeScenario(sc, a) {
+  const parts = [];
+  if (sc.maxWinners) parts.push(fill(t("atMostWinners"), { n: sc.maxWinners }));
+  for (const [b, lim] of Object.entries(sc.suppliers || {})) {
+    if (lim.maxQuantity === 0) { parts.push(`${b} ${t("excluded")}`); continue; }
+    if (lim.minQuantity !== undefined || lim.maxQuantity !== undefined) parts.push(`${b}: ${t("qtyRange")} ${lim.minQuantity ?? 0}–${lim.maxQuantity ?? "∞"}`);
+    if (lim.maxSpend !== undefined) parts.push(`${b}: ${t("spendMax")} ${money(lim.maxSpend, a)}`);
+  }
+  return parts.length ? parts.join("; ") : t("noLimits");
+}
+
+function renderAnalysis(s) {
+  const r = s.round;
+  const a = s.auction;
+  $("s-analysis").hidden = !(r && r.status === "optimal");
+  if ($("s-analysis").hidden) return;
+  const accepted = s.bids.filter((b) => b.status === "accepted");
+  const tb = $("sc-suppliers").querySelector("tbody");
+  if (tb.dataset.round !== r.roundHash) {  // keep what the auctioneer typed while the round is the same
+    tb.dataset.round = r.roundHash;
+    tb.replaceChildren(...accepted.map((b) => {
+      const tr = el("tr");
+      tr.dataset.bidder = b.bidder;
+      tr.appendChild(el("td", b.bidder));
+      for (const [key, type] of [["exclude", "checkbox"], ["minQuantity", "number"], ["maxQuantity", "number"], ["maxSpend", "text"]]) {
+        const td = el("td");
+        const inp = el("input");
+        inp.type = type;
+        inp.dataset.key = key;
+        if (type === "number") inp.min = "0";
+        if (key === "maxSpend") inp.placeholder = a.currency;
+        td.appendChild(inp);
+        tr.appendChild(td);
+      }
+      return tr;
+    }));
+    $("ask-bidder").replaceChildren(...accepted.map((b) => { const o = el("option", b.bidder); o.value = b.bidder; return o; }));
+    renderAskItems();
+  }
+  const official = BigInt(r.total);
+  const rb = $("sc-results").querySelector("tbody");
+  rb.replaceChildren(...(r.scenarios || []).slice().reverse().map((x) => {
+    const tr = el("tr");
+    tr.appendChild(el("td", String(x.n)));
+    tr.appendChild(el("td", describeScenario(x.scenario, a)));
+    if (x.status !== "optimal") {
+      const td = el("td", t("scInfeasible"), "bad");
+      td.colSpan = 3;
+      tr.appendChild(td);
+      return tr;
+    }
+    tr.appendChild(el("td", money(x.total, a), "num"));
+    const diff = BigInt(x.total) - official;
+    const pct = official > 0n ? (Number(diff * 10000n / official) / 100).toFixed(2).replace(".", lang === "de" ? "," : ".") : "–";
+    tr.appendChild(el("td", `${diff >= 0n ? "+" : ""}${money(diff.toString(), a)} (${diff >= 0n ? "+" : ""}${pct} %)`, diff > 0n ? "num bad" : "num"));
+    tr.appendChild(el("td", x.winners.map((w) => `${w.bidder}: ${Object.entries(w.quantities).map(([i, q]) => `${q} ${i}`).join(", ")}`).join(" · ")));
+    return tr;
+  }));
+}
+
+function renderAskItems() {
+  const b = current.bids.find((x) => x.bidder === $("ask-bidder").value);
+  $("ask-items").replaceChildren(...(b ? b.view.offers : []).map((o) => {
+    const l = el("label");
+    l.appendChild(el("span", `${o.item} (≤ ${o.max})`));
+    const inp = el("input");
+    inp.type = "number";
+    inp.min = "0";
+    inp.max = String(o.max);
+    inp.dataset.item = o.item;
+    l.appendChild(inp);
+    return l;
+  }));
+  $("ask-result").textContent = "";
+}
+
+function readScenario() {
+  const a = current.auction;
+  const sc = {};
+  const mw = $("sc-max-winners").value.trim();
+  if (mw) sc.maxWinners = Number(mw);
+  const sup = {};
+  for (const tr of $("sc-suppliers").querySelectorAll("tbody tr")) {
+    const v = (k) => tr.querySelector(`[data-key="${k}"]`);
+    const lim = {};
+    if (v("exclude").checked) lim.maxQuantity = 0;
+    else {
+      if (v("minQuantity").value !== "") lim.minQuantity = Number(v("minQuantity").value);
+      if (v("maxQuantity").value !== "") lim.maxQuantity = Number(v("maxQuantity").value);
+      const ms = toMinor(v("maxSpend").value, a);
+      if (ms !== null) lim.maxSpend = ms;
+    }
+    if (Object.keys(lim).length) sup[tr.dataset.bidder] = lim;
+  }
+  if (Object.keys(sup).length) sc.suppliers = sup;
+  return sc;
 }
 
 function showBid(b) {
@@ -301,6 +427,23 @@ function wire() {
     } finally {
       $("import").value = "";
     }
+  }));
+  $("sc-run").addEventListener("click", () => guard(async () => {
+    current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/scenario`, { scenario: readScenario() });
+    render(current);
+  }));
+  $("ask-bidder").addEventListener("change", renderAskItems);
+  $("ask-run").addEventListener("click", () => guard(async () => {
+    const a = current.auction;
+    const want = {};
+    for (const inp of $("ask-items").querySelectorAll("input")) if (inp.value !== "") want[inp.dataset.item] = Number(inp.value);
+    const bidder = $("ask-bidder").value;
+    const r = await api("POST", `/api/auction/${encodeURIComponent(a.id)}/ask`, { bidder, want });
+    const w = Object.entries(r.want).map(([i, q]) => `${q} ${i}`).join(", ") || "0";
+    $("ask-result").textContent = r.status !== "optimal"
+      ? fill(t("askImpossible"), { b: bidder, want: w })
+      : r.ask === "0" ? fill(t("askZero"), { b: bidder, want: w })
+      : fill(t("askNeeded"), { b: bidder, want: w, ask: money(r.ask, a), pay: money(r.theirPayment, a), with: money(r.totalWithWant, a), base: money(r.baseTotal, a) });
   }));
   $("publish").addEventListener("click", () => guard(async () => {
     current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/publish`, {});

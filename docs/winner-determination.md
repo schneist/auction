@@ -83,8 +83,41 @@ so the floating-point solver is not asked to compare cents against millions. Pay
 pay-as-bid: every winner receives p_s(x_s) of its own bid. If the bids cannot cover the
 demand, the round is `infeasible` and nobody wins.
 
-The thesis' side constraints for scenario analysis (§4.2, 9–13) and its price feedback
-(§4.2.1) are not part of this yet.
+## Scenarios and price feedback
+
+A scenario adds the side constraints of thesis §4.2 and is solved next to the official award,
+which it never changes:
+
+```json
+{ "maxWinners": 2,
+  "suppliers": { "acme": { "minQuantity": 5, "maxQuantity": 25, "minSpend": 100000, "maxSpend": 2000000,
+                           "items": { "muc-vie": { "min": 0, "max": 10 } } } } }
+```
+
+(9) quantity of a supplier over all items, (10) per item, (11) spend with a supplier: base
+prices with the per-unit discounts and markups applied, lump sums not counted, (12, 13) number
+of winners. Every field is optional; `maxQuantity: 0` excludes a supplier. The award of a
+scenario records the scenario; `check-award` then also checks every side constraint exactly.
+`publish` refuses such an award: only the round's own award is published.
+
+Price feedback (§4.2.1): the lump-sum discount a supplier would have needed for the buyer to
+award it exactly the quantities it wants, i.e. the cheapest total with those quantities fixed
+minus the cheapest total without.
+
+```
+python3 bin/auction.py scenario  auction.json round.json scenario.json scenario-award.json
+python3 bin/auction.py ask-price auction.json round.json bora want.json     # want: {"muc-vie": 20}
+```
+
+In the auctioneer GUI (section 5) scenarios are entered as a form (number of winners; per
+supplier exclude, quantity range, maximum spend), solved without ase (no model is involved and
+nothing official changes), checked, kept in `round/scenarios/<n>.json` and listed with their
+cost against the award. Example: at most one winner costs +920.00 EUR (+2.40 %); bora would
+have needed a lump-sum discount of 1,400.00 EUR to win all 20 Munich–Vienna loads.
+
+Tests: brute force over every quantity and every allowed choice of discounts (a spend limit can
+make a dearer choice the only allowed one) on 200 random rounds with random scenarios, 114 of
+them solvable and 86 not.
 
 ## Trust
 

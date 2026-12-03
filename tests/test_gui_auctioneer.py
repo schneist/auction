@@ -61,6 +61,7 @@ class AuctioneerApiTest(unittest.TestCase):
         os.environ["ASE"] = str(ROOT / "tests" / "fake_ase.py")
         os.environ["ASE_RECORDS"] = tempfile.mkdtemp(prefix="gui-records-")
         shutil.rmtree(self.ws / "auctions", ignore_errors=True)
+        shutil.rmtree(self.ws / "public", ignore_errors=True)
 
     def call(self, method, path, body=None, host=None):
         c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
@@ -231,6 +232,34 @@ class AuctioneerApiTest(unittest.TestCase):
         self.assertEqual(status, 409)
         self.assertIn("WrongTotal", r["error"])
         self.assertFalse((self.ws / "public").exists())
+
+    @unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
+    def test_scenarios_and_price_feedback(self):
+        aid = self.announce()
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/scenario", {"scenario": {}})[0], 409)  # no round yet
+        self.import_all(aid)
+        self.run_round(aid)
+        official = (self.ws / "auctions" / aid / "round" / "award.json").read_text()
+        status, s = self.call("POST", f"/api/auction/{aid}/scenario", {"scenario": {"maxWinners": 1}})
+        self.assertEqual(status, 200, s)
+        sc = s["round"]["scenarios"]
+        self.assertEqual([(x["n"], x["status"], x["total"]) for x in sc], [(1, "optimal", "3912000")])
+        _, s = self.call("POST", f"/api/auction/{aid}/scenario", {"scenario": {"suppliers": {"acme": {"maxQuantity": 0}, "carla": {"maxQuantity": 0}}}})
+        self.assertEqual(s["round"]["scenarios"][1]["status"], "infeasible")  # bora alone cannot cover Salzburg-Linz
+        self.assertEqual((self.ws / "auctions" / aid / "round" / "award.json").read_text(), official)  # unchanged
+        self.assertEqual(s["round"]["total"], "3820000")
+        status, r = self.call("POST", f"/api/auction/{aid}/scenario", {"scenario": {"suppliers": {"mallory": {}}}})
+        self.assertEqual(status, 422)
+        self.assertIn("UnknownBidder", r["error"])
+        status, r = self.call("POST", f"/api/auction/{aid}/ask", {"bidder": "bora", "want": {"muc-vie": 20}})
+        self.assertEqual((status, r["ask"], r["totalWithWant"], r["theirPayment"]), (200, "140000", "3960000", "1840000"))
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/ask", {"bidder": "bora", "want": {"sbg-lnz": 1}})[0], 400)
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/ask", {"bidder": "bora", "want": {"muc-vie": 21}})[0], 400)
+        # a scenario award is never published
+        status, s = self.call("POST", f"/api/auction/{aid}/publish", {})
+        self.assertEqual(status, 200)
+        pub = json.loads((self.ws / "public" / aid / "public.json").read_text())
+        self.assertEqual(pub["award"]["total"], 3820000)
 
     def test_run_needs_the_approved_procedure(self):
         aid = self.announce()

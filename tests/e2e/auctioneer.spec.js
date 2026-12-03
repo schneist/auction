@@ -83,6 +83,31 @@ const shots = process.env.SHOTS || "";
     step("published into public/", fs.existsSync(path.join(ws, "public/lanes-2027-q1/public.json"))
       && (await page.textContent("#published")).includes("public/lanes-2027-q1/public.json"));
     if (shots) await page.screenshot({ path: path.join(shots, "g2-award.png"), fullPage: true });
+    // scenarios (thesis §4.2) and price feedback (§4.2.1)
+    await page.waitForSelector("#s-analysis:not([hidden])");
+    await page.fill("#sc-max-winners", "1");
+    await page.click("#sc-run");
+    await until(() => document.querySelectorAll("#sc-results tbody tr").length === 1);
+    const row1 = await page.textContent("#sc-results tbody tr");
+    step("at most 1 winner: 39.120,00 EUR, +920,00 EUR", row1.includes("39.120,00 EUR") && row1.includes("+920,00 EUR") && row1.includes("+2,40 %") && row1.includes("höchstens 1 Gewinner"));
+    await page.fill("#sc-max-winners", "");
+    await page.locator('#sc-suppliers tr[data-bidder="acme"] [data-key="maxSpend"]').fill("26999,99");
+    await page.click("#sc-run");
+    await until(() => document.querySelectorAll("#sc-results tbody tr").length === 2);
+    step("spend limit typed in currency is kept exactly", (await page.textContent("#sc-results tbody tr")).includes("26.999,99 EUR"));
+    await page.locator('#sc-suppliers tr[data-bidder="acme"] [data-key="maxSpend"]').fill("");
+    await page.locator('#sc-suppliers tr[data-bidder="acme"] [data-key="exclude"]').check();
+    await page.locator('#sc-suppliers tr[data-bidder="carla"] [data-key="exclude"]').check();
+    await page.click("#sc-run");
+    await until(() => document.querySelectorAll("#sc-results tbody tr").length === 3);
+    step("bora alone: no award possible", (await page.textContent("#sc-results tbody tr")).includes("kein Zuschlag möglich"));
+    step("official award unchanged", (await page.textContent("#award-status")).includes("38.200,00 EUR"));
+    await page.selectOption("#ask-bidder", "bora");
+    await page.fill('#ask-items input[data-item="muc-vie"]', "20");
+    await page.click("#ask-run");
+    await until(() => document.querySelector("#ask-result").textContent.length > 0);
+    step("price feedback: bora needed 1.400,00 EUR", (await page.textContent("#ask-result")).includes("1.400,00 EUR"));
+    if (shots) await page.locator("#s-analysis").screenshot({ path: path.join(shots, "g4-analysis.png") });
     await page.setViewportSize({ width: 390, height: 800 });
     const wide = await page.evaluate(() => [...document.querySelectorAll("body *")]
       .filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible" && e.clientWidth > 0)
