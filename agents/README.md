@@ -203,3 +203,34 @@ With a success floor of 0.95: haiku-opus from 56 s, opus-opus from 34 s, nothing
 - Not changed: the bid language (attributes live in a file next to the bids), the CLI and the round
   flow. `solve` without `side` behaves as before (107 tests pass; the new test fails when the solver
   ignores the constraint).
+
+# Trial 4: orders compete for scarce capacity (2026-12-03)
+
+Coordination between agents proper: several orders want the same fast bidder, and it cannot serve
+them all. `auftraege.py round3 round4/orders.json round4/capacity.json` puts three runs of the same
+flow into one auction, each with its own deadline and with what missing it costs the buyer, and
+limits the number of stages opus may win. No new model runs; prices and seconds are those of trial 3.
+The orders are an assumed scenario: a 40 s / 0.50 USD, b 60 s / 0.05 USD, c 60 s / 0.02 USD.
+
+| opus stages available | a (40 s) | b (60 s) | c (60 s) | total (USD) | worth of this unit |
+|---|---|---|---|---|---|
+| 0 | late | late | late | 0.5956 | |
+| 1 | late | haiku-opus | late | 0.5642 | 0.0314 |
+| 2 | opus-opus | late | late | 0.1787 | 0.3855 |
+| 3 | opus-opus | haiku-opus | late | 0.1472 | 0.0314 |
+| 4 | opus-opus | haiku-opus | haiku-opus | 0.1458 | 0.0014 |
+| 5 | as with 4, one unit unused | | | 0.1458 | 0 |
+
+- The winner determination gives the scarce capacity to the orders whose deadlines are worth most,
+  and it takes it back: with one unit b is on time, with two units b loses its unit to a.
+- The worth of a unit is read off the awards and is not falling: 0.0314, then 0.3855, then 0.0314.
+  Order a needs two units together or none (opus-opus is the only assignment under 40 s), so the
+  first unit alone is worth little. That is the complementarity the question about economies of scope
+  was after: here it sits on the demand side, in the structure of the flow, not in the bidders' costs.
+  With such jumps there is no single price per unit that clears the market; the allocation has to
+  be computed, which is what the auction is for.
+- Limits: `lateCost` is stated by the buyer and assumed here; it is the one number that has to come
+  from outside. A late order is entered as a bid of the buyer against itself (`verzug`), `puenktlich`
+  costs the smallest amount the language allows. Payment stays pay-as-bid: opus is paid its bid, not
+  the worth of the unit; who should get that difference is a question of the auction's rules, not
+  answered here. Capacity counts stages, not seconds or parallel calls.

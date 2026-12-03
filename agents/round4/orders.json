@@ -1,0 +1,9 @@
+{
+  "note": "Assumed scenario, not measured: three runs of the same flow. lateCost is what missing the deadline costs the buyer, in USD.",
+  "capacity": { "bidder": "opus", "from": 0, "to": 5 },
+  "orders": [
+    { "id": "a", "deadlineSeconds": 40, "lateCost": 0.50 },
+    { "id": "b", "deadlineSeconds": 60, "lateCost": 0.05 },
+    { "id": "c", "deadlineSeconds": 60, "lateCost": 0.02 }
+  ]
+}
