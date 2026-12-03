@@ -83,3 +83,9 @@ button.link { background: none; color: var(--accent); padding: 0; margin: 0; tex
   #bids td:last-child, #bids th:last-child { width: 72px; }
 }
 main { overflow-wrap: anywhere; }
+.checks { list-style: none; padding-left: 0; }
+.checks li::before { content: "✓ "; }
+.checks li.bad::before { content: "✗ "; }
+.checks li.ok { color: var(--ok); }
+.checks li.bad { color: var(--err); }
+#auction-select[hidden] { display: none; }

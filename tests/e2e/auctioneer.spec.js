@@ -78,6 +78,10 @@ const shots = process.env.SHOTS || "";
     step("covered demand drawn as full bars", fills.length === 3 && fills.every((w) => w === "100%"));
     step("dropdown shows the bids", (await page.textContent("#auction-select")).includes("3 gebote"));
     step("round section gone, inbox frozen", (await page.isHidden("#s-round")) && (await page.isDisabled("#import")));
+    await page.click("#publish");
+    await page.waitForSelector("#published:not([hidden])");
+    step("published into public/", fs.existsSync(path.join(ws, "public/lanes-2027-q1/public.json"))
+      && (await page.textContent("#published")).includes("public/lanes-2027-q1/public.json"));
     if (shots) await page.screenshot({ path: path.join(shots, "g2-award.png"), fullPage: true });
     await page.setViewportSize({ width: 390, height: 800 });
     const wide = await page.evaluate(() => [...document.querySelectorAll("body *")]

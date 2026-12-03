@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>Auction results</title>
+<link rel="stylesheet" href="style.css">
+<script src="common.js" defer></script>
+<script src="results.js" defer></script>
+</head>
+<body>
+<header>
+  <h1 data-t="title">Auction results</h1>
+  <div class="lang"><button type="button" id="lang-en">EN</button><button type="button" id="lang-de">DE</button></div>
+</header>
+<main>
+  <p class="lead" data-t="lead">Results of procurement auctions with plain-language bids, the LESS bidding language and an open-source solver. Each award was checked independently before it was published. Bids that did not win appear only as their hash.</p>
+  <div id="error" class="error" hidden></div>
+  <section>
+    <select id="auction-select"></select>
+    <p id="none" hidden data-t="none">No results published yet.</p>
+  </section>
+
+  <section id="result" hidden>
+    <h2 id="r-title"></h2>
+    <p id="r-status"></p>
+    <ul id="r-consistency" class="checks"></ul>
+    <h3 data-t="demand">What was needed</h3>
+    <table id="r-items"><thead><tr><th data-t="item">Item</th><th data-t="quantity">Demand</th></tr></thead><tbody></tbody></table>
+    <h3 data-t="winners">Award</h3>
+    <table id="r-winners"><thead><tr><th data-t="supplier">Supplier</th><th data-t="quantities">Quantities</th><th data-t="rules">Rules applied</th><th data-t="payment">Payment</th></tr></thead><tbody></tbody></table>
+    <h3 data-t="spend">Spend by supplier</h3>
+    <div id="r-spend"></div>
+    <h3 data-t="coverage">Demand covered</h3>
+    <div id="r-coverage"></div>
+    <h3 data-t="considered">Bids considered</h3>
+    <table id="r-considered"><thead><tr><th data-t="hash">Bid hash</th><th data-t="supplier">Supplier</th></tr></thead><tbody></tbody></table>
+    <p class="meta" id="r-meta"></p>
+    <a id="r-download" class="button secondary" data-t="download">Download public.json</a>
+  </section>
+
+  <section id="verify" hidden>
+    <h2 data-t="verifyTitle">Check your own bid</h2>
+    <p data-t="verifyHelp">If you bid in this auction, you can check with your own bid.json that it was considered, and if it won, that the published payment is what your bid asks for the awarded quantities. You need the announcement you bid on (auction.json), this page's public.json and the code of this project:</p>
+    <pre id="verify-cmd"></pre>
+  </section>
+</main>
+</body>
+</html>

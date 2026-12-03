@@ -27,3 +27,4 @@ jobs:
       - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
       - run: node tests/e2e/gui.spec.js
       - run: node tests/e2e/auctioneer.spec.js
+      - run: node tests/e2e/site.spec.js

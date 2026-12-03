@@ -14,7 +14,9 @@ const T = {
     showPlan: "Show the procedure", approve: "I approve this procedure, hash", run: "Run the round", running: "Solving …",
     stale: "The bids in the inbox differ from the bids of this round.", winners: "Winners", quantities: "Quantities",
     rulesApplied: "Rules applied", payment: "Payment", spend: "Spend by supplier", coverage: "Demand covered",
-    report: "Download report", awardFile: "Download award.json", none: "none", optimal: "optimal", infeasible: "infeasible: the bids cannot cover the demand",
+    report: "Download report", awardFile: "Download award.json", publishTitle: "Publish", publish: "Publish results",
+    publishHelp: "Writes what may be public into the repository: the announcement, the award, and the hashes of all bids considered. Bids that did not win appear only as their hash. Commit and push it to update the results page.",
+    publishedAt: "Published to", commitHint: "commit and push it to update the results page.", none: "none", optimal: "optimal", infeasible: "infeasible: the bids cannot cover the demand",
     checkedOk: "checked independently: ok", checkedBad: "independent check FAILED", total: "Total", solver: "Solver", round: "Round",
     noAuction: "No announcement yet: create one.", removeItem: "remove", confirmRemove: "Move this bid out of the inbox?",
     noBids: "No bids yet.", of: "of", noRules: "No rules: base prices only.", totalLegend: "total", unitLegend: "per unit",
@@ -31,7 +33,9 @@ const T = {
     showPlan: "Verfahren anzeigen", approve: "Ich gebe dieses Verfahren frei, Hash", run: "Runde durchführen", running: "Löse …",
     stale: "Die Gebote im Eingang weichen von den Geboten dieser Runde ab.", winners: "Zuschlag", quantities: "Mengen",
     rulesApplied: "Angewandte Regeln", payment: "Zahlung", spend: "Ausgaben je Lieferant", coverage: "Gedeckter Bedarf",
-    report: "Bericht herunterladen", awardFile: "award.json herunterladen", none: "keine", optimal: "optimal", infeasible: "unlösbar: Die Gebote decken den Bedarf nicht",
+    report: "Bericht herunterladen", awardFile: "award.json herunterladen", publishTitle: "Veröffentlichen", publish: "Ergebnis veröffentlichen",
+    publishHelp: "Schreibt, was öffentlich sein darf, ins Repository: die Ausschreibung, den Zuschlag und die Hashes aller berücksichtigten Gebote. Gebote, die nicht gewonnen haben, erscheinen nur als Hash. Committen und pushen Sie es, um die Ergebnisseite zu aktualisieren.",
+    publishedAt: "Veröffentlicht nach", commitHint: "committen und pushen Sie es, um die Ergebnisseite zu aktualisieren.", none: "keine", optimal: "optimal", infeasible: "unlösbar: Die Gebote decken den Bedarf nicht",
     checkedOk: "unabhängig geprüft: in Ordnung", checkedBad: "unabhängige Prüfung FEHLGESCHLAGEN", total: "Summe", solver: "Solver", round: "Runde",
     noAuction: "Noch keine Ausschreibung: Legen Sie eine an.", removeItem: "entfernen", confirmRemove: "Dieses Gebot aus dem Eingang nehmen?",
     noBids: "Noch keine Gebote.", of: "von", noRules: "Keine Regeln: nur Grundpreise.", totalLegend: "gesamt", unitLegend: "je Einheit",
@@ -258,6 +262,9 @@ function renderAward(r, a) {
   }))));
   const sv = r.solver || {};
   $("award-meta").textContent = `${t("solver")}: ${sv.name || ""} ${sv.version || ""}, threads ${sv.threads}, seed ${sv.seed} · ${t("round")}: ${r.roundHash}`;
+  $("publish").hidden = !r.checked || r.status !== "optimal";
+  $("published").hidden = !r.published;
+  $("published").textContent = r.published ? `${t("publishedAt")} ${r.publishedPath}: ${t("commitHint")}` : "";
   $("download-report").href = `/api/auction/${encodeURIComponent(a.id)}/download/report`;
   $("download-award").href = `/api/auction/${encodeURIComponent(a.id)}/download/award`;
 }
@@ -294,6 +301,10 @@ function wire() {
     } finally {
       $("import").value = "";
     }
+  }));
+  $("publish").addEventListener("click", () => guard(async () => {
+    current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/publish`, {});
+    render(current);
   }));
   $("show-plan").addEventListener("click", () => guard(async () => {
     const p = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/plan`, {});

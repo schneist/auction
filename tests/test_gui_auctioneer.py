@@ -197,6 +197,41 @@ class AuctioneerApiTest(unittest.TestCase):
         self.assertFalse(s["round"]["checked"])
         self.assertTrue(any("WrongTotal" in x for x in s["round"]["problems"]))
 
+    @unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
+    def test_publish(self):
+        aid = self.announce()
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/publish", {})[0], 409)  # no round yet
+        self.import_all(aid)
+        self.run_round(aid)
+        target = self.ws / "public" / aid / "public.json"
+        shutil.rmtree(self.ws / "public", ignore_errors=True)
+        status, s = self.call("POST", f"/api/auction/{aid}/publish", {})
+        self.assertEqual((status, s["round"]["published"]), (200, True))
+        doc = json.loads(target.read_text())
+        self.assertEqual([c["bidder"] for c in doc["considered"] if c["bidder"]], ["acme", "carla"])
+        self.assertNotIn("bora", target.read_text())
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/publish", {})[0], 200)  # the same again: fine
+        target.write_text(target.read_text().replace('"total": 3820000', '"total": 1'))
+        status, r = self.call("POST", f"/api/auction/{aid}/publish", {})
+        self.assertEqual(status, 409)  # a different published result is not overwritten
+        self.assertIn('"total": 1', target.read_text())
+
+    @unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
+    def test_failing_award_is_not_published(self):
+        aid = self.announce()
+        self.import_all(aid)
+        self.run_round(aid)
+        shutil.rmtree(self.ws / "public", ignore_errors=True)
+        p = self.ws / "auctions" / aid / "round" / "award.json"
+        award = json.loads(p.read_text())
+        award["winners"][0]["payment"] -= 100
+        award["total"] -= 100
+        p.write_text(json.dumps(award))
+        status, r = self.call("POST", f"/api/auction/{aid}/publish", {})
+        self.assertEqual(status, 409)
+        self.assertIn("WrongTotal", r["error"])
+        self.assertFalse((self.ws / "public").exists())
+
     def test_run_needs_the_approved_procedure(self):
         aid = self.announce()
         self.import_all(aid)

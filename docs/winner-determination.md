@@ -41,6 +41,29 @@ never after a name taken from the zip. The page computes nothing: it shows what
 `bin/auction.py`'s package and the round flow produced, and runs `check-award` again each time
 it shows an award.
 
+## Publishing
+
+`publish AUCTION ROUND AWARD OUT` (or "Publish results" in the auctioneer GUI, which writes
+`public/<auction>/public.json`) puts together what may be public. `round.json` holds every bid
+in full and stays with the auctioneer until sealed submission settles what bids may become
+public. `public.json` carries only the announcement and its hash, the round hash, the hash of
+every bid considered, the award (winners with quantities, ids of the rules applied, payments,
+bid hashes), the solver, and that the independent check passed. Winners are named; a bid that
+did not win appears only as its hash. Nothing is published if the award does not pass the
+check, and the GUI never overwrites a different result published for the same auction.
+
+The results page ([site/](../site), deployed by `.github/workflows/pages.yml` from `public/`)
+shows this in German or English and recomputes what anyone can: payments add up to the total,
+the demand of every item is covered. A supplier checks their own bid against it:
+
+```
+python3 bin/auction.py verify-own auction.json public.json bid.json
+```
+
+It confirms that the bid was considered, and if it won, that the published payment is what the
+bid asks for the awarded quantities with the rules applied, and that the announcement is the one
+they bid on. Locally: `python3 site/build.py _site` and `python3 -m http.server -d _site`.
+
 ## Model
 
 Supplier and quantity selection (SQS), thesis chapter 4, §4.1: the buyer meets the demand of

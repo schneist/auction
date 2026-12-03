@@ -12,6 +12,9 @@
   solve         AUCTION ROUND OUT       winner determination (HiGHS) into OUT
   check-award   AUCTION ROUND AWARD     the award is feasible and adds up (independent of the solver)
   report        AUCTION ROUND AWARD [OUT]  the result in plain language
+  publish       AUCTION ROUND AWARD OUT    what of the round may be public (public.json)
+  verify-own    AUCTION PUBLIC BID      as a supplier: your bid was considered, and if it won,
+                                        the published payment is what it asks
 
 Exit codes: 0 valid, 1 invalid input (issues on stdout), 2 wrong usage.
 """
@@ -210,6 +213,39 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
             print(f"ok report -> {args[3]}", file=out)
         else:
             out.write(text)
+        return 0
+    if cmd == "publish" and len(args) == 4:
+        from . import public
+        datas = []
+        for path in args[:3]:
+            data, issues = _read(path)
+            if issues:
+                return _fail(issues, out)
+            datas.append(data)
+        auction, issues = parse_auction(datas[0])
+        if issues:
+            return _fail(issues, out)
+        doc, issues = public.publish(auction, datas[0], datas[1], datas[2])
+        if issues:
+            return _fail(issues, out)
+        failed = _write(args[3], _json(doc), out)
+        if failed is not None:
+            return failed
+        print(f"ok published {len(doc['considered'])} bids, {len(doc['award']['winners'])} winners -> {args[3]}", file=out)
+        return 0
+    if cmd == "verify-own" and len(args) == 3:
+        from . import public
+        datas = []
+        for path in args:
+            data, issues = _read(path)
+            if issues:
+                return _fail(issues, out)
+            datas.append(data)
+        lines, issues = public.verify_own(datas[0], datas[1], datas[2])
+        if issues:
+            return _fail(issues, out)
+        for line in lines:
+            print(line, file=out)
         return 0
     print("usage:\n" + USAGE, file=err)
     return 2

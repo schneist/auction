@@ -168,10 +168,12 @@ def round_view(auction, d: Path, closed_now: dict) -> dict | None:
                  "awarded": sum(w["quantities"].get(it.id, 0) for w in award.get("winners", []))}
                 for it in auction.items]
     report = (rd / "report.md").read_text(encoding="utf-8") if (rd / "report.md").is_file() else ""
+    published = s.ROOT / "public" / d.name / "public.json"
     return {"status": award.get("status"), "total": str(award.get("total", 0)),
             "solver": award.get("solver"), "roundHash": rh, "checked": not problems, "problems": problems,
             "stale": stale, "winners": winners, "coverage": coverage, "rejected": round_data.get("rejected", []),
-            "report": report}
+            "report": report, "published": published.is_file(),
+            "publishedPath": f"public/{d.name}/public.json"}
 
 
 def import_bid(auction_id: str, body: dict) -> dict:
@@ -241,6 +243,37 @@ def run_round(auction_id: str, body: dict) -> dict:
     return _start_job(work)
 
 
+def _public_doc(auction_id: str) -> tuple[dict, Path]:
+    from auction import public
+    d = s._dir(auction_id)
+    rd = d / "round"
+    if not (rd / "award.json").is_file():
+        raise s.Problem(409, "run the round first")
+    ann, i0 = load_json(s._read(d / "auction.json"))
+    round_data, i1 = load_json(s._read(rd / "round.json"))
+    award, i2 = load_json(s._read(rd / "award.json"))
+    if i0 or i1 or i2:
+        raise s.Problem(422, "round files are not valid JSON")
+    auction, issues = parse_auction(ann)
+    if not issues:
+        doc, issues = public.publish(auction, ann, round_data, award)
+    if issues:
+        raise s.Problem(409, "not published: " + "; ".join(i.render() for i in issues))
+    return doc, s.ROOT / "public" / auction_id / "public.json"
+
+
+def publish(auction_id: str, body: dict) -> dict:
+    """Write public/<auction>/public.json for the results page; commit and push it to publish.
+    A different result already published for this auction is never overwritten."""
+    doc, target = _public_doc(auction_id)
+    text = json.dumps(doc, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    if target.is_file() and target.read_text(encoding="utf-8") != text:
+        raise s.Problem(409, f"{target.relative_to(s.ROOT)} holds a different result; remove it by hand if this is intended")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    return state(auction_id)
+
+
 def download(auction_id: str, what: str) -> tuple[bytes, str, str]:
     d = s._dir(auction_id)
     files = {"announcement": (d / "auction.json", "application/json", f"{auction_id}.json"),
@@ -252,7 +285,7 @@ def download(auction_id: str, what: str) -> tuple[bytes, str, str]:
     return f.read_bytes(), ctype, name
 
 
-POST_AUCTION = {"import": import_bid, "remove": remove_bid, "plan": plan_round, "run": run_round}
+POST_AUCTION = {"import": import_bid, "remove": remove_bid, "plan": plan_round, "run": run_round, "publish": publish}
 
 
 def get(h, parts: list[str]):
