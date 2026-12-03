@@ -18,7 +18,7 @@ from pathlib import Path
 
 from .canonical import bid_hash
 from .less import consistency_issues, payment
-from .model import PER_UNIT_DISCOUNTS, Auction, Bid, Issue, load_json, parse_bid
+from .model import PER_UNIT_DISCOUNTS, PPM, Auction, Bid, Issue, load_json, parse_bid
 
 SOLVER_THREADS = 1
 SOLVER_SEED = 0
@@ -218,7 +218,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
         xs[entry.bidder], cs[entry.bidder] = _build_bidder(m, bid)
     for item in auction.items:                                                      # demand (1)
         m.row({xs[b][item.id]: 1.0 for b in xs if item.id in xs[b]}, lo=item.quantity)
-    for coefs, bound in side:                                                       # buyer side constraints
+    for coefs, bound in requirement_rows(auction, bids) + tuple(side):                                                       # buyer side constraints
         m.row({xs[b][i]: float(c) for (b, i), c in coefs.items() if b in xs and i in xs[b]}, hi=bound)
 
     for j in range(len(m.lb)):
@@ -255,6 +255,42 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     result["winners"] = sorted(winners, key=lambda w: w["bidder"])
     result["total"] = sum(w["payment"] for w in winners)
     return result
+
+
+def requirement_rows(auction: Auction, bids: list[tuple[Entry, Bid]]) -> tuple[tuple[dict[tuple[str, str], float], float], ...]:
+    """The auction's requirements as side constraints. A product of rates becomes a sum of logarithms;
+    the tolerance on its bound is for the floating-point solver only, check_award decides exactly."""
+    import math
+
+    rows = []
+    for r in auction.requirements:
+        pairs = [(e.bidder, i, o.attribute(r.attribute)) for e, bid in bids for i, o in bid.offers if i in r.items]
+        if r.combine == "sum":
+            rows.append(({(b, i): float(a) for b, i, a in pairs}, float(r.bound)))
+        else:
+            rows.append(({(b, i): -math.log(a / PPM) for b, i, a in pairs}, -math.log(r.bound / PPM) + 1e-9))
+    return tuple(rows)
+
+
+def requirement_issues(auction: Auction, bids: list[tuple[Entry, Bid]], award: dict, path: str) -> list[Issue]:
+    """Independent of the solver and in exact arithmetic: every requirement of the auction holds for the award."""
+    from fractions import Fraction
+
+    by = {e.bidder: bid for e, bid in bids}
+    issues = []
+    for r in auction.requirements:
+        got = [(by[w["bidder"]].offer(i).attribute(r.attribute), q) for w in award["winners"] for i, q in w["quantities"].items() if i in r.items]
+        if r.combine == "sum":
+            value = sum(a * q for a, q in got)
+            if value > r.bound:
+                issues.append(Issue("RequirementNotMet", path, f"{r.id}: {r.attribute} adds up to {value}, at most {r.bound} allowed"))
+        else:
+            value = Fraction(1)
+            for a, q in got:
+                value *= Fraction(a, PPM) ** q
+            if value < Fraction(r.bound, PPM):
+                issues.append(Issue("RequirementNotMet", path, f"{r.id}: {r.attribute} multiplies to {float(value):.6f}, at least {r.bound / PPM} required"))
+    return issues
 
 
 def side_value(award: dict, coefs: dict[tuple[str, str], float]) -> float:
@@ -323,6 +359,8 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     for item in auction.items:
         if covered[item.id] < item.quantity:
             issues.append(Issue("NotCovered", path, f"{item.id}: {covered[item.id]} of {item.quantity} {item.unit} covered"))
+    if not issues:
+        issues += requirement_issues(auction, bids, award, path)
     return issues
 
 

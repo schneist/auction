@@ -22,6 +22,24 @@ are no floating-point numbers anywhere.
 - `maxRules` (0–16) and `maxConditions` (1–8) bound each bid. The bound on rules keeps the
   exact price evaluation (by enumeration of discount choices) small.
 - An id matches `^[a-z0-9][a-z0-9-]{0,39}$`.
+- `requirements` (optional) are conditions of the buyer on what is awarded, beyond price:
+
+  ```json
+  "requirements": [
+    { "id": "frist", "attribute": "millis", "combine": "sum", "max": 60000, "items": ["reparatur", "bericht"] },
+    { "id": "quote", "attribute": "success-ppm", "combine": "product", "min": 950000, "items": ["reparatur", "bericht"] } ]
+  ```
+
+  `sum`: the attribute times the awarded quantity, added up over the items, is at most `max`.
+  `product`: the attribute is a rate in parts per million (the language has no floats); the rates
+  of the awarded units multiply to at least `min`. An attribute is combined the same way in every
+  requirement that names it. A bid on one of the items states the attribute per unit:
+  `"muc-vie": { "price": 95000, "max": 20, "attributes": { "millis": 21397 } }`, exactly the
+  attributes required for that item, no others. `explain` shows them; the winner determination
+  awards only what meets every requirement, and `check-award` checks that in exact arithmetic.
+  An auction without `requirements` and its bids are unchanged, hashes included.
+  What a bid states is a claim of the bidder. For agents as bidders the attributes are measured by
+  the auctioneer and written into the bid from the measurement ([agents/README.md](../agents/README.md)).
 
 ## Bid (`bid.json`)
 
@@ -87,7 +105,9 @@ Beyond types and fields, `validate` rejects:
 - per-unit discounts on an item that together reach its base price (`DiscountTooHigh`);
 - a lump-sum discount without a `MinSpend` condition above all lump-sum discounts together,
   so a bid can never ask a negative price (`DiscountTooHigh`);
-- markups with `MinSpend` conditions, markups in exclusive groups.
+- markups with `MinSpend` conditions, markups in exclusive groups;
+- a required attribute missing from an offer (`MissingAttribute`), an attribute the auction does
+  not require for that item (`UnknownAttribute`), a rate outside 1 to 1000000 (`OutOfRange`).
 
 Every issue is reported as `error <Code> at <file>:<json path>: <message>`, exit code 1.
 

@@ -1,0 +1,32 @@
+{
+  "auction": "agents-trial-5",
+  "round": "sha256:1b7927a561b1f59866a9c943c281aafd4b207218aae8ddbeeb050f990349b4ba",
+  "solver": {
+    "name": "HiGHS",
+    "seed": 0,
+    "threads": 1,
+    "version": "1.16.0"
+  },
+  "status": "optimal",
+  "total": 271085,
+  "winners": [
+    {
+      "bidder": "haiku",
+      "hash": "sha256:cef8fcb48bf76008880cf8f68f0972b771deaaf7fc57d250ef1558a77c824c44",
+      "payment": 58987,
+      "quantities": {
+        "reparatur": 1
+      },
+      "rules": []
+    },
+    {
+      "bidder": "opus",
+      "hash": "sha256:6aaca7721c6362efba29b1b6fa9889494ea429ea3faa298a95c5594e17ce4bf6",
+      "payment": 212098,
+      "quantities": {
+        "bericht": 1
+      },
+      "rules": []
+    }
+  ]
+}

@@ -34,10 +34,12 @@ variables throughout:
 - exclusive groups: Σ c_r ≤ 1;
 - objective: Σ P·x − Σ discounts + Σ markups − lump-sum discounts + lump-sum markups.
 
-- side constraints of the buyer (thesis §4.2), optional and only through `winner.solve(..., side=…)`,
-  not yet through the CLI or the round flow: Σ a_i,s · x_i,s ≤ b, where a describes the supply
-  (seconds per unit, −log of a success rate), never money. `side_issues` checks them on the
-  award without the solver. First use: [agents/README.md](../agents/README.md), trial 3.
+- requirements of the announcement (`requirements`, [bid-language.md](bid-language.md)): a `sum`
+  is the row Σ a_i,s · x_i,s ≤ max; a `product` of rates becomes Σ −ln(a_i,s) · x_i,s ≤ −ln(min).
+  The solver sees logarithms in floating point; `check-award` multiplies the rates as fractions and
+  rejects an award that misses a requirement (`RequirementNotMet`), so it is never written.
+  `winner.solve(..., side=…)` takes further rows from code (capacity of a bidder, several orders:
+  [agents/README.md](../agents/README.md), trials 3 and 4); those are not in the language.
 
 Big-M constants are always quantities (at most the sum of maximum quantities), never amounts,
 so the floating-point solver is not asked to compare cents against millions. Payment is

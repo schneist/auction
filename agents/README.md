@@ -234,3 +234,26 @@ The orders are an assumed scenario: a 40 s / 0.50 USD, b 60 s / 0.05 USD, c 60 s
   costs the smallest amount the language allows. Payment stays pay-as-bid: opus is paid its bid, not
   the worth of the unit; who should get that difference is a question of the auction's rules, not
   answered here. Capacity counts stages, not seconds or parallel calls.
+
+# Trial 5: deadline and success floor in the language (2026-12-03)
+
+What trial 3 did from code is now part of the announcement and the bid
+([docs/bid-language.md](../docs/bid-language.md), `requirements` and `attributes`): the buyer writes
+the deadline and the success floor into `auction.json`, a bid states milliseconds and success rate
+per stage, `validate` demands exactly the required attributes, `solve` awards only what meets the
+requirements, `check-award` verifies that in exact arithmetic, `report` names them.
+
+`frist.py runde round3 round5/order.json OUT` wrote the round from the measurements of trial 2
+(order: 60 s, success at least 0.95). It ran through the unchanged round flow of ase
+(`ase/round.flow.json`, no agent step, ase 38b949f): `round5/` holds announcement, bids,
+confirmations, round, award and report. Award: reparatur by haiku, bericht by opus, both
+requirements met. `vergabe.py folge` turned the award into the stage sequence
+`folge/zuschlag-frist.folge.json`; its stages are those of `belegung-haiku-opus`, which trial 2
+measured (10 of 10 accepted).
+
+- Limits: the attributes in a bid are claims; here they come from the auctioneer's measurement, and
+  nothing in the language says so or checks it. Requirements bound a sum or a product over items;
+  capacity of a bidder and "late at a cost" (trial 4) are still rows from code, not language.
+  `explain` shows the attributes; the GUI does not show or edit them, and the translation flow for
+  bids in natural language does not know them. Auctions without requirements are unchanged
+  (114 tests pass; the new tests fail when solver, check or parser ignore requirements).

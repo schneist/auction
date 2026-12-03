@@ -3,6 +3,8 @@
   stufen TARIFF RUNS OUT    from measured runs (belegung.sh) write OUT/auction.json, OUT/bids/<bidder>/bid.json
                             and OUT/attributes.json: per stage and bidder cost, seconds and success rate
   sweep  ROUND ORDER OUT    solve the round ROUND (as written by stufen) for every deadline of ORDER, write OUT (json)
+  runde  ROUND ORDER OUT    write the same round for the command line and the round flow: OUT/auction.json with the
+                            order as requirements, OUT/bids/<bidder>/bid.json with the attributes in the bid
 
 Positional paths only, no flags. Exit codes: 0 ok, 1 invalid input or a failed check, 2 wrong usage.
 
@@ -156,11 +158,36 @@ def sweep(round_dir: str, order_path: str, out: str) -> int:
     return 0
 
 
+def runde(round_dir: str, order_path: str, out: str) -> int:
+    root = Path(round_dir)
+    base = json.loads((root / "auction.json").read_text(encoding="utf-8"))
+    attributes = json.loads((root / "attributes.json").read_text(encoding="utf-8"))
+    order = json.loads(Path(order_path).read_text(encoding="utf-8"))
+    items = [i["id"] for i in base["items"]]
+    auction = dict(base, id=order["auction"], title=order["title"], requirements=[
+        {"id": "frist", "attribute": "millis", "combine": "sum", "max": round(order["deadlineSeconds"] * 1000), "items": items},
+        {"id": "quote", "attribute": "success-ppm", "combine": "product", "min": round(order["minSuccess"] * 1_000_000), "items": items}])
+    o = Path(out)
+    (o / "bids").mkdir(parents=True, exist_ok=True)
+    (o / "auction.json").write_text(json.dumps(auction, indent=2) + "\n", encoding="utf-8")
+    for f in sorted(root.glob("bids/*/bid.json")):
+        bid = json.loads(f.read_text(encoding="utf-8"))
+        bid["auction"] = auction["id"]
+        for item, offer in bid["items"].items():
+            a = attributes[bid["bidder"]][item]
+            offer["attributes"] = {"millis": round(a["secondsPerAttempt"] * 1000), "success-ppm": round(a["successRate"] * 1_000_000)}
+        (o / "bids" / bid["bidder"]).mkdir(exist_ok=True)
+        (o / "bids" / bid["bidder"] / "bid.json").write_text(json.dumps(bid, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 4 and argv[0] == "stufen":
         return stufen(*argv[1:])
     if len(argv) == 4 and argv[0] == "sweep":
         return sweep(*argv[1:])
+    if len(argv) == 4 and argv[0] == "runde":
+        return runde(*argv[1:])
     print(__doc__.split("\n\nPositional")[0].split("\n\n", 1)[1])
     return 2
 

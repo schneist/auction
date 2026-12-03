@@ -1,0 +1,46 @@
+{
+  "id": "agents-trial-5",
+  "title": "Coordination trial 5: deadline and success floor in the announcement",
+  "currency": "USD",
+  "minorUnits": 4,
+  "items": [
+    {
+      "id": "reparatur",
+      "name": "Stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "bericht",
+      "name": "Stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    }
+  ],
+  "rules": {
+    "maxRules": 0,
+    "maxConditions": 1
+  },
+  "requirements": [
+    {
+      "id": "frist",
+      "attribute": "millis",
+      "combine": "sum",
+      "max": 60000,
+      "items": [
+        "reparatur",
+        "bericht"
+      ]
+    },
+    {
+      "id": "quote",
+      "attribute": "success-ppm",
+      "combine": "product",
+      "min": 950000,
+      "items": [
+        "reparatur",
+        "bericht"
+      ]
+    }
+  ]
+}

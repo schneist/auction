@@ -229,7 +229,7 @@ def report(auction, award: dict, rh: str) -> str:
         "",
     ]
     if award["status"] == "infeasible":
-        lines += ["The submitted bids cannot cover the demand. Nobody wins this round."]
+        lines += ["The submitted bids cannot cover the demand" + (" within the requirements" if auction.requirements else "") + ". Nobody wins this round."]
         return "\n".join(lines) + "\n"
     for w in award["winners"]:
         lines.append(f"{w['bidder']} receives {money(w['payment'], auction)} (bid {w['hash'][:15]}…)")
@@ -240,6 +240,9 @@ def report(auction, award: dict, rh: str) -> str:
     for item in auction.items:
         got = sum(w["quantities"].get(item.id, 0) for w in award["winners"])
         lines.append(f"{item.id:<10}{got} of {item.quantity} {item.unit} needed")
+    for r in auction.requirements:
+        limit = f"at most {r.bound}" if r.combine == "sum" else f"at least {r.bound} of 1000000"
+        lines.append(f"requirement {r.id}: {r.attribute} ({r.combine} over {', '.join(r.items)}) {limit}, met")
     return "\n".join(lines) + "\n"
 
 
