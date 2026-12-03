@@ -37,9 +37,9 @@ AUCTION = {"id": "cop", "title": "Cost of Production pilot", "currency": "USD", 
 
 
 def one(job: tuple) -> dict:
-    seed, n, policy, k, variant, time_limit = job
+    seed, n, policy, k, variant, time_limit, overhead = job
     a, _ = parse_auction(AUCTION)
-    ps = cop.suppliers(seed, n)
+    ps = cop.suppliers(seed, n, overhead)
     entries, bids, rules = [], [], []
     for s, p in enumerate(ps):
         lump = cop.first_step_lump(p) if variant == "B" else 0
@@ -57,7 +57,7 @@ def one(job: tuple) -> dict:
     t0 = time.perf_counter()
     award = winner.solve(a, bids, rh, time_limit=time_limit)
     seconds = time.perf_counter() - t0
-    out = {"seed": seed, "suppliers": n, "policy": policy, "intervals": k, "variant": variant,
+    out = {"overhead": overhead, "seed": seed, "suppliers": n, "policy": policy, "intervals": k, "variant": variant,
            "status": award["status"], "seconds": round(seconds, 3), "rulesPerBid": max(rules),
            "split": cop.cents(cop.split_award(ps)), "efficient": cop.cents(cop.efficient_cost(ps))}
     if award["status"] in ("optimal", "time-limit"):
@@ -77,9 +77,10 @@ def main() -> int:
     ap.add_argument("--seeds", default="1-30")
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--time-limit", type=float, default=60.0)
+    ap.add_argument("--overhead", type=float, default=0.0, help="fixed overhead A in dollars (Figure 5.6: 5000)")
     a = ap.parse_args()
     lo, hi = (int(v) for v in a.seeds.split("-"))
-    jobs = [(seed, n, policy, k, variant, a.time_limit)
+    jobs = [(seed, n, policy, k, variant, a.time_limit, a.overhead)
             for n in (int(v) for v in a.suppliers.split(","))
             for policy in ("incremental", "total") for k in (4, 8) for variant in ("A", "B")
             for seed in range(lo, hi + 1)]
@@ -90,7 +91,7 @@ def main() -> int:
             results.append(r)
             if len(results) % 40 == 0:
                 print(f"{len(results)}/{len(jobs)}", flush=True)
-    (a.out / "results.json").write_text(json.dumps({"timeLimit": a.time_limit, "runs": results}, indent=1))
+    (a.out / "results.json").write_text(json.dumps({"timeLimit": a.time_limit, "overhead": a.overhead, "runs": results}, indent=1))
     print(f"done: {len(results)} instances, {sum('error' in r for r in results)} errors")
     return 0
 
