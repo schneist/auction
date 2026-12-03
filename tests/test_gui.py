@@ -46,7 +46,7 @@ class GuiApiTest(unittest.TestCase):
         cls.ws = ws
         server.ROOT, server.AUCTIONS = ws, ws / "auctions"
         os.environ["ASE"] = fake_ase(ws)
-        os.environ["ASE_RECORDS"] = str(ws / "records")
+        os.environ["ASE_RECORDS"] = tempfile.mkdtemp(prefix="gui-records-")  # outside the workspace, as ase requires
         os.environ["FAKE_ASE_BID"] = str(EX / "bids" / "acme" / "bid.json")
         os.environ["FAKE_ASE_GATE"] = str(ws / "gate")
         cls.httpd = server.serve(0)
@@ -146,6 +146,23 @@ class GuiApiTest(unittest.TestCase):
         self.assertIn("exit code 3", j["error"])
 
     # --- what must not happen
+
+    def test_record_log_inside_workspace_is_refused_before_the_run(self):
+        aid = self.create()
+        self.translate(aid)
+        before = self.file_hash(aid)
+        saved = os.environ["ASE_RECORDS"]
+        os.environ["ASE_RECORDS"] = str(self.ws / "records")
+        try:
+            _, plan = self.call("POST", f"/api/auction/{aid}/plan", {"bidder": "acme"})
+            status, body = self.call("POST", f"/api/auction/{aid}/translate", {"bidder": "acme", "approvedHash": plan["hash"]})
+        finally:
+            os.environ["ASE_RECORDS"] = saved
+        self.assertEqual(status, 500)
+        self.assertIn("inside the workspace", body["error"])
+        _, s = self.call("GET", f"/api/auction/{aid}")
+        self.assertEqual((s["status"], self.file_hash(aid)), ("bid", before))  # nothing archived, nothing locked
+        self.assertEqual(self.translate(aid)["state"], "done")
 
     def test_confirm_requires_the_hash_that_was_shown(self):
         aid = self.create()
@@ -510,7 +527,7 @@ class BinBidTest(unittest.TestCase):
         (self.bid / "request.md").write_text("950 per load\n")
         data = json.loads((EX / "bids" / "acme" / "bid.json").read_text())
         self.hash = bid_hash(data)  # the stand-in writes this bid for lanes-2027-q1/acme
-        self.env = dict(os.environ, ASE=FAKE.as_posix(), ASE_RECORDS=(ws / "records").as_posix(),
+        self.env = dict(os.environ, ASE=FAKE.as_posix(), ASE_RECORDS=Path(tempfile.mkdtemp(prefix="bid-records-")).as_posix(),
                         FAKE_ASE_BID=(EX / "bids" / "acme" / "bid.json").as_posix())
 
     def tearDown(self):

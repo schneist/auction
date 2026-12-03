@@ -12,6 +12,12 @@
   solve         AUCTION ROUND OUT       winner determination (HiGHS) into OUT
   check-award   AUCTION ROUND AWARD     the award is feasible and adds up (independent of the solver)
   report        AUCTION ROUND AWARD [OUT]  the result in plain language
+  publish       AUCTION ROUND AWARD OUT    what of the round may be public (public.json)
+  scenario      AUCTION ROUND SCENARIO OUT what-if award under side constraints (thesis §4.2)
+  ask-price     AUCTION ROUND BIDDER WANT  price feedback: the lump-sum discount BIDDER would have needed
+                                        to win the quantities in WANT ({"item": quantity}, §4.2.1)
+  verify-own    AUCTION PUBLIC BID      as a supplier: your bid was considered, and if it won,
+                                        the published payment is what it asks
 
 Exit codes: 0 valid, 1 invalid input (issues on stdout), 2 wrong usage.
 """
@@ -210,6 +216,85 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
             print(f"ok report -> {args[3]}", file=out)
         else:
             out.write(text)
+        return 0
+    if cmd == "publish" and len(args) == 4:
+        from . import public
+        datas = []
+        for path in args[:3]:
+            data, issues = _read(path)
+            if issues:
+                return _fail(issues, out)
+            datas.append(data)
+        auction, issues = parse_auction(datas[0])
+        if issues:
+            return _fail(issues, out)
+        doc, issues = public.publish(auction, datas[0], datas[1], datas[2])
+        if issues:
+            return _fail(issues, out)
+        failed = _write(args[3], _json(doc), out)
+        if failed is not None:
+            return failed
+        print(f"ok published {len(doc['considered'])} bids, {len(doc['award']['winners'])} winners -> {args[3]}", file=out)
+        return 0
+    if cmd == "verify-own" and len(args) == 3:
+        from . import public
+        datas = []
+        for path in args:
+            data, issues = _read(path)
+            if issues:
+                return _fail(issues, out)
+            datas.append(data)
+        lines, issues = public.verify_own(datas[0], datas[1], datas[2])
+        if issues:
+            return _fail(issues, out)
+        for line in lines:
+            print(line, file=out)
+        return 0
+    if cmd in ("scenario", "ask-price") and len(args) == 4:
+        auction, _, _, issues = _load(args[0], None)
+        if issues:
+            return _fail(issues, out)
+        data, issues = _read(args[1])
+        if issues:
+            return _fail(issues, out)
+        bids, issues = winner.load_bids(data, auction, args[1])
+        if issues:
+            return _fail(issues, out)
+        rh = winner.round_hash(data)
+        if cmd == "scenario":
+            sc, issues = _read(args[2])
+            if issues:
+                return _fail(issues, out)
+            from .scenario import parse_scenario
+            _, issues = parse_scenario(sc, {e.bidder: b for e, b in bids})
+            if issues:
+                return _fail([Issue(i.code, f"{args[2]}:{i.path}", i.message) for i in issues], out)
+            award = winner.solve(auction, bids, rh, scenario_data=sc)
+            issues = winner.check_award(auction, bids, rh, award, args[3])
+            if issues:
+                return _fail(issues, out)
+            failed = _write(args[3], _json(award), out)
+            if failed is not None:
+                return failed
+            print(f"ok {award['status']} total {money(award['total'], auction)}, {len(award['winners'])} winners -> {args[3]}", file=out)
+            return 0
+        want, issues = _read(args[3])
+        if issues:
+            return _fail(issues, out)
+        bidder = args[2]
+        by = {e.bidder: b for e, b in bids}
+        if bidder not in by:
+            return _fail([Issue("UnknownBidder", args[2], f"{bidder!r} has no bid in this round")], out)
+        bad = [i for i, q in (want.items() if isinstance(want, dict) else [])
+               if by[bidder].offer(i) is None or not isinstance(q, int) or isinstance(q, bool) or not 0 <= q <= by[bidder].offer(i).max]
+        if not isinstance(want, dict) or bad:
+            return _fail([Issue("InvalidValue", args[3], f"expected {{item: quantity}} within {bidder}'s offer; wrong: {bad}")], out)
+        r = winner.ask_price(auction, bids, rh, bidder, want)
+        if r["status"] != "optimal":
+            print(f"no award possible with {bidder} winning exactly {r['want']} ({r['status']})", file=out)
+            return 0
+        print(f"ok {bidder} winning {r['want']}: total {money(r['totalWithWant'], auction)} instead of "
+              f"{money(r['baseTotal'], auction)}; needed lump-sum discount {money(r['ask'], auction)}", file=out)
         return 0
     print("usage:\n" + USAGE, file=err)
     return 2

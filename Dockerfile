@@ -6,6 +6,7 @@
 # Supplier GUI (then open http://127.0.0.1:8765/; any host port works):
 #   docker run --rm -e ANTHROPIC_API_KEY -v "$PWD/auctions:/work/auctions" -p 127.0.0.1:8765:8765 \
 #     --entrypoint python3 auction-bidder gui/server.py --bind 0.0.0.0
+# Auctioneer GUI: the same with gui/server.py --role auctioneer --bind 0.0.0.0
 FROM eclipse-temurin:21-jdk
 
 ARG SBT_VERSION=1.10.7

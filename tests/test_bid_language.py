@@ -158,6 +158,40 @@ class BidTest(unittest.TestCase):
         self.assertEqual(self.check(d), ["DuplicateRule"])
 
 
+class ManyItemsTest(unittest.TestCase):
+    """Positivity is checked exactly per group of items tied by discounts, also when all items
+    together have far too many quantity combinations (here 101**3)."""
+
+    def setUp(self):
+        self.a = auction({"id": "many", "title": "t", "currency": "EUR", "minorUnits": 2,
+                          "items": [{"id": f"i{k}", "name": f"Item {k}", "unit": "units", "quantity": 100} for k in range(3)],
+                          "rules": {"maxRules": 8, "maxConditions": 2}})
+
+    def bid(self, rules):
+        return {"auction": "many", "bidder": "acme", "items": {f"i{k}": {"price": 400, "max": 100} for k in range(3)},
+                "rules": rules, "exclusive": []}
+
+    def test_up_then_down_is_valid(self):
+        # i0: +300 above 5, -500 above 8: never below zero, but the discounts alone exceed the base price
+        rules = [rule("up", [MQ(["i0"], 6)], {"type": "Markup", "items": ["i0"], "perUnit": 300, "above": 5}),
+                 rule("down", [MQ(["i0"], 9)], {"type": "IncrementalDiscount", "items": ["i0"], "perUnit": 500, "above": 8}),
+                 rule("all", [MQ(["i0", "i1", "i2"], 1)], {"type": "LumpSumMarkup", "amount": 10000})]
+        self.assertEqual(codes(parse_bid(self.bid(rules), self.a)[1]), [])
+
+    def test_negative_price_in_one_group_is_found(self):
+        # 500 off each unit above 10 on a price of 400: at 100 units 40,000 - 45,000 < 0
+        # (above 40 would stay positive: 40,000 - 30,000; the total counts, not the unit price)
+        rules = [rule("down", [MQ(["i1"], 11)], {"type": "IncrementalDiscount", "items": ["i1"], "perUnit": 500, "above": 10})]
+        self.assertEqual(codes(parse_bid(self.bid(rules), self.a)[1]), ["DiscountTooHigh"])
+
+    def test_discount_over_two_items_ties_them(self):
+        # a total quantity discount on i1 + i2 of 399 is fine; 400 reaches the price at every quantity
+        ok = [rule("d", [MQ(["i1", "i2"], 10)], {"type": "TotalQuantityDiscount", "items": ["i1", "i2"], "perUnit": 399})]
+        bad = [rule("d", [MQ(["i1", "i2"], 10)], {"type": "TotalQuantityDiscount", "items": ["i1", "i2"], "perUnit": 400})]
+        self.assertEqual(codes(parse_bid(self.bid(ok), self.a)[1]), [])
+        self.assertEqual(codes(parse_bid(self.bid(bad), self.a)[1]), ["DiscountTooHigh"])
+
+
 class PriceTest(unittest.TestCase):
     """The price function, by hand (amounts in cents)."""
 

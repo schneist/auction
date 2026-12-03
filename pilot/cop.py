@@ -1,6 +1,10 @@
 """Cost of Production value model and bid generation (Schneider 2011, ch. 5), single item.
 
-c(x) = B * ceil(x / z) + alpha * x + beta * (x / gamma) ** rho          (§5.1.2.1)
+c(x) = A + B * ceil(x / z) + alpha * x + beta * (x / gamma) ** rho      (§5.1.2.1; A for x > 0)
+
+A is the fixed overhead of the multi-item function (§5.1.2.2, A_s * ceil(sum x / W), which is A for
+0 < x <= W). Figure 5.6 shows it as 5,000 in the base case; Table 5.4 gives it no spread, so it is the
+same for every supplier. P1 ran without it (overhead=0), P2 with it.
 
 Parameters (Table 5.3/5.4): drawn per item from N(mu, sigma_item), then per supplier from
 N(item value, sigma_supplier); implausible draws are drawn again (§5.1.2.4).
@@ -50,13 +54,14 @@ def _draw(rng: random.Random, mean: float, sigma: float, ok) -> float:
     raise ValueError("no plausible draw")
 
 
-def suppliers(seed: int, n: int) -> list[dict]:
+def suppliers(seed: int, n: int, overhead: float = 0.0) -> list[dict]:
     rng = random.Random(seed)
     item = {k: _draw(rng, mu, s_item, PLAUSIBLE[k]) for k, (mu, s_item, _) in PARAMS.items()}
     out = []
     for _ in range(n):
         p = {k: _draw(rng, item[k], PARAMS[k][2], PLAUSIBLE[k]) for k in PARAMS}
         p["z_units"] = max(1, round(p["z"] * W))
+        p["A"] = overhead
         out.append(p)
     return out
 
@@ -65,7 +70,7 @@ def cost(p: dict, x: int) -> float:
     """Cost in dollars of producing x units."""
     if x <= 0:
         return 0.0
-    return p["B"] * math.ceil(x / p["z_units"]) + p["alpha"] * x + p["beta"] * (x / p["gamma"]) ** p["rho"]
+    return p.get("A", 0.0) + p["B"] * math.ceil(x / p["z_units"]) + p["alpha"] * x + p["beta"] * (x / p["gamma"]) ** p["rho"]
 
 
 def cents(c: float) -> int:
@@ -96,8 +101,9 @@ def total_prices(p: dict, k: int, lump: int = 0) -> list[int]:
 
 
 def first_step_lump(p: dict) -> int:
-    """Variant B: the fixed cost of the first production step as a lump-sum markup (§5.2.2.1)."""
-    return int(p["B"] * 100)
+    """Variant B: the fixed cost due at the first unit (overhead and first production step) as a
+    lump-sum markup (§5.2.2.1)."""
+    return int((p.get("A", 0.0) + p["B"]) * 100)
 
 
 def less_bid(auction_id: str, bidder: str, item: str, policy: str, prices: list[int], k: int, lump: int = 0) -> dict:

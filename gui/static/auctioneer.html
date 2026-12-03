@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auctioneer</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/common.js" defer></script>
+<script src="/static/auctioneer.js" defer></script>
+</head>
+<body>
+<header>
+  <h1 data-t="title">Auction</h1>
+  <div class="lang"><button type="button" id="lang-en">EN</button><button type="button" id="lang-de">DE</button></div>
+</header>
+<main>
+  <p class="lead" data-t="lead">Announce what you need, collect the suppliers' signed bids, run the round and read the award. The award is computed by an open-source solver and checked independently; no language model sees any bid here.</p>
+  <div id="error" class="error" hidden></div>
+
+  <section id="s-announce">
+    <h2><span class="n">1</span><span data-t="s1">Announcement</span></h2>
+    <div class="row">
+      <select id="auction-select"></select>
+      <button type="button" id="new-auction" class="secondary" data-t="new">New announcement</button>
+    </div>
+    <div id="editor">
+      <div class="grid">
+        <label><span data-t="id">Id</span> <input id="a-id" placeholder="lanes-2027-q1"></label>
+        <label><span data-t="aTitle">Title</span> <input id="a-title"></label>
+        <label><span data-t="currency">Currency</span> <input id="a-currency" maxlength="3" placeholder="EUR"></label>
+        <label><span data-t="minor">Decimal places</span> <input id="a-minor" type="number" min="0" max="4" value="2"></label>
+        <label><span data-t="maxRules">Rules per bid, at most</span> <input id="a-max-rules" type="number" min="0" max="16" value="8"></label>
+        <label><span data-t="maxConditions">Conditions per rule, at most</span> <input id="a-max-conditions" type="number" min="1" max="8" value="3"></label>
+      </div>
+      <table id="a-items"><thead><tr><th data-t="itemId">Item id</th><th data-t="name">Name</th><th data-t="unit">Unit</th><th data-t="demand">Demand</th><th></th></tr></thead><tbody></tbody></table>
+      <button type="button" id="add-item" class="secondary" data-t="addItem">Add item</button>
+      <ul id="a-issues" class="issues"></ul>
+      <button type="button" id="save-announcement" data-t="save">Save announcement</button>
+      <a id="download-announcement" class="button secondary" hidden data-t="download">Download for suppliers</a>
+      <p id="locked" class="warn" hidden data-t="locked">Bids have arrived: the announcement can no longer change.</p>
+    </div>
+  </section>
+
+  <section id="s-inbox" hidden>
+    <h2><span class="n">2</span><span data-t="s2">Bids</span></h2>
+    <label><span data-t="importHelp">Add a supplier's bid (the zip their GUI exported):</span> <input type="file" id="import" accept=".zip,application/zip"></label>
+    <table id="bids"><thead><tr><th data-t="bidder">Supplier</th><th data-t="status">Status</th><th data-t="hash">Hash</th><th></th></tr></thead><tbody></tbody></table>
+    <div id="bid-detail" hidden>
+      <h3 id="bid-detail-title"></h3>
+      <ul id="bid-rules"></ul>
+      <div id="bid-charts"></div>
+    </div>
+  </section>
+
+  <section id="s-round" hidden>
+    <h2><span class="n">3</span><span data-t="s3">Run the round</span></h2>
+    <p data-t="roundHelp">The round runs as a checked procedure without any language model: close, solve, check, report. Read it and approve it once.</p>
+    <button type="button" id="show-plan" data-t="showPlan">Show the procedure</button>
+    <div id="plan" hidden>
+      <pre id="plan-text"></pre>
+      <label class="check"><input type="checkbox" id="approve"> <span data-t="approve">I approve this procedure, hash</span> <code id="plan-hash"></code></label>
+      <button type="button" id="run" data-t="run" disabled>Run the round</button>
+    </div>
+    <p id="running" class="running" hidden data-t="running">Solving …</p>
+  </section>
+
+  <section id="s-award" hidden>
+    <h2><span class="n">4</span><span data-t="s4">Award</span></h2>
+    <p id="award-status"></p>
+    <p id="award-stale" class="warn" hidden data-t="stale">The bids in the inbox differ from the bids of this round.</p>
+    <ul id="award-problems" class="issues"></ul>
+    <h3 data-t="winners">Winners</h3>
+    <table id="winners"><thead><tr><th data-t="bidder">Supplier</th><th data-t="quantities">Quantities</th><th data-t="rulesApplied">Rules applied</th><th data-t="payment">Payment</th></tr></thead><tbody></tbody></table>
+    <h3 data-t="spend">Spend by supplier</h3>
+    <div id="spend"></div>
+    <h3 data-t="coverage">Demand covered</h3>
+    <div id="coverage"></div>
+    <p class="meta" id="award-meta"></p>
+    <a id="download-report" class="button secondary" data-t="report">Download report</a>
+    <a id="download-award" class="button secondary" data-t="awardFile">Download award.json</a>
+    <h3 data-t="publishTitle">Publish</h3>
+    <p data-t="publishHelp">Writes what may be public into the repository: the announcement, the award, and the hashes of all bids considered. Bids that did not win appear only as their hash. Commit and push it to update the results page.</p>
+    <button type="button" id="publish" data-t="publish">Publish results</button>
+    <p id="published" class="ok" hidden></p>
+  </section>
+
+  <section id="s-analysis" hidden>
+    <h2><span class="n">5</span><span data-t="s5">Scenarios and price feedback</span></h2>
+    <p data-t="scenarioHelp">What would the award cost under other rules? A scenario adds side constraints and is solved next to the official award, which does not change.</p>
+    <label><span data-t="maxWinners">At most this many winners (empty: any)</span> <input id="sc-max-winners" type="number" min="1"></label>
+    <table id="sc-suppliers"><thead><tr><th data-t="bidder">Supplier</th><th data-t="exclude">Exclude</th><th data-t="minQty">Min. quantity</th><th data-t="maxQty">Max. quantity</th><th data-t="maxSpend">Max. spend</th></tr></thead><tbody></tbody></table>
+    <button type="button" id="sc-run" data-t="scRun">Solve this scenario</button>
+    <table id="sc-results"><thead><tr><th>#</th><th data-t="scWhat">Scenario</th><th data-t="total">Total</th><th data-t="scDiff">vs. award</th><th data-t="winners">Winners</th></tr></thead><tbody></tbody></table>
+
+    <h3 data-t="askTitle">Price feedback</h3>
+    <p data-t="askHelp">What lump-sum discount would a supplier have needed to win the quantities it wants?</p>
+    <div class="row"><select id="ask-bidder"></select></div>
+    <div id="ask-items" class="grid"></div>
+    <button type="button" id="ask-run" data-t="askRun">Compute</button>
+    <p id="ask-result"></p>
+  </section>
+</main>
+</body>
+</html>

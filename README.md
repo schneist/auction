@@ -35,6 +35,10 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `solve AUCTION ROUND OUT` | winner determination on HiGHS, checked before it is written | same |
 | `check-award AUCTION ROUND AWARD` | checks an award without the solver | same |
 | `report AUCTION ROUND AWARD [OUT]` | the result in plain language | same |
+| `publish AUCTION ROUND AWARD OUT` | what of the round may be public (`public.json`) | same |
+| `verify-own AUCTION PUBLIC BID` | as a supplier: your bid was considered, and if it won, the payment is right | same |
+| `scenario AUCTION ROUND SCENARIO OUT` | what-if award under side constraints (thesis §4.2) | same |
+| `ask-price AUCTION ROUND BIDDER WANT` | price feedback: the lump-sum discount needed to win WANT (§4.2.1) | same |
 
 Language reference: [docs/bid-language.md](docs/bid-language.md). Tests: `python3 -m unittest discover -s tests`.
 
@@ -48,9 +52,13 @@ The translation runs **at the bidder**, in the bidder's own container with the b
 4. `explain` shows the bid in plain sentences with its hash. The flow ends there; the supplier signs by typing the first 8 characters of that hash (GUI or `bin/bid`), and only then `confirm` writes `confirm.txt`.
 5. The bidder submits `bid.json` and `confirm.txt`. The auctioneer checks them with `check-confirm`; a bid changed after confirmation is not accepted.
 
-## Supplier GUI
+## GUI
 
-`python3 gui/server.py`, then http://127.0.0.1:8765/: offer in your own words → translation → check with price chart → sign → export. Local only, German and English. Details in [docs/bidding.md](docs/bidding.md).
+Local only, German and English, no dependencies beyond the standard library.
+
+- **Suppliers:** `python3 gui/server.py`, then http://127.0.0.1:8765/: offer in your own words → translation → check with price chart → sign → export. Details in [docs/bidding.md](docs/bidding.md).
+- **Auctioneer:** `python3 gui/server.py --role auctioneer`: announcement → bid inbox → run the round → award with spend and coverage → scenarios and price feedback. Details in [docs/winner-determination.md](docs/winner-determination.md).
+- **Public results:** a static page built from `public/` (`python3 site/build.py _site`), deployed to GitHub Pages; suppliers check their own bid with `verify-own`. Details in [docs/winner-determination.md](docs/winner-determination.md#publishing).
 
 ## How the winners are found
 
@@ -62,9 +70,9 @@ At the auctioneer, the ase flow [ase/round.flow.json](ase/round.flow.json) close
 2. **Bid flow** in ase at the bidder: translation agent step with `check-draft` as check, `explain`, confirmation; bidder container (done, see status in docs/bidding.md).
 3. **Winner determination**: SQS (thesis ch. 4) on HiGHS, independent check of the award, pay-as-bid; round flow with `--approve <hash> --no-ask` (done).
 4. **Translation measurement**: M1 (XOR/OR language, [archived](measure/archive-xor-or/results/m1-2026-11-30.md)): 179/180 exact, 80/80 asked back. M2 for LESS: 31 cases × 10: 209/210 exact, 100/100 asked back, 0 wrong-but-valid ([M2](measure/results/m2-2026-12-01.md)).
-5. **Pilot** with bids generated from the thesis' cost model (ch. 5), compared with its results (ch. 6): single item, 960 instances, all optimal within 16 s, independently checked ([P1](pilot/results/p1-2026-12-01.md)). Multi-item and approximation-error bidding open.
+5. **Pilot** with bids generated from the thesis' cost model (ch. 5), compared with its results (ch. 6): single item, 960 instances each, all optimal within 20 s, independently checked ([P1](pilot/results/p1-2026-12-01.md); [P2](pilot/results/p2-2026-12-03.md) with the fixed overhead of thesis Figure 5.6). Multi-item and approximation-error bidding open.
 
-Open: scenario constraints and price feedback (thesis §4.2); sealed submission (commit-reveal); tie-breaking rule.
+Open: sealed submission (commit-reveal); tie-breaking rule; multi-item pilot; adopting a scenario as the official award.
 
 ## License
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Supplier GUI (G1): a local web app on top of bin/auction.py and the ase bid flow.
 
-  python3 gui/server.py [--port 8765]        then open http://127.0.0.1:8765/
+  python3 gui/server.py [--port 8765]                       supplier (G1), then http://127.0.0.1:8765/
+  python3 gui/server.py --role auctioneer [--port 8765]     auctioneer (G2), see gui/auctioneer.py
 
 Runs on the supplier's machine. It listens on 127.0.0.1 only, answers only requests whose Host is
 127.0.0.1, localhost or [::1] (any port, so that a DNS-rebound name is refused), and takes
@@ -41,6 +42,9 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+# started as a script this module is __main__; auctioneer.py imports it as "server": one module, one state
+sys.modules.setdefault("server", sys.modules[__name__])
+
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 sys.path.insert(0, str(ROOT))
@@ -52,7 +56,8 @@ from auction.less import best_price  # noqa: E402
 from auction.model import ID_RE, load_json, parse_auction, parse_bid  # noqa: E402
 
 AUCTIONS = ROOT / "auctions"
-MAX_BODY = 1_000_000
+ROLE = "supplier"           # or "auctioneer" (--role): each role serves only its own page and API
+MAX_BODY = 3_000_000        # the auctioneer uploads bid zips (base64)
 CURVE_POINTS = 120          # chart quantities per item beyond the thresholds; best_price is costly
 CURVE_REFINE = 240          # further quantities, at most, to find breaks between the sampled ones
 MAX_JOBS = 50               # finished jobs kept for the page to poll
@@ -119,6 +124,16 @@ def _ase_env() -> tuple[str, str, Path]:
     config = os.environ.get("ASE_CONFIG", "ase/runner.json")
     records = Path(os.environ.get("ASE_RECORDS", str(Path.home() / ".ase-records")))
     return ase, config, records
+
+
+def _records_dir() -> Path:
+    """ASE_RECORDS as ase will take it: outside the workspace, or ase refuses the run (and the page
+    would only see its exit code). Checked before a run starts, so nothing is moved or locked."""
+    _, _, records = _ase_env()
+    if records.resolve().is_relative_to(ROOT.resolve()):
+        raise Problem(500, f"ASE_RECORDS ({records}) lies inside the workspace; ase keeps its record logs "
+                           "outside it. Point ASE_RECORDS elsewhere and restart the GUI.")
+    return records
 
 
 @contextmanager
@@ -471,6 +486,7 @@ def translate(auction_id: str, body: dict) -> dict:
     approved = body.get("approvedHash")
     if not isinstance(approved, str):
         raise Problem(400, "approve the translation procedure first")
+    _records_dir()
     if not RUN_LOCK.acquire(blocking=False):
         raise Problem(409, "a translation is already running")
     try:
@@ -494,7 +510,8 @@ def translate(auction_id: str, body: dict) -> dict:
             _archive(d)
             before = {f: ((b / f).read_bytes() if (b / f).is_file() else None) for f in SUPPLIER_FILES}
             announced = _file_sha(d / "auction.json")
-            ase, config, records = _ase_env()
+            ase, config, _ = _ase_env()
+            records = _records_dir()
             records.mkdir(parents=True, exist_ok=True)
             r = subprocess.run([ase, "run", "--plan", str(d / RUN_PLAN), "--envelope", "ase/envelope.json",
                                 "--config", config, "--workspace", ".", "--approve", approved, "--no-ask",
@@ -634,9 +651,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if method == "GET":
                 if path in ("/", "/index.html"):
-                    return self._file("index.html")
+                    return self._file("auctioneer.html" if ROLE == "auctioneer" else "index.html")
                 if len(parts) == 2 and parts[0] == "static":
                     return self._file(parts[1])
+                if ROLE == "auctioneer":
+                    import auctioneer
+                    return auctioneer.get(self, parts)
                 if parts == ["api", "auctions"]:
                     return self._json(200, list_auctions())
                 if len(parts) == 3 and parts[:2] == ["api", "auction"]:
@@ -652,6 +672,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(200, job)
                 raise Problem(404, "not found")
             body = self._body()
+            if ROLE == "auctioneer":
+                import auctioneer
+                return auctioneer.post(self, parts, body)
             if parts == ["api", "auctions"]:
                 return self._json(201, create_auction(body))
             if len(parts) == 4 and parts[:2] == ["api", "auction"]:
@@ -686,17 +709,19 @@ def serve(port: int, bind: str = "127.0.0.1") -> ThreadingHTTPServer:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--role", choices=("supplier", "auctioneer"), default="supplier")
     ap.add_argument("--bind", default="127.0.0.1",
                     help="address to listen on; in Docker 0.0.0.0, published only as -p 127.0.0.1:8765:8765")
     ap.add_argument("--workspace", type=Path, default=None,
                     help="checkout holding auction/, bin/, docs/, ase/ and auctions/ (default: this repository)")
     a = ap.parse_args()
-    global ROOT, AUCTIONS
+    global ROOT, AUCTIONS, ROLE
+    ROLE = a.role
     if a.workspace is not None:
         ROOT = a.workspace.resolve()
         AUCTIONS = ROOT / "auctions"
     httpd = serve(a.port, a.bind)
-    print(f"Supplier GUI on http://127.0.0.1:{a.port}/  (Ctrl-C to stop)", flush=True)
+    print(f"{ROLE.capitalize()} GUI on http://127.0.0.1:{a.port}/  (Ctrl-C to stop)", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

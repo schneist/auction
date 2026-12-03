@@ -20,6 +20,50 @@ auctions/<auction>/round/report.md           written by report
 | check | `check-award AUCTION ROUND AWARD` | again, as a separate fixed step |
 | report | `report AUCTION ROUND AWARD [OUT]` | the result in plain language |
 
+## With the GUI
+
+```
+python3 gui/server.py --role auctioneer      # then open http://127.0.0.1:8765/
+```
+
+Four steps on one page, in English or German: (1) write the announcement in a form, checked
+as you type, and download it for the suppliers; (2) add each supplier's bid as the zip their
+GUI exported: the inbox shows every bid as accepted or rejected with the reason (for example
+changed after confirmation), with its rules and price charts; (3) read the round procedure,
+approve its hash once and run it; (4) read the award: winners with quantities, rules applied
+and payments, spend per supplier, demand covered per item, solver, round hash, and whether
+the independent check passed; download the report and award.json.
+
+Once bids have arrived the announcement can no longer change; once the round has run, the
+inbox and the award are frozen. A bid zip must hold exactly `<bidder>/bid.json` and
+`<bidder>/confirm.txt`; the files are written to a folder named after the checked bidder id,
+never after a name taken from the zip. The page computes nothing: it shows what
+`bin/auction.py`'s package and the round flow produced, and runs `check-award` again each time
+it shows an award.
+
+## Publishing
+
+`publish AUCTION ROUND AWARD OUT` (or "Publish results" in the auctioneer GUI, which writes
+`public/<auction>/public.json`) puts together what may be public. `round.json` holds every bid
+in full and stays with the auctioneer until sealed submission settles what bids may become
+public. `public.json` carries only the announcement and its hash, the round hash, the hash of
+every bid considered, the award (winners with quantities, ids of the rules applied, payments,
+bid hashes), the solver, and that the independent check passed. Winners are named; a bid that
+did not win appears only as its hash. Nothing is published if the award does not pass the
+check, and the GUI never overwrites a different result published for the same auction.
+
+The results page ([site/](../site), deployed by `.github/workflows/pages.yml` from `public/`)
+shows this in German or English and recomputes what anyone can: payments add up to the total,
+the demand of every item is covered. A supplier checks their own bid against it:
+
+```
+python3 bin/auction.py verify-own auction.json public.json bid.json
+```
+
+It confirms that the bid was considered, and if it won, that the published payment is what the
+bid asks for the awarded quantities with the rules applied, and that the announcement is the one
+they bid on. Locally: `python3 site/build.py _site` and `python3 -m http.server -d _site`.
+
 ## Model
 
 Supplier and quantity selection (SQS), thesis chapter 4, §4.1: the buyer meets the demand of
@@ -49,8 +93,41 @@ so the floating-point solver is not asked to compare cents against millions. Pay
 pay-as-bid: every winner receives p_s(x_s) of its own bid. If the bids cannot cover the
 demand, the round is `infeasible` and nobody wins.
 
-The thesis' side constraints for scenario analysis (§4.2, 9–13) and its price feedback
-(§4.2.1) are not part of this yet.
+## Scenarios and price feedback
+
+A scenario adds the side constraints of thesis §4.2 and is solved next to the official award,
+which it never changes:
+
+```json
+{ "maxWinners": 2,
+  "suppliers": { "acme": { "minQuantity": 5, "maxQuantity": 25, "minSpend": 100000, "maxSpend": 2000000,
+                           "items": { "muc-vie": { "min": 0, "max": 10 } } } } }
+```
+
+(9) quantity of a supplier over all items, (10) per item, (11) spend with a supplier: base
+prices with the per-unit discounts and markups applied, lump sums not counted, (12, 13) number
+of winners. Every field is optional; `maxQuantity: 0` excludes a supplier. The award of a
+scenario records the scenario; `check-award` then also checks every side constraint exactly.
+`publish` refuses such an award: only the round's own award is published.
+
+Price feedback (§4.2.1): the lump-sum discount a supplier would have needed for the buyer to
+award it exactly the quantities it wants, i.e. the cheapest total with those quantities fixed
+minus the cheapest total without.
+
+```
+python3 bin/auction.py scenario  auction.json round.json scenario.json scenario-award.json
+python3 bin/auction.py ask-price auction.json round.json bora want.json     # want: {"muc-vie": 20}
+```
+
+In the auctioneer GUI (section 5) scenarios are entered as a form (number of winners; per
+supplier exclude, quantity range, maximum spend), solved without ase (no model is involved and
+nothing official changes), checked, kept in `round/scenarios/<n>.json` and listed with their
+cost against the award. Example: at most one winner costs +920.00 EUR (+2.40 %); bora would
+have needed a lump-sum discount of 1,400.00 EUR to win all 20 Munich–Vienna loads.
+
+Tests: brute force over every quantity and every allowed choice of discounts (a spend limit can
+make a dearer choice the only allowed one) on 200 random rounds with random scenarios, 114 of
+them solvable and 86 not.
 
 ## Trust
 
