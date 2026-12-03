@@ -1,0 +1,107 @@
+{
+  "description": "Lot bericht: acceptance report REPORT.md for a green build, from the sources, the tests and the test run. One agent step, write-only on REPORT.md.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "EditFile",
+      "Shell",
+      "Ask",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 30,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./run-tests.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "grep",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "origin": "Human",
+    "steps": [
+      {
+        "type": "Shell",
+        "cmd": "./run-tests.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Build ist rot; kein Abnahmebericht",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "src/Greeter.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "src/Farewell.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "test/GreeterTest.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "test/FarewellTest.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./run-tests.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe REPORT.md als Abnahmebericht. Für jede Datei unter src/ ein Absatz: Dateiname, was die Funktion liefert, welche Testdatei sie prüft und was der Test erwartet. Letzte Zeile: das Ergebnis des Testlaufs. Grundlage sind nur die Ergebnisse der Schritte davor.",
+        "envelope": {
+          "allowedOps": [
+            "WriteFile"
+          ],
+          "pathPrefix": "REPORT.md",
+          "maxSteps": 2,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "."
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Bericht in REPORT.md",
+        "origin": "Human"
+      }
+    ]
+  }
+}

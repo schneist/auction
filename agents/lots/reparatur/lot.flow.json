@@ -1,0 +1,101 @@
+{
+  "description": "Lot reparatur: find and fix the red build under src/, accepted by ./run-tests.sh (verify, up to 3 passes). Taken from ase evals/9-zwei-fehler/mit-abnahme.json without its report step.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "EditFile",
+      "Shell",
+      "Ask",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 30,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./run-tests.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "grep",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "origin": "Human",
+    "steps": [
+      {
+        "type": "Shell",
+        "cmd": "./run-tests.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "ListDir",
+        "path": "src",
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Finde die Ursache des roten Builds. Ändere nichts; beende mit Done und nenne Datei, Zeile und Ursache.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile"
+          ],
+          "pathPrefix": "src/",
+          "maxSteps": 3,
+          "maxDepth": 0,
+          "shellAllowlist": []
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Behebe die Ursache des roten Builds mit minimalen Änderungen unter src/. Tests nicht ändern.",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "EditFile"
+          ],
+          "pathPrefix": "src/",
+          "maxSteps": 3,
+          "maxDepth": 0,
+          "shellAllowlist": []
+        },
+        "origin": "Human",
+        "verify": {
+          "cmd": "./run-tests.sh",
+          "args": [],
+          "until": {
+            "type": "LastExitCode",
+            "code": 0
+          },
+          "max": 3
+        }
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Build grün",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "Build oder Tests nach der Reparatur weiterhin rot",
+          "origin": "Human"
+        },
+        "origin": "Human"
+      }
+    ]
+  }
+}
