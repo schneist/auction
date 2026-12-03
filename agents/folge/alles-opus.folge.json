@@ -1,0 +1,20 @@
+{
+  "description": "Baseline: the same lots in the same order, both filled by opus.",
+  "params": {},
+  "stufen": [
+    {
+      "name": "reparatur",
+      "flow": "../lots/reparatur/lot.flow.json",
+      "envelope": "../lots/reparatur/envelope.json",
+      "config": "../configs/opus.json",
+      "werte": {}
+    },
+    {
+      "name": "bericht",
+      "flow": "../lots/bericht/lot.flow.json",
+      "envelope": "../lots/bericht/envelope.json",
+      "config": "../configs/opus.json",
+      "werte": {}
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Lots in order, each filled by the winner of award round sha256:6b89764f148b7b45b13909ce77c7512a99ebae63f88234fb048b6f18068d66a8 (auction agents-trial-1, total 1010): reparatur by haiku, bericht by haiku",
+  "params": {},
+  "stufen": [
+    {
+      "name": "reparatur",
+      "flow": "../lots/reparatur/lot.flow.json",
+      "envelope": "../lots/reparatur/envelope.json",
+      "config": "../configs/haiku.json",
+      "werte": {}
+    },
+    {
+      "name": "bericht",
+      "flow": "../lots/bericht/lot.flow.json",
+      "envelope": "../lots/bericht/envelope.json",
+      "config": "../configs/haiku.json",
+      "werte": {}
+    }
+  ]
+}

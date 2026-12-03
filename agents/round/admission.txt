@@ -1,0 +1,6 @@
+bericht      haiku    passed 10/10  tokens mean  18434  price    19  admitted
+bericht      opus     passed 10/10  tokens mean  13786  price   552  admitted
+bericht      sonnet   passed 10/10  tokens mean  30979  price   620  admitted
+reparatur    haiku    passed 9/10  tokens mean  81862  price    82  admitted
+reparatur    opus     passed 10/10  tokens mean  53863  price  2155  admitted
+reparatur    sonnet   passed 10/10  tokens mean 106227  price  2125  admitted

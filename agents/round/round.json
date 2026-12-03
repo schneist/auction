@@ -1,0 +1,66 @@
+{
+  "auction": "agents-trial-1",
+  "bids": [
+    {
+      "bid": {
+        "auction": "agents-trial-1",
+        "bidder": "haiku",
+        "exclusive": [],
+        "items": {
+          "bericht": {
+            "max": 10,
+            "price": 19
+          },
+          "reparatur": {
+            "max": 10,
+            "price": 82
+          }
+        },
+        "rules": []
+      },
+      "bidder": "haiku",
+      "hash": "sha256:66daf88291d0a7f04d319ab976052f92ec5efb80bcc5036453a187c4795e4e7e"
+    },
+    {
+      "bid": {
+        "auction": "agents-trial-1",
+        "bidder": "opus",
+        "exclusive": [],
+        "items": {
+          "bericht": {
+            "max": 10,
+            "price": 552
+          },
+          "reparatur": {
+            "max": 10,
+            "price": 2155
+          }
+        },
+        "rules": []
+      },
+      "bidder": "opus",
+      "hash": "sha256:cb93010e5560b447c1e3117009b3408d58125ccbd8522f13fb9c5941a8ffcc74"
+    },
+    {
+      "bid": {
+        "auction": "agents-trial-1",
+        "bidder": "sonnet",
+        "exclusive": [],
+        "items": {
+          "bericht": {
+            "max": 10,
+            "price": 620
+          },
+          "reparatur": {
+            "max": 10,
+            "price": 2125
+          }
+        },
+        "rules": []
+      },
+      "bidder": "sonnet",
+      "hash": "sha256:ca5c237e194bad0d2a4aa5861b7688a23daf7cb34b3337e83e637abf195a9965"
+    }
+  ],
+  "rejected": []
+}
