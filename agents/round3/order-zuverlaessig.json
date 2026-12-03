@@ -1,0 +1,4 @@
+{
+  "deadlineSeconds": { "from": 30, "to": 75, "step": 1 },
+  "minSuccess": 0.95
+}

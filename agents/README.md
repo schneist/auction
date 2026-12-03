@@ -144,3 +144,62 @@ USD per accepted result. Mean cost of a stage by who filled it and who filled th
   is shared between parallel runs, so sequential runs would pay more cache write and less cache read.
 - Not built: bids for packages in the auction from these prices, and a reliability floor on the whole
   flow as a side constraint of the buyer.
+
+# Trial 3: the time value follows from the award (2026-12-03)
+
+Trial 2 treated the value of time as an input. It is a result: the buyer states a deadline, the
+winner determination finds the cheapest assignment that meets it, and what a tighter deadline costs
+is the time value. For this the winner determination takes side constraints of the buyer
+(`auction/winner.py`, `solve(..., side=…)`, checked independently by `side_issues`): a sum of
+coefficients per bidder and lot times the awarded quantity, bounded from above.
+
+## What was run
+
+No new model runs. `frist.py stufen` pooled the 40 runs of trial 2 per stage and bidder (20 attempts
+each) into bids (`round3/bids`, mean cost of one attempt, per 1000 runs) and measured attributes
+(`round3/attributes.json`: seconds per attempt, success rate). `frist.py sweep` solved the round for
+every deadline from 30 to 75 seconds, once with a success floor that does not bind (0.5,
+`round3/sweep.json`) and once with 0.95 (`round3/sweep-zuverlaessig.json`). Seconds add up over the
+stages; success rates multiply, so their logarithms add up.
+
+| stage | bidder | done | cost per attempt (USD) | seconds |
+|---|---|---|---|---|
+| reparatur | haiku | 20/20 | 0.0059 | 47.1 |
+| reparatur | opus  | 20/20 | 0.0704 | 25.4 |
+| bericht   | haiku | 18/20 | 0.0026 | 21.4 |
+| bericht   | opus  | 20/20 | 0.0212 | 8.3 |
+
+## Results
+
+| deadline for one attempt | award (reparatur-bericht) | cost | seconds | success |
+|---|---|---|---|---|
+| 69 s or more | haiku-haiku | 0.0085 | 68.5 | 0.90 |
+| 56 to 68 s | haiku-opus | 0.0271 | 55.4 | 1.00 |
+| 47 to 55 s | opus-haiku | 0.0730 | 46.8 | 0.90 |
+| 34 to 46 s | opus-opus | 0.0916 | 33.7 | 1.00 |
+| below 34 s | infeasible | | | |
+
+With a success floor of 0.95: haiku-opus from 56 s, opus-opus from 34 s, nothing else.
+
+## What this does and does not show
+
+- The time value is read off the awards, and it is not one number. Tightening the deadline below 69 s
+  costs 0.0186 USD for 13.1 s, 5.1 USD per hour; the next step costs 19.3 USD per hour; with the
+  success floor the step from haiku-opus to opus-opus costs 10.7 USD per hour. It depends on where the
+  deadline sits and on what else the buyer demands.
+- The winner determination buys speed where it is cheapest. Opus instead of haiku saves 13.1 s for
+  0.0186 USD in bericht (5.1 USD per hour) and 21.7 s for 0.0645 USD in reparatur (10.7 USD per hour),
+  so the first second is bought in bericht. That is why the mixed assignment appears; no ranking per
+  lot produces it.
+- A success floor alone already decides: at 0.95 haiku is out for bericht (18/20), whatever the
+  deadline. Cost, time and reliability are three measured attributes of the supply; the order is a
+  deadline and a floor; no weight between them has to be stated.
+- Limits: the deadline binds the mean duration of one attempt, not the time until an accepted result
+  and not the share of runs that meet it (opus-haiku meets 47 s on average, but with one failure in
+  ten it takes 52 s until accepted). Seconds are the stages' own run times, without planning and
+  start-up, so they are lower than in trial 2. 18/20 and 20/20 are small samples. With whole-stage
+  choices the steps are thresholds, not exact dual prices. Stages here run one after the other; for
+  parallel stages only the longest would count, which this model does not express.
+- Not changed: the bid language (attributes live in a file next to the bids), the CLI and the round
+  flow. `solve` without `side` behaves as before (107 tests pass; the new test fails when the solver
+  ignores the constraint).

@@ -198,8 +198,14 @@ def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int]]:
     return x, c
 
 
-def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None) -> dict:
-    """time_limit (seconds): stop early and return the best solution found, status \"time-limit\"."""
+def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None,
+          side: tuple[tuple[dict[tuple[str, str], float], float], ...] = ()) -> dict:
+    """time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
+
+    side: side constraints of the buyer (thesis §4.2), each (coefficients, upper bound): the sum of
+    coefficient[(bidder, item)] x quantity awarded must not exceed the bound. Coefficients describe the
+    supply, not money (seconds per unit, -log of a success rate); they are not part of the payment and
+    check_award does not see them: side_issues() checks them."""
     h, highspy = _highs()
     if time_limit is not None:
         h.setOptionValue("time_limit", float(time_limit))
@@ -212,6 +218,8 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
         xs[entry.bidder], cs[entry.bidder] = _build_bidder(m, bid)
     for item in auction.items:                                                      # demand (1)
         m.row({xs[b][item.id]: 1.0 for b in xs if item.id in xs[b]}, lo=item.quantity)
+    for coefs, bound in side:                                                       # buyer side constraints
+        m.row({xs[b][i]: float(c) for (b, i), c in coefs.items() if b in xs and i in xs[b]}, hi=bound)
 
     for j in range(len(m.lb)):
         h.addVar(m.lb[j], m.ub[j])
@@ -247,6 +255,17 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     result["winners"] = sorted(winners, key=lambda w: w["bidder"])
     result["total"] = sum(w["payment"] for w in winners)
     return result
+
+
+def side_value(award: dict, coefs: dict[tuple[str, str], float]) -> float:
+    """Left-hand side of a side constraint for an award, computed from the award alone."""
+    return sum(coefs.get((w["bidder"], i), 0.0) * q for w in award["winners"] for i, q in w["quantities"].items())
+
+
+def side_issues(award: dict, side, tolerance: float = 1e-6) -> list[Issue]:
+    """Independent of the solver: every side constraint holds for the award."""
+    return [Issue("SideConstraintViolated", f"side[{k}]", f"{side_value(award, coefs)} exceeds {bound}")
+            for k, (coefs, bound) in enumerate(side) if side_value(award, coefs) > bound + tolerance]
 
 
 # ---------------------------------------------------------------- check
