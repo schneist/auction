@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Stand-in for ase in GUI and bin/bid tests: 'plan' prints a hash, 'run' writes a fixed result.
+For the round flow (ase/round.flow.json) 'run' runs its real steps: close, solve, check-award,
+report, so the auctioneer tests check a real award. Like ase, 'run' refuses a record log inside
+the workspace.
 
 FAKE_ASE_MODE:
   bid        copy FAKE_ASE_BID to bid.json and write explain.md
@@ -27,11 +30,25 @@ opt = lambda name: args[args.index(name) + 1]  # noqa: E731
 if cmd == "plan":
     params = dict(a.split("=", 1) for a in args if "=" in a and not a.startswith("--"))
     h = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()
-    Path(opt("--out")).write_text(json.dumps(params))
+    Path(opt("--out")).write_text(json.dumps({**params, "flow": opt("--flow")}))
     print("dryrun    ok  (worst case 32 steps, depth 1)\nexplain   fake procedure\nhash      " + h)
     sys.exit(0)
 if cmd == "run":
+    if Path(opt("--record")).resolve().is_relative_to(Path.cwd().resolve()):  # as the real ase does
+        print("Fehler: Record-Log liegt im Arbeitsverzeichnis; lege es außerhalb ab.")
+        sys.exit(1)
     params = json.loads(Path(opt("--plan")).read_text())
+    if params.get("flow", "").endswith("round.flow.json"):
+        a = f"auctions/{params['auction']}"
+        for step in (["close", f"{a}/auction.json", f"{a}/bids", f"{a}/round/round.json"],
+                     ["solve", f"{a}/auction.json", f"{a}/round/round.json", f"{a}/round/award.json"],
+                     ["check-award", f"{a}/auction.json", f"{a}/round/round.json", f"{a}/round/award.json"],
+                     ["report", f"{a}/auction.json", f"{a}/round/round.json", f"{a}/round/award.json", f"{a}/round/report.md"]):
+            r = subprocess.run([sys.executable, "bin/auction.py", *step], capture_output=True, text=True)
+            print(r.stdout, end="")
+            if r.returncode != 0:
+                sys.exit(3)
+        sys.exit(0)
     auction = f"auctions/{params['auction']}/auction.json"
     d = Path("auctions") / params["auction"] / "bid"
     mode = os.environ.get("FAKE_ASE_MODE", "bid")

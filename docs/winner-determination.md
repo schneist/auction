@@ -20,6 +20,27 @@ auctions/<auction>/round/report.md           written by report
 | check | `check-award AUCTION ROUND AWARD` | again, as a separate fixed step |
 | report | `report AUCTION ROUND AWARD [OUT]` | the result in plain language |
 
+## With the GUI
+
+```
+python3 gui/server.py --role auctioneer      # then open http://127.0.0.1:8765/
+```
+
+Four steps on one page, in English or German: (1) write the announcement in a form, checked
+as you type, and download it for the suppliers; (2) add each supplier's bid as the zip their
+GUI exported: the inbox shows every bid as accepted or rejected with the reason (for example
+changed after confirmation), with its rules and price charts; (3) read the round procedure,
+approve its hash once and run it; (4) read the award: winners with quantities, rules applied
+and payments, spend per supplier, demand covered per item, solver, round hash, and whether
+the independent check passed; download the report and award.json.
+
+Once bids have arrived the announcement can no longer change; once the round has run, the
+inbox and the award are frozen. A bid zip must hold exactly `<bidder>/bid.json` and
+`<bidder>/confirm.txt`; the files are written to a folder named after the checked bidder id,
+never after a name taken from the zip. The page computes nothing: it shows what
+`bin/auction.py`'s package and the round flow produced, and runs `check-award` again each time
+it shows an award.
+
 ## Model
 
 Supplier and quantity selection (SQS), thesis chapter 4, §4.1: the buyer meets the demand of

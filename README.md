@@ -48,9 +48,12 @@ The translation runs **at the bidder**, in the bidder's own container with the b
 4. `explain` shows the bid in plain sentences with its hash. The flow ends there; the supplier signs by typing the first 8 characters of that hash (GUI or `bin/bid`), and only then `confirm` writes `confirm.txt`.
 5. The bidder submits `bid.json` and `confirm.txt`. The auctioneer checks them with `check-confirm`; a bid changed after confirmation is not accepted.
 
-## Supplier GUI
+## GUI
 
-`python3 gui/server.py`, then http://127.0.0.1:8765/: offer in your own words → translation → check with price chart → sign → export. Local only, German and English. Details in [docs/bidding.md](docs/bidding.md).
+Local only, German and English, no dependencies beyond the standard library.
+
+- **Suppliers:** `python3 gui/server.py`, then http://127.0.0.1:8765/: offer in your own words → translation → check with price chart → sign → export. Details in [docs/bidding.md](docs/bidding.md).
+- **Auctioneer:** `python3 gui/server.py --role auctioneer`: announcement → bid inbox → run the round → award with spend and coverage. Details in [docs/winner-determination.md](docs/winner-determination.md).
 
 ## How the winners are found
 

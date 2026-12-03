@@ -25,7 +25,7 @@ function copy(src, dst) {
 `);
   }
   const port = 18000 + Math.floor(Math.random() * 1000);
-  const env = { ...process.env, ASE: ase, ASE_RECORDS: path.join(ws, "records"),
+  const env = { ...process.env, ASE: ase, ASE_RECORDS: fs.mkdtempSync(path.join(os.tmpdir(), "gui-records-")),  // outside the workspace, as ase requires
                 FAKE_ASE_MODE: "bid", FAKE_ASE_BID: path.join(ROOT, "examples/lanes/bids/acme/bid.json") };
   const srv = spawn(process.platform === "win32" ? "python" : "python3", [path.join(ROOT, "gui/server.py"), "--port", String(port), "--workspace", ws], { env, stdio: "pipe" });
   await new Promise((res) => srv.stdout.on("data", (d) => { if (String(d).includes("Supplier GUI")) res(); }));
