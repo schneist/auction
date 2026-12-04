@@ -54,16 +54,40 @@ def _draw(rng: random.Random, mean: float, sigma: float, ok) -> float:
     raise ValueError("no plausible draw")
 
 
-def suppliers(seed: int, n: int, overhead: float = 0.0) -> list[dict]:
-    rng = random.Random(seed)
-    item = {k: _draw(rng, mu, s_item, PLAUSIBLE[k]) for k, (mu, s_item, _) in PARAMS.items()}
-    out = []
-    for _ in range(n):
+BASE = {"B": 5000.0, "z_units": round(0.33 * W), "alpha": 20.0, "beta": 20.0, "gamma": 60.0, "rho": 15.0}
+MAX_COST_FACTOR = 100  # plausibility (§5.1.2.4): cost at W at most 100 times the base case's
+
+
+def plausible_cost(p: dict) -> bool:
+    """§5.1.2.4 rejects implausible draws without saying which. Here: the cost of W units stays within
+    MAX_COST_FACTOR times the base case (about 6.5 million $). Without such a bound a small gamma with a
+    high rho reaches 10**20 $ and more, which no supplier would bid and no solver can price exactly."""
+    q = dict(p, z_units=p.get("z_units", max(1, round(p["z"] * W))), A=0.0)
+    return cost(q, W) <= MAX_COST_FACTOR * cost(dict(BASE, A=0.0), W)
+
+
+def draw_item(rng: random.Random) -> dict:
+    for _ in range(1000):
+        item = {k: _draw(rng, mu, s_item, PLAUSIBLE[k]) for k, (mu, s_item, _) in PARAMS.items()}
+        if plausible_cost(item):
+            return item
+    raise ValueError("no plausible item draw")
+
+
+def draw_supplier(rng: random.Random, item: dict, overhead: float) -> dict:
+    for _ in range(1000):
         p = {k: _draw(rng, item[k], PARAMS[k][2], PLAUSIBLE[k]) for k in PARAMS}
         p["z_units"] = max(1, round(p["z"] * W))
         p["A"] = overhead
-        out.append(p)
-    return out
+        if plausible_cost(p):
+            return p
+    raise ValueError("no plausible supplier draw")
+
+
+def suppliers(seed: int, n: int, overhead: float = 0.0) -> list[dict]:
+    rng = random.Random(seed)
+    item = draw_item(rng)
+    return [draw_supplier(rng, item, overhead) for _ in range(n)]
 
 
 def cost(p: dict, x: int) -> float:

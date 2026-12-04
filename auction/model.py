@@ -424,6 +424,16 @@ def _check_amounts(offers, rules: list[Rule], issues: list[Issue]) -> None:
     from itertools import product
     from math import prod
 
+    # Every amount a bid can produce must stay exact in a solver that computes in floating point:
+    # below 2**53 minor units even with everything bought and every markup applied.
+    top = (sum(o.price * o.max for _, o in offers)
+           + sum(r.effect.per_unit * sum(dict(offers)[i].max for i in r.effect.items) + r.effect.amount
+                 for r in rules if not r.effect.is_discount))
+    if top >= 2 ** 53:
+        issues.append(Issue("AmountTooLarge", "$.items",
+                            f"the bid can ask up to {top} minor units; amounts must stay below 2**53 to be exact"))
+        return
+
     from .less import lowest_possible_price  # local import: less imports this module
 
     # Items tied together by a discount (its effect or conditions) form a group; each group is

@@ -28,6 +28,14 @@ from pilot import cop, multi  # noqa: E402
 
 
 def one(job: tuple) -> dict:
+    """One instance; an exception is recorded with the instance, never dropped, and the run goes on."""
+    try:
+        return _one(job)
+    except Exception as e:
+        return {"job": list(job), "error": f"{type(e).__name__}: {e}"}
+
+
+def _one(job: tuple) -> dict:
     seed, n_sup, n_items, policy, variant, k, time_limit, overhead, backend, start = job
     # built directly: the bids need about 5 rules per item, above the language's limit of 16 per
     # bid (set so that explain can enumerate prices); every other check of parse_bid applies

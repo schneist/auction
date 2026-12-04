@@ -153,6 +153,13 @@ class BidTest(unittest.TestCase):
         d["exclusive"] = [["volume-mv", "subcontractor"]]
         self.assertEqual(self.check(d), ["InvalidValue"])
 
+    def test_amounts_must_stay_exact_in_a_solver(self):
+        d = copy.deepcopy(BID_DATA)
+        d["items"]["muc-vie"]["price"] = 2 ** 53 // 20  # 20 units reach 2**53
+        self.assertEqual(self.check(d), ["AmountTooLarge"])
+        d["items"]["muc-vie"]["price"] = 2 ** 53 // 21 - 10 ** 7  # with the other items still below
+        self.assertEqual(self.check(d), [])
+
     def test_duplicate_rule_id(self):
         d = with_rule(copy.deepcopy(BID_DATA["rules"][0]))
         self.assertEqual(self.check(d), ["DuplicateRule"])

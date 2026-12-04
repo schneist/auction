@@ -26,20 +26,9 @@ W = cop.W
 
 def suppliers(seed: int, n_items: int, n_suppliers: int, overhead: float) -> list[dict]:
     rng = random.Random(seed * 1000 + n_items)
-    per_item = []
-    for _ in range(n_items):
-        item = {k: cop._draw(rng, mu, s_item, cop.PLAUSIBLE[k]) for k, (mu, s_item, _) in cop.PARAMS.items()}
-        per_item.append(item)
-    out = []
-    for _ in range(n_suppliers):
-        items = []
-        for item in per_item:
-            p = {k: cop._draw(rng, item[k], cop.PARAMS[k][2], cop.PLAUSIBLE[k]) for k in cop.PARAMS}
-            p["z_units"] = max(1, round(p["z"] * W))
-            p["A"] = 0.0
-            items.append(p)
-        out.append({"A": overhead, "items": items})
-    return out
+    per_item = [cop.draw_item(rng) for _ in range(n_items)]
+    return [{"A": overhead, "items": [cop.draw_supplier(rng, item, 0.0) for item in per_item]}
+            for _ in range(n_suppliers)]
 
 
 def cost(s: dict, x: dict) -> float:
