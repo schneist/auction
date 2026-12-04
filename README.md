@@ -70,9 +70,9 @@ At the auctioneer, the ase flow [ase/round.flow.json](ase/round.flow.json) close
 2. **Bid flow** in ase at the bidder: translation agent step with `check-draft` as check, `explain`, confirmation; bidder container (done, see status in docs/bidding.md).
 3. **Winner determination**: SQS (thesis ch. 4) on HiGHS, independent check of the award, pay-as-bid; round flow with `--approve <hash> --no-ask` (done).
 4. **Translation measurement**: M1 (XOR/OR language, [archived](measure/archive-xor-or/results/m1-2026-11-30.md)): 179/180 exact, 80/80 asked back. M2 for LESS: 31 cases × 10: 209/210 exact, 100/100 asked back, 0 wrong-but-valid ([M2](measure/results/m2-2026-12-01.md)).
-5. **Pilot** with bids generated from the thesis' cost model (ch. 5), compared with its results (ch. 6): single item, 960 instances each, all optimal within 20 s, independently checked ([P1](pilot/results/p1-2026-12-01.md); [P2](pilot/results/p2-2026-12-03.md) with the fixed overhead of thesis Figure 5.6; multi-item [P3](pilot/results/p3-2026-12-03.md): 240 instances, small ones optimal in 60 s, larger ones limited by the solver). Multi-item and approximation-error bidding open.
+5. **Pilot** with bids generated from the thesis' cost model (ch. 5), compared with its results (ch. 6): single item, 960 instances each, all optimal within about 20 s, independently checked ([P1](pilot/results/p1-2026-12-04.md); [P2](pilot/results/p2-2026-12-04.md) with the fixed overhead of thesis Figure 5.6). Multi-item ([P5](pilot/results/p5-2026-12-04.md)): 120 instances per variant, small ones optimal in 60 s, larger ones limited by the solver's proof; HiGHS clearly ahead of SCIP, a start from the split award does not help. Approximation-error bidding open.
 
-Open: sealed submission (commit-reveal); tie-breaking rule; multi-item pilot; adopting a scenario as the official award.
+Open: sealed submission (commit-reveal); tie-breaking rule; solving large multi-item rounds to optimality; adopting a scenario as the official award.
 
 ## License
 
