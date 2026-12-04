@@ -13,6 +13,8 @@ exact integer arithmetic (less.py) before it is written.
 
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -115,9 +117,8 @@ def _highs():
 
 
 class _Model:
-    def __init__(self, highspy):
-        self.hs = highspy
-        self.inf = highspy.kHighsInf
+    def __init__(self):
+        self.inf = math.inf
         self.lb, self.ub, self.cost = [], [], []
         self.rows: list[tuple[float, float, dict[int, float]]] = []
 
@@ -224,11 +225,84 @@ def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
         m.row({a: 1.0 for a in wins}, hi=scenario.max_winners)
 
 
+def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = None):
+    h, highspy = _highs()
+    if time_limit is not None:
+        h.setOptionValue("time_limit", float(time_limit))
+    for name, value in (("output_flag", False), ("threads", SOLVER_THREADS), ("random_seed", SOLVER_SEED),
+                        ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
+        h.setOptionValue(name, value)
+    for j in range(len(m.lb)):
+        h.addVar(m.lb[j], m.ub[j])
+        h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
+        h.changeColCost(j, m.cost[j])
+    for lo, hi, terms in m.rows:
+        idx = list(terms)
+        h.addRow(lo, hi, len(idx), idx, [terms[i] for i in idx])
+    h.changeObjectiveSense(highspy.ObjSense.kMinimize)
+    if start is not None:
+        sol = highspy.HighsSolution()
+        sol.col_value = list(start)
+        sol.value_valid = True
+        h.setSolution(sol)
+    h.run()
+    status = h.getModelStatus()
+    hi = h.getInfo()
+    info = {"mipGap": hi.mip_gap, "bound": hi.mip_dual_bound, "nodes": hi.mip_node_count}
+    solver = {"name": "HiGHS", "version": h.version(), "threads": SOLVER_THREADS, "seed": SOLVER_SEED}
+    if status == highspy.HighsModelStatus.kInfeasible:
+        return "infeasible", None, info, solver
+    if status == highspy.HighsModelStatus.kOptimal:
+        return "optimal", list(h.getSolution().col_value), info, solver
+    if status == highspy.HighsModelStatus.kTimeLimit and hi.primal_solution_status == 2:
+        return "time-limit", list(h.getSolution().col_value), info, solver
+    return "failed: " + h.modelStatusToString(status), None, info, solver
+
+
+def _run_scip(m: _Model, time_limit: float | None):
+    """The same model on SCIP (pyscipopt), for comparisons. One thread, fixed seed, zero gap."""
+    import pyscipopt
+    sm = pyscipopt.Model()
+    sm.hideOutput()
+    sm.setParam("randomization/randomseedshift", SOLVER_SEED)
+    sm.setParam("limits/gap", 0.0)
+    sm.setParam("limits/absgap", 0.0)
+    sm.setParam("numerics/feastol", 1e-9)
+    if time_limit is not None:
+        sm.setParam("limits/time", float(time_limit))
+    xs = [sm.addVar(lb=m.lb[j], ub=m.ub[j], vtype="I", obj=m.cost[j]) for j in range(len(m.lb))]
+    for lo, hi, terms in m.rows:
+        expr = pyscipopt.quicksum(c * xs[k] for k, c in terms.items())
+        if lo != -math.inf and hi != math.inf:
+            sm.addCons(expr >= lo)
+            sm.addCons(expr <= hi)
+        elif lo != -math.inf:
+            sm.addCons(expr >= lo)
+        elif hi != math.inf:
+            sm.addCons(expr <= hi)
+    sm.setMinimize()
+    sm.optimize()
+    st = sm.getStatus()
+    info = {"mipGap": sm.getGap() if sm.getNSols() else None, "bound": sm.getDualbound(), "nodes": sm.getNNodes()}
+    solver = {"name": "SCIP", "version": str(sm.version()), "threads": 1, "seed": SOLVER_SEED}
+    if st == "infeasible":
+        return "infeasible", None, info, solver
+    if sm.getNSols() == 0:
+        return "failed: " + st, None, info, solver
+    best = sm.getBestSol()
+    values = [sm.getSolVal(best, x) for x in xs]
+    return ("optimal" if st == "optimal" else "time-limit"), values, info, solver
+
+
 def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None,
-          scenario_data: dict | None = None, info: dict | None = None,
+          scenario_data: dict | None = None, info: dict | None = None, backend: str = "highs",
+          start_quantities: dict | None = None,
           side: tuple[tuple[dict[tuple[str, str], float], float], ...] = ()) -> dict:
     """time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
     scenario_data: side constraints (auction/scenario.py); the award then records them.
+    backend: "highs" (the default, used for every award) or "scip" (for comparisons).
+    start_quantities: {bidder: {item: quantity}}, a feasible allocation HiGHS starts from (the rule
+    and condition indicators for it are found by a quick solve with these quantities fixed).
 
     side: further rows from code, each (coefficients, upper bound): the sum of
     coefficient[(bidder, item)] x quantity awarded must not exceed the bound. Coefficients describe the
@@ -240,13 +314,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
         scenario, issues = parse_scenario(scenario_data, {e.bidder: b for e, b in bids})
         if issues:
             raise ValueError("; ".join(i.render() for i in issues))
-    h, highspy = _highs()
-    if time_limit is not None:
-        h.setOptionValue("time_limit", float(time_limit))
-    for name, value in (("output_flag", False), ("threads", SOLVER_THREADS), ("random_seed", SOLVER_SEED),
-                        ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
-        h.setOptionValue(name, value)
-    m = _Model(highspy)
+    m = _Model()
     xs, cs, ys = {}, {}, {}
     for entry, bid in bids:
         xs[entry.bidder], cs[entry.bidder], ys[entry.bidder] = _build_bidder(m, bid)
@@ -266,33 +334,31 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     for coefs, bound in side:                                                       # further rows from code
         m.row({xs[b][i]: float(c) for (b, i), c in coefs.items() if b in xs and i in xs[b]}, hi=bound)
 
-    for j in range(len(m.lb)):
-        h.addVar(m.lb[j], m.ub[j])
-        h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
-        h.changeColCost(j, m.cost[j])
-    for lo, hi, terms in m.rows:
-        idx = list(terms)
-        h.addRow(lo, hi, len(idx), idx, [terms[i] for i in idx])
-    h.changeObjectiveSense(highspy.ObjSense.kMinimize)
-    h.run()
-
-    status = h.getModelStatus()
+    start = None
+    if start_quantities is not None and backend == "highs":
+        fixed = _Model()
+        fixed.lb, fixed.ub, fixed.cost, fixed.rows = list(m.lb), list(m.ub), list(m.cost), m.rows
+        for b, x in xs.items():
+            for item, k in x.items():
+                q = start_quantities.get(b, {}).get(item, 0)
+                fixed.lb[k] = fixed.ub[k] = float(q)
+        st, values, _, _ = _run_highs(fixed, 30.0)
+        start = values if st in ("optimal", "time-limit") else None
+        if info is not None:
+            info["start"] = st
+    if backend == "scip":
+        status, v, sinfo, solver = _run_scip(m, time_limit)
+    else:
+        status, v, sinfo, solver = _run_highs(m, time_limit, start)
     if info is not None:  # for measurements; not part of the award
-        hi = h.getInfo()
-        info.update({"mipGap": hi.mip_gap, "bound": hi.mip_dual_bound, "nodes": hi.mip_node_count})
-    result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [],
-              "solver": {"name": "HiGHS", "version": h.version(), "threads": SOLVER_THREADS, "seed": SOLVER_SEED}}
+        info.update(sinfo)
+    result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [], "solver": solver}
     if scenario_data is not None:
         result["scenario"] = scenario_data
-    if status == highspy.HighsModelStatus.kInfeasible:
-        result["status"] = "infeasible"
-        return result
-    timed_out = status == highspy.HighsModelStatus.kTimeLimit and h.getInfo().primal_solution_status == 2
-    if status != highspy.HighsModelStatus.kOptimal and not timed_out:
-        result["status"] = "failed: " + h.modelStatusToString(status)
+    if v is None:
+        result["status"] = status
         return result
 
-    v = h.getSolution().col_value
     winners = []
     for entry, bid in bids:
         q = {i: int(round(v[k])) for i, k in xs[entry.bidder].items() if round(v[k]) > 0}
@@ -301,7 +367,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
         fired = sorted(rid for rid, k in cs[entry.bidder].items() if round(v[k]) == 1)
         winners.append({"bidder": entry.bidder, "hash": entry.hash, "quantities": q, "rules": fired,
                         "payment": payment(bid, q, set(fired))})
-    result["status"] = "time-limit" if timed_out else "optimal"
+    result["status"] = status
     result["winners"] = sorted(winners, key=lambda w: w["bidder"])
     result["total"] = sum(w["payment"] for w in winners)
     if any(r.miss_cost is not None for r in auction.requirements):
