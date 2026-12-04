@@ -155,6 +155,23 @@ class SolveTest(unittest.TestCase):
         self.assertEqual(award["total"], brute_force(a, bids))
         self.assertEqual(winner.check_award(a, bids, "r", award, "award.json"), [])
 
+    def test_side_constraint_of_the_buyer(self):
+        a = auction()
+        bids = bids_of(ROUND, a)
+        free = winner.solve(a, bids, "r")
+        cap = ({("acme", "muc-vie"): 1.0}, 5.0)  # at most 5 units of muc-vie from acme
+        self.assertEqual(codes(winner.side_issues(free, (cap,))), ["SideConstraintViolated"])  # the free optimum takes 20
+        award = winner.solve(a, bids, "r", side=(cap,))
+        self.assertEqual(award["status"], "optimal")
+        self.assertEqual(winner.side_issues(award, (cap,)), [])
+        self.assertEqual(winner.check_award(a, bids, "r", award, "award.json"), [])
+        self.assertGreater(award["total"], free["total"])  # the constraint binds, so it costs
+        acme = [w for w in award["winners"] if w["bidder"] == "acme"]
+        self.assertLessEqual(sum(w["quantities"].get("muc-vie", 0) for w in acme), 5)
+        self.assertEqual(winner.solve(a, bids, "r", side=()), free)
+        nobody = ({(e.bidder, "muc-vie"): 1.0 for e, _ in bids}, 0.0)  # no muc-vie from anyone: demand cannot be met
+        self.assertEqual(winner.solve(a, bids, "r", side=(nobody,))["status"], "infeasible")
+
     def test_infeasible(self):
         a = auction()
         only_bora = dict(ROUND, bids=[e for e in ROUND["bids"] if e["bidder"] == "bora"])

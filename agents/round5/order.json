@@ -1,0 +1,6 @@
+{
+  "auction": "agents-trial-5",
+  "title": "Coordination trial 5: deadline and success floor in the announcement",
+  "deadlineSeconds": 60,
+  "minSuccess": 0.95
+}

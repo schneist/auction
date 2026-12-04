@@ -1,0 +1,11 @@
+{
+  "auction": "agents-trial-1",
+  "title": "Coordination trial 1: two lots of agent work, three model configurations",
+  "currency": "USD",
+  "minorUnits": 4,
+  "runs": 10,
+  "minRuns": 10,
+  "minPassed": 9,
+  "perMillionTokens": { "opus": 4.00, "sonnet": 2.00, "haiku": 0.10 },
+  "note": "Input list prices per million tokens (Anthropic API, as of 2026-11-03): claude-opus-5-5 4.00, claude-sonnet-5-5 2.00, claude-haiku-5-5 0.10 USD. Output and cache prices differ; ase records one token sum per call."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "agents-trial-1",
+  "title": "Coordination trial 1: two lots of agent work, three model configurations",
+  "currency": "USD",
+  "minorUnits": 4,
+  "items": [
+    {
+      "id": "bericht",
+      "name": "Lot bericht",
+      "unit": "runs",
+      "quantity": 10
+    },
+    {
+      "id": "reparatur",
+      "name": "Lot reparatur",
+      "unit": "runs",
+      "quantity": 10
+    }
+  ],
+  "rules": {
+    "maxRules": 0,
+    "maxConditions": 1
+  }
+}

@@ -19,6 +19,8 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
 MAX_RULES_LIMIT = 16          # explain and check enumerate subsets of discounts
 MAX_CONDITIONS_LIMIT = 8
+COMBINE = ("sum", "product")   # how a requirement combines an attribute over the awarded units
+PPM = 1_000_000               # a rate is an integer in parts per million; the language has no floats
 
 PER_UNIT_DISCOUNTS = ("TotalQuantityDiscount", "IncrementalDiscount")
 EFFECTS = PER_UNIT_DISCOUNTS + ("Markup", "LumpSumDiscount", "LumpSumMarkup")
@@ -44,6 +46,28 @@ class Item:
 
 
 @dataclass(frozen=True)
+class Requirement:
+    """A condition of the buyer on what is awarded, over an attribute the bids state per item.
+
+    sum:     Σ attribute x quantity over the items must not exceed `bound`
+    product: Π (attribute / PPM) ^ quantity over the items must be at least `bound` / PPM"""
+    id: str
+    attribute: str
+    combine: str              # sum | product
+    bound: int
+    items: tuple[str, ...]
+    miss_cost: int | None = None  # what the buyer counts for an award that misses it; None: it must hold
+
+
+@dataclass(frozen=True)
+class Capacity:
+    """A limit of the bidder: at most `max` units over these items together."""
+    id: str
+    items: tuple[str, ...]
+    max: int
+
+
+@dataclass(frozen=True)
 class Rules:
     max_rules: int
     max_conditions: int
@@ -58,6 +82,7 @@ class Auction:
     items: tuple[Item, ...]
     rules: Rules
     kind: str = "procurement"
+    requirements: tuple[Requirement, ...] = ()
 
     def item(self, item_id: str) -> Item | None:
         for it in self.items:
@@ -70,6 +95,10 @@ class Auction:
 class Offer:
     price: int  # base unit price P_i,s in minor units
     max: int    # maximum quantity E_i,s
+    attributes: tuple[tuple[str, int], ...] = ()  # per unit, sorted by name; only what the auction requires
+
+    def attribute(self, name: str) -> int | None:
+        return dict(self.attributes).get(name)
 
 
 @dataclass(frozen=True)
@@ -110,6 +139,7 @@ class Bid:
     offers: tuple[tuple[str, Offer], ...]          # sorted by item id
     rules: tuple[Rule, ...]
     exclusive: tuple[tuple[str, ...], ...]
+    capacity: tuple[Capacity, ...] = ()
 
     def offer(self, item_id: str) -> Offer | None:
         return dict(self.offers).get(item_id)
@@ -157,13 +187,13 @@ def _is_int(v: object) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
 
-def _fields(obj: object, path: str, required: tuple[str, ...], issues: list[Issue]) -> dict | None:
+def _fields(obj: object, path: str, required: tuple[str, ...], issues: list[Issue], optional: tuple[str, ...] = ()) -> dict | None:
     if not isinstance(obj, dict):
         issues.append(Issue("WrongType", path, "expected an object"))
         return None
     ok = True
     for key in sorted(obj):
-        if key not in required:
+        if key not in required and key not in optional:
             issues.append(Issue("UnknownField", f"{path}.{key}", "field is not part of the language"))
             ok = False
     for key in required:
@@ -219,7 +249,7 @@ def _list(obj: dict, key: str, path: str, issues: list[Issue], low: int, high: i
 
 def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
     issues: list[Issue] = []
-    obj = _fields(data, "$", ("id", "title", "currency", "minorUnits", "items", "rules"), issues)
+    obj = _fields(data, "$", ("id", "title", "currency", "minorUnits", "items", "rules"), issues, ("requirements",))
     if obj is None:
         return None, issues
     aid = _string(obj, "id", "$", issues, ID_RE)
@@ -255,9 +285,47 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
         if None not in (mr, mc):
             rules = Rules(mr, mc)
 
+    requirements = _requirements(obj, {it.id for it in items}, issues) if "requirements" in obj else ()
+
     if issues:
         return None, issues
-    return Auction(aid, title, currency, minor, tuple(items), rules), []
+    return Auction(aid, title, currency, minor, tuple(items), rules, requirements=requirements), []
+
+
+def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[Requirement, ...]:
+    out: list[Requirement] = []
+    raw = _list(obj, "requirements", "$", issues, 1)
+    seen: set[str] = set()
+    kinds: dict[str, str] = {}
+    for i, r in enumerate(raw or []):
+        p = f"$.requirements[{i}]"
+        combine = r.get("combine") if isinstance(r, dict) else None
+        bound_key = "min" if combine == "product" else "max"
+        f = _fields(r, p, ("id", "attribute", "combine", bound_key, "items"), issues, ("missCost",))
+        if f is None:
+            continue
+        rid = _string(f, "id", p, issues, ID_RE)
+        attr = _string(f, "attribute", p, issues, ID_RE)
+        if combine not in COMBINE:
+            issues.append(Issue("InvalidValue", f"{p}.combine", f"expected one of {', '.join(COMBINE)}"))
+            continue
+        bound = _int(f, bound_key, p, issues, 1, PPM) if combine == "product" else _int(f, bound_key, p, issues, 0)
+        its = _list(f, "items", p, issues, 1)
+        miss = _int(f, "missCost", p, issues, 1) if "missCost" in f else None
+        if None in (rid, attr, bound, its) or ("missCost" in f and miss is None):
+            continue
+        if not all(isinstance(x, str) and x in item_ids for x in its) or len(set(its)) != len(its):
+            issues.append(Issue("UnknownItem", f"{p}.items", "expected different items of this auction"))
+            continue
+        if rid in seen:
+            issues.append(Issue("DuplicateRequirement", f"{p}.id", f"requirement {rid!r} is defined twice"))
+            continue
+        if kinds.setdefault(attr, combine) != combine:
+            issues.append(Issue("InvalidValue", f"{p}.combine", f"attribute {attr!r} is combined differently elsewhere"))
+            continue
+        seen.add(rid)
+        out.append(Requirement(rid, attr, combine, bound, tuple(sorted(its)), miss))
+    return tuple(out)
 
 
 # ---------------------------------------------------------------- bid
@@ -265,7 +333,7 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
 
 def parse_bid(data: object, auction: Auction) -> tuple[Bid | None, list[Issue]]:
     issues: list[Issue] = []
-    obj = _fields(data, "$", ("auction", "bidder", "items", "rules", "exclusive"), issues)
+    obj = _fields(data, "$", ("auction", "bidder", "items", "rules", "exclusive"), issues, ("capacity",))
     if obj is None:
         return None, issues
     aid = _string(obj, "auction", "$", issues, ID_RE)
@@ -307,11 +375,30 @@ def parse_bid(data: object, auction: Auction) -> tuple[Bid | None, list[Issue]]:
                     issues.append(Issue("InvalidValue", p, f"{rid!r} is a markup; only discounts can exclude each other"))
             exclusive.append(tuple(sorted(group)))
 
+    capacity: list[Capacity] = []
+    if "capacity" in obj and offers is not None:
+        seen_caps: set[str] = set()
+        for i, raw in enumerate(_list(obj, "capacity", "$", issues, 1) or []):
+            p = f"$.capacity[{i}]"
+            f = _fields(raw, p, ("id", "items", "max"), issues)
+            if f is None:
+                continue
+            cid = _string(f, "id", p, issues, ID_RE)
+            its = _item_set(f, p, dict(offers), issues)
+            mx = _int(f, "max", p, issues, 0)
+            if None in (cid, its, mx):
+                continue
+            if cid in seen_caps:
+                issues.append(Issue("DuplicateCapacity", f"{p}.id", f"capacity {cid!r} is defined twice"))
+                continue
+            seen_caps.add(cid)
+            capacity.append(Capacity(cid, its, mx))
+
     if offers is not None and not issues:
         _check_amounts(offers, rules, issues)
     if issues:
         return None, issues
-    return Bid(aid, bidder, offers, tuple(rules), tuple(sorted(exclusive))), []
+    return Bid(aid, bidder, offers, tuple(rules), tuple(sorted(exclusive)), tuple(capacity)), []
 
 
 def _offers(data: object, path: str, auction: Auction, issues: list[Issue]) -> tuple[tuple[str, Offer], ...] | None:
@@ -329,17 +416,38 @@ def _offers(data: object, path: str, auction: Auction, issues: list[Issue]) -> t
             issues.append(Issue("UnknownItem", p, f"{item_id!r} is not an item of this auction"))
             ok = False
             continue
-        o = _fields(data[item_id], p, ("price", "max"), issues)
+        o = _fields(data[item_id], p, ("price", "max"), issues, ("attributes",))
         if o is None:
             ok = False
             continue
         price = _int(o, "price", p, issues, 1)
         mx = _int(o, "max", p, issues, 1, item.quantity)
-        if price is None or mx is None:
+        attrs = _attributes(o.get("attributes", {}), f"{p}.attributes", item_id, auction, issues)
+        if price is None or mx is None or attrs is None:
             ok = False
             continue
-        out.append((item_id, Offer(price, mx)))
+        out.append((item_id, Offer(price, mx, attrs)))
     return tuple(out) if ok else None
+
+
+def _attributes(data: object, path: str, item_id: str, auction: Auction, issues: list[Issue]) -> tuple[tuple[str, int], ...] | None:
+    """Exactly the attributes the auction requires for this item: none missing, none besides."""
+    needed = {r.attribute: r.combine for r in auction.requirements if item_id in r.items}
+    if not isinstance(data, dict):
+        issues.append(Issue("WrongType", path, "expected an object of attribute to integer"))
+        return None
+    ok = True
+    for name in sorted(data):
+        if name not in needed:
+            issues.append(Issue("UnknownAttribute", f"{path}.{name}", "the auction requires no such attribute for this item"))
+            ok = False
+    for name, combine in sorted(needed.items()):
+        if name not in data:
+            issues.append(Issue("MissingAttribute", f"{path}.{name}", "the auction requires this attribute for this item"))
+            ok = False
+        elif _int(data, name, path, issues, 1, PPM) is None if combine == "product" else _int(data, name, path, issues, 0) is None:
+            ok = False
+    return tuple(sorted((n, data[n]) for n in needed)) if ok else None
 
 
 def _item_set(obj: dict, path: str, offers: dict, issues: list[Issue]) -> tuple[str, ...] | None:

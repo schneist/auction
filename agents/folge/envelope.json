@@ -1,0 +1,24 @@
+{
+  "allowedOps": [
+    "ReadFile",
+    "ListDir",
+    "WriteFile",
+    "EditFile",
+    "Shell",
+    "Ask",
+    "Hole"
+  ],
+  "pathPrefix": ".",
+  "maxSteps": 30,
+  "maxDepth": 1,
+  "shellAllowlist": [
+    {
+      "binary": "./run-tests.sh",
+      "requiredPrefixArgs": []
+    },
+    {
+      "binary": "grep",
+      "requiredPrefixArgs": []
+    }
+  ]
+}

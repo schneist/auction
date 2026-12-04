@@ -1,0 +1,516 @@
+{
+  "order": {
+    "deadlineSeconds": {
+      "from": 30,
+      "to": 75,
+      "step": 1
+    },
+    "minSuccess": 0.5
+  },
+  "awards": [
+    {
+      "deadlineSeconds": 30,
+      "status": "infeasible"
+    },
+    {
+      "deadlineSeconds": 31,
+      "status": "infeasible"
+    },
+    {
+      "deadlineSeconds": 32,
+      "status": "infeasible"
+    },
+    {
+      "deadlineSeconds": 33,
+      "status": "infeasible"
+    },
+    {
+      "deadlineSeconds": 34,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 35,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 36,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 37,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 38,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 39,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 40,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 41,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 42,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 43,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 44,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 45,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 46,
+      "status": "optimal",
+      "assignment": "opus-opus",
+      "total": 915858,
+      "costPerAttempt": 0.091586,
+      "secondsPerAttempt": 33.716,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.091586,
+      "secondsUntilAccepted": 33.716
+    },
+    {
+      "deadlineSeconds": 47,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 48,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 49,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 50,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 51,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 52,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 53,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 54,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 55,
+      "status": "optimal",
+      "assignment": "opus-haiku",
+      "total": 730186,
+      "costPerAttempt": 0.073019,
+      "secondsPerAttempt": 46.824,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.081132,
+      "secondsUntilAccepted": 52.027
+    },
+    {
+      "deadlineSeconds": 56,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 57,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 58,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 59,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 60,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 61,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 62,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 63,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 64,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 65,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 66,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 67,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 68,
+      "status": "optimal",
+      "assignment": "haiku-opus",
+      "total": 271085,
+      "costPerAttempt": 0.027109,
+      "secondsPerAttempt": 55.405,
+      "successRate": 1.0,
+      "priceUntilAccepted": 0.027109,
+      "secondsUntilAccepted": 55.405
+    },
+    {
+      "deadlineSeconds": 69,
+      "status": "optimal",
+      "assignment": "haiku-haiku",
+      "total": 85413,
+      "costPerAttempt": 0.008542,
+      "secondsPerAttempt": 68.513,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.009491,
+      "secondsUntilAccepted": 76.126
+    },
+    {
+      "deadlineSeconds": 70,
+      "status": "optimal",
+      "assignment": "haiku-haiku",
+      "total": 85413,
+      "costPerAttempt": 0.008542,
+      "secondsPerAttempt": 68.513,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.009491,
+      "secondsUntilAccepted": 76.126
+    },
+    {
+      "deadlineSeconds": 71,
+      "status": "optimal",
+      "assignment": "haiku-haiku",
+      "total": 85413,
+      "costPerAttempt": 0.008542,
+      "secondsPerAttempt": 68.513,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.009491,
+      "secondsUntilAccepted": 76.126
+    },
+    {
+      "deadlineSeconds": 72,
+      "status": "optimal",
+      "assignment": "haiku-haiku",
+      "total": 85413,
+      "costPerAttempt": 0.008542,
+      "secondsPerAttempt": 68.513,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.009491,
+      "secondsUntilAccepted": 76.126
+    },
+    {
+      "deadlineSeconds": 73,
+      "status": "optimal",
+      "assignment": "haiku-haiku",
+      "total": 85413,
+      "costPerAttempt": 0.008542,
+      "secondsPerAttempt": 68.513,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.009491,
+      "secondsUntilAccepted": 76.126
+    },
+    {
+      "deadlineSeconds": 74,
+      "status": "optimal",
+      "assignment": "haiku-haiku",
+      "total": 85413,
+      "costPerAttempt": 0.008542,
+      "secondsPerAttempt": 68.513,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.009491,
+      "secondsUntilAccepted": 76.126
+    },
+    {
+      "deadlineSeconds": 75,
+      "status": "optimal",
+      "assignment": "haiku-haiku",
+      "total": 85413,
+      "costPerAttempt": 0.008542,
+      "secondsPerAttempt": 68.513,
+      "successRate": 0.9,
+      "priceUntilAccepted": 0.009491,
+      "secondsUntilAccepted": 76.126
+    }
+  ],
+  "changes": [
+    {
+      "deadlineBelowSeconds": 69,
+      "from": "haiku-haiku",
+      "to": "haiku-opus",
+      "extraCost": 0.018567,
+      "secondsSaved": 13.108,
+      "timeValuePerHour": 5.1
+    },
+    {
+      "deadlineBelowSeconds": 56,
+      "from": "haiku-opus",
+      "to": "opus-haiku",
+      "extraCost": 0.04591,
+      "secondsSaved": 8.581,
+      "timeValuePerHour": 19.26
+    },
+    {
+      "deadlineBelowSeconds": 47,
+      "from": "opus-haiku",
+      "to": "opus-opus",
+      "extraCost": 0.018567,
+      "secondsSaved": 13.108,
+      "timeValuePerHour": 5.1
+    }
+  ]
+}

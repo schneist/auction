@@ -1,0 +1,200 @@
+{
+  "orders": [
+    {
+      "id": "a",
+      "deadlineSeconds": 40,
+      "lateCost": 0.5
+    },
+    {
+      "id": "b",
+      "deadlineSeconds": 60,
+      "lateCost": 0.05
+    },
+    {
+      "id": "c",
+      "deadlineSeconds": 60,
+      "lateCost": 0.02
+    }
+  ],
+  "capacity": {
+    "bidder": "opus",
+    "from": 0,
+    "to": 5,
+    "write": 3
+  },
+  "awards": [
+    {
+      "capacity": 0,
+      "status": "optimal",
+      "payments": 0.0256239,
+      "lateCost": 0.57,
+      "total": 0.5956239,
+      "used": 0,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        }
+      ]
+    },
+    {
+      "capacity": 1,
+      "status": "optimal",
+      "payments": 0.0441911,
+      "lateCost": 0.52,
+      "total": 0.5641911,
+      "used": 1,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-opus",
+          "late": false,
+          "seconds": 55.4
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        }
+      ],
+      "worthOfThisUnit": 0.031433
+    },
+    {
+      "capacity": 2,
+      "status": "optimal",
+      "payments": 0.1086684,
+      "lateCost": 0.07,
+      "total": 0.1786684,
+      "used": 2,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-opus",
+          "late": false,
+          "seconds": 33.7
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        }
+      ],
+      "worthOfThisUnit": 0.385523
+    },
+    {
+      "capacity": 3,
+      "status": "optimal",
+      "payments": 0.1272356,
+      "lateCost": 0.02,
+      "total": 0.1472356,
+      "used": 3,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-opus",
+          "late": false,
+          "seconds": 33.7
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-opus",
+          "late": false,
+          "seconds": 55.4
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "seconds": 68.5
+        }
+      ],
+      "worthOfThisUnit": 0.031433
+    },
+    {
+      "capacity": 4,
+      "status": "optimal",
+      "payments": 0.1458028,
+      "lateCost": 0.0,
+      "total": 0.1458028,
+      "used": 4,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-opus",
+          "late": false,
+          "seconds": 33.7
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-opus",
+          "late": false,
+          "seconds": 55.4
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-opus",
+          "late": false,
+          "seconds": 55.4
+        }
+      ],
+      "worthOfThisUnit": 0.001433
+    },
+    {
+      "capacity": 5,
+      "status": "optimal",
+      "payments": 0.1458028,
+      "lateCost": 0.0,
+      "total": 0.1458028,
+      "used": 4,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-opus",
+          "late": false,
+          "seconds": 33.7
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-opus",
+          "late": false,
+          "seconds": 55.4
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-opus",
+          "late": false,
+          "seconds": 55.4
+        }
+      ],
+      "worthOfThisUnit": 0.0
+    }
+  ]
+}

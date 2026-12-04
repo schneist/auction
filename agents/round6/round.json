@@ -1,0 +1,128 @@
+{
+  "auction": "agents-trial-6",
+  "bids": [
+    {
+      "bid": {
+        "auction": "agents-trial-6",
+        "bidder": "haiku",
+        "exclusive": [],
+        "items": {
+          "a-bericht": {
+            "attributes": {
+              "millis": 21397
+            },
+            "max": 1,
+            "price": 26426
+          },
+          "a-reparatur": {
+            "attributes": {
+              "millis": 47116
+            },
+            "max": 1,
+            "price": 58987
+          },
+          "b-bericht": {
+            "attributes": {
+              "millis": 21397
+            },
+            "max": 1,
+            "price": 26426
+          },
+          "b-reparatur": {
+            "attributes": {
+              "millis": 47116
+            },
+            "max": 1,
+            "price": 58987
+          },
+          "c-bericht": {
+            "attributes": {
+              "millis": 21397
+            },
+            "max": 1,
+            "price": 26426
+          },
+          "c-reparatur": {
+            "attributes": {
+              "millis": 47116
+            },
+            "max": 1,
+            "price": 58987
+          }
+        },
+        "rules": []
+      },
+      "bidder": "haiku",
+      "hash": "sha256:7a7ca0f319a08617b1d595f18ee348776a2b8477464c4535144ec422dc7c6d7f"
+    },
+    {
+      "bid": {
+        "auction": "agents-trial-6",
+        "bidder": "opus",
+        "capacity": [
+          {
+            "id": "stufen",
+            "items": [
+              "a-bericht",
+              "a-reparatur",
+              "b-bericht",
+              "b-reparatur",
+              "c-bericht",
+              "c-reparatur"
+            ],
+            "max": 3
+          }
+        ],
+        "exclusive": [],
+        "items": {
+          "a-bericht": {
+            "attributes": {
+              "millis": 8289
+            },
+            "max": 1,
+            "price": 212098
+          },
+          "a-reparatur": {
+            "attributes": {
+              "millis": 25427
+            },
+            "max": 1,
+            "price": 703760
+          },
+          "b-bericht": {
+            "attributes": {
+              "millis": 8289
+            },
+            "max": 1,
+            "price": 212098
+          },
+          "b-reparatur": {
+            "attributes": {
+              "millis": 25427
+            },
+            "max": 1,
+            "price": 703760
+          },
+          "c-bericht": {
+            "attributes": {
+              "millis": 8289
+            },
+            "max": 1,
+            "price": 212098
+          },
+          "c-reparatur": {
+            "attributes": {
+              "millis": 25427
+            },
+            "max": 1,
+            "price": 703760
+          }
+        },
+        "rules": []
+      },
+      "bidder": "opus",
+      "hash": "sha256:64f128da9d961a80fc52e6fcc7cbf653c1a3cbd298911af79be93b66e91baf9b"
+    }
+  ],
+  "rejected": []
+}

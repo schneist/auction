@@ -1,0 +1,290 @@
+# Agents as bidders: coordination trial 1 (2026-12-03)
+
+Can the auction decide which agent does which piece of work, and what that costs? A first
+trial of the proposal in agentic-step-engine, `architecture.md`, O#71, alternative b: the
+award is fixed before anything runs and becomes an ase stage sequence (`*.folge.json`), with
+no change to the engine.
+
+| auction | here |
+|---|---|
+| item | **lot**: one kind of agent work, with its own flow, envelope and check (`lots/<lot>/`) |
+| bidder | a model configuration (`configs/<bidder>.json`) |
+| bid | price per run, computed from measured series; no model states a price |
+| award | which bidder fills how many runs of which lot (`round/award.json`) |
+
+## What was run
+
+All with ase at `560e2b8`, models through `claude --print` (provider `claudecode`, effort
+high), every run in a fresh copy of the fixture. The fixture is that of ase's eval
+9-zwei-fehler (a compile error hiding a second, failing test).
+
+1. **Lots.** `reparatur`: find and fix the red build under `src/`, accepted by
+   `./run-tests.sh` (verify, up to 3 passes). `bericht`: write an acceptance report for a
+   green build from sources, tests and test run.
+2. **Measure** each lot with each bidder, n=10 (`results/<lot>/<bidder>.json`, the dataset
+   `ase series end` writes).
+3. **Bids** from the measurements: `python3 agents/vergabe.py bids agents/tarif.json agents/results OUT`.
+   Price per run = mean tokens × tariff; admitted with at least 9 of 10 runs passed.
+4. **Round** with the unchanged round flow (`ase/round.flow.json`, no agent step):
+   `round/` holds announcement, bids, confirmations, round, award and report.
+5. **Award → stage sequence**: `python3 agents/vergabe.py folge agents/round/award.json agents/configs agents/folge/zuschlag.folge.json`.
+6. **Compare** the awarded sequence with the same sequence filled by opus alone, n=10 each
+   (`results-folge/`), check `folge/check.sh`.
+
+## Results
+
+Per lot, 10 runs each (prices in 1/10000 USD per run):
+
+| lot | bidder | passed | mean tokens | price |
+|---|---|---|---|---|
+| reparatur | opus | 10/10 | 53,863 | 2155 |
+| reparatur | sonnet | 10/10 | 106,227 | 2125 |
+| reparatur | haiku | 9/10 | 81,862 | 82 |
+| bericht | opus | 10/10 | 13,786 | 552 |
+| bericht | sonnet | 10/10 | 30,979 | 620 |
+| bericht | haiku | 10/10 | 18,434 | 19 |
+
+Award: haiku fills both lots, 0.1010 USD for 20 runs. Without haiku the award is mixed
+(sonnet repairs, opus reports) at 2.6770 USD, so haiku's contribution is 2.5760 USD; opus and
+sonnet contribute nothing while haiku is admitted.
+
+Both lots in sequence, 10 runs each:
+
+| sequence | passed | tokens (10 runs) | at the tariff | median duration |
+|---|---|---|---|---|
+| as awarded (haiku, haiku) | 10/10 | 826,264 | 0.083 USD | 56 s |
+| opus alone | 10/10 | 676,407 | 2.706 USD | 34 s |
+
+## What this does and does not show
+
+- The chain works end to end without touching the engine: measured series → bids → the
+  existing round flow → award → stage sequence → approved run.
+- At this task the cheap model was as successful as the expensive one (10/10 against 10/10;
+  with n=10 that only says both lie above roughly 72 %) at about 1/33 of the tariff cost,
+  with 22 % more tokens and 1.6 times the duration.
+- **The auction itself decided nothing a sort would not have.** Bids are plain prices per
+  run, without rules; lots are independent stages; capacities do not bind. The winner
+  determination reduces to "cheapest admitted bidder per lot". What did the work is the
+  measurement and the admission threshold.
+- Tokens are not cost: sonnet used about twice the tokens of opus on both lots and ended at
+  nearly the same price.
+- The tariff is the input list price per million tokens (`tarif.json`). ase records one token
+  sum per model call, so output and cache prices are not applied. An approximation.
+- One fixture, two lots, three bidders from one vendor, n=10: a trial, not a result about
+  models.
+
+Limits found on the way:
+
+- A lot shared between two bidders cannot be one stage (one configuration per stage);
+  `vergabe.py folge` refuses such an award.
+- ase plans and runs a sequence whose stages use different models (one run of
+  `folge/zuschlag-ohne-haiku.folge.json`: done, check ok), but `ase series begin --folge`
+  refuses it ("Stufen mit verschiedenem Modell … als Serie nicht messbar"). A mixed award can
+  be run, not yet measured as a series.
+- The first version of the report check accepted only "0 failed"; reports saying
+  "0 fehlgeschlagen" failed it (3 of 10 opus runs). Fixed, counter-tested, and the report
+  series and both comparisons repeated; the numbers above are from the repeated runs.
+
+# Trial 2: the price of the whole flow (2026-12-03)
+
+Question from trial 1: the price that decides is the price of the whole flow, and that is not the sum
+of the cheapest lot prices if there are economies of scale or scope. Here the price of an assignment
+(which bidder fills which lot) is measured on the whole flow:
+
+    price = (mean cost per attempt + time value x mean duration per attempt) / share of accepted runs
+
+Cost counts tokens by kind (input, output, cache write, cache read; ase D#113, commit 38b949f) at the
+tariff of that kind (`tarif-arten.json`), failed attempts included. Dividing by the pass rate is the
+expected number of attempts when a failed run is repeated in full.
+
+## What was run
+
+`belegung.sh` ran the four assignments of haiku and opus to the lots reparatur and bericht
+(`folge/belegung-*.folge.json`), ten runs each, in parallel per assignment, through `claude --print`.
+`preis.py tarif-arten.json RUNS results-belegung/preis.json` computed the prices. The run directories
+(record logs) are not in the repository.
+
+## Results
+
+| reparatur-bericht | accepted | cost per attempt | price (time value 0) | seconds until accepted |
+|---|---|---|---|---|
+| haiku-haiku | 9/10  | 0.0083 | 0.0093 | 87 |
+| haiku-opus  | 10/10 | 0.0276 | 0.0276 | 70 |
+| opus-haiku  | 9/10  | 0.0731 | 0.0812 | 64 |
+| opus-opus   | 10/10 | 0.0913 | 0.0913 | 44 |
+
+USD per accepted result. Mean cost of a stage by who filled it and who filled the other one:
+
+| stage | bidder | other stage by haiku | other stage by opus |
+|---|---|---|---|
+| reparatur | haiku | 0.0056 | 0.0062 |
+| reparatur | opus  | 0.0705 | 0.0702 |
+| bericht   | haiku | 0.0027 | 0.0026 |
+| bericht   | opus  | 0.0214 | 0.0211 |
+
+## What this does and does not show
+
+- No economy of scope in cost between these two stages: what a stage costs does not depend on who
+  filled the other one (differences of 0.0001 to 0.0006 USD, within the spread of ten runs). The
+  cache read of a stage is the same in every assignment (12,611 tokens in bericht by opus, 46,395 in
+  reparatur by opus): each stage is a fresh `claude --print` call whose cached prefix comes from the
+  harness and from the parallel runs of the same stage, not from the stage before. So here the cost of
+  the flow is the sum of the costs of its stages.
+- Where the flow price departs from that sum is failure and time. Both failed runs were the stage
+  bericht filled by haiku (aborted after a rejection at gate 2 and a runtime error); the money spent on
+  reparatur before it was lost with them. One failure in ten is weak evidence (9/10 is compatible with
+  a true rate between roughly 55 % and 100 %).
+- The time value decides the winner. With these numbers haiku-haiku is cheapest up to about 3.9 USD
+  per hour of waiting, haiku-opus between 3.9 and 8.9, opus-opus above. The mixed assignment
+  haiku-opus wins a band that no per-lot ranking finds: per lot, haiku is cheapest in both. opus-haiku
+  is never best.
+- Limits: ten runs per assignment; durations taken with ten runs in parallel; cache write priced at an
+  assumed 1.25 x input and haiku cache read at an assumed 0.1 x input (see `tarif-arten.json`); cache
+  write is 0.029 of the 0.070 USD of reparatur by opus, so that assumption matters. The cached prefix
+  is shared between parallel runs, so sequential runs would pay more cache write and less cache read.
+- Not built: bids for packages in the auction from these prices, and a reliability floor on the whole
+  flow as a side constraint of the buyer.
+
+# Trial 3: the time value follows from the award (2026-12-03)
+
+Trial 2 treated the value of time as an input. It is a result: the buyer states a deadline, the
+winner determination finds the cheapest assignment that meets it, and what a tighter deadline costs
+is the time value. For this the winner determination takes side constraints of the buyer
+(`auction/winner.py`, `solve(..., side=…)`, checked independently by `side_issues`): a sum of
+coefficients per bidder and lot times the awarded quantity, bounded from above.
+
+## What was run
+
+No new model runs. `frist.py stufen` pooled the 40 runs of trial 2 per stage and bidder (20 attempts
+each) into bids (`round3/bids`, mean cost of one attempt, per 1000 runs) and measured attributes
+(`round3/attributes.json`: seconds per attempt, success rate). `frist.py sweep` solved the round for
+every deadline from 30 to 75 seconds, once with a success floor that does not bind (0.5,
+`round3/sweep.json`) and once with 0.95 (`round3/sweep-zuverlaessig.json`). Seconds add up over the
+stages; success rates multiply, so their logarithms add up.
+
+| stage | bidder | done | cost per attempt (USD) | seconds |
+|---|---|---|---|---|
+| reparatur | haiku | 20/20 | 0.0059 | 47.1 |
+| reparatur | opus  | 20/20 | 0.0704 | 25.4 |
+| bericht   | haiku | 18/20 | 0.0026 | 21.4 |
+| bericht   | opus  | 20/20 | 0.0212 | 8.3 |
+
+## Results
+
+| deadline for one attempt | award (reparatur-bericht) | cost | seconds | success |
+|---|---|---|---|---|
+| 69 s or more | haiku-haiku | 0.0085 | 68.5 | 0.90 |
+| 56 to 68 s | haiku-opus | 0.0271 | 55.4 | 1.00 |
+| 47 to 55 s | opus-haiku | 0.0730 | 46.8 | 0.90 |
+| 34 to 46 s | opus-opus | 0.0916 | 33.7 | 1.00 |
+| below 34 s | infeasible | | | |
+
+With a success floor of 0.95: haiku-opus from 56 s, opus-opus from 34 s, nothing else.
+
+## What this does and does not show
+
+- The time value is read off the awards, and it is not one number. Tightening the deadline below 69 s
+  costs 0.0186 USD for 13.1 s, 5.1 USD per hour; the next step costs 19.3 USD per hour; with the
+  success floor the step from haiku-opus to opus-opus costs 10.7 USD per hour. It depends on where the
+  deadline sits and on what else the buyer demands.
+- The winner determination buys speed where it is cheapest. Opus instead of haiku saves 13.1 s for
+  0.0186 USD in bericht (5.1 USD per hour) and 21.7 s for 0.0645 USD in reparatur (10.7 USD per hour),
+  so the first second is bought in bericht. That is why the mixed assignment appears; no ranking per
+  lot produces it.
+- A success floor alone already decides: at 0.95 haiku is out for bericht (18/20), whatever the
+  deadline. Cost, time and reliability are three measured attributes of the supply; the order is a
+  deadline and a floor; no weight between them has to be stated.
+- Limits: the deadline binds the mean duration of one attempt, not the time until an accepted result
+  and not the share of runs that meet it (opus-haiku meets 47 s on average, but with one failure in
+  ten it takes 52 s until accepted). Seconds are the stages' own run times, without planning and
+  start-up, so they are lower than in trial 2. 18/20 and 20/20 are small samples. With whole-stage
+  choices the steps are thresholds, not exact dual prices. Stages here run one after the other; for
+  parallel stages only the longest would count, which this model does not express.
+- Not changed: the bid language (attributes live in a file next to the bids), the CLI and the round
+  flow. `solve` without `side` behaves as before (107 tests pass; the new test fails when the solver
+  ignores the constraint).
+
+# Trial 4: orders compete for scarce capacity (2026-12-03)
+
+Coordination between agents proper: several orders want the same fast bidder, and it cannot serve
+them all. The first version of `auftraege.py` (commit fa11aeb; since rewritten for trial 6, which
+gives the same awards; `round4/capacity.json` is its output) put three runs of the same
+flow into one auction, each with its own deadline and with what missing it costs the buyer, and
+limits the number of stages opus may win. No new model runs; prices and seconds are those of trial 3.
+The orders are an assumed scenario: a 40 s / 0.50 USD, b 60 s / 0.05 USD, c 60 s / 0.02 USD.
+
+| opus stages available | a (40 s) | b (60 s) | c (60 s) | total (USD) | worth of this unit |
+|---|---|---|---|---|---|
+| 0 | late | late | late | 0.5956 | |
+| 1 | late | haiku-opus | late | 0.5642 | 0.0314 |
+| 2 | opus-opus | late | late | 0.1787 | 0.3855 |
+| 3 | opus-opus | haiku-opus | late | 0.1472 | 0.0314 |
+| 4 | opus-opus | haiku-opus | haiku-opus | 0.1458 | 0.0014 |
+| 5 | as with 4, one unit unused | | | 0.1458 | 0 |
+
+- The winner determination gives the scarce capacity to the orders whose deadlines are worth most,
+  and it takes it back: with one unit b is on time, with two units b loses its unit to a.
+- The worth of a unit is read off the awards and is not falling: 0.0314, then 0.3855, then 0.0314.
+  Order a needs two units together or none (opus-opus is the only assignment under 40 s), so the
+  first unit alone is worth little. That is the complementarity the question about economies of scope
+  was after: here it sits on the demand side, in the structure of the flow, not in the bidders' costs.
+  With such jumps there is no single price per unit that clears the market; the allocation has to
+  be computed, which is what the auction is for.
+- Limits: `lateCost` is stated by the buyer and assumed here; it is the one number that has to come
+  from outside. A late order is entered as a bid of the buyer against itself (`verzug`), `puenktlich`
+  costs the smallest amount the language allows. Payment stays pay-as-bid: opus is paid its bid, not
+  the worth of the unit; who should get that difference is a question of the auction's rules, not
+  answered here. Capacity counts stages, not seconds or parallel calls.
+
+# Trial 5: deadline and success floor in the language (2026-12-03)
+
+What trial 3 did from code is now part of the announcement and the bid
+([docs/bid-language.md](../docs/bid-language.md), `requirements` and `attributes`): the buyer writes
+the deadline and the success floor into `auction.json`, a bid states milliseconds and success rate
+per stage, `validate` demands exactly the required attributes, `solve` awards only what meets the
+requirements, `check-award` verifies that in exact arithmetic, `report` names them.
+
+`frist.py runde round3 round5/order.json OUT` wrote the round from the measurements of trial 2
+(order: 60 s, success at least 0.95). It ran through the unchanged round flow of ase
+(`ase/round.flow.json`, no agent step, ase 38b949f): `round5/` holds announcement, bids,
+confirmations, round, award and report. Award: reparatur by haiku, bericht by opus, both
+requirements met. `vergabe.py folge` turned the award into the stage sequence
+`folge/zuschlag-frist.folge.json`; its stages are those of `belegung-haiku-opus`, which trial 2
+measured (10 of 10 accepted).
+
+- Limits: the attributes in a bid are claims; here they come from the auctioneer's measurement, and
+  nothing in the language says so or checks it. Requirements bound a sum or a product over items;
+  capacity of a bidder and "late at a cost" (trial 4) are still rows from code, not language.
+  `explain` shows the attributes; the GUI does not show or edit them, and the translation flow for
+  bids in natural language does not know them. Auctions without requirements are unchanged
+  (114 tests pass; the new tests fail when solver, check or parser ignore requirements).
+
+# Trial 6: capacity and late orders in the language (2026-12-03)
+
+What trial 4 did with rows from code and a bid of the buyer against itself is now language
+([docs/bid-language.md](../docs/bid-language.md)): a bid may state a `capacity` (at most N units over
+some of its items together), and a requirement may carry a `missCost` (the buyer takes an award that
+misses it and counts that amount). The award lists what it misses under `missed`; `check-award`
+recomputes that exactly and rejects an award over a bidder's capacity.
+
+`auftraege.py round3 round6/orders.json round6` builds the round of trial 4 this way: one requirement
+per order (deadline, `missCost` = what being late costs), the capacity in the bid of opus. For every
+capacity from 0 to 5 the awards and totals equal those of trial 4 (`round6/capacity.json`). With
+three opus stages the round is written as files and ran through `close`, `solve`, `check-award` and
+`report` of the command line (`round6/`): a by opus-opus, b by haiku-opus, c late, counted at
+0.02 USD per run.
+
+- Limits: a capacity counts units, not seconds or parallel calls. `missCost` is all or nothing, not
+  per second late. Nobody is paid a `missCost`, and a bidder is still paid its bid, not what its
+  capacity was worth. This round went through the command line, not through the round flow.
+  117 tests pass; the new tests fail when solver or check ignore capacity or `missCost`.
+
+## What an order would have to pay (calculation on trial 6, 2026-12-04)
+
+Orders of different owners have a reason to overstate `lateCost`: nobody pays it. A stated cost
+becomes truthful when an order pays what its presence costs the other orders.
+`python3 agents/verdraengung.py WORK` computes that per capacity (`round6/verdraengung.txt`): with
+three opus units a and b would each pay 0.0014 USD per run on top of their bids, c nothing; with two
+units a would pay 0.0329 (it takes both, b and c are late). If c claimed 0.06 instead of 0.02 at
+three units it would get b's opus stage and pay 0.0314 for displacing b: 0.0585 in all instead of
+0.0285 when truthful. A calculation only; the auction does not charge it.

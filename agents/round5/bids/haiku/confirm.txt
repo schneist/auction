@@ -1,0 +1,3 @@
+auction agents-trial-5
+bidder haiku
+hash sha256:cef8fcb48bf76008880cf8f68f0972b771deaaf7fc57d250ef1558a77c824c44

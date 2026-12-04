@@ -47,7 +47,8 @@ const shots = process.env.SHOTS || "";
       const row = page.locator("#a-items tbody tr").nth(i);
       for (const [k, v] of [["id", items[i][0]], ["name", items[i][1]], ["unit", items[i][2]], ["quantity", items[i][3]]]) await row.locator(`[data-key="${k}"]`).fill(v);
     }
-    await page.waitForSelector("#a-issues li");
+    // not the first issue list: one validated before the currency was typed does not name it
+    await until(() => document.querySelector("#a-issues").textContent.includes("currency"));
     step("lowercase currency is reported", (await page.textContent("#a-issues")).includes("currency"));
     step("save disabled while invalid", await page.isDisabled("#save-announcement"));
     await page.fill("#a-currency", "EUR");

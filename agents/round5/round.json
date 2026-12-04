@@ -1,0 +1,62 @@
+{
+  "auction": "agents-trial-5",
+  "bids": [
+    {
+      "bid": {
+        "auction": "agents-trial-5",
+        "bidder": "haiku",
+        "exclusive": [],
+        "items": {
+          "bericht": {
+            "attributes": {
+              "millis": 21397,
+              "success-ppm": 900000
+            },
+            "max": 1,
+            "price": 26426
+          },
+          "reparatur": {
+            "attributes": {
+              "millis": 47116,
+              "success-ppm": 1000000
+            },
+            "max": 1,
+            "price": 58987
+          }
+        },
+        "rules": []
+      },
+      "bidder": "haiku",
+      "hash": "sha256:cef8fcb48bf76008880cf8f68f0972b771deaaf7fc57d250ef1558a77c824c44"
+    },
+    {
+      "bid": {
+        "auction": "agents-trial-5",
+        "bidder": "opus",
+        "exclusive": [],
+        "items": {
+          "bericht": {
+            "attributes": {
+              "millis": 8289,
+              "success-ppm": 1000000
+            },
+            "max": 1,
+            "price": 212098
+          },
+          "reparatur": {
+            "attributes": {
+              "millis": 25427,
+              "success-ppm": 1000000
+            },
+            "max": 1,
+            "price": 703760
+          }
+        },
+        "rules": []
+      },
+      "bidder": "opus",
+      "hash": "sha256:6aaca7721c6362efba29b1b6fa9889494ea429ea3faa298a95c5594e17ce4bf6"
+    }
+  ],
+  "rejected": []
+}

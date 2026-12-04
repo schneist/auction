@@ -1,0 +1,20 @@
+{
+  "description": "Lots in order, each filled by the winner of award round sha256:75c4d7cc3f2db4edfabf7b4b3467d116531a6f11e4b4ca0fa3dee4daf12203e8 (auction agents-trial-1, total 26770): reparatur by sonnet, bericht by opus",
+  "params": {},
+  "stufen": [
+    {
+      "name": "reparatur",
+      "flow": "../lots/reparatur/lot.flow.json",
+      "envelope": "../lots/reparatur/envelope.json",
+      "config": "../configs/sonnet.json",
+      "werte": {}
+    },
+    {
+      "name": "bericht",
+      "flow": "../lots/bericht/lot.flow.json",
+      "envelope": "../lots/bericht/envelope.json",
+      "config": "../configs/opus.json",
+      "werte": {}
+    }
+  ]
+}

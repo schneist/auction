@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Runs every stage sequence folge/belegung-*.folge.json N times on the red fixture and keeps plan, run, summaries
+# and check per run under OUT/<assignment>/run-<i>. Unlike `ase series`, stages may use different models.
+# Usage: belegung.sh ASE_REPO N OUT     Exit 0 only if every run could be started and checked (pass or fail).
+set -u
+[ $# -eq 3 ] || { echo "usage: $0 ASE_REPO N OUT" >&2; exit 2; }
+here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$1" && pwd) || exit 2; n=$2; mkdir -p "$3"; out=$(cd "$3" && pwd)
+cp=$(cd "$repo" && sbt -batch -error "export runner/Runtime/fullClasspath" | tail -1)
+[ -n "$cp" ] || { echo "no classpath from sbt" >&2; exit 1; }
+ase() { java -cp "$cp" ase.runner.Main "$@"; }
+git -C "$repo" rev-parse HEAD > "$out/ase-commit.txt" || exit 1
+one() {
+  local name=$1 f=$2 i=$3 run="$out/$1/run-$3" tmp work hash outcome=error check=fail t0 t1
+  mkdir -p "$run"; tmp=$(mktemp -d); work="$tmp/work"; cp -a "$here/folge/fixture" "$work"
+  t0=$(date +%s.%N)
+  if ase plan --folge "$f" --out "$run/plan.json" > "$run/plan.txt" 2>&1; then
+    hash=$(sed -n 's/^folge-hash \([0-9a-f]\{64\}\)$/\1/p' "$run/plan.txt" | head -1)
+    ase run --plan "$run/plan.json" --workspace "$work" --approve "$hash" --record "$run/record.log" \
+      --summary "$run/summary.json" --no-ask > "$run/run.txt" 2>&1
+    case $? in 0) outcome=done ;; 2) outcome=ask ;; 3) outcome=aborted ;; esac
+  fi
+  t1=$(date +%s.%N)
+  if [ "$outcome" != error ] && bash "$here/folge/check.sh" "$work" "$outcome" > "$run/check.txt" 2>&1; then check=ok; fi
+  printf '{"outcome":"%s","check":"%s","wallSeconds":%s}\n' "$outcome" "$check" "$(echo "$t1 - $t0" | bc)" > "$run/run.json"
+  echo "$name run $i: $outcome, check $check" >&2; rm -rf "$tmp"
+}
+rc=0
+for f in "$here"/folge/belegung-*.folge.json; do
+  name=$(basename "$f" .folge.json); name=${name#belegung-}
+  for i in $(seq 1 "$n"); do one "$name" "$f" "$i" & done; wait
+  [ "$(ls "$out/$name"/run-*/run.json 2>/dev/null | wc -l)" -eq "$n" ] || rc=1
+  grep -l '"outcome":"error"' "$out/$name"/run-*/run.json > /dev/null 2>&1 && rc=1
+done
+exit $rc

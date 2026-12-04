@@ -1,0 +1,3 @@
+auction agents-trial-5
+bidder opus
+hash sha256:6aaca7721c6362efba29b1b6fa9889494ea429ea3faa298a95c5594e17ce4bf6

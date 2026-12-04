@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "timeValuePerHour": 0.0,
+  "perMillionTokens": {
+    "opus":   { "input": 4.00, "output": 20.00, "cacheWrite": 5.00,  "cacheRead": 0.20 },
+    "sonnet": { "input": 2.00, "output": 10.00, "cacheWrite": 2.50,  "cacheRead": 0.10 },
+    "haiku":  { "input": 0.10, "output": 0.50,  "cacheWrite": 0.125, "cacheRead": 0.01 }
+  },
+  "note": "Anthropic API list prices per million tokens as cached 2026-11-03: input and output for all three, cache read for opus (0.20) and sonnet (0.10). Assumed, not from a price list: cache write = 1.25 x input (all three), cache read for haiku = 0.1 x input. timeValuePerHour is the buyer's price of waiting; 0 means duration is reported next to the price, not in it."
+}

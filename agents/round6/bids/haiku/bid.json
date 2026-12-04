@@ -1,0 +1,50 @@
+{
+  "auction": "agents-trial-6",
+  "bidder": "haiku",
+  "items": {
+    "a-bericht": {
+      "price": 26426,
+      "max": 1,
+      "attributes": {
+        "millis": 21397
+      }
+    },
+    "a-reparatur": {
+      "price": 58987,
+      "max": 1,
+      "attributes": {
+        "millis": 47116
+      }
+    },
+    "b-bericht": {
+      "price": 26426,
+      "max": 1,
+      "attributes": {
+        "millis": 21397
+      }
+    },
+    "b-reparatur": {
+      "price": 58987,
+      "max": 1,
+      "attributes": {
+        "millis": 47116
+      }
+    },
+    "c-bericht": {
+      "price": 26426,
+      "max": 1,
+      "attributes": {
+        "millis": 21397
+      }
+    },
+    "c-reparatur": {
+      "price": 58987,
+      "max": 1,
+      "attributes": {
+        "millis": 47116
+      }
+    }
+  },
+  "rules": [],
+  "exclusive": []
+}

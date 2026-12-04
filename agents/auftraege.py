@@ -1,0 +1,123 @@
+"""Several orders compete for scarce capacity of one bidder: who gets it, and what a unit of it is worth.
+
+  auftraege.py ROUND ORDERS OUT    ROUND as written by `frist.py stufen` (bids, attributes), ORDERS (json), OUT (directory)
+
+Positional paths only, no flags. Exit codes: 0 ok, 1 invalid input or a failed check, 2 wrong usage.
+
+Every order is one run of the same flow with its own deadline and with what missing that deadline
+costs the buyer (`lateCost`, in the currency of the round). One auction over all orders, all of it in
+the bid language (docs/bid-language.md):
+
+  lots         <order>-<stage>, demanded once, offered by every bidder at its measured price
+  attributes   every offer states its measured milliseconds
+  deadline     per order a requirement: milliseconds of its stages add up to at most the deadline,
+               with missCost = lateCost, so the buyer may take the order late at that cost
+  capacity     in the bid of the scarce bidder: at most N lots over all orders
+
+The round is solved for every capacity of ORDERS (OUT/capacity.json). The worth of a unit of capacity
+is read off the awards: what payments plus missed deadlines rise by when one unit is taken away.
+Payment stays pay-as-bid; that worth is a shadow price, nobody is paid it. For the capacity
+`write` of ORDERS the round is written as files (OUT/auction.json, OUT/bids/<bidder>/bid.json) for
+the command line and the round flow.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from auction import winner  # noqa: E402
+from auction.canonical import bid_hash  # noqa: E402
+from auction.model import parse_auction, parse_bid  # noqa: E402
+
+
+def _fail(msg: str) -> int:
+    print(f"error: {msg}")
+    return 1
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 3:
+        print(__doc__.split("\n\nPositional")[0].split("\n\n", 1)[1])
+        return 2
+    root = Path(argv[0])
+    base = json.loads((root / "auction.json").read_text(encoding="utf-8"))
+    attributes = json.loads((root / "attributes.json").read_text(encoding="utf-8"))
+    spec = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+    stages = [i["id"] for i in base["items"]]
+    scale = 10 ** base["minorUnits"] * 1000  # amounts are per 1000 runs, as in the round
+    orders, cap = spec["orders"], spec["capacity"]
+    auction_data = {
+        "id": spec["auction"], "title": spec["title"], "currency": base["currency"], "minorUnits": base["minorUnits"],
+        "items": [{"id": f"{o['id']}-{st}", "name": f"Order {o['id']}, stage {st}", "unit": "1000 runs", "quantity": 1}
+                  for o in orders for st in stages],
+        "rules": base["rules"],
+        "requirements": [{"id": f"frist-{o['id']}", "attribute": "millis", "combine": "sum", "max": round(o["deadlineSeconds"] * 1000),
+                          "items": [f"{o['id']}-{st}" for st in stages], "missCost": round(o["lateCost"] * scale)} for o in orders]}
+    auction, issues = parse_auction(auction_data)
+    if issues:
+        return _fail("; ".join(i.render() for i in issues))
+    base_bids = {}
+    for f in sorted(root.glob("bids/*/bid.json")):
+        b = json.loads(f.read_text(encoding="utf-8"))
+        base_bids[b["bidder"]] = {
+            f"{o['id']}-{st}": {"price": offer["price"], "max": 1,
+                                "attributes": {"millis": round(attributes[b["bidder"]][st]["secondsPerAttempt"] * 1000)}}
+            for o in orders for st, offer in b["items"].items()}
+
+    def bid_data(bidder: str, n: int) -> dict:
+        data = {"auction": auction.id, "bidder": bidder, "items": base_bids[bidder], "rules": [], "exclusive": []}
+        if bidder == cap["bidder"]:
+            data["capacity"] = [{"id": "stufen", "items": sorted(base_bids[bidder]), "max": n}]
+        return data
+
+    rows = []
+    for n in range(cap["from"], cap["to"] + 1):
+        bids = []
+        for bidder in sorted(base_bids):
+            data = bid_data(bidder, n)
+            bid, issues = parse_bid(data, auction)
+            if issues:
+                return _fail(f"bid of {bidder}: " + "; ".join(i.render() for i in issues))
+            bids.append((winner.Entry(bidder, bid_hash(data), data), bid))
+        award = winner.solve(auction, bids, "capacity")
+        row = {"capacity": n, "status": award["status"]}
+        if award["status"] == "optimal":
+            problems = winner.check_award(auction, bids, "capacity", award, "award")
+            if problems:
+                return _fail(f"capacity {n}: " + "; ".join(i.render() for i in problems))
+            who = {i: w["bidder"] for w in award["winners"] for i in w["quantities"]}
+            per_order = []
+            for o in orders:
+                asg = [who[f"{o['id']}-{st}"] for st in stages]
+                per_order.append({"order": o["id"], "assignment": "-".join(asg), "late": f"frist-{o['id']}" in award["missed"],
+                                  "seconds": round(sum(attributes[b][st]["secondsPerAttempt"] for b, st in zip(asg, stages)), 1)})
+            late = winner.miss_cost(auction, award["missed"])
+            row.update({"payments": award["total"] / scale, "lateCost": late / scale, "total": (award["total"] + late) / scale,
+                        "used": sum(1 for i, b in who.items() if b == cap["bidder"]), "orders": per_order})
+        rows.append(row)
+    for prev, row in zip(rows, rows[1:]):
+        if prev["status"] == row["status"] == "optimal":
+            row["worthOfThisUnit"] = round(prev["total"] - row["total"], 6)
+    out = Path(argv[2])
+    (out / "bids").mkdir(parents=True, exist_ok=True)
+    (out / "capacity.json").write_text(json.dumps({"orders": orders, "capacity": cap, "awards": rows}, indent=2) + "\n", encoding="utf-8")
+    (out / "auction.json").write_text(json.dumps(auction_data, indent=2) + "\n", encoding="utf-8")
+    for bidder in sorted(base_bids):
+        (out / "bids" / bidder).mkdir(exist_ok=True)
+        (out / "bids" / bidder / "bid.json").write_text(json.dumps(bid_data(bidder, cap["write"]), indent=2) + "\n", encoding="utf-8")
+    for row in rows:
+        if row["status"] != "optimal":
+            print(f"capacity {row['capacity']}: {row['status']}")
+            continue
+        line = "  ".join(f"{p['order']}: {p['assignment']} {p['seconds']} s{' LATE' if p['late'] else ''}" for p in row["orders"])
+        worth = f"  unit worth {row['worthOfThisUnit']:.4f}" if "worthOfThisUnit" in row else ""
+        print(f"capacity {row['capacity']} (used {row['used']}): payments {row['payments']:.4f} + late {row['lateCost']:.4f} = {row['total']:.4f}{worth}\n    {line}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

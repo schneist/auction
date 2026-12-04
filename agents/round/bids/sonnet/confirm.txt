@@ -1,0 +1,3 @@
+auction agents-trial-1
+bidder sonnet
+hash sha256:ca5c237e194bad0d2a4aa5861b7688a23daf7cb34b3337e83e637abf195a9965

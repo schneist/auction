@@ -1,0 +1,11 @@
+{
+  "model": {
+    "provider": "claudecode",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "endpoint": "claude"
+  },
+  "scripts": [
+    "./run-tests.sh"
+  ]
+}

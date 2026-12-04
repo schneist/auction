@@ -73,6 +73,10 @@ def explain(bid: Bid, auction: Auction, digest: str) -> str:
     for item_id, o in bid.offers:
         it = auction.item(item_id)
         lines.append(f"  {it.name} [{item_id}]: {money(o.price, auction)} per {it.unit}, at most {o.max} {it.unit}")
+        if o.attributes:  # what the bid states besides the price; the buyer's requirements are checked against it
+            lines.append("    you state: " + ", ".join(f"{n} {v}" for n, v in o.attributes))
+    for c in bid.capacity:
+        lines.append(f"  Capacity {c.id}: at most {c.max} units over {', '.join(c.items)} together")
     lines.append("")
     if bid.rules:
         lines.append("Rules:")
