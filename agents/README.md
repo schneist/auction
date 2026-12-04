@@ -278,3 +278,13 @@ three opus stages the round is written as files and ran through `close`, `solve`
   per second late. Nobody is paid a `missCost`, and a bidder is still paid its bid, not what its
   capacity was worth. This round went through the command line, not through the round flow.
   117 tests pass; the new tests fail when solver or check ignore capacity or `missCost`.
+
+## What an order would have to pay (calculation on trial 6, 2026-12-04)
+
+Orders of different owners have a reason to overstate `lateCost`: nobody pays it. A stated cost
+becomes truthful when an order pays what its presence costs the other orders.
+`python3 agents/verdraengung.py WORK` computes that per capacity (`round6/verdraengung.txt`): with
+three opus units a and b would each pay 0.0014 USD per run on top of their bids, c nothing; with two
+units a would pay 0.0329 (it takes both, b and c are late). If c claimed 0.06 instead of 0.02 at
+three units it would get b's opus stage and pay 0.0314 for displacing b: 0.0585 in all instead of
+0.0285 when truthful. A calculation only; the auction does not charge it.

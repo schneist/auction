@@ -1,0 +1,20 @@
+capacity 0: total 0.5956
+  a: haiku-haiku LATE  bids 0.0085  late 0.5000  displacement 0.0000
+  b: haiku-haiku LATE  bids 0.0085  late 0.0500  displacement 0.0000
+  c: haiku-haiku LATE  bids 0.0085  late 0.0200  displacement 0.0000
+capacity 1: total 0.5642
+  a: haiku-haiku LATE  bids 0.0085  late 0.5000  displacement 0.0000
+  b: haiku-opus  bids 0.0271  late 0.0000  displacement 0.0014
+  c: haiku-haiku LATE  bids 0.0085  late 0.0200  displacement 0.0000
+capacity 2: total 0.1787
+  a: opus-opus  bids 0.0916  late 0.0000  displacement 0.0329
+  b: haiku-haiku LATE  bids 0.0085  late 0.0500  displacement 0.0000
+  c: haiku-haiku LATE  bids 0.0085  late 0.0200  displacement 0.0000
+capacity 3: total 0.1472
+  a: opus-opus  bids 0.0916  late 0.0000  displacement 0.0014
+  b: haiku-opus  bids 0.0271  late 0.0000  displacement 0.0014
+  c: haiku-haiku LATE  bids 0.0085  late 0.0200  displacement 0.0000
+capacity 4: total 0.1458
+  a: opus-opus  bids 0.0916  late 0.0000  displacement 0.0000
+  b: haiku-opus  bids 0.0271  late 0.0000  displacement 0.0000
+  c: haiku-opus  bids 0.0271  late 0.0000  displacement 0.0000
