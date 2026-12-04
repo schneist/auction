@@ -73,3 +73,18 @@ def split_award(ss: list[dict]) -> float:
         quote = lambda s, q: cop.cost(s["items"][j], q) + s["A"] / n  # noqa: E731
         total += min(quote(a, hi) + quote(b, lo) for ia, a in enumerate(ss) for ib, b in enumerate(ss) if ia != ib)
     return total
+
+
+def split_allocation(ss: list[dict]) -> dict:
+    """The split award's allocation, {bidder: {item: quantity}}: per item the cheapest pair of
+    different suppliers at 70 % / 30 % of W (as in split_award); a start for the solver."""
+    n = len(ss[0]["items"])
+    lo, hi = round(0.3 * W), W - round(0.3 * W)
+    out: dict = {}
+    for j in range(n):
+        quote = lambda s, q: cop.cost(s["items"][j], q) + s["A"] / n  # noqa: E731
+        _, a, b = min((quote(sa, hi) + quote(sb, lo), ia, ib)
+                      for ia, sa in enumerate(ss) for ib, sb in enumerate(ss) if ia != ib)
+        out.setdefault(f"s{a:02d}", {})[f"i{j:02d}"] = hi
+        out.setdefault(f"s{b:02d}", {})[f"i{j:02d}"] = lo
+    return out
