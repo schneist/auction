@@ -537,3 +537,34 @@ tariff, ase 60f39c1.
   more; a measurement only moves seconds and with them the waiting.
 - Limits: three rounds per setting; the bids are the tariff, not bidders with interests; a stage that
   is not accepted after 6 attempts is not settled (did not happen).
+
+## Trial 14: what a bidder is paid (2026-12-05)
+
+A calculation on the runs of trial 13, nothing ran anew (`zahlung.py`, `round14/`). Paid its bid, a
+bidder that bids its mean cost bears the spread of the sample. Two other rules next to it: paid what
+it saves the buyer (its bid plus what the round would cost more without it, the Vickrey payment),
+and a surcharge on its own prices.
+
+| | 1 waiting machine | 10 waiting machines |
+|---|---|---|
+| cost of a round over the bid, three rounds | haiku 0.89, 0.54, 0.66 | haiku 1.00, 0.96, 0.75; opus 1.38, 0.91, 0.98 |
+| margin paid the bid (USD per round) | haiku +0.007 to +0.027 | haiku -0.0001 to +0.005; opus -0.061 to +0.015 |
+| saves the buyer (USD per round) | haiku 0.2696 | haiku 0.0815; opus 0.1891 |
+| buyer pays, bid and saving rule (USD) | 0.0585, 0.3281 | 0.1814, 0.4520 |
+| prices x 1.1 | haiku keeps 6 of 6 stages | haiku keeps 4 of 4; opus keeps 1 of 2 |
+| prices x 2 | haiku keeps 6 of 6 | haiku keeps 4 of 4; opus keeps 1 of 2 |
+| prices x 3 | haiku keeps 6 of 6 | haiku keeps 4 of 4; opus keeps none |
+
+- Paid its bid, opus lost 0.061 USD in one round of three: one repair cost 1.4 times its bid. The mean
+  of the three rounds is 1.09 times the bid.
+- Paid the saving, no bidder loses in any round, but the buyer pays 2.5 times (10 waiting) and 5.6
+  times (1 waiting) the bids. With two bidders the saving is what the other bidder's slowness costs;
+  it measures the lack of competition, not a fair margin.
+- A surcharge is cheap where the bidder is alone and costly where it is not: haiku keeps every stage
+  at three times its prices; opus loses the report of `gruss` at 1.1 (it won it by about 0.001 USD) and
+  keeps the repair of `mahnung` up to twice its prices.
+- So with these two bidders no rule is settled by the data. What it shows: the award of trial 13 holds
+  only while opus bids at cost; a surcharge of 10 % that would not even cover its dear round moves a
+  stage.
+- Limits: two bidders, both priced by one tariff; three rounds; the surcharge is one factor on all
+  prices of a bidder, the margins under it are not calculated (other assignments did not run).
