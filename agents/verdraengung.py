@@ -1,18 +1,18 @@
-"""What each order pays the orders it displaces (trials 6 and 7).
+"""What each order pays for the orders it displaces (trials 6 and 7).
 
   verdraengung.py WORK OUT    WORK is an empty directory for the rounds this solves, OUT the settlement (json)
 
 Reads agents/round3 and agents/round6/orders.json; run from the repository root. Positional paths
 only. Exit codes: 0 ok, 1 a round could not be solved, 2 wrong usage.
 
-For every capacity it solves the round with all orders and once without each order. Order i pays
-order j what j costs (bids plus late cost) with i in the round, minus what j costs without i. The
-sum over j is the Clarke pivot payment of i. The payments go to the displaced orders, not to the
-auctioneer (user, 2026-12-04).
+It solves the round with all orders and once without each order. Order i pays, for every other
+order j, what j costs (bids plus late cost) with i in the round minus what j costs without i. The
+sum over j is the Clarke pivot payment of i. The payments go to the auctioneer (user, 2026-12-05).
+Paid to the displaced orders instead (user, 2026-12-04; commit 8327efe), a late order was paid twice
+and gained by overstating its lateCost, because what it received depended on what it stated itself.
 
-Paying the displaced has a price: what j receives depends on the lateCost j itself states. OUT also
-holds that test: order `probe` states more than its true lateCost, as much as it can without changing
-the award, and the settlement shows what it then receives.
+OUT also holds the test of that: the first late order states more than its true lateCost, in steps
+up to STEPS thousandths more; `bestGain` is the most it can lower what it really bears. Not above 0.
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ from pathlib import Path
 
 ROUND = Path("agents/round3")
 ORDERS = Path("agents/round6/orders.json")
+STEPS = 60
 
 
 def main(argv: list[str]) -> int:
@@ -58,7 +59,7 @@ def main(argv: list[str]) -> int:
                                  "bids": sum(price[b][s] for b, s in zip(p["assignment"].split("-"), stages))} for p in row["orders"]}
 
         full = cost(run(orders, name)[n])
-        rows = {i: {"assignment": c["assignment"], "late": c["late"], "bids": round(c["bids"], 6), "pays": {}, "receives": {}} for i, c in full.items()}
+        rows = {i: {"assignment": c["assignment"], "late": c["late"], "bids": round(c["bids"], 6), "pays": {}} for i, c in full.items()}
         for o in orders:
             i = o["id"]
             without = cost(run([x for x in orders if x["id"] != i], f"{name}-ohne-{i}")[n])
@@ -68,9 +69,9 @@ def main(argv: list[str]) -> int:
                 delta = round((c["bids"] + (stated[j] if c["late"] else 0.0)) - (without[j]["bids"] + (stated[j] if without[j]["late"] else 0.0)), 6)
                 if delta:
                     rows[i]["pays"][j] = delta
-                    rows[j]["receives"][i] = delta
         for i, r in rows.items():
-            r["trueCost"] = round(r["bids"] + (true_late[i] if r["late"] else 0.0) + sum(r["pays"].values()) - sum(r["receives"].values()), 6)
+            r["trueCost"] = round(r["bids"] + (true_late[i] if r["late"] else 0.0) + sum(r["pays"].values()), 6)
+            r["toAuctioneer"] = round(sum(r["pays"].values()), 6)
         return rows
 
     orders = spec["orders"]
@@ -79,33 +80,30 @@ def main(argv: list[str]) -> int:
         truthful = settle(orders, true_late, "wahr")
         late = [i for i, r in truthful.items() if r["late"]]
         result = {"capacity": n, "orders": orders, "truthful": truthful}
-        if late:  # the late order states more, up to just below what would change the award
+        if late:  # the first late order states more than is true, step by step
             probe = late[0]
-            best = None
-            for cents in range(1, 2001):
-                claim = round(true_late[probe] + cents / 1000, 6)
+            tried = []
+            for step in range(1, STEPS + 1):
+                claim = round(true_late[probe] + step / 1000, 6)
                 rows = settle([dict(o, lateCost=claim) if o["id"] == probe else o for o in orders], true_late, "probe")
-                if {i: r["assignment"] for i, r in rows.items()} != {i: r["assignment"] for i, r in truthful.items()}:
-                    break
-                best = (claim, rows)
-            if best is not None:
-                result["overstating"] = {"order": probe, "trueLateCost": true_late[probe], "statedLateCost": best[0], "settlement": best[1],
-                                         "gain": round(truthful[probe]["trueCost"] - best[1][probe]["trueCost"], 6)}
+                tried.append({"statedLateCost": claim, "assignment": rows[probe]["assignment"], "late": rows[probe]["late"],
+                              "toAuctioneer": rows[probe]["toAuctioneer"], "trueCost": rows[probe]["trueCost"],
+                              "gain": round(truthful[probe]["trueCost"] - rows[probe]["trueCost"], 6)})
+            result["overstating"] = {"order": probe, "trueLateCost": true_late[probe], "bestGain": max(x["gain"] for x in tried), "tried": tried}
     except RuntimeError as e:
         print(f"error: {e}")
         return 1
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    for title, rows in (("truthful", truthful), ("overstating", result.get("overstating", {}).get("settlement"))):
-        if rows is None:
-            continue
-        extra = f" ({result['overstating']['order']} states {result['overstating']['statedLateCost']} instead of {result['overstating']['trueLateCost']})" if title == "overstating" else ""
-        print(f"capacity {n}, {title}{extra}")
-        for i, r in rows.items():
-            pays = ", ".join(f"{v:.4f} to {j}" for j, v in r["pays"].items()) or "nothing"
-            gets = ", ".join(f"{v:.4f} from {j}" for j, v in r["receives"].items()) or "nothing"
-            print(f"  {i}: {r['assignment']}{' LATE' if r['late'] else ''}  bids {r['bids']:.4f}  pays {pays}  receives {gets}  true cost {r['trueCost']:.4f}")
+    print(f"capacity {n}, truthful")
+    for i, r in truthful.items():
+        pays = ", ".join(f"{v:.4f} for {j}" for j, v in r["pays"].items()) or "nothing"
+        print(f"  {i}: {r['assignment']}{' LATE' if r['late'] else ''}  bids {r['bids']:.4f}  pays the auctioneer {pays}  bears {r['trueCost']:.4f}")
     if "overstating" in result:
-        print(f"gain of {result['overstating']['order']} from overstating: {result['overstating']['gain']:.4f}")
+        o = result["overstating"]
+        wins = next((x for x in o["tried"] if not x["late"]), None)
+        print(f"{o['order']} overstating its lateCost of {o['trueLateCost']} (up to {o['tried'][-1]['statedLateCost']}): best gain {o['bestGain']:.4f}")
+        if wins is not None:
+            print(f"  from {wins['statedLateCost']} it is served on time ({wins['assignment']}), pays {wins['toAuctioneer']:.4f} and bears {wins['trueCost']:.4f}")
     return 0
 
 

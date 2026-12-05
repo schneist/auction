@@ -291,17 +291,15 @@ instead of the stated 8.3 s, haiku-opus misses the deadline (47.1 + 30 s) and th
 at 91.5858 USD: stating a shorter time than measured wins nothing. This does not make a bidder state
 its true value where nothing was measured, and a worse measurement costs it lots, not money.
 
-**Orders: each pays the orders it displaces.** `python3 agents/verdraengung.py WORK OUT` solves round 6
-with all orders and without each one, and writes who pays whom (`round6/zahlungen.json`). With three
-opus units: a pays c 0.0014 USD per run, b pays c 0.0014, c stays late.
+**Orders: each pays for the orders it displaces, to the auctioneer.** `python3 agents/verdraengung.py
+WORK OUT` solves round 6 with all orders and without each one (`round6/zahlungen.json`). With three
+opus units a and b each pay 0.0014 USD per run for pushing c out; c stays late and pays nothing.
 
-- The payer's side works: an order that states a higher `lateCost` to get a unit pays for whom it
-  pushes out (c stating 0.06 would pay 0.0314 and bear 0.0585 instead of 0.0285; calculation of
-  2026-12-04, commit a47cb60).
-- The receiver's side does not. c is paid twice, by a and by b, although one unit is missing: it
-  receives 0.0028 and ends at 0.0257, less than the 0.0271 it would bear on time. And what c receives
-  depends on what c itself states: stating 0.05 instead of 0.02 leaves the award as it is and raises
-  its receipts to 0.0628, a gain of 0.06 per run (`overstating` in `zahlungen.json`). Paid to the
-  auctioneer instead, the same payments would give no order a reason to overstate; then the money
-  leaves the orders. This is the known choice between truthful and balanced payments; not decided.
-- Limits: the orders are assumed, not measured. Nobody is charged: a calculation on the awards.
+- Overstating does not pay: c stating up to 0.08 instead of 0.02 never bears less than the 0.0285 it
+  bears when truthful (`bestGain` 0). From 0.051 it is served on time, pays 0.0314 for b and bears 0.0585.
+- The money leaves the orders: 0.0028 USD per run goes to the auctioneer. Paid to the displaced order
+  instead (first version, commit 8327efe), c was paid by a and by b for one missing unit and gained
+  0.06 per run by stating 0.05 instead of 0.02, because what it received depended on what it stated.
+  The user chose the auctioneer (2026-12-05).
+- Limits: the orders are assumed, not measured. Nobody is charged: a calculation on the awards. One
+  order was probed, alone; orders acting together are not covered.

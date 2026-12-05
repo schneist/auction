@@ -25,8 +25,8 @@
       "pays": {
         "c": 0.001433
       },
-      "receives": {},
-      "trueCost": 0.093019
+      "trueCost": 0.093019,
+      "toAuctioneer": 0.001433
     },
     "b": {
       "assignment": "haiku-opus",
@@ -35,58 +35,503 @@
       "pays": {
         "c": 0.001433
       },
-      "receives": {},
-      "trueCost": 0.028542
+      "trueCost": 0.028542,
+      "toAuctioneer": 0.001433
     },
     "c": {
       "assignment": "haiku-haiku",
       "late": true,
       "bids": 0.008541,
       "pays": {},
-      "receives": {
-        "a": 0.001433,
-        "b": 0.001433
-      },
-      "trueCost": 0.025675
+      "trueCost": 0.028541,
+      "toAuctioneer": 0
     }
   },
   "overstating": {
     "order": "c",
     "trueLateCost": 0.02,
-    "statedLateCost": 0.05,
-    "settlement": {
-      "a": {
-        "assignment": "opus-opus",
-        "late": false,
-        "bids": 0.091586,
-        "pays": {
-          "c": 0.031433
-        },
-        "receives": {},
-        "trueCost": 0.123019
-      },
-      "b": {
-        "assignment": "haiku-opus",
-        "late": false,
-        "bids": 0.027109,
-        "pays": {
-          "c": 0.031433
-        },
-        "receives": {},
-        "trueCost": 0.058542
-      },
-      "c": {
+    "bestGain": 0.0,
+    "tried": [
+      {
+        "statedLateCost": 0.021,
         "assignment": "haiku-haiku",
         "late": true,
-        "bids": 0.008541,
-        "pays": {},
-        "receives": {
-          "a": 0.031433,
-          "b": 0.031433
-        },
-        "trueCost": -0.034325
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.022,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.023,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.024,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.025,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.026,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.027,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.028,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.029,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.03,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.031,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.032,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.033,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.034,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.035,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.036,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.037,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.038,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.039,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.04,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.041,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.042,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.043,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.044,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.045,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.046,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.047,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.048,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.049,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.05,
+        "assignment": "haiku-haiku",
+        "late": true,
+        "toAuctioneer": 0,
+        "trueCost": 0.028541,
+        "gain": 0.0
+      },
+      {
+        "statedLateCost": 0.051,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.052,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.053,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.054,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.055,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.056,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.057,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.058,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.059,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.06,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.061,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.062,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.063,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.064,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.065,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.066,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.067,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.068,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.069,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.07,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.071,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.072,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.073,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.074,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.075,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.076,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.077,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.078,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.079,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
+      },
+      {
+        "statedLateCost": 0.08,
+        "assignment": "haiku-opus",
+        "late": false,
+        "toAuctioneer": 0.031433,
+        "trueCost": 0.058542,
+        "gain": -0.030001
       }
-    },
-    "gain": 0.06
+    ]
   }
 }
