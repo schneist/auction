@@ -31,6 +31,9 @@
           "measuredSeconds": 48.91,
           "claimedSuccess": 1.0,
           "measuredSuccess": 1.0,
+          "pooledAttempts": 24,
+          "pooledDone": 24,
+          "pooledSeconds": 50.988,
           "paidPerRun": 0.1402446,
           "costPerRun": 0.141549
         },
@@ -43,6 +46,9 @@
           "measuredSeconds": 17.701,
           "claimedSuccess": 1.0,
           "measuredSuccess": 1.0,
+          "pooledAttempts": 18,
+          "pooledDone": 18,
+          "pooledSeconds": 17.162,
           "paidPerRun": 0.0021779,
           "costPerRun": 0.002223
         }
@@ -93,6 +99,9 @@
           "measuredSeconds": 62.22,
           "claimedSuccess": 0.95,
           "measuredSuccess": 1.0,
+          "pooledAttempts": 24,
+          "pooledDone": 23,
+          "pooledSeconds": 69.729,
           "paidPerRun": 0.0090575,
           "costPerRun": 0.007869
         },
@@ -105,6 +114,9 @@
           "measuredSeconds": 18.264,
           "claimedSuccess": 1.0,
           "measuredSuccess": 1.0,
+          "pooledAttempts": 23,
+          "pooledDone": 23,
+          "pooledSeconds": 18.127,
           "paidPerRun": 0.0023827,
           "costPerRun": 0.002437
         }
@@ -155,6 +167,9 @@
           "measuredSeconds": 22.502,
           "claimedSuccess": 1.0,
           "measuredSuccess": 1.0,
+          "pooledAttempts": 24,
+          "pooledDone": 24,
+          "pooledSeconds": 24.939,
           "paidPerRun": 0.070376,
           "costPerRun": 0.075418
         },
@@ -167,6 +182,9 @@
           "measuredSeconds": 28.535,
           "claimedSuccess": 0.9,
           "measuredSuccess": 0.75,
+          "pooledAttempts": 24,
+          "pooledDone": 21,
+          "pooledSeconds": 22.587,
           "paidPerRun": 0.0026426,
           "costPerRun": 0.003683
         }
@@ -210,6 +228,20 @@
     }
   },
   "recount": {
+    "status": "optimal",
+    "payments": 0.1809712,
+    "lateCost": 0.2,
+    "missed": [
+      "frist-b",
+      "frist-c"
+    ],
+    "assignments": {
+      "a": "opus-haiku",
+      "b": "haiku-haiku",
+      "c": "haiku-opus"
+    }
+  },
+  "recountNewRunsOnly": {
     "status": "optimal",
     "payments": 0.1809712,
     "lateCost": 0.2,

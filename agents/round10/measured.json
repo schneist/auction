@@ -1,29 +1,29 @@
 {
   "haiku": {
     "a-bericht": {
-      "millis": 17701,
+      "millis": 17162,
       "success-ppm": 1000000
     },
     "b-bericht": {
-      "millis": 18264,
+      "millis": 18127,
       "success-ppm": 1000000
     },
     "b-reparatur": {
-      "millis": 62220,
-      "success-ppm": 1000000
+      "millis": 69729,
+      "success-ppm": 958333
     },
     "c-bericht": {
-      "millis": 28535,
-      "success-ppm": 750000
+      "millis": 22587,
+      "success-ppm": 875000
     }
   },
   "opus": {
     "a-reparatur": {
-      "millis": 48910,
+      "millis": 50988,
       "success-ppm": 1000000
     },
     "c-reparatur": {
-      "millis": 22502,
+      "millis": 24940,
       "success-ppm": 1000000
     }
   }
