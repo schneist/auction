@@ -420,3 +420,37 @@ of trial 8 with two opus units is carried out: every order runs with the assignm
   other two together, after the first start failed: three sbt at once collided, no model was called;
   `belegung.sh` now takes one sbt at a time and stops without a classpath). By the tariff the 12 runs
   cost 0.93 USD; 0.9 was estimated from trial 8.
+
+## Trial 11: who bears a run that is not accepted (2026-12-05)
+
+In trial 10 the buyer paid 0.0730 USD for a run of `gruss` that was not accepted: opus had repaired,
+haiku's report failed. A rule for that, calculated on the measured rounds of trial 8 (`abnahme.py`,
+`round11/abnahme.json`; no runs, no solver, no change to the bid language):
+
+- A stage is paid when it is accepted. The bidder of a failed stage repeats it at its own cost and
+  therefore asks cost per attempt / success rate.
+- The buyer bears the lateness and counts it beforehand: an order in time on the first attempt is
+  late when a stage is repeated, expected `lateCost` x (1 - product of the rates). No minimum rate.
+
+| opus units | old rule (minimum 0.9, price per attempt) | new rule (paid when accepted, expected damage) |
+|---|---|---|
+| 0 | infeasible | all haiku, all late: 0.0585 + 0.3000 |
+| 1 | a opus-haiku; b, c late: 0.1624 + 0.2000 | c opus-haiku; a, b late: 0.1230 + 0.2100 |
+| 2 | a, c opus-haiku; b late: 0.2269 + 0.1000 | b, c opus-haiku; a late: 0.2010 + 0.1100 |
+| 3 and more | a, b, c opus-haiku: 0.3054 + 0 | as with 2 |
+
+Tried against the solver: under the old rule the calculation gives the awards of trial 8 at every
+capacity.
+
+- On the runs of trial 10 the buyer would have paid 0.2932 instead of 0.2920 USD for `gruss` and
+  received four accepted results instead of three, one of them late; haiku would have written one
+  report again at its own cost (0.0037).
+- The threshold of trial 10 is gone: `gruss` with haiku's report at 0.90 or at 0.875 costs an expected
+  0.0100 or 0.0125 of lateness, it does not fall out of the round.
+- The rule lets `mahnung` go to haiku, which repairs it 9 times of 20: 0.0378 + 0.10 late against
+  0.1424 with opus. That is cheaper only because being late costs the same however late: haiku needs
+  an expected 293 s until accepted, against a deadline of 100.6 s. The hard minimum of the old rule
+  kept that out. With repetition the lateness has to cost by time (`overCost`, trial 9), or the
+  number of repetitions needs a limit. Not decided.
+- Limits: every repetition is assumed to miss the deadline; rates are independent between stages;
+  rates and seconds are those behind the bids of trial 8, not pooled with trial 10.
