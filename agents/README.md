@@ -447,10 +447,32 @@ capacity.
   report again at its own cost (0.0037).
 - The threshold of trial 10 is gone: `gruss` with haiku's report at 0.90 or at 0.875 costs an expected
   0.0100 or 0.0125 of lateness, it does not fall out of the round.
-- The rule lets `mahnung` go to haiku, which repairs it 9 times of 20: 0.0378 + 0.10 late against
-  0.1424 with opus. That is cheaper only because being late costs the same however late: haiku needs
-  an expected 293 s until accepted, against a deadline of 100.6 s. The hard minimum of the old rule
-  kept that out. With repetition the lateness has to cost by time (`overCost`, trial 9), or the
-  number of repetitions needs a limit. Not decided.
-- Limits: every repetition is assumed to miss the deadline; rates are independent between stages;
+- With a flat `lateCost` the rule lets `mahnung` go to haiku, which repairs it 9 times of 20: 0.0378
+  + 0.10 late against 0.1424 with opus. That is cheaper only because being late costs the same
+  however late: haiku needs an expected 293 s until accepted, against a deadline of 100.6 s. The
+  hard minimum of the old rule kept that out.
+
+Lateness by time (decided 2026-12-05) closes that. Every second after the deadline costs, and the
+expected seconds late count every repetition. Calculated with the waiting machines of trial 9
+(deadline 0, n x 0.47 USD/h, `round9/orders.json`, `round11/abnahme-zeit.json`), ample capacity:
+
+| waiting machines | old rule (trial 9) | new rule |
+|---|---|---|
+| 1, 2 | a opus-haiku, b and c all haiku | all haiku, `mahnung` too (293 s until accepted) |
+| 5 | as above | a opus-haiku, b and c all haiku |
+| 10 | as above | c haiku-opus |
+| 15 | c haiku-opus | b opus-haiku |
+| 20 | a opus-opus, b opus-haiku | a opus-opus |
+| 25 | c opus-opus | c opus-opus |
+| 30 and more | all opus | all opus |
+
+Tried against the solver: under the old rule the calculation gives the awards and sums of trial 9
+for every count.
+
+- Haiku keeps `mahnung` only while time is cheap: with one machine waiting, 293 s cost 0.038 USD and
+  haiku's repairs 0.0378, against 0.1424 for opus. From five machines the repetitions cost more
+  than opus. Nobody set a minimum rate or a number of repetitions.
+- Failures now cost time, so the changes to opus come earlier than in trial 9: `gruss` at 10
+  instead of 15, `lager` at 15 instead of 20.
+- Limits: with a flat `lateCost` every repetition is assumed to miss the deadline; rates are independent between stages; a repetition is assumed to take as long as a first attempt;
   rates and seconds are those behind the bids of trial 8, not pooled with trial 10.
