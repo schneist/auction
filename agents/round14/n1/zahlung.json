@@ -1,0 +1,128 @@
+{
+  "rounds": 3,
+  "award": {
+    "payments": 0.0585353,
+    "paymentsAndWaiting": 0.11835
+  },
+  "buyerPaysMoreUnderSaving": 0.269596,
+  "bidders": {
+    "haiku": {
+      "items": [
+        "a-bericht",
+        "a-reparatur",
+        "b-bericht",
+        "b-reparatur",
+        "c-bericht",
+        "c-reparatur"
+      ],
+      "bid": 0.058535,
+      "roundWithout": "optimal",
+      "saving": 0.269596,
+      "surcharge": [
+        {
+          "factor": 1.1,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "a-reparatur",
+            "b-bericht",
+            "b-reparatur",
+            "c-bericht",
+            "c-reparatur"
+          ],
+          "payments": 0.0643891,
+          "paymentsAndWaiting": 0.124204
+        },
+        {
+          "factor": 1.2,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "a-reparatur",
+            "b-bericht",
+            "b-reparatur",
+            "c-bericht",
+            "c-reparatur"
+          ],
+          "payments": 0.0702426,
+          "paymentsAndWaiting": 0.130057
+        },
+        {
+          "factor": 1.4,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "a-reparatur",
+            "b-bericht",
+            "b-reparatur",
+            "c-bericht",
+            "c-reparatur"
+          ],
+          "payments": 0.0819497,
+          "paymentsAndWaiting": 0.141764
+        },
+        {
+          "factor": 2.0,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "a-reparatur",
+            "b-bericht",
+            "b-reparatur",
+            "c-bericht",
+            "c-reparatur"
+          ],
+          "payments": 0.1170706,
+          "paymentsAndWaiting": 0.176885
+        },
+        {
+          "factor": 3.0,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "a-reparatur",
+            "b-bericht",
+            "b-reparatur",
+            "c-bericht",
+            "c-reparatur"
+          ],
+          "payments": 0.1756059,
+          "paymentsAndWaiting": 0.235421
+        }
+      ],
+      "perRound": [
+        {
+          "round": "r1",
+          "cost": 0.051859,
+          "paidBid": 0.058535
+        },
+        {
+          "round": "r2",
+          "cost": 0.031766,
+          "paidBid": 0.058535
+        },
+        {
+          "round": "r3",
+          "cost": 0.038569,
+          "paidBid": 0.058535
+        }
+      ],
+      "meanCost": 0.040731,
+      "costOverBid": [
+        0.886,
+        0.543,
+        0.659
+      ],
+      "marginBid": [
+        0.006676,
+        0.026769,
+        0.019966
+      ],
+      "marginSaving": [
+        0.276272,
+        0.296365,
+        0.289562
+      ]
+    }
+  }
+}
