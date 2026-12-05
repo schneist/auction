@@ -277,7 +277,11 @@ def _tighten(m: _Model, bid: Bid, x: dict[str, int], c: dict[str, int], y: dict[
             zs[z] = 1.0
         m.row(dict(zs), hi=1)
         m.row(link, lo=0, hi=0)                                        # x = Σ x_s
-        m.row(cut, lo=0)
+        # scaled to coefficients of at most 1, with half a cent of slack: prices are integers, so the
+        # cut stays valid, and the solver's absolute feasibility tolerance does not meet amounts in
+        # the millions (unscaled, HiGHS rejected incumbents violating it by 1e-9 and hit a solve error)
+        scale = max(abs(v) for v in cut.values())
+        m.row({k: v / scale for k, v in cut.items()}, lo=-0.5 / scale)
         zsum[item] = zs
     for r in bid.rules:
         if r.effect.is_discount or len(r.conditions) != 1:

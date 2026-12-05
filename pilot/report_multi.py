@@ -61,8 +61,10 @@ def main(paths: list[str]) -> int:
                     continue
 
                 def col(f, cells=cells):
-                    return " / ".join(pct(st.median(f(r) for r in rs)) for rs in cells)
-                opt = " / ".join(str(sum(r["status"] == "optimal" for r in rs)) for rs in cells)
+                    return " / ".join(pct(st.median(f(r) for r in rs if "spend" in r)) for rs in cells)
+                opt = " / ".join(str(sum(r["status"] == "optimal" for r in rs))
+                                 + (f" ({sum('spend' not in r for r in rs)} none)" if any("spend" not in r for r in rs) else "")
+                                 for rs in cells)
                 gap = " / ".join(f"{100 * st.median(min(r['gap'], 9.99) for r in rs):.0f}" for rs in cells)
                 print(f"| {v} | {c} | {p} | 10×10 / 10×30 / 10×50 / 30×10 / 30×30 / 30×50 | {opt} of {len(cells[0])} | {gap} % "
                       f"| {col(lambda r: r['spend'] / r['split'])} % | {col(lambda r: r['spend'] / r['splitTrue'])} % "
@@ -70,7 +72,7 @@ def main(paths: list[str]) -> int:
 
     inst = defaultdict(dict)
     for r in runs:
-        if r["variant"] == "B":
+        if r["variant"] == "B" and "spend" in r:
             inst[(r["seed"], r["suppliers"], r["items"], r["policy"])][r["config"]] = r
     CONFIGS = sorted({c for d in inst.values() for c in d})
     inst = {k: d for k, d in inst.items() if all(c in d for c in CONFIGS)}
