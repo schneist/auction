@@ -1,0 +1,67 @@
+{
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../../round8/mahnung",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.00013055555555555555
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../../round8/lager",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.00013055555555555555
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../../round3",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.00013055555555555555
+    }
+  ],
+  "capacity": {
+    "bidder": "opus",
+    "from": 6,
+    "to": 6,
+    "write": 6
+  },
+  "awards": [
+    {
+      "capacity": 6,
+      "status": "optimal",
+      "payments": 0.0585353,
+      "lateCost": 0.0598148,
+      "total": 0.1183501,
+      "used": 0,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 293,
+          "seconds": 292.9
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 71,
+          "seconds": 70.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "auction": "agents-trial-13-n10",
+  "bidder": "opus",
+  "items": {
+    "a-bericht": {
+      "price": 223890,
+      "max": 1,
+      "attributes": {
+        "millis": 8553,
+        "success-ppm": 1000000
+      }
+    },
+    "a-reparatur": {
+      "price": 1402446,
+      "max": 1,
+      "attributes": {
+        "millis": 51404,
+        "success-ppm": 1000000
+      }
+    },
+    "b-bericht": {
+      "price": 283087,
+      "max": 1,
+      "attributes": {
+        "millis": 10968,
+        "success-ppm": 1000000
+      }
+    },
+    "b-reparatur": {
+      "price": 875258,
+      "max": 1,
+      "attributes": {
+        "millis": 31794,
+        "success-ppm": 1000000
+      }
+    },
+    "c-bericht": {
+      "price": 212098,
+      "max": 1,
+      "attributes": {
+        "millis": 8289,
+        "success-ppm": 1000000
+      }
+    },
+    "c-reparatur": {
+      "price": 703760,
+      "max": 1,
+      "attributes": {
+        "millis": 25427,
+        "success-ppm": 1000000
+      }
+    }
+  },
+  "rules": [],
+  "exclusive": [],
+  "capacity": [
+    {
+      "id": "stufen",
+      "items": [
+        "a-bericht",
+        "a-reparatur",
+        "b-bericht",
+        "b-reparatur",
+        "c-bericht",
+        "c-reparatur"
+      ],
+      "max": 6
+    }
+  ]
+}

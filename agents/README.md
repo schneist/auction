@@ -501,3 +501,39 @@ because the bidder repeats at its own cost. No minimum rate. The orders of trial
 - Limits: the row holds the mean, so with a deadline above zero the expected lateness is understated
   (docs/winner-determination.md); nothing ran under this rule, and settlement (`abrechnung.py`) still
   pays per run, not per accepted stage.
+
+## Trial 13: a round run until accepted (2026-12-05)
+
+Two rounds of trial 12 carried out under its rule: with 1 waiting machine (all haiku) and with 10
+(`round13/n1`, `round13/n10`; deadline 0, every second costs). `bis-abnahme.sh` runs an order stage by
+stage and repeats a stage on the workspace the stage before left until its run ends accepted (at most
+6 attempts); `abrechnung.py accepted` pays a stage its bid once when it is accepted and charges the
+bidder every attempt. Each order ran three times: 18 orders, 36 stages, 37 attempts, 0.70 USD by the
+tariff, ase 60f39c1.
+
+| | 1 waiting machine | 10 waiting machines |
+|---|---|---|
+| assignments a, b, c | haiku-haiku, haiku-haiku, haiku-haiku | opus-haiku, haiku-haiku, haiku-opus |
+| orders accepted | 9 of 9 | 9 of 9 |
+| attempts for 18 stages | 19 | 18 |
+| seconds until accepted a, b, c: awarded | 292.9, 93.1, 70.9 | 68.4, 93.1, 55.4 |
+| seconds until accepted a, b, c: mean of 3 | 140.2, 114.6, 54.7 | 59.2, 78.8, 50.1 |
+| payments per round (USD): awarded, ran | 0.0585, 0.0585 | 0.1814, 0.1814 |
+| waiting per round (USD): awarded, ran | 0.0598, 0.0404 | 0.2859, 0.2455 |
+| bidders, paid and cost (USD) | haiku 0.1756, 0.1222 | haiku 0.0600, 0.0543; opus 0.4844, 0.5264 |
+| recount with the pooled measurement | same assignments | same assignments |
+
+- The buyer paid what was awarded, to the cent: every stage was accepted, and a stage is paid once.
+  Under the rule of trial 10 the one failed run would have been paid as well.
+- Only one attempt of 37 failed (`lager` repair by haiku, round 1 of `n1`: 171.8 s instead of 93.1 s;
+  the bidder bore the second attempt, the buyer the 79 s of waiting). The rule was carried out once,
+  not measured.
+- `mahnung` repair by haiku is offered at a rate of 0.45 and was accepted at the first attempt three
+  times (chance 0.09 at that rate; pooled 12 of 23). The buyer waited 140 s where 293 s were awarded;
+  the bidder was paid for 2.2 attempts and ran 1. A bidder that bids the mean keeps what luck leaves.
+- opus is paid less than its runs cost again (repair 0.1402 paid, 0.1534 cost): its bid is the mean
+  cost of 20 earlier attempts, these three were dearer. Not an effect of the rule.
+- The recount with the pooled measurement keeps both awards. There is no threshold to fall below any
+  more; a measurement only moves seconds and with them the waiting.
+- Limits: three rounds per setting; the bids are the tariff, not bidders with interests; a stage that
+  is not accepted after 6 attempts is not settled (did not happen).
