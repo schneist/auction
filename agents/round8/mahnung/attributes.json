@@ -1,0 +1,34 @@
+{
+  "haiku": {
+    "bericht": {
+      "attempts": 14,
+      "done": 14,
+      "successRate": 1.0,
+      "secondsPerAttempt": 17.008,
+      "costPerAttempt": 0.002178
+    },
+    "reparatur": {
+      "attempts": 20,
+      "done": 9,
+      "successRate": 0.45,
+      "secondsPerAttempt": 124.144,
+      "costPerAttempt": 0.016022
+    }
+  },
+  "opus": {
+    "bericht": {
+      "attempts": 15,
+      "done": 15,
+      "successRate": 1.0,
+      "secondsPerAttempt": 8.553,
+      "costPerAttempt": 0.022389
+    },
+    "reparatur": {
+      "attempts": 20,
+      "done": 20,
+      "successRate": 1.0,
+      "secondsPerAttempt": 51.404,
+      "costPerAttempt": 0.140245
+    }
+  }
+}

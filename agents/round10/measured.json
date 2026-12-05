@@ -1,0 +1,30 @@
+{
+  "haiku": {
+    "a-bericht": {
+      "millis": 17162,
+      "success-ppm": 1000000
+    },
+    "b-bericht": {
+      "millis": 18127,
+      "success-ppm": 1000000
+    },
+    "b-reparatur": {
+      "millis": 69729,
+      "success-ppm": 958333
+    },
+    "c-bericht": {
+      "millis": 22587,
+      "success-ppm": 875000
+    }
+  },
+  "opus": {
+    "a-reparatur": {
+      "millis": 50988,
+      "success-ppm": 1000000
+    },
+    "c-reparatur": {
+      "millis": 24940,
+      "success-ppm": 1000000
+    }
+  }
+}

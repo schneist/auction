@@ -292,7 +292,7 @@ at 91.5858 USD: stating a shorter time than measured wins nothing. This does not
 its true value where nothing was measured, and a worse measurement costs it lots, not money.
 
 **Orders: each pays for the orders it displaces, to the auctioneer.** `python3 agents/verdraengung.py
-WORK OUT` solves round 6 with all orders and without each one (`round6/zahlungen.json`). With three
+agents/round3 agents/round6/orders.json WORK OUT` solves round 6 with all orders and without each one (`round6/zahlungen.json`). With three
 opus units a and b each pay 0.0014 USD per run for pushing c out; c stays late and pays nothing.
 
 - Overstating does not pay: c stating up to 0.08 instead of 0.02 never bears less than the 0.0285 it
@@ -303,3 +303,120 @@ opus units a and b each pay 0.0014 USD per run for pushing c out; c stays late a
   The user chose the auctioneer (2026-12-05).
 - Limits: the orders are assumed, not measured. Nobody is charged: a calculation on the awards. One
   order was probed, alone; orders acting together are not covered.
+
+## Trial 8: three different measured tasks (2026-12-05)
+
+Until here every order was a run of the same flow. Now three tasks, each run through the four
+assignments (`belegung.sh ASE N OUT TASK`): `gruss` (the fixture of trial 2, its 40 runs reused, ase
+38b949f), `lager` (five sources, two faults) and `mahnung` (three sources, three faults, two of them
+in the logic), 80 new runs on ase 1091d29 (`aufgaben/`, `results-aufgaben/`). The checks were tried by
+hand on right and wrong results and on one real run of every assignment before the series.
+
+| task | assignment | passed | cost per attempt (USD) | seconds | flow price (USD) |
+|---|---|---|---|---|---|
+| lager | haiku-haiku | 9/10 | 0.0116 | 101 | 0.0129 |
+| lager | haiku-opus | 10/10 | 0.0372 | 91 | 0.0372 |
+| lager | opus-haiku | 10/10 | 0.0921 | 61 | 0.0921 |
+| lager | opus-opus | 10/10 | 0.1134 | 54 | 0.1134 |
+| mahnung | haiku-haiku | 4/10 | 0.0177 | 148 | 0.0442 |
+| mahnung | haiku-opus | 5/10 | 0.0270 | 134 | 0.0540 |
+| mahnung | opus-haiku | 10/10 | 0.1421 | 80 | 0.1421 |
+| mahnung | opus-opus | 10/10 | 0.1624 | 72 | 0.1624 |
+
+On `mahnung` haiku repairs 9 of 20 times; even so its flow price stays below a third of opus',
+because a failed attempt is cheap. What it loses is time: 369 s until an accepted result against 80 s.
+
+One round over three orders, one per task (`round8/`, `auftraege.py` with a round per order). Set by
+one rule for all three, so that the orders differ only in what was measured: deadline halfway between
+all-haiku and all-opus seconds of the task, late cost 0.10 USD, minimum success rate 0.9.
+
+| opus units | a (mahnung) | b (lager) | c (gruss) | payments + late (USD) | worth of this unit |
+|---|---|---|---|---|---|
+| 0 | | | | infeasible | |
+| 1 | opus-haiku | late | late | 0.3624 | |
+| 2 | opus-haiku | late | opus-haiku | 0.3269 | 0.0355 |
+| 3 | opus-haiku | opus-haiku | opus-haiku | 0.3053 | 0.0215 |
+| 4 and more | as with 3 | | | 0.3053 | 0 |
+
+- The first unit goes to `mahnung`: without opus in the repair it cannot reach the success rate at
+  all. The second goes to `gruss`, not to `lager`, because opus' repair costs 0.0645 more than haiku's
+  there and 0.0784 on `lager`. Nobody stated a priority; it follows from the measured bids.
+- Meeting the deadline costs 0.0645 (gruss) and 0.0784 (lager) per run: below that late cost an order
+  stays late. The complementarity of trial 4 is gone: each order needs one opus unit, not two, so the
+  worth of a unit falls with every unit.
+- Payments for displaced orders, to the auctioneer, with two units (`round8/zahlungen.json`): a and c
+  each pay 0.0215 for b; b pays nothing and gains nothing by overstating (from 0.114 it is served,
+  pays 0.0355 and bears 0.1254 instead of 0.1114).
+- Limits: ten runs per assignment; deadline, late cost and minimum rate are still set, now by a rule
+  instead of per order; `gruss` was measured two days earlier on another ase commit. By the tariff of
+  `tarif-arten.json` the 80 runs cost about 6 USD.
+
+## Trial 9: late cost from a waiting machine (2026-12-05)
+
+In trial 8 deadline and late cost were still set. Here nobody sets them: a successor billed by time
+waits for each result from the start, so every second until the result costs what the waiting
+machines cost. The language part is `overCost` on a sum requirement (`{per, amount}`, each started
+step over the bound costs `amount`); an order states `lateCostPerSecond` and `auftraege.py` writes it
+as steps of one second. `warten.py` solves the round of trial 8 with ample capacity for a number n of
+waiting machines (`round9/orders.json`, `round9/warten.json`).
+
+The machine is the one of `schneist/ducktest`: AWS c7a.4xlarge spot, eu-central-1, 0.47 USD/h
+(`cfd_v110_infra/RUNBOOK.md` at 6fa5108, the highest zone on 28.10.; not read anew, the key of the
+session may not read spot prices). The minimum success rate 0.9 stays.
+
+| waiting machines | USD/h | a (mahnung) | b (lager) | c (gruss) | payments (USD) | waiting (USD) |
+|---|---|---|---|---|---|---|
+| 1 | 0.47 | opus-haiku 68.4 s | haiku-haiku 89.3 s | haiku-haiku 68.5 s | 0.1624 | 0.0298 |
+| 10 | 4.70 | as above | | | 0.1624 | 0.2977 |
+| 15 | 7.05 | opus-haiku | haiku-haiku | haiku-opus 55.4 s | 0.1810 | 0.4210 |
+| 20 | 9.40 | opus-opus 60.0 s | opus-haiku 49.9 s | haiku-opus | 0.2797 | 0.4334 |
+| 25 | 11.75 | opus-opus | opus-haiku | opus-opus 33.7 s | 0.3441 | 0.4700 |
+| 30 and more | 14.10 | opus-opus | opus-opus 42.8 s | opus-opus | 0.3701 | 0.5366 |
+
+- One waiting machine of this kind does not pay for opus anywhere: `gruss` saves 13.1 s with opus in
+  the report, worth 0.0017 USD at 0.47 USD/h, for 0.0186 USD more. The first change comes between 10
+  and 15 machines (by hand: 0.0186 / 13.1 s = 5.1 USD/h, 11 machines), the others at 20, 25 and 30.
+- The time value is no longer a number somebody states. It is the count of waiting machines times
+  their price, and both can be read from a bill. Token-billed agents alone have none.
+- Order of the changes: the cheapest second is bought first (report of `gruss`), the dearest last
+  (report of `lager`); `mahnung` has opus in the repair from the start because of the success rate.
+- Limits: counts 1, 2, 5, 10, 15, 20, 25, 30, 40, 60, so a threshold is known only between two of
+  them; seconds are means of ten runs and count in started seconds; the price is five weeks old; no
+  machine waited in fact, the successor is assumed to be there.
+
+## Trial 10: a round carried out and settled (2026-12-05)
+
+Until here every award was computed from measurements and nothing ran because of it. Here the round
+of trial 8 with two opus units is carried out: every order runs with the assignment it was awarded
+(`abrechnung.py plan`, `belegung.sh ASE N OUT TASK ONLY`), four times, 12 runs on ase 1c67933, and
+`abrechnung.py settle` compares the runs with the bids (`round10/abrechnung.json`, `round10/measured.json`).
+
+| order | awarded | accepted | in time | stage | bidder | seconds claimed / measured | success claimed / measured | paid / cost per run (USD) |
+|---|---|---|---|---|---|---|---|---|
+| a mahnung | opus-haiku | 4/4 | 4/4 | reparatur | opus | 51.4 / 48.9 | 1.00 / 4 of 4 | 0.1402 / 0.1415 |
+| | | | | bericht | haiku | 17.0 / 17.7 | 1.00 / 4 of 4 | 0.0022 / 0.0022 |
+| b lager | haiku-haiku, late | 4/4 | 1/4 | reparatur | haiku | 71.2 / 62.2 | 0.95 / 4 of 4 | 0.0091 / 0.0079 |
+| | | | | bericht | haiku | 18.1 / 18.3 | 1.00 / 4 of 4 | 0.0024 / 0.0024 |
+| c gruss | opus-haiku | 3/4 | 3/4 | reparatur | opus | 25.4 / 22.5 | 1.00 / 4 of 4 | 0.0704 / 0.0754 |
+| | | | | bericht | haiku | 21.4 / 28.5 | 0.90 / 3 of 4 | 0.0026 / 0.0037 |
+
+- The award held where it mattered: `mahnung` was accepted and in time in all four runs, `lager` was
+  awarded late and was late in three of four, `gruss` was in time whenever it was accepted.
+- Pay-as-bid at measured cost leaves the bidders nothing: over the 12 runs opus was paid 0.8425 and
+  cost 0.8679 USD, haiku 0.0650 and 0.0648. A bidder that bids its mean cost bears the spread.
+- One failed run turns the recount. In one run of `gruss` haiku's report was not accepted (67.2 s for
+  that stage). Counted on the four new runs alone, haiku's report has 28.5 s and 0.75, so `gruss` with
+  opus-haiku misses both the deadline and the rate, and the round solved again gives `gruss`
+  haiku-opus, late: payments 0.1810 + late 0.2000 instead of 0.2269 + 0.1000.
+- Pooling (decided 2026-12-05): the measurement is the new runs together with the runs behind the bid,
+  every attempt counted once. Haiku's report on `gruss` is then 21 of 24 (0.875) and 22.6 s. The
+  deadline holds again, the rate does not: the bid claimed 18 of 20, exactly the buyer's minimum of
+  0.9, so every failure rate above one in ten tips it, and the recount still gives haiku-opus, late.
+  That is the measurement saying so, no longer the small sample. Tried with a minimum of 0.85 on the
+  same runs: pooled the award stands, on the new runs alone it turns.
+- The buyer paid 0.2269 per round for three orders and got an accepted result for all three in three
+  rounds of four; the round names no remedy for the fourth.
+- Limits: four rounds; the three orders of a round did not run side by side (`gruss` ran alone, the
+  other two together, after the first start failed: three sbt at once collided, no model was called;
+  `belegung.sh` now takes one sbt at a time and stops without a classpath). By the tariff the 12 runs
+  cost 0.93 USD; 0.9 was estimated from trial 8.

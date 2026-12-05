@@ -1,0 +1,16 @@
+{
+  "auction": "agents-trial-3",
+  "bidder": "opus",
+  "items": {
+    "bericht": {
+      "price": 283087,
+      "max": 1
+    },
+    "reparatur": {
+      "price": 875258,
+      "max": 1
+    }
+  },
+  "rules": [],
+  "exclusive": []
+}

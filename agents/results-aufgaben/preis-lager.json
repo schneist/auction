@@ -1,0 +1,126 @@
+{
+  "currency": "USD",
+  "timeValuePerHour": 0.0,
+  "assignments": [
+    {
+      "assignment": "haiku-haiku",
+      "runs": 10,
+      "passed": 9,
+      "costComplete": true,
+      "meanCostPerAttempt": 0.011613734,
+      "meanSecondsPerAttempt": 101.374691641,
+      "price": 0.012904148888888889,
+      "secondsUntilAccepted": 112.63854626777777,
+      "stageMeans": {
+        "reparatur": {
+          "bidder": "haiku",
+          "n": 10,
+          "cost": 0.009539691000000001,
+          "input": 15.0,
+          "output": 14255.1,
+          "cacheWrite": 12171.8,
+          "cacheRead": 88916.6
+        },
+        "bericht": {
+          "bidder": "haiku",
+          "n": 9,
+          "cost": 0.002304492222222222,
+          "input": 2.0,
+          "output": 4257.222222222223,
+          "cacheWrite": 366.8888888888889,
+          "cacheRead": 12982.0
+        }
+      }
+    },
+    {
+      "assignment": "haiku-opus",
+      "runs": 10,
+      "passed": 10,
+      "costComplete": true,
+      "meanCostPerAttempt": 0.0372005875,
+      "meanSecondsPerAttempt": 90.6347903292,
+      "price": 0.0372005875,
+      "secondsUntilAccepted": 90.6347903292,
+      "stageMeans": {
+        "reparatur": {
+          "bidder": "haiku",
+          "n": 10,
+          "cost": 0.0085751875,
+          "input": 13.4,
+          "output": 13025.0,
+          "cacheWrite": 10196.7,
+          "cacheRead": 78676.0
+        },
+        "bericht": {
+          "bidder": "opus",
+          "n": 10,
+          "cost": 0.028625400000000002,
+          "input": 2.0,
+          "output": 1215.6,
+          "cacheWrite": 341.8,
+          "cacheRead": 12982.0
+        }
+      }
+    },
+    {
+      "assignment": "opus-haiku",
+      "runs": 10,
+      "passed": 10,
+      "costComplete": true,
+      "meanCostPerAttempt": 0.092075745,
+      "meanSecondsPerAttempt": 61.325888478,
+      "price": 0.092075745,
+      "secondsUntilAccepted": 61.325888478,
+      "stageMeans": {
+        "reparatur": {
+          "bidder": "opus",
+          "n": 10,
+          "cost": 0.08962279999999999,
+          "input": 10.4,
+          "output": 2219.9,
+          "cacheWrite": 6595.6,
+          "cacheRead": 61026.0
+        },
+        "bericht": {
+          "bidder": "haiku",
+          "n": 10,
+          "cost": 0.002452945,
+          "input": 2.0,
+          "output": 4554.1,
+          "cacheWrite": 367.0,
+          "cacheRead": 12982.0
+        }
+      }
+    },
+    {
+      "assignment": "opus-opus",
+      "runs": 10,
+      "passed": 10,
+      "costComplete": true,
+      "meanCostPerAttempt": 0.11342053999999999,
+      "meanSecondsPerAttempt": 54.0020838498,
+      "price": 0.11342053999999999,
+      "secondsUntilAccepted": 54.0020838498,
+      "stageMeans": {
+        "reparatur": {
+          "bidder": "opus",
+          "n": 10,
+          "cost": 0.08542863999999999,
+          "input": 10.4,
+          "output": 2016.0,
+          "cacheWrite": 6576.3,
+          "cacheRead": 60927.7
+        },
+        "bericht": {
+          "bidder": "opus",
+          "n": 10,
+          "cost": 0.027991900000000004,
+          "input": 2.0,
+          "output": 1183.9,
+          "cacheWrite": 341.9,
+          "cacheRead": 12982.0
+        }
+      }
+    }
+  ]
+}

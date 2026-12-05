@@ -1,0 +1,48 @@
+{
+  "note": "The three measured tasks of trial 8. The late cost is not set: a machine billed by time waits for the result from the start.",
+  "capacity": {
+    "bidder": "opus",
+    "from": 0,
+    "to": 6,
+    "write": 2
+  },
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../round8/mahnung",
+      "minSuccess": 0.9
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../round8/lager",
+      "minSuccess": 0.9
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../round3",
+      "minSuccess": 0.9
+    }
+  ],
+  "auction": "agents-trial-9",
+  "title": "Coordination trial 9: late cost from a waiting machine billed by time",
+  "waiting": {
+    "resource": "AWS c7a.4xlarge spot, eu-central-1",
+    "usdPerHour": 0.47,
+    "source": "schneist/ducktest cfd_v110_infra/RUNBOOK.md (commit 6fa5108), A0 of 28.10.: 0.39 to 0.47 USD/h by zone; the highest taken, as the runbook does for its cost cap. Not read anew: the key of this session may not read spot prices.",
+    "counts": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      60
+    ]
+  }
+}

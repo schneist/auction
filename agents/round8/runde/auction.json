@@ -1,0 +1,113 @@
+{
+  "id": "agents-trial-8",
+  "title": "Coordination trial 8: three different measured tasks compete for scarce capacity",
+  "currency": "USD",
+  "minorUnits": 4,
+  "items": [
+    {
+      "id": "a-reparatur",
+      "name": "Order a, stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "a-bericht",
+      "name": "Order a, stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "b-reparatur",
+      "name": "Order b, stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "b-bericht",
+      "name": "Order b, stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "c-reparatur",
+      "name": "Order c, stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "c-bericht",
+      "name": "Order c, stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    }
+  ],
+  "rules": {
+    "maxRules": 0,
+    "maxConditions": 1
+  },
+  "requirements": [
+    {
+      "id": "frist-a",
+      "attribute": "millis",
+      "combine": "sum",
+      "max": 100600,
+      "items": [
+        "a-reparatur",
+        "a-bericht"
+      ],
+      "missCost": 1000000
+    },
+    {
+      "id": "frist-b",
+      "attribute": "millis",
+      "combine": "sum",
+      "max": 66000,
+      "items": [
+        "b-reparatur",
+        "b-bericht"
+      ],
+      "missCost": 1000000
+    },
+    {
+      "id": "frist-c",
+      "attribute": "millis",
+      "combine": "sum",
+      "max": 51100,
+      "items": [
+        "c-reparatur",
+        "c-bericht"
+      ],
+      "missCost": 1000000
+    },
+    {
+      "id": "quote-a",
+      "attribute": "success-ppm",
+      "combine": "product",
+      "min": 900000,
+      "items": [
+        "a-reparatur",
+        "a-bericht"
+      ]
+    },
+    {
+      "id": "quote-b",
+      "attribute": "success-ppm",
+      "combine": "product",
+      "min": 900000,
+      "items": [
+        "b-reparatur",
+        "b-bericht"
+      ]
+    },
+    {
+      "id": "quote-c",
+      "attribute": "success-ppm",
+      "combine": "product",
+      "min": 900000,
+      "items": [
+        "c-reparatur",
+        "c-bericht"
+      ]
+    }
+  ]
+}
