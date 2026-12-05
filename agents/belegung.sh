@@ -2,9 +2,11 @@
 # Runs every stage sequence TASK/belegung-*.folge.json N times on the red fixture TASK/fixture and keeps plan, run, summaries
 # and check per run under OUT/<assignment>/run-<i>. Unlike `ase series`, stages may use different models.
 # Usage: belegung.sh ASE_REPO N OUT [TASK]   TASK is a directory with fixture/, check.sh and the sequences; default folge/.
-# Exit 0 only if every run could be started and checked (pass or fail).
+# Exit 0 only if every run could be started and checked (pass or fail). Starts only under ase tools/lauf.sh (ASE_LAUF set), also for
+# a single probe run: a run started from the session dies with its time limit or its worker (ase L#8, L#19).
 set -u
 [ $# -eq 3 ] || [ $# -eq 4 ] || { echo "usage: $0 ASE_REPO N OUT [TASK]" >&2; exit 2; }
+[ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh <name> <dir> $0 ... (detached, once per name)" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$1" && pwd) || exit 2; n=$2; mkdir -p "$3"; out=$(cd "$3" && pwd)
 task=$(cd "${4:-$here/folge}" && pwd) || exit 2
 [ -d "$task/fixture" ] && [ -f "$task/check.sh" ] || { echo "$task: no fixture/ or check.sh" >&2; exit 2; }
