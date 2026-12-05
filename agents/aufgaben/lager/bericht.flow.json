@@ -1,0 +1,137 @@
+{
+  "description": "Task lager, stage bericht: acceptance report REPORT.md for a green build. As lots/bericht, with the files of this task.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "EditFile",
+      "Shell",
+      "Ask",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 30,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./run-tests.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "grep",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "origin": "Human",
+    "steps": [
+      {
+        "type": "Shell",
+        "cmd": "./run-tests.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Build ist rot; kein Abnahmebericht",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "src/Artikel.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "src/Bestand.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "src/Preis.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "src/Etikett.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "src/Lieferung.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "test/ArtikelTest.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "test/BestandTest.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "test/PreisTest.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "test/EtikettTest.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "ReadFile",
+        "path": "test/LieferungTest.scala",
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "./run-tests.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "Hole",
+        "goal": "Schreibe REPORT.md als Abnahmebericht. Für jede Datei unter src/ ein Absatz: Dateiname, was die Funktion liefert, welche Testdatei sie prüft und was der Test erwartet. Letzte Zeile: das Ergebnis des Testlaufs. Grundlage sind nur die Ergebnisse der Schritte davor.",
+        "envelope": {
+          "allowedOps": [
+            "WriteFile"
+          ],
+          "pathPrefix": "REPORT.md",
+          "maxSteps": 2,
+          "maxDepth": 0,
+          "shellAllowlist": [],
+          "scopePrefix": "."
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Bericht in REPORT.md",
+        "origin": "Human"
+      }
+    ]
+  }
+}

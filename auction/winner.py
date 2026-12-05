@@ -437,6 +437,8 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
         terms = {xs[b][i]: c for (b, i), c in coefs.items()}
         if r.miss_cost is not None:  # the buyer may take an award that misses it, at this cost
             terms[m.var(0, 1, r.miss_cost)] = -max(largest - bound, 0.0)
+        if r.over is not None:       # or exceed it, at `amount` for every started `per` above the bound
+            terms[m.var(0, math.ceil(max(largest - bound, 0.0) / r.over[0]), r.over[1])] = -float(r.over[0])
         m.row(terms, hi=bound)
     for entry, bid in bids:                                                         # capacities of the bidders
         for c in bid.capacity:
@@ -485,6 +487,8 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     if any(r.miss_cost is not None for r in auction.requirements):
         waivable = {r.id for r in auction.requirements if r.miss_cost is not None}
         result["missed"] = sorted(rid for rid, _ in missed_requirements(auction, counted, winners) if rid in waivable)
+    if any(r.over is not None for r in auction.requirements):
+        result["over"] = exceedance(auction, counted, winners)
     return result
 
 
@@ -524,6 +528,23 @@ def missed_requirements(auction: Auction, bids: list[tuple[Entry, Bid]], winners
     return out
 
 
+def exceedance(auction: Auction, bids: list[tuple[Entry, Bid]], winners: list[dict]) -> dict[str, int]:
+    """Exact: for every requirement with an overCost that the award exceeds, the started steps of `per` above the bound."""
+    by = {e.bidder: bid for e, bid in bids}
+    out = {}
+    for r in auction.requirements:
+        if r.over is None:
+            continue
+        value = sum(by[w["bidder"]].offer(i).attribute(r.attribute) * q for w in winners for i, q in w["quantities"].items() if i in r.items)
+        if value > r.bound:
+            out[r.id] = -((r.bound - value) // r.over[0])  # ceiling of (value - bound) / per
+    return out
+
+
+def over_cost(auction: Auction, over: dict[str, int]) -> int:
+    return sum(r.over[1] * over.get(r.id, 0) for r in auction.requirements if r.over is not None)
+
+
 def miss_cost(auction: Auction, missed: list[str]) -> int:
     return sum(r.miss_cost for r in auction.requirements if r.id in missed and r.miss_cost is not None)
 
@@ -533,8 +554,13 @@ def requirement_issues(auction: Auction, bids: list[tuple[Entry, Bid]], award: d
     issues = []
     waivable = {r.id for r in auction.requirements if r.miss_cost is not None}
     missed = missed_requirements(auction, bids, award["winners"])
+    paid = {r.id for r in auction.requirements if r.over is not None}
+    if paid and award.get("over") != exceedance(auction, bids, award["winners"]):
+        issues.append(Issue("InvalidAward", path, f"over is {award.get('over')}, the award exceeds by {exceedance(auction, bids, award['winners'])}"))
+    if not paid and "over" in award:
+        issues.append(Issue("InvalidAward", path, "over is only part of an award when a requirement has an overCost"))
     for rid, why in missed:
-        if rid not in waivable:
+        if rid not in waivable and rid not in paid:
             issues.append(Issue("RequirementNotMet", path, f"{rid}: {why}"))
     if waivable and award.get("missed") != sorted(rid for rid, _ in missed if rid in waivable):
         issues.append(Issue("InvalidAward", path, f"missed is {award.get('missed')}, the award misses {sorted(rid for rid, _ in missed if rid in waivable)}"))
@@ -569,8 +595,8 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     demand covered."""
     issues: list[Issue] = []
     keys = {"auction", "round", "status", "total", "winners", "solver"}
-    if not isinstance(award, dict) or set(award) - {"scenario", "missed", "measured"} != keys:
-        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed, measured)")]
+    if not isinstance(award, dict) or set(award) - {"scenario", "missed", "measured", "over"} != keys:
+        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed, measured, over)")]
     counted = bids
     if "measured" in award:  # requirements count the worse of claim and measurement (auction/admit.py)
         from .admit import admitted, parse_measured

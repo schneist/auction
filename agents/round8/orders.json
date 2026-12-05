@@ -1,0 +1,37 @@
+{
+  "note": "Three different measured tasks. Set by rule, the same for every order: deadline = midpoint between all-haiku and all-opus seconds of its task, lateCost 0.10 USD, minimum success rate 0.9. Everything else is measured.",
+  "capacity": {
+    "bidder": "opus",
+    "from": 0,
+    "to": 6,
+    "write": 2
+  },
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "mahnung",
+      "deadlineSeconds": 100.6,
+      "lateCost": 0.1,
+      "minSuccess": 0.9
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "lager",
+      "deadlineSeconds": 66.0,
+      "lateCost": 0.1,
+      "minSuccess": 0.9
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../round3",
+      "deadlineSeconds": 51.1,
+      "lateCost": 0.1,
+      "minSuccess": 0.9
+    }
+  ],
+  "auction": "agents-trial-8",
+  "title": "Coordination trial 8: three different measured tasks compete for scarce capacity"
+}

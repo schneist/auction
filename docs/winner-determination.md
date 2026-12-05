@@ -171,3 +171,9 @@ The award carries the measurements under `measured`; `check_award` recomputes th
 the bids and that field and checks every requirement on them in exact arithmetic. Nothing in the award
 proves that a measurement is true: that rests on the auctioneer's log (for agents the record log of
 agentic-step-engine). A bidder is not paid less for a worse measurement; it only wins less.
+
+## Exceeding a requirement at a cost
+
+A `sum` requirement with an `overCost` gets one integer variable k, the started steps above the bound:
+Σ attribute x quantity − per·k ≤ bound, with `amount` per step in the objective. `check_award`
+recomputes k exactly as the ceiling of the exceedance over `per` and compares it with `over` in the award.

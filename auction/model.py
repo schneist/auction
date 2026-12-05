@@ -57,6 +57,7 @@ class Requirement:
     bound: int
     items: tuple[str, ...]
     miss_cost: int | None = None  # what the buyer counts for an award that misses it; None: it must hold
+    over: tuple[int, int] | None = None  # (per, amount), sum only: the buyer counts `amount` for every started `per` above the bound
 
 
 @dataclass(frozen=True)
@@ -301,7 +302,7 @@ def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[R
         p = f"$.requirements[{i}]"
         combine = r.get("combine") if isinstance(r, dict) else None
         bound_key = "min" if combine == "product" else "max"
-        f = _fields(r, p, ("id", "attribute", "combine", bound_key, "items"), issues, ("missCost",))
+        f = _fields(r, p, ("id", "attribute", "combine", bound_key, "items"), issues, ("missCost", "overCost"))
         if f is None:
             continue
         rid = _string(f, "id", p, issues, ID_RE)
@@ -314,6 +315,17 @@ def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[R
         miss = _int(f, "missCost", p, issues, 1) if "missCost" in f else None
         if None in (rid, attr, bound, its) or ("missCost" in f and miss is None):
             continue
+        over = None
+        if "overCost" in f:
+            oc = _fields(f["overCost"], f"{p}.overCost", ("per", "amount"), issues)
+            per = _int(oc, "per", f"{p}.overCost", issues, 1) if oc is not None else None
+            amount = _int(oc, "amount", f"{p}.overCost", issues, 1) if oc is not None else None
+            if None in (per, amount):
+                continue
+            if combine != "sum" or miss is not None:
+                issues.append(Issue("InvalidValue", f"{p}.overCost", "only for a sum, and not together with missCost"))
+                continue
+            over = (per, amount)
         if not all(isinstance(x, str) and x in item_ids for x in its) or len(set(its)) != len(its):
             issues.append(Issue("UnknownItem", f"{p}.items", "expected different items of this auction"))
             continue
@@ -324,7 +336,7 @@ def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[R
             issues.append(Issue("InvalidValue", f"{p}.combine", f"attribute {attr!r} is combined differently elsewhere"))
             continue
         seen.add(rid)
-        out.append(Requirement(rid, attr, combine, bound, tuple(sorted(its)), miss))
+        out.append(Requirement(rid, attr, combine, bound, tuple(sorted(its)), miss, over))
     return tuple(out)
 
 

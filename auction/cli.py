@@ -338,14 +338,18 @@ def report(auction, award: dict, rh: str, bids: list | None = None) -> str:
     for r in auction.requirements:
         limit = f"at most {r.bound}" if r.combine == "sum" else f"at least {r.bound} of 1000000"
         state = f"missed, counted at {money(r.miss_cost, auction)}" if r.id in missed else "met"
+        if r.id in award.get("over", {}):
+            k = award["over"][r.id]
+            state = f"exceeded by {k} x {r.over[0]} (started), counted at {money(k * r.over[1], auction)}"
         lines.append(f"requirement {r.id}: {r.attribute} ({r.combine} over {', '.join(r.items)}) {limit}, {state}")
     if "measured" in award and bids is not None:
         from .admit import differences
         for bidder, item, name, claimed, meas, adm in differences(auction, bids, award["measured"]):
             lines.append(f"measured  {bidder} [{item}] {name}: stated {claimed}, measured {meas}, counted {adm}")
-    if missed:
-        cost = winner.miss_cost(auction, missed)
-        lines += ["", f"missed requirements count {money(cost, auction)} for the buyer; with the payments {money(award['total'] + cost, auction)}"]
+    if missed or award.get("over"):
+        cost = winner.miss_cost(auction, missed) + winner.over_cost(auction, award.get("over", {}))
+        what = "missed requirements count" if not award.get("over") else "missed and exceeded requirements count"
+        lines += ["", f"{what} {money(cost, auction)} for the buyer; with the payments {money(award['total'] + cost, auction)}"]
     return "\n".join(lines) + "\n"
 
 

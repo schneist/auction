@@ -1,0 +1,20 @@
+{
+  "description": "Task mahnung: reparatur by opus, bericht by opus",
+  "params": {},
+  "stufen": [
+    {
+      "name": "reparatur",
+      "flow": "../../lots/reparatur/lot.flow.json",
+      "envelope": "../../lots/reparatur/envelope.json",
+      "config": "../../configs/opus.json",
+      "werte": {}
+    },
+    {
+      "name": "bericht",
+      "flow": "bericht.flow.json",
+      "envelope": "../../lots/bericht/envelope.json",
+      "config": "../../configs/opus.json",
+      "werte": {}
+    }
+  ]
+}

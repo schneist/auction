@@ -1,8 +1,9 @@
 """What each order pays for the orders it displaces (trials 6 and 7).
 
-  verdraengung.py WORK OUT    WORK is an empty directory for the rounds this solves, OUT the settlement (json)
+  verdraengung.py ROUND ORDERS WORK OUT    ROUND and ORDERS as for auftraege.py, WORK an empty directory for
+                                           the rounds this solves, OUT the settlement (json)
 
-Reads agents/round3 and agents/round6/orders.json; run from the repository root. Positional paths
+Run from the repository root. Positional paths
 only. Exit codes: 0 ok, 1 a round could not be solved, 2 wrong usage.
 
 It solves the round with all orders and once without each order. Order i pays, for every other
@@ -22,24 +23,28 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROUND = Path("agents/round3")
-ORDERS = Path("agents/round6/orders.json")
 STEPS = 60
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print(__doc__.split("\n\nReads")[0].split("\n\n", 1)[1])
+    if len(argv) != 4:
+        print(__doc__.split("\n\nRun from")[0].split("\n\n", 1)[1])
         return 2
-    work, out = Path(argv[0]), Path(argv[1])
+    ROUND, ORDERS, work, out = (Path(a) for a in argv)
     spec = json.loads(ORDERS.read_text(encoding="utf-8"))
+    for o in spec["orders"]:  # the rounds are solved from WORK: name each order's round absolutely
+        if "round" in o:
+            o["round"] = str((ORDERS.parent / o["round"]).resolve())
     base = json.loads((ROUND / "auction.json").read_text(encoding="utf-8"))
     scale = 10 ** base["minorUnits"] * 1000
     stages = [i["id"] for i in base["items"]]
-    price = {}
-    for f in ROUND.glob("bids/*/bid.json"):
-        b = json.loads(f.read_text(encoding="utf-8"))
-        price[b["bidder"]] = {s: o["price"] / scale for s, o in b["items"].items()}
+    price = {}  # per order: bidder -> stage -> price of its measured round
+    for o in spec["orders"]:
+        d = Path(o["round"]) if "round" in o else ROUND
+        price[o["id"]] = {}
+        for f in d.glob("bids/*/bid.json"):
+            b = json.loads(f.read_text(encoding="utf-8"))
+            price[o["id"]][b["bidder"]] = {s: x["price"] / scale for s, x in b["items"].items()}
     n = spec["capacity"]["write"]
 
     def run(orders: list[dict], name: str) -> dict:
@@ -56,7 +61,7 @@ def main(argv: list[str]) -> int:
 
         def cost(row: dict) -> dict:
             return {p["order"]: {"assignment": p["assignment"], "late": p["late"],
-                                 "bids": sum(price[b][s] for b, s in zip(p["assignment"].split("-"), stages))} for p in row["orders"]}
+                                 "bids": sum(price[p["order"]][b][s] for b, s in zip(p["assignment"].split("-"), stages))} for p in row["orders"]}
 
         full = cost(run(orders, name)[n])
         rows = {i: {"assignment": c["assignment"], "late": c["late"], "bids": round(c["bids"], 6), "pays": {}} for i, c in full.items()}

@@ -41,6 +41,10 @@ are no floating-point numbers anywhere.
   With `"missCost": 500000` a requirement may be missed: the buyer counts that amount (minor units)
   for an award that misses it, and the winner determination minimises payments plus these amounts.
   The award then lists the missed requirements under `missed`; nobody is paid a `missCost`.
+  With `"overCost": { "per": 1000, "amount": 19 }` a `sum` requirement may be exceeded by degrees: the
+  buyer counts `amount` for every started `per` above the bound (here 19 per started second late).
+  The award lists the started steps under `over`, `{ "<requirement>": <steps> }`. Not together with
+  `missCost`, not for a `product`.
   What a bid states is a claim of the bidder. Where the auctioneer has measured an attribute, the
   requirements count the worse of claim and measurement: the larger value under `sum`, the smaller
   rate under `product`. `solve AUCTION ROUND OUT MEASURED` takes the measurements,
