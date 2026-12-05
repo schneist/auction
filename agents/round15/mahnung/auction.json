@@ -1,0 +1,24 @@
+{
+  "id": "agents-trial-3",
+  "title": "Coordination trial 3: stages of one flow, deadline as side constraint",
+  "currency": "USD",
+  "minorUnits": 4,
+  "items": [
+    {
+      "id": "reparatur",
+      "name": "Stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "bericht",
+      "name": "Stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    }
+  ],
+  "rules": {
+    "maxRules": 0,
+    "maxConditions": 1
+  }
+}

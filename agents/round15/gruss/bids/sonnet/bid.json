@@ -1,0 +1,16 @@
+{
+  "auction": "agents-trial-3",
+  "bidder": "sonnet",
+  "items": {
+    "bericht": {
+      "price": 201906,
+      "max": 1
+    },
+    "reparatur": {
+      "price": 618803,
+      "max": 1
+    }
+  },
+  "rules": [],
+  "exclusive": []
+}

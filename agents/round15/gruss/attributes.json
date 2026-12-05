@@ -1,0 +1,50 @@
+{
+  "haiku": {
+    "bericht": {
+      "attempts": 20,
+      "done": 18,
+      "successRate": 0.9,
+      "secondsPerAttempt": 21.397,
+      "costPerAttempt": 0.002643
+    },
+    "reparatur": {
+      "attempts": 20,
+      "done": 20,
+      "successRate": 1.0,
+      "secondsPerAttempt": 47.116,
+      "costPerAttempt": 0.005899
+    }
+  },
+  "opus": {
+    "bericht": {
+      "attempts": 20,
+      "done": 20,
+      "successRate": 1.0,
+      "secondsPerAttempt": 8.289,
+      "costPerAttempt": 0.02121
+    },
+    "reparatur": {
+      "attempts": 20,
+      "done": 20,
+      "successRate": 1.0,
+      "secondsPerAttempt": 25.427,
+      "costPerAttempt": 0.070376
+    }
+  },
+  "sonnet": {
+    "bericht": {
+      "attempts": 10,
+      "done": 10,
+      "successRate": 1.0,
+      "secondsPerAttempt": 11.785,
+      "costPerAttempt": 0.020191
+    },
+    "reparatur": {
+      "attempts": 10,
+      "done": 10,
+      "successRate": 1.0,
+      "secondsPerAttempt": 46.73,
+      "costPerAttempt": 0.06188
+    }
+  }
+}
