@@ -405,11 +405,15 @@ of trial 8 with two opus units is carried out: every order runs with the assignm
 - Pay-as-bid at measured cost leaves the bidders nothing: over the 12 runs opus was paid 0.8425 and
   cost 0.8679 USD, haiku 0.0650 and 0.0648. A bidder that bids its mean cost bears the spread.
 - One failed run turns the recount. In one run of `gruss` haiku's report was not accepted (67.2 s for
-  that stage). Counted at the worse of claim and measurement, haiku's report has 28.5 s and 0.75, so
-  `gruss` with opus-haiku misses both the deadline and the rate, and the round solved again gives
-  `gruss` haiku-opus, late: payments 0.1810 + late 0.2000 instead of 0.2269 + 0.1000. The claim rests
-  on ten runs and more, the measurement on four; the rule of trial 7 weighs them as equals. It needs a
-  say on how many observations a measurement must have, or the two must be pooled. Not decided.
+  that stage). Counted on the four new runs alone, haiku's report has 28.5 s and 0.75, so `gruss` with
+  opus-haiku misses both the deadline and the rate, and the round solved again gives `gruss`
+  haiku-opus, late: payments 0.1810 + late 0.2000 instead of 0.2269 + 0.1000.
+- Pooling (decided 2026-12-05): the measurement is the new runs together with the runs behind the bid,
+  every attempt counted once. Haiku's report on `gruss` is then 21 of 24 (0.875) and 22.6 s. The
+  deadline holds again, the rate does not: the bid claimed 18 of 20, exactly the buyer's minimum of
+  0.9, so every failure rate above one in ten tips it, and the recount still gives haiku-opus, late.
+  That is the measurement saying so, no longer the small sample. Tried with a minimum of 0.85 on the
+  same runs: pooled the award stands, on the new runs alone it turns.
 - The buyer paid 0.2269 per round for three orders and got an accepted result for all three in three
   rounds of four; the round names no remedy for the fourth.
 - Limits: four rounds; the three orders of a round did not run side by side (`gruss` ran alone, the
