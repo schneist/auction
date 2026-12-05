@@ -350,3 +350,36 @@ all-haiku and all-opus seconds of the task, late cost 0.10 USD, minimum success 
 - Limits: ten runs per assignment; deadline, late cost and minimum rate are still set, now by a rule
   instead of per order; `gruss` was measured two days earlier on another ase commit. By the tariff of
   `tarif-arten.json` the 80 runs cost about 6 USD.
+
+## Trial 9: late cost from a waiting machine (2026-12-05)
+
+In trial 8 deadline and late cost were still set. Here nobody sets them: a successor billed by time
+waits for each result from the start, so every second until the result costs what the waiting
+machines cost. The language part is `overCost` on a sum requirement (`{per, amount}`, each started
+step over the bound costs `amount`); an order states `lateCostPerSecond` and `auftraege.py` writes it
+as steps of one second. `warten.py` solves the round of trial 8 with ample capacity for a number n of
+waiting machines (`round9/orders.json`, `round9/warten.json`).
+
+The machine is the one of `schneist/ducktest`: AWS c7a.4xlarge spot, eu-central-1, 0.47 USD/h
+(`cfd_v110_infra/RUNBOOK.md` at 6fa5108, the highest zone on 28.10.; not read anew, the key of the
+session may not read spot prices). The minimum success rate 0.9 stays.
+
+| waiting machines | USD/h | a (mahnung) | b (lager) | c (gruss) | payments (USD) | waiting (USD) |
+|---|---|---|---|---|---|---|
+| 1 | 0.47 | opus-haiku 68.4 s | haiku-haiku 89.3 s | haiku-haiku 68.5 s | 0.1624 | 0.0298 |
+| 10 | 4.70 | as above | | | 0.1624 | 0.2977 |
+| 15 | 7.05 | opus-haiku | haiku-haiku | haiku-opus 55.4 s | 0.1810 | 0.4210 |
+| 20 | 9.40 | opus-opus 60.0 s | opus-haiku 49.9 s | haiku-opus | 0.2797 | 0.4334 |
+| 25 | 11.75 | opus-opus | opus-haiku | opus-opus 33.7 s | 0.3441 | 0.4700 |
+| 30 and more | 14.10 | opus-opus | opus-opus 42.8 s | opus-opus | 0.3701 | 0.5366 |
+
+- One waiting machine of this kind does not pay for opus anywhere: `gruss` saves 13.1 s with opus in
+  the report, worth 0.0017 USD at 0.47 USD/h, for 0.0186 USD more. The first change comes between 10
+  and 15 machines (by hand: 0.0186 / 13.1 s = 5.1 USD/h, 11 machines), the others at 20, 25 and 30.
+- The time value is no longer a number somebody states. It is the count of waiting machines times
+  their price, and both can be read from a bill. Token-billed agents alone have none.
+- Order of the changes: the cheapest second is bought first (report of `gruss`), the dearest last
+  (report of `lager`); `mahnung` has opus in the repair from the start because of the success rate.
+- Limits: counts 1, 2, 5, 10, 15, 20, 25, 30, 40, 60, so a threshold is known only between two of
+  them; seconds are means of ten runs and count in started seconds; the price is five weeks old; no
+  machine waited in fact, the successor is assumed to be there.

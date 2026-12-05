@@ -7,7 +7,9 @@ Positional paths only, no flags. Exit codes: 0 ok, 1 invalid input or a failed c
 Every order is one run of a flow with its own deadline and with what missing that deadline costs
 the buyer (`lateCost`, in the currency of the round). Without more, every order is a run of the flow
 measured in ROUND. An order may name its own measured round (`"round": "<directory>"`, relative to
-ORDERS; same bidders, stages and currency) and a minimum success rate (`"minSuccess": 0.9`). One
+ORDERS; same bidders, stages and currency) and a minimum success rate (`"minSuccess": 0.9`). In place
+of `lateCost` an order may state `"lateCostPerSecond"`: what every started second after the deadline
+costs (`overCost` in the language). One
 auction over all orders, all of it in the bid language (docs/bid-language.md):
 
   lots         <order>-<stage>, demanded once, offered by every bidder at its measured price
@@ -62,7 +64,9 @@ def main(argv: list[str]) -> int:
         rounds[o["id"]] = {"attributes": json.loads((d / "attributes.json").read_text(encoding="utf-8")),
                            "bids": {b["bidder"]: b for b in (json.loads(f.read_text(encoding="utf-8")) for f in sorted(d.glob("bids/*/bid.json")))}}
     requirements = [{"id": f"frist-{o['id']}", "attribute": "millis", "combine": "sum", "max": round(o["deadlineSeconds"] * 1000),
-                     "items": [f"{o['id']}-{st}" for st in stages], "missCost": round(o["lateCost"] * scale)} for o in orders]
+                     "items": [f"{o['id']}-{st}" for st in stages],
+                     **({"overCost": {"per": 1000, "amount": round(o["lateCostPerSecond"] * scale)}} if "lateCostPerSecond" in o
+                        else {"missCost": round(o["lateCost"] * scale)})} for o in orders]
     requirements += [{"id": f"quote-{o['id']}", "attribute": "success-ppm", "combine": "product", "min": round(o["minSuccess"] * 1_000_000),
                       "items": [f"{o['id']}-{st}" for st in stages]} for o in orders if "minSuccess" in o]
     auction_data = {
@@ -111,9 +115,10 @@ def main(argv: list[str]) -> int:
             per_order = []
             for o in orders:
                 asg = [who[f"{o['id']}-{st}"] for st in stages]
-                per_order.append({"order": o["id"], "assignment": "-".join(asg), "late": f"frist-{o['id']}" in award["missed"],
+                per_order.append({"order": o["id"], "assignment": "-".join(asg), "late": f"frist-{o['id']}" in award.get("missed", []) or f"frist-{o['id']}" in award.get("over", {}),
+                                  "lateSeconds": award.get("over", {}).get(f"frist-{o['id']}", 0),
                                   "seconds": round(sum(attributes[o["id"]][b][st]["secondsPerAttempt"] for b, st in zip(asg, stages)), 1)})
-            late = winner.miss_cost(auction, award["missed"])
+            late = winner.miss_cost(auction, award.get("missed", [])) + winner.over_cost(auction, award.get("over", {}))
             row.update({"payments": award["total"] / scale, "lateCost": late / scale, "total": (award["total"] + late) / scale,
                         "used": sum(1 for i, b in who.items() if b == cap["bidder"]), "orders": per_order})
         rows.append(row)

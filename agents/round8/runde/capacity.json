@@ -48,18 +48,21 @@
           "order": "a",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 68.4
         },
         {
           "order": "b",
           "assignment": "haiku-haiku",
           "late": true,
+          "lateSeconds": 0,
           "seconds": 89.3
         },
         {
           "order": "c",
           "assignment": "haiku-haiku",
           "late": true,
+          "lateSeconds": 0,
           "seconds": 68.5
         }
       ]
@@ -76,18 +79,21 @@
           "order": "a",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 68.4
         },
         {
           "order": "b",
           "assignment": "haiku-haiku",
           "late": true,
+          "lateSeconds": 0,
           "seconds": 89.3
         },
         {
           "order": "c",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 46.8
         }
       ],
@@ -105,18 +111,21 @@
           "order": "a",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 68.4
         },
         {
           "order": "b",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 49.9
         },
         {
           "order": "c",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 46.8
         }
       ],
@@ -134,18 +143,21 @@
           "order": "a",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 68.4
         },
         {
           "order": "b",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 49.9
         },
         {
           "order": "c",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 46.8
         }
       ],
@@ -163,18 +175,21 @@
           "order": "a",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 68.4
         },
         {
           "order": "b",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 49.9
         },
         {
           "order": "c",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 46.8
         }
       ],
@@ -192,18 +207,21 @@
           "order": "a",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 68.4
         },
         {
           "order": "b",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 49.9
         },
         {
           "order": "c",
           "assignment": "opus-haiku",
           "late": false,
+          "lateSeconds": 0,
           "seconds": 46.8
         }
       ],
