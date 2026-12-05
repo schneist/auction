@@ -561,7 +561,7 @@ and a surcharge on its own prices.
   times (1 waiting) the bids. With two bidders the saving is what the other bidder's slowness costs;
   it measures the lack of competition, not a fair margin.
 - A surcharge is cheap where the bidder is alone and costly where it is not: haiku keeps every stage
-  at three times its prices; opus loses the report of `gruss` at 1.1 (it won it by 0.015 USD) and
+  at three times its prices; opus loses the report of `gruss` at 1.1 (it won it by about 0.001 USD) and
   keeps the repair of `mahnung` up to twice its prices.
 - So with these two bidders no rule is settled by the data. What it shows: the award of trial 13 holds
   only while opus bids at cost; a surcharge of 10 % that would not even cover its dear round moves a
