@@ -383,3 +383,36 @@ session may not read spot prices). The minimum success rate 0.9 stays.
 - Limits: counts 1, 2, 5, 10, 15, 20, 25, 30, 40, 60, so a threshold is known only between two of
   them; seconds are means of ten runs and count in started seconds; the price is five weeks old; no
   machine waited in fact, the successor is assumed to be there.
+
+## Trial 10: a round carried out and settled (2026-12-05)
+
+Until here every award was computed from measurements and nothing ran because of it. Here the round
+of trial 8 with two opus units is carried out: every order runs with the assignment it was awarded
+(`abrechnung.py plan`, `belegung.sh ASE N OUT TASK ONLY`), four times, 12 runs on ase 1c67933, and
+`abrechnung.py settle` compares the runs with the bids (`round10/abrechnung.json`, `round10/measured.json`).
+
+| order | awarded | accepted | in time | stage | bidder | seconds claimed / measured | success claimed / measured | paid / cost per run (USD) |
+|---|---|---|---|---|---|---|---|---|
+| a mahnung | opus-haiku | 4/4 | 4/4 | reparatur | opus | 51.4 / 48.9 | 1.00 / 4 of 4 | 0.1402 / 0.1415 |
+| | | | | bericht | haiku | 17.0 / 17.7 | 1.00 / 4 of 4 | 0.0022 / 0.0022 |
+| b lager | haiku-haiku, late | 4/4 | 1/4 | reparatur | haiku | 71.2 / 62.2 | 0.95 / 4 of 4 | 0.0091 / 0.0079 |
+| | | | | bericht | haiku | 18.1 / 18.3 | 1.00 / 4 of 4 | 0.0024 / 0.0024 |
+| c gruss | opus-haiku | 3/4 | 3/4 | reparatur | opus | 25.4 / 22.5 | 1.00 / 4 of 4 | 0.0704 / 0.0754 |
+| | | | | bericht | haiku | 21.4 / 28.5 | 0.90 / 3 of 4 | 0.0026 / 0.0037 |
+
+- The award held where it mattered: `mahnung` was accepted and in time in all four runs, `lager` was
+  awarded late and was late in three of four, `gruss` was in time whenever it was accepted.
+- Pay-as-bid at measured cost leaves the bidders nothing: over the 12 runs opus was paid 0.8425 and
+  cost 0.8679 USD, haiku 0.0650 and 0.0648. A bidder that bids its mean cost bears the spread.
+- One failed run turns the recount. In one run of `gruss` haiku's report was not accepted (67.2 s for
+  that stage). Counted at the worse of claim and measurement, haiku's report has 28.5 s and 0.75, so
+  `gruss` with opus-haiku misses both the deadline and the rate, and the round solved again gives
+  `gruss` haiku-opus, late: payments 0.1810 + late 0.2000 instead of 0.2269 + 0.1000. The claim rests
+  on ten runs and more, the measurement on four; the rule of trial 7 weighs them as equals. It needs a
+  say on how many observations a measurement must have, or the two must be pooled. Not decided.
+- The buyer paid 0.2269 per round for three orders and got an accepted result for all three in three
+  rounds of four; the round names no remedy for the fourth.
+- Limits: four rounds; the three orders of a round did not run side by side (`gruss` ran alone, the
+  other two together, after the first start failed: three sbt at once collided, no model was called;
+  `belegung.sh` now takes one sbt at a time and stops without a classpath). By the tariff the 12 runs
+  cost 0.93 USD; 0.9 was estimated from trial 8.
