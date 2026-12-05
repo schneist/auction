@@ -1,0 +1,226 @@
+{
+  "award": {
+    "payments": 0.2268813,
+    "lateCost": 0.1,
+    "missed": [
+      "frist-b"
+    ],
+    "assignments": {
+      "a": "opus-haiku",
+      "b": "haiku-haiku",
+      "c": "opus-haiku"
+    }
+  },
+  "orders": [
+    {
+      "order": "a",
+      "task": "mahnung",
+      "assignment": "opus-haiku",
+      "deadlineSeconds": 100.6,
+      "awardedLate": false,
+      "runs": 4,
+      "accepted": 4,
+      "inTime": 4,
+      "stages": [
+        {
+          "stage": "reparatur",
+          "bidder": "opus",
+          "attempts": 4,
+          "done": 4,
+          "claimedSeconds": 51.404,
+          "measuredSeconds": 48.91,
+          "claimedSuccess": 1.0,
+          "measuredSuccess": 1.0,
+          "paidPerRun": 0.1402446,
+          "costPerRun": 0.141549
+        },
+        {
+          "stage": "bericht",
+          "bidder": "haiku",
+          "attempts": 4,
+          "done": 4,
+          "claimedSeconds": 17.008,
+          "measuredSeconds": 17.701,
+          "claimedSuccess": 1.0,
+          "measuredSuccess": 1.0,
+          "paidPerRun": 0.0021779,
+          "costPerRun": 0.002223
+        }
+      ],
+      "perRun": [
+        {
+          "run": "run-1",
+          "accepted": true,
+          "stageSeconds": 65.1,
+          "inTime": true
+        },
+        {
+          "run": "run-2",
+          "accepted": true,
+          "stageSeconds": 72.3,
+          "inTime": true
+        },
+        {
+          "run": "run-3",
+          "accepted": true,
+          "stageSeconds": 65.3,
+          "inTime": true
+        },
+        {
+          "run": "run-4",
+          "accepted": true,
+          "stageSeconds": 63.7,
+          "inTime": true
+        }
+      ]
+    },
+    {
+      "order": "b",
+      "task": "lager",
+      "assignment": "haiku-haiku",
+      "deadlineSeconds": 66.0,
+      "awardedLate": true,
+      "runs": 4,
+      "accepted": 4,
+      "inTime": 1,
+      "stages": [
+        {
+          "stage": "reparatur",
+          "bidder": "haiku",
+          "attempts": 4,
+          "done": 4,
+          "claimedSeconds": 71.231,
+          "measuredSeconds": 62.22,
+          "claimedSuccess": 0.95,
+          "measuredSuccess": 1.0,
+          "paidPerRun": 0.0090575,
+          "costPerRun": 0.007869
+        },
+        {
+          "stage": "bericht",
+          "bidder": "haiku",
+          "attempts": 4,
+          "done": 4,
+          "claimedSeconds": 18.098,
+          "measuredSeconds": 18.264,
+          "claimedSuccess": 1.0,
+          "measuredSuccess": 1.0,
+          "paidPerRun": 0.0023827,
+          "costPerRun": 0.002437
+        }
+      ],
+      "perRun": [
+        {
+          "run": "run-1",
+          "accepted": true,
+          "stageSeconds": 81.3,
+          "inTime": false
+        },
+        {
+          "run": "run-2",
+          "accepted": true,
+          "stageSeconds": 77.7,
+          "inTime": false
+        },
+        {
+          "run": "run-3",
+          "accepted": true,
+          "stageSeconds": 98.8,
+          "inTime": false
+        },
+        {
+          "run": "run-4",
+          "accepted": true,
+          "stageSeconds": 64.1,
+          "inTime": true
+        }
+      ]
+    },
+    {
+      "order": "c",
+      "task": "gruss",
+      "assignment": "opus-haiku",
+      "deadlineSeconds": 51.1,
+      "awardedLate": false,
+      "runs": 4,
+      "accepted": 3,
+      "inTime": 3,
+      "stages": [
+        {
+          "stage": "reparatur",
+          "bidder": "opus",
+          "attempts": 4,
+          "done": 4,
+          "claimedSeconds": 25.427,
+          "measuredSeconds": 22.502,
+          "claimedSuccess": 1.0,
+          "measuredSuccess": 1.0,
+          "paidPerRun": 0.070376,
+          "costPerRun": 0.075418
+        },
+        {
+          "stage": "bericht",
+          "bidder": "haiku",
+          "attempts": 4,
+          "done": 3,
+          "claimedSeconds": 21.397,
+          "measuredSeconds": 28.535,
+          "claimedSuccess": 0.9,
+          "measuredSuccess": 0.75,
+          "paidPerRun": 0.0026426,
+          "costPerRun": 0.003683
+        }
+      ],
+      "perRun": [
+        {
+          "run": "run-1",
+          "accepted": true,
+          "stageSeconds": 37.7,
+          "inTime": true
+        },
+        {
+          "run": "run-2",
+          "accepted": false,
+          "stageSeconds": 89.6,
+          "inTime": false
+        },
+        {
+          "run": "run-3",
+          "accepted": true,
+          "stageSeconds": 38.0,
+          "inTime": true
+        },
+        {
+          "run": "run-4",
+          "accepted": true,
+          "stageSeconds": 38.8,
+          "inTime": true
+        }
+      ]
+    }
+  ],
+  "bidders": {
+    "haiku": {
+      "paid": 0.065043,
+      "cost": 0.064848
+    },
+    "opus": {
+      "paid": 0.842482,
+      "cost": 0.867868
+    }
+  },
+  "recount": {
+    "status": "optimal",
+    "payments": 0.1809712,
+    "lateCost": 0.2,
+    "missed": [
+      "frist-b",
+      "frist-c"
+    ],
+    "assignments": {
+      "a": "opus-haiku",
+      "b": "haiku-haiku",
+      "c": "haiku-opus"
+    }
+  }
+}

@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # Runs every stage sequence TASK/belegung-*.folge.json N times on the red fixture TASK/fixture and keeps plan, run, summaries
 # and check per run under OUT/<assignment>/run-<i>. Unlike `ase series`, stages may use different models.
-# Usage: belegung.sh ASE_REPO N OUT [TASK]   TASK is a directory with fixture/, check.sh and the sequences; default folge/.
+# Usage: belegung.sh ASE_REPO N OUT [TASK [ONLY]]   TASK is a directory with fixture/, check.sh and the sequences; default folge/.
+# ONLY names one assignment (as in belegung-<ONLY>.folge.json); without it every assignment of TASK runs.
 # Exit 0 only if every run could be started and checked (pass or fail). Starts only under ase tools/lauf.sh (ASE_LAUF set), also for
 # a single probe run: a run started from the session dies with its time limit or its worker (ase L#8, L#19).
 set -u
-[ $# -eq 3 ] || [ $# -eq 4 ] || { echo "usage: $0 ASE_REPO N OUT [TASK]" >&2; exit 2; }
+[ $# -ge 3 ] && [ $# -le 5 ] || { echo "usage: $0 ASE_REPO N OUT [TASK [ONLY]]" >&2; exit 2; }
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh <name> <dir> $0 ... (detached, once per name)" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$1" && pwd) || exit 2; n=$2; mkdir -p "$3"; out=$(cd "$3" && pwd)
 task=$(cd "${4:-$here/folge}" && pwd) || exit 2
 [ -d "$task/fixture" ] && [ -f "$task/check.sh" ] || { echo "$task: no fixture/ or check.sh" >&2; exit 2; }
-cp=$(cd "$repo" && sbt -batch -error "export runner/Runtime/fullClasspath" | tail -1)
-[ -n "$cp" ] || { echo "no classpath from sbt" >&2; exit 1; }
+# one sbt at a time per ase checkout: two at once collide on the server socket and neither yields a classpath
+mkdir -p "$repo/target"
+cp=$(cd "$repo" && flock target/belegung-sbt.lock sbt -batch -error "export runner/Runtime/fullClasspath" | tail -1)
+case $cp in *.jar*) ;; *) echo "no classpath from sbt: $cp" >&2; exit 1 ;; esac
 ase() { java -cp "$cp" ase.runner.Main "$@"; }
 git -C "$repo" rev-parse HEAD > "$out/ase-commit.txt" || exit 1
 one() {
@@ -29,8 +32,10 @@ one() {
   printf '{"outcome":"%s","check":"%s","wallSeconds":%s}\n' "$outcome" "$check" "$(echo "$t1 - $t0" | bc)" > "$run/run.json"
   echo "$name run $i: $outcome, check $check" >&2; rm -rf "$tmp"
 }
+only=${5:-}
+[ -z "$only" ] || [ -f "$task/belegung-$only.folge.json" ] || { echo "$task: no belegung-$only.folge.json" >&2; exit 2; }
 rc=0
-for f in "$task"/belegung-*.folge.json; do
+for f in "$task"/belegung-${only:-*}.folge.json; do
   name=$(basename "$f" .folge.json); name=${name#belegung-}
   for i in $(seq 1 "$n"); do one "$name" "$f" "$i" & done; wait
   [ "$(ls "$out/$name"/run-*/run.json 2>/dev/null | wc -l)" -eq "$n" ] || rc=1
