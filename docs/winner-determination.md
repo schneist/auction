@@ -177,3 +177,13 @@ agentic-step-engine). A bidder is not paid less for a worse measurement; it only
 A `sum` requirement with an `overCost` gets one integer variable k, the started steps above the bound:
 Σ attribute x quantity − per·k ≤ bound, with `amount` per step in the objective. `check_award`
 recomputes k exactly as the ceiling of the exceedance over `per` and compares it with `over` in the award.
+
+## Counting until accepted
+
+A `sum` requirement with `repeat` takes as coefficient of an offer ⌈attribute x 1000000 / rate⌉ in place
+of the attribute: the mean over repetitions until the unit is accepted, when attempts are independent
+and take the same time. The row stays linear, the rate is data of the bid. With a measured rate the
+worse of claim and measurement is divided by. A minimum rate (`product`) is then no longer needed to
+keep unreliable offers out: with an `overCost` their repetitions cost by time. What the row holds is the
+expected value, so with a bound above zero the expected exceedance is understated (a run that needs a
+repetition can be late although the mean is in time); with a bound of zero it is exact up to rounding.

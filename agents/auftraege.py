@@ -9,7 +9,9 @@ the buyer (`lateCost`, in the currency of the round). Without more, every order 
 measured in ROUND. An order may name its own measured round (`"round": "<directory>"`, relative to
 ORDERS; same bidders, stages and currency) and a minimum success rate (`"minSuccess": 0.9`). In place
 of `lateCost` an order may state `"lateCostPerSecond"`: what every started second after the deadline
-costs (`overCost` in the language). One
+costs (`overCost` in the language). With `"untilAccepted": true` a stage is paid when it is accepted
+and its bidder repeats it at its own cost: the offer asks cost per attempt / success rate, and the
+deadline counts the milliseconds until accepted (`repeat` in the language). One
 auction over all orders, all of it in the bid language (docs/bid-language.md):
 
   lots         <order>-<stage>, demanded once, offered by every bidder at its measured price
@@ -65,6 +67,7 @@ def main(argv: list[str]) -> int:
                            "bids": {b["bidder"]: b for b in (json.loads(f.read_text(encoding="utf-8")) for f in sorted(d.glob("bids/*/bid.json")))}}
     requirements = [{"id": f"frist-{o['id']}", "attribute": "millis", "combine": "sum", "max": round(o["deadlineSeconds"] * 1000),
                      "items": [f"{o['id']}-{st}" for st in stages],
+                     **({"repeat": "success-ppm"} if o.get("untilAccepted") else {}),
                      **({"overCost": {"per": 1000, "amount": round(o["lateCostPerSecond"] * scale)}} if "lateCostPerSecond" in o
                         else {"missCost": round(o["lateCost"] * scale)})} for o in orders]
     requirements += [{"id": f"quote-{o['id']}", "attribute": "success-ppm", "combine": "product", "min": round(o["minSuccess"] * 1_000_000),
@@ -84,11 +87,14 @@ def main(argv: list[str]) -> int:
             for st, offer in b["items"].items():
                 m = attributes[o["id"]][bidder][st]
                 attrs = {"millis": round(m["secondsPerAttempt"] * 1000)}
-                if "minSuccess" in o:
+                price = offer["price"]
+                if "minSuccess" in o or o.get("untilAccepted"):
                     if m["successRate"] <= 0:
                         continue  # never passed this stage: no offer for this lot
                     attrs["success-ppm"] = max(1, round(m["successRate"] * 1_000_000))
-                base_bids.setdefault(bidder, {})[f"{o['id']}-{st}"] = {"price": offer["price"], "max": 1, "attributes": attrs}
+                if o.get("untilAccepted"):
+                    price = -((-price * 1_000_000) // attrs["success-ppm"])  # the bidder repeats at its own cost
+                base_bids.setdefault(bidder, {})[f"{o['id']}-{st}"] = {"price": price, "max": 1, "attributes": attrs}
 
     def bid_data(bidder: str, n: int) -> dict:
         data = {"auction": auction.id, "bidder": bidder, "items": base_bids[bidder], "rules": [], "exclusive": []}
@@ -117,7 +123,8 @@ def main(argv: list[str]) -> int:
                 asg = [who[f"{o['id']}-{st}"] for st in stages]
                 per_order.append({"order": o["id"], "assignment": "-".join(asg), "late": f"frist-{o['id']}" in award.get("missed", []) or f"frist-{o['id']}" in award.get("over", {}),
                                   "lateSeconds": award.get("over", {}).get(f"frist-{o['id']}", 0),
-                                  "seconds": round(sum(attributes[o["id"]][b][st]["secondsPerAttempt"] for b, st in zip(asg, stages)), 1)})
+                                  "seconds": round(sum(attributes[o["id"]][b][st]["secondsPerAttempt"] / (attributes[o["id"]][b][st]["successRate"] if o.get("untilAccepted") else 1)
+                                                       for b, st in zip(asg, stages)), 1)})
             late = winner.miss_cost(auction, award.get("missed", [])) + winner.over_cost(auction, award.get("over", {}))
             row.update({"payments": award["total"] / scale, "lateCost": late / scale, "total": (award["total"] + late) / scale,
                         "used": sum(1 for i, b in who.items() if b == cap["bidder"]), "orders": per_order})

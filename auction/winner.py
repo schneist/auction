@@ -500,11 +500,20 @@ def _requirement_row(r, bids: list[tuple[Entry, Bid]]) -> tuple[dict[tuple[str, 
 
     offers = [(e.bidder, i, o) for e, bid in bids for i, o in bid.offers if i in r.items]
     if r.combine == "sum":
-        coefs, bound = {(b, i): float(o.attribute(r.attribute)) for b, i, o in offers}, float(r.bound)
+        coefs, bound = {(b, i): float(counted_value(r, o)) for b, i, o in offers}, float(r.bound)
     else:
         coefs = {(b, i): -math.log(o.attribute(r.attribute) / PPM) for b, i, o in offers}
         bound = -math.log(r.bound / PPM) + 1e-9
     return coefs, bound, sum(coefs[(b, i)] * o.max for b, i, o in offers)
+
+
+def counted_value(r, offer) -> int:
+    """What one unit of an offer counts in a sum requirement: its attribute, or with `repeat` the attribute
+    x PPM / rate rounded up (exact, in integers): the average when the unit is repeated until accepted."""
+    value = offer.attribute(r.attribute)
+    if r.repeat is None:
+        return value
+    return -((-value * PPM) // offer.attribute(r.repeat))
 
 
 def missed_requirements(auction: Auction, bids: list[tuple[Entry, Bid]], winners: list[dict]) -> list[tuple[str, str]]:
@@ -514,7 +523,8 @@ def missed_requirements(auction: Auction, bids: list[tuple[Entry, Bid]], winners
     by = {e.bidder: bid for e, bid in bids}
     out = []
     for r in auction.requirements:
-        got = [(by[w["bidder"]].offer(i).attribute(r.attribute), q) for w in winners for i, q in w["quantities"].items() if i in r.items]
+        offs = [(by[w["bidder"]].offer(i), q) for w in winners for i, q in w["quantities"].items() if i in r.items]
+        got = [(counted_value(r, o) if r.combine == "sum" else o.attribute(r.attribute), q) for o, q in offs]
         if r.combine == "sum":
             value = sum(a * q for a, q in got)
             if value > r.bound:
@@ -535,7 +545,7 @@ def exceedance(auction: Auction, bids: list[tuple[Entry, Bid]], winners: list[di
     for r in auction.requirements:
         if r.over is None:
             continue
-        value = sum(by[w["bidder"]].offer(i).attribute(r.attribute) * q for w in winners for i, q in w["quantities"].items() if i in r.items)
+        value = sum(counted_value(r, by[w["bidder"]].offer(i)) * q for w in winners for i, q in w["quantities"].items() if i in r.items)
         if value > r.bound:
             out[r.id] = -((r.bound - value) // r.over[0])  # ceiling of (value - bound) / per
     return out

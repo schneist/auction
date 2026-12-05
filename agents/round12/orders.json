@@ -1,0 +1,48 @@
+{
+  "note": "The orders of trial 9 without a minimum success rate: a stage is paid when accepted, its bidder repeats at its own cost, and every second until the result costs what the waiting machines cost.",
+  "capacity": {
+    "bidder": "opus",
+    "from": 0,
+    "to": 6,
+    "write": 2
+  },
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../round8/mahnung",
+      "untilAccepted": true
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../round8/lager",
+      "untilAccepted": true
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../round3",
+      "untilAccepted": true
+    }
+  ],
+  "auction": "agents-trial-12",
+  "title": "Coordination trial 12: paid when accepted, lateness by time, in the solver",
+  "waiting": {
+    "resource": "AWS c7a.4xlarge spot, eu-central-1",
+    "usdPerHour": 0.47,
+    "source": "schneist/ducktest cfd_v110_infra/RUNBOOK.md (commit 6fa5108), A0 of 28.10.: 0.39 to 0.47 USD/h by zone; the highest taken, as the runbook does for its cost cap. Not read anew: the key of this session may not read spot prices.",
+    "counts": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      60
+    ]
+  }
+}
