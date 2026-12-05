@@ -1,0 +1,239 @@
+{
+  "rounds": 3,
+  "award": {
+    "payments": 0.181448,
+    "waiting": 0.2859264,
+    "assignments": {
+      "a": "opus-haiku",
+      "b": "haiku-haiku",
+      "c": "haiku-opus"
+    }
+  },
+  "ran": {
+    "paymentsPerRound": 0.181448,
+    "waitingPerRound": 0.245543
+  },
+  "orders": [
+    {
+      "order": "a",
+      "task": "mahnung",
+      "assignment": "opus-haiku",
+      "stages": [
+        {
+          "stage": "reparatur",
+          "bidder": "opus",
+          "orders": 3,
+          "accepted": 3,
+          "attempts": 3,
+          "claimedRate": 1.0,
+          "claimedSecondsUntilAccepted": 51.404,
+          "secondsPerOrder": 44.4,
+          "paidPerAccepted": 0.1402446,
+          "costPerOrder": 0.153434
+        },
+        {
+          "stage": "bericht",
+          "bidder": "haiku",
+          "orders": 3,
+          "accepted": 3,
+          "attempts": 3,
+          "claimedRate": 1.0,
+          "claimedSecondsUntilAccepted": 17.008,
+          "secondsPerOrder": 14.8,
+          "paidPerAccepted": 0.0021779,
+          "costPerOrder": 0.001938
+        }
+      ],
+      "perRound": [
+        {
+          "round": "r1",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 59.4,
+          "waiting": 0.077584
+        },
+        {
+          "round": "r2",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 53.7,
+          "waiting": 0.070052
+        },
+        {
+          "round": "r3",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 64.6,
+          "waiting": 0.084372
+        }
+      ],
+      "claimedSeconds": 68.412,
+      "meanSeconds": 59.2,
+      "accepted": 3,
+      "rounds": 3
+    },
+    {
+      "order": "b",
+      "task": "lager",
+      "assignment": "haiku-haiku",
+      "stages": [
+        {
+          "stage": "reparatur",
+          "bidder": "haiku",
+          "orders": 3,
+          "accepted": 3,
+          "attempts": 3,
+          "claimedRate": 0.95,
+          "claimedSecondsUntilAccepted": 74.98,
+          "secondsPerOrder": 57.9,
+          "paidPerAccepted": 0.0095343,
+          "costPerOrder": 0.007829
+        },
+        {
+          "stage": "bericht",
+          "bidder": "haiku",
+          "orders": 3,
+          "accepted": 3,
+          "attempts": 3,
+          "claimedRate": 1.0,
+          "claimedSecondsUntilAccepted": 18.098,
+          "secondsPerOrder": 20.8,
+          "paidPerAccepted": 0.0023827,
+          "costPerOrder": 0.002757
+        }
+      ],
+      "perRound": [
+        {
+          "round": "r1",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 100.0,
+          "waiting": 0.130526
+        },
+        {
+          "round": "r2",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 74.2,
+          "waiting": 0.096812
+        },
+        {
+          "round": "r3",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 62.2,
+          "waiting": 0.081148
+        }
+      ],
+      "claimedSeconds": 93.078,
+      "meanSeconds": 78.8,
+      "accepted": 3,
+      "rounds": 3
+    },
+    {
+      "order": "c",
+      "task": "gruss",
+      "assignment": "haiku-opus",
+      "stages": [
+        {
+          "stage": "reparatur",
+          "bidder": "haiku",
+          "orders": 3,
+          "accepted": 3,
+          "attempts": 3,
+          "claimedRate": 1.0,
+          "claimedSecondsUntilAccepted": 47.116,
+          "secondsPerOrder": 42.4,
+          "paidPerAccepted": 0.0058987,
+          "costPerOrder": 0.00556
+        },
+        {
+          "stage": "bericht",
+          "bidder": "opus",
+          "orders": 3,
+          "accepted": 3,
+          "attempts": 3,
+          "claimedRate": 1.0,
+          "claimedSecondsUntilAccepted": 8.289,
+          "secondsPerOrder": 7.7,
+          "paidPerAccepted": 0.0212098,
+          "costPerOrder": 0.022019
+        }
+      ],
+      "perRound": [
+        {
+          "round": "r1",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 44.3,
+          "waiting": 0.057848
+        },
+        {
+          "round": "r2",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 62.5,
+          "waiting": 0.081612
+        },
+        {
+          "round": "r3",
+          "attempts": [
+            1,
+            1
+          ],
+          "accepted": true,
+          "seconds": 43.4,
+          "waiting": 0.056675
+        }
+      ],
+      "claimedSeconds": 55.405,
+      "meanSeconds": 50.1,
+      "accepted": 3,
+      "rounds": 3
+    }
+  ],
+  "bidders": {
+    "haiku": {
+      "paid": 0.059981,
+      "cost": 0.054252
+    },
+    "opus": {
+      "paid": 0.484363,
+      "cost": 0.52636
+    }
+  },
+  "recount": {
+    "status": "optimal",
+    "payments": 0.181448,
+    "waiting": 0.2859264,
+    "assignments": {
+      "a": "opus-haiku",
+      "b": "haiku-haiku",
+      "c": "haiku-opus"
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
   abrechnung.py plan   ORDERS RUNDE                 print per order: order, task directory, awarded assignment
   abrechnung.py settle TARIFF ORDERS RUNDE RUNS OUT  RUNS/<order>/<assignment>/run-*/ as belegung.sh writes them
+  abrechnung.py accepted TARIFF ORDERS RUNDE RUNS OUT  RUNS/<round>/<order>/ as bis-abnahme.sh writes them
 
 Run from the repository root. Positional paths only. Exit codes: 0 ok, 1 invalid input or a failed check, 2 wrong usage.
 
@@ -17,6 +18,11 @@ the runs of exactly those assignments and writes OUT/abrechnung.json and OUT/mea
   recountNewRunsOnly   the same with the new runs alone, to show what pooling changes
 
 Payment stays pay-as-bid: the buyer pays the bid per run, whatever the run cost the bidder.
+
+`accepted` settles a round whose orders ask for payment on acceptance (`untilAccepted`, lateness by the
+second): a stage is paid its bid once when it is accepted, however many attempts it took; the bidder
+bears every attempt. Per stage it sets the claim until accepted (price, seconds) against what the runs
+took, per order the waiting the buyer bears, and it recounts with the pooled measurement as `settle` does.
 """
 
 from __future__ import annotations
@@ -72,7 +78,113 @@ def _task_dir(orders_path: Path, order: dict) -> Path:
     return d if d.is_dir() else here / "folge"  # the first task (gruss) lives in folge/
 
 
+def accepted(argv: list[str]) -> int:
+    tariff = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+    orders_path, runde, runs, out = Path(argv[2]), Path(argv[3]), Path(argv[4]), Path(argv[5])
+    spec = json.loads(orders_path.read_text(encoding="utf-8"))
+    try:
+        auction, bids = _round(runde)
+        award, who = _award(auction, bids)
+    except ValueError as e:
+        return _fail(str(e))
+    if not who:
+        return _fail(f"the round is {award['status']}")
+    names = [i.id.split("-", 1)[1] for i in auction.items]
+    stages = sorted(set(names), key=names.index)
+    scale = 10 ** auction.minor_units * 1000
+    offers = {e.bidder: b for e, b in bids}
+    req = {r.id: r for r in auction.requirements}
+    rounds = sorted(p for p in runs.iterdir() if p.is_dir())
+    if not rounds:
+        return _fail(f"no rounds under {runs}")
+    rows, measured, bidders = [], {}, {}
+    for o in spec["orders"]:
+        asg = [who[f"{o['id']}-{st}"] for st in stages]
+        r = req[f"frist-{o['id']}"]
+        if r.repeat is None or "lateCostPerSecond" not in o:
+            return _fail(f"order {o['id']}: not an order paid on acceptance with lateness by the second")
+        behind = json.loads((orders_path.parent / o["round"] / "attributes.json").read_text(encoding="utf-8"))
+        acc = {st: {"attempts": 0, "accepted": 0, "cost": 0.0, "seconds": 0.0} for st in stages}
+        per_round = []
+        for rd in rounds:
+            d = rd / o["id"]
+            if not (d / "result.json").is_file():
+                return _fail(f"{d}: no result.json, order not finished")
+            res = json.loads((d / "result.json").read_text(encoding="utf-8"))
+            if res["assignment"] != "-".join(asg):
+                return _fail(f"{d}: ran {res['assignment']}, awarded {'-'.join(asg)}")
+            total = 0.0
+            for s, b in zip(res["stages"], asg):
+                a = acc[s["stage"]]
+                for k in range(1, s["attempts"] + 1):
+                    x = json.loads((d / s["stage"] / f"attempt-{k}" / f"summary-{s['stage']}.json").read_text(encoding="utf-8"))
+                    if "fillTokens" not in x:
+                        return _fail(f"{d}/{s['stage']}/attempt-{k}: no fillTokens, cost unknown")
+                    a["cost"] += sum(x["fillTokens"][kind] * tariff["perMillionTokens"][b][kind] for kind in frist.KINDS) / 1_000_000
+                    a["seconds"] += x["seconds"]
+                    total += x["seconds"]
+                a["attempts"] += s["attempts"]
+                a["accepted"] += 1 if s["accepted"] else 0
+            per_round.append({"round": rd.name, "attempts": [s["attempts"] for s in res["stages"]], "accepted": res["check"] == "ok",
+                              "seconds": round(total, 1), "waiting": round(o["lateCostPerSecond"] * max(0.0, total - o["deadlineSeconds"]), 6)})
+        st_rows = []
+        for st, b in zip(stages, asg):
+            item, a = f"{o['id']}-{st}", acc[st]
+            offer = offers[b].offer(item)
+            x = bidders.setdefault(b, {"paid": 0.0, "cost": 0.0})
+            x["paid"] += offer.price / scale * a["accepted"]
+            x["cost"] += a["cost"]
+            if a["attempts"]:
+                y = behind[b][st]
+                n, done = y["attempts"] + a["attempts"], y["done"] + a["accepted"]
+                secs = (y["secondsPerAttempt"] * y["attempts"] + a["seconds"]) / n
+                measured.setdefault(b, {})[item] = {"millis": round(secs * 1000), "success-ppm": max(1, round(done / n * 1_000_000))}
+            st_rows.append({"stage": st, "bidder": b, "orders": len(rounds), "accepted": a["accepted"], "attempts": a["attempts"],
+                            "claimedRate": offer.attribute(r.repeat) / 1_000_000, "claimedSecondsUntilAccepted": winner.counted_value(r, offer) / 1000,
+                            "secondsPerOrder": round(a["seconds"] / len(rounds), 1),
+                            "paidPerAccepted": offer.price / scale, "costPerOrder": round(a["cost"] / len(rounds), 6)})
+        rows.append({"order": o["id"], "task": o["task"], "assignment": "-".join(asg), "stages": st_rows, "perRound": per_round,
+                     "claimedSeconds": sum(s["claimedSecondsUntilAccepted"] for s in st_rows),
+                     "meanSeconds": round(sum(x["seconds"] for x in per_round) / len(per_round), 1),
+                     "accepted": sum(x["accepted"] for x in per_round), "rounds": len(per_round)})
+    issues = admit.parse_measured(measured, auction, {e.bidder: b for e, b in bids})
+    if issues:
+        return _fail("measured: " + "; ".join(i.render() for i in issues))
+    late = lambda a: (winner.miss_cost(auction, a.get("missed", [])) + winner.over_cost(auction, a.get("over", {}))) / scale  # noqa: E731
+    try:
+        again, who2 = _award(auction, bids, measured)
+    except ValueError as e:
+        return _fail(f"recount: {e}")
+    n = len(rounds)
+    result = {"rounds": n,
+              "award": {"payments": award["total"] / scale, "waiting": late(award),
+                        "assignments": {o["id"]: "-".join(who[f"{o['id']}-{st}"] for st in stages) for o in spec["orders"]}},
+              "ran": {"paymentsPerRound": round(sum(x["paid"] for x in bidders.values()) / n, 6),
+                      "waitingPerRound": round(sum(x["waiting"] for row in rows for x in row["perRound"]) / n, 6)},
+              "orders": rows, "bidders": {b: {k: round(v, 6) for k, v in x.items()} for b, x in sorted(bidders.items())},
+              "recount": {"status": again["status"], **({"payments": again["total"] / scale, "waiting": late(again),
+                          "assignments": {o["id"]: "-".join(who2[f"{o['id']}-{st}"] for st in stages) for o in spec["orders"]}} if who2 else {})}}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "measured.json").write_text(json.dumps(measured, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "abrechnung.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    for row in rows:
+        print(f"order {row['order']} ({row['task']}, {row['assignment']}): accepted {row['accepted']}/{row['rounds']}, "
+              f"seconds until accepted {row['claimedSeconds']:.1f} claimed {row['meanSeconds']:.1f} mean, per round {[x['seconds'] for x in row['perRound']]}")
+        for s in row["stages"]:
+            print(f"  {s['stage']:10} {s['bidder']:6} accepted {s['accepted']}/{s['orders']} in {s['attempts']} attempts (claimed rate {s['claimedRate']:.2f})   "
+                  f"seconds {s['claimedSecondsUntilAccepted']:6.1f} claimed {s['secondsPerOrder']:6.1f} per order   paid {s['paidPerAccepted']:.4f} cost {s['costPerOrder']:.4f} per order")
+    for b, x in result["bidders"].items():
+        print(f"bidder {b}: paid {x['paid']:.4f}, cost {x['cost']:.4f}, margin {x['paid'] - x['cost']:+.4f}")
+    a, r, c = result["award"], result["ran"], result["recount"]
+    print(f"award, per round:  payments {a['payments']:.4f} + waiting {a['waiting']:.4f}   {a['assignments']}")
+    print(f"ran, per round:    payments {r['paymentsPerRound']:.4f} + waiting {r['waitingPerRound']:.4f}")
+    print("recount, pooled:   " + (f"payments {c['payments']:.4f} + waiting {c['waiting']:.4f}   {c['assignments']}" if "assignments" in c else c["status"]))
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) == 6 and argv[0] == "accepted":
+        return accepted(argv)
     if not ((len(argv) == 3 and argv[0] == "plan") or (len(argv) == 6 and argv[0] == "settle")):
         print(__doc__.split("\n\nRun from")[0].split("\n\n", 1)[1])
         return 2
