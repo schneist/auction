@@ -476,3 +476,28 @@ for every count.
   instead of 15, `lager` at 15 instead of 20.
 - Limits: with a flat `lateCost` every repetition is assumed to miss the deadline; rates are independent between stages; a repetition is assumed to take as long as a first attempt;
   rates and seconds are those behind the bids of trial 8, not pooled with trial 10.
+
+## Trial 12: the rule of trial 11 in the solver (2026-12-05)
+
+The calculation of trial 11 as part of the language: a `sum` requirement with `"repeat": "success-ppm"`
+counts what a stage takes until it is accepted (docs/bid-language.md). An order with
+`"untilAccepted": true` (`auftraege.py`) asks for it; its offers ask cost per attempt / success rate,
+because the bidder repeats at its own cost. No minimum rate. The orders of trial 9 solved that way
+(`round12/orders.json`, `round12/warten.json`):
+
+| waiting machines | a (mahnung) | b (lager) | c (gruss) | payments (USD) | waiting (USD) |
+|---|---|---|---|---|---|
+| 1, 2 | haiku-haiku 292.9 s | haiku-haiku 93.1 s | haiku-haiku 70.9 s | 0.0585 | 0.0598, 0.1196 |
+| 5 | opus-haiku 68.4 s | haiku-haiku | haiku-haiku | 0.1632 | 0.1528 |
+| 10 | opus-haiku | haiku-haiku | haiku-opus 55.4 s | 0.1814 | 0.2859 |
+| 15 | opus-haiku | opus-haiku 49.9 s | haiku-opus | 0.2594 | 0.3427 |
+| 20 | opus-opus 60.0 s | opus-haiku | haiku-opus | 0.2797 | 0.4334 |
+| 25 | opus-opus | opus-haiku | opus-opus 33.7 s | 0.3441 | 0.4700 |
+| 30 and more | opus-opus | opus-opus 42.8 s | opus-opus | 0.3701 | 0.5366 |
+
+- The solver gives the assignments of the calculation of trial 11 at every count; the sums differ by
+  at most 0.003 USD, because the solver counts started seconds.
+- Seconds are now until accepted: `mahnung` with haiku is 292.9 s, not the 141 s of one attempt each.
+- Limits: the row holds the mean, so with a deadline above zero the expected lateness is understated
+  (docs/winner-determination.md); nothing ran under this rule, and settlement (`abrechnung.py`) still
+  pays per run, not per accepted stage.

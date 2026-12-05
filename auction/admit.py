@@ -17,15 +17,15 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from .model import PPM, Auction, Bid, Issue
+from .model import PPM, Auction, Bid, Issue, attribute_kinds
 
 
 def parse_measured(data: object, auction: Auction, bids: dict[str, Bid]) -> list[Issue]:
     issues: list[Issue] = []
     if not isinstance(data, dict):
         return [Issue("WrongType", "$", "expected an object of bidder to {item: {attribute: integer}}")]
-    combine = {r.attribute: r.combine for r in auction.requirements}
-    required = {(i, r.attribute) for r in auction.requirements for i in r.items}
+    combine = attribute_kinds(auction)
+    required = {(i.id, name) for i in auction.items for name in attribute_kinds(auction, i.id)}
     for bidder, items in data.items():
         p = f"$.{bidder}"
         if bidder not in bids:
@@ -54,7 +54,7 @@ def parse_measured(data: object, auction: Auction, bids: dict[str, Bid]) -> list
 
 def admitted(auction: Auction, bids: list, measured: dict) -> list:
     """The same (entry, bid) pairs with every measured attribute replaced by the worse of claim and measurement."""
-    combine = {r.attribute: r.combine for r in auction.requirements}
+    combine = attribute_kinds(auction)
     out = []
     for entry, bid in bids:
         mine = measured.get(entry.bidder, {})

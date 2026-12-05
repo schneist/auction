@@ -58,6 +58,8 @@ class Requirement:
     items: tuple[str, ...]
     miss_cost: int | None = None  # what the buyer counts for an award that misses it; None: it must hold
     over: tuple[int, int] | None = None  # (per, amount), sum only: the buyer counts `amount` for every started `per` above the bound
+    repeat: str | None = None  # sum only: a rate attribute; an item counts with its value x PPM / rate, rounded up:
+    #                            what it takes on average when the item is repeated until it is accepted
 
 
 @dataclass(frozen=True)
@@ -302,7 +304,7 @@ def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[R
         p = f"$.requirements[{i}]"
         combine = r.get("combine") if isinstance(r, dict) else None
         bound_key = "min" if combine == "product" else "max"
-        f = _fields(r, p, ("id", "attribute", "combine", bound_key, "items"), issues, ("missCost", "overCost"))
+        f = _fields(r, p, ("id", "attribute", "combine", bound_key, "items"), issues, ("missCost", "overCost", "repeat"))
         if f is None:
             continue
         rid = _string(f, "id", p, issues, ID_RE)
@@ -329,6 +331,14 @@ def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[R
         if not all(isinstance(x, str) and x in item_ids for x in its) or len(set(its)) != len(its):
             issues.append(Issue("UnknownItem", f"{p}.items", "expected different items of this auction"))
             continue
+        repeat = None
+        if "repeat" in f:
+            repeat = _string(f, "repeat", p, issues, ID_RE)
+            if repeat is None:
+                continue
+            if combine != "sum" or repeat == attr or kinds.setdefault(repeat, "product") != "product":
+                issues.append(Issue("InvalidValue", f"{p}.repeat", "only for a sum, and it names another attribute that is a rate"))
+                continue
         if rid in seen:
             issues.append(Issue("DuplicateRequirement", f"{p}.id", f"requirement {rid!r} is defined twice"))
             continue
@@ -336,7 +346,7 @@ def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[R
             issues.append(Issue("InvalidValue", f"{p}.combine", f"attribute {attr!r} is combined differently elsewhere"))
             continue
         seen.add(rid)
-        out.append(Requirement(rid, attr, combine, bound, tuple(sorted(its)), miss, over))
+        out.append(Requirement(rid, attr, combine, bound, tuple(sorted(its)), miss, over, repeat))
     return tuple(out)
 
 
@@ -442,9 +452,20 @@ def _offers(data: object, path: str, auction: Auction, issues: list[Issue]) -> t
     return tuple(out) if ok else None
 
 
+def attribute_kinds(auction: Auction, item_id: str | None = None) -> dict[str, str]:
+    """The attributes the requirements read (for one item, or for any) and how each is combined; a `repeat` rate is a product."""
+    kinds: dict[str, str] = {}
+    for r in auction.requirements:
+        if item_id is None or item_id in r.items:
+            kinds[r.attribute] = r.combine
+            if r.repeat is not None:
+                kinds[r.repeat] = "product"
+    return kinds
+
+
 def _attributes(data: object, path: str, item_id: str, auction: Auction, issues: list[Issue]) -> tuple[tuple[str, int], ...] | None:
     """Exactly the attributes the auction requires for this item: none missing, none besides."""
-    needed = {r.attribute: r.combine for r in auction.requirements if item_id in r.items}
+    needed = attribute_kinds(auction, item_id)
     if not isinstance(data, dict):
         issues.append(Issue("WrongType", path, "expected an object of attribute to integer"))
         return None

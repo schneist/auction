@@ -341,7 +341,8 @@ def report(auction, award: dict, rh: str, bids: list | None = None) -> str:
         if r.id in award.get("over", {}):
             k = award["over"][r.id]
             state = f"exceeded by {k} x {r.over[0]} (started), counted at {money(k * r.over[1], auction)}"
-        lines.append(f"requirement {r.id}: {r.attribute} ({r.combine} over {', '.join(r.items)}) {limit}, {state}")
+        until = f", counted until accepted by {r.repeat}" if r.repeat is not None else ""
+        lines.append(f"requirement {r.id}: {r.attribute} ({r.combine} over {', '.join(r.items)}{until}) {limit}, {state}")
     if "measured" in award and bids is not None:
         from .admit import differences
         for bidder, item, name, claimed, meas, adm in differences(auction, bids, award["measured"]):

@@ -1,0 +1,248 @@
+{
+  "waiting": {
+    "resource": "AWS c7a.4xlarge spot, eu-central-1",
+    "usdPerHour": 0.47,
+    "source": "schneist/ducktest cfd_v110_infra/RUNBOOK.md (commit 6fa5108), A0 of 28.10.: 0.39 to 0.47 USD/h by zone; the highest taken, as the runbook does for its cost cap. Not read anew: the key of this session may not read spot prices.",
+    "counts": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      60
+    ]
+  },
+  "rows": [
+    {
+      "waiting": 1,
+      "usdPerSecond": 0.00013056,
+      "payments": 0.0585353,
+      "waitCost": 0.0598148,
+      "total": 0.1183501,
+      "orders": {
+        "a": {
+          "assignment": "haiku-haiku",
+          "seconds": 292.9
+        },
+        "b": {
+          "assignment": "haiku-haiku",
+          "seconds": 93.1
+        },
+        "c": {
+          "assignment": "haiku-haiku",
+          "seconds": 70.9
+        }
+      }
+    },
+    {
+      "waiting": 2,
+      "usdPerSecond": 0.00026111,
+      "payments": 0.0585353,
+      "waitCost": 0.1195838,
+      "total": 0.1781191,
+      "orders": {
+        "a": {
+          "assignment": "haiku-haiku",
+          "seconds": 292.9
+        },
+        "b": {
+          "assignment": "haiku-haiku",
+          "seconds": 93.1
+        },
+        "c": {
+          "assignment": "haiku-haiku",
+          "seconds": 70.9
+        }
+      }
+    },
+    {
+      "waiting": 5,
+      "usdPerSecond": 0.00065278,
+      "payments": 0.1631745,
+      "waitCost": 0.1527552,
+      "total": 0.3159297,
+      "orders": {
+        "a": {
+          "assignment": "opus-haiku",
+          "seconds": 68.4
+        },
+        "b": {
+          "assignment": "haiku-haiku",
+          "seconds": 93.1
+        },
+        "c": {
+          "assignment": "haiku-haiku",
+          "seconds": 70.9
+        }
+      }
+    },
+    {
+      "waiting": 10,
+      "usdPerSecond": 0.00130556,
+      "payments": 0.181448,
+      "waitCost": 0.2859264,
+      "total": 0.4673744,
+      "orders": {
+        "a": {
+          "assignment": "opus-haiku",
+          "seconds": 68.4
+        },
+        "b": {
+          "assignment": "haiku-haiku",
+          "seconds": 93.1
+        },
+        "c": {
+          "assignment": "haiku-opus",
+          "seconds": 55.4
+        }
+      }
+    },
+    {
+      "waiting": 15,
+      "usdPerSecond": 0.00195833,
+      "payments": 0.2594395,
+      "waitCost": 0.3427025,
+      "total": 0.602142,
+      "orders": {
+        "a": {
+          "assignment": "opus-haiku",
+          "seconds": 68.4
+        },
+        "b": {
+          "assignment": "opus-haiku",
+          "seconds": 49.9
+        },
+        "c": {
+          "assignment": "haiku-opus",
+          "seconds": 55.4
+        }
+      }
+    },
+    {
+      "waiting": 20,
+      "usdPerSecond": 0.00261111,
+      "payments": 0.2796506,
+      "waitCost": 0.4334426,
+      "total": 0.7130932,
+      "orders": {
+        "a": {
+          "assignment": "opus-opus",
+          "seconds": 60.0
+        },
+        "b": {
+          "assignment": "opus-haiku",
+          "seconds": 49.9
+        },
+        "c": {
+          "assignment": "haiku-opus",
+          "seconds": 55.4
+        }
+      }
+    },
+    {
+      "waiting": 25,
+      "usdPerSecond": 0.00326389,
+      "payments": 0.3441279,
+      "waitCost": 0.4700016,
+      "total": 0.8141295,
+      "orders": {
+        "a": {
+          "assignment": "opus-opus",
+          "seconds": 60.0
+        },
+        "b": {
+          "assignment": "opus-haiku",
+          "seconds": 49.9
+        },
+        "c": {
+          "assignment": "opus-opus",
+          "seconds": 33.7
+        }
+      }
+    },
+    {
+      "waiting": 30,
+      "usdPerSecond": 0.00391667,
+      "payments": 0.3700539,
+      "waitCost": 0.5365879,
+      "total": 0.9066418,
+      "orders": {
+        "a": {
+          "assignment": "opus-opus",
+          "seconds": 60.0
+        },
+        "b": {
+          "assignment": "opus-opus",
+          "seconds": 42.8
+        },
+        "c": {
+          "assignment": "opus-opus",
+          "seconds": 33.7
+        }
+      }
+    },
+    {
+      "waiting": 40,
+      "usdPerSecond": 0.00522222,
+      "payments": 0.3700539,
+      "waitCost": 0.7154414,
+      "total": 1.0854953,
+      "orders": {
+        "a": {
+          "assignment": "opus-opus",
+          "seconds": 60.0
+        },
+        "b": {
+          "assignment": "opus-opus",
+          "seconds": 42.8
+        },
+        "c": {
+          "assignment": "opus-opus",
+          "seconds": 33.7
+        }
+      }
+    },
+    {
+      "waiting": 60,
+      "usdPerSecond": 0.00783333,
+      "payments": 0.3700539,
+      "waitCost": 1.0731621,
+      "total": 1.443216,
+      "orders": {
+        "a": {
+          "assignment": "opus-opus",
+          "seconds": 60.0
+        },
+        "b": {
+          "assignment": "opus-opus",
+          "seconds": 42.8
+        },
+        "c": {
+          "assignment": "opus-opus",
+          "seconds": 33.7
+        }
+      }
+    }
+  ],
+  "firstChange": {
+    "a": {
+      "waiting": 5,
+      "from": "haiku-haiku",
+      "to": "opus-haiku"
+    },
+    "b": {
+      "waiting": 15,
+      "from": "haiku-haiku",
+      "to": "opus-haiku"
+    },
+    "c": {
+      "waiting": 10,
+      "from": "haiku-haiku",
+      "to": "haiku-opus"
+    }
+  }
+}

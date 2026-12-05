@@ -45,6 +45,11 @@ are no floating-point numbers anywhere.
   buyer counts `amount` for every started `per` above the bound (here 19 per started second late).
   The award lists the started steps under `over`, `{ "<requirement>": <steps> }`. Not together with
   `missCost`, not for a `product`.
+  With `"repeat": "success-ppm"` a `sum` requirement counts what an item takes until it is accepted:
+  its attribute x 1000000 / the named rate, rounded up (21400 ms at 900000 count as 23778 ms). The
+  bids then state that rate for the items of the requirement, also when no `product` requirement
+  asks for it. It goes with payment on acceptance: the bidder repeats a failed unit at its own cost
+  and asks its price until accepted; the price is not divided by the auction.
   What a bid states is a claim of the bidder. Where the auctioneer has measured an attribute, the
   requirements count the worse of claim and measurement: the larger value under `sum`, the smaller
   rate under `product`. `solve AUCTION ROUND OUT MEASURED` takes the measurements,
