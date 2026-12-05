@@ -6,5 +6,5 @@
     "sonnet": { "input": 2.00, "output": 10.00, "cacheWrite": 2.50,  "cacheRead": 0.10 },
     "haiku":  { "input": 0.10, "output": 0.50,  "cacheWrite": 0.125, "cacheRead": 0.01 }
   },
-  "note": "Anthropic API list prices per million tokens as cached 2026-11-03: input and output for all three, cache read for opus (0.20) and sonnet (0.10). Assumed, not from a price list: cache write = 1.25 x input (all three), cache read for haiku = 0.1 x input. timeValuePerHour is the buyer's price of waiting; 0 means duration is reported next to the price, not in it."
+  "note": "Anthropic API list prices in USD per million tokens, all twelve values read on 2026-12-05 from https://platform.claude.com/docs/en/about-claude/pricing (table Model pricing: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 for prompts up to 100,000 tokens; cacheWrite is the 5-minute cache write, cacheRead is cache hits and refreshes). Not in the tariff: Haiku 5.5 costs five times as much for a request whose prompt is over 100,000 tokens. timeValuePerHour is the buyer's price of waiting; 0 means duration is reported next to the price, not in it."
 }
