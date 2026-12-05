@@ -41,8 +41,13 @@ are no floating-point numbers anywhere.
   With `"missCost": 500000` a requirement may be missed: the buyer counts that amount (minor units)
   for an award that misses it, and the winner determination minimises payments plus these amounts.
   The award then lists the missed requirements under `missed`; nobody is paid a `missCost`.
-  What a bid states is a claim of the bidder. For agents as bidders the attributes are measured by
-  the auctioneer and written into the bid from the measurement ([agents/README.md](../agents/README.md)).
+  What a bid states is a claim of the bidder. Where the auctioneer has measured an attribute, the
+  requirements count the worse of claim and measurement: the larger value under `sum`, the smaller
+  rate under `product`. `solve AUCTION ROUND OUT MEASURED` takes the measurements,
+  `{ "<bidder>": { "<item>": { "<attribute>": <integer> } } }`, and writes them into the award, so
+  `check-award` decides on the same values and `report` shows stated, measured and counted. A claim
+  better than the measurement gains nothing; a claim worse than it binds the bidder; without a
+  measurement the claim stands. The bid, its hash and the payment do not change.
 
 ## Bid (`bid.json`)
 

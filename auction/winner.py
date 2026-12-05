@@ -297,7 +297,8 @@ def _run_scip(m: _Model, time_limit: float | None):
 def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time_limit: float | None = None,
           scenario_data: dict | None = None, info: dict | None = None, backend: str = "highs",
           start_quantities: dict | None = None,
-          side: tuple[tuple[dict[tuple[str, str], float], float], ...] = ()) -> dict:
+          side: tuple[tuple[dict[tuple[str, str], float], float], ...] = (),
+          measured: dict | None = None) -> dict:
     """time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
     scenario_data: side constraints (auction/scenario.py); the award then records them.
     backend: "highs" (the default, used for every award) or "scip" (for comparisons).
@@ -307,13 +308,23 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     side: further rows from code, each (coefficients, upper bound): the sum of
     coefficient[(bidder, item)] x quantity awarded must not exceed the bound. Coefficients describe the
     supply, not money (seconds per unit, -log of a success rate); they are not part of the payment and
-    check_award does not see them: side_issues() checks them."""
+    check_award does not see them: side_issues() checks them.
+
+    measured: what the auctioneer measured (auction/admit.py). Requirements then count the worse of
+    claim and measurement; the award records the measurements."""
     from .scenario import parse_scenario
     scenario = None
     if scenario_data is not None:
         scenario, issues = parse_scenario(scenario_data, {e.bidder: b for e, b in bids})
         if issues:
             raise ValueError("; ".join(i.render() for i in issues))
+    counted = bids  # what the requirements count: the claims, or the worse of claim and measurement
+    if measured is not None:
+        from .admit import admitted, parse_measured
+        issues = parse_measured(measured, auction, {e.bidder: b for e, b in bids})
+        if issues:
+            raise ValueError("; ".join(i.render() for i in issues))
+        counted = admitted(auction, bids, measured)
     m = _Model()
     xs, cs, ys = {}, {}, {}
     for entry, bid in bids:
@@ -323,7 +334,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     for item in auction.items:                                                      # demand (1)
         m.row({xs[b][item.id]: 1.0 for b in xs if item.id in xs[b]}, lo=item.quantity)
     for r in auction.requirements:                                                  # requirements of the announcement
-        coefs, bound, largest = _requirement_row(r, bids)
+        coefs, bound, largest = _requirement_row(r, counted)
         terms = {xs[b][i]: c for (b, i), c in coefs.items()}
         if r.miss_cost is not None:  # the buyer may take an award that misses it, at this cost
             terms[m.var(0, 1, r.miss_cost)] = -max(largest - bound, 0.0)
@@ -355,6 +366,8 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [], "solver": solver}
     if scenario_data is not None:
         result["scenario"] = scenario_data
+    if measured is not None:
+        result["measured"] = measured
     if v is None:
         result["status"] = status
         return result
@@ -372,7 +385,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     result["total"] = sum(w["payment"] for w in winners)
     if any(r.miss_cost is not None for r in auction.requirements):
         waivable = {r.id for r in auction.requirements if r.miss_cost is not None}
-        result["missed"] = sorted(rid for rid, _ in missed_requirements(auction, bids, winners) if rid in waivable)
+        result["missed"] = sorted(rid for rid, _ in missed_requirements(auction, counted, winners) if rid in waivable)
     return result
 
 
@@ -457,8 +470,15 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     demand covered."""
     issues: list[Issue] = []
     keys = {"auction", "round", "status", "total", "winners", "solver"}
-    if not isinstance(award, dict) or set(award) - {"scenario", "missed"} != keys:
-        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed)")]
+    if not isinstance(award, dict) or set(award) - {"scenario", "missed", "measured"} != keys:
+        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed, measured)")]
+    counted = bids
+    if "measured" in award:  # requirements count the worse of claim and measurement (auction/admit.py)
+        from .admit import admitted, parse_measured
+        m_issues = parse_measured(award["measured"], auction, {e.bidder: b for e, b in bids})
+        if m_issues:
+            return [Issue(i.code, f"{path}:measured{i.path[1:]}", i.message) for i in m_issues]
+        counted = admitted(auction, bids, award["measured"])
     scenario = None
     if "scenario" in award:
         from .scenario import parse_scenario
@@ -510,7 +530,7 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
         if covered[item.id] < item.quantity:
             issues.append(Issue("NotCovered", path, f"{item.id}: {covered[item.id]} of {item.quantity} {item.unit} covered"))
     if not issues:
-        issues += requirement_issues(auction, bids, award, path)
+        issues += requirement_issues(auction, counted, award, path)
     if scenario is not None:
         from .scenario import scenario_issues
         issues += scenario_issues(scenario, {e.bidder: b for e, b in bids}, award, path)
