@@ -89,7 +89,22 @@ variables throughout:
   `winner.solve(..., side=…)` still takes further rows from code; nothing in the language needs it.
 
 Big-M constants are always quantities (at most the sum of maximum quantities), never amounts,
-so the floating-point solver is not asked to compare cents against millions. Payment is
+so the floating-point solver is not asked to compare cents against millions.
+
+**Tighter formulation** (default; `solve(..., tight=False)` turns it off for comparisons). The
+big-M rows above leave a weak LP relaxation: a fixed cost stated as a lump-sum markup is charged
+only fractionally, a discount almost in full before its threshold. Two families of valid
+inequalities close most of that gap without changing the integer solutions:
+
+- per item and supplier, the rules local to that item (every condition a `MinQuantity` on this
+  item alone, the effect on this item alone or a lump sum, in no exclusive group) give an exact
+  price p(q) that is affine on a few ranges of q. One binary z_k and one quantity x_k per range,
+  x = Σ x_k, lo_k z_k ≤ x_k ≤ hi_k z_k, Σ z_k ≤ 1, and the item's part of the objective
+  ≥ Σ (a_k z_k + b_k x_k). This is the convex hull of the item's price function. Any fired set
+  costs at least the cheapest one, so no integer solution is cut off. Items with a maximum
+  above 20,000 units are left as they are (the ranges are found by evaluating p at every q);
+- a markup that fires as soon as any of its items is bought (one `MinQuantity` condition,
+  at least 1) gets c ≥ Σ z_k for each such item, or c ≥ x_i / max_i. Payment is
 pay-as-bid: every winner receives p_s(x_s) of its own bid. If the bids cannot cover the
 demand, the round is `infeasible` and nobody wins.
 

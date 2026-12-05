@@ -36,7 +36,7 @@ def one(job: tuple) -> dict:
 
 
 def _one(job: tuple) -> dict:
-    seed, n_sup, n_items, policy, variant, k, time_limit, overhead, backend, start = job
+    seed, n_sup, n_items, policy, variant, k, time_limit, overhead, backend, start, form = job
     # built directly: the bids need about 5 rules per item, above the language's limit of 16 per
     # bid (set so that explain can enumerate prices); every other check of parse_bid applies
     a = Auction("multi", "P3", "USD", 2, tuple(Item(f"i{j:02d}", f"Item {j}", "units", multi.W) for j in range(n_items)),
@@ -55,10 +55,11 @@ def _one(job: tuple) -> dict:
     info: dict = {}
     t0 = time.perf_counter()
     sq = multi.split_allocation(ss) if start == "split" else None
-    award = winner.solve(a, bids, rh, time_limit=time_limit, info=info, backend=backend, start_quantities=sq)
+    award = winner.solve(a, bids, rh, time_limit=time_limit, info=info, backend=backend, start_quantities=sq,
+                         tight=(form == "tight"))
     seconds = time.perf_counter() - t0
     out = {"seed": seed, "suppliers": n_sup, "items": n_items, "policy": policy, "variant": variant,
-           "intervals": k, "overhead": overhead, "backend": backend, "start": start, "startStatus": info.get("start"), "status": award["status"], "seconds": round(seconds, 2),
+           "intervals": k, "overhead": overhead, "backend": backend, "start": start, "formulation": form, "startStatus": info.get("start"), "status": award["status"], "seconds": round(seconds, 2),
            "gap": info.get("mipGap"), "nodes": info.get("nodes"),
            "rulesPerBid": max(len(b.rules) for _, b in bids), "split": cop.cents(multi.split_award(ss))}
     if award["status"] in ("optimal", "time-limit"):
@@ -82,12 +83,12 @@ def main() -> int:
     ap.add_argument("--overhead", type=float, default=5000.0)
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--variants", default="A,B")
-    ap.add_argument("--configs", default="highs:none", help="backend:start pairs, e.g. highs:split,scip:none")
+    ap.add_argument("--configs", default="highs:none", help="backend:start[:tight|basic], e.g. highs:split,scip:none,highs:none:basic")
     a = ap.parse_args()
     lo, hi = (int(v) for v in a.seeds.split("-"))
-    configs = [tuple(c.split(":")) for c in a.configs.split(",")]
-    jobs = [(seed, s, i, policy, variant, a.intervals, a.time_limit, a.overhead, backend, start)
-            for backend, start in configs
+    configs = [tuple((c + ":tight").split(":")[:3]) for c in a.configs.split(",")]
+    jobs = [(seed, s, i, policy, variant, a.intervals, a.time_limit, a.overhead, backend, start, form)
+            for backend, start, form in configs
             for s in (int(v) for v in a.suppliers.split(",")) for i in (int(v) for v in a.items.split(","))
             for policy in ("total", "incremental") for variant in a.variants.split(",") for seed in range(lo, hi + 1)]
     a.out.mkdir(parents=True, exist_ok=False)

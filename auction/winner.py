@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .canonical import bid_hash
-from .less import consistency_issues, payment
+from .less import consistency_issues, payment, rule_holds
 from .model import PER_UNIT_DISCOUNTS, PPM, Auction, Bid, Issue, load_json, parse_bid
 
 SOLVER_THREADS = 1
@@ -137,7 +137,7 @@ def _add(terms: dict[int, float], var: int, coef: float) -> dict[int, float]:
     return terms
 
 
-def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
+def _build_bidder(m: _Model, bid: Bid, tight: bool = True) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
     """Variables and constraints of one supplier's price function. Returns x and c variable ids."""
     x = {i: m.var(0, o.max, o.price) for i, o in bid.offers}
     qmax = {i: o.max for i, o in bid.offers}
@@ -196,7 +196,102 @@ def _build_bidder(m: _Model, bid: Bid) -> tuple[dict[str, int], dict[str, int], 
             m.row(_add({c[r.id]: 1.0}, js[0], 0.0) | {j: -1.0 for j in js}, lo=1 - len(js))
     for g in bid.exclusive:
         m.row({c[rid]: 1.0 for rid in g}, hi=1)
+    if tight:
+        _tighten(m, bid, x, c, y)
     return x, c, y
+
+
+LOCAL_MAX_QUANTITY = 20_000  # items with a larger maximum are not tightened (one price evaluation per unit)
+
+
+def _local_rules(bid: Bid, item: str) -> tuple:
+    in_group = {rid for g in bid.exclusive for rid in g}
+    return tuple(r for r in bid.rules if r.id not in in_group
+                 and all(k.kind == "MinQuantity" and k.items == (item,) for k in r.conditions)
+                 and (r.effect.items == (item,) or not r.effect.per_unit_kind))
+
+
+def item_segments(bid: Bid, item: str) -> list[tuple[int, int, int, int]] | None:
+    """The exact price of `item` under its local rules, as affine pieces (lo, hi, a, b): p(q) = a + b*q
+    for every integer q in lo..hi, covering 1..max. Local rules: every condition a MinQuantity on this
+    item alone, the effect a lump sum or per unit on this item alone, in no exclusive group. Discounts
+    then never conflict and only lower the price, so the cheapest choice fires every one that holds.
+    None if the item has no local rule or a maximum above LOCAL_MAX_QUANTITY."""
+    from dataclasses import replace
+    local = _local_rules(bid, item)
+    offer = bid.offer(item)
+    if not local or offer is None or offer.max > LOCAL_MAX_QUANTITY:
+        return None
+    sub = replace(bid, rules=local, exclusive=())
+
+    def price(q: int) -> int:
+        x = {item: q}
+        return payment(sub, x, {r.id for r in local if rule_holds(sub, r, x, set())})
+
+    p = [price(q) for q in range(offer.max + 1)]
+    if p[0] != 0:
+        return None
+    pieces, lo = [], 1
+    while lo <= offer.max:
+        hi = lo
+        b = p[lo + 1] - p[lo] if lo < offer.max else 0
+        while hi < offer.max and p[hi + 1] - p[hi] == b:
+            hi += 1
+        pieces.append((lo, hi, p[lo] - b * lo, b))
+        lo = hi + 1
+    return pieces
+
+
+def _tighten(m: _Model, bid: Bid, x: dict[str, int], c: dict[str, int], y: dict[str, int]) -> None:
+    """Valid inequalities that close most of the LP gap of the big-M rows above; the model's integer
+    solutions stay the same.
+    (a) Per item with local rules: one binary per affine piece of its exact price (item_segments),
+        x = Σ x_s, lo_s z_s <= x_s <= hi_s z_s, Σ z_s <= 1, and the item's part of the objective
+        (base price plus its local rules) >= Σ (a_s z_s + b_s x_s). Any feasible fired set costs at
+        least the cheapest one, so this cuts off no integer solution; the pieces are the convex hull
+        of the item's price function.
+    (b) A markup that must fire as soon as any of its items is bought (one MinQuantity condition,
+        at least 1): c >= x_i / max_i for each item, or c >= Σ z_s where (a) applies."""
+    zsum: dict[str, dict[int, float]] = {}
+    for item, o in bid.offers:
+        pieces = item_segments(bid, item)
+        if not pieces:
+            continue
+        local = _local_rules(bid, item)
+        link = {x[item]: -1.0}
+        cut = {x[item]: float(o.price)}
+        for r in local:
+            e = r.effect
+            if e.per_unit_kind:
+                _add(cut, y[r.id], (-1.0 if e.kind in PER_UNIT_DISCOUNTS else 1.0) * e.per_unit)
+            else:
+                _add(cut, c[r.id], -float(e.amount) if e.kind == "LumpSumDiscount" else float(e.amount))
+        zs = {}
+        for lo, hi, a, b in pieces:
+            z, xs_ = m.var(0, 1), m.var(0, hi)
+            m.row({xs_: 1.0, z: -float(lo)}, lo=0)                     # x_s >= lo z_s
+            m.row({xs_: 1.0, z: -float(hi)}, hi=0)                     # x_s <= hi z_s
+            link[xs_] = 1.0
+            _add(cut, z, -float(a))
+            _add(cut, xs_, -float(b))
+            zs[z] = 1.0
+        m.row(dict(zs), hi=1)
+        m.row(link, lo=0, hi=0)                                        # x = Σ x_s
+        m.row(cut, lo=0)
+        zsum[item] = zs
+    for r in bid.rules:
+        if r.effect.is_discount or len(r.conditions) != 1:
+            continue
+        k = r.conditions[0]
+        if k.kind != "MinQuantity" or k.at_least != 1:
+            continue
+        for item in k.items:
+            if item in zsum:
+                m.row(_add({vz: -1.0 for vz in zsum[item]}, c[r.id], 1.0), lo=0)
+            else:
+                mx = bid.offer(item).max
+                if mx > 0:
+                    m.row({c[r.id]: float(mx), x[item]: -1.0}, lo=0)
 
 
 def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
@@ -298,7 +393,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
           scenario_data: dict | None = None, info: dict | None = None, backend: str = "highs",
           start_quantities: dict | None = None,
           side: tuple[tuple[dict[tuple[str, str], float], float], ...] = (),
-          measured: dict | None = None) -> dict:
+          measured: dict | None = None, tight: bool = True) -> dict:
     """time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
     scenario_data: side constraints (auction/scenario.py); the award then records them.
     backend: "highs" (the default, used for every award) or "scip" (for comparisons).
@@ -328,7 +423,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     m = _Model()
     xs, cs, ys = {}, {}, {}
     for entry, bid in bids:
-        xs[entry.bidder], cs[entry.bidder], ys[entry.bidder] = _build_bidder(m, bid)
+        xs[entry.bidder], cs[entry.bidder], ys[entry.bidder] = _build_bidder(m, bid, tight)
     if scenario is not None:
         _scenario_rows(m, scenario, {e.bidder: b for e, b in bids}, xs, ys)
     for item in auction.items:                                                      # demand (1)

@@ -22,7 +22,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pilot import cop, multi  # noqa: E402
 
 SIZES = [(10, 10), (10, 30), (10, 50), (30, 10), (30, 30), (30, 50)]
-CONFIGS = ["highs:none", "highs:split", "scip:none"]
 
 
 def pct(v: float) -> str:
@@ -45,7 +44,7 @@ def main(paths: list[str]) -> int:
     cache: dict = {}
     for r in runs:
         r["splitTrue"] = split_true(r["seed"], r["items"], r["suppliers"], r["overhead"], cache)
-        r["config"] = f"{r['backend']}:{r['start']}"
+        r["config"] = f"{r['backend']}:{r['start']}:{r.get('formulation', 'basic')}"
 
     print(f"{len(runs)} runs, {len(errors)} errors\n")
     print("| variant | solver | bids | suppliers × items | optimal | MIP gap, median | spend / split | spend / split true | split / split true | spend / winners' true cost |")
@@ -53,8 +52,9 @@ def main(paths: list[str]) -> int:
     g = defaultdict(list)
     for r in runs:
         g[(r["variant"], r["config"], r["policy"], r["suppliers"], r["items"])].append(r)
+    configs = sorted({r["config"] for r in runs})
     for v in ("A", "B"):
-        for c in CONFIGS:
+        for c in configs:
             for p in ("total", "incremental"):
                 cells = [g[(v, c, p, s, i)] for s, i in SIZES]
                 if not all(cells):
@@ -72,16 +72,16 @@ def main(paths: list[str]) -> int:
     for r in runs:
         if r["variant"] == "B":
             inst[(r["seed"], r["suppliers"], r["items"], r["policy"])][r["config"]] = r
+    CONFIGS = sorted({c for d in inst.values() for c in d})
     inst = {k: d for k, d in inst.items() if all(c in d for c in CONFIGS)}
-    if not inst:
+    if len(CONFIGS) < 2 or not inst:
         return 0
-    print(f"\nVariant B, {len(inst)} instances solved by all three configurations; spend relative to the "
-          "best of the three, median / max, and the gap of that best spend to the best lower bound of the three:\n")
+    print(f"\nVariant B, {len(inst)} instances solved by all {len(CONFIGS)} configurations; spend relative to the "
+          "best of them, median / max, and the gap of that best spend to the best lower bound of them:\n")
     print("| bids | suppliers × items | " + " | ".join(CONFIGS) + " | best vs best bound, median / max |")
     print("|---|---|" + "---|" * len(CONFIGS) + "---|")
     rows = defaultdict(lambda: defaultdict(list))
     best_count = defaultdict(int)
-    split_vs_none = defaultdict(int)
     for (seed, s, i, p), d in inst.items():
         best = min(d[c]["spend"] for c in CONFIGS)
         bound = max([0.0] + [d[c]["spend"] * (1 - d[c]["gap"]) for c in CONFIGS
@@ -90,8 +90,6 @@ def main(paths: list[str]) -> int:
             rows[(p, s, i)][c].append(d[c]["spend"] / best)
             best_count[c] += d[c]["spend"] == best
         rows[(p, s, i)]["gap"].append(1 - bound / best)
-        a, b = d["highs:none"]["spend"], d["highs:split"]["spend"]
-        split_vs_none["better" if b < a else "worse" if b > a else "equal"] += 1
     for p in ("total", "incremental"):
         for s, i in SIZES:
             r = rows[(p, s, i)]
@@ -99,7 +97,7 @@ def main(paths: list[str]) -> int:
                 continue
             cells = " | ".join(f"{pct(st.median(r[c]))} / {pct(max(r[c]))} %" for c in CONFIGS)
             print(f"| {p} | {s}×{i} | {cells} | {pct(st.median(r['gap']))} / {pct(max(r['gap']))} % |")
-    print(f"\nbest (ties count for each): {dict(best_count)}; HiGHS with split start vs without: {dict(split_vs_none)}")
+    print(f"\nbest (ties count for each): {dict(best_count)}")
     return 0
 
 
