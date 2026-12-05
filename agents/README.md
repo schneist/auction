@@ -442,7 +442,7 @@ haiku's report failed. A rule for that, calculated on the measured rounds of tri
 Tried against the solver: under the old rule the calculation gives the awards of trial 8 at every
 capacity.
 
-- On the runs of trial 10 the buyer would have paid 0.2932 instead of 0.2920 USD for `gruss` and
+- On the runs of trial 10 the buyer would have paid 0.2932 instead of 0.2921 USD for `gruss` and
   received four accepted results instead of three, one of them late; haiku would have written one
   report again at its own cost (0.0037).
 - The threshold of trial 10 is gone: `gruss` with haiku's report at 0.90 or at 0.875 costs an expected
