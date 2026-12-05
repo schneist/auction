@@ -147,3 +147,12 @@ them solvable and 86 not.
 
 - Scenario constraints (§4.2) and price feedback (§4.2.1).
 - Sealed submission (commit-reveal) and a published tie-breaking rule.
+
+## Measured attributes
+
+With measurements (`solve ... MEASURED`, [bid-language.md](bid-language.md)) the requirement rows use,
+per bidder, item and attribute, the worse of the stated and the measured value (`auction/admit.py`).
+The award carries the measurements under `measured`; `check_award` recomputes the counted values from
+the bids and that field and checks every requirement on them in exact arithmetic. Nothing in the award
+proves that a measurement is true: that rests on the auctioneer's log (for agents the record log of
+agentic-step-engine). A bidder is not paid less for a worse measurement; it only wins less.

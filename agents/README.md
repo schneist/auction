@@ -279,12 +279,29 @@ three opus stages the round is written as files and ran through `close`, `solve`
   capacity was worth. This round went through the command line, not through the round flow.
   117 tests pass; the new tests fail when solver or check ignore capacity or `missCost`.
 
-## What an order would have to pay (calculation on trial 6, 2026-12-04)
+## Trial 7: different owners (2026-12-05)
 
-Orders of different owners have a reason to overstate `lateCost`: nobody pays it. A stated cost
-becomes truthful when an order pays what its presence costs the other orders.
-`python3 agents/verdraengung.py WORK` computes that per capacity (`round6/verdraengung.txt`): with
-three opus units a and b would each pay 0.0014 USD per run on top of their bids, c nothing; with two
-units a would pay 0.0329 (it takes both, b and c are late). If c claimed 0.06 instead of 0.02 at
-three units it would get b's opus stage and pay 0.0314 for displacing b: 0.0585 in all instead of
-0.0285 when truthful. A calculation only; the auction does not charge it.
+Bidders and orders belong to different owners (user, 2026-12-04), so both sides have reasons to
+misstate. Two rules were built or calculated; no new runs.
+
+**Attributes: the worse of claim and measurement.** `solve AUCTION ROUND OUT MEASURED`
+([docs/bid-language.md](../docs/bid-language.md)). Round 5 with measurements equal to the bids gives
+the award of round 5 (haiku-opus, 27.1085 USD per 1000 runs). With opus' report measured at 30 s
+instead of the stated 8.3 s, haiku-opus misses the deadline (47.1 + 30 s) and the award is opus-opus
+at 91.5858 USD: stating a shorter time than measured wins nothing. This does not make a bidder state
+its true value where nothing was measured, and a worse measurement costs it lots, not money.
+
+**Orders: each pays the orders it displaces.** `python3 agents/verdraengung.py WORK OUT` solves round 6
+with all orders and without each one, and writes who pays whom (`round6/zahlungen.json`). With three
+opus units: a pays c 0.0014 USD per run, b pays c 0.0014, c stays late.
+
+- The payer's side works: an order that states a higher `lateCost` to get a unit pays for whom it
+  pushes out (c stating 0.06 would pay 0.0314 and bear 0.0585 instead of 0.0285; calculation of
+  2026-12-04, commit a47cb60).
+- The receiver's side does not. c is paid twice, by a and by b, although one unit is missing: it
+  receives 0.0028 and ends at 0.0257, less than the 0.0271 it would bear on time. And what c receives
+  depends on what c itself states: stating 0.05 instead of 0.02 leaves the award as it is and raises
+  its receipts to 0.0628, a gain of 0.06 per run (`overstating` in `zahlungen.json`). Paid to the
+  auctioneer instead, the same payments would give no order a reason to overstate; then the money
+  leaves the orders. This is the known choice between truthful and balanced payments; not decided.
+- Limits: the orders are assumed, not measured. Nobody is charged: a calculation on the awards.

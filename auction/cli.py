@@ -9,7 +9,8 @@
   confirm       AUCTION BID OUT         write the confirmation (auction, bidder, hash)
   check-confirm AUCTION BID CONFIRM     the confirmation matches this valid bid
   close         AUCTION BIDS OUT        collect confirmed bids from BIDS/<bidder>/ into OUT
-  solve         AUCTION ROUND OUT       winner determination (HiGHS) into OUT
+  solve         AUCTION ROUND OUT [MEASURED]  winner determination (HiGHS) into OUT; with MEASURED the
+                                        requirements count the worse of claim and measurement
   check-award   AUCTION ROUND AWARD     the award is feasible and adds up (independent of the solver)
   report        AUCTION ROUND AWARD [OUT]  the result in plain language
   publish       AUCTION ROUND AWARD OUT    what of the round may be public (public.json)
@@ -178,7 +179,7 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
             print(f"rejected {r['folder']}: {r['reason']}", file=out)
         print(f"ok closed {len(data['bids'])} bids, {len(data['rejected'])} rejected, round {winner.round_hash(data)} -> {args[2]}", file=out)
         return 0
-    if cmd in ("solve", "check-award", "report") and len(args) in ((3,) if cmd == "solve" or cmd == "check-award" else (3, 4)):
+    if cmd in ("solve", "check-award", "report") and len(args) in ((3,) if cmd == "check-award" else (3, 4)):
         auction, _, _, issues = _load(args[0], None)
         if issues:
             return _fail(issues, out)
@@ -190,7 +191,15 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
             return _fail(issues, out)
         rh = winner.round_hash(data)
         if cmd == "solve":
-            award = winner.solve(auction, bids, rh)
+            measured = None
+            if len(args) == 4:
+                from .admit import parse_measured
+                measured, issues = _read(args[3])
+                if not issues:
+                    issues = [Issue(i.code, f"{args[3]}:{i.path}", i.message) for i in parse_measured(measured, auction, {e.bidder: b for e, b in bids})]
+                if issues:
+                    return _fail(issues, out)
+            award = winner.solve(auction, bids, rh, measured=measured)
             issues = winner.check_award(auction, bids, rh, award, args[2])
             if issues:  # never write an award that does not pass the independent check
                 return _fail(issues, out)
@@ -208,7 +217,7 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
         if cmd == "check-award":
             print(f"ok award {award['status']} total {money(award['total'], auction)}", file=out)
             return 0
-        text = report(auction, award, rh)
+        text = report(auction, award, rh, bids)
         if len(args) == 4:
             failed = _write(args[3], text, out)
             if failed is not None:
@@ -305,7 +314,7 @@ def _json(data: object) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
 
 
-def report(auction, award: dict, rh: str) -> str:
+def report(auction, award: dict, rh: str, bids: list | None = None) -> str:
     lines = [
         f"auction   {auction.id} · {auction.title} ({auction.kind}, {auction.currency})",
         f"round     {rh}",
@@ -330,6 +339,10 @@ def report(auction, award: dict, rh: str) -> str:
         limit = f"at most {r.bound}" if r.combine == "sum" else f"at least {r.bound} of 1000000"
         state = f"missed, counted at {money(r.miss_cost, auction)}" if r.id in missed else "met"
         lines.append(f"requirement {r.id}: {r.attribute} ({r.combine} over {', '.join(r.items)}) {limit}, {state}")
+    if "measured" in award and bids is not None:
+        from .admit import differences
+        for bidder, item, name, claimed, meas, adm in differences(auction, bids, award["measured"]):
+            lines.append(f"measured  {bidder} [{item}] {name}: stated {claimed}, measured {meas}, counted {adm}")
     if missed:
         cost = winner.miss_cost(auction, missed)
         lines += ["", f"missed requirements count {money(cost, auction)} for the buyer; with the payments {money(award['total'] + cost, auction)}"]

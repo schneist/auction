@@ -1,0 +1,92 @@
+{
+  "capacity": 3,
+  "orders": [
+    {
+      "id": "a",
+      "deadlineSeconds": 40,
+      "lateCost": 0.5
+    },
+    {
+      "id": "b",
+      "deadlineSeconds": 60,
+      "lateCost": 0.05
+    },
+    {
+      "id": "c",
+      "deadlineSeconds": 60,
+      "lateCost": 0.02
+    }
+  ],
+  "truthful": {
+    "a": {
+      "assignment": "opus-opus",
+      "late": false,
+      "bids": 0.091586,
+      "pays": {
+        "c": 0.001433
+      },
+      "receives": {},
+      "trueCost": 0.093019
+    },
+    "b": {
+      "assignment": "haiku-opus",
+      "late": false,
+      "bids": 0.027109,
+      "pays": {
+        "c": 0.001433
+      },
+      "receives": {},
+      "trueCost": 0.028542
+    },
+    "c": {
+      "assignment": "haiku-haiku",
+      "late": true,
+      "bids": 0.008541,
+      "pays": {},
+      "receives": {
+        "a": 0.001433,
+        "b": 0.001433
+      },
+      "trueCost": 0.025675
+    }
+  },
+  "overstating": {
+    "order": "c",
+    "trueLateCost": 0.02,
+    "statedLateCost": 0.05,
+    "settlement": {
+      "a": {
+        "assignment": "opus-opus",
+        "late": false,
+        "bids": 0.091586,
+        "pays": {
+          "c": 0.031433
+        },
+        "receives": {},
+        "trueCost": 0.123019
+      },
+      "b": {
+        "assignment": "haiku-opus",
+        "late": false,
+        "bids": 0.027109,
+        "pays": {
+          "c": 0.031433
+        },
+        "receives": {},
+        "trueCost": 0.058542
+      },
+      "c": {
+        "assignment": "haiku-haiku",
+        "late": true,
+        "bids": 0.008541,
+        "pays": {},
+        "receives": {
+          "a": 0.031433,
+          "b": 0.031433
+        },
+        "trueCost": -0.034325
+      }
+    },
+    "gain": 0.06
+  }
+}
