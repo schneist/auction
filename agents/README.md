@@ -292,7 +292,7 @@ at 91.5858 USD: stating a shorter time than measured wins nothing. This does not
 its true value where nothing was measured, and a worse measurement costs it lots, not money.
 
 **Orders: each pays for the orders it displaces, to the auctioneer.** `python3 agents/verdraengung.py
-WORK OUT` solves round 6 with all orders and without each one (`round6/zahlungen.json`). With three
+agents/round3 agents/round6/orders.json WORK OUT` solves round 6 with all orders and without each one (`round6/zahlungen.json`). With three
 opus units a and b each pay 0.0014 USD per run for pushing c out; c stays late and pays nothing.
 
 - Overstating does not pay: c stating up to 0.08 instead of 0.02 never bears less than the 0.0285 it
@@ -303,3 +303,50 @@ opus units a and b each pay 0.0014 USD per run for pushing c out; c stays late a
   The user chose the auctioneer (2026-12-05).
 - Limits: the orders are assumed, not measured. Nobody is charged: a calculation on the awards. One
   order was probed, alone; orders acting together are not covered.
+
+## Trial 8: three different measured tasks (2026-12-05)
+
+Until here every order was a run of the same flow. Now three tasks, each run through the four
+assignments (`belegung.sh ASE N OUT TASK`): `gruss` (the fixture of trial 2, its 40 runs reused, ase
+38b949f), `lager` (five sources, two faults) and `mahnung` (three sources, three faults, two of them
+in the logic), 80 new runs on ase 1091d29 (`aufgaben/`, `results-aufgaben/`). The checks were tried by
+hand on right and wrong results and on one real run of every assignment before the series.
+
+| task | assignment | passed | cost per attempt (USD) | seconds | flow price (USD) |
+|---|---|---|---|---|---|
+| lager | haiku-haiku | 9/10 | 0.0116 | 101 | 0.0129 |
+| lager | haiku-opus | 10/10 | 0.0372 | 91 | 0.0372 |
+| lager | opus-haiku | 10/10 | 0.0921 | 61 | 0.0921 |
+| lager | opus-opus | 10/10 | 0.1134 | 54 | 0.1134 |
+| mahnung | haiku-haiku | 4/10 | 0.0177 | 148 | 0.0442 |
+| mahnung | haiku-opus | 5/10 | 0.0270 | 134 | 0.0540 |
+| mahnung | opus-haiku | 10/10 | 0.1421 | 80 | 0.1421 |
+| mahnung | opus-opus | 10/10 | 0.1624 | 72 | 0.1624 |
+
+On `mahnung` haiku repairs 9 of 20 times; even so its flow price stays below a third of opus',
+because a failed attempt is cheap. What it loses is time: 369 s until an accepted result against 80 s.
+
+One round over three orders, one per task (`round8/`, `auftraege.py` with a round per order). Set by
+one rule for all three, so that the orders differ only in what was measured: deadline halfway between
+all-haiku and all-opus seconds of the task, late cost 0.10 USD, minimum success rate 0.9.
+
+| opus units | a (mahnung) | b (lager) | c (gruss) | payments + late (USD) | worth of this unit |
+|---|---|---|---|---|---|
+| 0 | | | | infeasible | |
+| 1 | opus-haiku | late | late | 0.3624 | |
+| 2 | opus-haiku | late | opus-haiku | 0.3269 | 0.0355 |
+| 3 | opus-haiku | opus-haiku | opus-haiku | 0.3053 | 0.0215 |
+| 4 and more | as with 3 | | | 0.3053 | 0 |
+
+- The first unit goes to `mahnung`: without opus in the repair it cannot reach the success rate at
+  all. The second goes to `gruss`, not to `lager`, because opus' repair costs 0.0645 more than haiku's
+  there and 0.0784 on `lager`. Nobody stated a priority; it follows from the measured bids.
+- Meeting the deadline costs 0.0645 (gruss) and 0.0784 (lager) per run: below that late cost an order
+  stays late. The complementarity of trial 4 is gone: each order needs one opus unit, not two, so the
+  worth of a unit falls with every unit.
+- Payments for displaced orders, to the auctioneer, with two units (`round8/zahlungen.json`): a and c
+  each pay 0.0215 for b; b pays nothing and gains nothing by overstating (from 0.114 it is served,
+  pays 0.0355 and bears 0.1254 instead of 0.1114).
+- Limits: ten runs per assignment; deadline, late cost and minimum rate are still set, now by a rule
+  instead of per order; `gruss` was measured two days earlier on another ase commit. By the tariff of
+  `tarif-arten.json` the 80 runs cost about 6 USD.

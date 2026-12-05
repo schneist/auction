@@ -1,0 +1,16 @@
+{
+  "auction": "agents-trial-3",
+  "bidder": "haiku",
+  "items": {
+    "bericht": {
+      "price": 21779,
+      "max": 1
+    },
+    "reparatur": {
+      "price": 160224,
+      "max": 1
+    }
+  },
+  "rules": [],
+  "exclusive": []
+}
