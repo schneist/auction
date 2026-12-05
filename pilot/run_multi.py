@@ -93,13 +93,17 @@ def main() -> int:
             for policy in ("total", "incremental") for variant in a.variants.split(",") for seed in range(lo, hi + 1)]
     a.out.mkdir(parents=True, exist_ok=False)
     results = []
+
+    def write(name: str) -> None:
+        (a.out / name).write_text(json.dumps({"timeLimit": a.time_limit, "overhead": a.overhead,
+                                              "intervals": a.intervals, "runs": results}, indent=1))
     with ProcessPoolExecutor(a.parallel) as ex:
         for r in ex.map(one, jobs):
             results.append(r)
             if len(results) % 20 == 0:
                 print(f"{len(results)}/{len(jobs)}", flush=True)
-    (a.out / "results.json").write_text(json.dumps({"timeLimit": a.time_limit, "overhead": a.overhead,
-                                                    "intervals": a.intervals, "runs": results}, indent=1))
+                write("partial.json")       # kept if a solver run never returns
+    write("results.json")
     print(f"done: {len(results)} instances, {sum('error' in r for r in results)} errors")
     return 0
 
