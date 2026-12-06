@@ -16,6 +16,8 @@ other bids and is paid its bid. Other than there a bidder sets all its prices at
    the largest sum over W under which the buyer takes exactly W (for every X: the prices of W less those of X are at
    most h(X) - h(W), less a step), prices not below cost; then, at that sum, the smallest prices for the stages b
    does not win. The best W is b's best reply. The prices found are put into the solver and what it awards is taken.
+4. The profile in which every bidder plays its best reply to the others at cost, and whether any bidder gains by a
+   reply to that profile. If none does, it is an equilibrium up to the tolerance.
 3. Turns of best replies from the bids at cost, in every order of the bidders, until no bidder gains more than a
    tolerance by a reply (at most 25 turns). A profile at which no bidder gains is an equilibrium up to that tolerance.
 """
@@ -181,7 +183,7 @@ def main(argv: list[str]) -> int:
 
         # 3. turns of best replies, every order of the bidders
         rests = []
-        for order in itertools.permutations(names):
+        for order in (itertools.permutations(names) if TURNS else []):
             d = copy.deepcopy(base); rest = False; turns = 0
             for turn in range(1, TURNS + 1):
                 turns = turn; gained = 0
@@ -206,9 +208,19 @@ def main(argv: list[str]) -> int:
                           "largestGainByReply": gains,
                           "equilibrium": rest and all(g <= TOL for g in gains.values())})
             print(f"order {'-'.join(order)}: rest {rest} after {turns} turns, payments {rests[-1]['payments']:.4f}, equilibrium {rests[-1]['equilibrium']}", file=sys.stderr)
+        # 4. every bidder's best reply to the others at cost, all at once, and the replies to that profile
+        d = {b: (reply(b, base) or (0, base[b]))[1] for b in names}
+        tot, who = solve(d); gains = {}
+        for b in names:
+            r = reply(b, d); gains[b] = 0.0 if r is None else round(max(0.0, r[0] - margin(b, d, who)), 7)
+        candidate = {"payments": round(sum(d[w]["items"][i]["price"] for i, w in who.items()) / scale, 6),
+                     "paymentsAndWaiting": round(tot, 6), "sameAssignment": who == who_cost,
+                     "margins": {b: round(margin(b, d, who), 6) for b in names},
+                     "factors": {b: {i: round(d[b]["items"][i]["price"] / cost[b][i], 3) for i in sorted(cost[b])} for b in names},
+                     "largestGainByReply": gains, "equilibrium": all(g <= TOL for g in gains.values())}
     except ValueError as e:
         return ab._fail(str(e))
-    result = {"tolerance": TOL, "solves": solves,
+    result = {"tolerance": TOL, "solves": solves, "repliesToCost": candidate,
               "atCost": {"payments": round(paid_cost, 6), "paymentsAndWaiting": round(c_all, 6), "assignment": who_cost},
               "coalitions": {"+".join(s): (None if v is None else round(v, 6)) for s, v in coalition.items()},
               "saving": {b: (None if v is None else round(v, 6)) for b, v in saving.items()},
@@ -221,6 +233,7 @@ def main(argv: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "gleichgewicht.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     c = result["core"]
+    print(f"replies to cost: payments {candidate['payments']:.4f}, margins {candidate['margins']}, gains {candidate['largestGainByReply']}, equilibrium {candidate['equilibrium']}")
     print(f"at cost {paid_cost:.4f}; saving rule {result['savingRulePayments']}; savings in core {in_core}; "
           f"largest payments in core {c['largestPayments']}; rests " + ", ".join(f"{r['payments']:.4f}{'' if r['equilibrium'] else '*'}" for r in rests))
     return 0
