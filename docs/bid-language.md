@@ -145,7 +145,7 @@ A bid may limit what the bidder can deliver over several items together (optiona
 
 At most `max` units are awarded over these items in total. A bid without `capacity` keeps its hash.
 
-In an auction with workflows a capacity may state `places` (1 to 4):
+In an auction with workflows a capacity may state `places` (1 to 16):
 
 ```json
 "capacity": [ { "id": "plaetze", "items": ["reparatur", "bericht"], "max": 12, "places": 1 } ]

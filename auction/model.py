@@ -318,7 +318,7 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
 
 
 MAX_STAGES = 8
-MAX_PLACES = 4      # places of one capacity; the clearing orders the stages on each
+MAX_PLACES = 16     # places of one capacity; the clearing orders the stages on each
 
 
 def _workflows(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[Workflow, ...]:
