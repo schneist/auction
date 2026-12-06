@@ -82,7 +82,7 @@ def main(argv: list[str]) -> int:
                                 (b2, (1 - hc) * offer[b2][0] * (1 + cut), (1 - hs) * offer[b2][1] * (1 + cut))))
         return out
 
-    sets = {name: [[c * per_hour / 3600 for c in way] for counts in profiles for way in sorted(set(itertools.permutations(counts)))]
+    sets = {name: [[c * per_hour / 3600 for c in way] for counts in profiles for way in list(itertools.permutations(counts))]
             for name, profiles in spec["waiting"]["profileSets"].items()}
     rows = []
     for (time, ways), rates, factor, state, cut, util in itertools.product(sets.items(), spec["rates"], spec["providerPrice"], spec["largeModel"], spec["cut"], own["utilization"]):

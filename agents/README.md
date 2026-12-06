@@ -800,12 +800,12 @@ over the five profiles of trial 17, one opus at a time:
 
 | rate haiku, sonnet | whole orders only | gain from stage lots, cut adds 0 | adds 10 % | adds 25 % | lots opus gets |
 |---|---|---|---|---|---|
-| 1, 1 | 0.3787 | 0.0 % | 0.0 % | 0.0 % | 0 |
-| 0.5, 0.75 | 0.5816 | 7.9 % | 0.8 % | 0.0 % | 0 |
-| 0.25, 0.625 | 0.7330 | 11.3 % | 2.2 % | 0.0 % | 0 |
-| 0.1, 0.55 | 0.8403 | 12.9 % | 3.4 % | 0.1 % | 0.48 |
-| never, 0.5 | 0.8861 | 13.5 % | 3.8 % | 0.1 % | 0.84 |
-| never, never | 1.0727 | 15.6 % | 5.4 % | 0.1 % | 3 |
+| 1, 1 | 0.3635 | 0.0 % | 0.0 % | 0.0 % | 0 |
+| 0.5, 0.75 | 0.5703 | 8.3 % | 0.9 % | 0.0 % | 0 |
+| 0.25, 0.625 | 0.7136 | 11.5 % | 2.3 % | 0.0 % | 0 |
+| 0.1, 0.55 | 0.8171 | 13.1 % | 3.5 % | 0.1 % | 0.40 |
+| never, 0.5 | 0.8650 | 13.7 % | 4.0 % | 0.1 % | 0.87 |
+| never, never | 1.0792 | 16.3 % | 6.0 % | 0.1 % | 3 |
 
 - As long as every model gets the whole order accepted, a cut earns nothing: this is trial 20.
 - A cut earns when the hard part fails for the cheap models, because only that part is repeated and
@@ -816,14 +816,20 @@ over the five profiles of trial 17, one opus at a time:
 - The large model is hardly asked for. At a twenty-third of the price haiku with ten attempts is
   still cheaper than opus with one; opus gets less than one lot of the round until the cheap models
   never succeed. With independent attempts price alone keeps opus free.
-- Scarcity adds little: with only opus able to do the hard part the cut gains 15.6 % with one opus
-  at a time and 13.8 % with three (10 % added work: 5.4 % and 4.1 %).
+- Scarcity adds little: with only opus able to do the hard part the cut gains 16.3 % with one opus
+  at a time and 14.0 % with three (10 % added work: 6.0 % and 4.2 %).
 - Against it stands the one figure measured: in the stage flows of trials 2 to 15 writing the cache
   was 38 to 41 % of the cost of a repair by opus or sonnet. If that is what a cut adds, it is above
   every break-even here.
 - Limits: rates and the cost of a cut are assumed; attempts are independent, a model that fails a
   task always is the last row only; the shares of the hard part come from another harness (ase)
   than the costs (the CLI); three orders.
+- Corrected on 2026-12-06 (found by the review of Gemini, `GEMINI_REVIEW_O71_20261206.md` in
+  agentic-step-engine): `schnitt.py` counted the profile 30/30/30 once and the other four six times
+  each (the ways of giving the counts to the tasks, without repeats), so it weighed 1/25 where the
+  text says five profiles and trial 18 gives each 1/5. Every way now counts. Figures before: gain
+  from stage lots 7.9 to 15.6 % (cut adds 0), 0.8 to 5.4 % (10 %), with three opus 13.8 % and 4.1 %;
+  whole orders 0.3787 to 1.0727. The statements stand.
 
 ## Trial 23: orders that arrive over time (2026-12-06)
 
@@ -890,26 +896,26 @@ Provider's prices x 1, large model free, USD for the three orders:
 
 | rate haiku, sonnet | time dear: large, menu, harness | time cheap: large, menu, harness |
 |---|---|---|
-| 1, 1 | 0.9182, 0.3787, 0.3787 | 0.4250, 0.0263, 0.0263 |
-| 0.5, 0.75 | 0.9182, 0.5816, 0.5772 | 0.4250, 0.0526, 0.0515 |
-| 0.1, 0.55 | 0.9182, 0.8403, 0.8127 | 0.4250, 0.2631, 0.2357 |
-| never, never | 0.9182, 0.9182, 0.8823 | 0.4250, 0.4250, 0.3778 |
+| 1, 1 | 0.8943, 0.3635, 0.3635 | 0.4250, 0.0263, 0.0263 |
+| 0.5, 0.75 | 0.8943, 0.5703, 0.5654 | 0.4250, 0.0526, 0.0515 |
+| 0.1, 0.55 | 0.8943, 0.8171, 0.7893 | 0.4250, 0.2631, 0.2357 |
+| never, never | 0.8943, 0.8943, 0.8587 | 0.4250, 0.4250, 0.3778 |
 
 - Most of the money lies in not giving everything to the large model, and that needs no harness:
   where the small models do the orders, the menu costs 41 % of the large model when time is dear and
   6 % when it is cheap. The gap closes as the small models fail and is gone when they never succeed.
 - The harness is worth what trial 22 says, on top of the menu: nothing while the small models
-  succeed, 3.3 to 3.9 % (time dear) and 10.4 to 11.1 % (time cheap) where they mostly or always fail
+  succeed, 3.4 to 4.0 % (time dear) and 10.4 to 11.1 % (time cheap) where they mostly or always fail
   at the hard part; with a cut that adds 25 % of work 1.5 to 2.0 % at most.
-- A large model that is rationed to one order at a time costs the buyer who has nothing else 16.8 %
-  more (1.0727 instead of 0.9182, time dear); if it is gone he cannot work at all. The buyer with
-  the menu notices neither as long as a small model succeeds now and then (0.8403 becomes 0.8574
+- A large model that is rationed to one order at a time costs the buyer who has nothing else 20.7 %
+  more (1.0792 instead of 0.8943, time dear); if it is gone he cannot work at all. The buyer with
+  the menu notices neither as long as a small model succeeds now and then (0.8171 becomes 0.8313
   without opus at a rate of 0.1). Where only the large model can do the hard part, nothing replaces
   it: neither menu nor harness nor own model.
 - The own model costs what haiku costs at the provider's prices times 3.9 if its machine is always
   busy, times 15.6 at a quarter of the time and times 78 at a twentieth. It is three times as slow,
-  so with dear time it is not chosen even then (prices x 10, always busy: 0.5375 with it against
-  0.5499 without). With cheap time and a busy machine it caps the bill: 0.0952 USD whatever the
+  so with dear time it is not chosen even then (prices x 10, always busy: 0.5218 with it against
+  0.5321 without). With cheap time and a busy machine it caps the bill: 0.0952 USD whatever the
   provider asks, against 0.0955 for the menu at prices x 5 and 0.1820 at x 10.
 - So the choice is worth, at prices x 10 and time cheap: 4.1411 (large model only), 0.1820 (menu),
   0.0952 (own model, busy machine). The own model is an insurance against the price, at the premium
@@ -920,6 +926,11 @@ Provider's prices x 1, large model free, USD for the three orders:
   context per turn is that of the provider's CLI; staff, power beyond the rental price and the cost
   of building a harness are not counted; one hardware price from one source; rates and cut as in
   trial 22.
+- Corrected on 2026-12-06 with trial 22 (the same weighting of the profiles in `wahl.py`): only the
+  figures for dear time change. Before: large 0.9182, menu 0.3787 to 0.9182, harness 0.3787 to
+  0.8823; harness over menu 3.3 to 3.9 %; rationed large model 16.8 % (1.0727); 0.8403 and 0.8574;
+  0.5375 and 0.5499. The review also questions that the whole duration, prefill included, is divided
+  by the batch: that is formula 5 of the source, kept here, and makes the own model cheap.
 
 ## Other agents on the same tasks: `fremd.sh` (2026-12-06)
 
@@ -949,3 +960,11 @@ a random queue (against the mean over all permutations), and that paying the del
 later orders makes the true report of the waiting cost a best reply (47 280 misreports). No
 deviation. Counter-checks, each red: payment with t[j] for t[i] (4387 misreports pay), factor a
 third for a half (300 of 300), order by w instead of w/t (202 of 300). No model calls, no trial.
+
+## Trial 25, in work: is there an equilibrium of pay-as-bid? (`gleichgewicht.py`, 2026-12-06)
+
+Not finished, no result recorded yet. `gleichgewicht.py RUNDE OUT` takes the rounds of trial 16 and
+lets a bidder change all its prices at once (trial 16 changed one price at a time). First runs: with
+1 and 10 waiting machines the turns of best replies rest after 2 turns in every order of the bidders;
+with 30 waiting machines no rest was found in 150 turns. The write-up follows when the run on the
+round with scarce opus is through.
