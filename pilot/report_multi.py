@@ -3,7 +3,7 @@
   python3 pilot/report_multi.py RESULTS.json [RESULTS.json ...]
 
 Prints, as Markdown: per configuration (variant, backend, start) and size the count of instances
-solved to proven optimality, the MIP gap, spend relative to the split award and to the true cost of
+solved to proven optimality (or within a set relative gap, status gap-limit), the MIP gap, spend relative to the split award and to the true cost of
 the split allocation, and for variant B a per-instance comparison of the solver configurations.
 
 The split award (multi.split_award) quotes each item with A/n of the overhead, so it is cheaper than
@@ -47,7 +47,7 @@ def main(paths: list[str]) -> int:
         r["config"] = f"{r['backend']}:{r['start']}:{r.get('formulation', 'basic')}"
 
     print(f"{len(runs)} runs, {len(errors)} errors\n")
-    print("| variant | solver | bids | suppliers × items | optimal | MIP gap, median | spend / split | spend / split true | split / split true | spend / winners' true cost |")
+    print("| variant | solver | bids | suppliers × items | optimal (or within the set gap) | MIP gap, median | spend / split | spend / split true | split / split true | spend / winners' true cost |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     g = defaultdict(list)
     for r in runs:
@@ -62,13 +62,15 @@ def main(paths: list[str]) -> int:
 
                 def col(f, cells=cells):
                     return " / ".join(pct(st.median(f(r) for r in rs if "spend" in r)) for rs in cells)
-                opt = " / ".join(str(sum(r["status"] == "optimal" for r in rs))
+                opt = " / ".join(str(sum(r["status"] in ("optimal", "gap-limit") for r in rs))
                                  + (f" ({sum('spend' not in r for r in rs)} none)" if any("spend" not in r for r in rs) else "")
                                  for rs in cells)
                 gap = " / ".join(f"{100 * st.median(min(r['gap'], 9.99) for r in rs):.0f}" for rs in cells)
                 print(f"| {v} | {c} | {p} | 10×10 / 10×30 / 10×50 / 30×10 / 30×30 / 30×50 | {opt} of {len(cells[0])} | {gap} % "
                       f"| {col(lambda r: r['spend'] / r['split'])} % | {col(lambda r: r['spend'] / r['splitTrue'])} % "
                       f"| {col(lambda r: r['split'] / r['splitTrue'])} % | {col(lambda r: r['spend'] / r['trueCost'])} % |")
+
+    trace_tables(runs)
 
     inst = defaultdict(dict)
     for r in runs:
@@ -101,6 +103,51 @@ def main(paths: list[str]) -> int:
             print(f"| {p} | {s}×{i} | {cells} | {pct(st.median(r['gap']))} / {pct(max(r['gap']))} % |")
     print(f"\nbest (ties count for each): {dict(best_count)}")
     return 0
+
+
+def trace_tables(runs: list[dict]) -> None:
+    """With --trace: per variant, bids and size, the median gap after t seconds (incumbent vs own
+    bound; 100 % without an incumbent) and the incumbent relative to the best final spend of all
+    configurations on that instance (thesis Table 6.5 style)."""
+    traced = [r for r in runs if r.get("trace")]
+    if not traced:
+        return
+    best = defaultdict(lambda: float("inf"))
+    for r in runs:
+        if "spend" in r:
+            k = (r["variant"], r["seed"], r["suppliers"], r["items"], r["policy"])
+            best[k] = min(best[k], r["spend"])
+    marks = sorted({t["seconds"] for r in traced for t in r["trace"]})
+    configs = sorted({r["config"] for r in traced})
+    print("\nOver time (trace): median gap to the run's own bound, and median incumbent / best final spend "
+          "of all configurations (no incumbent: gap 100 %, incumbent '-'), at " + " / ".join(f"{m:g}" for m in marks) + " s:\n")
+    print("| variant | bids | suppliers × items | configuration | gap % | incumbent / best % |")
+    print("|---|---|---|---|---|---|")
+    g = defaultdict(list)
+    for r in traced:
+        g[(r["variant"], r["policy"], r["suppliers"], r["items"], r["config"])].append(r)
+    for v in ("A", "B"):
+        for p in ("total", "incremental"):
+            for s, i in SIZES:
+                for c in configs:
+                    rs = g.get((v, p, s, i, c))
+                    if not rs:
+                        continue
+                    gaps, qual = [], []
+                    for m in marks:
+                        gm, qm = [], []
+                        for r in rs:
+                            t = next((t for t in r["trace"] if t["seconds"] == m), None)
+                            pr = t and t["primal"]
+                            if not pr:
+                                gm.append(1.0)
+                                continue
+                            du = t["dual"] if t["dual"] is not None else 0.0
+                            gm.append(max(0.0, (pr - du) / abs(pr)))
+                            qm.append(pr / best[(v, r["seed"], s, i, p)])
+                        gaps.append(f"{100 * st.median(gm):.1f}")
+                        qual.append(f"{100 * st.median(qm):.0f}" if len(qm) * 2 > len(rs) else "-")
+                    print(f"| {v} | {p} | {s}×{i} | {c} | {' / '.join(gaps)} | {' / '.join(qual)} |")
 
 
 if __name__ == "__main__":
