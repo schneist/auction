@@ -223,6 +223,47 @@ against trying every assignment with prices from `less.best_price`; orders worth
 time value give the payments of the procurement auction with that demand. `solve` and
 `check-award` are untouched, so a procurement auction runs as before.
 
-Payments are the bids of the suppliers. What a buyer pays, and whether the exchange keeps or adds
-money, is a rule of its own on top of a clearing and not built yet.
+## Settling an exchange (`auction/settle.py`, state 2026-12-06)
+
+The clearing pays the suppliers their bids. `settle AUCTION ROUND ORDERSROUND AWARD OUT` adds what
+each buyer pays, `check-settlement` checks such a file against the clearing. Rule `pivot`: a buyer
+pays what its presence costs everybody else.
+
+    payment_b = W_-b − (W − u_b)
+
+W is the surplus of the clearing, u_b the buyer's part of it (worth − waiting of its accepted
+orders), W_-b the surplus of a clearing of its own without the buyer's orders. That is the payment
+of Vickrey, Clarke and Groves on the side of the buyers.
+
+| field | |
+|---|---|
+| `buyers[]` | `buyer`, `hash`, `worth` (u_b), `surplusWithout` (W_-b), `payment` |
+| `suppliers` | the payments to the suppliers of the clearing |
+| `buyersPay`, `balance` | the sum of the payments of the buyers, and that sum − `suppliers`: what is left to the exchange |
+| `payAsBidBalance` | for comparison: what would be left if every buyer paid all its orders are worth to it |
+
+What holds, and how it was checked (`tests/test_settle.py`):
+
+- The example by hand: kunde-a pays 6.60 USD, kunde-b 4.45 USD, the suppliers get 8.75 USD, 2.30 USD
+  are left to the exchange.
+- No other statement gains: in 12 random rounds with two or three buyers, 285 other statements of
+  worth, cost of waiting, deadline or with an order left out; none leaves the buyer better off than
+  its own, measured with its own worth. The search covers these fields, not `minSuccess` and
+  `untilAccepted`, and not the suppliers, who are paid their bid and gain by asking for more.
+- A buyer pays at most what its orders are worth to it; one with nothing done pays nothing.
+- With prices that add up the exchange is never short: what a buyer's presence costs the others is
+  at least what its own stages cost.
+- With a discount it can be short, and a payment can be below nothing: a buyer whose stages bring a
+  supplier over a threshold makes the stages of the others cheaper. One supplier at 100 a report
+  and 60 off each from two on, two buyers with one report each: the reports cost 80, each buyer
+  pays −20, the exchange is short 120. In 200 random rounds of the test's generator (seed 2026, 196
+  with an award) a discount applied in 95 and the balance was negative in 45 of those, in none of
+  the 101 others; no payment was below nothing there; the discounts drawn are 1 to 4 a unit.
+
+So with economies of scale this rule does not pay for itself. That is the open point of the
+exchange, not a defect of the programme. For one seller and one buyer it is known that no rule
+gives the best outcome, true statements, voluntary taking part and a balance of at least nothing
+all at once (Myerson and Satterthwaite 1983; cited from memory, not read for this). Which of them
+gives way here is not decided. `check-settlement` checks that the payments follow from the stated surpluses and
+that the sums add up; the surpluses W_-b themselves are the solver's claim.
 

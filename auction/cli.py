@@ -26,6 +26,8 @@
   close-orders   AUCTION ORDERS OUT     collect confirmed orders from ORDERS/<buyer>/ into OUT
   clear          AUCTION ROUND ORDERSROUND OUT    clear the exchange: which orders are done, which supplier does which stage
   check-clearing AUCTION ROUND ORDERSROUND AWARD  the clearing is feasible and adds up (independent of the solver)
+  settle         AUCTION ROUND ORDERSROUND AWARD OUT  what each buyer pays for a clearing (its cost to the others) and what is left to the exchange
+  check-settlement AUCTION ROUND ORDERSROUND AWARD SETTLEMENT  the settlement follows from the clearing and adds up
 
 Exit codes: 0 valid, 1 invalid input (issues on stdout), 2 wrong usage.
 """
@@ -178,7 +180,25 @@ def _exchange_command(cmd: str, args: list[str], out) -> int:
     issues = exchange.check_clearing(auction, bids, orders, rh, oh, award, args[3])
     if issues:
         return _fail(issues, out)
-    print(f"ok clearing, surplus {money(award['surplus'], auction)}", file=out)
+    if cmd == "check-clearing":
+        print(f"ok clearing, surplus {money(award['surplus'], auction)}", file=out)
+        return 0
+    from . import settle
+    if cmd == "settle":
+        result = settle.settle(auction, bids, orders, award)
+    else:
+        result, issues = _read(args[4])
+        if issues:
+            return _fail(issues, out)
+    issues = settle.check_settlement(auction, orders, award, result, args[4])
+    if issues:
+        return _fail(issues, out)
+    if cmd == "settle":
+        failed = _write(args[4], _json(result), out)
+        if failed is not None:
+            return failed
+    print(f"ok settlement, buyers pay {money(result['buyersPay'], auction)}, suppliers get {money(result['suppliers'], auction)}, "
+          f"left to the exchange {money(result['balance'], auction)}" + (f" -> {args[4]}" if cmd == "settle" else ""), file=out)
     return 0
 
 
@@ -229,7 +249,7 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
     cmd, args = (argv[0], argv[1:]) if argv else ("", [])
     if (cmd, len(args)) in (("validate-order", 2), ("explain-order", 2), ("explain-order", 3), ("confirm-order", 3), ("check-confirm-order", 3)):
         return _order_command(cmd, args, out)
-    if (cmd, len(args)) in (("close-orders", 3), ("clear", 4), ("check-clearing", 4)):
+    if (cmd, len(args)) in (("close-orders", 3), ("clear", 4), ("check-clearing", 4), ("settle", 5), ("check-settlement", 5)):
         return _exchange_command(cmd, args, out)
     if cmd == "validate" and len(args) in (1, 2):
         auction, bid, digest, issues = _load(args[0], args[1] if len(args) == 2 else None)

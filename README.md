@@ -45,6 +45,8 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `close-orders AUCTION ORDERS OUT` | collects confirmed orders into a file | same |
 | `clear AUCTION ROUND ORDERSROUND OUT` | clears the exchange: which orders are done, which supplier does which stage; checked before it is written | same |
 | `check-clearing AUCTION ROUND ORDERSROUND AWARD` | checks a clearing without the solver | same |
+| `settle AUCTION ROUND ORDERSROUND AWARD OUT` | what each buyer pays for a clearing (what its presence costs the others) and what is left to the exchange | same |
+| `check-settlement AUCTION ROUND ORDERSROUND AWARD SETTLEMENT` | checks a settlement against the clearing | same |
 
 Language reference: [docs/bid-language.md](docs/bid-language.md). Tests: `python3 -m unittest discover -s tests`.
 

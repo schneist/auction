@@ -99,7 +99,8 @@ go together, the conditions come with the orders.
 
 State 2026-12-06: orders are checked, explained, confirmed, closed and cleared against the bids
 (`docs/winner-determination.md`, "Clearing an exchange"). The clearing pays the suppliers their
-bids; what a buyer pays is not decided yet.
+bids; a buyer pays what its presence costs the others (`docs/winner-determination.md`, "Settling an
+exchange"), which with discounts need not cover what the suppliers get.
 
 ## Bid (`bid.json`)
 
