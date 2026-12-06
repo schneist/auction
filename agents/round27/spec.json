@@ -1,0 +1,13 @@
+{
+  "note": "Trial 27: the duration of an order is not known when the place is given. An order has an expected duration (drawn as in trial 26 from opus' whole orders of trial 20) and a realised one: the expected times a factor with mean 1 and the given coefficient of variation (lognormal, assumed). Served by falling waiting cost per expected second.",
+  "seconds": "round20/eigen.json",
+  "scarce": "opus",
+  "waiting": {"usdPerHour": 0.47,
+              "counts": {"wide": [1, 2, 10, 15, 20, 30, 30, 60, 100, 200], "narrow": [10, 15, 20, 30, 30]}},
+  "ordersAtOnce": [3, 6, 12],
+  "variation": [0, 0.25, 0.5, 1, 2],
+  "draws": 1000,
+  "realisations": 40,
+  "incentiveCases": 300,
+  "seed": 27
+}

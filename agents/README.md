@@ -1048,3 +1048,54 @@ wide (those of trial 23, 1 to 200) and narrow (10 to 30).
 - Limits: waiting cost only, no payments and no choice among models; all orders present together;
   that an order picks the class of its ratio is assumed, the prices that make it do so are not
   calculated; the counts of waiting machines are assumed; one scarce place; no stages.
+
+## Trial 27: the duration of an order is not known (2026-12-06)
+
+A calculation, no runs (`dauer.py`, `round27/`), in the model of trial 26. New: nobody knows how long
+an order holds the scarce place. Known is its expected duration (opus' whole orders of trial 20, as
+in trial 26); the realised duration is the expected times a factor with mean 1 (lognormal, the
+coefficient of variation 0 to 2 is assumed). Served by falling waiting cost per expected second.
+
+Part 1, what not knowing costs. "Clairvoyant" serves by the realised durations, a bound nobody can
+reach. Shares of the expected cost of waiting when serving by the expected duration:
+
+| counts of waiting machines, orders | queue costs more | clairvoyant costs less, variation 0.25 / 0.5 / 1 / 2 | serving by the expectation covers of the way from the queue to clairvoyant |
+|---|---|---|---|
+| wide, 3 | 47.5 % | 0.6 / 2.4 / 6.4 / 12.4 % | 96.8 / 91.5 / 83.2 / 75.2 % |
+| wide, 6 | 81.8 % | 1.3 / 4.4 / 11.7 / 22.1 % | 97.7 / 93.2 / 84.9 / 76.3 % |
+| wide, 12 | 111.8 % | 1.8 / 6.0 / 16.3 / 30.8 % | 98.2 / 94.2 / 86.1 / 77.0 % |
+| narrow, 3 | 15.0 % | 1.8 / 5.8 / 13.9 / 23.0 % | 84.0 / 67.3 / 49.7 / 39.3 % |
+| narrow, 6 | 22.4 % | 2.9 / 9.1 / 21.1 / 36.0 % | 86.6 / 69.2 / 50.5 / 38.4 % |
+| narrow, 12 | 27.0 % | 3.6 / 11.3 / 26.4 / 43.8 % | 87.6 / 69.8 / 50.2 / 38.2 % |
+
+- Where the time values differ widely, the report of the time value carries most of what there is
+  to gain even when the duration varies as much as its mean (83.2 to 86.1 %).
+- Where the time values are close, the unknown duration is the larger part from a variation of 1
+  on (about half, 49.7 to 50.5 %). There the gain lies in learning the duration (interrupting an
+  order that runs long), not in the report of the time value. Interrupting is not calculated.
+- The loss of the queue does not depend on the variation: an order that does not look at the
+  durations costs in expectation what it costs with the expected durations.
+
+Part 2, incentives when an order reports its time value and its expected duration (300 small
+cases, exact in fractions, the order counts its expected waiting plus its expected payment):
+
+| the order pays for | misreports that gain | cases with a gain | largest gain |
+|---|---|---|---|
+| its realised duration times the time value of the orders after it | 0 of 43 050 | 0 of 300 | |
+| its reported duration times the same sum | 11 158 of 43 050 | 296 of 300 | 71.4 % of the own cost |
+
+- Charged on the reported duration, an order reports itself short, moves ahead and pays less.
+  Charged on what it really held, the truthful report of both is best in expectation: the payment
+  rule of trial 14 carries over to unknown durations if it is settled after the run.
+- That needs no model of the provider for the duration of a single order beyond the report; whether
+  an order can report its expected duration at all (it would have to know its task) is open.
+- Checked another way: without variation clairvoyant gains nothing; the formula of the queue
+  against all permutations; the loss of the queue (47.5, 81.8, 111.8, 15.0, 22.4, 27.0 %) against
+  trial 26 on other draws (46.7, 81.3, 111.1, 15.4, 22.0, 27.1 %); a case by hand (in the docstring).
+  Counter-checks: payment on the reported duration in place of the realised one (11 158 gains, the
+  hand case fails), a factor that varies where none should, the formula of the queue with a third:
+  each ends with "checks FAILED".
+- Limits: orders are risk neutral, yet the payment now varies with the run; no interrupting; the
+  shape of the variation is assumed and the same for all orders; all orders present at once; the
+  measured runs of trial 20 vary far less than this (25.6 to 40.9 s around 33.1 s for one task),
+  the wide variation stands for tasks from outside, which are not measured yet.
