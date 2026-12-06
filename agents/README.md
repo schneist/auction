@@ -668,3 +668,38 @@ prices and finds the smallest sum of payments and waiting. Five profiles of wait
 - Limits: three orders and one scarce bidder; the counts of waiting machines are assumed; an order in
   the queue decides for itself and at once, it does not wait for a better turn; bidders ask cost
   times a factor and do not bid for themselves (trial 16); mean values, no spread.
+
+## Trial 18: the scarce bidder over time (2026-12-06)
+
+A calculation on the orders and profiles of trial 17, no runs (`zeitplan.py`, `round18/`). A flow has
+a run time: its second stage is needed only when the first is done, and a scarce bidder that is busy
+is free again later. So opus is no longer a number of stages per round but a number of stages it
+runs at once (1, 2, 3), any number one after the other; a stage given to it may wait for it. Four
+ways to fill the round: the auction with a timetable (bidder per stage and the order of opus'
+stages, smallest sum of payments and waiting); list price with the whole flow booked on arrival;
+list price with every stage bought when the stage before is done; and the count model of trials 4 to
+17 (opus fills that many stages, nobody waits). 45 cases, means over the five profiles:
+
+| prices x | opus at once | whole flow booked: over the auction, mean (largest) | bought by stage | count model | stages opus runs |
+|---|---|---|---|---|---|
+| 1 | 1 | 9.4 % (17.7 %) | 6.8 % (13.6 %) | 5.0 % (8.0 %) | 2.4 |
+| 1 | 2 | 3.2 % (5.3 %) | 1.1 % (4.6 %) | 3.2 % (5.0 %) | 3.7 |
+| 1 | 3 | 0.7 % (1.3 %) | 0.0 % | 1.4 % (2.9 %) | 4.3 |
+| 2 | 1 | 5.4 % (9.3 %) | 0.9 % (2.4 %) | 3.1 % (6.4 %) | 2.1 |
+| 2 | 2 | 0.4 % (1.0 %) | 0.0 % | 1.3 % (2.3 %) | 2.7 |
+| 5 | 1 | 0.8 % (3.5 %) | 0.1 % (0.4 %) | 0.8 % (3.2 %) | 1.2 |
+
+- Time is capacity. One opus that runs one stage at a time fills 2.4 stages of the round on average,
+  because the stages do not all fall into the same seconds. The count model, which gave it one
+  stage, puts the round up to 8 % too dear.
+- Buying late beats booking early. Bought stage by stage the list price loses less against the
+  auction than with the whole flow booked on arrival, in 26 of 45 cases (worse in 1): an order that
+  books both stages blocks opus for a report it needs a minute later, while another order waits now.
+- What remains for the auction is the order in which the scarce bidder takes its stages: up to
+  13.6 % with one opus at prices x 1, nothing once opus runs as many stages at once as there are
+  orders. Dearer prices shrink it as in trial 17.
+- Check: with three stages at once nobody waits, and 30/30/30 at prices x 1 gives 0.9044 USD, the sum
+  of trial 17 with 6 units.
+- Limits: seconds are means until accepted, so a stage is done exactly when expected; with the spread
+  of real runs buying late should gain more, which is not calculated. All orders start together; no
+  order arrives later or may be put off for a discount. Three orders, one scarce bidder, cost bids.
