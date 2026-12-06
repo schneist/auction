@@ -1,0 +1,680 @@
+{
+ "cells": [
+  {
+   "bidder": "sonnet",
+   "orders": 2,
+   "sessions": 5,
+   "accepted": 10,
+   "of": 10,
+   "costOverBase": {
+    "mean": 0.753,
+    "min": 0.645,
+    "max": 0.863
+   },
+   "secondsOverBase": {
+    "mean": 0.613,
+    "min": 0.498,
+    "max": 0.671
+   },
+   "costPerOrder": 0.0413,
+   "secondsPerOrder": 11.8,
+   "inputSideOverBase": 0.746,
+   "outputOverBase": 0.833,
+   "rows": [
+    {
+     "session": "s1",
+     "orders": [
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.0994,
+     "baseCost": 0.1152,
+     "costOverBase": 0.863,
+     "seconds": 26.5,
+     "baseSeconds": 40.7,
+     "secondsOverBase": 0.652,
+     "turns": 18,
+     "cli": 0.1157,
+     "tokens": {
+      "input": 28,
+      "cacheWrite": 10864,
+      "cacheRead": 367487,
+      "output": 3540
+     },
+     "inputSideOverBase": 0.948,
+     "outputOverBase": 0.919
+    },
+    {
+     "session": "s2",
+     "orders": [
+      "lager",
+      "gruss"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.0783,
+     "baseCost": 0.1088,
+     "costOverBase": 0.72,
+     "seconds": 25.0,
+     "baseSeconds": 37.3,
+     "secondsOverBase": 0.671,
+     "turns": 16,
+     "cli": 0.0936,
+     "tokens": {
+      "input": 18,
+      "cacheWrite": 10186,
+      "cacheRead": 227487,
+      "output": 3006
+     },
+     "inputSideOverBase": 0.625,
+     "outputOverBase": 0.855
+    },
+    {
+     "session": "s3",
+     "orders": [
+      "gruss",
+      "mahnung"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.0743,
+     "baseCost": 0.1004,
+     "costOverBase": 0.74,
+     "seconds": 17.9,
+     "baseSeconds": 36.0,
+     "secondsOverBase": 0.498,
+     "turns": 13,
+     "cli": 0.0889,
+     "tokens": {
+      "input": 18,
+      "cacheWrite": 9776,
+      "cacheRead": 228864,
+      "output": 2690
+     },
+     "inputSideOverBase": 0.714,
+     "outputOverBase": 0.83
+    },
+    {
+     "session": "s4",
+     "orders": [
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.0743,
+     "baseCost": 0.1152,
+     "costOverBase": 0.645,
+     "seconds": 23.4,
+     "baseSeconds": 40.7,
+     "secondsOverBase": 0.574,
+     "turns": 12,
+     "cli": 0.0889,
+     "tokens": {
+      "input": 18,
+      "cacheWrite": 9720,
+      "cacheRead": 229473,
+      "output": 2704
+     },
+     "inputSideOverBase": 0.6,
+     "outputOverBase": 0.702
+    },
+    {
+     "session": "s5",
+     "orders": [
+      "lager",
+      "gruss"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.0867,
+     "baseCost": 0.1088,
+     "costOverBase": 0.797,
+     "seconds": 24.9,
+     "baseSeconds": 37.3,
+     "secondsOverBase": 0.668,
+     "turns": 16,
+     "cli": 0.102,
+     "tokens": {
+      "input": 24,
+      "cacheWrite": 10196,
+      "cacheRead": 309341,
+      "output": 3025
+     },
+     "inputSideOverBase": 0.841,
+     "outputOverBase": 0.861
+    }
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "orders": 4,
+   "sessions": 5,
+   "accepted": 20,
+   "of": 20,
+   "costOverBase": {
+    "mean": 0.655,
+    "min": 0.615,
+    "max": 0.693
+   },
+   "secondsOverBase": {
+    "mean": 0.568,
+    "min": 0.499,
+    "max": 0.64
+   },
+   "costPerOrder": 0.0356,
+   "secondsPerOrder": 10.9,
+   "inputSideOverBase": 0.692,
+   "outputOverBase": 0.724,
+   "rows": [
+    {
+     "session": "s1",
+     "orders": [
+      "mahnung",
+      "lager",
+      "gruss",
+      "mahnung"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.1325,
+     "baseCost": 0.2156,
+     "costOverBase": 0.615,
+     "seconds": 41.4,
+     "baseSeconds": 76.7,
+     "secondsOverBase": 0.54,
+     "turns": 23,
+     "cli": 0.1561,
+     "tokens": {
+      "input": 32,
+      "cacheWrite": 15761,
+      "cacheRead": 447920,
+      "output": 4824
+     },
+     "inputSideOverBase": 0.632,
+     "outputOverBase": 0.68
+    },
+    {
+     "session": "s2",
+     "orders": [
+      "lager",
+      "gruss",
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.141,
+     "baseCost": 0.224,
+     "costOverBase": 0.629,
+     "seconds": 38.9,
+     "baseSeconds": 78.0,
+     "secondsOverBase": 0.499,
+     "turns": 27,
+     "cli": 0.166,
+     "tokens": {
+      "input": 34,
+      "cacheWrite": 16664,
+      "cacheRead": 480920,
+      "output": 5118
+     },
+     "inputSideOverBase": 0.639,
+     "outputOverBase": 0.695
+    },
+    {
+     "session": "s3",
+     "orders": [
+      "gruss",
+      "mahnung",
+      "lager",
+      "gruss"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.1354,
+     "baseCost": 0.2092,
+     "costOverBase": 0.647,
+     "seconds": 39.9,
+     "baseSeconds": 73.3,
+     "secondsOverBase": 0.545,
+     "turns": 24,
+     "cli": 0.1603,
+     "tokens": {
+      "input": 32,
+      "cacheWrite": 16576,
+      "cacheRead": 453026,
+      "output": 4863
+     },
+     "inputSideOverBase": 0.657,
+     "outputOverBase": 0.72
+    },
+    {
+     "session": "s4",
+     "orders": [
+      "mahnung",
+      "lager",
+      "gruss",
+      "mahnung"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.1486,
+     "baseCost": 0.2156,
+     "costOverBase": 0.689,
+     "seconds": 47.1,
+     "baseSeconds": 76.7,
+     "secondsOverBase": 0.614,
+     "turns": 28,
+     "cli": 0.1728,
+     "tokens": {
+      "input": 38,
+      "cacheWrite": 16084,
+      "cacheRead": 537920,
+      "output": 5457
+     },
+     "inputSideOverBase": 0.755,
+     "outputOverBase": 0.77
+    },
+    {
+     "session": "s5",
+     "orders": [
+      "lager",
+      "gruss",
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.1552,
+     "baseCost": 0.224,
+     "costOverBase": 0.693,
+     "seconds": 49.9,
+     "baseSeconds": 78.0,
+     "secondsOverBase": 0.64,
+     "turns": 29,
+     "cli": 0.1796,
+     "tokens": {
+      "input": 42,
+      "cacheWrite": 16279,
+      "cacheRead": 587480,
+      "output": 5570
+     },
+     "inputSideOverBase": 0.775,
+     "outputOverBase": 0.756
+    }
+   ]
+  },
+  {
+   "bidder": "opus",
+   "orders": 2,
+   "sessions": 5,
+   "accepted": 8,
+   "of": 10,
+   "costOverBase": {
+    "mean": 0.712,
+    "min": 0.495,
+    "max": 0.859
+   },
+   "secondsOverBase": {
+    "mean": 0.632,
+    "min": 0.449,
+    "max": 0.809
+   },
+   "costPerOrder": 0.0993,
+   "secondsPerOrder": 19.8,
+   "inputSideOverBase": 0.656,
+   "outputOverBase": 0.782,
+   "rows": [
+    {
+     "session": "s1",
+     "orders": [
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.247,
+     "baseCost": 0.2874,
+     "costOverBase": 0.859,
+     "seconds": 53.4,
+     "baseSeconds": 66.0,
+     "secondsOverBase": 0.809,
+     "turns": 23,
+     "cli": 0.2885,
+     "tokens": {
+      "input": 26,
+      "cacheWrite": 13834,
+      "cacheRead": 352998,
+      "output": 5355
+     },
+     "inputSideOverBase": 0.857,
+     "outputOverBase": 0.912
+    },
+    {
+     "session": "s2",
+     "orders": [
+      "lager",
+      "gruss"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.2001,
+     "baseCost": 0.2731,
+     "costOverBase": 0.733,
+     "seconds": 40.2,
+     "baseSeconds": 59.4,
+     "secondsOverBase": 0.676,
+     "turns": 19,
+     "cli": 0.2363,
+     "tokens": {
+      "input": 18,
+      "cacheWrite": 12055,
+      "cacheRead": 232931,
+      "output": 4659
+     },
+     "inputSideOverBase": 0.581,
+     "outputOverBase": 0.872
+    },
+    {
+     "session": "s3",
+     "orders": [
+      "gruss",
+      "mahnung"
+     ],
+     "accepted": 0,
+     "ended": "success",
+     "cost": 0.1312,
+     "baseCost": 0.2653,
+     "costOverBase": 0.495,
+     "seconds": 26.8,
+     "baseSeconds": 59.6,
+     "secondsOverBase": 0.449,
+     "turns": 10,
+     "cli": 0.1551,
+     "tokens": {
+      "input": 16,
+      "cacheWrite": 7954,
+      "cacheRead": 196406,
+      "output": 2606
+     },
+     "inputSideOverBase": 0.489,
+     "outputOverBase": 0.508
+    },
+    {
+     "session": "s4",
+     "orders": [
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.2349,
+     "baseCost": 0.2874,
+     "costOverBase": 0.817,
+     "seconds": 47.3,
+     "baseSeconds": 66.0,
+     "secondsOverBase": 0.716,
+     "turns": 25,
+     "cli": 0.2741,
+     "tokens": {
+      "input": 22,
+      "cacheWrite": 13089,
+      "cacheRead": 292431,
+      "output": 5543
+     },
+     "inputSideOverBase": 0.714,
+     "outputOverBase": 0.944
+    },
+    {
+     "session": "s5",
+     "orders": [
+      "lager",
+      "gruss"
+     ],
+     "accepted": 2,
+     "ended": "success",
+     "cost": 0.1798,
+     "baseCost": 0.2731,
+     "costOverBase": 0.658,
+     "seconds": 30.3,
+     "baseSeconds": 59.4,
+     "secondsOverBase": 0.511,
+     "turns": 13,
+     "cli": 0.2132,
+     "tokens": {
+      "input": 20,
+      "cacheWrite": 11136,
+      "cacheRead": 259165,
+      "output": 3609
+     },
+     "inputSideOverBase": 0.641,
+     "outputOverBase": 0.675
+    }
+   ]
+  },
+  {
+   "bidder": "opus",
+   "orders": 4,
+   "sessions": 5,
+   "accepted": 20,
+   "of": 20,
+   "costOverBase": {
+    "mean": 0.656,
+    "min": 0.627,
+    "max": 0.684
+   },
+   "secondsOverBase": {
+    "mean": 0.542,
+    "min": 0.504,
+    "max": 0.575
+   },
+   "costPerOrder": 0.0907,
+   "secondsPerOrder": 16.8,
+   "inputSideOverBase": 0.622,
+   "outputOverBase": 0.718,
+   "rows": [
+    {
+     "session": "s1",
+     "orders": [
+      "mahnung",
+      "lager",
+      "gruss",
+      "mahnung"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.3465,
+     "baseCost": 0.5527,
+     "costOverBase": 0.627,
+     "seconds": 63.3,
+     "baseSeconds": 125.6,
+     "secondsOverBase": 0.504,
+     "turns": 37,
+     "cli": 0.4077,
+     "tokens": {
+      "input": 32,
+      "cacheWrite": 20399,
+      "cacheRead": 468700,
+      "output": 7534
+     },
+     "inputSideOverBase": 0.578,
+     "outputOverBase": 0.685
+    },
+    {
+     "session": "s2",
+     "orders": [
+      "lager",
+      "gruss",
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.3706,
+     "baseCost": 0.5605,
+     "costOverBase": 0.661,
+     "seconds": 65.7,
+     "baseSeconds": 125.4,
+     "secondsOverBase": 0.524,
+     "turns": 43,
+     "cli": 0.435,
+     "tokens": {
+      "input": 32,
+      "cacheWrite": 21459,
+      "cacheRead": 494202,
+      "output": 8218
+     },
+     "inputSideOverBase": 0.607,
+     "outputOverBase": 0.733
+    },
+    {
+     "session": "s3",
+     "orders": [
+      "gruss",
+      "mahnung",
+      "lager",
+      "gruss"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.3682,
+     "baseCost": 0.5384,
+     "costOverBase": 0.684,
+     "seconds": 68.4,
+     "baseSeconds": 119.0,
+     "secondsOverBase": 0.575,
+     "turns": 35,
+     "cli": 0.4286,
+     "tokens": {
+      "input": 42,
+      "cacheWrite": 20113,
+      "cacheRead": 636071,
+      "output": 7014
+     },
+     "inputSideOverBase": 0.782,
+     "outputOverBase": 0.67
+    },
+    {
+     "session": "s4",
+     "orders": [
+      "mahnung",
+      "lager",
+      "gruss",
+      "mahnung"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.3498,
+     "baseCost": 0.5527,
+     "costOverBase": 0.633,
+     "seconds": 68.1,
+     "baseSeconds": 125.6,
+     "secondsOverBase": 0.542,
+     "turns": 39,
+     "cli": 0.4114,
+     "tokens": {
+      "input": 30,
+      "cacheWrite": 20509,
+      "cacheRead": 440094,
+      "output": 7958
+     },
+     "inputSideOverBase": 0.545,
+     "outputOverBase": 0.724
+    },
+    {
+     "session": "s5",
+     "orders": [
+      "lager",
+      "gruss",
+      "mahnung",
+      "lager"
+     ],
+     "accepted": 4,
+     "ended": "success",
+     "cost": 0.3789,
+     "baseCost": 0.5605,
+     "costOverBase": 0.676,
+     "seconds": 70.9,
+     "baseSeconds": 125.4,
+     "secondsOverBase": 0.565,
+     "turns": 45,
+     "cli": 0.4431,
+     "tokens": {
+      "input": 32,
+      "cacheWrite": 21398,
+      "cacheRead": 485635,
+      "output": 8733
+     },
+     "inputSideOverBase": 0.597,
+     "outputOverBase": 0.778
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "bidder": "sonnet",
+   "completeSessions": {
+    "2": 5,
+    "4": 5
+   },
+   "cost": {
+    "fixed": 0.0227,
+    "each": 0.03,
+    "oneOrder": 0.0526,
+    "trial20": 0.0541,
+    "oneOrderOverTrial20": 0.973,
+    "completeOverBase": {
+     "2": 0.753,
+     "4": 0.655
+    }
+   },
+   "seconds": {
+    "fixed": 3.64,
+    "each": 9.95,
+    "oneOrder": 13.59,
+    "trial20": 19.0,
+    "oneOrderOverTrial20": 0.715,
+    "completeOverBase": {
+     "2": 0.613,
+     "4": 0.568
+    }
+   }
+  },
+  {
+   "bidder": "opus",
+   "completeSessions": {
+    "2": 4,
+    "4": 5
+   },
+   "cost": {
+    "fixed": 0.0681,
+    "each": 0.0737,
+    "oneOrder": 0.1418,
+    "trial20": 0.1376,
+    "oneOrderOverTrial20": 1.03,
+    "completeOverBase": {
+     "2": 0.767,
+     "4": 0.656
+    }
+   },
+   "seconds": {
+    "fixed": 18.32,
+    "each": 12.24,
+    "oneOrder": 30.56,
+    "trial20": 30.8333,
+    "oneOrderOverTrial20": 0.991,
+    "completeOverBase": {
+     "2": 0.678,
+     "4": 0.542
+    }
+   }
+  }
+ ],
+ "sum": {
+  "tariff": 3.9327,
+  "cli": 4.6169
+ }
+}

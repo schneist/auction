@@ -1259,3 +1259,64 @@ units, computed anew with the script of trial 29 (weit 597525 and 786950, eng 28
 
 A first run stopped at once: `places` was limited to 4 and the setting with 12 was refused. The
 limit is 16 now.
+
+## Trial 31: several orders in one session, the economy of scale measured (2026-12-06)
+
+Trials 29 and 30 set a quantity discount of 10 or 30 %; nothing in this series had measured one.
+Here it is measured for the cheapest way a supplier can serve several orders at once: one session
+of the model's own loop does 2 or 4 orders one after another (`mehrere.sh`: the work directory
+holds `auftrag-1` to `auftrag-<j>`, each a copy of a fixture; the goal lists the orders with the
+goal text of trial 20; each is checked with its task's `check.sh`). Tasks, models, tools and tariff
+as in trial 20; the base of a session is the sum of the mean single runs of its orders there
+(`round20/eigen.json`). Per bidder 5 sessions of 2 and 5 of 4 orders, the tasks in turn (ml, lg,
+gm, ml, lg; mlgm, lgml, gmlg, mlgm, lgml), 5 sessions side by side: 20 sessions, 60 orders, 3.93 USD
+by the tariff; two probes of two sessions each 0.65 USD (by the CLI's count 4.62 and 0.78 USD,
+together 5.39 USD of the 14 USD named before). `mehrere_auswertung.py`, `round31/mehrere.json`.
+
+| bidder, orders a session | orders accepted | cost over base (least to most) | seconds over base | USD, s an order | turns (single runs summed) |
+|---|---|---|---|---|---|
+| sonnet, 2 | 10/10 | 0.753 (0.645 to 0.863) | 0.613 | 0.0413, 11.8 | 15.0 (17.2) |
+| sonnet, 4 | 20/20 | 0.655 (0.615 to 0.693) | 0.568 | 0.0356, 10.9 | 26.2 (34.2) |
+| opus, 2, the 4 complete sessions | 8/8 | 0.767 (0.658 to 0.859) | 0.678 | | 20.0 (20.9) |
+| opus, 2, all 5 | 8/10 | 0.712 (0.495 to 0.859) | 0.632 | 0.0993, 19.8 | |
+| opus, 4 | 20/20 | 0.656 (0.627 to 0.684) | 0.542 | 0.0907, 16.8 | 39.8 (40.9) |
+
+A line through the complete sessions (session = fixed part + orders × part per order):
+
+| bidder | fixed part a session | per order | one order by the line | single run in trial 20 | ratio |
+|---|---|---|---|---|---|
+| sonnet, USD | 0.0227 | 0.0300 | 0.0526 | 0.0541 | 0.973 |
+| opus, USD | 0.0681 | 0.0737 | 0.1418 | 0.1376 | 1.030 |
+| sonnet, s | 3.64 | 9.95 | 13.59 | 19.0 | 0.715 |
+| opus, s | 18.32 | 12.24 | 30.56 | 30.83 | 0.991 |
+
+- There is an economy of scale in cost, and it has the shape of a fixed part per session: two
+  orders in one session cost about a quarter less than two single runs, four about a third less
+  (0.655 and 0.656). The line through 2 and 4 orders gives the cost of a single run of trial 20
+  to 3 % for both models; this is the check from a second way. The fixed part is 43 % (sonnet) and
+  48 % (opus) of a single run. The discount of 30 % in trials 29 and 30 is therefore not too large
+  for tasks of this size; 10 % is too small already at two orders.
+- Where it comes from, as far as the counts show: the session writes less to the cache than the
+  single runs together (sonnet, 4 orders: 16 273 tokens against about 30 000) and, for sonnet,
+  needs fewer turns. Which part is the shared start of the session and which the model learning
+  the pattern of the tasks is not separated here (the three tasks have the same goal text).
+- Time: the ratios are below those of the cost, but for sonnet the line gives 13.6 s for one order
+  against 19.0 s measured in trial 20. So for sonnet the two series do not lie on one line in time;
+  a guess is the load (30 runs side by side then, 5 now), not tested. The time ratios for sonnet
+  are not a finding; for opus the line fits (0.991).
+- A session fails as a whole: in one opus session of 2 orders the model stopped at the first order
+  and asked back (it had used a command that was not released and would not go on), so both orders
+  were lost. 1 of 20 sessions; no rate from that. A supplier who bundles carries this risk.
+- Limits: tasks of 16 to 33 s; one kind of task; the orders of a session share a context, which
+  between different buyers is a question of confidentiality that is not looked at here; the goal
+  of a session has one sentence more than that of trial 20 (which command is released, see below).
+
+Probes: the first (sonnet and opus, 2 orders) ended with sonnet failing both orders: it called the
+tests with `cd` or an absolute path, and only `./auftrag-<k>/run-tests.sh` was released. The goal
+now says so and the absolute path is released as well; the second probe passed 4 of 4. `check.sh`
+has thus seen a failed and a passed session before the series (L#13).
+
+Checks (L#27): for every session the cost with the cache write at twice the input price is the
+cost the CLI reports (to 0.0005 USD; the script stops if not). By hand, sonnet 2 orders session 3:
+18 × 2 + 2690 × 10 + 228 864 × 0.1 + 9776 × 2.5 = 74 262.4 USD per million, 0.0743 USD as in the
+file. The line above reproduces trial 20 in cost.
