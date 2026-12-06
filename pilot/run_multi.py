@@ -83,8 +83,9 @@ def _one(job: tuple) -> dict:
            "gap": info.get("mipGap"), "nodes": info.get("nodes"), "settings": settings, "trace": info.get("trace"),
            "rulesPerBid": max(len(b.rules) for _, b in bids), "split": cop.cents(multi.split_award(ss))}
     if award["status"] in ("optimal", "time-limit", "gap-limit"):
-        if award["status"] == "optimal":
-            out["checked"] = not winner.check_award(a, bids, rh, award, "award")
+        # check_award accepts only optimal awards; the feasibility part (quantities, rules, payments,
+        # cover) is checked for every award with a solution, optimality only by the solver's status
+        out["checked"] = not winner.check_award(a, bids, rh, {**award, "status": "optimal"}, "award")
         out["spend"] = award["total"]
         out["winners"] = len(award["winners"])
         by = {f"s{i:02d}": s for i, s in enumerate(ss)}
