@@ -568,3 +568,37 @@ and a surcharge on its own prices.
   stage.
 - Limits: two bidders, both priced by one tariff; three rounds; the surcharge is one factor on all
   prices of a bidder, the margins under it are not calculated (other assignments did not run).
+
+## Trial 15: a third bidder (2026-12-05)
+
+sonnet measured on the three tasks, both stages by sonnet (`belegung-sonnet-sonnet.folge.json`): 30
+runs on ase a74ce62, all accepted, 3.57 USD by the tariff (three probe runs before: 0.38 USD). Pooled
+with the runs of trials 2 and 8 into rounds with three bidders (`round15/<task>`, `frist.py stufen`;
+the attributes of haiku and opus come out as before).
+
+| task, stage | haiku: USD, s, rate | sonnet: USD, s, rate | opus: USD, s, rate |
+|---|---|---|---|
+| mahnung, repair | 0.0160, 124.1, 0.45 | 0.1276, 102.7, 1.00 | 0.1402, 51.4, 1.00 |
+| mahnung, report | 0.0022, 17.0, 1.00 | 0.0224, 11.5, 1.00 | 0.0224, 8.6, 1.00 |
+| lager, repair | 0.0091, 71.2, 0.95 | 0.0921, 76.4, 1.00 | 0.0875, 31.8, 1.00 |
+| lager, report | 0.0024, 18.1, 1.00 | 0.0333, 22.0, 1.00 | 0.0283, 11.0, 1.00 |
+| gruss, repair | 0.0059, 47.1, 1.00 | 0.0619, 46.7, 1.00 | 0.0704, 25.4, 1.00 |
+| gruss, report | 0.0026, 21.4, 0.90 | 0.0202, 11.8, 1.00 | 0.0212, 8.3, 1.00 |
+
+- sonnet costs what opus costs (0.88 to 1.18 times) and takes 1.3 to 2.4 times as long. By the
+  tariff a token of sonnet is half the price, so it used about twice the tokens, weighted by price.
+- With ample capacity sonnet wins no stage at any count of waiting machines: the awards are those of
+  trial 12, line by line (`round15/warten.json`).
+- It wins where opus is scarce and time is dear. With 30 waiting machines and 3 units of opus it
+  takes the reports of `mahnung` and `gruss` from haiku (payments + waiting 0.9345 instead of 0.9449
+  USD), with 4 units the report of `mahnung`; from 5 units it is out again. The worth of the third
+  unit of opus falls from 0.0405 to 0.0178 USD.
+- As a loser it still moves the payment rules of trial 14 (10 waiting machines, the runs of trial 13,
+  `round15/n10/zahlung`): what opus saves the buyer falls from 0.1891 to 0.0553 USD per round, the
+  buyer pays 1.75 times the bids under the saving rule instead of 2.5 times, and opus now loses in its
+  dear round under that rule too (-0.006 USD). With prices x 1.4 opus loses the repair of `mahnung`
+  to sonnet; with two bidders it kept it up to x 2. What haiku saves the buyer stays 0.0815 USD:
+  nobody competes with haiku.
+- Limits: 10 runs per task for sonnet against 20 per stage for the others; sonnet ran only with
+  itself in the other stage; the ten runs of an assignment ran side by side, as in trial 8; still one
+  tariff behind all three bidders.

@@ -1,0 +1,199 @@
+{
+  "rounds": 3,
+  "award": {
+    "payments": 0.181448,
+    "paymentsAndWaiting": 0.467374
+  },
+  "buyerPaysMoreUnderSaving": 0.136805,
+  "bidders": {
+    "haiku": {
+      "items": [
+        "a-bericht",
+        "b-bericht",
+        "b-reparatur",
+        "c-reparatur"
+      ],
+      "bid": 0.019994,
+      "roundWithout": "optimal",
+      "saving": 0.081547,
+      "surcharge": [
+        {
+          "factor": 1.1,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "b-bericht",
+            "b-reparatur",
+            "c-reparatur"
+          ],
+          "payments": 0.1834475,
+          "paymentsAndWaiting": 0.469374
+        },
+        {
+          "factor": 1.2,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "b-bericht",
+            "b-reparatur",
+            "c-reparatur"
+          ],
+          "payments": 0.1854469,
+          "paymentsAndWaiting": 0.471373
+        },
+        {
+          "factor": 1.4,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "b-bericht",
+            "b-reparatur",
+            "c-reparatur"
+          ],
+          "payments": 0.1894456,
+          "paymentsAndWaiting": 0.475372
+        },
+        {
+          "factor": 2.0,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "b-bericht",
+            "b-reparatur",
+            "c-reparatur"
+          ],
+          "payments": 0.2014416,
+          "paymentsAndWaiting": 0.487368
+        },
+        {
+          "factor": 3.0,
+          "status": "optimal",
+          "keeps": [
+            "a-bericht",
+            "b-bericht",
+            "b-reparatur",
+            "c-reparatur"
+          ],
+          "payments": 0.2214352,
+          "paymentsAndWaiting": 0.507362
+        }
+      ],
+      "perRound": [
+        {
+          "round": "r1",
+          "cost": 0.020072,
+          "paidBid": 0.019994
+        },
+        {
+          "round": "r2",
+          "cost": 0.019284,
+          "paidBid": 0.019994
+        },
+        {
+          "round": "r3",
+          "cost": 0.014896,
+          "paidBid": 0.019994
+        }
+      ],
+      "meanCost": 0.018084,
+      "costOverBid": [
+        1.004,
+        0.964,
+        0.745
+      ],
+      "marginBid": [
+        -7.8e-05,
+        0.00071,
+        0.005098
+      ],
+      "marginSaving": [
+        0.081469,
+        0.082257,
+        0.086645
+      ]
+    },
+    "opus": {
+      "items": [
+        "a-reparatur",
+        "c-bericht"
+      ],
+      "bid": 0.161454,
+      "roundWithout": "optimal",
+      "saving": 0.055258,
+      "surcharge": [
+        {
+          "factor": 1.1,
+          "status": "optimal",
+          "keeps": [
+            "a-reparatur"
+          ],
+          "payments": 0.177199,
+          "paymentsAndWaiting": 0.482709
+        },
+        {
+          "factor": 1.2,
+          "status": "optimal",
+          "keeps": [
+            "a-reparatur"
+          ],
+          "payments": 0.1912235,
+          "paymentsAndWaiting": 0.496734
+        },
+        {
+          "factor": 1.4,
+          "status": "optimal",
+          "keeps": [],
+          "payments": 0.1505362,
+          "paymentsAndWaiting": 0.522632
+        },
+        {
+          "factor": 2.0,
+          "status": "optimal",
+          "keeps": [],
+          "payments": 0.1505362,
+          "paymentsAndWaiting": 0.522632
+        },
+        {
+          "factor": 3.0,
+          "status": "optimal",
+          "keeps": [],
+          "payments": 0.1505362,
+          "paymentsAndWaiting": 0.522632
+        }
+      ],
+      "perRound": [
+        {
+          "round": "r1",
+          "cost": 0.222707,
+          "paidBid": 0.161454
+        },
+        {
+          "round": "r2",
+          "cost": 0.146049,
+          "paidBid": 0.161454
+        },
+        {
+          "round": "r3",
+          "cost": 0.157604,
+          "paidBid": 0.161454
+        }
+      ],
+      "meanCost": 0.175453,
+      "costOverBid": [
+        1.379,
+        0.905,
+        0.976
+      ],
+      "marginBid": [
+        -0.061253,
+        0.015405,
+        0.00385
+      ],
+      "marginSaving": [
+        -0.005995,
+        0.070663,
+        0.059108
+      ]
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../../round15/mahnung",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.0013055555555555555
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../../round15/lager",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.0013055555555555555
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../../round15/gruss",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.0013055555555555555
+    }
+  ],
+  "capacity": {
+    "bidder": "opus",
+    "from": 0,
+    "to": 6,
+    "write": 6
+  },
+  "awards": [
+    {
+      "capacity": 0,
+      "status": "optimal",
+      "payments": 0.1505362,
+      "lateCost": 0.372096,
+      "total": 0.5226322,
+      "used": 0,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "sonnet-haiku",
+          "late": true,
+          "lateSeconds": 120,
+          "seconds": 119.7
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 71,
+          "seconds": 70.9
+        }
+      ]
+    },
+    {
+      "capacity": 1,
+      "status": "optimal",
+      "payments": 0.1631745,
+      "lateCost": 0.3055104,
+      "total": 0.4686849,
+      "used": 1,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-haiku",
+          "late": true,
+          "lateSeconds": 69,
+          "seconds": 68.4
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 71,
+          "seconds": 70.9
+        }
+      ],
+      "worthOfThisUnit": 0.053947
+    },
+    {
+      "capacity": 2,
+      "status": "optimal",
+      "payments": 0.181448,
+      "lateCost": 0.2859264,
+      "total": 0.4673744,
+      "used": 2,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-haiku",
+          "late": true,
+          "lateSeconds": 69,
+          "seconds": 68.4
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-opus",
+          "late": true,
+          "lateSeconds": 56,
+          "seconds": 55.4
+        }
+      ],
+      "worthOfThisUnit": 0.00131
+    },
+    {
+      "capacity": 3,
+      "status": "optimal",
+      "payments": 0.181448,
+      "lateCost": 0.2859264,
+      "total": 0.4673744,
+      "used": 2,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-haiku",
+          "late": true,
+          "lateSeconds": 69,
+          "seconds": 68.4
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-opus",
+          "late": true,
+          "lateSeconds": 56,
+          "seconds": 55.4
+        }
+      ],
+      "worthOfThisUnit": 0.0
+    },
+    {
+      "capacity": 4,
+      "status": "optimal",
+      "payments": 0.181448,
+      "lateCost": 0.2859264,
+      "total": 0.4673744,
+      "used": 2,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-haiku",
+          "late": true,
+          "lateSeconds": 69,
+          "seconds": 68.4
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-opus",
+          "late": true,
+          "lateSeconds": 56,
+          "seconds": 55.4
+        }
+      ],
+      "worthOfThisUnit": 0.0
+    },
+    {
+      "capacity": 5,
+      "status": "optimal",
+      "payments": 0.181448,
+      "lateCost": 0.2859264,
+      "total": 0.4673744,
+      "used": 2,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-haiku",
+          "late": true,
+          "lateSeconds": 69,
+          "seconds": 68.4
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-opus",
+          "late": true,
+          "lateSeconds": 56,
+          "seconds": 55.4
+        }
+      ],
+      "worthOfThisUnit": 0.0
+    },
+    {
+      "capacity": 6,
+      "status": "optimal",
+      "payments": 0.181448,
+      "lateCost": 0.2859264,
+      "total": 0.4673744,
+      "used": 2,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-haiku",
+          "late": true,
+          "lateSeconds": 69,
+          "seconds": 68.4
+        },
+        {
+          "order": "b",
+          "assignment": "haiku-haiku",
+          "late": true,
+          "lateSeconds": 94,
+          "seconds": 93.1
+        },
+        {
+          "order": "c",
+          "assignment": "haiku-opus",
+          "late": true,
+          "lateSeconds": 56,
+          "seconds": 55.4
+        }
+      ],
+      "worthOfThisUnit": 0.0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "note": "The orders of trial 12 with sonnet measured as a third bidder (10 runs per task, both stages by sonnet).",
+  "capacity": {
+    "bidder": "opus",
+    "from": 0,
+    "to": 6,
+    "write": 2
+  },
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../round15/mahnung",
+      "untilAccepted": true
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../round15/lager",
+      "untilAccepted": true
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../round15/gruss",
+      "untilAccepted": true
+    }
+  ],
+  "auction": "agents-trial-15",
+  "title": "Coordination trial 15: a third bidder (sonnet)",
+  "waiting": {
+    "resource": "AWS c7a.4xlarge spot, eu-central-1",
+    "usdPerHour": 0.47,
+    "source": "schneist/ducktest cfd_v110_infra/RUNBOOK.md (commit 6fa5108), A0 of 28.10.: 0.39 to 0.47 USD/h by zone; the highest taken, as the runbook does for its cost cap. Not read anew: the key of this session may not read spot prices.",
+    "counts": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      60
+    ]
+  }
+}
