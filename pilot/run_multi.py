@@ -109,6 +109,7 @@ def main() -> int:
     ap.add_argument("--mip-gap", type=float, default=0.0, help="relative gap at which HiGHS stops (thesis: CPLEX default 1e-4)")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--trace", default="", help="times in seconds at which best solution and bound are recorded, e.g. 5,10,20,60,120,500")
+    ap.add_argument("--resume", type=Path, help="a partial.json or results.json of the same run: its instances are kept, not run again")
     ap.add_argument("--configs", default="highs:none", help="backend:start[:tight|basic], e.g. highs:split,scip:none,highs:none:basic")
     a = ap.parse_args()
     lo, hi = (int(v) for v in a.seeds.split("-"))
@@ -121,6 +122,13 @@ def main() -> int:
             for policy in ("total", "incremental") for variant in a.variants.split(",") for seed in range(lo, hi + 1)]
     a.out.mkdir(parents=True, exist_ok=False)
     results = []
+    if a.resume:
+        done = [r for r in json.loads(a.resume.read_text())["runs"] if "error" not in r]
+        key = lambda seed, s, i, policy, variant, start, form: (seed, s, i, policy, variant, start, form)  # noqa: E731
+        have = {key(r["seed"], r["suppliers"], r["items"], r["policy"], r["variant"], r["start"], r["formulation"]) for r in done}
+        results = done
+        jobs = [j for j in jobs if key(j[0], j[1], j[2], j[3], j[4], j[9], j[10]) not in have]
+        print(f"resumed: {len(done)} kept, {len(jobs)} to run", flush=True)
 
     def write(name: str) -> None:
         (a.out / name).write_text(json.dumps({"timeLimit": a.time_limit, "overhead": a.overhead,
@@ -128,9 +136,9 @@ def main() -> int:
     with ProcessPoolExecutor(a.parallel) as ex:
         for r in ex.map(one, jobs):
             results.append(r)
+            write("partial.json")           # every result kept, if the run never ends
             if len(results) % 20 == 0:
-                print(f"{len(results)}/{len(jobs)}", flush=True)
-                write("partial.json")       # kept if a solver run never returns
+                print(f"{len(results)} done, {len(jobs)} to run in this call", flush=True)
     write("results.json")
     print(f"done: {len(results)} instances, {sum('error' in r for r in results)} errors")
     return 0
