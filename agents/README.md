@@ -703,3 +703,56 @@ list price with every stage bought when the stage before is done; and the count 
 - Limits: seconds are means until accepted, so a stage is done exactly when expected; with the spread
   of real runs buying late should gain more, which is not calculated. All orders start together; no
   order arrives later or may be put off for a discount. Three orders, one scarce bidder, cost bids.
+
+## Trial 19: the whole order as one stage of a flow (2026-12-06)
+
+Question of the user: a harness cuts the work into stages that can be awarded one by one; a model
+that does the whole thing by itself needs no stages, and then there is nothing to auction but the
+whole order. First attempt inside ase: one flow with a single agent step per task (`ganz.flow.json`
+in `folge/`, `aufgaben/mahnung/`, `aufgaben/lager/`; assignments `belegung-<bidder>.folge.json`).
+Probe of 9 runs (3 tasks, 3 bidders, ase cc508da, 0.68 USD by the tariff): 0 of 9 accepted.
+
+- opus and sonnet repair and write the report, but the report names the exit code instead of the
+  line of the test output: inside one agent step ase has the sub-term written before the results of
+  its steps are known. haiku writes no report or changes nothing.
+- So the probe measured "ase with a coarse harness", not a model with its own loop. The cause is the
+  engine (data dependencies are agent steps), not the models. No series was run.
+
+## Trial 20: the models' own agent loop (2026-12-06)
+
+The same three tasks, the same goal texts and the same `check.sh`, but no ase: `eigen.sh` copies the
+fixture and runs the model's CLI in it with its own loop (read, edit, write, search, and
+`./run-tests.sh` as the only command). Probe of 9 runs (0.63 USD), then 10 runs per task and bidder:
+90 runs, 30 side by side, 5.92 USD by the tariff (`eigen_auswertung.py`, `round20/eigen.json`). Next
+to it the stage flows until accepted from trial 15, both stages by the same bidder (cost and seconds
+per attempt divided by the rate, summed).
+
+| task, bidder | accepted | own loop: USD (least to most), s | stage flow: USD, s | cost x | time x |
+|---|---|---|---|---|---|
+| mahnung, haiku | 10/10 | 0.0062 (0.0048 to 0.0101), 24.8 | 0.0378, 292.9 | 0.16 | 0.08 |
+| mahnung, sonnet | 10/10 | 0.0534 (0.0435 to 0.0680), 19.7 | 0.1500, 114.2 | 0.36 | 0.17 |
+| mahnung, opus | 10/10 | 0.1398 (0.1194 to 0.1622), 33.1 | 0.1626, 60.0 | 0.86 | 0.55 |
+| lager, haiku | 10/10 | 0.0064 (0.0055 to 0.0088), 25.7 | 0.0119, 93.1 | 0.54 | 0.28 |
+| lager, sonnet | 10/10 | 0.0618 (0.0573 to 0.0649), 21.0 | 0.1254, 98.4 | 0.49 | 0.21 |
+| lager, opus | 10/10 | 0.1476 (0.1227 to 0.1713), 32.9 | 0.1158, 42.8 | 1.27 | 0.77 |
+| gruss, haiku | 10/10 | 0.0047 (0.0042 to 0.0054), 18.5 | 0.0088, 70.9 | 0.53 | 0.26 |
+| gruss, sonnet | 10/10 | 0.0470 (0.0402 to 0.0575), 16.3 | 0.0821, 58.5 | 0.57 | 0.28 |
+| gruss, opus | 10/10 | 0.1255 (0.1114 to 0.1398), 26.5 | 0.0916, 33.7 | 1.37 | 0.79 |
+
+- All 90 runs are accepted, haiku included. In the stage flows haiku repaired `mahnung` in 9 of 20
+  runs; with its own loop it does so in 10 of 10, for 0.0062 USD in 25 seconds.
+- For haiku and sonnet the own loop costs 0.16 to 0.57 times the stage flow and takes 0.08 to 0.28
+  times as long. For opus it is faster (0.55 to 0.79) but not cheaper on two of three tasks (0.86,
+  1.27, 1.37).
+- With all three bidders accepted every time and in about the same time (16 to 33 seconds), nothing
+  is left to award on these tasks: haiku does the whole order for 1/23 to 1/27 of opus' price. The
+  auction of stages needs work where the small model fails or the large one is scarce, and these
+  tasks are no longer such work once the model runs its own loop.
+- 95 to 97 % of the tokens on the input side are cache reads here too. The CLI itself reports
+  7.05 USD for the 90 runs instead of 5.92: it writes the cache for one hour (twice the input
+  price), the tariff counts the five-minute write (1.25 times). Counted with the one-hour price the
+  sum is 7.05 USD to the cent, for the probe 0.78 instead of 0.63.
+- Limits: two things differ at once between the columns, the cut into stages and the harness (ase's
+  agent step against the CLI with its own tools and system prompt), so the table does not say what
+  the cut alone costs. The stage flows ran on another day, with 10 to 20 attempts per stage. Three
+  small tasks with a test script; one family of models; 30 runs side by side.

@@ -1,0 +1,13 @@
+{
+  "description": "Task mahnung: the whole task in one stage by opus",
+  "params": {},
+  "stufen": [
+    {
+      "name": "ganz",
+      "flow": "ganz.flow.json",
+      "envelope": "../../lots/reparatur/envelope.json",
+      "config": "../../configs/opus.json",
+      "werte": {}
+    }
+  ]
+}
