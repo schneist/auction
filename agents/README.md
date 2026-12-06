@@ -961,13 +961,51 @@ later orders makes the true report of the waiting cost a best reply (47 280 misr
 deviation. Counter-checks, each red: payment with t[j] for t[i] (4387 misreports pay), factor a
 third for a half (300 of 300), order by w instead of w/t (202 of 300). No model calls, no trial.
 
-## Trial 25, in work: is there an equilibrium of pay-as-bid? (`gleichgewicht.py`, 2026-12-06)
+## Trial 25: is there an equilibrium of pay-as-bid? (`gleichgewicht.py`, 2026-12-06)
 
-Not finished, no result recorded yet. `gleichgewicht.py RUNDE OUT` takes the rounds of trial 16 and
-lets a bidder change all its prices at once (trial 16 changed one price at a time). First runs: with
-1 and 10 waiting machines the turns of best replies rest after 2 turns in every order of the bidders;
-with 30 waiting machines no rest was found in 150 turns. The write-up follows when the run on the
-round with scarce opus is through.
+A calculation on the four rounds of trial 16, no runs (`gleichgewicht.py RUNDE OUT`, `round25/`).
+Trial 16 let a bidder change one price at a time and could not say whether its rest was an
+equilibrium. Here a bidder knows the round and the other bids and changes all six prices at once:
+for every set of stages it could win, a linear programme finds the highest prices that still win
+exactly that set (a step of 0.0001 USD below the point of indifference), and the solver confirms the
+reply. A profile counts as an equilibrium when no bidder gains more than 0.0002 USD by its best
+reply. Turns of best replies run in all six orders of the bidders, 150 turns at most.
+
+| round | bids at cost | saving rule | best replies | equilibrium |
+|---|---|---|---|---|
+| 1 waiting machine | 0.0585 | 0.3160 | rest after 2 turns in all six orders, 0.3153 | yes |
+| 10 waiting machines | 0.1814 | 0.3183 | rest after 2 turns in all six orders, 0.3163 | yes |
+| 30 waiting machines | 0.3701 | 0.7005 | no rest in 150 turns; cut off at 0.7070 or 0.5384 | none found |
+| 30 waiting machines, 3 units of opus | 0.3431 | 0.7026 | no rest in 150 turns; cut off between 0.2248 and 0.7589 | none found |
+
+- With little waiting there is an equilibrium, it keeps the assignment of the bids at cost and pays
+  what the saving rule pays, less the steps of underbidding (0.3153 against 0.3160 and 0.3163
+  against 0.3183 USD). Paying the bid and paying the saving are the same thing there.
+- With 30 waiting machines the turns do not come to rest in any order. The payments at the cut-off
+  depend on who moved last and reach from a third of the saving rule to above it (0.2248 to
+  0.7589 against 0.7026 USD with scarce opus); in half of the orders the assignment is no longer
+  the one of the bids at cost. No equilibrium in pure prices was found; that none exists is not
+  shown.
+- The reason is in the bid language, not in the bidders: a price per stage, while the waiting of an
+  order counts in started seconds over both of its stages. The worth of one stage to the buyer
+  depends on who gets the other one, and a bidder cannot say that with six separate prices. In the
+  round with 30 waiting machines the best reply of opus to bids at cost gives up the assignment of
+  the bids at cost (margin 0.3286 against a saving of 0.3304 USD), and haiku then gains by
+  replying again.
+- The savings of the saving rule lie in the core in all four rounds (no group of bidders and the
+  buyer does better without the rest). The saving rule has a stable outcome where paying the bid
+  has none found.
+- For the paper this is a counterexample, not an equilibrium result: prices per stage under
+  complementary stages need not have a resting point, which speaks for a payment rule that does
+  not ask the bidders to guess (trial 14, `knowledge/o71/theorie.md`).
+- Checked another way: the payments at cost and the saving rule are the figures of trial 16, which
+  come from `eigennutz.py` and `abrechnung.py` (0.0585, 0.1814, 0.3701, 0.3431 and 0.3160, 0.3183,
+  0.7005, 0.7026). The test for an equilibrium says yes on the two small rounds and no on the two
+  large ones, so both answers occur on real cases.
+- Limits: complete information, one round, pure prices only (no mixed bids); best replies in steps
+  of 0.0001 USD, gains below 0.0002 USD count as none; 150 turns; a bidder that wins nothing and
+  cannot gain returns to its cost. A different rule of turns could come to rest where this one
+  does not.
 
 ## Trial 26: a priority menu against the queue and the best order (2026-12-06)
 
