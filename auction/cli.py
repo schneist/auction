@@ -19,6 +19,10 @@
                                         to win the quantities in WANT ({"item": quantity}, §4.2.1)
   verify-own    AUCTION PUBLIC BID      as a supplier: your bid was considered, and if it won,
                                         the published payment is what it asks
+  validate-order AUCTION ORDER          check the order of a buyer against the workflows of the auction; prints its hash
+  explain-order  AUCTION ORDER [OUT]    plain-language rendering of a valid order
+  confirm-order  AUCTION ORDER OUT      write the confirmation (auction, buyer, hash)
+  check-confirm-order AUCTION ORDER CONFIRM  the confirmation matches this valid order
 
 Exit codes: 0 valid, 1 invalid input (issues on stdout), 2 wrong usage.
 """
@@ -72,6 +76,59 @@ def _load(auction_path: str, bid_path: str | None):
     return auction, bid, bid_hash(data), []
 
 
+def _load_order(auction_path: str, order_path: str):
+    from .order import parse_order
+    auction, _, _, issues = _load(auction_path, None)
+    if issues:
+        return None, None, None, issues
+    data, issues = _read(order_path)
+    if issues:
+        return auction, None, None, issues
+    order, issues = parse_order(data, auction)
+    if issues:
+        return auction, None, None, [Issue(i.code, f"{order_path}:{i.path}", i.message) for i in issues]
+    return auction, order, bid_hash(data), []
+
+
+def order_confirmation(auction_id: str, buyer: str, digest: str) -> str:
+    return f"auction {auction_id}\nbuyer {buyer}\nhash {digest}\n"
+
+
+def _order_command(cmd: str, args: list[str], out) -> int:
+    auction, order, digest, issues = _load_order(args[0], args[1])
+    if issues:
+        return _fail(issues, out)
+    if cmd == "validate-order":
+        print(f"ok {digest}", file=out)
+        return 0
+    if cmd == "explain-order":
+        from .order import explain_order
+        text = explain_order(order, auction, digest)
+        if len(args) == 3:
+            failed = _write(args[2], text, out)
+            if failed is not None:
+                return failed
+            print(f"ok {digest} -> {args[2]}", file=out)
+        else:
+            out.write(text)
+        return 0
+    expected = order_confirmation(auction.id, order.buyer, digest)
+    if cmd == "confirm-order":
+        failed = _write(args[2], expected, out)
+        if failed is not None:
+            return failed
+        print(f"ok confirmed {digest} -> {args[2]}", file=out)
+        return 0
+    try:
+        text = Path(args[2]).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        return _fail([Issue("FileUnreadable", args[2], str(e))], out)
+    if text != expected:
+        return _fail([Issue("ConfirmationMismatch", args[2], "the confirmation is not that of this order (auction, buyer and hash, three lines)")], out)
+    print(f"ok sealed {digest}", file=out)
+    return 0
+
+
 def _write(path: str, text: str, out) -> int | None:
     try:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -117,6 +174,8 @@ def _check_draft(auction_path: str, folder: str, out) -> int:
 
 def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
     cmd, args = (argv[0], argv[1:]) if argv else ("", [])
+    if (cmd, len(args)) in (("validate-order", 2), ("explain-order", 2), ("explain-order", 3), ("confirm-order", 3), ("check-confirm-order", 3)):
+        return _order_command(cmd, args, out)
     if cmd == "validate" and len(args) in (1, 2):
         auction, bid, digest, issues = _load(args[0], args[1] if len(args) == 2 else None)
         if issues:

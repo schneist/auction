@@ -1,0 +1,15 @@
+{
+  "id": "agenten-2026-12",
+  "title": "Agent work, repair and report (synthetic example)",
+  "currency": "USD",
+  "minorUnits": 2,
+  "items": [
+    { "id": "reparatur", "name": "Repair of the code", "unit": "runs", "quantity": 12 },
+    { "id": "bericht", "name": "Report on the repair", "unit": "runs", "quantity": 12 }
+  ],
+  "rules": { "maxRules": 8, "maxConditions": 3 },
+  "workflows": [
+    { "id": "reparatur-bericht", "stages": ["reparatur", "bericht"] },
+    { "id": "nur-bericht", "stages": ["bericht"] }
+  ]
+}

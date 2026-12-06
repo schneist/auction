@@ -58,6 +58,44 @@ are no floating-point numbers anywhere.
   better than the measurement gains nothing; a claim worse than it binds the bidder; without a
   measurement the claim stands. The bid, its hash and the payment do not change.
 
+## Workflows (exchange, optional)
+
+```json
+"workflows": [ { "id": "reparatur-bericht", "stages": ["reparatur", "bericht"] } ]
+```
+
+An announcement with `workflows` also takes orders of buyers (below). A workflow is a course of
+work: its stages, one after the other; a stage is an item of the auction, at most 8, none twice.
+Suppliers bid on the items as before, so a rule over quantities of an item is a discount over the
+stages of many orders. An announcement without `workflows` is unchanged.
+
+## Order of a buyer (`order.json`)
+
+```json
+{ "auction": "agenten-2026-12", "buyer": "kunde-a",
+  "orders": [ { "id": "a", "workflow": "reparatur-bericht", "value": 2500,
+                "waiting": { "per": 1000, "amount": 2 }, "minSuccess": 950000, "untilAccepted": true } ] }
+```
+
+The second kind of bid. An order is one run of a workflow, taken whole or not at all.
+
+| field | meaning |
+|---|---|
+| `value` | what the finished run is worth to the buyer (minor units, at least 1). Payments and waiting together never exceed it; above it the order stays undone |
+| `waiting` | `{ "per": ms, "amount": n }`: every started `per` milliseconds until acceptance costs the buyer `amount` |
+| `deadline` | `{ "max": ms, "lateCost": n }`: being later than `max` costs the buyer `lateCost`, once |
+| `minSuccess` | the least rate (parts per million) at which a run may be expected to be accepted |
+| `untilAccepted` | `true`: a stage is paid when accepted, its supplier repeats it until then |
+
+At most one of `waiting` and `deadline`; with neither the buyer does not mind when. Up to 64
+orders; a buyer may not order more of a stage than the auction announces of it.
+`validate-order`, `explain-order`, `confirm-order` and `check-confirm-order` do for an order what
+`validate`, `explain`, `confirm` and `check-confirm` do for a bid; the confirmation reads
+`auction <id>`, `buyer <id>`, `hash sha256:<hex>`. Example: `examples/agents/`.
+
+State 2026-12-06: orders are checked, explained and confirmed. The winner determination does not
+read them yet; nothing is awarded to or charged from a buyer.
+
 ## Bid (`bid.json`)
 
 ```json

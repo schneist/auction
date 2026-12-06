@@ -39,6 +39,9 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `verify-own AUCTION PUBLIC BID` | as a supplier: your bid was considered, and if it won, the payment is right | same |
 | `scenario AUCTION ROUND SCENARIO OUT` | what-if award under side constraints (thesis §4.2) | same |
 | `ask-price AUCTION ROUND BIDDER WANT` | price feedback: the lump-sum discount needed to win WANT (§4.2.1) | same |
+| `validate-order AUCTION ORDER` | checks the order of a buyer (exchange; see the language reference), prints its hash | same |
+| `explain-order AUCTION ORDER [OUT]` | plain-language rendering of a valid order | same |
+| `confirm-order AUCTION ORDER OUT`, `check-confirm-order AUCTION ORDER CONFIRM` | confirmation of an order and its check | same |
 
 Language reference: [docs/bid-language.md](docs/bid-language.md). Tests: `python3 -m unittest discover -s tests`.
 

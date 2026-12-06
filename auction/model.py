@@ -71,6 +71,13 @@ class Capacity:
 
 
 @dataclass(frozen=True)
+class Workflow:
+    """A course of work a buyer can order: the stages, one after the other; a stage is an item of the auction."""
+    id: str
+    stages: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Rules:
     max_rules: int
     max_conditions: int
@@ -86,6 +93,13 @@ class Auction:
     rules: Rules
     kind: str = "procurement"
     requirements: tuple[Requirement, ...] = ()
+    workflows: tuple[Workflow, ...] = ()  # only an exchange has them; a procurement auction is unchanged without
+
+    def workflow(self, workflow_id: str) -> Workflow | None:
+        for w in self.workflows:
+            if w.id == workflow_id:
+                return w
+        return None
 
     def item(self, item_id: str) -> Item | None:
         for it in self.items:
@@ -252,7 +266,7 @@ def _list(obj: dict, key: str, path: str, issues: list[Issue], low: int, high: i
 
 def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
     issues: list[Issue] = []
-    obj = _fields(data, "$", ("id", "title", "currency", "minorUnits", "items", "rules"), issues, ("requirements",))
+    obj = _fields(data, "$", ("id", "title", "currency", "minorUnits", "items", "rules"), issues, ("requirements", "workflows"))
     if obj is None:
         return None, issues
     aid = _string(obj, "id", "$", issues, ID_RE)
@@ -290,9 +304,46 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
 
     requirements = _requirements(obj, {it.id for it in items}, issues) if "requirements" in obj else ()
 
+    workflows = _workflows(obj, {it.id for it in items}, issues) if "workflows" in obj else ()
+
     if issues:
         return None, issues
-    return Auction(aid, title, currency, minor, tuple(items), rules, requirements=requirements), []
+    return Auction(aid, title, currency, minor, tuple(items), rules, requirements=requirements, workflows=workflows), []
+
+
+MAX_STAGES = 8
+
+
+def _workflows(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[Workflow, ...]:
+    out: list[Workflow] = []
+    raw = _list(obj, "workflows", "$", issues, 1)
+    if raw is None:
+        return ()
+    seen: set[str] = set()
+    for i, entry in enumerate(raw):
+        p = f"$.workflows[{i}]"
+        w = _fields(entry, p, ("id", "stages"), issues)
+        if w is None:
+            continue
+        wid = _string(w, "id", p, issues, ID_RE)
+        stages = _list(w, "stages", p, issues, 1, MAX_STAGES)
+        if wid is not None and wid in seen:
+            issues.append(Issue("DuplicateWorkflow", f"{p}.id", f"workflow {wid!r} is defined twice"))
+            continue
+        if wid is None or stages is None:
+            continue
+        ok = True
+        for k, st in enumerate(stages):
+            if not isinstance(st, str) or st not in item_ids:
+                issues.append(Issue("UnknownItem", f"{p}.stages[{k}]", f"{st!r} is not an item of this auction"))
+                ok = False
+        if ok and len(set(stages)) != len(stages):
+            issues.append(Issue("DuplicateStage", f"{p}.stages", "a stage appears twice in one workflow"))
+            ok = False
+        if ok:
+            seen.add(wid)
+            out.append(Workflow(wid, tuple(stages)))
+    return tuple(out)
 
 
 def _requirements(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[Requirement, ...]:

@@ -1,0 +1,10 @@
+{
+  "auction": "agenten-2026-12",
+  "buyer": "kunde-a",
+  "orders": [
+    { "id": "a", "workflow": "reparatur-bericht", "value": 2500,
+      "waiting": { "per": 1000, "amount": 2 }, "minSuccess": 950000, "untilAccepted": true },
+    { "id": "b", "workflow": "nur-bericht", "value": 400,
+      "deadline": { "max": 60000, "lateCost": 150 } }
+  ]
+}
