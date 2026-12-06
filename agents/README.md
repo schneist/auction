@@ -602,3 +602,69 @@ the attributes of haiku and opus come out as before).
 - Limits: 10 runs per task for sonnet against 20 per stage for the others; sonnet ran only with
   itself in the other stage; the ten runs of an assignment ran side by side, as in trial 8; still one
   tariff behind all three bidders.
+
+## Trial 16: bidders that bid for themselves (2026-12-06)
+
+A calculation on the rounds of trial 15, no runs (`eigennutz.py`, `round16/`). Until here every bid was
+the measured cost. Now each bidder knows the round and the other bids, is paid its bid, and sets offer
+by offer the price that leaves it the largest margin, never below cost, until a whole turn changes
+nothing. Next to it the saving rule of trial 14 on the bids at cost.
+
+| payments per round (USD) | bids at cost | selfish bids, paid the bid | saving rule |
+|---|---|---|---|
+| 1 waiting machine | 0.0585 | 0.3107 | 0.3160 |
+| 10 waiting machines | 0.1814 | 0.3157 | 0.3183 |
+| 30 waiting machines | 0.3701 | 0.6931 | 0.7005 |
+| 30 waiting machines, 3 units of opus | 0.3431 | 0.6048 | 0.7026 |
+
+- With ample capacity both rules pay the same, up to the 3 % steps of the prices: a winner raises its
+  price until the buyer is about to take the next bidder, and that is what the saving rule hands it
+  anyway. Paying the bid does not make the round cheaper once bidders bid for themselves; the 0.0585
+  to 0.3701 USD of the earlier trials were the price of bidders that ask their cost.
+- The assignment is the same in all four rounds: selfish prices move money, not work.
+- Who gains is who has no neighbour. haiku asks 3 to 11 times its cost (1 waiting machine: 0.3107
+  paid for runs that cost 0.0585); opus against sonnet 1.03 to 2.4 times; sonnet, where it wins,
+  1.06 and 1.13 times.
+- With scarce opus the turns come to rest below the saving rule (0.6048 against 0.7026 USD), and one
+  repair of opus stays at cost. That rest is not shown to be an equilibrium: a bidder changes one
+  price at a time, and an offer of its own that stays at cost competes with the one it raises.
+- Limits: complete information and one round, no bidder learns anything by bidding; prices in steps of
+  3 %; cost is the measured mean until accepted, the spread of trial 14 is left out; the order of the
+  turns is fixed (by name).
+
+## Trial 17: list price with a queue against the auction (2026-12-06)
+
+A calculation on the measured rounds of trial 15, no runs (`listenpreis.py`, `round17/`). The question
+behind it: is one award for all orders better than what happens today, a list price and first come,
+first served? Three orders (one per task), each with its own number of waiting machines; opus can
+fill 0 to 6 stages; every bidder asks its cost until accepted times a factor (1, 2, 5, 10: what if
+the true cost were charged and lay above today's list price). Under the list price the orders arrive
+one after the other and each takes what is cheapest for itself from what is left; all orders of
+arrival and all ways of giving the counts to the tasks are calculated. The auction uses the same
+prices and finds the smallest sum of payments and waiting. Five profiles of waiting machines
+(30/10/1, 30/30/30, 60/30/15, 100/30/10, 200/20/2), 140 cases.
+
+| prices x | queue costs more than the auction, opus 1 to 3 units: mean, largest | orders better / worse off in the auction |
+|---|---|---|
+| 1 | 11.3 %, 25.5 % | 97 / 103 of 270 |
+| 2 | 3.8 %, 14.7 % | 48 / 76 of 270 |
+| 5 | 0.3 %, 2.8 % | 4 / 10 of 270 |
+| 10 | 0 %, 0 % | 0 / 0 of 270 |
+
+- The auction is never worse in the sum, and it is better only where capacity is scarce: with no opus
+  and with 5 or 6 units the queue loses at most 0.8 %. In between the queue gives opus to whoever
+  comes first, not to the order it helps most. That costs even when all orders wait equally
+  (30/30/30: up to 17.9 %), because the tasks differ in what opus saves them.
+- Dearer prices shrink the advantage. At 5 times the cost almost no order asks for opus any more, at
+  10 times none: the price rations by itself and nothing is left to allocate. The auction pays where
+  capacity is scarce at prices low enough that many want it.
+- The orders are better off in the sum, not each of them. An order in the auction pays what its
+  presence costs the others (pivot payment, to whoever runs the auction). With that payment the
+  orders together still bear less than in the queue in 13 of the 14 scarce cases with a loss at
+  prices x 1, but about as many single orders are worse off as better off (97 against 103): an order
+  that would have come first in the queue loses its luck.
+- Check: for 30/30/30 at prices x 1 the sums are those of the solver in trial 15 within 0.004 USD
+  (3 units 0.9308 against 0.9345, 6 units 0.9044 against 0.9066; the solver counts started seconds).
+- Limits: three orders and one scarce bidder; the counts of waiting machines are assumed; an order in
+  the queue decides for itself and at once, it does not wait for a better turn; bidders ask cost
+  times a factor and do not bid for themselves (trial 16); mean values, no spread.

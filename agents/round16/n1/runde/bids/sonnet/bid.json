@@ -1,0 +1,56 @@
+{
+  "auction": "agents-trial-16-n1",
+  "bidder": "sonnet",
+  "items": {
+    "a-bericht": {
+      "price": 223783,
+      "max": 1,
+      "attributes": {
+        "millis": 11546,
+        "success-ppm": 1000000
+      }
+    },
+    "a-reparatur": {
+      "price": 1276063,
+      "max": 1,
+      "attributes": {
+        "millis": 102657,
+        "success-ppm": 1000000
+      }
+    },
+    "b-bericht": {
+      "price": 332962,
+      "max": 1,
+      "attributes": {
+        "millis": 22012,
+        "success-ppm": 1000000
+      }
+    },
+    "b-reparatur": {
+      "price": 920987,
+      "max": 1,
+      "attributes": {
+        "millis": 76370,
+        "success-ppm": 1000000
+      }
+    },
+    "c-bericht": {
+      "price": 201906,
+      "max": 1,
+      "attributes": {
+        "millis": 11785,
+        "success-ppm": 1000000
+      }
+    },
+    "c-reparatur": {
+      "price": 618803,
+      "max": 1,
+      "attributes": {
+        "millis": 46730,
+        "success-ppm": 1000000
+      }
+    }
+  },
+  "rules": [],
+  "exclusive": []
+}

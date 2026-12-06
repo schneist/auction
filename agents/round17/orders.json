@@ -1,0 +1,68 @@
+{
+  "note": "Trial 17: list price with a queue against the auction. The three tasks of trial 15 (three bidders at measured cost until accepted); the orders differ in how many machines wait for them. Five profiles of waiting machines; every way of giving the counts of a profile to the tasks and every order of arrival is calculated.",
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../round15/mahnung"
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../round15/lager"
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../round15/gruss"
+    }
+  ],
+  "waiting": {
+    "usdPerHour": 0.47,
+    "profiles": [
+      [
+        30,
+        10,
+        1
+      ],
+      [
+        30,
+        30,
+        30
+      ],
+      [
+        60,
+        30,
+        15
+      ],
+      [
+        100,
+        30,
+        10
+      ],
+      [
+        200,
+        20,
+        2
+      ]
+    ]
+  },
+  "scarce": {
+    "bidder": "opus",
+    "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "costFactors": [
+    1,
+    2,
+    5,
+    10
+  ]
+}
