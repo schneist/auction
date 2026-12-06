@@ -1,0 +1,14 @@
+{
+ "conversation_id": "3d230a5e-a0a1-411b-8ba7-a4d20ca1049a",
+ "status": "SUCCESS",
+ "duration_seconds": 35.2663655,
+ "num_turns": 1,
+ "usage": {
+  "input_tokens": 23006,
+  "output_tokens": 5824,
+  "thinking_tokens": 4029,
+  "cache_read_tokens": 44723,
+  "total_tokens": 28830
+ },
+ "denied_actions": null
+}
