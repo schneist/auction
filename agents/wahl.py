@@ -32,6 +32,7 @@ rationed to one lot at a time, or gone.
 from __future__ import annotations
 
 import itertools
+import math
 import json
 import sys
 from pathlib import Path
@@ -82,8 +83,15 @@ def main(argv: list[str]) -> int:
                                 (b2, (1 - hc) * offer[b2][0] * (1 + cut), (1 - hs) * offer[b2][1] * (1 + cut))))
         return out
 
-    sets = {name: [[c * per_hour / 3600 for c in way] for counts in profiles for way in list(itertools.permutations(counts))]
-            for name, profiles in spec["waiting"]["profileSets"].items()}
+    sets = {}
+    for name, profiles in spec["waiting"]["profileSets"].items():
+        sets[name] = []
+        for counts in profiles:
+            ways = list(itertools.permutations(counts))
+            if len(ways) != math.factorial(len(counts)):
+                print("error: a profile of waiting machines does not count with all its orders (weights of the profiles differ)", file=sys.stderr)
+                return 1
+            sets[name] += [[c * per_hour / 3600 for c in way] for way in ways]
     rows = []
     for (time, ways), rates, factor, state, cut, util in itertools.product(sets.items(), spec["rates"], spec["providerPrice"], spec["largeModel"], spec["cut"], own["utilization"]):
         models = [b for b in provider if not (state == "out" and b == large)]
