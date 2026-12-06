@@ -1,0 +1,78 @@
+{
+ "note": "Trial 22: what a cut into stages has to earn. Whole orders by the models' own loop (round20, measured) against the same work cut into a hard and an easy stage. Parameters, not measurements: rates (at which haiku and sonnet get the hard part accepted, opus 1; 0 means never, the lot is not offered) and cut (share of work a cut adds).",
+ "whole": "../round20/eigen.json",
+ "shares": {
+  "mahnung": "../round15/mahnung",
+  "lager": "../round15/lager",
+  "gruss": "../round15/gruss"
+ },
+ "waiting": {
+  "usdPerHour": 0.47,
+  "profiles": [
+   [
+    30,
+    10,
+    1
+   ],
+   [
+    30,
+    30,
+    30
+   ],
+   [
+    60,
+    30,
+    15
+   ],
+   [
+    100,
+    30,
+    10
+   ],
+   [
+    200,
+    20,
+    2
+   ]
+  ]
+ },
+ "scarce": {
+  "bidder": "opus",
+  "atOnce": [
+   1,
+   3
+  ]
+ },
+ "cut": [
+  0.0,
+  0.1,
+  0.25,
+  0.5
+ ],
+ "rates": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.5,
+   0.75
+  ],
+  [
+   0.25,
+   0.625
+  ],
+  [
+   0.1,
+   0.55
+  ],
+  [
+   0.0,
+   0.5
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ]
+}

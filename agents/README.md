@@ -682,27 +682,33 @@ list price with every stage bought when the stage before is done; and the count 
 
 | prices x | opus at once | whole flow booked: over the auction, mean (largest) | bought by stage | count model | stages opus runs |
 |---|---|---|---|---|---|
-| 1 | 1 | 9.4 % (17.7 %) | 6.8 % (13.6 %) | 5.0 % (8.0 %) | 2.4 |
-| 1 | 2 | 3.2 % (5.3 %) | 1.1 % (4.6 %) | 3.2 % (5.0 %) | 3.7 |
-| 1 | 3 | 0.7 % (1.3 %) | 0.0 % | 1.4 % (2.9 %) | 4.3 |
-| 2 | 1 | 5.4 % (9.3 %) | 0.9 % (2.4 %) | 3.1 % (6.4 %) | 2.1 |
-| 2 | 2 | 0.4 % (1.0 %) | 0.0 % | 1.3 % (2.3 %) | 2.7 |
-| 5 | 1 | 0.8 % (3.5 %) | 0.1 % (0.4 %) | 0.8 % (3.2 %) | 1.2 |
+| 1 | 1 | 13.5 % (25.6 %) | 8.0 % (14.6 %) | 3.9 % (7.2 %) | 2.8 |
+| 1 | 2 | 12.2 % (19.0 %) | 2.6 % (5.9 %) | 3.1 % (4.8 %) | 3.9 |
+| 1 | 3 | 5.4 % (9.7 %) | 0.0 % | 1.4 % (2.9 %) | 4.3 |
+| 2 | 1 | 8.5 % (16.1 %) | 4.5 % (7.7 %) | 2.1 % (5.6 %) | 1.8 |
+| 2 | 2 | 2.4 % (4.0 %) | 0.2 % (0.8 %) | 1.3 % (2.3 %) | 2.7 |
+| 5 | 1 | 0.9 % (3.2 %) | 0.7 % (3.2 %) | 0.7 % (3.0 %) | 1.1 |
 
-- Time is capacity. One opus that runs one stage at a time fills 2.4 stages of the round on average,
+- Time is capacity. One opus that runs one stage at a time fills 2.8 stages of the round on average,
   because the stages do not all fall into the same seconds. The count model, which gave it one
-  stage, puts the round up to 8 % too dear.
+  stage, puts the round up to 7.2 % too dear.
 - Buying late beats booking early. Bought stage by stage the list price loses less against the
-  auction than with the whole flow booked on arrival, in 26 of 45 cases (worse in 1): an order that
+  auction than with the whole flow booked on arrival, in 27 of 45 cases (worse in none): an order that
   books both stages blocks opus for a report it needs a minute later, while another order waits now.
 - What remains for the auction is the order in which the scarce bidder takes its stages: up to
-  13.6 % with one opus at prices x 1, nothing once opus runs as many stages at once as there are
+  14.6 % with one opus at prices x 1, nothing once opus runs as many stages at once as there are
   orders. Dearer prices shrink it as in trial 17.
 - Check: with three stages at once nobody waits, and 30/30/30 at prices x 1 gives 0.9044 USD, the sum
   of trial 17 with 6 units.
 - Limits: seconds are means until accepted, so a stage is done exactly when expected; with the spread
   of real runs buying late should gain more, which is not calculated. All orders start together; no
   order arrives later or may be put off for a discount. Three orders, one scarce bidder, cost bids.
+- Corrected on 2026-12-06 (trial 23 found it): `zeitplan.py` took the stages in the order of the keys
+  of `attributes.json`, which is by name, so every flow ran its report before its repair. The order
+  now comes from the items of the round (`auction.json`). Figures before the correction, one opus at
+  prices x 1: whole flow 9.4 % (17.7 %), by stage 6.8 % (13.6 %), count model 5.0 % (8.0 %), 2.4
+  stages; buying late better in 26 of 45 cases. The statements stand, the whole flow booked on arrival
+  now loses more. Trial 17 has no order of stages and is not touched.
 
 ## Trial 19: the whole order as one stage of a flow (2026-12-06)
 
@@ -781,3 +787,84 @@ Probe with `eigen.sh` (haiku 5 runs, sonnet 1, opus 1 per task; 21 runs, 1.43 US
   times as long as sonnet and costs a sixth to an eighth. These tasks do not separate the models either.
 - Single runs, no measurement; no series was run. Tasks written by hand at this size are not where
   the small model fails; the selection of tasks needs a source outside this repository.
+
+## Trial 22: what a cut into stages has to earn (2026-12-06)
+
+A calculation, no runs (`schnitt.py`, `round22/`). Measured: cost and seconds of a whole order by each
+model's own loop (trial 20) and the share of the repair in opus' stage flow (0.86, 0.76, 0.77 of the
+cost), taken as the share of the hard part. Assumed, not measured: the rate at which haiku and sonnet
+get the hard part accepted (opus always does; 0 means never), and the share of work a cut adds to both
+stages. A failed whole order is done again as a whole, a failed hard stage alone. Three auctions with
+a timetable: whole orders only, stage lots only, both kinds of lots. Sum of payments and waiting, mean
+over the five profiles of trial 17, one opus at a time:
+
+| rate haiku, sonnet | whole orders only | gain from stage lots, cut adds 0 | adds 10 % | adds 25 % | lots opus gets |
+|---|---|---|---|---|---|
+| 1, 1 | 0.3787 | 0.0 % | 0.0 % | 0.0 % | 0 |
+| 0.5, 0.75 | 0.5816 | 7.9 % | 0.8 % | 0.0 % | 0 |
+| 0.25, 0.625 | 0.7330 | 11.3 % | 2.2 % | 0.0 % | 0 |
+| 0.1, 0.55 | 0.8403 | 12.9 % | 3.4 % | 0.1 % | 0.48 |
+| never, 0.5 | 0.8861 | 13.5 % | 3.8 % | 0.1 % | 0.84 |
+| never, never | 1.0727 | 15.6 % | 5.4 % | 0.1 % | 3 |
+
+- As long as every model gets the whole order accepted, a cut earns nothing: this is trial 20.
+- A cut earns when the hard part fails for the cheap models, because only that part is repeated and
+  the easy part goes to the cheapest model. It earns 8 to 16 % if cutting is free and almost nothing
+  once the cut adds a quarter of the work. Where only opus can do the hard part, the cut pays below
+  15 %, 30 % and 29 % of added work for the three tasks (no waiting, no scarcity):
+  (1 + cut) x (h + (1 - h) x haiku / opus) < 1.
+- The large model is hardly asked for. At a twenty-third of the price haiku with ten attempts is
+  still cheaper than opus with one; opus gets less than one lot of the round until the cheap models
+  never succeed. With independent attempts price alone keeps opus free.
+- Scarcity adds little: with only opus able to do the hard part the cut gains 15.6 % with one opus
+  at a time and 13.8 % with three (10 % added work: 5.4 % and 4.1 %).
+- Against it stands the one figure measured: in the stage flows of trials 2 to 15 writing the cache
+  was 38 to 41 % of the cost of a repair by opus or sonnet. If that is what a cut adds, it is above
+  every break-even here.
+- Limits: rates and the cost of a cut are assumed; attempts are independent, a model that fails a
+  task always is the last row only; the shares of the hard part come from another harness (ase)
+  than the costs (the CLI); three orders.
+
+## Trial 23: orders that arrive over time (2026-12-06)
+
+A calculation, no runs (`ankunft.py`, `round23/`). 12 orders on the stage offers of trial 15 arrive
+in groups of 1, 3 or 6, a group every 15 to 120 seconds per order in it, so the load does not depend
+on the size of the group; the count of waiting machines of an order is drawn (200 draws, seed 23).
+One opus at a time. A list price for opus, its cost times a markup, first come first served, against
+an auction held again at every event that knows nothing of later arrivals; the auction may count
+opus' cost times a markup in its award (a reserve). Compared is the cost of the whole: stages at
+cost plus waiting; the markup is money that changes hands.
+
+| seconds per order | group | list at cost over auction at cost | best markup of the list | list over auction, each at its best markup |
+|---|---|---|---|---|
+| 15 | 1 | 2.2 % | x 3 | 0.0 % |
+| 15 | 3 | 2.8 % | x 3 | 2.2 % |
+| 15 | 6 | 13.2 % | x 3 | 4.2 % |
+| 30 | 1 | 0.2 % | x 2 | 0.1 % |
+| 30 | 3 | 9.7 % | x 3 | 4.9 % |
+| 30 | 6 | 13.8 % | x 3 | 4.5 % |
+| 60 | 1 | 0.0 % | x 1 | 0.0 % |
+| 60 | 3 | 10.8 % | x 3 | 5.5 % |
+| 60 | 6 | 13.8 % | x 3 | 4.5 % |
+| 120 | 1 | 0.0 % | x 1 | 0.0 % |
+| 120 | 3 | 10.8 % | x 3 | 5.5 % |
+| 120 | 6 | 13.8 % | x 3 | 4.5 % |
+
+- Orders that come one by one need no auction: with the right markup the list price is as good
+  (0.0 to 0.1 %). The price does the rationing.
+- Orders that come together do: the list price at its best markup stays 2.2 to 5.5 % dearer than
+  the auction at its best reserve, at cost 2.8 to 13.8 %. What the auction adds is the order within
+  the group, not the level of the price.
+- Under steady heavy load (15 seconds per order, one by one) the auction at cost is not the best
+  either: counting opus at three times its cost lowers the cost of the whole by 7.4 %, for the list
+  and for the auction alike. An auction that does not see later arrivals lets opus fill up; the
+  markup is the price of the room it takes from them.
+- No one markup fits every load: the best is x 1 under light steady load and x 3 under heavy load or
+  in groups. With x 3 for all rows the list price is 8.9 % dearer than the auction (reserve x 1.5 for
+  all rows) under light steady load and 4.6 % cheaper under heavy steady load.
+- Check: three orders of 30 waiting machines arriving together give 1.0287 USD, the best timetable of
+  trial 18 for that case.
+- Limits: the auction is a rule held again at every event (which stages go to opus, the largest count
+  per second of work first), not the best timetable over all arrivals; arrivals are regular, only the
+  counts are drawn; one scarce bidder, one at a time; markups from a list of seven; stage offers of
+  the ase flows, not of the models' own loop.

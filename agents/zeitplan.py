@@ -48,7 +48,8 @@ def main(argv: list[str]) -> int:
     stage_offers = {}  # order -> list per stage of (bidder, price, seconds)
     for o in orders:
         att = json.loads((path.parent / o["round"] / "attributes.json").read_text(encoding="utf-8"))
-        stages = list(next(iter(att.values())))
+        # the order of the stages is that of the round's items; the keys of attributes.json are sorted by name
+        stages = [x["id"] for x in json.loads((path.parent / o["round"] / "auction.json").read_text(encoding="utf-8"))["items"]]
         stage_offers[o["id"]] = [[(b, a[st]["costPerAttempt"] / a[st]["successRate"], a[st]["secondsPerAttempt"] / a[st]["successRate"])
                                   for b, a in sorted(att.items()) if st in a and a[st]["successRate"] > 0] for st in stages]
     combos = {i: list(itertools.product(*stage_offers[i])) for i in ids}

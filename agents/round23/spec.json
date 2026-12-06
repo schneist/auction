@@ -1,0 +1,12 @@
+{
+ "note": "Trial 23: orders that arrive over time. The stage offers of trial 15; the scarce bidder runs one stage at a time. A fixed list price for the scarce bidder (its cost times a markup, first come first served) against an auction held again at every event. Counts of waiting machines are drawn from `counts` with the seed.",
+ "tasks": {"mahnung": "../round15/mahnung", "lager": "../round15/lager", "gruss": "../round15/gruss"},
+ "waiting": {"usdPerHour": 0.47, "counts": [1, 2, 10, 15, 20, 30, 30, 60, 100, 200]},
+ "scarce": {"bidder": "opus", "atOnce": 1},
+ "orders": 12,
+ "draws": 200,
+ "seed": 23,
+ "secondsBetweenOrders": [15, 30, 60, 120],
+ "burst": [1, 3, 6],
+ "markups": [1, 1.25, 1.5, 2, 3, 5, 1000]
+}
