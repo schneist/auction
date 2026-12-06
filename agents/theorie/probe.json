@@ -1,0 +1,16 @@
+{
+  "instances": 300,
+  "ordersPerInstance": [
+    2,
+    6
+  ],
+  "seed": 25,
+  "misreportsTried": 47280,
+  "failed": {
+    "loss": 0,
+    "best": 0,
+    "mean": 0,
+    "truth": 0
+  },
+  "equalRatiosGiveNoLoss": true
+}
