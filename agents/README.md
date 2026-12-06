@@ -960,3 +960,11 @@ a random queue (against the mean over all permutations), and that paying the del
 later orders makes the true report of the waiting cost a best reply (47 280 misreports). No
 deviation. Counter-checks, each red: payment with t[j] for t[i] (4387 misreports pay), factor a
 third for a half (300 of 300), order by w instead of w/t (202 of 300). No model calls, no trial.
+
+## Trial 25, in work: is there an equilibrium of pay-as-bid? (`gleichgewicht.py`, 2026-12-06)
+
+Not finished, no result recorded yet. `gleichgewicht.py RUNDE OUT` takes the rounds of trial 16 and
+lets a bidder change all its prices at once (trial 16 changed one price at a time). First runs: with
+1 and 10 waiting machines the turns of best replies rest after 2 turns in every order of the bidders;
+with 30 waiting machines no rest was found in 150 turns. The write-up follows when the run on the
+round with scarce opus is through.
