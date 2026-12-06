@@ -1,0 +1,245 @@
+{
+ "configs": [
+  {
+   "id": "kein-rabatt",
+   "roundsWithDiscount": 0,
+   "rules": [
+    {
+     "balance": 9901,
+     "balanceOfSuppliersPct": "11.1",
+     "bestGains": 0,
+     "bestGainsOfSurplusPct": "0.0",
+     "buyers": 364,
+     "buyersWithGain": 0,
+     "honestGains": 208572,
+     "largestGain": 0,
+     "rounds": 144,
+     "rule": "pivot",
+     "short": 0,
+     "statements": 4850,
+     "statementsWithGain": 0,
+     "suppliers": 89180,
+     "surplus": 218473,
+     "surplusLostAtBest": 0,
+     "surplusLostAtBestPct": "0.0"
+    },
+    {
+     "balance": 218473,
+     "balanceOfSuppliersPct": "245.0",
+     "bestGains": 181575,
+     "bestGainsOfSurplusPct": "83.1",
+     "buyers": 364,
+     "buyersWithGain": 278,
+     "honestGains": 0,
+     "largestGain": 2528,
+     "rounds": 144,
+     "rule": "pay-as-bid",
+     "short": 0,
+     "statements": 4850,
+     "statementsWithGain": 1730,
+     "suppliers": 89180,
+     "surplus": 218473,
+     "surplusLostAtBest": 5646,
+     "surplusLostAtBestPct": "2.6"
+    },
+    {
+     "balance": 9901,
+     "balanceOfSuppliersPct": "11.1",
+     "bestGains": 0,
+     "bestGainsOfSurplusPct": "0.0",
+     "buyers": 364,
+     "buyersWithGain": 0,
+     "honestGains": 208572,
+     "largestGain": 0,
+     "rounds": 144,
+     "rule": "pivot-covered",
+     "short": 0,
+     "statements": 4850,
+     "statementsWithGain": 0,
+     "suppliers": 89180,
+     "surplus": 218473,
+     "surplusLostAtBest": 0,
+     "surplusLostAtBestPct": "0.0"
+    }
+   ]
+  },
+  {
+   "id": "kleiner-rabatt",
+   "roundsWithDiscount": 57,
+   "rules": [
+    {
+     "balance": 5803,
+     "balanceOfSuppliersPct": "7.0",
+     "bestGains": 0,
+     "bestGainsOfSurplusPct": "0.0",
+     "buyers": 364,
+     "buyersWithGain": 0,
+     "honestGains": 208402,
+     "largestGain": 0,
+     "rounds": 142,
+     "rule": "pivot",
+     "short": 28,
+     "statements": 4874,
+     "statementsWithGain": 0,
+     "suppliers": 82474,
+     "surplus": 214205,
+     "surplusLostAtBest": 0,
+     "surplusLostAtBestPct": "0.0"
+    },
+    {
+     "balance": 214205,
+     "balanceOfSuppliersPct": "259.7",
+     "bestGains": 181051,
+     "bestGainsOfSurplusPct": "84.5",
+     "buyers": 364,
+     "buyersWithGain": 272,
+     "honestGains": 0,
+     "largestGain": 1984,
+     "rounds": 142,
+     "rule": "pay-as-bid",
+     "short": 0,
+     "statements": 4874,
+     "statementsWithGain": 1747,
+     "suppliers": 82474,
+     "surplus": 214205,
+     "surplusLostAtBest": 3327,
+     "surplusLostAtBestPct": "1.6"
+    },
+    {
+     "balance": 5994,
+     "balanceOfSuppliersPct": "7.3",
+     "bestGains": 147,
+     "bestGainsOfSurplusPct": "0.1",
+     "buyers": 364,
+     "buyersWithGain": 54,
+     "honestGains": 208211,
+     "largestGain": 9,
+     "rounds": 142,
+     "rule": "pivot-covered",
+     "short": 0,
+     "statements": 4874,
+     "statementsWithGain": 273,
+     "suppliers": 82474,
+     "surplus": 214205,
+     "surplusLostAtBest": 0,
+     "surplusLostAtBestPct": "0.0"
+    }
+   ]
+  },
+  {
+   "id": "grosser-rabatt",
+   "roundsWithDiscount": 84,
+   "rules": [
+    {
+     "balance": 891,
+     "balanceOfSuppliersPct": "1.0",
+     "bestGains": 0,
+     "bestGainsOfSurplusPct": "0.0",
+     "buyers": 362,
+     "buyersWithGain": 0,
+     "honestGains": 231756,
+     "largestGain": 0,
+     "rounds": 146,
+     "rule": "pivot",
+     "short": 42,
+     "statements": 4798,
+     "statementsWithGain": 0,
+     "suppliers": 91147,
+     "surplus": 232647,
+     "surplusLostAtBest": 0,
+     "surplusLostAtBestPct": "0.0"
+    },
+    {
+     "balance": 232647,
+     "balanceOfSuppliersPct": "255.2",
+     "bestGains": 202010,
+     "bestGainsOfSurplusPct": "86.8",
+     "buyers": 362,
+     "buyersWithGain": 294,
+     "honestGains": 0,
+     "largestGain": 2338,
+     "rounds": 146,
+     "rule": "pay-as-bid",
+     "short": 0,
+     "statements": 4798,
+     "statementsWithGain": 1915,
+     "suppliers": 91147,
+     "surplus": 232647,
+     "surplusLostAtBest": 6785,
+     "surplusLostAtBestPct": "2.9"
+    },
+    {
+     "balance": 4941,
+     "balanceOfSuppliersPct": "5.4",
+     "bestGains": 3140,
+     "bestGainsOfSurplusPct": "1.3",
+     "buyers": 362,
+     "buyersWithGain": 99,
+     "honestGains": 227706,
+     "largestGain": 206,
+     "rounds": 146,
+     "rule": "pivot-covered",
+     "short": 0,
+     "statements": 4798,
+     "statementsWithGain": 594,
+     "suppliers": 91147,
+     "surplus": 232647,
+     "surplusLostAtBest": 12,
+     "surplusLostAtBestPct": "0.0"
+    }
+   ]
+  }
+ ],
+ "spec": {
+  "configs": [
+   {
+    "discount": [
+     0,
+     0
+    ],
+    "id": "kein-rabatt",
+    "seed": 2801
+   },
+   {
+    "discount": [
+     1,
+     4
+    ],
+    "id": "kleiner-rabatt",
+    "seed": 2802
+   },
+   {
+    "discount": [
+     10,
+     40
+    ],
+    "id": "grosser-rabatt",
+    "seed": 2803
+   }
+  ],
+  "rounds": 150,
+  "rules": [
+   "pivot",
+   "pay-as-bid",
+   "pivot-covered"
+  ],
+  "valueTenths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12,
+   20
+  ],
+  "waitingTenths": [
+   0,
+   5,
+   20
+  ]
+ }
+}

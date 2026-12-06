@@ -1099,3 +1099,52 @@ cases, exact in fractions, the order counts its expected waiting plus its expect
   shape of the variation is assumed and the same for all orders; all orders present at once; the
   measured runs of trial 20 vary far less than this (25.6 to 40.9 s around 33.1 s for one task),
   the wide variation stands for tasks from outside, which are not measured yet.
+
+## Trial 28: three payment rules on the same clearings of the exchange (2026-12-06)
+
+A calculation, no runs (`regeln.py`, `round28/`), on the branch `boerse`. The exchange clears the
+bids of suppliers (LESS) and the orders of buyers (`auction/exchange.py`); `auction/settle.py`
+states what the buyers pay under three rules. Suppliers are paid their bids under all three.
+
+- `pivot`: a buyer pays what its presence costs everybody else.
+- `pay-as-bid`: a buyer pays all its orders are worth to it as stated.
+- `pivot-covered`: pivot, and where that does not cover the suppliers, the shortfall on top, shared
+  in proportion to what pivot leaves each buyer. Ends at exactly nothing in such a round.
+
+150 random rounds for each of three sizes of the quantity discount of one supplier (rounds without
+an award left out): none; 1 to 4 minor units a unit; 10 to 40 % of its cheaper price. Two or three
+buyers with one or two orders. For every buyer a grid of other statements: all its worths times
+0.1 to 0.9, 1.2, 2; its costs of waiting or of being late times 0, 0.5, 2. A gain is measured with
+the buyer's own worth at the times of the clearing its statement brings about.
+
+| discount | rounds, discount applied | rule | rounds short | left to the exchange, of the payments to the suppliers | buyers with a statement that gains | sum of the best gains, of the surplus | largest gain | surplus lost at the best statements |
+|---|---|---|---|---|---|---|---|---|
+| none | 144, 0 | pivot | 0 | 11.1 % | 0 of 364 | 0 | 0 | 0 |
+| | | pay-as-bid | 0 | 245.0 % | 278 of 364 | 83.1 % | 2528 | 2.6 % |
+| | | pivot-covered | 0 | 11.1 % | 0 of 364 | 0 | 0 | 0 |
+| 1 to 4 a unit | 142, 57 | pivot | 28 | 7.0 % | 0 of 364 | 0 | 0 | 0 |
+| | | pay-as-bid | 0 | 259.7 % | 272 of 364 | 84.5 % | 1984 | 1.6 % |
+| | | pivot-covered | 0 | 7.3 % | 54 of 364 | 0.1 % | 9 | 0 (of 214205) |
+| 10 to 40 % | 146, 84 | pivot | 42 | 1.0 % | 0 of 362 | 0 | 0 | 0 |
+| | | pay-as-bid | 0 | 255.2 % | 294 of 362 | 86.8 % | 2338 | 2.9 % |
+| | | pivot-covered | 0 | 5.4 % | 99 of 362 | 1.3 % | 206 | 12 of 232647 |
+
+- Under pivot no statement of the grid gains, and without a discount the exchange is never short.
+  With a discount it is short in 28 of 57 and 42 of 84 rounds where the discount applied; over all
+  rounds of the large discount it keeps 1.0 % of what the suppliers get.
+- Under pay-as-bid the exchange keeps the whole surplus if everybody states its worth, and nobody
+  does: 272 to 294 of the buyers gain by stating something else, and the best statements together
+  take 83.1 to 86.8 % of the surplus. What the exchange would really keep there is not calculated
+  (that needs a resting point of all buyers, as in trial 25 for the suppliers).
+- Covering the shortfall costs little of the property of pivot in these rounds: with the large
+  discount 99 of 362 buyers have a statement that gains, the best gains together are 1.3 % of the
+  surplus (3140 of 232647), and the clearings they bring about lose 12 of 232647.
+- Limits: one buyer deviates at a time and only on the grid; the suppliers' bids are fixed (they
+  gain by asking for more under every rule here); rounds are small and drawn, not measured; the
+  share rule is one of many ways to spread a shortfall.
+
+Checks (L#27): under pivot no statement gains, as the search of `tests/test_settle.py` found on
+other rounds and other statements; a buyer alone with a report worth 500 at a price of 100 gains
+350 under pay-as-bid by stating 150 (by hand: it pays 150 instead of 500); pivot-covered ends at
+nothing in every round where pivot is short; the rules run in the order of a list. The hand cases
+of the two new rules are in `tests/test_settle.py`.
