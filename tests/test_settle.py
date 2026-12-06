@@ -16,11 +16,11 @@ from auction.order import waiting_cost  # noqa: E402
 from tests.test_exchange import AUCTION, BIDS, EX, ORDERS, load  # noqa: E402
 
 
-def settled(auction_data=AUCTION, bid_data=BIDS, order_data=ORDERS):
+def settled(auction_data=AUCTION, bid_data=BIDS, order_data=ORDERS, rule="pivot"):
     auction, bids, orders = load(auction_data, bid_data, order_data)
     award = exchange.clear(auction, bids, orders, "r", "o")
     assert award["status"] == "optimal" and exchange.check_clearing(auction, bids, orders, "r", "o", award, "award") == []
-    return auction, bids, orders, award, settle.settle(auction, bids, orders, award)
+    return auction, bids, orders, award, settle.settle(auction, bids, orders, award, rule)
 
 
 def random_round(rng):
@@ -105,6 +105,40 @@ class SettlementTest(unittest.TestCase):
         self.assertEqual((s["buyersPay"], s["balance"]), (-40, -120))
         self.assertEqual(settle.check_settlement(auction, orders, award, s, "s"), [])
 
+    def test_the_other_rules_by_hand(self):
+        # the example: pay-as-bid takes every buyer's worth; nothing is short, so pivot-covered is pivot
+        auction, bids, orders, award, s = settled(rule="pay-as-bid")
+        self.assertEqual(([b["payment"] for b in s["buyers"]], s["balance"]), ([2778, 3840], 5743))
+        self.assertEqual(settle.check_settlement(auction, orders, award, s, "s"), [])
+        self.assertEqual([b["payment"] for b in settled(rule="pivot-covered")[4]["buyers"]], [660, 445])
+        # the discount of the test above, with worths 500 and 300: pivot pays each -20, 120 are short;
+        # the rule leaves 520 and 320, so 120 * 520 / 840 = 74.3 and 45.7: 74 and 46 on top
+        bid = copy.deepcopy(BIDS[1])
+        bid["items"]["bericht"]["price"] = 100
+        bid["rules"][0]["if"][0].update(items=["bericht"], atLeast=2)
+        bid["rules"][0]["then"].update(items=["bericht"], perUnit=60)
+        order_data = [{"auction": AUCTION["id"], "buyer": b, "orders": [{"id": "o", "workflow": "nur-bericht", "value": v}]} for b, v in (("kunde-a", 500), ("kunde-b", 300))]
+        auction, bids, orders, award, s = settled(bid_data=[bid], order_data=order_data, rule="pivot-covered")
+        self.assertEqual(([b["payment"] for b in s["buyers"]], s["balance"]), ([-20 + 74, -20 + 46], 0))
+        self.assertEqual(settle.check_settlement(auction, orders, award, s, "s"), [])
+        s["buyers"][0]["payment"], s["buyers"][1]["payment"] = 53, 27
+        self.assertEqual([i.code for i in settle.check_settlement(auction, orders, award, s, "s")], ["WrongTotal", "WrongTotal"])
+        self.assertEqual(settle.shares(7, [1, 1, 1]), [3, 2, 2])
+        self.assertEqual(settle.shares(0, [5, 5]), [0, 0])
+
+    def test_covered_ends_at_nothing_and_nobody_pays_more_than_its_worth(self):
+        rng = random.Random(2026)
+        short = 0
+        for case in range(60):
+            bid_data, order_data = random_round(rng)
+            auction, bids, orders, award, s = settled(bid_data=bid_data, order_data=order_data, rule="pivot-covered")
+            pivot = settle.settle(auction, bids, orders, award)
+            with self.subTest(case=case):
+                self.assertEqual(settle.check_settlement(auction, orders, award, s, "s"), [])
+                self.assertEqual(s["balance"], max(0, pivot["balance"]))
+                short += pivot["balance"] < 0
+        self.assertGreater(short, 5)
+
     def test_a_buyer_with_nothing_done_pays_nothing(self):
         order_data = ORDERS + [{"auction": AUCTION["id"], "buyer": "kunde-c", "orders": [{"id": "o", "workflow": "nur-bericht", "value": 5}]}]
         _, _, _, _, s = settled(order_data=order_data)
@@ -165,7 +199,8 @@ class SettlementTest(unittest.TestCase):
         self.assertEqual(codes(lambda t: t.update(balance=231)), ["WrongTotal"])
         self.assertEqual(codes(lambda t: t.update(suppliers=874)), ["WrongTotal"])
         self.assertEqual(codes(lambda t: t["buyers"].pop()), ["InvalidSettlement"])
-        self.assertEqual(codes(lambda t: t.update(rule="pay-as-bid")), ["AwardMismatch"])
+        self.assertEqual(codes(lambda t: t.update(rule="pay-as-bid")), ["WrongTotal", "WrongTotal"])
+        self.assertEqual(codes(lambda t: t.update(rule="other")), ["AwardMismatch"])
         self.assertEqual(codes(lambda t: t.update(status="feasible")), ["NotSolved"])
         self.assertEqual(codes(lambda t: t.pop("balance")), ["InvalidSettlement"])
 
@@ -185,6 +220,9 @@ class SettleCommandsTest(unittest.TestCase):
             code, out = self.cli("settle", a, r, o, c, s)
             self.assertEqual((code, out.startswith("ok settlement, buyers pay 11.05 USD, suppliers get 8.75 USD, left to the exchange 2.30 USD")), (0, True))
             self.assertEqual(self.cli("check-settlement", a, r, o, c, s)[0], 0)
+            code, out = self.cli("settle", a, r, o, c, str(t / "bid.json"), "pay-as-bid")
+            self.assertEqual((code, "left to the exchange 57.43 USD" in out), (0, True))
+            self.assertEqual(self.cli("settle", a, r, o, c, str(t / "x.json"), "other")[0], 2)
             data = json.loads((t / "settlement.json").read_text())
             data["buyers"][1]["payment"] -= 1
             (t / "settlement.json").write_text(json.dumps(data))

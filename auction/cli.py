@@ -26,7 +26,7 @@
   close-orders   AUCTION ORDERS OUT     collect confirmed orders from ORDERS/<buyer>/ into OUT
   clear          AUCTION ROUND ORDERSROUND OUT    clear the exchange: which orders are done, which supplier does which stage
   check-clearing AUCTION ROUND ORDERSROUND AWARD  the clearing is feasible and adds up (independent of the solver)
-  settle         AUCTION ROUND ORDERSROUND AWARD OUT  what each buyer pays for a clearing (its cost to the others) and what is left to the exchange
+  settle         AUCTION ROUND ORDERSROUND AWARD OUT [RULE]  RULE pivot (default), pay-as-bid or pivot-covered; what each buyer pays for a clearing (its cost to the others) and what is left to the exchange
   check-settlement AUCTION ROUND ORDERSROUND AWARD SETTLEMENT  the settlement follows from the clearing and adds up
 
 Exit codes: 0 valid, 1 invalid input (issues on stdout), 2 wrong usage.
@@ -185,7 +185,7 @@ def _exchange_command(cmd: str, args: list[str], out) -> int:
         return 0
     from . import settle
     if cmd == "settle":
-        result = settle.settle(auction, bids, orders, award)
+        result = settle.settle(auction, bids, orders, award, args[5] if len(args) == 6 else settle.RULE)
     else:
         result, issues = _read(args[4])
         if issues:
@@ -249,7 +249,8 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
     cmd, args = (argv[0], argv[1:]) if argv else ("", [])
     if (cmd, len(args)) in (("validate-order", 2), ("explain-order", 2), ("explain-order", 3), ("confirm-order", 3), ("check-confirm-order", 3)):
         return _order_command(cmd, args, out)
-    if (cmd, len(args)) in (("close-orders", 3), ("clear", 4), ("check-clearing", 4), ("settle", 5), ("check-settlement", 5)):
+    if (cmd, len(args)) in (("close-orders", 3), ("clear", 4), ("check-clearing", 4), ("settle", 5), ("check-settlement", 5)) or (
+            cmd == "settle" and len(args) == 6 and args[5] in ("pivot", "pay-as-bid", "pivot-covered")):
         return _exchange_command(cmd, args, out)
     if cmd == "validate" and len(args) in (1, 2):
         auction, bid, digest, issues = _load(args[0], args[1] if len(args) == 2 else None)
