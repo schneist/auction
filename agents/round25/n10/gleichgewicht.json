@@ -1,0 +1,461 @@
+{
+  "tolerance": 0.0002,
+  "solves": 3931,
+  "repliesToCost": {
+    "payments": 0.316347,
+    "paymentsAndWaiting": 0.602273,
+    "sameAssignment": true,
+    "margins": {
+      "haiku": 0.079841,
+      "opus": 0.055058,
+      "sonnet": 0.0
+    },
+    "factors": {
+      "haiku": {
+        "a-bericht": 4.839,
+        "a-reparatur": 1.0,
+        "b-bericht": 7.455,
+        "b-reparatur": 3.144,
+        "c-bericht": 1.0,
+        "c-reparatur": 7.044
+      },
+      "opus": {
+        "a-bericht": 1.0,
+        "a-reparatur": 1.384,
+        "b-bericht": 1.0,
+        "b-reparatur": 1.0,
+        "c-bericht": 1.057,
+        "c-reparatur": 1.0
+      },
+      "sonnet": {
+        "a-bericht": 1.0,
+        "a-reparatur": 1.0,
+        "b-bericht": 1.0,
+        "b-reparatur": 1.0,
+        "c-bericht": 1.0,
+        "c-reparatur": 1.0
+      }
+    },
+    "largestGainByReply": {
+      "haiku": 1e-07,
+      "opus": 0.0,
+      "sonnet": 0.0
+    },
+    "equilibrium": true
+  },
+  "atCost": {
+    "payments": 0.181448,
+    "paymentsAndWaiting": 0.467374,
+    "assignment": {
+      "a-bericht": "haiku",
+      "b-bericht": "haiku",
+      "b-reparatur": "haiku",
+      "c-reparatur": "haiku",
+      "a-reparatur": "opus",
+      "c-bericht": "opus"
+    }
+  },
+  "coalitions": {
+    "haiku": 0.6565,
+    "opus": 0.548921,
+    "sonnet": 0.713879,
+    "haiku+opus": 0.467374,
+    "haiku+sonnet": 0.522632,
+    "opus+sonnet": 0.548921,
+    "haiku+opus+sonnet": 0.467374
+  },
+  "saving": {
+    "haiku": 0.081547,
+    "opus": 0.055258,
+    "sonnet": 0.0
+  },
+  "savingRulePayments": 0.318252,
+  "core": {
+    "bounds": {
+      "haiku": 0.081547,
+      "opus": 0.055258,
+      "sonnet": 0.0,
+      "haiku+opus": 0.246505,
+      "haiku+sonnet": 0.081547,
+      "opus+sonnet": 0.189126
+    },
+    "savingsInCore": true,
+    "largestSumOfMargins": 0.136804,
+    "largestPayments": 0.318252,
+    "biddersWithoutBound": []
+  },
+  "bestReplies": [
+    {
+      "order": [
+        "haiku",
+        "opus",
+        "sonnet"
+      ],
+      "rest": true,
+      "turns": 2,
+      "payments": 0.316347,
+      "paymentsAndWaiting": 0.602273,
+      "sameAssignment": true,
+      "margins": {
+        "haiku": 0.079841,
+        "opus": 0.055058,
+        "sonnet": 0.0
+      },
+      "factors": {
+        "haiku": {
+          "a-bericht": 4.839,
+          "a-reparatur": 1.0,
+          "b-bericht": 7.455,
+          "b-reparatur": 3.144,
+          "c-bericht": 1.0,
+          "c-reparatur": 7.044
+        },
+        "opus": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.384,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.057,
+          "c-reparatur": 1.0
+        },
+        "sonnet": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.0,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.0,
+          "c-reparatur": 1.0
+        }
+      },
+      "won": {
+        "haiku": [
+          "a-bericht",
+          "b-bericht",
+          "b-reparatur",
+          "c-reparatur"
+        ],
+        "opus": [
+          "a-reparatur",
+          "c-bericht"
+        ],
+        "sonnet": []
+      },
+      "largestGainByReply": {
+        "haiku": 1e-07,
+        "opus": 0.0,
+        "sonnet": 0.0
+      },
+      "equilibrium": true
+    },
+    {
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "rest": true,
+      "turns": 2,
+      "payments": 0.316347,
+      "paymentsAndWaiting": 0.602273,
+      "sameAssignment": true,
+      "margins": {
+        "haiku": 0.079841,
+        "opus": 0.055058,
+        "sonnet": 0.0
+      },
+      "factors": {
+        "haiku": {
+          "a-bericht": 4.839,
+          "a-reparatur": 1.0,
+          "b-bericht": 7.455,
+          "b-reparatur": 3.144,
+          "c-bericht": 1.0,
+          "c-reparatur": 7.044
+        },
+        "opus": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.384,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.057,
+          "c-reparatur": 1.0
+        },
+        "sonnet": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.0,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.0,
+          "c-reparatur": 1.0
+        }
+      },
+      "won": {
+        "haiku": [
+          "a-bericht",
+          "b-bericht",
+          "b-reparatur",
+          "c-reparatur"
+        ],
+        "opus": [
+          "a-reparatur",
+          "c-bericht"
+        ],
+        "sonnet": []
+      },
+      "largestGainByReply": {
+        "haiku": 1e-07,
+        "opus": 0.0,
+        "sonnet": 0.0
+      },
+      "equilibrium": true
+    },
+    {
+      "order": [
+        "opus",
+        "haiku",
+        "sonnet"
+      ],
+      "rest": true,
+      "turns": 2,
+      "payments": 0.316347,
+      "paymentsAndWaiting": 0.602273,
+      "sameAssignment": true,
+      "margins": {
+        "haiku": 0.079841,
+        "opus": 0.055058,
+        "sonnet": 0.0
+      },
+      "factors": {
+        "haiku": {
+          "a-bericht": 4.839,
+          "a-reparatur": 1.0,
+          "b-bericht": 7.455,
+          "b-reparatur": 3.144,
+          "c-bericht": 1.0,
+          "c-reparatur": 7.044
+        },
+        "opus": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.384,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.057,
+          "c-reparatur": 1.0
+        },
+        "sonnet": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.0,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.0,
+          "c-reparatur": 1.0
+        }
+      },
+      "won": {
+        "haiku": [
+          "a-bericht",
+          "b-bericht",
+          "b-reparatur",
+          "c-reparatur"
+        ],
+        "opus": [
+          "a-reparatur",
+          "c-bericht"
+        ],
+        "sonnet": []
+      },
+      "largestGainByReply": {
+        "haiku": 0.0,
+        "opus": 1e-07,
+        "sonnet": 0.0
+      },
+      "equilibrium": true
+    },
+    {
+      "order": [
+        "opus",
+        "sonnet",
+        "haiku"
+      ],
+      "rest": true,
+      "turns": 2,
+      "payments": 0.316347,
+      "paymentsAndWaiting": 0.602273,
+      "sameAssignment": true,
+      "margins": {
+        "haiku": 0.079841,
+        "opus": 0.055058,
+        "sonnet": 0.0
+      },
+      "factors": {
+        "haiku": {
+          "a-bericht": 4.839,
+          "a-reparatur": 1.0,
+          "b-bericht": 7.455,
+          "b-reparatur": 3.144,
+          "c-bericht": 1.0,
+          "c-reparatur": 7.044
+        },
+        "opus": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.384,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.057,
+          "c-reparatur": 1.0
+        },
+        "sonnet": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.0,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.0,
+          "c-reparatur": 1.0
+        }
+      },
+      "won": {
+        "haiku": [
+          "a-bericht",
+          "b-bericht",
+          "b-reparatur",
+          "c-reparatur"
+        ],
+        "opus": [
+          "a-reparatur",
+          "c-bericht"
+        ],
+        "sonnet": []
+      },
+      "largestGainByReply": {
+        "haiku": 0.0,
+        "opus": 1e-07,
+        "sonnet": 0.0
+      },
+      "equilibrium": true
+    },
+    {
+      "order": [
+        "sonnet",
+        "haiku",
+        "opus"
+      ],
+      "rest": true,
+      "turns": 2,
+      "payments": 0.316347,
+      "paymentsAndWaiting": 0.602273,
+      "sameAssignment": true,
+      "margins": {
+        "haiku": 0.079841,
+        "opus": 0.055058,
+        "sonnet": 0.0
+      },
+      "factors": {
+        "haiku": {
+          "a-bericht": 4.839,
+          "a-reparatur": 1.0,
+          "b-bericht": 7.455,
+          "b-reparatur": 3.144,
+          "c-bericht": 1.0,
+          "c-reparatur": 7.044
+        },
+        "opus": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.384,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.057,
+          "c-reparatur": 1.0
+        },
+        "sonnet": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.0,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.0,
+          "c-reparatur": 1.0
+        }
+      },
+      "won": {
+        "haiku": [
+          "a-bericht",
+          "b-bericht",
+          "b-reparatur",
+          "c-reparatur"
+        ],
+        "opus": [
+          "a-reparatur",
+          "c-bericht"
+        ],
+        "sonnet": []
+      },
+      "largestGainByReply": {
+        "haiku": 1e-07,
+        "opus": 0.0,
+        "sonnet": 0.0
+      },
+      "equilibrium": true
+    },
+    {
+      "order": [
+        "sonnet",
+        "opus",
+        "haiku"
+      ],
+      "rest": true,
+      "turns": 2,
+      "payments": 0.316347,
+      "paymentsAndWaiting": 0.602273,
+      "sameAssignment": true,
+      "margins": {
+        "haiku": 0.079841,
+        "opus": 0.055058,
+        "sonnet": 0.0
+      },
+      "factors": {
+        "haiku": {
+          "a-bericht": 4.839,
+          "a-reparatur": 1.0,
+          "b-bericht": 7.455,
+          "b-reparatur": 3.144,
+          "c-bericht": 1.0,
+          "c-reparatur": 7.044
+        },
+        "opus": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.384,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.057,
+          "c-reparatur": 1.0
+        },
+        "sonnet": {
+          "a-bericht": 1.0,
+          "a-reparatur": 1.0,
+          "b-bericht": 1.0,
+          "b-reparatur": 1.0,
+          "c-bericht": 1.0,
+          "c-reparatur": 1.0
+        }
+      },
+      "won": {
+        "haiku": [
+          "a-bericht",
+          "b-bericht",
+          "b-reparatur",
+          "c-reparatur"
+        ],
+        "opus": [
+          "a-reparatur",
+          "c-bericht"
+        ],
+        "sonnet": []
+      },
+      "largestGainByReply": {
+        "haiku": 0.0,
+        "opus": 1e-07,
+        "sonnet": 0.0
+      },
+      "equilibrium": true
+    }
+  ]
+}

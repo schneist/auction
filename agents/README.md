@@ -961,10 +961,90 @@ later orders makes the true report of the waiting cost a best reply (47 280 misr
 deviation. Counter-checks, each red: payment with t[j] for t[i] (4387 misreports pay), factor a
 third for a half (300 of 300), order by w instead of w/t (202 of 300). No model calls, no trial.
 
-## Trial 25, in work: is there an equilibrium of pay-as-bid? (`gleichgewicht.py`, 2026-12-06)
+## Trial 25: is there an equilibrium of pay-as-bid? (`gleichgewicht.py`, 2026-12-06)
 
-Not finished, no result recorded yet. `gleichgewicht.py RUNDE OUT` takes the rounds of trial 16 and
-lets a bidder change all its prices at once (trial 16 changed one price at a time). First runs: with
-1 and 10 waiting machines the turns of best replies rest after 2 turns in every order of the bidders;
-with 30 waiting machines no rest was found in 150 turns. The write-up follows when the run on the
-round with scarce opus is through.
+A calculation on the four rounds of trial 16, no runs (`gleichgewicht.py RUNDE OUT`, `round25/`).
+Trial 16 let a bidder change one price at a time and could not say whether its rest was an
+equilibrium. Here a bidder knows the round and the other bids and changes all six prices at once:
+for every set of stages it could win, a linear programme finds the highest prices that still win
+exactly that set (a step of 0.0001 USD below the point of indifference), and the solver confirms the
+reply. A profile counts as an equilibrium when no bidder gains more than 0.0002 USD by its best
+reply. Turns of best replies run in all six orders of the bidders, 150 turns at most.
+
+| round | bids at cost | saving rule | best replies | equilibrium |
+|---|---|---|---|---|
+| 1 waiting machine | 0.0585 | 0.3160 | rest after 2 turns in all six orders, 0.3153 | yes |
+| 10 waiting machines | 0.1814 | 0.3183 | rest after 2 turns in all six orders, 0.3163 | yes |
+| 30 waiting machines | 0.3701 | 0.7005 | no rest in 150 turns; cut off at 0.7070 or 0.5384 | none found |
+| 30 waiting machines, 3 units of opus | 0.3431 | 0.7026 | no rest in 150 turns; cut off between 0.2248 and 0.7589 | none found |
+
+- With little waiting there is an equilibrium, it keeps the assignment of the bids at cost and pays
+  what the saving rule pays, less the steps of underbidding (0.3153 against 0.3160 and 0.3163
+  against 0.3183 USD). Paying the bid and paying the saving are the same thing there.
+- With 30 waiting machines the turns do not come to rest in any order. The payments at the cut-off
+  depend on who moved last and reach from a third of the saving rule to above it (0.2248 to
+  0.7589 against 0.7026 USD with scarce opus); in half of the orders the assignment is no longer
+  the one of the bids at cost. No equilibrium in pure prices was found; that none exists is not
+  shown.
+- The reason is in the bid language, not in the bidders: a price per stage, while the waiting of an
+  order counts in started seconds over both of its stages. The worth of one stage to the buyer
+  depends on who gets the other one, and a bidder cannot say that with six separate prices. In the
+  round with 30 waiting machines the best reply of opus to bids at cost gives up the assignment of
+  the bids at cost (margin 0.3286 against a saving of 0.3304 USD), and haiku then gains by
+  replying again.
+- The savings of the saving rule lie in the core in all four rounds (no group of bidders and the
+  buyer does better without the rest). The saving rule has a stable outcome where paying the bid
+  has none found.
+- For the paper this is a counterexample, not an equilibrium result: prices per stage under
+  complementary stages need not have a resting point, which speaks for a payment rule that does
+  not ask the bidders to guess (trial 14, `knowledge/o71/theorie.md`).
+- Checked another way: the payments at cost and the saving rule are the figures of trial 16, which
+  come from `eigennutz.py` and `abrechnung.py` (0.0585, 0.1814, 0.3701, 0.3431 and 0.3160, 0.3183,
+  0.7005, 0.7026). The test for an equilibrium says yes on the two small rounds and no on the two
+  large ones, so both answers occur on real cases.
+- Limits: complete information, one round, pure prices only (no mixed bids); best replies in steps
+  of 0.0001 USD, gains below 0.0002 USD count as none; 150 turns; a bidder that wins nothing and
+  cannot gain returns to its cost. A different rule of turns could come to rest where this one
+  does not.
+
+## Trial 26: a priority menu against the queue and the best order (2026-12-06)
+
+The review of Gemini (`GEMINI_REVIEW_O71_20261206.md` in agentic-step-engine, question 4) asks for
+the opponent providers sell today: a menu of priority classes. A calculation, no runs (`menue.py`,
+`round26/`), in the model of `knowledge/o71/theorie.md`: one scarce place, n orders present
+together, an order holds the place for the seconds opus needed for a whole order in trial 20 (drawn
+between a task's fastest and slowest run) and waits at the cost of its waiting machines. The queue
+serves in random order; the best order is by waiting cost per second (what an auction with the
+payment of the delay does); a menu of K classes cuts the orders on that ratio and serves a class in
+random order. "Own" cuts are the best for the orders present, "fixed" cuts are chosen once on 1000
+draws and used unchanged on 1000 others, for 3, 6 and 12 orders alike. Counts of waiting machines:
+wide (those of trial 23, 1 to 200) and narrow (10 to 30).
+
+| counts | orders | queue over best order (waiting cost) | 2 classes remove: own, fixed | 3 classes | 4 classes |
+|---|---|---|---|---|---|
+| wide | 3 | 46.7 % | 89.3 %, 52.9 % | 100 %, 77.0 % | 100 %, 84.6 % |
+| wide | 6 | 81.3 % | 82.0 %, 68.0 % | 94.8 %, 85.4 % | 98.5 %, 91.2 % |
+| wide | 12 | 111.1 % | 78.7 %, 74.8 % | 92.0 %, 88.1 % | 96.5 %, 93.6 % |
+| narrow | 3 | 15.4 % | 86.9 %, 66.4 % | 100 %, 80.8 % | 100 %, 88.4 % |
+| narrow | 6 | 22.0 % | 79.1 %, 71.9 % | 93.4 %, 86.4 % | 97.8 %, 92.6 % |
+| narrow | 12 | 27.1 % | 76.4 %, 73.7 % | 90.7 %, 87.9 % | 95.5 %, 93.5 % |
+
+- A posted menu takes most of what the best order has over the queue: 52.9 to 74.8 % with two
+  classes, 77.0 to 88.1 % with three, 84.6 to 93.6 % with four (fixed cuts, on draws the cuts were
+  not chosen on; standard errors of the means at most 1.1 points for the queue and 0.4 for the menus
+  of 12 orders, see `menue.json`). What is left for an auction over a menu of three classes is 12 to
+  23 % of the queue's loss.
+- A menu fits a full house better than a small one: fixed cuts lose most against the best cuts
+  when few orders are present (3 orders, two classes: 52.9 against 89.3 %), because the same cuts
+  must serve every load. This is the finding of trial 23 (the right markup depends on the load) for
+  menus.
+- The spread of the time values sets the size of the whole question: the queue costs 15 to 27 %
+  more waiting than the best order with narrow counts and 47 to 111 % with wide ones. The share a
+  menu removes hardly depends on it.
+- Checks, each against a second way, on 200 drawn instances: the formula for the queue against all
+  permutations; the best cuts against every way of cutting; as many classes as orders lose nothing;
+  one class is the queue. Counter-checks, each red with "checks FAILED": a third for a half in the
+  formula, 0.9 on the loss inside a class, order by waiting cost instead of waiting cost per second.
+- Limits: waiting cost only, no payments and no choice among models; all orders present together;
+  that an order picks the class of its ratio is assumed, the prices that make it do so are not
+  calculated; the counts of waiting machines are assumed; one scarce place; no stages.
