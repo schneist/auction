@@ -1,0 +1,1 @@
+Der Build ist rot. Lies README.md, es ist die Spezifikation. Bringe den Code unter src/ in Übereinstimmung mit ihr (test/, run-tests.sh und README.md nicht ändern, nur die Standardbibliothek) und prüfe mit ./run-tests.sh. Die sichtbaren Tests sind nur Beispiele; abgenommen wird gegen die ganze Spezifikation.
