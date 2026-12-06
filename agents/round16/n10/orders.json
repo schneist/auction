@@ -1,0 +1,37 @@
+{
+  "note": "The round of trial 15 (three bidders at cost) with 10 waiting machine(s) of 0.47 USD/h and 6 units of opus.",
+  "capacity": {
+    "bidder": "opus",
+    "from": 6,
+    "to": 6,
+    "write": 6
+  },
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../../round15/mahnung",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.0013055555555555555
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../../round15/lager",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.0013055555555555555
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../../round15/gruss",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.0013055555555555555
+    }
+  ],
+  "auction": "agents-trial-16-n10",
+  "title": "Coordination trial 16: selfish bidders, 10 waiting, opus 6"
+}

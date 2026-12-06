@@ -1,0 +1,67 @@
+{
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../../round15/mahnung",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.003916666666666666
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../../round15/lager",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.003916666666666666
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../../round15/gruss",
+      "untilAccepted": true,
+      "deadlineSeconds": 0,
+      "lateCostPerSecond": 0.003916666666666666
+    }
+  ],
+  "capacity": {
+    "bidder": "opus",
+    "from": 3,
+    "to": 3,
+    "write": 3
+  },
+  "awards": [
+    {
+      "capacity": 3,
+      "status": "optimal",
+      "payments": 0.343098,
+      "lateCost": 0.5914217,
+      "total": 0.9345197,
+      "used": 3,
+      "orders": [
+        {
+          "order": "a",
+          "assignment": "opus-sonnet",
+          "late": true,
+          "lateSeconds": 63,
+          "seconds": 63.0
+        },
+        {
+          "order": "b",
+          "assignment": "opus-haiku",
+          "late": true,
+          "lateSeconds": 50,
+          "seconds": 49.9
+        },
+        {
+          "order": "c",
+          "assignment": "opus-sonnet",
+          "late": true,
+          "lateSeconds": 38,
+          "seconds": 37.2
+        }
+      ]
+    }
+  ]
+}
