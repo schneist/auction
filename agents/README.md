@@ -756,3 +756,28 @@ per attempt divided by the rate, summed).
   agent step against the CLI with its own tools and system prompt), so the table does not say what
   the cut alone costs. The stage flows ran on another day, with 10 to 20 attempts per stage. Three
   small tasks with a test script; one family of models; 30 runs side by side.
+
+## Trial 21: three larger tasks, probe only (2026-12-06)
+
+To find work where the small model fails with its own loop: three tasks with real tests (pytest) and
+an acceptance the model does not see (`aufgaben/oeffnung`, `aufgaben/lagerbuch`,
+`aufgaben/zuordnung`; `goal.txt`, `check.sh`, `abnahme/`). `oeffnung`: rules such as
+`Fr 22:00-01:00/60; aus 2026-12-24` to the next dates, 444 seeded cases against a reference.
+`lagerbuch`: a ledger in four modules with eight seeded faults, two of them shown by the visible
+tests, six only by the specification; 2631 seeded calls against the reference. `zuordnung`:
+cheapest assignment under capacities where the starting code is greedy; 165 seeded cases, the
+reference itself checked against brute force. Each `check.sh` rejects the fixture and accepts the
+reference, and each of the eight faults of `lagerbuch` alone turns the acceptance red.
+
+Probe with `eigen.sh` (haiku 5 runs, sonnet 1, opus 1 per task; 21 runs, 1.43 USD by the tariff):
+
+| task | haiku: accepted, USD, s | sonnet | opus |
+|---|---|---|---|
+| oeffnung | 4/5, 0.0205, 107 | 1/1, 0.1279, 45 | 1/1, 0.2880, 74 |
+| lagerbuch | 5/5, 0.0208, 90 | 1/1, 0.1214, 42 | 1/1, 0.3672, 86 |
+| zuordnung | 5/5, 0.0097, 44 | 1/1, 0.0747, 26 | 1/1, 0.1925, 50 |
+
+- haiku is accepted in 14 of 15 runs, also on the six faults no visible test shows. It takes 1.7 to 2.4
+  times as long as sonnet and costs a sixth to an eighth. These tasks do not separate the models either.
+- Single runs, no measurement; no series was run. Tasks written by hand at this size are not where
+  the small model fails; the selection of tasks needs a source outside this repository.
