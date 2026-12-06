@@ -19,8 +19,7 @@ other bids and is paid its bid. Other than there a bidder sets all its prices at
 4. The profile in which every bidder plays its best reply to the others at cost, and whether any bidder gains by a
    reply to that profile. If none does, it is an equilibrium up to the tolerance.
 3. Turns of best replies from the bids at cost, in every order of the bidders, until no bidder gains more than a
-   tolerance by a reply (at most 25 turns). A bidder that wins nothing and cannot gain goes back to its cost; without
-   that two bidders underbid each other by the smallest step for thousands of turns. A profile at which no bidder gains is an equilibrium up to that tolerance.
+   tolerance by a reply (at most 150 turns). A bidder that wins nothing and cannot gain goes back to its cost. A profile at which no bidder gains is an equilibrium up to that tolerance.
 """
 
 from __future__ import annotations
@@ -40,9 +39,9 @@ from auction import winner  # noqa: E402
 from auction.canonical import bid_hash  # noqa: E402
 from auction.model import parse_bid  # noqa: E402
 
-TOL = 2e-5   # USD: a gain below it is none (prices are whole units of 1e-7 USD, the solver counts started seconds)
-STEP = 5e-7  # USD: by how much the buyer must prefer the set a bidder aims at
-TURNS = 25
+TOL = 2e-4   # USD: a gain below it is none
+STEP = 1e-4  # USD: by how much the buyer must prefer the set a bidder aims at, so also the step of underbidding
+TURNS = 150
 
 
 def lp(n, cost_vec, rows, lower, upper, maximize):
