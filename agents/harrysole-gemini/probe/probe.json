@@ -1,0 +1,48 @@
+{
+ "hydrogen-medium-oeffnung": {
+  "runs": 1,
+  "accepted": 1,
+  "seconds": {
+   "mean": 75.5,
+   "min": 75.5,
+   "max": 75.5
+  },
+  "totalTokens": {
+   "mean": 40983,
+   "min": 40983,
+   "max": 40983
+  },
+  "each": [
+   {
+    "run": "run-1",
+    "accepted": true,
+    "seconds": 75.5,
+    "exit": 0,
+    "totalTokens": 40983
+   }
+  ]
+ },
+ "neon-high-oeffnung": {
+  "runs": 1,
+  "accepted": 1,
+  "seconds": {
+   "mean": 260.7,
+   "min": 260.7,
+   "max": 260.7
+  },
+  "totalTokens": {
+   "mean": 78053,
+   "min": 78053,
+   "max": 78053
+  },
+  "each": [
+   {
+    "run": "run-1",
+    "accepted": true,
+    "seconds": 260.7,
+    "exit": 0,
+    "totalTokens": 78053
+   }
+  ]
+ }
+}
