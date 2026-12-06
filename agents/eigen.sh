@@ -7,6 +7,7 @@
 set -u
 [ $# -eq 4 ] || { echo "usage: $0 N OUT TASK BIDDER" >&2; exit 2; }
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh <name> <dir> $0 ..." >&2; exit 2; }
+[ -n "${ASE_KOSTEN:-}" ] || { echo "$0: set ASE_KOSTEN to the cost told to the user before this start, e.g. ASE_KOSTEN='0.60 USD, said 07:10' (also for one probe run)" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd); n=$1; mkdir -p "$2"; out=$(cd "$2" && pwd); task=$(cd "$3" && pwd) || exit 2; b=$4
 [ -d "$task/fixture" ] && [ -f "$task/check.sh" ] && { [ -f "$task/goal.txt" ] || [ -f "$task/ganz.flow.json" ]; } && [ -f "$here/configs/$b.json" ] || { echo "$task or configs/$b.json incomplete" >&2; exit 2; }
 model=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model"]["model"])' "$here/configs/$b.json") || exit 2
