@@ -1,0 +1,3 @@
+auction agenten-2026-12
+buyer kunde-b
+hash sha256:b082f340314e32d1becb77dbd527c67e001aca2e005225b30ab976739821ebf5

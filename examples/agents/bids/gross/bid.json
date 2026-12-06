@@ -1,0 +1,6 @@
+{ "auction": "agenten-2026-12", "bidder": "gross",
+  "items": { "reparatur": { "price": 400, "max": 12, "attributes": { "millis": 30000, "success-ppm": 990000 } },
+             "bericht":   { "price": 120, "max": 12, "attributes": { "millis": 12000, "success-ppm": 995000 } } },
+  "rules": [],
+  "exclusive": [],
+  "capacity": [ { "id": "plaetze", "items": ["reparatur", "bericht"], "max": 2 } ] }

@@ -1,0 +1,306 @@
+"""Clearing an exchange: suppliers bid in LESS, buyers order runs of workflows (order.py), one programme decides
+which orders are done and which supplier does which stage of each.
+
+  maximise   the worth of the accepted orders - the payments to the suppliers - what waiting costs the buyers
+
+An order is accepted whole or not at all. A stage of an accepted order goes to exactly one supplier; what a
+supplier is paid follows from its LESS price function over the quantities it gets in all (so a quantity rule is a
+discount over the stages of many orders). The time of an order is the sum of the stated milliseconds of its
+stages (with untilAccepted: milliseconds x 1000000 / success rate, rounded up, what a stage takes until accepted);
+waiting and lateness are counted as the order states them. minSuccess bounds the product of the stated rates.
+Capacity is what the bids state (`capacity`, `max`); who is served before whom is not decided here.
+
+The solver works in floating point. Its solution is rounded and everything that is written (payments, times,
+waiting, surplus) is derived again in exact integer arithmetic; check_clearing checks an award without the solver.
+Payments here are the bids of the suppliers (pay-as-bid). What a buyer pays is a rule of its own, not part of this.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from fractions import Fraction
+from pathlib import Path
+
+from .canonical import bid_hash
+from .less import consistency_issues, payment
+from .model import PPM, SUCCESS_ATTRIBUTE, TIME_ATTRIBUTE, Auction, Bid, Issue, load_json
+from .order import BuyerOrder, Order, parse_order, waiting_cost
+from .winner import Entry, _build_bidder, _Model, _run_highs
+
+
+@dataclass(frozen=True)
+class OrderEntry:
+    buyer: str
+    hash: str
+    data: dict
+
+
+def close_orders(auction: Auction, folder: str) -> tuple[dict, list[Issue]]:
+    """Collect every <buyer>/ under folder with a valid order.json and the matching confirm.txt."""
+    from .cli import order_confirmation  # local import: cli imports this module
+
+    accepted, rejected = [], []
+    root = Path(folder)
+    if not root.is_dir():
+        return {}, [Issue("FileUnreadable", folder, "not a directory")]
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        order_path, conf_path = d / "order.json", d / "confirm.txt"
+        if not order_path.exists() or not conf_path.exists():
+            rejected.append({"folder": d.name, "reason": "order.json or confirm.txt missing"})
+            continue
+        data, issues = load_json(order_path.read_text(encoding="utf-8"))
+        order = None
+        if not issues:
+            order, issues = parse_order(data, auction)
+        if issues:
+            reason = "invalid order: " + "; ".join(f"{i.code} at {i.path}" for i in issues)
+        elif order.buyer != d.name:
+            reason = f"buyer {order.buyer!r} submitted in folder {d.name!r}"
+        elif conf_path.read_text(encoding="utf-8") != order_confirmation(auction.id, order.buyer, bid_hash(data)):
+            reason = "confirm.txt does not match the order (changed after confirmation?)"
+        else:
+            accepted.append({"buyer": d.name, "hash": bid_hash(data), "order": data})
+            continue
+        rejected.append({"folder": d.name, "reason": reason})
+    return {"auction": auction.id, "orders": accepted, "rejected": rejected}, []
+
+
+def load_orders(data: object, auction: Auction, path: str) -> tuple[list[tuple[OrderEntry, BuyerOrder]] | None, list[Issue]]:
+    """Re-check a closed file of orders: every order valid, hashes right, one file per buyer, and all buyers
+    together order no more of a stage than the auction announces."""
+    if not isinstance(data, dict) or set(data) != {"auction", "orders", "rejected"} or data["auction"] != auction.id:
+        return None, [Issue("InvalidRound", path, "expected {auction, orders, rejected} for this auction")]
+    out, seen, issues = [], set(), []
+    for i, e in enumerate(data["orders"] if isinstance(data["orders"], list) else []):
+        p = f"{path}:$.orders[{i}]"
+        if not isinstance(e, dict) or set(e) != {"buyer", "hash", "order"}:
+            issues.append(Issue("InvalidRound", p, "expected {buyer, hash, order}"))
+            continue
+        order, order_issues = parse_order(e["order"], auction)
+        if order_issues:
+            issues += [Issue(x.code, f"{p}.order{x.path[1:]}", x.message) for x in order_issues]
+        elif order.buyer != e["buyer"] or bid_hash(e["order"]) != e["hash"]:
+            issues.append(Issue("InvalidRound", p, "buyer or hash does not match the order"))
+        elif e["buyer"] in seen:
+            issues.append(Issue("InvalidRound", p, f"second file of {e['buyer']!r}"))
+        else:
+            seen.add(e["buyer"])
+            out.append((OrderEntry(e["buyer"], e["hash"], e["order"]), order))
+    if not issues:
+        for item in auction.items:
+            wanted = sum(1 for _, bo in out for o in bo.orders if item.id in auction.workflow(o.workflow).stages)
+            if wanted > item.quantity:
+                issues.append(Issue("TooMany", path, f"{wanted} orders need {item.id!r}, the auction announces {item.quantity}"))
+    return (None, issues) if issues else (out, [])
+
+
+def orders_hash(data: object) -> str:
+    return bid_hash({"auction": data["auction"], "orders": data["orders"]})
+
+
+def stage_millis(order: Order, offer) -> int:
+    """What a stage counts towards the time of this order, exact: the stated milliseconds per attempt, or with
+    untilAccepted what it takes until accepted (milliseconds x PPM / rate, rounded up)."""
+    millis = offer.attribute(TIME_ATTRIBUTE)
+    if not order.until_accepted:
+        return millis
+    return -((-millis * PPM) // offer.attribute(SUCCESS_ATTRIBUTE))
+
+
+def _all(orders: list[tuple[OrderEntry, BuyerOrder]]) -> list[tuple[str, Order]]:
+    return [(e.buyer, o) for e, bo in orders for o in bo.orders]
+
+
+def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[OrderEntry, BuyerOrder]],
+          round_hash: str, orders_digest: str, time_limit: float | None = None, tight: bool = True) -> dict:
+    m = _Model()
+    xs, cs = {}, {}
+    for entry, bid in bids:
+        xs[entry.bidder], cs[entry.bidder], _ = _build_bidder(m, bid, tight)
+    by = {e.bidder: b for e, b in bids}
+    link: dict[tuple[str, str], dict[int, float]] = {(b, i): {k: -1.0} for b, x in xs.items() for i, k in x.items()}
+    accept, assign = {}, {}
+    for buyer, o in _all(orders):
+        key = (buyer, o.id)
+        z = accept[key] = m.var(0, 1, -float(o.value))
+        time_terms: dict[int, float] = {}
+        rate_terms: dict[int, float] = {}
+        largest = 0
+        for stage in auction.workflow(o.workflow).stages:
+            row = {z: -1.0}
+            worst = 0
+            for b, bid in by.items():
+                offer = bid.offer(stage)
+                if offer is None:
+                    continue
+                a = assign[(key, stage, b)] = m.var(0, 1)
+                row[a] = 1.0
+                link[(b, stage)][a] = 1.0
+                time_terms[a] = float(stage_millis(o, offer))
+                rate_terms[a] = -math.log(offer.attribute(SUCCESS_ATTRIBUTE) / PPM)
+                worst = max(worst, stage_millis(o, offer))
+            m.row(row, lo=0, hi=0)                                   # the stage goes to one supplier, or the order is not done
+            largest += worst
+        if o.waiting is not None:                                    # every started `per` costs `amount`
+            per, amount = o.waiting
+            steps = m.var(0, -(-largest // per), float(amount))
+            m.row(time_terms | {steps: -float(per)}, hi=0)
+        elif o.deadline is not None:                                 # later than `max` costs `lateCost`, once
+            limit, late = o.deadline
+            if largest > limit:
+                flag = m.var(0, 1, float(late))
+                m.row(time_terms | {flag: -float(largest - limit)}, hi=limit)
+        if o.min_success is not None:
+            m.row(rate_terms, hi=-math.log(o.min_success / PPM) + 1e-9)
+    for terms in link.values():                                      # what a supplier gets of an item is what is assigned to it
+        m.row(terms, lo=0, hi=0)
+    for entry, bid in bids:
+        for c in bid.capacity:
+            m.row({xs[entry.bidder][i]: 1.0 for i in c.items}, hi=c.max)
+
+    status, v, _, solver = _run_highs(m, time_limit)
+    result = {"auction": auction.id, "round": round_hash, "ordersRound": orders_digest, "status": status, "orders": [],
+              "winners": [], "total": 0, "waiting": 0, "value": 0, "surplus": 0, "solver": solver}
+    if v is None:
+        return result
+    for entry, bo in orders:
+        for o in bo.orders:
+            key = (entry.buyer, o.id)
+            row = {"buyer": entry.buyer, "order": o.id, "hash": entry.hash, "accepted": round(v[accept[key]]) == 1}
+            if row["accepted"]:
+                row["stages"] = {stage: next(b for b in sorted(by) if (key, stage, b) in assign and round(v[assign[(key, stage, b)]]) == 1)
+                                 for stage in auction.workflow(o.workflow).stages}
+                row["millis"] = order_millis(o, row["stages"], by)
+                row["waiting"] = waiting_cost(o, row["millis"])
+                row["value"] = o.value
+            result["orders"].append(row)
+    quantities = _quantities(result["orders"])
+    for entry, bid in bids:
+        q = quantities.get(entry.bidder)
+        if not q:
+            continue
+        fired = sorted(rid for rid, k in cs[entry.bidder].items() if round(v[k]) == 1)
+        result["winners"].append({"bidder": entry.bidder, "hash": entry.hash, "quantities": q, "rules": fired,
+                                  "payment": payment(bid, q, set(fired))})
+    result["winners"].sort(key=lambda w: w["bidder"])
+    _totals(result)
+    return result
+
+
+def order_millis(order: Order, stages: dict[str, str], by: dict[str, Bid]) -> int:
+    return sum(stage_millis(order, by[b].offer(stage)) for stage, b in stages.items())
+
+
+def _quantities(rows: list[dict]) -> dict[str, dict[str, int]]:
+    out: dict[str, dict[str, int]] = {}
+    for row in rows:
+        for stage, b in row.get("stages", {}).items():
+            out.setdefault(b, {})
+            out[b][stage] = out[b].get(stage, 0) + 1
+    return out
+
+
+def _totals(result: dict) -> None:
+    result["total"] = sum(w["payment"] for w in result["winners"])
+    result["waiting"] = sum(r["waiting"] for r in result["orders"] if r["accepted"])
+    result["value"] = sum(r["value"] for r in result["orders"] if r["accepted"])
+    result["surplus"] = result["value"] - result["total"] - result["waiting"]
+
+
+KEYS = {"auction", "round", "ordersRound", "status", "orders", "winners", "total", "waiting", "value", "surplus", "solver"}
+
+
+def check_clearing(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[OrderEntry, BuyerOrder]],
+                   round_hash: str, orders_digest: str, award: object, path: str) -> list[Issue]:
+    """Independent of the solver and in exact arithmetic: every order of the round is listed once; an accepted
+    order has every stage of its workflow at a supplier that offers it and meets its minSuccess; times, waiting,
+    worth, payments and surplus add up; what a supplier gets is what was assigned to it, within its offer, its
+    capacity and its rules. That nothing better exists is the solver's claim (status optimal, gap 0), not checked here."""
+    if not isinstance(award, dict) or set(award) != KEYS:
+        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(KEYS)}")]
+    issues: list[Issue] = []
+    if award["auction"] != auction.id or award["round"] != round_hash or award["ordersRound"] != orders_digest:
+        issues.append(Issue("AwardMismatch", path, "award is for another auction, another set of bids or another set of orders"))
+    if award["status"] != "optimal":
+        return issues + [Issue("NotSolved", path, f"status {award['status']!r}")]
+    by = {e.bidder: b for e, b in bids}
+    hashes = {e.bidder: e.hash for e, _ in bids}
+    expected = {(e.buyer, o.id): (e.hash, o) for e, bo in orders for o in bo.orders}
+    seen = set()
+    rows = award["orders"] if isinstance(award["orders"], list) else []
+    for n, row in enumerate(rows):
+        p = f"{path}:$.orders[{n}]"
+        if not isinstance(row, dict) or not {"buyer", "order", "hash", "accepted"} <= set(row) or not isinstance(row["accepted"], bool):
+            issues.append(Issue("InvalidAward", p, "expected {buyer, order, hash, accepted, ...}"))
+            continue
+        key = (row["buyer"], row["order"])
+        if key not in expected or key in seen:
+            issues.append(Issue("UnknownOrder", p, f"{key} is not an order of this round or appears twice"))
+            continue
+        seen.add(key)
+        digest, o = expected[key]
+        if row["hash"] != digest:
+            issues.append(Issue("AwardMismatch", p, "hash differs from the confirmed order"))
+        if not row["accepted"]:
+            if set(row) != {"buyer", "order", "hash", "accepted"}:
+                issues.append(Issue("InvalidAward", p, "an order that is not done has no stages, time, waiting or worth"))
+            continue
+        if set(row) != {"buyer", "order", "hash", "accepted", "stages", "millis", "waiting", "value"}:
+            issues.append(Issue("InvalidAward", p, "expected {buyer, order, hash, accepted, stages, millis, waiting, value}"))
+            continue
+        stages = auction.workflow(o.workflow).stages
+        st = row["stages"]
+        if not isinstance(st, dict) or set(st) != set(stages) or any(b not in by or by[b].offer(s) is None for s, b in st.items()):
+            issues.append(Issue("InvalidAward", p, "every stage of the workflow goes to one supplier that offers it"))
+            continue
+        millis = order_millis(o, st, by)
+        if (row["millis"], row["waiting"], row["value"]) != (millis, waiting_cost(o, millis), o.value):
+            issues.append(Issue("WrongTotal", p, f"time, waiting and worth are {millis}, {waiting_cost(o, millis)}, {o.value} for these stages"))
+        if o.min_success is not None:
+            rate = Fraction(1)
+            for s, b in st.items():
+                rate *= Fraction(by[b].offer(s).attribute(SUCCESS_ATTRIBUTE), PPM)
+            if rate < Fraction(o.min_success, PPM):
+                issues.append(Issue("RequirementNotMet", p, f"success rates multiply to {float(rate):.6f}, at least {o.min_success / PPM} ordered"))
+    for key in sorted(set(expected) - seen):
+        issues.append(Issue("InvalidAward", path, f"order {key} of the round is missing"))
+    if issues:
+        return issues
+    quantities = _quantities(rows)
+    winners = award["winners"] if isinstance(award["winners"], list) else []
+    listed = set()
+    for n, w in enumerate(winners):
+        p = f"{path}:$.winners[{n}]"
+        if not isinstance(w, dict) or set(w) != {"bidder", "hash", "quantities", "rules", "payment"} or w["bidder"] not in by or w["bidder"] in listed:
+            issues.append(Issue("InvalidAward", p, "expected {bidder, hash, quantities, rules, payment} of a bidder of this round, once"))
+            continue
+        listed.add(w["bidder"])
+        bid = by[w["bidder"]]
+        if w["hash"] != hashes[w["bidder"]]:
+            issues.append(Issue("AwardMismatch", p, "hash differs from the submitted bid"))
+        if w["quantities"] != quantities.get(w["bidder"]):
+            issues.append(Issue("WrongTotal", p, f"quantities {w['quantities']} but the orders assign {quantities.get(w['bidder'])}"))
+            continue
+        x = w["quantities"]
+        if any(q > bid.offer(i).max for i, q in x.items()):
+            issues.append(Issue("OverOffer", p, "more than the bid offers"))
+            continue
+        for c in bid.capacity:
+            used = sum(q for i, q in x.items() if i in c.items)
+            if used > c.max:
+                issues.append(Issue("CapacityExceeded", p, f"{c.id}: {used} awarded, at most {c.max} offered"))
+        fired = set(w["rules"])
+        for problem in consistency_issues(bid, x, fired):
+            issues.append(Issue("RuleViolated", p, problem))
+        if w["payment"] != payment(bid, x, fired):
+            issues.append(Issue("WrongTotal", p, f"payment {w['payment']} but the bid gives {payment(bid, x, fired)} for these quantities and rules"))
+    for b in sorted(set(quantities) - listed):
+        issues.append(Issue("InvalidAward", path, f"{b!r} is assigned stages but is not among the winners"))
+    if not issues:
+        probe = {k: award[k] for k in ("orders", "winners")}
+        _totals(probe)
+        for k in ("total", "waiting", "value", "surplus"):
+            if award[k] != probe[k]:
+                issues.append(Issue("WrongTotal", path, f"{k} is {award[k]} but the award adds up to {probe[k]}"))
+    return issues

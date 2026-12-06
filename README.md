@@ -42,6 +42,9 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `validate-order AUCTION ORDER` | checks the order of a buyer (exchange; see the language reference), prints its hash | same |
 | `explain-order AUCTION ORDER [OUT]` | plain-language rendering of a valid order | same |
 | `confirm-order AUCTION ORDER OUT`, `check-confirm-order AUCTION ORDER CONFIRM` | confirmation of an order and its check | same |
+| `close-orders AUCTION ORDERS OUT` | collects confirmed orders into a file | same |
+| `clear AUCTION ROUND ORDERSROUND OUT` | clears the exchange: which orders are done, which supplier does which stage; checked before it is written | same |
+| `check-clearing AUCTION ROUND ORDERSROUND AWARD` | checks a clearing without the solver | same |
 
 Language reference: [docs/bid-language.md](docs/bid-language.md). Tests: `python3 -m unittest discover -s tests`.
 

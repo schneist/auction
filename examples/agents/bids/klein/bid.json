@@ -1,0 +1,6 @@
+{ "auction": "agenten-2026-12", "bidder": "klein",
+  "items": { "reparatur": { "price": 40, "max": 12, "attributes": { "millis": 90000, "success-ppm": 800000 } },
+             "bericht":   { "price": 15, "max": 12, "attributes": { "millis": 30000, "success-ppm": 980000 } } },
+  "rules": [ { "id": "menge", "if": [ { "type": "MinQuantity", "items": ["reparatur", "bericht"], "atLeast": 4 } ],
+               "then": { "type": "TotalQuantityDiscount", "items": ["reparatur", "bericht"], "perUnit": 5 } } ],
+  "exclusive": [] }

@@ -93,8 +93,13 @@ orders; a buyer may not order more of a stage than the auction announces of it.
 `validate`, `explain`, `confirm` and `check-confirm` do for a bid; the confirmation reads
 `auction <id>`, `buyer <id>`, `hash sha256:<hex>`. Example: `examples/agents/`.
 
-State 2026-12-06: orders are checked, explained and confirmed. The winner determination does not
-read them yet; nothing is awarded to or charged from a buyer.
+In an announcement with workflows every offer on a stage states `millis` (milliseconds per attempt)
+and `success-ppm` (the rate at which an attempt is accepted); `requirements` and `workflows` do not
+go together, the conditions come with the orders.
+
+State 2026-12-06: orders are checked, explained, confirmed, closed and cleared against the bids
+(`docs/winner-determination.md`, "Clearing an exchange"). The clearing pays the suppliers their
+bids; what a buyer pays is not decided yet.
 
 ## Bid (`bid.json`)
 

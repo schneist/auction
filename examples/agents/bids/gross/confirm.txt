@@ -1,0 +1,3 @@
+auction agenten-2026-12
+bidder gross
+hash sha256:971a406848a65ae160311162623d7962b3f020b69ed058e90a9ab6fc3068180c

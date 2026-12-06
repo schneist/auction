@@ -21,6 +21,8 @@ MAX_RULES_LIMIT = 16          # explain and check enumerate subsets of discounts
 MAX_CONDITIONS_LIMIT = 8
 COMBINE = ("sum", "product")   # how a requirement combines an attribute over the awarded units
 PPM = 1_000_000               # a rate is an integer in parts per million; the language has no floats
+TIME_ATTRIBUTE = "millis"          # what an offer on a stage of a workflow states: milliseconds per attempt
+SUCCESS_ATTRIBUTE = "success-ppm"  # and the rate at which an attempt is accepted
 
 PER_UNIT_DISCOUNTS = ("TotalQuantityDiscount", "IncrementalDiscount")
 EFFECTS = PER_UNIT_DISCOUNTS + ("Markup", "LumpSumDiscount", "LumpSumMarkup")
@@ -305,6 +307,8 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
     requirements = _requirements(obj, {it.id for it in items}, issues) if "requirements" in obj else ()
 
     workflows = _workflows(obj, {it.id for it in items}, issues) if "workflows" in obj else ()
+    if "workflows" in obj and "requirements" in obj:  # in an exchange the conditions come with the orders of the buyers
+        issues.append(Issue("NotTogether", "$.requirements", "an auction with workflows takes the conditions from the orders, not from requirements"))
 
     if issues:
         return None, issues
@@ -506,6 +510,9 @@ def _offers(data: object, path: str, auction: Auction, issues: list[Issue]) -> t
 def attribute_kinds(auction: Auction, item_id: str | None = None) -> dict[str, str]:
     """The attributes the requirements read (for one item, or for any) and how each is combined; a `repeat` rate is a product."""
     kinds: dict[str, str] = {}
+    if any(item_id is None or item_id in w.stages for w in auction.workflows):  # an exchange: every stage states both
+        kinds[TIME_ATTRIBUTE] = "sum"
+        kinds[SUCCESS_ATTRIBUTE] = "product"
     for r in auction.requirements:
         if item_id is None or item_id in r.items:
             kinds[r.attribute] = r.combine

@@ -23,6 +23,9 @@
   explain-order  AUCTION ORDER [OUT]    plain-language rendering of a valid order
   confirm-order  AUCTION ORDER OUT      write the confirmation (auction, buyer, hash)
   check-confirm-order AUCTION ORDER CONFIRM  the confirmation matches this valid order
+  close-orders   AUCTION ORDERS OUT     collect confirmed orders from ORDERS/<buyer>/ into OUT
+  clear          AUCTION ROUND ORDERSROUND OUT    clear the exchange: which orders are done, which supplier does which stage
+  check-clearing AUCTION ROUND ORDERSROUND AWARD  the clearing is feasible and adds up (independent of the solver)
 
 Exit codes: 0 valid, 1 invalid input (issues on stdout), 2 wrong usage.
 """
@@ -129,6 +132,56 @@ def _order_command(cmd: str, args: list[str], out) -> int:
     return 0
 
 
+def _exchange_command(cmd: str, args: list[str], out) -> int:
+    from . import exchange
+    auction, _, _, issues = _load(args[0], None)
+    if issues:
+        return _fail(issues, out)
+    if cmd == "close-orders":
+        data, issues = exchange.close_orders(auction, args[1])
+        if issues:
+            return _fail(issues, out)
+        failed = _write(args[2], _json(data), out)
+        if failed is not None:
+            return failed
+        for r in data["rejected"]:
+            print(f"rejected {r['folder']}: {r['reason']}", file=out)
+        print(f"ok closed {len(data['orders'])} buyers, {len(data['rejected'])} rejected, orders {exchange.orders_hash(data)} -> {args[2]}", file=out)
+        return 0
+    data, issues = _read(args[1])
+    if issues:
+        return _fail(issues, out)
+    bids, issues = winner.load_bids(data, auction, args[1])
+    if issues:
+        return _fail(issues, out)
+    odata, issues = _read(args[2])
+    if issues:
+        return _fail(issues, out)
+    orders, issues = exchange.load_orders(odata, auction, args[2])
+    if issues:
+        return _fail(issues, out)
+    rh, oh = winner.round_hash(data), exchange.orders_hash(odata)
+    if cmd == "clear":
+        award = exchange.clear(auction, bids, orders, rh, oh)
+        issues = exchange.check_clearing(auction, bids, orders, rh, oh, award, args[3])
+        if issues:  # never write a clearing that does not pass the independent check
+            return _fail(issues, out)
+        failed = _write(args[3], _json(award), out)
+        if failed is not None:
+            return failed
+        done = sum(1 for r in award["orders"] if r["accepted"])
+        print(f"ok cleared {done} of {len(award['orders'])} orders, surplus {money(award['surplus'], auction)} -> {args[3]}", file=out)
+        return 0
+    award, issues = _read(args[3])
+    if issues:
+        return _fail(issues, out)
+    issues = exchange.check_clearing(auction, bids, orders, rh, oh, award, args[3])
+    if issues:
+        return _fail(issues, out)
+    print(f"ok clearing, surplus {money(award['surplus'], auction)}", file=out)
+    return 0
+
+
 def _write(path: str, text: str, out) -> int | None:
     try:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -176,6 +229,8 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
     cmd, args = (argv[0], argv[1:]) if argv else ("", [])
     if (cmd, len(args)) in (("validate-order", 2), ("explain-order", 2), ("explain-order", 3), ("confirm-order", 3), ("check-confirm-order", 3)):
         return _order_command(cmd, args, out)
+    if (cmd, len(args)) in (("close-orders", 3), ("clear", 4), ("check-clearing", 4)):
+        return _exchange_command(cmd, args, out)
     if cmd == "validate" and len(args) in (1, 2):
         auction, bid, digest, issues = _load(args[0], args[1] if len(args) == 2 else None)
         if issues:

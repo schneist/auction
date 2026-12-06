@@ -187,3 +187,42 @@ worse of claim and measurement is divided by. A minimum rate (`product`) is then
 keep unreliable offers out: with an `overCost` their repetitions cost by time. What the row holds is the
 expected value, so with a bound above zero the expected exceedance is understated (a run that needs a
 repetition can be late although the mean is in time); with a bound of zero it is exact up to rounding.
+
+## Clearing an exchange (`auction/exchange.py`, state 2026-12-06)
+
+With `workflows` in the announcement both sides bid: suppliers in LESS on the stages, buyers with
+orders (`docs/bid-language.md`). `close-orders AUCTION ORDERS OUT` collects the confirmed orders,
+`clear AUCTION ROUND ORDERSROUND OUT` decides which orders are done and which supplier does which
+stage of each, `check-clearing` checks such an award without the solver.
+
+    maximise  worth of the accepted orders − payments to the suppliers − what waiting costs the buyers
+
+| | |
+|---|---|
+| z_o | 0/1, order o is done; cost −value |
+| a_o,i,s | 0/1, stage i of order o goes to supplier s |
+| Σ_s a_o,i,s = z_o | a stage of an accepted order goes to exactly one supplier |
+| Σ_o a_o,i,s = x_is | what a supplier gets of an item is what is assigned to it; x_is enters its LESS price function as in the procurement auction, so a quantity rule is a discount over the stages of many orders |
+| time of o | Σ a · milliseconds of the offer; with `untilAccepted` milliseconds × 1000000 / rate, rounded up |
+| `waiting` | an integer number of started steps with per · steps ≥ time, cost `amount` each |
+| `deadline` | a 0/1 flag that must be 1 when the time exceeds `max`, cost `lateCost` |
+| `minSuccess` | Σ a · (−log rate) ≤ −log minSuccess |
+| capacity | the `capacity` and `max` of the bids, as before |
+
+There is no demand row: an order whose worth does not cover what it costs stays undone. Who is
+served before whom at a scarce supplier is not decided; capacity is a number of units.
+
+The award lists every order (`accepted`, and for an accepted one `stages`, `millis`, `waiting`,
+`value`), the winners with quantities, rules and payment as in the procurement award, and `total`
+(payments), `waiting`, `value`, `surplus`. Everything written is derived again in exact integers.
+`check-clearing` recomputes times, waiting, rates, quantities, payments and sums; that no better
+clearing exists is the solver's claim (status `optimal`, gap 0), as in the procurement auction.
+
+Checked against a second way (`tests/test_exchange.py`): the example by hand; 25 random rounds
+against trying every assignment with prices from `less.best_price`; orders worth a lot with no
+time value give the payments of the procurement auction with that demand. `solve` and
+`check-award` are untouched, so a procurement auction runs as before.
+
+Payments are the bids of the suppliers. What a buyer pays, and whether the exchange keeps or adds
+money, is a rule of its own on top of a clearing and not built yet.
+

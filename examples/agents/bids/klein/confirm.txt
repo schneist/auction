@@ -1,0 +1,3 @@
+auction agenten-2026-12
+bidder klein
+hash sha256:1d7f896502a73d8e070640546d477e32f1bc726ede5c0b6bd7cba460777ae2e4
