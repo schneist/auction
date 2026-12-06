@@ -938,3 +938,14 @@ exit 1). A second start under the same name is refused, and so is a start withou
 The four run scripts (`belegung.sh`, `bis-abnahme.sh`, `eigen.sh`, `fremd.sh`) start only with
 `ASE_KOSTEN` set to the cost told to the user before the start (also for a single probe run). Tried
 without it: each ends with exit 2 and the hint; with it `fremd.sh` runs as before (check ok).
+
+## Check of the theory sketch: `theorie/probe.py` (2026-12-06)
+
+`python3 agents/theorie/probe.py agents/theorie/probe.json` checks the three statements of
+`knowledge/o71/theorie.md` (agentic-step-engine) on 300 drawn instances of 2 to 6 orders on one
+scarce place, in exact fractions: the loss of any order of service against the order by w/t as a sum
+over the pairs served the wrong way round (against the cost of every permutation), the mean loss of
+a random queue (against the mean over all permutations), and that paying the delay caused to the
+later orders makes the true report of the waiting cost a best reply (47 280 misreports). No
+deviation. Counter-checks, each red: payment with t[j] for t[i] (4387 misreports pay), factor a
+third for a half (300 of 300), order by w instead of w/t (202 of 300). No model calls, no trial.
