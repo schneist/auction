@@ -1221,3 +1221,41 @@ that, it does not check optimality. Cause tested, not only supposed: with the ro
 step the same case gives 29144, with presolve off too. Fixed in `auction/exchange.py` (8d1a847)
 with a test against trying every assignment at long times; trial 28 computed again is unchanged
 to the byte. The table above is from after the fix.
+
+## Trial 30: the application with places, against a queue at list prices (2026-12-06)
+
+A calculation, no runs (`anwendung_plaetze.py`, `round30/`), on the branch `boerse`. Table,
+assumptions and drawn orders are those of trial 29. New: the large model has 1, 3 or 12 places
+(`places` on its capacity, step 6 of the exchange); an order there waits until a place is free, and
+the clearing decides the order on the places. Compared with a queue at list prices: the orders come
+in a drawn order, each takes what leaves it most (at the large model behind those already there),
+or stays undone. 50 rounds for each setting, 12 orders a round.
+
+| waiting | places | discount | surplus of the exchange over the queue | orders done, exchange / queue, of 600 | orders that wait for a place | rounds where pivot is short, of 50 | left to the exchange under pivot / pivot-covered, of the payments to the suppliers |
+|---|---|---|---|---|---|---|---|
+| weit | 1 | 0 / 30 % | +0.5 / +1.2 % | 243/246, 261/246 | 65 / 67 | 0 / 13 | 2.1 / −7.2 %; 2.1 / 1.4 % |
+| weit | 3 | 0 / 30 % | +0.4 / +1.1 % | 275/272, 297/282 | 48 / 57 | 0 / 25 | 1.0 / −13.5 %; 1.0 / 0.6 % |
+| weit | 12 | 0 / 30 % | 0 / +0.5 % | 265/265, 325/319 | 0 / 0 | 0 / 33 | 0.0 / −16.6 %; 0 / 0 |
+| eng | 1 | 0 / 30 % | +2.8 / +4.8 % | 200/226, 210/227 | 64 / 64 | 0 / 5 | 8.9 / 2.4 %; 8.9 / 9.4 % |
+| eng | 3 | 0 / 30 % | +1.4 / +9.0 % | 255/279, 279/293 | 44 / 80 | 0 / 11 | 5.2 / −14.2 %; 5.2 / 3.9 % |
+| eng | 12 | 0 / 30 % | 0 / +10.7 % | 323/323, 354/335 | 0 / 0 | 0 / 38 | 0.0 / −13.0 %; 0 / 0 |
+
+- Against a queue the order on the places alone is worth little here: 0.4 to 2.8 % of the surplus
+  without a discount. The larger part comes with the discount, which needs several orders of a
+  class at one supplier (up to 10.7 %, also with a place for everybody).
+- As in trial 29 the pivot rule leaves the exchange something without a discount (0 to 8.9 %) and
+  is short with it (5 to 38 of 50 rounds); sharing the shortfall brings every round to at least
+  nothing.
+- Limits as in trial 29, except that a place is now a time. Still one stage a workflow, so the
+  order of stages within an order is not exercised here (it is in `tests/test_places.py`); the
+  queue is one drawn order of arrival with everything known at the start of the round, no
+  arrivals over time.
+
+Checks (L#27, L#33): in all 600 rounds the clearing has status optimal (the surplus from the exact
+times is the one the solver counted), passes `check_clearing`, and is at least as good as the
+queue; with 12 places the sums of the surplus are those of the first 50 rounds of trial 29 with 12
+units, computed anew with the script of trial 29 (weit 597525 and 786950, eng 289906 and 329037 at
+0 and 30 %); with 12 places and no discount the queue has the surplus of the exchange.
+
+A first run stopped at once: `places` was limited to 4 and the setting with 12 was refused. The
+limit is 16 now.
