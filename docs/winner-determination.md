@@ -209,14 +209,40 @@ stage of each, `check-clearing` checks such an award without the solver.
 | `minSuccess` | Σ a · (−log rate) ≤ −log minSuccess |
 | capacity | the `capacity` and `max` of the bids, as before |
 
-There is no demand row: an order whose worth does not cover what it costs stays undone. Who is
-served before whom at a scarce supplier is not decided; capacity is a number of units.
+There is no demand row: an order whose worth does not cover what it costs stays undone. A
+capacity without `places` is a number of units, and nobody waits for anybody.
+
+Where a bid states `places` on a capacity (state 2026-12-06), the clearing also decides the order
+on each place, and the time of an order is when its last stage ends, counted from the start of the
+round:
+
+| | |
+|---|---|
+| S_o,i | when stage i of order o starts (continuous, in units of a thousandth of the longest possible round) |
+| S_o,i+1 ≥ S_o,i + time of stage i | a stage starts when the one before it has ended |
+| y_o,i,k | 0/1, the stage runs on place k; Σ_k y = a_o,i,s for the supplier s with the places |
+| for two stages on the same place | one ends before the other starts (a 0/1 choice of which, switched off by a large constant unless both are on that place) |
+| time of o | S of its last stage + the time of that stage |
+
+The solver gives the order on each place; the starts are then computed anew in exact milliseconds
+(every stage as early as its order and its place allow) and the award carries them: an accepted
+order has `starts` (stage: milliseconds from the start of the round) and `places` (stage: number of
+the place, for stages at a supplier with places). If the surplus from the exact times is not the
+one the solver counted, the status is `inexact`, not `optimal`, and `check-clearing` refuses it.
+`check-clearing` checks without the solver that a stage does not start before the one before it
+has ended, that no two stages overlap on a place, and time, waiting and sums from the starts. The
+number of 0/1 choices grows with the square of the stages that can go to a place; rounds of 12
+orders with one to three places took under half a second here.
 
 The award lists every order (`accepted`, and for an accepted one `stages`, `millis`, `waiting`,
 `value`), the winners with quantities, rules and payment as in the procurement award, and `total`
 (payments), `waiting`, `value`, `surplus`. Everything written is derived again in exact integers.
 `check-clearing` recomputes times, waiting, rates, quantities, payments and sums; that no better
 clearing exists is the solver's claim (status `optimal`, gap 0), as in the procurement auction.
+
+Places are checked in `tests/test_places.py`: two orders on one place by hand (the order with
+the higher cost of waiting runs first; 294 against 444), and 40 random rounds, some with runs of
+hours, against trying every assignment, every place and every order on it.
 
 Checked against a second way (`tests/test_exchange.py`): the example by hand; 25 random rounds
 against trying every assignment with prices from `less.best_price`; orders worth a lot with no

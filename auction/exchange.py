@@ -8,7 +8,8 @@ supplier is paid follows from its LESS price function over the quantities it get
 discount over the stages of many orders). The time of an order is the sum of the stated milliseconds of its
 stages (with untilAccepted: milliseconds x 1000000 / success rate, rounded up, what a stage takes until accepted);
 waiting and lateness are counted as the order states them. minSuccess bounds the product of the stated rates.
-Capacity is what the bids state (`capacity`, `max`); who is served before whom is not decided here.
+Capacity is what the bids state (`capacity`, `max`). Where a capacity has `places`, its stages run one after the
+other on each place and the clearing decides the order; without places nobody waits for anybody.
 
 The solver works in floating point. Its solution is rounded and everything that is written (payments, times,
 waiting, surplus) is derived again in exact integer arithmetic; check_clearing checks an award without the solver.
@@ -115,21 +116,30 @@ def _all(orders: list[tuple[OrderEntry, BuyerOrder]]) -> list[tuple[str, Order]]
 def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[OrderEntry, BuyerOrder]],
           round_hash: str, orders_digest: str, time_limit: float | None = None, tight: bool = True) -> dict:
     m = _Model()
+    m.continuous = set()
     xs, cs = {}, {}
     for entry, bid in bids:
         xs[entry.bidder], cs[entry.bidder], _ = _build_bidder(m, bid, tight)
     by = {e.bidder: b for e, b in bids}
+    placed = _placed(bids)
+    # with places: times in units, so that no row carries milliseconds next to 0/1 (see the comment at the steps)
+    horizon = max(1, sum(max((stage_millis(o, bid.offer(stage)) for bid in by.values() if bid.offer(stage) is not None), default=0)
+                         for _, o in _all(orders) for stage in auction.workflow(o.workflow).stages))
+    unit = max(1, horizon // 1000)
     link: dict[tuple[str, str], dict[int, float]] = {(b, i): {k: -1.0} for b, x in xs.items() for i, k in x.items()}
-    accept, assign = {}, {}
+    accept, assign, start = {}, {}, {}
     for buyer, o in _all(orders):
         key = (buyer, o.id)
         z = accept[key] = m.var(0, 1, -float(o.value))
         time_terms: dict[int, float] = {}
         rate_terms: dict[int, float] = {}
+        stage_terms: list[dict[int, float]] = []
         largest = 0
-        for stage in auction.workflow(o.workflow).stages:
+        stages = auction.workflow(o.workflow).stages
+        for stage in stages:
             row = {z: -1.0}
             worst = 0
+            stage_terms.append({})
             for b, bid in by.items():
                 offer = bid.offer(stage)
                 if offer is None:
@@ -138,10 +148,19 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
                 row[a] = 1.0
                 link[(b, stage)][a] = 1.0
                 time_terms[a] = float(stage_millis(o, offer))
+                stage_terms[-1][a] = float(stage_millis(o, offer))
                 rate_terms[a] = -math.log(offer.attribute(SUCCESS_ATTRIBUTE) / PPM)
                 worst = max(worst, stage_millis(o, offer))
             m.row(row, lo=0, hi=0)                                   # the stage goes to one supplier, or the order is not done
             largest += worst
+        if placed:                                                   # a stage starts when the one before has ended
+            for n, stage in enumerate(stages):
+                start[(key, stage)] = m.var(0, -(-horizon // unit))
+                m.continuous.add(start[(key, stage)])
+                if n:
+                    m.row({start[(key, stage)]: 1.0, start[(key, stages[n - 1])]: -1.0} | {a: -t / unit for a, t in stage_terms[n - 1].items()}, lo=0)
+            time_terms = {start[(key, stages[-1])]: float(unit)} | stage_terms[-1]      # when the last stage ends
+            largest = horizon
         if o.waiting is not None:                                    # every started `per` costs `amount`
             per, amount = o.waiting
             steps = m.var(0, -(-largest // per), float(amount))
@@ -159,6 +178,25 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
     for entry, bid in bids:
         for c in bid.capacity:
             m.row({xs[entry.bidder][i]: 1.0 for i in c.items}, hi=c.max)
+    on_place = {}
+    big = 2.0 * (-(-horizon // unit)) + 1.0
+    for b, c in placed:                                              # on a place one stage runs at a time
+        jobs = [(key, stage, a, stage_millis(_order(orders, key), by[b].offer(stage)) / unit)
+                for (key, stage, bidder), a in assign.items() if bidder == b and stage in c.items]
+        for key, stage, a, _ in jobs:
+            row = {a: -1.0}
+            for k in range(c.places):
+                y = on_place[(b, c.id, k, key, stage)] = m.var(0, 1)
+                row[y] = 1.0
+            m.row(row, lo=0, hi=0)                                   # a stage at this supplier is on exactly one place
+        for i, (key1, stage1, _, t1) in enumerate(jobs):
+            for key2, stage2, _, t2 in jobs[i + 1:]:
+                first = m.var(0, 1)                                  # 1: the first of the two runs before the second
+                s1, s2 = start[(key1, stage1)], start[(key2, stage2)]
+                for k in range(c.places):
+                    y1, y2 = on_place[(b, c.id, k, key1, stage1)], on_place[(b, c.id, k, key2, stage2)]
+                    m.row({s2: 1.0, s1: -1.0, first: -big, y1: -big, y2: -big}, lo=t1 - 3 * big)
+                    m.row({s1: 1.0, s2: -1.0, first: big, y1: -big, y2: -big}, lo=t2 - 2 * big)
 
     status, v, _, solver = _run_highs(m, time_limit)
     result = {"auction": auction.id, "round": round_hash, "ordersRound": orders_digest, "status": status, "orders": [],
@@ -176,6 +214,23 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
                 row["waiting"] = waiting_cost(o, row["millis"])
                 row["value"] = o.value
             result["orders"].append(row)
+    if placed:                                                       # the order on each place is the solver's; the times are exact
+        for row in result["orders"]:
+            if row["accepted"]:
+                key = (row["buyer"], row["order"])
+                row["places"] = {stage: k for (b, _, k, key2, stage), y in on_place.items() if key2 == key and round(v[y]) == 1}
+                row["starts"] = {stage: v[start[(key, stage)]] for stage in row["stages"]}
+        expected = {(e.buyer, o.id): o for e, bo in orders for o in bo.orders}
+        try:
+            left_shift(auction, by, expected, result["orders"])
+        except ValueError:
+            result["status"] = "inexact"
+            return result
+        for row in result["orders"]:
+            if row["accepted"]:
+                o = expected[(row["buyer"], row["order"])]
+                row["millis"] = end_of(o, auction, by, row)
+                row["waiting"] = waiting_cost(o, row["millis"])
     quantities = _quantities(result["orders"])
     for entry, bid in bids:
         q = quantities.get(entry.bidder)
@@ -186,7 +241,66 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
                                   "payment": payment(bid, q, set(fired))})
     result["winners"].sort(key=lambda w: w["bidder"])
     _totals(result)
+    if placed and result["status"] == "optimal" and result["surplus"] != -round(sum(c * x for c, x in zip(m.cost, v))):
+        result["status"] = "inexact"                                 # the exact times give another surplus than the solver counted
     return result
+
+
+def _placed(bids: list[tuple[Entry, Bid]]) -> list[tuple[str, object]]:
+    return [(e.bidder, c) for e, bid in bids for c in bid.capacity if c.places is not None]
+
+
+def _order(orders: list[tuple[OrderEntry, BuyerOrder]], key: tuple[str, str]) -> Order:
+    return next(o for e, bo in orders for o in bo.orders if (e.buyer, o.id) == key)
+
+
+def place_of(by: dict[str, Bid], bidder: str, stage: str):
+    """The capacity with places that stage runs on at this bidder, or None."""
+    return next((c for c in by[bidder].capacity if c.places is not None and stage in c.items), None)
+
+
+def end_of(o: Order, auction: Auction, by: dict[str, Bid], row: dict) -> int:
+    last = auction.workflow(o.workflow).stages[-1]
+    return row["starts"][last] + stage_millis(o, by[row["stages"][last]].offer(last))
+
+
+def left_shift(auction: Auction, by: dict[str, Bid], expected: dict, rows: list[dict]) -> None:
+    """Replaces the `starts` of the accepted rows by the earliest exact ones, in milliseconds from the start of the
+    round, keeping the order on every place (by the starts given, then by buyer, order and stage): a stage starts
+    when the stage before it in its order has ended and the place is free. ValueError if that order goes in a circle."""
+    jobs = {}
+    queues: dict[tuple, list] = {}
+    for row in rows:
+        if not row["accepted"]:
+            continue
+        key = (row["buyer"], row["order"])
+        o = expected[key]
+        before = None
+        for stage in auction.workflow(o.workflow).stages:
+            b = row["stages"][stage]
+            jobs[(key, stage)] = [stage_millis(o, by[b].offer(stage)), before, None]
+            c = place_of(by, b, stage)
+            if c is not None:
+                queues.setdefault((b, c.id, row["places"][stage]), []).append((row["starts"][stage], key, stage))
+            before = (key, stage)
+    for queue in queues.values():
+        queue.sort()
+        for (_, key1, stage1), (_, key2, stage2) in zip(queue, queue[1:]):
+            jobs[(key2, stage2)][2] = (key1, stage1)
+    starts = {j: 0 for j in jobs}
+    for _ in range(len(jobs) + 1):
+        changed = False
+        for j, (_, before, ahead) in jobs.items():
+            s = max([starts[x] + jobs[x][0] for x in (before, ahead) if x is not None], default=0)
+            if s != starts[j]:
+                starts[j], changed = s, True
+        if not changed:
+            break
+    else:
+        raise ValueError("the order on the places goes in a circle")
+    for row in rows:
+        if row["accepted"]:
+            row["starts"] = {stage: starts[((row["buyer"], row["order"]), stage)] for stage in row["stages"]}
 
 
 def order_millis(order: Order, stages: dict[str, str], by: dict[str, Bid]) -> int:
@@ -228,6 +342,8 @@ def check_clearing(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list
     by = {e.bidder: b for e, b in bids}
     hashes = {e.bidder: e.hash for e, _ in bids}
     expected = {(e.buyer, o.id): (e.hash, o) for e, bo in orders for o in bo.orders}
+    placed = bool(_placed(bids))
+    busy: dict[tuple, list] = {}
     seen = set()
     rows = award["orders"] if isinstance(award["orders"], list) else []
     for n, row in enumerate(rows):
@@ -247,8 +363,9 @@ def check_clearing(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list
             if set(row) != {"buyer", "order", "hash", "accepted"}:
                 issues.append(Issue("InvalidAward", p, "an order that is not done has no stages, time, waiting or worth"))
             continue
-        if set(row) != {"buyer", "order", "hash", "accepted", "stages", "millis", "waiting", "value"}:
-            issues.append(Issue("InvalidAward", p, "expected {buyer, order, hash, accepted, stages, millis, waiting, value}"))
+        fields = {"buyer", "order", "hash", "accepted", "stages", "millis", "waiting", "value"} | ({"starts", "places"} if placed else set())
+        if set(row) != fields:
+            issues.append(Issue("InvalidAward", p, f"expected {sorted(fields)}"))
             continue
         stages = auction.workflow(o.workflow).stages
         st = row["stages"]
@@ -256,6 +373,20 @@ def check_clearing(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list
             issues.append(Issue("InvalidAward", p, "every stage of the workflow goes to one supplier that offers it"))
             continue
         millis = order_millis(o, st, by)
+        if placed:                                                   # stages one after the other, each on a place where it needs one
+            starts, places = row["starts"], row["places"]
+            needs = {s: place_of(by, b, s) for s, b in st.items()}
+            if (not isinstance(starts, dict) or set(starts) != set(stages) or any(not isinstance(t, int) or isinstance(t, bool) or t < 0 for t in starts.values())
+                    or not isinstance(places, dict) or set(places) != {s for s, c in needs.items() if c is not None}
+                    or any(not isinstance(k, int) or isinstance(k, bool) or not 0 <= k < needs[s].places for s, k in places.items())):
+                issues.append(Issue("InvalidAward", p, "expected a start for every stage and a place for every stage at a supplier with places"))
+                continue
+            ends = {s: starts[s] + stage_millis(o, by[st[s]].offer(s)) for s in stages}
+            if any(starts[s2] < ends[s1] for s1, s2 in zip(stages, stages[1:])):
+                issues.append(Issue("RuleViolated", p, "a stage starts before the stage before it has ended"))
+            millis = ends[stages[-1]]
+            for s, k in places.items():
+                busy.setdefault((st[s], needs[s].id, k), []).append((starts[s], ends[s], key, s))
         if (row["millis"], row["waiting"], row["value"]) != (millis, waiting_cost(o, millis), o.value):
             issues.append(Issue("WrongTotal", p, f"time, waiting and worth are {millis}, {waiting_cost(o, millis)}, {o.value} for these stages"))
         if o.min_success is not None:
@@ -266,6 +397,11 @@ def check_clearing(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list
                 issues.append(Issue("RequirementNotMet", p, f"success rates multiply to {float(rate):.6f}, at least {o.min_success / PPM} ordered"))
     for key in sorted(set(expected) - seen):
         issues.append(Issue("InvalidAward", path, f"order {key} of the round is missing"))
+    for place, runs in sorted(busy.items()):
+        runs.sort()
+        for (_, end1, key1, s1), (start2, _, key2, s2) in zip(runs, runs[1:]):
+            if start2 < end1:
+                issues.append(Issue("CapacityExceeded", path, f"place {place}: {key2} {s2} starts at {start2}, before {key1} {s1} has ended at {end1}"))
     if issues:
         return issues
     quantities = _quantities(rows)

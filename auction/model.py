@@ -66,10 +66,12 @@ class Requirement:
 
 @dataclass(frozen=True)
 class Capacity:
-    """A limit of the bidder: at most `max` units over these items together."""
+    """A limit of the bidder: at most `max` units over these items together. With `places` (exchange only) the
+    units run on that many places, one after the other on each; the clearing decides in which order."""
     id: str
     items: tuple[str, ...]
     max: int
+    places: int | None = None
 
 
 @dataclass(frozen=True)
@@ -316,6 +318,7 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
 
 
 MAX_STAGES = 8
+MAX_PLACES = 4      # places of one capacity; the clearing orders the stages on each
 
 
 def _workflows(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[Workflow, ...]:
@@ -457,19 +460,26 @@ def parse_bid(data: object, auction: Auction) -> tuple[Bid | None, list[Issue]]:
         seen_caps: set[str] = set()
         for i, raw in enumerate(_list(obj, "capacity", "$", issues, 1) or []):
             p = f"$.capacity[{i}]"
-            f = _fields(raw, p, ("id", "items", "max"), issues)
+            f = _fields(raw, p, ("id", "items", "max"), issues, ("places",))
             if f is None:
                 continue
             cid = _string(f, "id", p, issues, ID_RE)
             its = _item_set(f, p, dict(offers), issues)
             mx = _int(f, "max", p, issues, 0)
-            if None in (cid, its, mx):
+            places = _int(f, "places", p, issues, 1, MAX_PLACES) if "places" in f else None
+            if None in (cid, its, mx) or ("places" in f and places is None):
                 continue
             if cid in seen_caps:
                 issues.append(Issue("DuplicateCapacity", f"{p}.id", f"capacity {cid!r} is defined twice"))
                 continue
+            if places is not None and not auction.workflows:
+                issues.append(Issue("NoWorkflows", f"{p}.places", "places need an auction with workflows: only there stages have a time"))
+                continue
+            if places is not None and any(c.places is not None and set(c.items) & set(its) for c in capacity):
+                issues.append(Issue("TwoPlaces", f"{p}.items", "an item runs on the places of one capacity only"))
+                continue
             seen_caps.add(cid)
-            capacity.append(Capacity(cid, its, mx))
+            capacity.append(Capacity(cid, its, mx, places))
 
     if offers is not None and not issues:
         _check_amounts(offers, rules, issues)

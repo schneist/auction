@@ -76,7 +76,8 @@ def explain(bid: Bid, auction: Auction, digest: str) -> str:
         if o.attributes:  # what the bid states besides the price; the buyer's requirements are checked against it
             lines.append("    you state: " + ", ".join(f"{n} {v}" for n, v in o.attributes))
     for c in bid.capacity:
-        lines.append(f"  Capacity {c.id}: at most {c.max} units over {', '.join(c.items)} together")
+        lines.append(f"  Capacity {c.id}: at most {c.max} units over {', '.join(c.items)} together"
+                     + ("" if c.places is None else f", on {c.places} place(s), one after the other on each"))
     lines.append("")
     if bid.rules:
         lines.append("Rules:")

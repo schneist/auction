@@ -353,7 +353,8 @@ def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = 
         h.cbMipInterrupt.subscribe(sample)
     for j in range(len(m.lb)):
         h.addVar(m.lb[j], m.ub[j])
-        h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
+        if j not in getattr(m, "continuous", ()):
+            h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
         h.changeColCost(j, m.cost[j])
     for lo, hi, terms in m.rows:
         idx = list(terms)
