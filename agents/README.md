@@ -934,3 +934,7 @@ the CLI on the user's machine).
 Tried with three stand-ins on `aufgaben/oeffnung`: one that copies the reference (check ok), one
 that does nothing (check fail: "run-tests.sh still red"), one that does not exist (exit 127, script
 exit 1). A second start under the same name is refused, and so is a start without `tools/lauf.sh`.
+
+The four run scripts (`belegung.sh`, `bis-abnahme.sh`, `eigen.sh`, `fremd.sh`) start only with
+`ASE_KOSTEN` set to the cost told to the user before the start (also for a single probe run). Tried
+without it: each ends with exit 2 and the hint; with it `fremd.sh` runs as before (check ok).

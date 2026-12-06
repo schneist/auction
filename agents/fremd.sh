@@ -8,6 +8,7 @@
 set -u
 [ $# -ge 5 ] || { echo "usage: $0 N OUT TASK NAME CMD [ARG...]" >&2; exit 2; }
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh <name> <dir> $0 ..." >&2; exit 2; }
+[ -n "${ASE_KOSTEN:-}" ] || { echo "$0: set ASE_KOSTEN to the cost told to the user before this start, e.g. ASE_KOSTEN='0.60 USD, said 07:10' (also for one probe run)" >&2; exit 2; }
 n=$1; mkdir -p "$2"; out=$(cd "$2" && pwd); task=$(cd "$3" && pwd) || exit 2; name=$4; shift 4
 [ -d "$task/fixture" ] && [ -f "$task/check.sh" ] && [ -f "$task/goal.txt" ] || { echo "$task incomplete" >&2; exit 2; }
 goal=$(cat "$task/goal.txt"); cmd=(); named=no

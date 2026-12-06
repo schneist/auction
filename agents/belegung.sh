@@ -8,6 +8,7 @@
 set -u
 [ $# -ge 3 ] && [ $# -le 5 ] || { echo "usage: $0 ASE_REPO N OUT [TASK [ONLY]]" >&2; exit 2; }
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh <name> <dir> $0 ... (detached, once per name)" >&2; exit 2; }
+[ -n "${ASE_KOSTEN:-}" ] || { echo "$0: set ASE_KOSTEN to the cost told to the user before this start, e.g. ASE_KOSTEN='0.60 USD, said 07:10' (also for one probe run)" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$1" && pwd) || exit 2; n=$2; mkdir -p "$3"; out=$(cd "$3" && pwd)
 task=$(cd "${4:-$here/folge}" && pwd) || exit 2
 [ -d "$task/fixture" ] && [ -f "$task/check.sh" ] || { echo "$task: no fixture/ or check.sh" >&2; exit 2; }
