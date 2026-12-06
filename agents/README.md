@@ -1370,4 +1370,4 @@ Checks (L#27, L#33): the rows without a discount are those of trials 29 and 30, 
 (same seed); the measured line by hand in the probes: j orders of the largest class cost
 j × price − (j − 1) × fixed part for j = 1 to 4 and both suppliers (4088 and 1962, 2734 and 1175
 cents); every clearing optimal, passes `check_clearing` and is at least as good as the purchase in
-turn or the queue. The calculation with places took 46 minutes against 15 in trial 30.
+turn or the queue. The calculation with places took 28 minutes against 15 in trial 30.
