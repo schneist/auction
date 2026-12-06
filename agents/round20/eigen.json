@@ -1,0 +1,225 @@
+{
+ "cells": [
+  {
+   "task": "mahnung",
+   "bidder": "haiku",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.0062,
+    "min": 0.0048,
+    "max": 0.0101
+   },
+   "seconds": {
+    "mean": 24.8,
+    "min": 19.4,
+    "max": 37.5
+   },
+   "turns": 16.3,
+   "cacheReadShare": 0.954,
+   "stages": {
+    "cost": 0.0378,
+    "seconds": 292.9
+   },
+   "costOverStages": 0.16,
+   "secondsOverStages": 0.08
+  },
+  {
+   "task": "mahnung",
+   "bidder": "sonnet",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.0534,
+    "min": 0.0435,
+    "max": 0.068
+   },
+   "seconds": {
+    "mean": 19.7,
+    "min": 15.8,
+    "max": 24.2
+   },
+   "turns": 8.5,
+   "cacheReadShare": 0.956,
+   "stages": {
+    "cost": 0.15,
+    "seconds": 114.2
+   },
+   "costOverStages": 0.36,
+   "secondsOverStages": 0.17
+  },
+  {
+   "task": "mahnung",
+   "bidder": "opus",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.1398,
+    "min": 0.1194,
+    "max": 0.1622
+   },
+   "seconds": {
+    "mean": 33.1,
+    "min": 25.6,
+    "max": 40.9
+   },
+   "turns": 9.1,
+   "cacheReadShare": 0.959,
+   "stages": {
+    "cost": 0.1626,
+    "seconds": 60.0
+   },
+   "costOverStages": 0.86,
+   "secondsOverStages": 0.55
+  },
+  {
+   "task": "lager",
+   "bidder": "haiku",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.0064,
+    "min": 0.0055,
+    "max": 0.0088
+   },
+   "seconds": {
+    "mean": 25.7,
+    "min": 21.4,
+    "max": 33.9
+   },
+   "turns": 19.3,
+   "cacheReadShare": 0.953,
+   "stages": {
+    "cost": 0.0119,
+    "seconds": 93.1
+   },
+   "costOverStages": 0.54,
+   "secondsOverStages": 0.28
+  },
+  {
+   "task": "lager",
+   "bidder": "sonnet",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.0618,
+    "min": 0.0573,
+    "max": 0.0649
+   },
+   "seconds": {
+    "mean": 21.0,
+    "min": 18.6,
+    "max": 24.8
+   },
+   "turns": 9.9,
+   "cacheReadShare": 0.965,
+   "stages": {
+    "cost": 0.1254,
+    "seconds": 98.4
+   },
+   "costOverStages": 0.49,
+   "secondsOverStages": 0.21
+  },
+  {
+   "task": "lager",
+   "bidder": "opus",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.1476,
+    "min": 0.1227,
+    "max": 0.1713
+   },
+   "seconds": {
+    "mean": 32.9,
+    "min": 23.4,
+    "max": 43.9
+   },
+   "turns": 11,
+   "cacheReadShare": 0.958,
+   "stages": {
+    "cost": 0.1158,
+    "seconds": 42.8
+   },
+   "costOverStages": 1.27,
+   "secondsOverStages": 0.77
+  },
+  {
+   "task": "gruss",
+   "bidder": "haiku",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.0047,
+    "min": 0.0042,
+    "max": 0.0054
+   },
+   "seconds": {
+    "mean": 18.5,
+    "min": 16.1,
+    "max": 20.5
+   },
+   "turns": 12.6,
+   "cacheReadShare": 0.956,
+   "stages": {
+    "cost": 0.0088,
+    "seconds": 70.9
+   },
+   "costOverStages": 0.53,
+   "secondsOverStages": 0.26
+  },
+  {
+   "task": "gruss",
+   "bidder": "sonnet",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.047,
+    "min": 0.0402,
+    "max": 0.0575
+   },
+   "seconds": {
+    "mean": 16.3,
+    "min": 12.8,
+    "max": 21.7
+   },
+   "turns": 7,
+   "cacheReadShare": 0.954,
+   "stages": {
+    "cost": 0.0821,
+    "seconds": 58.5
+   },
+   "costOverStages": 0.57,
+   "secondsOverStages": 0.28
+  },
+  {
+   "task": "gruss",
+   "bidder": "opus",
+   "runs": 10,
+   "accepted": 10,
+   "cost": {
+    "mean": 0.1255,
+    "min": 0.1114,
+    "max": 0.1398
+   },
+   "seconds": {
+    "mean": 26.5,
+    "min": 20.6,
+    "max": 30.8
+   },
+   "turns": 10.6,
+   "cacheReadShare": 0.961,
+   "stages": {
+    "cost": 0.0916,
+    "seconds": 33.7
+   },
+   "costOverStages": 1.37,
+   "secondsOverStages": 0.79
+  }
+ ],
+ "sum": {
+  "tariff": 5.9249,
+  "cacheWriteOneHour": 7.049,
+  "cli": 7.049
+ }
+}

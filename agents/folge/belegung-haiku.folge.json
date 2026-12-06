@@ -1,0 +1,13 @@
+{
+  "description": "Task gruss: the whole task in one stage by haiku",
+  "params": {},
+  "stufen": [
+    {
+      "name": "ganz",
+      "flow": "ganz.flow.json",
+      "envelope": "../lots/reparatur/envelope.json",
+      "config": "../configs/haiku.json",
+      "werte": {}
+    }
+  ]
+}
