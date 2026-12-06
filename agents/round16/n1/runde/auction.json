@@ -1,0 +1,95 @@
+{
+  "id": "agents-trial-16-n1",
+  "title": "Coordination trial 16: selfish bidders, 1 waiting, opus 6",
+  "currency": "USD",
+  "minorUnits": 4,
+  "items": [
+    {
+      "id": "a-reparatur",
+      "name": "Order a, stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "a-bericht",
+      "name": "Order a, stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "b-reparatur",
+      "name": "Order b, stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "b-bericht",
+      "name": "Order b, stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "c-reparatur",
+      "name": "Order c, stage reparatur",
+      "unit": "1000 runs",
+      "quantity": 1
+    },
+    {
+      "id": "c-bericht",
+      "name": "Order c, stage bericht",
+      "unit": "1000 runs",
+      "quantity": 1
+    }
+  ],
+  "rules": {
+    "maxRules": 0,
+    "maxConditions": 1
+  },
+  "requirements": [
+    {
+      "id": "frist-a",
+      "attribute": "millis",
+      "combine": "sum",
+      "max": 0,
+      "items": [
+        "a-reparatur",
+        "a-bericht"
+      ],
+      "repeat": "success-ppm",
+      "overCost": {
+        "per": 1000,
+        "amount": 1306
+      }
+    },
+    {
+      "id": "frist-b",
+      "attribute": "millis",
+      "combine": "sum",
+      "max": 0,
+      "items": [
+        "b-reparatur",
+        "b-bericht"
+      ],
+      "repeat": "success-ppm",
+      "overCost": {
+        "per": 1000,
+        "amount": 1306
+      }
+    },
+    {
+      "id": "frist-c",
+      "attribute": "millis",
+      "combine": "sum",
+      "max": 0,
+      "items": [
+        "c-reparatur",
+        "c-bericht"
+      ],
+      "repeat": "success-ppm",
+      "overCost": {
+        "per": 1000,
+        "amount": 1306
+      }
+    }
+  ]
+}

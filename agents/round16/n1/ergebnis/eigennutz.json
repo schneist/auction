@@ -1,0 +1,84 @@
+{
+  "rest": true,
+  "solves": 855,
+  "atCost": {
+    "payments": 0.0585353,
+    "paymentsAndWaiting": 0.11835,
+    "assignment": {
+      "a-bericht": "haiku",
+      "a-reparatur": "haiku",
+      "b-bericht": "haiku",
+      "b-reparatur": "haiku",
+      "c-bericht": "haiku",
+      "c-reparatur": "haiku"
+    }
+  },
+  "savingRule": {
+    "payments": 0.316034,
+    "paymentsAndWaiting": 0.375849
+  },
+  "selfish": {
+    "payments": 0.3106823,
+    "paymentsAndWaiting": 0.370497,
+    "assignment": {
+      "a-bericht": "haiku",
+      "a-reparatur": "haiku",
+      "b-bericht": "haiku",
+      "b-reparatur": "haiku",
+      "c-bericht": "haiku",
+      "c-reparatur": "haiku"
+    }
+  },
+  "bidders": {
+    "haiku": {
+      "atCost": {
+        "stages": [
+          "a-bericht",
+          "a-reparatur",
+          "b-bericht",
+          "b-reparatur",
+          "c-bericht",
+          "c-reparatur"
+        ],
+        "paid": 0.0585353
+      },
+      "saving": 0.257499,
+      "selfish": {
+        "stages": {
+          "a-bericht": 9.738,
+          "a-reparatur": 2.898,
+          "b-bericht": 11.289,
+          "b-reparatur": 8.4,
+          "c-bericht": 6.25,
+          "c-reparatur": 10.331
+        },
+        "paid": 0.3106823,
+        "cost": 0.0585353
+      }
+    },
+    "opus": {
+      "atCost": {
+        "stages": [],
+        "paid": 0.0
+      },
+      "saving": null,
+      "selfish": {
+        "stages": {},
+        "paid": 0.0,
+        "cost": 0.0
+      }
+    },
+    "sonnet": {
+      "atCost": {
+        "stages": [],
+        "paid": 0.0
+      },
+      "saving": null,
+      "selfish": {
+        "stages": {},
+        "paid": 0.0,
+        "cost": 0.0
+      }
+    }
+  }
+}

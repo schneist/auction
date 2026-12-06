@@ -602,3 +602,32 @@ the attributes of haiku and opus come out as before).
 - Limits: 10 runs per task for sonnet against 20 per stage for the others; sonnet ran only with
   itself in the other stage; the ten runs of an assignment ran side by side, as in trial 8; still one
   tariff behind all three bidders.
+
+## Trial 16: bidders that bid for themselves (2026-12-06)
+
+A calculation on the rounds of trial 15, no runs (`eigennutz.py`, `round16/`). Until here every bid was
+the measured cost. Now each bidder knows the round and the other bids, is paid its bid, and sets offer
+by offer the price that leaves it the largest margin, never below cost, until a whole turn changes
+nothing. Next to it the saving rule of trial 14 on the bids at cost.
+
+| payments per round (USD) | bids at cost | selfish bids, paid the bid | saving rule |
+|---|---|---|---|
+| 1 waiting machine | 0.0585 | 0.3107 | 0.3160 |
+| 10 waiting machines | 0.1814 | 0.3157 | 0.3183 |
+| 30 waiting machines | 0.3701 | 0.6931 | 0.7005 |
+| 30 waiting machines, 3 units of opus | 0.3431 | 0.6048 | 0.7026 |
+
+- With ample capacity both rules pay the same, up to the 3 % steps of the prices: a winner raises its
+  price until the buyer is about to take the next bidder, and that is what the saving rule hands it
+  anyway. Paying the bid does not make the round cheaper once bidders bid for themselves; the 0.0585
+  to 0.3701 USD of the earlier trials were the price of bidders that ask their cost.
+- The assignment is the same in all four rounds: selfish prices move money, not work.
+- Who gains is who has no neighbour. haiku asks 3 to 11 times its cost (1 waiting machine: 0.3107
+  paid for runs that cost 0.0585); opus against sonnet 1.03 to 2.4 times; sonnet, where it wins,
+  1.06 and 1.13 times.
+- With scarce opus the turns come to rest below the saving rule (0.6048 against 0.7026 USD), and one
+  repair of opus stays at cost. That rest is not shown to be an equilibrium: a bidder changes one
+  price at a time, and an offer of its own that stays at cost competes with the one it raises.
+- Limits: complete information and one round, no bidder learns anything by bidding; prices in steps of
+  3 %; cost is the measured mean until accepted, the spread of trial 14 is left out; the order of the
+  turns is fixed (by name).
