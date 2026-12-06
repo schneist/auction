@@ -71,11 +71,15 @@ def _one(job: tuple) -> dict:
     info: dict = {}
     t0 = time.perf_counter()
     sq = multi.split_allocation(ss) if start == "split" else None
-    award = winner.solve(a, bids, rh, time_limit=time_limit, info=info, backend=backend, start_quantities=sq,
+    if start == "greedy":
+        from auction.heuristic import greedy_start
+        sq = greedy_start(a, [(e.bidder, b) for e, b in bids])
+        info["heuristicSeconds"] = round(time.perf_counter() - t0, 2)
+    award = winner.solve(a, bids, rh, time_limit=max(1.0, time_limit - (time.perf_counter() - t0)), info=info, backend=backend, start_quantities=sq,
                          tight=(form == "tight"), settings=settings or None)
     seconds = time.perf_counter() - t0
     out = {"seed": seed, "suppliers": n_sup, "items": n_items, "policy": policy, "variant": variant,
-           "intervals": k, "overhead": overhead, "backend": backend, "start": start, "formulation": form, "startStatus": info.get("start"), "status": award["status"], "seconds": round(seconds, 2),
+           "intervals": k, "overhead": overhead, "backend": backend, "start": start, "formulation": form, "startStatus": info.get("start"), "heuristicSeconds": info.get("heuristicSeconds"), "status": award["status"], "seconds": round(seconds, 2),
            "gap": info.get("mipGap"), "nodes": info.get("nodes"), "settings": settings, "trace": info.get("trace"),
            "rulesPerBid": max(len(b.rules) for _, b in bids), "split": cop.cents(multi.split_award(ss))}
     if award["status"] in ("optimal", "time-limit", "gap-limit"):
