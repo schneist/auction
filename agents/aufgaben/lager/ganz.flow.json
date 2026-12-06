@@ -1,0 +1,81 @@
+{
+  "description": "Task lager as one agent step: repair and report without stages. The harness of the stage flows (fixed reads, narrow holes, verify) is left to the model.",
+  "params": {},
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "ListDir",
+      "WriteFile",
+      "EditFile",
+      "Shell",
+      "Ask",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 30,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "./run-tests.sh",
+        "requiredPrefixArgs": []
+      },
+      {
+        "binary": "grep",
+        "requiredPrefixArgs": []
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "origin": "Human",
+    "steps": [
+      {
+        "type": "Hole",
+        "goal": "Der Build ist rot. Finde die Ursachen, behebe sie mit minimalen Änderungen unter src/ (Tests nicht ändern) und prüfe mit ./run-tests.sh, bis der Build grün ist. Schreibe danach REPORT.md als Abnahmebericht: für jede Datei unter src/ ein Absatz mit Dateiname, was die Funktion liefert, welche Testdatei sie prüft und was der Test erwartet; letzte Zeile: das Ergebnis des Testlaufs.",
+        "origin": "Human",
+        "envelope": {
+          "allowedOps": [
+            "ReadFile",
+            "ListDir",
+            "EditFile",
+            "WriteFile",
+            "Shell"
+          ],
+          "pathPrefix": ".",
+          "maxSteps": 20,
+          "maxDepth": 0,
+          "shellAllowlist": [
+            {
+              "binary": "./run-tests.sh",
+              "requiredPrefixArgs": []
+            }
+          ]
+        }
+      },
+      {
+        "type": "Shell",
+        "cmd": "./run-tests.sh",
+        "args": [],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "origin": "Human",
+        "thenT": {
+          "type": "Done",
+          "summary": "Build grün, Bericht geschrieben",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "Build nach dem Agentenschritt weiterhin rot",
+          "origin": "Human"
+        }
+      }
+    ]
+  }
+}
