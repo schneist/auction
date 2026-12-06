@@ -28,7 +28,23 @@ from pilot import cop, multi  # noqa: E402
 
 
 def one(job: tuple) -> dict:
-    """One instance; an exception is recorded with the instance, never dropped, and the run goes on."""
+    """One instance in its own process, killed if it runs far past the time limit (HiGHS can hang in
+    presolve, which does not check the limit); an exception or a hang is recorded with the instance,
+    never dropped, and the run goes on."""
+    import subprocess
+    hard = 1.5 * job[6] + 120
+    try:
+        p = subprocess.run([sys.executable, __file__, "--job", json.dumps(job)], capture_output=True, text=True,
+                           timeout=hard)
+    except subprocess.TimeoutExpired:
+        return {"job": list(job), "error": f"Hung: killed after {hard:.0f} s"}
+    try:
+        return json.loads(p.stdout.strip().splitlines()[-1])
+    except (IndexError, json.JSONDecodeError):
+        return {"job": list(job), "error": f"exit {p.returncode}: {p.stderr.strip()[-300:]}"}
+
+
+def _one_safe(job: tuple) -> dict:
     try:
         return _one(job)
     except Exception as e:
@@ -36,7 +52,7 @@ def one(job: tuple) -> dict:
 
 
 def _one(job: tuple) -> dict:
-    seed, n_sup, n_items, policy, variant, k, time_limit, overhead, backend, start, form = job
+    seed, n_sup, n_items, policy, variant, k, time_limit, overhead, backend, start, form, settings = job
     # built directly: the bids need about 5 rules per item, above the language's limit of 16 per
     # bid (set so that explain can enumerate prices); every other check of parse_bid applies
     a = Auction("multi", "P3", "USD", 2, tuple(Item(f"i{j:02d}", f"Item {j}", "units", multi.W) for j in range(n_items)),
@@ -56,13 +72,13 @@ def _one(job: tuple) -> dict:
     t0 = time.perf_counter()
     sq = multi.split_allocation(ss) if start == "split" else None
     award = winner.solve(a, bids, rh, time_limit=time_limit, info=info, backend=backend, start_quantities=sq,
-                         tight=(form == "tight"))
+                         tight=(form == "tight"), settings=settings or None)
     seconds = time.perf_counter() - t0
     out = {"seed": seed, "suppliers": n_sup, "items": n_items, "policy": policy, "variant": variant,
            "intervals": k, "overhead": overhead, "backend": backend, "start": start, "formulation": form, "startStatus": info.get("start"), "status": award["status"], "seconds": round(seconds, 2),
-           "gap": info.get("mipGap"), "nodes": info.get("nodes"),
+           "gap": info.get("mipGap"), "nodes": info.get("nodes"), "settings": settings, "trace": info.get("trace"),
            "rulesPerBid": max(len(b.rules) for _, b in bids), "split": cop.cents(multi.split_award(ss))}
-    if award["status"] in ("optimal", "time-limit"):
+    if award["status"] in ("optimal", "time-limit", "gap-limit"):
         if award["status"] == "optimal":
             out["checked"] = not winner.check_award(a, bids, rh, award, "award")
         out["spend"] = award["total"]
@@ -73,6 +89,9 @@ def _one(job: tuple) -> dict:
 
 
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--job":
+        print(json.dumps(_one_safe(tuple(json.loads(sys.argv[2])))))
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--suppliers", default="10,30")
@@ -83,11 +102,16 @@ def main() -> int:
     ap.add_argument("--overhead", type=float, default=5000.0)
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--variants", default="A,B")
+    ap.add_argument("--mip-gap", type=float, default=0.0, help="relative gap at which HiGHS stops (thesis: CPLEX default 1e-4)")
+    ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--trace", default="", help="times in seconds at which best solution and bound are recorded, e.g. 5,10,20,60,120,500")
     ap.add_argument("--configs", default="highs:none", help="backend:start[:tight|basic], e.g. highs:split,scip:none,highs:none:basic")
     a = ap.parse_args()
     lo, hi = (int(v) for v in a.seeds.split("-"))
     configs = [tuple((c + ":tight").split(":")[:3]) for c in a.configs.split(",")]
-    jobs = [(seed, s, i, policy, variant, a.intervals, a.time_limit, a.overhead, backend, start, form)
+    settings = {k: v for k, v in (("mipGap", a.mip_gap), ("threads", a.threads),
+                                  ("trace", [float(t) for t in a.trace.split(",") if t])) if v}
+    jobs = [(seed, s, i, policy, variant, a.intervals, a.time_limit, a.overhead, backend, start, form, settings)
             for backend, start, form in configs
             for s in (int(v) for v in a.suppliers.split(",")) for i in (int(v) for v in a.items.split(","))
             for policy in ("total", "incremental") for variant in a.variants.split(",") for seed in range(lo, hi + 1)]

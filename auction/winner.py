@@ -324,13 +324,33 @@ def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
         m.row({a: 1.0 for a in wins}, hi=scenario.max_winners)
 
 
-def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = None):
+def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = None,
+               settings: dict | None = None):
+    """settings, for measurements only: {"mipGap": relative gap, "threads": n, "trace": [seconds, ...]}.
+    With a gap above 0 a solution within the gap is "gap-limit", never "optimal", so check_award refuses it.
+    trace records the best solution and bound as they stood at each of the given times."""
+    settings = settings or {}
     h, highspy = _highs()
     if time_limit is not None:
         h.setOptionValue("time_limit", float(time_limit))
-    for name, value in (("output_flag", False), ("threads", SOLVER_THREADS), ("random_seed", SOLVER_SEED),
-                        ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
+    rel_gap = float(settings.get("mipGap", 0.0))
+    threads = int(settings.get("threads", SOLVER_THREADS))
+    for name, value in (("output_flag", False), ("threads", threads), ("random_seed", SOLVER_SEED),
+                        ("mip_rel_gap", rel_gap), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
         h.setOptionValue(name, value)
+    trace: list = []
+    marks = sorted(settings.get("trace", ()))
+    if marks:
+        last = {"primal": None, "dual": None}
+
+        def sample(e):
+            d = e.data_out
+            while marks and d.running_time >= marks[0]:
+                trace.append({"seconds": marks.pop(0), **last})
+            p = d.mip_primal_bound
+            last["primal"] = p if abs(p) < 1e30 else None
+            last["dual"] = d.mip_dual_bound if abs(d.mip_dual_bound) < 1e30 else None
+        h.cbMipInterrupt.subscribe(sample)
     for j in range(len(m.lb)):
         h.addVar(m.lb[j], m.ub[j])
         h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
@@ -348,11 +368,17 @@ def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = 
     status = h.getModelStatus()
     hi = h.getInfo()
     info = {"mipGap": hi.mip_gap, "bound": hi.mip_dual_bound, "nodes": hi.mip_node_count}
-    solver = {"name": "HiGHS", "version": h.version(), "threads": SOLVER_THREADS, "seed": SOLVER_SEED}
+    for t in marks:  # finished before these times: the final state
+        trace.append({"seconds": t, "primal": hi.objective_function_value if hi.primal_solution_status == 2 else None,
+                      "dual": hi.mip_dual_bound})
+    if settings.get("trace"):
+        info["trace"] = trace
+    solver = {"name": "HiGHS", "version": h.version(), "threads": threads, "seed": SOLVER_SEED}
     if status == highspy.HighsModelStatus.kInfeasible:
         return "infeasible", None, info, solver
     if status == highspy.HighsModelStatus.kOptimal:
-        return "optimal", list(h.getSolution().col_value), info, solver
+        proven = rel_gap == 0.0 or hi.mip_gap <= 0.0
+        return ("optimal" if proven else "gap-limit"), list(h.getSolution().col_value), info, solver
     if status == highspy.HighsModelStatus.kTimeLimit and hi.primal_solution_status == 2:
         return "time-limit", list(h.getSolution().col_value), info, solver
     return "failed: " + h.modelStatusToString(status), None, info, solver
@@ -397,8 +423,9 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
           scenario_data: dict | None = None, info: dict | None = None, backend: str = "highs",
           start_quantities: dict | None = None,
           side: tuple[tuple[dict[tuple[str, str], float], float], ...] = (),
-          measured: dict | None = None, tight: bool = True) -> dict:
-    """time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
+          measured: dict | None = None, tight: bool = True, settings: dict | None = None) -> dict:
+    """settings: solver settings for measurements (_run_highs); an award never uses them.
+    time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
     scenario_data: side constraints (auction/scenario.py); the award then records them.
     backend: "highs" (the default, used for every award) or "scip" (for comparisons).
     start_quantities: {bidder: {item: quantity}}, a feasible allocation HiGHS starts from (the rule
@@ -461,7 +488,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     if backend == "scip":
         status, v, sinfo, solver = _run_scip(m, time_limit)
     else:
-        status, v, sinfo, solver = _run_highs(m, time_limit, start)
+        status, v, sinfo, solver = _run_highs(m, time_limit, start, settings)
     if info is not None:  # for measurements; not part of the award
         info.update(sinfo)
     result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [], "solver": solver}
