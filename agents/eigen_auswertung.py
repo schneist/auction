@@ -24,7 +24,7 @@ def main() -> int:
         stages = json.load(open(os.path.join(here, "round15", task, "attributes.json")))
         for bidder in ("haiku", "sonnet", "opus"):
             p = tariff[bidder]
-            cost, cost_1h, cli, sec, turns, share, ok = [], [], [], [], [], [], 0
+            cost, cost_1h, cli, sec, turns, share, ok, tin, tout = [], [], [], [], [], [], 0, [], []
             for d in sorted(glob.glob(os.path.join(runs, task, bidder, "run-*"))):
                 r = json.load(open(os.path.join(d, "result.json")))
                 u = r["usage"]
@@ -37,6 +37,8 @@ def main() -> int:
                 sec.append(r["duration_ms"] / 1000)
                 turns.append(r["num_turns"])
                 share.append(rd / (u["input_tokens"] + w + rd))
+                tin.append(u["input_tokens"] + w + rd)
+                tout.append(u["output_tokens"])
                 lines = open(os.path.join(d, "check.txt")).read().strip().splitlines()
                 ok += bool(lines) and lines[-1].startswith("OK")
             if not cost:
@@ -50,6 +52,7 @@ def main() -> int:
                 "cost": {"mean": round(st.mean(cost), 4), "min": round(min(cost), 4), "max": round(max(cost), 4)},
                 "seconds": {"mean": round(st.mean(sec), 1), "min": round(min(sec), 1), "max": round(max(sec), 1)},
                 "turns": round(st.mean(turns), 1), "cacheReadShare": round(st.mean(share), 3),
+                "tokens": {"inputSide": round(st.mean(tin)), "output": round(st.mean(tout))},
                 "stages": {"cost": round(s_cost, 4), "seconds": round(s_sec, 1)},
                 "costOverStages": round(st.mean(cost) / s_cost, 2),
                 "secondsOverStages": round(st.mean(sec) / s_sec, 2),

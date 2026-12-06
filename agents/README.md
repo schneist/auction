@@ -868,3 +868,55 @@ cost plus waiting; the markup is money that changes hands.
   per second of work first), not the best timetable over all arrivals; arrivals are regular, only the
   counts are drawn; one scarce bidder, one at a time; markups from a list of seven; stage offers of
   the ase flows, not of the models' own loop.
+
+## Trial 24: what the choice is worth, with a model run by the buyer (2026-12-06)
+
+Question of the user: can a harness one holds oneself be valued in money against a good large model
+from a provider, and not at one provider's prices only? A calculation, no runs (`wahl.py`,
+`round24/`), on the lots of trial 22. Five buyers: every order to the provider's large model
+(opus); the cheapest of the provider's models per order (menu); a model the buyer runs himself; a
+harness of his own over the provider's models (stage lots, the cut adds 10 % of work); the harness
+with the own model as a further bidder. Three orders together, payments plus waiting, for orders
+whose time is dear (the profiles of trial 17) and orders whose time is cheap (one waiting machine
+each).
+
+The own model is priced as a machine, not per token: Llama3-70B on 8 x H100 at 18.32 USD per hour
+with the fitted latency function of McDougall and Sankaralingam (arXiv 2609.40098, table 3; prices
+of Lambda, 2026-02-09), batch 16, for the turns and tokens haiku needed in trial 20, no cache between
+turns. An order then takes 54 to 81 seconds (haiku: 19 to 26) and costs 0.017 to 0.026 USD if the
+machine is always busy. Assumed, not measured: it gets the hard part accepted as often as haiku.
+
+Provider's prices x 1, large model free, USD for the three orders:
+
+| rate haiku, sonnet | time dear: large, menu, harness | time cheap: large, menu, harness |
+|---|---|---|
+| 1, 1 | 0.9182, 0.3787, 0.3787 | 0.4250, 0.0263, 0.0263 |
+| 0.5, 0.75 | 0.9182, 0.5816, 0.5772 | 0.4250, 0.0526, 0.0515 |
+| 0.1, 0.55 | 0.9182, 0.8403, 0.8127 | 0.4250, 0.2631, 0.2357 |
+| never, never | 0.9182, 0.9182, 0.8823 | 0.4250, 0.4250, 0.3778 |
+
+- Most of the money lies in not giving everything to the large model, and that needs no harness:
+  where the small models do the orders, the menu costs 41 % of the large model when time is dear and
+  6 % when it is cheap. The gap closes as the small models fail and is gone when they never succeed.
+- The harness is worth what trial 22 says, on top of the menu: nothing while the small models
+  succeed, 3.3 to 3.9 % (time dear) and 10.4 to 11.1 % (time cheap) where they mostly or always fail
+  at the hard part; with a cut that adds 25 % of work 1.5 to 2.0 % at most.
+- A large model that is rationed to one order at a time costs the buyer who has nothing else 16.8 %
+  more (1.0727 instead of 0.9182, time dear); if it is gone he cannot work at all. The buyer with
+  the menu notices neither as long as a small model succeeds now and then (0.8403 becomes 0.8574
+  without opus at a rate of 0.1). Where only the large model can do the hard part, nothing replaces
+  it: neither menu nor harness nor own model.
+- The own model costs what haiku costs at the provider's prices times 3.9 if its machine is always
+  busy, times 15.6 at a quarter of the time and times 78 at a twentieth. It is three times as slow,
+  so with dear time it is not chosen even then (prices x 10, always busy: 0.5375 with it against
+  0.5499 without). With cheap time and a busy machine it caps the bill: 0.0952 USD whatever the
+  provider asks, against 0.0955 for the menu at prices x 5 and 0.1820 at x 10.
+- So the choice is worth, at prices x 10 and time cheap: 4.1411 (large model only), 0.1820 (menu),
+  0.0952 (own model, busy machine). The own model is an insurance against the price, at the premium
+  of a machine that must be kept busy; it insures neither against slowness nor against tasks it
+  cannot do.
+- Limits: that a Llama3-70B does these tasks as often as haiku is assumed and unlikely to hold; the
+  latency function was fitted for contexts up to 8192 tokens and is used at 13 000 to 17 000; the
+  context per turn is that of the provider's CLI; staff, power beyond the rental price and the cost
+  of building a harness are not counted; one hardware price from one source; rates and cut as in
+  trial 22.
