@@ -19,7 +19,8 @@ other bids and is paid its bid. Other than there a bidder sets all its prices at
 4. The profile in which every bidder plays its best reply to the others at cost, and whether any bidder gains by a
    reply to that profile. If none does, it is an equilibrium up to the tolerance.
 3. Turns of best replies from the bids at cost, in every order of the bidders, until no bidder gains more than a
-   tolerance by a reply (at most 25 turns). A profile at which no bidder gains is an equilibrium up to that tolerance.
+   tolerance by a reply (at most 25 turns). A bidder that wins nothing and cannot gain goes back to its cost; without
+   that two bidders underbid each other by the smallest step for thousands of turns. A profile at which no bidder gains is an equilibrium up to that tolerance.
 """
 
 from __future__ import annotations
@@ -191,6 +192,8 @@ def main(argv: list[str]) -> int:
                     _, who = solve(d); now = margin(b, d, who); r = reply(b, d)
                     if r is not None and r[0] > now + TOL:
                         d[b] = r[1]; gained += 1
+                    elif not any(w == b for w in who.values()) and d[b] != base[b]:
+                        d[b] = copy.deepcopy(base[b]); gained += 1  # a bidder that wins nothing and can gain nothing asks its cost
                 if gained == 0:
                     rest = True
                     break
