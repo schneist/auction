@@ -145,12 +145,13 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
         if o.waiting is not None:                                    # every started `per` costs `amount`
             per, amount = o.waiting
             steps = m.var(0, -(-largest // per), float(amount))
-            m.row(time_terms | {steps: -float(per)}, hi=0)
+            m.row({a: t / per for a, t in time_terms.items()} | {steps: -1.0}, hi=0)   # in steps, not milliseconds: rows with
+            # coefficients near 1e8 made the solver call clearings optimal that were not (agents/README.md, trial 29)
         elif o.deadline is not None:                                 # later than `max` costs `lateCost`, once
             limit, late = o.deadline
             if largest > limit:
                 flag = m.var(0, 1, float(late))
-                m.row(time_terms | {flag: -float(largest - limit)}, hi=limit)
+                m.row({a: t / largest for a, t in time_terms.items()} | {flag: -(largest - limit) / largest}, hi=limit / largest)
         if o.min_success is not None:
             m.row(rate_terms, hi=-math.log(o.min_success / PPM) + 1e-9)
     for terms in link.values():                                      # what a supplier gets of an item is what is assigned to it

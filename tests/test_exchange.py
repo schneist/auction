@@ -129,6 +129,36 @@ class ClearingTest(unittest.TestCase):
                 self.assertEqual(exchange.check_clearing(auction, bids, parsed, "r", "o", award, "award"), [])
                 self.assertEqual(award["surplus"], brute_force(auction, bids, parsed))
 
+    def test_long_times_against_trying_every_way(self):
+        # runs of hours, waiting by the minute, discounts within an item: with the time rows in milliseconds the
+        # solver called clearings optimal that were not (trial 29); the rows are in steps since
+        rng = random.Random(29)
+        for case in range(30):
+            bid_data = copy.deepcopy(BIDS)
+            for d in bid_data:
+                for item, offer in d["items"].items():
+                    offer["price"] = rng.randint(20, 4000)
+                    offer["attributes"] = {"millis": rng.randint(400, 46000) * 1000, "success-ppm": rng.randint(130, 970) * 1000}
+            bid_data[0]["capacity"][0]["max"] = rng.randint(1, 3)
+            for d in bid_data:
+                d["rules"] = [{"id": f"menge-{i}", "if": [{"type": "MinQuantity", "items": [i], "atLeast": rng.randint(2, 3)}],
+                               "then": {"type": "TotalQuantityDiscount", "items": [i], "perUnit": d["items"][i]["price"] * rng.randint(5, 30) // 100 + 1}}
+                              for i in ("reparatur", "bericht")]
+            orders = []
+            for k in range(rng.randint(4, 6)):
+                o = {"id": f"o{k}", "workflow": rng.choice(["reparatur-bericht", "nur-bericht"]), "value": rng.randint(100, 20000), "untilAccepted": True}
+                if rng.random() < 0.7:
+                    o["waiting"] = {"per": 60000, "amount": rng.choice([1, 3, 10, 30, 100])}
+                else:
+                    o["deadline"] = {"max": rng.randint(600, 90000) * 1000, "lateCost": rng.randint(1, 5000)}
+                orders.append(o)
+            order_data = [{"auction": AUCTION["id"], "buyer": "kunde-a", "orders": orders}]
+            with self.subTest(case=case):
+                auction, bids, parsed, award = self.clear(AUCTION, bid_data, order_data)
+                self.assertEqual(award["status"], "optimal")
+                self.assertEqual(exchange.check_clearing(auction, bids, parsed, "r", "o", award, "award"), [])
+                self.assertEqual(award["surplus"], brute_force(auction, bids, parsed))
+
     def test_orders_worth_a_lot_are_the_procurement_auction(self):
         # every order must be done and nobody minds when: the payments are those of the auction with that demand
         orders = [{"id": f"o{k}", "workflow": "reparatur-bericht", "value": 10**7} for k in range(5)]
