@@ -11,6 +11,7 @@
 set -u
 [ $# -eq 4 ] || [ $# -eq 5 ] || { echo "usage: $0 ASE_REPO OUT TASK ASSIGNMENT [MAX]" >&2; exit 2; }
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh <name> <dir> $0 ... (detached, once per name)" >&2; exit 2; }
+[ -n "${ASE_KOSTEN:-}" ] || { echo "$0: set ASE_KOSTEN to the cost told to the user before this start, e.g. ASE_KOSTEN='0.60 USD, said 07:10' (also for one probe run)" >&2; exit 2; }
 repo=$(cd "$1" && pwd) || exit 2; mkdir -p "$2"; out=$(cd "$2" && pwd); task=$(cd "$3" && pwd) || exit 2; asg=$4; max=${5:-6}
 folge="$task/belegung-$asg.folge.json"
 [ -d "$task/fixture" ] && [ -f "$task/check.sh" ] && [ -f "$folge" ] || { echo "$task: no fixture/, check.sh or belegung-$asg.folge.json" >&2; exit 2; }

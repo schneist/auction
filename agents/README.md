@@ -800,12 +800,12 @@ over the five profiles of trial 17, one opus at a time:
 
 | rate haiku, sonnet | whole orders only | gain from stage lots, cut adds 0 | adds 10 % | adds 25 % | lots opus gets |
 |---|---|---|---|---|---|
-| 1, 1 | 0.3787 | 0.0 % | 0.0 % | 0.0 % | 0 |
-| 0.5, 0.75 | 0.5816 | 7.9 % | 0.8 % | 0.0 % | 0 |
-| 0.25, 0.625 | 0.7330 | 11.3 % | 2.2 % | 0.0 % | 0 |
-| 0.1, 0.55 | 0.8403 | 12.9 % | 3.4 % | 0.1 % | 0.48 |
-| never, 0.5 | 0.8861 | 13.5 % | 3.8 % | 0.1 % | 0.84 |
-| never, never | 1.0727 | 15.6 % | 5.4 % | 0.1 % | 3 |
+| 1, 1 | 0.3635 | 0.0 % | 0.0 % | 0.0 % | 0 |
+| 0.5, 0.75 | 0.5703 | 8.3 % | 0.9 % | 0.0 % | 0 |
+| 0.25, 0.625 | 0.7136 | 11.5 % | 2.3 % | 0.0 % | 0 |
+| 0.1, 0.55 | 0.8171 | 13.1 % | 3.5 % | 0.1 % | 0.40 |
+| never, 0.5 | 0.8650 | 13.7 % | 4.0 % | 0.1 % | 0.87 |
+| never, never | 1.0792 | 16.3 % | 6.0 % | 0.1 % | 3 |
 
 - As long as every model gets the whole order accepted, a cut earns nothing: this is trial 20.
 - A cut earns when the hard part fails for the cheap models, because only that part is repeated and
@@ -816,14 +816,20 @@ over the five profiles of trial 17, one opus at a time:
 - The large model is hardly asked for. At a twenty-third of the price haiku with ten attempts is
   still cheaper than opus with one; opus gets less than one lot of the round until the cheap models
   never succeed. With independent attempts price alone keeps opus free.
-- Scarcity adds little: with only opus able to do the hard part the cut gains 15.6 % with one opus
-  at a time and 13.8 % with three (10 % added work: 5.4 % and 4.1 %).
+- Scarcity adds little: with only opus able to do the hard part the cut gains 16.3 % with one opus
+  at a time and 14.0 % with three (10 % added work: 6.0 % and 4.2 %).
 - Against it stands the one figure measured: in the stage flows of trials 2 to 15 writing the cache
   was 38 to 41 % of the cost of a repair by opus or sonnet. If that is what a cut adds, it is above
   every break-even here.
 - Limits: rates and the cost of a cut are assumed; attempts are independent, a model that fails a
   task always is the last row only; the shares of the hard part come from another harness (ase)
   than the costs (the CLI); three orders.
+- Corrected on 2026-12-06 (found by the review of Gemini, `GEMINI_REVIEW_O71_20261206.md` in
+  agentic-step-engine): `schnitt.py` counted the profile 30/30/30 once and the other four six times
+  each (the ways of giving the counts to the tasks, without repeats), so it weighed 1/25 where the
+  text says five profiles and trial 18 gives each 1/5. Every way now counts. Figures before: gain
+  from stage lots 7.9 to 15.6 % (cut adds 0), 0.8 to 5.4 % (10 %), with three opus 13.8 % and 4.1 %;
+  whole orders 0.3787 to 1.0727. The statements stand.
 
 ## Trial 23: orders that arrive over time (2026-12-06)
 
@@ -868,3 +874,228 @@ cost plus waiting; the markup is money that changes hands.
   per second of work first), not the best timetable over all arrivals; arrivals are regular, only the
   counts are drawn; one scarce bidder, one at a time; markups from a list of seven; stage offers of
   the ase flows, not of the models' own loop.
+
+## Trial 24: what the choice is worth, with a model run by the buyer (2026-12-06)
+
+Question of the user: can a harness one holds oneself be valued in money against a good large model
+from a provider, and not at one provider's prices only? A calculation, no runs (`wahl.py`,
+`round24/`), on the lots of trial 22. Five buyers: every order to the provider's large model
+(opus); the cheapest of the provider's models per order (menu); a model the buyer runs himself; a
+harness of his own over the provider's models (stage lots, the cut adds 10 % of work); the harness
+with the own model as a further bidder. Three orders together, payments plus waiting, for orders
+whose time is dear (the profiles of trial 17) and orders whose time is cheap (one waiting machine
+each).
+
+The own model is priced as a machine, not per token: Llama3-70B on 8 x H100 at 18.32 USD per hour
+with the fitted latency function of McDougall and Sankaralingam (arXiv 2609.40098, table 3; prices
+of Lambda, 2026-02-09), batch 16, for the turns and tokens haiku needed in trial 20, no cache between
+turns. An order then takes 54 to 81 seconds (haiku: 19 to 26) and costs 0.017 to 0.026 USD if the
+machine is always busy. Assumed, not measured: it gets the hard part accepted as often as haiku.
+
+Provider's prices x 1, large model free, USD for the three orders:
+
+| rate haiku, sonnet | time dear: large, menu, harness | time cheap: large, menu, harness |
+|---|---|---|
+| 1, 1 | 0.8943, 0.3635, 0.3635 | 0.4250, 0.0263, 0.0263 |
+| 0.5, 0.75 | 0.8943, 0.5703, 0.5654 | 0.4250, 0.0526, 0.0515 |
+| 0.1, 0.55 | 0.8943, 0.8171, 0.7893 | 0.4250, 0.2631, 0.2357 |
+| never, never | 0.8943, 0.8943, 0.8587 | 0.4250, 0.4250, 0.3778 |
+
+- Most of the money lies in not giving everything to the large model, and that needs no harness:
+  where the small models do the orders, the menu costs 41 % of the large model when time is dear and
+  6 % when it is cheap. The gap closes as the small models fail and is gone when they never succeed.
+- The harness is worth what trial 22 says, on top of the menu: nothing while the small models
+  succeed, 3.4 to 4.0 % (time dear) and 10.4 to 11.1 % (time cheap) where they mostly or always fail
+  at the hard part; with a cut that adds 25 % of work 1.5 to 2.0 % at most.
+- A large model that is rationed to one order at a time costs the buyer who has nothing else 20.7 %
+  more (1.0792 instead of 0.8943, time dear); if it is gone he cannot work at all. The buyer with
+  the menu notices neither as long as a small model succeeds now and then (0.8171 becomes 0.8313
+  without opus at a rate of 0.1). Where only the large model can do the hard part, nothing replaces
+  it: neither menu nor harness nor own model.
+- The own model costs what haiku costs at the provider's prices times 3.9 if its machine is always
+  busy, times 15.6 at a quarter of the time and times 78 at a twentieth. It is three times as slow,
+  so with dear time it is not chosen even then (prices x 10, always busy: 0.5218 with it against
+  0.5321 without). With cheap time and a busy machine it caps the bill: 0.0952 USD whatever the
+  provider asks, against 0.0955 for the menu at prices x 5 and 0.1820 at x 10.
+- So the choice is worth, at prices x 10 and time cheap: 4.1411 (large model only), 0.1820 (menu),
+  0.0952 (own model, busy machine). The own model is an insurance against the price, at the premium
+  of a machine that must be kept busy; it insures neither against slowness nor against tasks it
+  cannot do.
+- Limits: that a Llama3-70B does these tasks as often as haiku is assumed and unlikely to hold; the
+  latency function was fitted for contexts up to 8192 tokens and is used at 13 000 to 17 000; the
+  context per turn is that of the provider's CLI; staff, power beyond the rental price and the cost
+  of building a harness are not counted; one hardware price from one source; rates and cut as in
+  trial 22.
+- Corrected on 2026-12-06 with trial 22 (the same weighting of the profiles in `wahl.py`): only the
+  figures for dear time change. Before: large 0.9182, menu 0.3787 to 0.9182, harness 0.3787 to
+  0.8823; harness over menu 3.3 to 3.9 %; rationed large model 16.8 % (1.0727); 0.8403 and 0.8574;
+  0.5375 and 0.5499. The review also questions that the whole duration, prefill included, is divided
+  by the batch: that is formula 5 of the source, kept here, and makes the own model cheap.
+
+## Other agents on the same tasks: `fremd.sh` (2026-12-06)
+
+`agents/fremd.sh N OUT TASK NAME CMD [ARG...]` runs any agent command in a copy of `TASK/fixture`
+and checks it with `TASK/check.sh`, for agents this repository has no CLI for (another vendor, an
+open model). The goal of `TASK/goal.txt` replaces every argument `{goal}`, or is appended. Runs one
+after the other and keeps `stdout.txt`, `stderr.txt`, `seconds.txt`, `exit.txt`, `check.txt` and
+the work copy under `OUT/<name>/run-<i>`. No measurement yet: it is the tool for the request
+`GEMINI_REVIEW_O71_20261206.md` in agentic-step-engine (a small and a large Gemini model through
+the CLI on the user's machine).
+
+Tried with three stand-ins on `aufgaben/oeffnung`: one that copies the reference (check ok), one
+that does nothing (check fail: "run-tests.sh still red"), one that does not exist (exit 127, script
+exit 1). A second start under the same name is refused, and so is a start without `tools/lauf.sh`.
+
+The four run scripts (`belegung.sh`, `bis-abnahme.sh`, `eigen.sh`, `fremd.sh`) start only with
+`ASE_KOSTEN` set to the cost told to the user before the start (also for a single probe run). Tried
+without it: each ends with exit 2 and the hint; with it `fremd.sh` runs as before (check ok).
+
+## Check of the theory sketch: `theorie/probe.py` (2026-12-06)
+
+`python3 agents/theorie/probe.py agents/theorie/probe.json` checks the three statements of
+`knowledge/o71/theorie.md` (agentic-step-engine) on 300 drawn instances of 2 to 6 orders on one
+scarce place, in exact fractions: the loss of any order of service against the order by w/t as a sum
+over the pairs served the wrong way round (against the cost of every permutation), the mean loss of
+a random queue (against the mean over all permutations), and that paying the delay caused to the
+later orders makes the true report of the waiting cost a best reply (47 280 misreports). No
+deviation. Counter-checks, each red: payment with t[j] for t[i] (4387 misreports pay), factor a
+third for a half (300 of 300), order by w instead of w/t (202 of 300). No model calls, no trial.
+
+## Trial 25: is there an equilibrium of pay-as-bid? (`gleichgewicht.py`, 2026-12-06)
+
+A calculation on the four rounds of trial 16, no runs (`gleichgewicht.py RUNDE OUT`, `round25/`).
+Trial 16 let a bidder change one price at a time and could not say whether its rest was an
+equilibrium. Here a bidder knows the round and the other bids and changes all six prices at once:
+for every set of stages it could win, a linear programme finds the highest prices that still win
+exactly that set (a step of 0.0001 USD below the point of indifference), and the solver confirms the
+reply. A profile counts as an equilibrium when no bidder gains more than 0.0002 USD by its best
+reply. Turns of best replies run in all six orders of the bidders, 150 turns at most.
+
+| round | bids at cost | saving rule | best replies | equilibrium |
+|---|---|---|---|---|
+| 1 waiting machine | 0.0585 | 0.3160 | rest after 2 turns in all six orders, 0.3153 | yes |
+| 10 waiting machines | 0.1814 | 0.3183 | rest after 2 turns in all six orders, 0.3163 | yes |
+| 30 waiting machines | 0.3701 | 0.7005 | no rest in 150 turns; cut off at 0.7070 or 0.5384 | none found |
+| 30 waiting machines, 3 units of opus | 0.3431 | 0.7026 | no rest in 150 turns; cut off between 0.2248 and 0.7589 | none found |
+
+- With little waiting there is an equilibrium, it keeps the assignment of the bids at cost and pays
+  what the saving rule pays, less the steps of underbidding (0.3153 against 0.3160 and 0.3163
+  against 0.3183 USD). Paying the bid and paying the saving are the same thing there.
+- With 30 waiting machines the turns do not come to rest in any order. The payments at the cut-off
+  depend on who moved last and reach from a third of the saving rule to above it (0.2248 to
+  0.7589 against 0.7026 USD with scarce opus); in half of the orders the assignment is no longer
+  the one of the bids at cost. No equilibrium in pure prices was found; that none exists is not
+  shown.
+- The reason is in the bid language, not in the bidders: a price per stage, while the waiting of an
+  order counts in started seconds over both of its stages. The worth of one stage to the buyer
+  depends on who gets the other one, and a bidder cannot say that with six separate prices. In the
+  round with 30 waiting machines the best reply of opus to bids at cost gives up the assignment of
+  the bids at cost (margin 0.3286 against a saving of 0.3304 USD), and haiku then gains by
+  replying again.
+- The savings of the saving rule lie in the core in all four rounds (no group of bidders and the
+  buyer does better without the rest). The saving rule has a stable outcome where paying the bid
+  has none found.
+- For the paper this is a counterexample, not an equilibrium result: prices per stage under
+  complementary stages need not have a resting point, which speaks for a payment rule that does
+  not ask the bidders to guess (trial 14, `knowledge/o71/theorie.md`).
+- Checked another way: the payments at cost and the saving rule are the figures of trial 16, which
+  come from `eigennutz.py` and `abrechnung.py` (0.0585, 0.1814, 0.3701, 0.3431 and 0.3160, 0.3183,
+  0.7005, 0.7026). The test for an equilibrium says yes on the two small rounds and no on the two
+  large ones, so both answers occur on real cases.
+- Limits: complete information, one round, pure prices only (no mixed bids); best replies in steps
+  of 0.0001 USD, gains below 0.0002 USD count as none; 150 turns; a bidder that wins nothing and
+  cannot gain returns to its cost. A different rule of turns could come to rest where this one
+  does not.
+
+## Trial 26: a priority menu against the queue and the best order (2026-12-06)
+
+The review of Gemini (`GEMINI_REVIEW_O71_20261206.md` in agentic-step-engine, question 4) asks for
+the opponent providers sell today: a menu of priority classes. A calculation, no runs (`menue.py`,
+`round26/`), in the model of `knowledge/o71/theorie.md`: one scarce place, n orders present
+together, an order holds the place for the seconds opus needed for a whole order in trial 20 (drawn
+between a task's fastest and slowest run) and waits at the cost of its waiting machines. The queue
+serves in random order; the best order is by waiting cost per second (what an auction with the
+payment of the delay does); a menu of K classes cuts the orders on that ratio and serves a class in
+random order. "Own" cuts are the best for the orders present, "fixed" cuts are chosen once on 1000
+draws and used unchanged on 1000 others, for 3, 6 and 12 orders alike. Counts of waiting machines:
+wide (those of trial 23, 1 to 200) and narrow (10 to 30).
+
+| counts | orders | queue over best order (waiting cost) | 2 classes remove: own, fixed | 3 classes | 4 classes |
+|---|---|---|---|---|---|
+| wide | 3 | 46.7 % | 89.3 %, 52.9 % | 100 %, 77.0 % | 100 %, 84.6 % |
+| wide | 6 | 81.3 % | 82.0 %, 68.0 % | 94.8 %, 85.4 % | 98.5 %, 91.2 % |
+| wide | 12 | 111.1 % | 78.7 %, 74.8 % | 92.0 %, 88.1 % | 96.5 %, 93.6 % |
+| narrow | 3 | 15.4 % | 86.9 %, 66.4 % | 100 %, 80.8 % | 100 %, 88.4 % |
+| narrow | 6 | 22.0 % | 79.1 %, 71.9 % | 93.4 %, 86.4 % | 97.8 %, 92.6 % |
+| narrow | 12 | 27.1 % | 76.4 %, 73.7 % | 90.7 %, 87.9 % | 95.5 %, 93.5 % |
+
+- A posted menu takes most of what the best order has over the queue: 52.9 to 74.8 % with two
+  classes, 77.0 to 88.1 % with three, 84.6 to 93.6 % with four (fixed cuts, on draws the cuts were
+  not chosen on; standard errors of the means at most 1.1 points for the queue and 0.4 for the menus
+  of 12 orders, see `menue.json`). What is left for an auction over a menu of three classes is 12 to
+  23 % of the queue's loss.
+- A menu fits a full house better than a small one: fixed cuts lose most against the best cuts
+  when few orders are present (3 orders, two classes: 52.9 against 89.3 %), because the same cuts
+  must serve every load. This is the finding of trial 23 (the right markup depends on the load) for
+  menus.
+- The spread of the time values sets the size of the whole question: the queue costs 15 to 27 %
+  more waiting than the best order with narrow counts and 47 to 111 % with wide ones. The share a
+  menu removes hardly depends on it.
+- Checks, each against a second way, on 200 drawn instances: the formula for the queue against all
+  permutations; the best cuts against every way of cutting; as many classes as orders lose nothing;
+  one class is the queue. Counter-checks, each red with "checks FAILED": a third for a half in the
+  formula, 0.9 on the loss inside a class, order by waiting cost instead of waiting cost per second.
+- Limits: waiting cost only, no payments and no choice among models; all orders present together;
+  that an order picks the class of its ratio is assumed, the prices that make it do so are not
+  calculated; the counts of waiting machines are assumed; one scarce place; no stages.
+
+## Trial 27: the duration of an order is not known (2026-12-06)
+
+A calculation, no runs (`dauer.py`, `round27/`), in the model of trial 26. New: nobody knows how long
+an order holds the scarce place. Known is its expected duration (opus' whole orders of trial 20, as
+in trial 26); the realised duration is the expected times a factor with mean 1 (lognormal, the
+coefficient of variation 0 to 2 is assumed). Served by falling waiting cost per expected second.
+
+Part 1, what not knowing costs. "Clairvoyant" serves by the realised durations, a bound nobody can
+reach. Shares of the expected cost of waiting when serving by the expected duration:
+
+| counts of waiting machines, orders | queue costs more | clairvoyant costs less, variation 0.25 / 0.5 / 1 / 2 | serving by the expectation covers of the way from the queue to clairvoyant |
+|---|---|---|---|
+| wide, 3 | 47.5 % | 0.6 / 2.4 / 6.4 / 12.4 % | 96.8 / 91.5 / 83.2 / 75.2 % |
+| wide, 6 | 81.8 % | 1.3 / 4.4 / 11.7 / 22.1 % | 97.7 / 93.2 / 84.9 / 76.3 % |
+| wide, 12 | 111.8 % | 1.8 / 6.0 / 16.3 / 30.8 % | 98.2 / 94.2 / 86.1 / 77.0 % |
+| narrow, 3 | 15.0 % | 1.8 / 5.8 / 13.9 / 23.0 % | 84.0 / 67.3 / 49.7 / 39.3 % |
+| narrow, 6 | 22.4 % | 2.9 / 9.1 / 21.1 / 36.0 % | 86.6 / 69.2 / 50.5 / 38.4 % |
+| narrow, 12 | 27.0 % | 3.6 / 11.3 / 26.4 / 43.8 % | 87.6 / 69.8 / 50.2 / 38.2 % |
+
+- Where the time values differ widely, the report of the time value carries most of what there is
+  to gain even when the duration varies as much as its mean (83.2 to 86.1 %).
+- Where the time values are close, the unknown duration is the larger part from a variation of 1
+  on (about half, 49.7 to 50.5 %). There the gain lies in learning the duration (interrupting an
+  order that runs long), not in the report of the time value. Interrupting is not calculated.
+- The loss of the queue does not depend on the variation: an order that does not look at the
+  durations costs in expectation what it costs with the expected durations.
+
+Part 2, incentives when an order reports its time value and its expected duration (300 small
+cases, exact in fractions, the order counts its expected waiting plus its expected payment):
+
+| the order pays for | misreports that gain | cases with a gain | largest gain |
+|---|---|---|---|
+| its realised duration times the time value of the orders after it | 0 of 43 050 | 0 of 300 | |
+| its reported duration times the same sum | 11 158 of 43 050 | 296 of 300 | 71.4 % of the own cost |
+
+- Charged on the reported duration, an order reports itself short, moves ahead and pays less.
+  Charged on what it really held, the truthful report of both is best in expectation: the payment
+  rule of trial 14 carries over to unknown durations if it is settled after the run.
+- That needs no model of the provider for the duration of a single order beyond the report; whether
+  an order can report its expected duration at all (it would have to know its task) is open.
+- Checked another way: without variation clairvoyant gains nothing; the formula of the queue
+  against all permutations; the loss of the queue (47.5, 81.8, 111.8, 15.0, 22.4, 27.0 %) against
+  trial 26 on other draws (46.7, 81.3, 111.1, 15.4, 22.0, 27.1 %); a case by hand (in the docstring).
+  Counter-checks: payment on the reported duration in place of the realised one (11 158 gains, the
+  hand case fails), a factor that varies where none should, the formula of the queue with a third:
+  each ends with "checks FAILED".
+- Limits: orders are risk neutral, yet the payment now varies with the run; no interrupting; the
+  shape of the variation is assumed and the same for all orders; all orders present at once; the
+  measured runs of trial 20 vary far less than this (25.6 to 40.9 s around 33.1 s for one task),
+  the wide variation stands for tasks from outside, which are not measured yet.
