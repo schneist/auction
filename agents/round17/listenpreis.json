@@ -1,0 +1,2664 @@
+{
+  "rows": [
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "units": 0,
+      "auction": 0.623184,
+      "queue": 0.623184,
+      "queueWorst": 0.623184,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.623184,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "units": 1,
+      "auction": 0.517641,
+      "queue": 0.546479,
+      "queueWorst": 0.575316,
+      "lossOfQueue": 0.0557,
+      "arrivalsWorseThanAuction": 0.333,
+      "pivotPayments": 0.013106,
+      "buyersInAuctionWithPivot": 0.530747,
+      "buyersBetter": 3,
+      "buyersWorse": 5,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "units": 2,
+      "auction": 0.498834,
+      "queue": 0.507476,
+      "queueWorst": 0.516117,
+      "lossOfQueue": 0.0173,
+      "arrivalsWorseThanAuction": 0.333,
+      "pivotPayments": 0.003094,
+      "buyersInAuctionWithPivot": 0.501928,
+      "buyersBetter": 3,
+      "buyersWorse": 5,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "units": 3,
+      "auction": 0.495741,
+      "queue": 0.495741,
+      "queueWorst": 0.495741,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.495741,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "units": 4,
+      "auction": 0.495741,
+      "queue": 0.495741,
+      "queueWorst": 0.495741,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.495741,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "units": 5,
+      "auction": 0.495741,
+      "queue": 0.495741,
+      "queueWorst": 0.495741,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.495741,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "units": 6,
+      "auction": 0.495741,
+      "queue": 0.495741,
+      "queueWorst": 0.495741,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.495741,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "units": 0,
+      "auction": 0.749202,
+      "queue": 0.749202,
+      "queueWorst": 0.749202,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.749202,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "units": 1,
+      "auction": 0.6727,
+      "queue": 0.677571,
+      "queueWorst": 0.682443,
+      "lossOfQueue": 0.0072,
+      "arrivalsWorseThanAuction": 0.167,
+      "pivotPayments": 0.004136,
+      "buyersInAuctionWithPivot": 0.676836,
+      "buyersBetter": 2,
+      "buyersWorse": 2,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "units": 2,
+      "auction": 0.668564,
+      "queue": 0.668564,
+      "queueWorst": 0.668564,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.668564,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "units": 3,
+      "auction": 0.668564,
+      "queue": 0.668564,
+      "queueWorst": 0.668564,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.668564,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "units": 4,
+      "auction": 0.668564,
+      "queue": 0.668564,
+      "queueWorst": 0.668564,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.668564,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "units": 5,
+      "auction": 0.668564,
+      "queue": 0.668564,
+      "queueWorst": 0.668564,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.668564,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "units": 6,
+      "auction": 0.668564,
+      "queue": 0.668564,
+      "queueWorst": 0.668564,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.668564,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "units": 0,
+      "auction": 1.035006,
+      "queue": 1.035006,
+      "queueWorst": 1.035006,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.035006,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "units": 1,
+      "auction": 0.989157,
+      "queue": 0.989157,
+      "queueWorst": 0.989157,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.989157,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "units": 2,
+      "auction": 0.989157,
+      "queue": 0.989157,
+      "queueWorst": 0.989157,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.989157,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "units": 3,
+      "auction": 0.989157,
+      "queue": 0.989157,
+      "queueWorst": 0.989157,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.989157,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "units": 4,
+      "auction": 0.989157,
+      "queue": 0.989157,
+      "queueWorst": 0.989157,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.989157,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "units": 5,
+      "auction": 0.989157,
+      "queue": 0.989157,
+      "queueWorst": 0.989157,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.989157,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "units": 6,
+      "auction": 0.989157,
+      "queue": 0.989157,
+      "queueWorst": 0.989157,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.989157,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 10,
+      "units": 0,
+      "auction": 1.40049,
+      "queue": 1.40049,
+      "queueWorst": 1.40049,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.40049,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 10,
+      "units": 1,
+      "auction": 1.40049,
+      "queue": 1.40049,
+      "queueWorst": 1.40049,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.40049,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 10,
+      "units": 2,
+      "auction": 1.40049,
+      "queue": 1.40049,
+      "queueWorst": 1.40049,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.40049,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 10,
+      "units": 3,
+      "auction": 1.40049,
+      "queue": 1.40049,
+      "queueWorst": 1.40049,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.40049,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 10,
+      "units": 4,
+      "auction": 1.40049,
+      "queue": 1.40049,
+      "queueWorst": 1.40049,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.40049,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 10,
+      "units": 5,
+      "auction": 1.40049,
+      "queue": 1.40049,
+      "queueWorst": 1.40049,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.40049,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 10,
+      "units": 6,
+      "auction": 1.40049,
+      "queue": 1.40049,
+      "queueWorst": 1.40049,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.40049,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "units": 0,
+      "auction": 1.230537,
+      "queue": 1.230537,
+      "queueWorst": 1.230537,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.230537,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "units": 1,
+      "auction": 1.042435,
+      "queue": 1.130628,
+      "queueWorst": 1.210065,
+      "lossOfQueue": 0.0846,
+      "arrivalsWorseThanAuction": 0.667,
+      "pivotPayments": 0.091153,
+      "buyersInAuctionWithPivot": 1.133588,
+      "buyersBetter": 6,
+      "buyersWorse": 12,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "units": 2,
+      "auction": 0.951282,
+      "queue": 1.121833,
+      "queueWorst": 1.197392,
+      "lossOfQueue": 0.1793,
+      "arrivalsWorseThanAuction": 1.0,
+      "pivotPayments": 0.040943,
+      "buyersInAuctionWithPivot": 0.992225,
+      "buyersBetter": 12,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "units": 3,
+      "auction": 0.93081,
+      "queue": 1.021924,
+      "queueWorst": 1.116913,
+      "lossOfQueue": 0.0979,
+      "arrivalsWorseThanAuction": 1.0,
+      "pivotPayments": 0.037059,
+      "buyersInAuctionWithPivot": 0.967869,
+      "buyersBetter": 12,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "units": 4,
+      "auction": 0.918137,
+      "queue": 1.013129,
+      "queueWorst": 1.104239,
+      "lossOfQueue": 0.1035,
+      "arrivalsWorseThanAuction": 1.0,
+      "pivotPayments": 0.027423,
+      "buyersInAuctionWithPivot": 0.94556,
+      "buyersBetter": 12,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "units": 5,
+      "auction": 0.906425,
+      "queue": 0.91322,
+      "queueWorst": 0.917099,
+      "lossOfQueue": 0.0075,
+      "arrivalsWorseThanAuction": 0.667,
+      "pivotPayments": 0.004,
+      "buyersInAuctionWithPivot": 0.910425,
+      "buyersBetter": 12,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "units": 6,
+      "auction": 0.904425,
+      "queue": 0.904425,
+      "queueWorst": 0.904425,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.904425,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "units": 0,
+      "auction": 1.39952,
+      "queue": 1.39952,
+      "queueWorst": 1.39952,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.39952,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "units": 1,
+      "auction": 1.224057,
+      "queue": 1.332761,
+      "queueWorst": 1.387866,
+      "lossOfQueue": 0.0888,
+      "arrivalsWorseThanAuction": 0.667,
+      "pivotPayments": 0.013161,
+      "buyersInAuctionWithPivot": 1.237218,
+      "buyersBetter": 6,
+      "buyersWorse": 12,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "units": 2,
+      "auction": 1.210897,
+      "queue": 1.266002,
+      "queueWorst": 1.374705,
+      "lossOfQueue": 0.0455,
+      "arrivalsWorseThanAuction": 0.667,
+      "pivotPayments": 0.023309,
+      "buyersInAuctionWithPivot": 1.234206,
+      "buyersBetter": 6,
+      "buyersWorse": 12,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "units": 3,
+      "auction": 1.199242,
+      "queue": 1.199242,
+      "queueWorst": 1.199242,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.199242,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "units": 4,
+      "auction": 1.199242,
+      "queue": 1.199242,
+      "queueWorst": 1.199242,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.199242,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "units": 5,
+      "auction": 1.199242,
+      "queue": 1.199242,
+      "queueWorst": 1.199242,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.199242,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "units": 6,
+      "auction": 1.199242,
+      "queue": 1.199242,
+      "queueWorst": 1.199242,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.199242,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "units": 0,
+      "auction": 1.863579,
+      "queue": 1.863579,
+      "queueWorst": 1.863579,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.863579,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "units": 1,
+      "auction": 1.726033,
+      "queue": 1.726033,
+      "queueWorst": 1.726033,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.726033,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "units": 2,
+      "auction": 1.726033,
+      "queue": 1.726033,
+      "queueWorst": 1.726033,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.726033,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "units": 3,
+      "auction": 1.726033,
+      "queue": 1.726033,
+      "queueWorst": 1.726033,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.726033,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "units": 4,
+      "auction": 1.726033,
+      "queue": 1.726033,
+      "queueWorst": 1.726033,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.726033,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "units": 5,
+      "auction": 1.726033,
+      "queue": 1.726033,
+      "queueWorst": 1.726033,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.726033,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "units": 6,
+      "auction": 1.726033,
+      "queue": 1.726033,
+      "queueWorst": 1.726033,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.726033,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 10,
+      "units": 0,
+      "auction": 2.374685,
+      "queue": 2.374685,
+      "queueWorst": 2.374685,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.374685,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 10,
+      "units": 1,
+      "auction": 2.374685,
+      "queue": 2.374685,
+      "queueWorst": 2.374685,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.374685,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 10,
+      "units": 2,
+      "auction": 2.374685,
+      "queue": 2.374685,
+      "queueWorst": 2.374685,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.374685,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 10,
+      "units": 3,
+      "auction": 2.374685,
+      "queue": 2.374685,
+      "queueWorst": 2.374685,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.374685,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 10,
+      "units": 4,
+      "auction": 2.374685,
+      "queue": 2.374685,
+      "queueWorst": 2.374685,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.374685,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 10,
+      "units": 5,
+      "auction": 2.374685,
+      "queue": 2.374685,
+      "queueWorst": 2.374685,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.374685,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 10,
+      "units": 6,
+      "auction": 2.374685,
+      "queue": 2.374685,
+      "queueWorst": 2.374685,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.374685,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "units": 0,
+      "auction": 1.401127,
+      "queue": 1.401127,
+      "queueWorst": 1.401127,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.401127,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "units": 1,
+      "auction": 1.135826,
+      "queue": 1.272857,
+      "queueWorst": 1.378957,
+      "lossOfQueue": 0.1206,
+      "arrivalsWorseThanAuction": 0.667,
+      "pivotPayments": 0.097338,
+      "buyersInAuctionWithPivot": 1.233165,
+      "buyersBetter": 4,
+      "buyersWorse": 14,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "units": 2,
+      "auction": 1.037994,
+      "queue": 1.202495,
+      "queueWorst": 1.309055,
+      "lossOfQueue": 0.1585,
+      "arrivalsWorseThanAuction": 0.917,
+      "pivotPayments": 0.06133,
+      "buyersInAuctionWithPivot": 1.099324,
+      "buyersBetter": 9,
+      "buyersWorse": 9,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "units": 3,
+      "auction": 1.001685,
+      "queue": 1.126902,
+      "queueWorst": 1.270381,
+      "lossOfQueue": 0.125,
+      "arrivalsWorseThanAuction": 0.833,
+      "pivotPayments": 0.032679,
+      "buyersInAuctionWithPivot": 1.034364,
+      "buyersBetter": 12,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "units": 4,
+      "auction": 0.986891,
+      "queue": 1.003864,
+      "queueWorst": 1.027385,
+      "lossOfQueue": 0.0172,
+      "arrivalsWorseThanAuction": 0.667,
+      "pivotPayments": 0.011887,
+      "buyersInAuctionWithPivot": 0.998778,
+      "buyersBetter": 7,
+      "buyersWorse": 11,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "units": 5,
+      "auction": 0.980947,
+      "queue": 0.980947,
+      "queueWorst": 0.980947,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.980947,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "units": 6,
+      "auction": 0.980947,
+      "queue": 0.980947,
+      "queueWorst": 0.980947,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 0.980947,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "units": 0,
+      "auction": 1.572372,
+      "queue": 1.572372,
+      "queueWorst": 1.572372,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.572372,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "units": 1,
+      "auction": 1.344443,
+      "queue": 1.43763,
+      "queueWorst": 1.528032,
+      "lossOfQueue": 0.0693,
+      "arrivalsWorseThanAuction": 0.556,
+      "pivotPayments": 0.059543,
+      "buyersInAuctionWithPivot": 1.403986,
+      "buyersBetter": 5,
+      "buyersWorse": 9,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "units": 2,
+      "auction": 1.281228,
+      "queue": 1.331082,
+      "queueWorst": 1.37726,
+      "lossOfQueue": 0.0389,
+      "arrivalsWorseThanAuction": 0.611,
+      "pivotPayments": 0.01933,
+      "buyersInAuctionWithPivot": 1.300558,
+      "buyersBetter": 6,
+      "buyersWorse": 8,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "units": 3,
+      "auction": 1.266034,
+      "queue": 1.274527,
+      "queueWorst": 1.288205,
+      "lossOfQueue": 0.0067,
+      "arrivalsWorseThanAuction": 0.222,
+      "pivotPayments": 0.00572,
+      "buyersInAuctionWithPivot": 1.271754,
+      "buyersBetter": 2,
+      "buyersWorse": 4,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "units": 4,
+      "auction": 1.263174,
+      "queue": 1.263174,
+      "queueWorst": 1.263174,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.263174,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "units": 5,
+      "auction": 1.263174,
+      "queue": 1.263174,
+      "queueWorst": 1.263174,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.263174,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "units": 6,
+      "auction": 1.263174,
+      "queue": 1.263174,
+      "queueWorst": 1.263174,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.263174,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "units": 0,
+      "auction": 2.005918,
+      "queue": 2.005918,
+      "queueWorst": 2.005918,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.005918,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "units": 1,
+      "auction": 1.843592,
+      "queue": 1.853196,
+      "queueWorst": 1.862801,
+      "lossOfQueue": 0.0052,
+      "arrivalsWorseThanAuction": 0.083,
+      "pivotPayments": 0.003715,
+      "buyersInAuctionWithPivot": 1.847307,
+      "buyersBetter": 1,
+      "buyersWorse": 1,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "units": 2,
+      "auction": 1.839877,
+      "queue": 1.839877,
+      "queueWorst": 1.839877,
+      "lossOfQueue": -0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.839877,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "units": 3,
+      "auction": 1.839877,
+      "queue": 1.839877,
+      "queueWorst": 1.839877,
+      "lossOfQueue": -0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.839877,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "units": 4,
+      "auction": 1.839877,
+      "queue": 1.839877,
+      "queueWorst": 1.839877,
+      "lossOfQueue": -0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.839877,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "units": 5,
+      "auction": 1.839877,
+      "queue": 1.839877,
+      "queueWorst": 1.839877,
+      "lossOfQueue": -0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.839877,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "units": 6,
+      "auction": 1.839877,
+      "queue": 1.839877,
+      "queueWorst": 1.839877,
+      "lossOfQueue": -0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.839877,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 10,
+      "units": 0,
+      "auction": 2.527287,
+      "queue": 2.527287,
+      "queueWorst": 2.527287,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.527287,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 10,
+      "units": 1,
+      "auction": 2.435589,
+      "queue": 2.435589,
+      "queueWorst": 2.435589,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.435589,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 10,
+      "units": 2,
+      "auction": 2.435589,
+      "queue": 2.435589,
+      "queueWorst": 2.435589,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.435589,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 10,
+      "units": 3,
+      "auction": 2.435589,
+      "queue": 2.435589,
+      "queueWorst": 2.435589,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.435589,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 10,
+      "units": 4,
+      "auction": 2.435589,
+      "queue": 2.435589,
+      "queueWorst": 2.435589,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.435589,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 10,
+      "units": 5,
+      "auction": 2.435589,
+      "queue": 2.435589,
+      "queueWorst": 2.435589,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.435589,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 10,
+      "units": 6,
+      "auction": 2.435589,
+      "queue": 2.435589,
+      "queueWorst": 2.435589,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.435589,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "units": 0,
+      "auction": 1.804839,
+      "queue": 1.804839,
+      "queueWorst": 1.804839,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.804839,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "units": 1,
+      "auction": 1.35117,
+      "queue": 1.583962,
+      "queueWorst": 1.756971,
+      "lossOfQueue": 0.1723,
+      "arrivalsWorseThanAuction": 0.611,
+      "pivotPayments": 0.105543,
+      "buyersInAuctionWithPivot": 1.456713,
+      "buyersBetter": 5,
+      "buyersWorse": 11,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "units": 2,
+      "auction": 1.240381,
+      "queue": 1.499109,
+      "queueWorst": 1.697772,
+      "lossOfQueue": 0.2086,
+      "arrivalsWorseThanAuction": 0.861,
+      "pivotPayments": 0.065452,
+      "buyersInAuctionWithPivot": 1.305833,
+      "buyersBetter": 9,
+      "buyersWorse": 7,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "units": 3,
+      "auction": 1.193736,
+      "queue": 1.333547,
+      "queueWorst": 1.531532,
+      "lossOfQueue": 0.1171,
+      "arrivalsWorseThanAuction": 0.722,
+      "pivotPayments": 0.031789,
+      "buyersInAuctionWithPivot": 1.225525,
+      "buyersBetter": 8,
+      "buyersWorse": 8,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "units": 4,
+      "auction": 1.176538,
+      "queue": 1.193379,
+      "queueWorst": 1.211387,
+      "lossOfQueue": 0.0143,
+      "arrivalsWorseThanAuction": 0.444,
+      "pivotPayments": 0.006187,
+      "buyersInAuctionWithPivot": 1.182725,
+      "buyersBetter": 7,
+      "buyersWorse": 5,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "units": 5,
+      "auction": 1.173444,
+      "queue": 1.173444,
+      "queueWorst": 1.173444,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.173444,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "units": 6,
+      "auction": 1.173444,
+      "queue": 1.173444,
+      "queueWorst": 1.173444,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.173444,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "units": 0,
+      "auction": 1.974009,
+      "queue": 1.974009,
+      "queueWorst": 1.974009,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.974009,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "units": 1,
+      "auction": 1.5685,
+      "queue": 1.751322,
+      "queueWorst": 1.910792,
+      "lossOfQueue": 0.1166,
+      "arrivalsWorseThanAuction": 0.556,
+      "pivotPayments": 0.07296,
+      "buyersInAuctionWithPivot": 1.64146,
+      "buyersBetter": 5,
+      "buyersWorse": 9,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "units": 2,
+      "auction": 1.486331,
+      "queue": 1.544656,
+      "queueWorst": 1.629426,
+      "lossOfQueue": 0.0392,
+      "arrivalsWorseThanAuction": 0.583,
+      "pivotPayments": 0.036223,
+      "buyersInAuctionWithPivot": 1.522554,
+      "buyersBetter": 6,
+      "buyersWorse": 8,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "units": 3,
+      "auction": 1.454244,
+      "queue": 1.460826,
+      "queueWorst": 1.464314,
+      "lossOfQueue": 0.0045,
+      "arrivalsWorseThanAuction": 0.222,
+      "pivotPayments": 0.008272,
+      "buyersInAuctionWithPivot": 1.462515,
+      "buyersBetter": 4,
+      "buyersWorse": 2,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "units": 4,
+      "auction": 1.450108,
+      "queue": 1.450108,
+      "queueWorst": 1.450108,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.450108,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "units": 5,
+      "auction": 1.450108,
+      "queue": 1.450108,
+      "queueWorst": 1.450108,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.450108,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "units": 6,
+      "auction": 1.450108,
+      "queue": 1.450108,
+      "queueWorst": 1.450108,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.450108,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "units": 0,
+      "auction": 2.379372,
+      "queue": 2.379372,
+      "queueWorst": 2.379372,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.379372,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "units": 1,
+      "auction": 2.089757,
+      "queue": 2.100866,
+      "queueWorst": 2.111975,
+      "lossOfQueue": 0.0053,
+      "arrivalsWorseThanAuction": 0.167,
+      "pivotPayments": 0.029682,
+      "buyersInAuctionWithPivot": 2.11944,
+      "buyersBetter": 1,
+      "buyersWorse": 3,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "units": 2,
+      "auction": 2.056965,
+      "queue": 2.056965,
+      "queueWorst": 2.056965,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.056965,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "units": 3,
+      "auction": 2.056965,
+      "queue": 2.056965,
+      "queueWorst": 2.056965,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.056965,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "units": 4,
+      "auction": 2.056965,
+      "queue": 2.056965,
+      "queueWorst": 2.056965,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.056965,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "units": 5,
+      "auction": 2.056965,
+      "queue": 2.056965,
+      "queueWorst": 2.056965,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.056965,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "units": 6,
+      "auction": 2.056965,
+      "queue": 2.056965,
+      "queueWorst": 2.056965,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.056965,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 10,
+      "units": 0,
+      "auction": 2.921611,
+      "queue": 2.921611,
+      "queueWorst": 2.921611,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.921611,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 10,
+      "units": 1,
+      "auction": 2.734217,
+      "queue": 2.734217,
+      "queueWorst": 2.734217,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.734217,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 10,
+      "units": 2,
+      "auction": 2.734217,
+      "queue": 2.734217,
+      "queueWorst": 2.734217,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.734217,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 10,
+      "units": 3,
+      "auction": 2.734217,
+      "queue": 2.734217,
+      "queueWorst": 2.734217,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.734217,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 10,
+      "units": 4,
+      "auction": 2.734217,
+      "queue": 2.734217,
+      "queueWorst": 2.734217,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.734217,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 10,
+      "units": 5,
+      "auction": 2.734217,
+      "queue": 2.734217,
+      "queueWorst": 2.734217,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.734217,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 10,
+      "units": 6,
+      "auction": 2.734217,
+      "queue": 2.734217,
+      "queueWorst": 2.734217,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.734217,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "units": 0,
+      "auction": 2.731069,
+      "queue": 2.731069,
+      "queueWorst": 2.731069,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.731069,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "units": 1,
+      "auction": 1.772028,
+      "queue": 2.224203,
+      "queueWorst": 2.676379,
+      "lossOfQueue": 0.2552,
+      "arrivalsWorseThanAuction": 0.5,
+      "pivotPayments": 0.05469,
+      "buyersInAuctionWithPivot": 1.826717,
+      "buyersBetter": 6,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "units": 2,
+      "auction": 1.657323,
+      "queue": 1.818887,
+      "queueWorst": 1.975298,
+      "lossOfQueue": 0.0975,
+      "arrivalsWorseThanAuction": 0.583,
+      "pivotPayments": 0.050158,
+      "buyersInAuctionWithPivot": 1.707481,
+      "buyersBetter": 6,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "units": 3,
+      "auction": 1.607788,
+      "queue": 1.628353,
+      "queueWorst": 1.648918,
+      "lossOfQueue": 0.0128,
+      "arrivalsWorseThanAuction": 0.167,
+      "pivotPayments": 0.000622,
+      "buyersInAuctionWithPivot": 1.60841,
+      "buyersBetter": 2,
+      "buyersWorse": 2,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "units": 4,
+      "auction": 1.607166,
+      "queue": 1.607166,
+      "queueWorst": 1.607166,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.607166,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "units": 5,
+      "auction": 1.607166,
+      "queue": 1.607166,
+      "queueWorst": 1.607166,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.607166,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "units": 6,
+      "auction": 1.607166,
+      "queue": 1.607166,
+      "queueWorst": 1.607166,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.607166,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "units": 0,
+      "auction": 2.868106,
+      "queue": 2.868106,
+      "queueWorst": 2.868106,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.868106,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "units": 1,
+      "auction": 1.960768,
+      "queue": 2.249834,
+      "queueWorst": 2.5389,
+      "lossOfQueue": 0.1474,
+      "arrivalsWorseThanAuction": 0.333,
+      "pivotPayments": 0.037479,
+      "buyersInAuctionWithPivot": 1.998247,
+      "buyersBetter": 4,
+      "buyersWorse": 4,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "units": 2,
+      "auction": 1.856986,
+      "queue": 1.877798,
+      "queueWorst": 1.898611,
+      "lossOfQueue": 0.0112,
+      "arrivalsWorseThanAuction": 0.333,
+      "pivotPayments": 0.034262,
+      "buyersInAuctionWithPivot": 1.891248,
+      "buyersBetter": 2,
+      "buyersWorse": 6,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "units": 3,
+      "auction": 1.822724,
+      "queue": 1.822724,
+      "queueWorst": 1.822724,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.822724,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "units": 4,
+      "auction": 1.822724,
+      "queue": 1.822724,
+      "queueWorst": 1.822724,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.822724,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "units": 5,
+      "auction": 1.822724,
+      "queue": 1.822724,
+      "queueWorst": 1.822724,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.822724,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "units": 6,
+      "auction": 1.822724,
+      "queue": 1.822724,
+      "queueWorst": 1.822724,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 1.822724,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "units": 0,
+      "auction": 3.262597,
+      "queue": 3.262597,
+      "queueWorst": 3.262597,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.262597,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "units": 1,
+      "auction": 2.510367,
+      "queue": 2.581681,
+      "queueWorst": 2.652996,
+      "lossOfQueue": 0.0284,
+      "arrivalsWorseThanAuction": 0.167,
+      "pivotPayments": 0.020972,
+      "buyersInAuctionWithPivot": 2.531339,
+      "buyersBetter": 2,
+      "buyersWorse": 2,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "units": 2,
+      "auction": 2.435695,
+      "queue": 2.438166,
+      "queueWorst": 2.440636,
+      "lossOfQueue": 0.001,
+      "arrivalsWorseThanAuction": 0.167,
+      "pivotPayments": 0.01991,
+      "buyersInAuctionWithPivot": 2.455605,
+      "buyersBetter": 0,
+      "buyersWorse": 4,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "units": 3,
+      "auction": 2.415785,
+      "queue": 2.415785,
+      "queueWorst": 2.415785,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.415785,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "units": 4,
+      "auction": 2.415785,
+      "queue": 2.415785,
+      "queueWorst": 2.415785,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.415785,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "units": 5,
+      "auction": 2.415785,
+      "queue": 2.415785,
+      "queueWorst": 2.415785,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.415785,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "units": 6,
+      "auction": 2.415785,
+      "queue": 2.415785,
+      "queueWorst": 2.415785,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 2.415785,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 10,
+      "units": 0,
+      "auction": 3.751237,
+      "queue": 3.751237,
+      "queueWorst": 3.751237,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.751237,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 10,
+      "units": 1,
+      "auction": 3.20434,
+      "queue": 3.20434,
+      "queueWorst": 3.20434,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.20434,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 10,
+      "units": 2,
+      "auction": 3.198121,
+      "queue": 3.198121,
+      "queueWorst": 3.198121,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.198121,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 10,
+      "units": 3,
+      "auction": 3.198121,
+      "queue": 3.198121,
+      "queueWorst": 3.198121,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.198121,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 10,
+      "units": 4,
+      "auction": 3.198121,
+      "queue": 3.198121,
+      "queueWorst": 3.198121,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.198121,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 10,
+      "units": 5,
+      "auction": 3.198121,
+      "queue": 3.198121,
+      "queueWorst": 3.198121,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.198121,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 10,
+      "units": 6,
+      "auction": 3.198121,
+      "queue": 3.198121,
+      "queueWorst": 3.198121,
+      "lossOfQueue": 0.0,
+      "arrivalsWorseThanAuction": 0.0,
+      "pivotPayments": 0.0,
+      "buyersInAuctionWithPivot": 3.198121,
+      "buyersBetter": 0,
+      "buyersWorse": 0,
+      "buyers": 18
+    }
+  ]
+}
