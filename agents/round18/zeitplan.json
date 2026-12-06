@@ -1,0 +1,814 @@
+{
+  "rows": [
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "atOnce": 1,
+      "auction": 0.505404,
+      "whole": 0.512352,
+      "stage": 0.506447,
+      "count": 0.517641,
+      "scarceStages": 2.166667,
+      "scarceWaited": 4.292333,
+      "lossWhole": 0.0137,
+      "lossStage": 0.0021,
+      "countOverAuction": 0.0242
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "atOnce": 2,
+      "auction": 0.495741,
+      "whole": 0.496065,
+      "stage": 0.495741,
+      "count": 0.498834,
+      "scarceStages": 2.666667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0007,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0062
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 1,
+      "atOnce": 3,
+      "auction": 0.495741,
+      "whole": 0.495741,
+      "stage": 0.495741,
+      "count": 0.495741,
+      "scarceStages": 2.666667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "atOnce": 1,
+      "auction": 0.670758,
+      "whole": 0.674102,
+      "stage": 0.670758,
+      "count": 0.6727,
+      "scarceStages": 1.166667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.005,
+      "lossStage": -0.0,
+      "countOverAuction": 0.0029
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "atOnce": 2,
+      "auction": 0.668564,
+      "whole": 0.668564,
+      "stage": 0.668564,
+      "count": 0.668564,
+      "scarceStages": 1.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": -0.0,
+      "lossStage": -0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 2,
+      "atOnce": 3,
+      "auction": 0.668564,
+      "whole": 0.668564,
+      "stage": 0.668564,
+      "count": 0.668564,
+      "scarceStages": 1.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": -0.0,
+      "lossStage": -0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "atOnce": 1,
+      "auction": 0.989157,
+      "whole": 0.989157,
+      "stage": 0.989157,
+      "count": 0.989157,
+      "scarceStages": 0.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "atOnce": 2,
+      "auction": 0.989157,
+      "whole": 0.989157,
+      "stage": 0.989157,
+      "count": 0.989157,
+      "scarceStages": 0.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        10,
+        1
+      ],
+      "costFactor": 5,
+      "atOnce": 3,
+      "auction": 0.989157,
+      "whole": 0.989157,
+      "stage": 0.989157,
+      "count": 0.989157,
+      "scarceStages": 0.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "atOnce": 1,
+      "auction": 1.029761,
+      "whole": 1.067911,
+      "stage": 1.06613,
+      "count": 1.042435,
+      "scarceStages": 2.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.037,
+      "lossStage": 0.0353,
+      "countOverAuction": 0.0123
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "atOnce": 2,
+      "auction": 0.926897,
+      "whole": 0.976005,
+      "stage": 0.969379,
+      "count": 0.951282,
+      "scarceStages": 4.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.053,
+      "lossStage": 0.0458,
+      "countOverAuction": 0.0263
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 1,
+      "atOnce": 3,
+      "auction": 0.904425,
+      "whole": 0.91322,
+      "stage": 0.904425,
+      "count": 0.93081,
+      "scarceStages": 6.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0097,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0292
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "atOnce": 1,
+      "auction": 1.212403,
+      "whole": 1.27799,
+      "stage": 1.212403,
+      "count": 1.224057,
+      "scarceStages": 2.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0541,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0096
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "atOnce": 2,
+      "auction": 1.199242,
+      "whole": 1.203127,
+      "stage": 1.199242,
+      "count": 1.210897,
+      "scarceStages": 3.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0032,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0097
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 2,
+      "atOnce": 3,
+      "auction": 1.199242,
+      "whole": 1.199242,
+      "stage": 1.199242,
+      "count": 1.199242,
+      "scarceStages": 3.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "atOnce": 1,
+      "auction": 1.726033,
+      "whole": 1.726033,
+      "stage": 1.726033,
+      "count": 1.726033,
+      "scarceStages": 1.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "atOnce": 2,
+      "auction": 1.726033,
+      "whole": 1.726033,
+      "stage": 1.726033,
+      "count": 1.726033,
+      "scarceStages": 1.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        30,
+        30,
+        30
+      ],
+      "costFactor": 5,
+      "atOnce": 3,
+      "auction": 1.726033,
+      "whole": 1.726033,
+      "stage": 1.726033,
+      "count": 1.726033,
+      "scarceStages": 1.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "atOnce": 1,
+      "auction": 1.073061,
+      "whole": 1.17577,
+      "stage": 1.149248,
+      "count": 1.135826,
+      "scarceStages": 2.666667,
+      "scarceWaited": 14.154,
+      "lossWhole": 0.0957,
+      "lossStage": 0.071,
+      "countOverAuction": 0.0585
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "atOnce": 2,
+      "auction": 0.993311,
+      "whole": 1.041085,
+      "stage": 0.998421,
+      "count": 1.037994,
+      "scarceStages": 4.166667,
+      "scarceWaited": 2.784667,
+      "lossWhole": 0.0481,
+      "lossStage": 0.0051,
+      "countOverAuction": 0.045
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 1,
+      "atOnce": 3,
+      "auction": 0.980947,
+      "whole": 0.993385,
+      "stage": 0.980947,
+      "count": 1.001685,
+      "scarceStages": 5.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0127,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0211
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "atOnce": 1,
+      "auction": 1.30894,
+      "whole": 1.361465,
+      "stage": 1.324355,
+      "count": 1.344443,
+      "scarceStages": 2.5,
+      "scarceWaited": 11.369333,
+      "lossWhole": 0.0401,
+      "lossStage": 0.0118,
+      "countOverAuction": 0.0271
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "atOnce": 2,
+      "auction": 1.265367,
+      "whole": 1.27157,
+      "stage": 1.265367,
+      "count": 1.281228,
+      "scarceStages": 3.166667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0049,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0125
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 2,
+      "atOnce": 3,
+      "auction": 1.263174,
+      "whole": 1.263822,
+      "stage": 1.263174,
+      "count": 1.266034,
+      "scarceStages": 3.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0005,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0023
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "atOnce": 1,
+      "auction": 1.839877,
+      "whole": 1.841734,
+      "stage": 1.839877,
+      "count": 1.843592,
+      "scarceStages": 1.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.001,
+      "lossStage": 0.0,
+      "countOverAuction": 0.002
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "atOnce": 2,
+      "auction": 1.839877,
+      "whole": 1.839877,
+      "stage": 1.839877,
+      "count": 1.839877,
+      "scarceStages": 1.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        60,
+        30,
+        15
+      ],
+      "costFactor": 5,
+      "atOnce": 3,
+      "auction": 1.839877,
+      "whole": 1.839877,
+      "stage": 1.839877,
+      "count": 1.839877,
+      "scarceStages": 1.0,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "atOnce": 1,
+      "auction": 1.25745,
+      "whole": 1.440386,
+      "stage": 1.428825,
+      "count": 1.35117,
+      "scarceStages": 2.666667,
+      "scarceWaited": 14.154,
+      "lossWhole": 0.1455,
+      "lossStage": 0.1363,
+      "countOverAuction": 0.0745
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "atOnce": 2,
+      "auction": 1.181139,
+      "whole": 1.234105,
+      "stage": 1.187594,
+      "count": 1.240381,
+      "scarceStages": 4.166667,
+      "scarceWaited": 2.784667,
+      "lossWhole": 0.0448,
+      "lossStage": 0.0055,
+      "countOverAuction": 0.0502
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 1,
+      "atOnce": 3,
+      "auction": 1.173444,
+      "whole": 1.187349,
+      "stage": 1.173444,
+      "count": 1.193736,
+      "scarceStages": 4.666667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0118,
+      "lossStage": -0.0,
+      "countOverAuction": 0.0173
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "atOnce": 1,
+      "auction": 1.495337,
+      "whole": 1.634656,
+      "stage": 1.531269,
+      "count": 1.5685,
+      "scarceStages": 2.666667,
+      "scarceWaited": 14.154,
+      "lossWhole": 0.0932,
+      "lossStage": 0.024,
+      "countOverAuction": 0.0489
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "atOnce": 2,
+      "auction": 1.452301,
+      "whole": 1.467274,
+      "stage": 1.452301,
+      "count": 1.486331,
+      "scarceStages": 3.166667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0103,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0234
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 2,
+      "atOnce": 3,
+      "auction": 1.450108,
+      "whole": 1.450755,
+      "stage": 1.450108,
+      "count": 1.454244,
+      "scarceStages": 3.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0004,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0029
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "atOnce": 1,
+      "auction": 2.078431,
+      "whole": 2.085565,
+      "stage": 2.085941,
+      "count": 2.089757,
+      "scarceStages": 1.666667,
+      "scarceWaited": 5.480667,
+      "lossWhole": 0.0034,
+      "lossStage": 0.0036,
+      "countOverAuction": 0.0054
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "atOnce": 2,
+      "auction": 2.056965,
+      "whole": 2.056965,
+      "stage": 2.056965,
+      "count": 2.056965,
+      "scarceStages": 1.666667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": -0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        100,
+        30,
+        10
+      ],
+      "costFactor": 5,
+      "atOnce": 3,
+      "auction": 2.056965,
+      "whole": 2.056965,
+      "stage": 2.056965,
+      "count": 2.056965,
+      "scarceStages": 1.666667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": -0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "atOnce": 1,
+      "auction": 1.64056,
+      "whole": 1.931504,
+      "stage": 1.79969,
+      "count": 1.772028,
+      "scarceStages": 2.333333,
+      "scarceWaited": 7.077,
+      "lossWhole": 0.1773,
+      "lossStage": 0.097,
+      "countOverAuction": 0.0801
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "atOnce": 2,
+      "auction": 1.607166,
+      "whole": 1.629704,
+      "stage": 1.607166,
+      "count": 1.657323,
+      "scarceStages": 3.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.014,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0312
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 1,
+      "atOnce": 3,
+      "auction": 1.607166,
+      "whole": 1.607166,
+      "stage": 1.607166,
+      "count": 1.607788,
+      "scarceStages": 3.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0004
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "atOnce": 1,
+      "auction": 1.842499,
+      "whole": 1.986364,
+      "stage": 1.859555,
+      "count": 1.960768,
+      "scarceStages": 2.333333,
+      "scarceWaited": 7.077,
+      "lossWhole": 0.0781,
+      "lossStage": 0.0093,
+      "countOverAuction": 0.0642
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "atOnce": 2,
+      "auction": 1.822724,
+      "whole": 1.823372,
+      "stage": 1.822724,
+      "count": 1.856986,
+      "scarceStages": 2.666667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0004,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0188
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 2,
+      "atOnce": 3,
+      "auction": 1.822724,
+      "whole": 1.822724,
+      "stage": 1.822724,
+      "count": 1.822724,
+      "scarceStages": 2.666667,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "atOnce": 1,
+      "auction": 2.433542,
+      "whole": 2.518359,
+      "stage": 2.433542,
+      "count": 2.510367,
+      "scarceStages": 2.166667,
+      "scarceWaited": 2.784667,
+      "lossWhole": 0.0349,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0316
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "atOnce": 2,
+      "auction": 2.415785,
+      "whole": 2.415785,
+      "stage": 2.415785,
+      "count": 2.435695,
+      "scarceStages": 2.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0082
+    },
+    {
+      "counts": [
+        200,
+        20,
+        2
+      ],
+      "costFactor": 5,
+      "atOnce": 3,
+      "auction": 2.415785,
+      "whole": 2.415785,
+      "stage": 2.415785,
+      "count": 2.415785,
+      "scarceStages": 2.333333,
+      "scarceWaited": 0.0,
+      "lossWhole": 0.0,
+      "lossStage": 0.0,
+      "countOverAuction": 0.0
+    }
+  ]
+}

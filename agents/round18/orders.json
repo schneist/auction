@@ -1,0 +1,63 @@
+{
+  "note": "Trial 18: the scarce bidder over time. The orders and profiles of trial 17; opus is no longer a number of stages per round but a number of stages it can run at once, one after the other.",
+  "orders": [
+    {
+      "id": "a",
+      "task": "mahnung",
+      "round": "../round15/mahnung"
+    },
+    {
+      "id": "b",
+      "task": "lager",
+      "round": "../round15/lager"
+    },
+    {
+      "id": "c",
+      "task": "gruss",
+      "round": "../round15/gruss"
+    }
+  ],
+  "waiting": {
+    "usdPerHour": 0.47,
+    "profiles": [
+      [
+        30,
+        10,
+        1
+      ],
+      [
+        30,
+        30,
+        30
+      ],
+      [
+        60,
+        30,
+        15
+      ],
+      [
+        100,
+        30,
+        10
+      ],
+      [
+        200,
+        20,
+        2
+      ]
+    ]
+  },
+  "scarce": {
+    "bidder": "opus",
+    "atOnce": [
+      1,
+      2,
+      3
+    ]
+  },
+  "costFactors": [
+    1,
+    2,
+    5
+  ]
+}
