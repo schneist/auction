@@ -1371,3 +1371,55 @@ Checks (L#27, L#33): the rows without a discount are those of trials 29 and 30, 
 j × price − (j − 1) × fixed part for j = 1 to 4 and both suppliers (4088 and 1962, 2734 and 1175
 cents); every clearing optimal, passes `check_clearing` and is at least as good as the purchase in
 turn or the queue. The calculation with places took 28 minutes against 15 in trial 30.
+
+## Trial 33: workflows of two stages and orders that arrive over time (2026-12-06)
+
+The application of trials 29 to 32 with what was missing in it. An order is now a workflow of two
+stages: two different classes of the table one after the other, each stage at the supplier the
+clearing picks, the second starting when the first has ended; the large model has 1 or 3 places.
+And the orders arrive within a window of W minutes. The exchange collects until the end of the
+window and clears once; what an order waited until then is sunk, so the clearing is the same for
+every W, and the surplus of the exchange is that of the clearing less the waiting of every order
+from its arrival to the end of the window (served or not). Against it a queue that serves every
+order on arrival at list prices: of the four ways to give the two stages to the two suppliers it
+takes the one that leaves the order most. 3 buyers with 2 orders each (12 stages a round), 100
+rounds a setting, discount none or the measured line of trial 31, otherwise the assumptions of
+trial 32. `anwendung_ablauf.py`, `round33/spec.json`, `round33/ablauf.json`. A calculation, no runs.
+
+Surplus of the exchange over the queue, by the length of the window:
+
+| waiting | places | discount | at once | 1 min | 5 min | 15 min | 60 min | pivot: rounds short, balance |
+|---|---|---|---|---|---|---|---|---|
+| weit | 1 | none | +0.6 % | −0.6 % | −3.1 % | −9.3 % | −36.7 % | 0, 0.8 % |
+| weit | 1 | measured | +1.8 % | +0.8 % | −1.6 % | −7.3 % | −32.8 % | 67, −13.3 % |
+| weit | 3 | none | +0.2 % | −0.9 % | −3.2 % | −8.9 % | −34.3 % | 0, 0.1 % |
+| weit | 3 | measured | +1.6 % | +0.4 % | −1.6 % | −7.2 % | −32.4 % | 73, −11.4 % |
+| eng | 1 | none | +4.3 % | +2.6 % | −1.0 % | −9.8 % | −48.8 % | 0, 5.7 % |
+| eng | 1 | measured | +6.7 % | +5.3 % | +3.3 % | −4.4 % | −37.1 % | 34, −4.3 % |
+| eng | 3 | none | +1.5 % | +0.2 % | −2.5 % | −9.2 % | −38.7 % | 0, 0.6 % |
+| eng | 3 | measured | +12.9 % | +11.8 % | +9.4 % | +3.3 % | −21.9 % | 68, −12.5 % |
+
+- Collecting has a price, and it is soon larger than what the clearing gains. With everything
+  there at once the exchange is 0.2 to 12.9 % ahead, as in trials 30 and 32. If the orders arrive
+  over 5 minutes it is ahead only with the measured discount and dear waiting (3.3 and 9.4 %);
+  over 15 minutes only in one setting (3.3 %); over an hour in none. The runs themselves take
+  from minutes to hours here, so this is not a matter of the window being long against the work.
+- So a clearing once per window is the wrong shape when orders arrive over time and waiting
+  costs: the exchange would have to clear often, or on arrival against what is already running.
+  That needs places that are busy from an earlier clearing, which the core does not have.
+- Two stages: of the orders the clearing accepts, 96 to 167 of 219 to 280 a setting go to two
+  different suppliers for their two stages. The workflow with stages at different models is used,
+  not only allowed.
+- The pivot rule as before: never short without a discount (0.1 to 5.7 % left), short in 34 to 73
+  of 100 rounds with the measured line; sharing the shortfall ends at nothing or above.
+- Limits: every order waits for the clearing, also one that would do better to leave (this
+  counts against the exchange); one window from an empty system for both sides, no steady state;
+  the queue does not use a gap on a place before a later start; the second stage is another
+  task of the table, not a part of the same task; other limits as trials 29 to 32.
+
+Checks (L#27, L#33): one order alone by hand over the four ways (444, −36, 288, −192 cents; the
+clearing gives 444); with a place for every stage and no discount the clearing equals the queue
+with all there at once (10 rounds); in all 800 rounds the clearing is optimal, passes
+`check_clearing` and is at least as good as that queue, a schedule it could have chosen. Counter-
+check (`tools/gegenprobe.sh`): a queue that ignores busy places trips this bound (860 against
+1066). The waiting before the clearing is whole minutes, so it is the buyer's cost exactly.
