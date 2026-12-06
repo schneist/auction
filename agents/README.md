@@ -968,3 +968,45 @@ lets a bidder change all its prices at once (trial 16 changed one price at a tim
 1 and 10 waiting machines the turns of best replies rest after 2 turns in every order of the bidders;
 with 30 waiting machines no rest was found in 150 turns. The write-up follows when the run on the
 round with scarce opus is through.
+
+## Trial 26: a priority menu against the queue and the best order (2026-12-06)
+
+The review of Gemini (`GEMINI_REVIEW_O71_20261206.md` in agentic-step-engine, question 4) asks for
+the opponent providers sell today: a menu of priority classes. A calculation, no runs (`menue.py`,
+`round26/`), in the model of `knowledge/o71/theorie.md`: one scarce place, n orders present
+together, an order holds the place for the seconds opus needed for a whole order in trial 20 (drawn
+between a task's fastest and slowest run) and waits at the cost of its waiting machines. The queue
+serves in random order; the best order is by waiting cost per second (what an auction with the
+payment of the delay does); a menu of K classes cuts the orders on that ratio and serves a class in
+random order. "Own" cuts are the best for the orders present, "fixed" cuts are chosen once on 1000
+draws and used unchanged on 1000 others, for 3, 6 and 12 orders alike. Counts of waiting machines:
+wide (those of trial 23, 1 to 200) and narrow (10 to 30).
+
+| counts | orders | queue over best order (waiting cost) | 2 classes remove: own, fixed | 3 classes | 4 classes |
+|---|---|---|---|---|---|
+| wide | 3 | 46.7 % | 89.3 %, 52.9 % | 100 %, 77.0 % | 100 %, 84.6 % |
+| wide | 6 | 81.3 % | 82.0 %, 68.0 % | 94.8 %, 85.4 % | 98.5 %, 91.2 % |
+| wide | 12 | 111.1 % | 78.7 %, 74.8 % | 92.0 %, 88.1 % | 96.5 %, 93.6 % |
+| narrow | 3 | 15.4 % | 86.9 %, 66.4 % | 100 %, 80.8 % | 100 %, 88.4 % |
+| narrow | 6 | 22.0 % | 79.1 %, 71.9 % | 93.4 %, 86.4 % | 97.8 %, 92.6 % |
+| narrow | 12 | 27.1 % | 76.4 %, 73.7 % | 90.7 %, 87.9 % | 95.5 %, 93.5 % |
+
+- A posted menu takes most of what the best order has over the queue: 52.9 to 74.8 % with two
+  classes, 77.0 to 88.1 % with three, 84.6 to 93.6 % with four (fixed cuts, on draws the cuts were
+  not chosen on; standard errors of the means at most 1.1 points for the queue and 0.4 for the menus
+  of 12 orders, see `menue.json`). What is left for an auction over a menu of three classes is 12 to
+  23 % of the queue's loss.
+- A menu fits a full house better than a small one: fixed cuts lose most against the best cuts
+  when few orders are present (3 orders, two classes: 52.9 against 89.3 %), because the same cuts
+  must serve every load. This is the finding of trial 23 (the right markup depends on the load) for
+  menus.
+- The spread of the time values sets the size of the whole question: the queue costs 15 to 27 %
+  more waiting than the best order with narrow counts and 47 to 111 % with wide ones. The share a
+  menu removes hardly depends on it.
+- Checks, each against a second way, on 200 drawn instances: the formula for the queue against all
+  permutations; the best cuts against every way of cutting; as many classes as orders lose nothing;
+  one class is the queue. Counter-checks, each red with "checks FAILED": a third for a half in the
+  formula, 0.9 on the loss inside a class, order by waiting cost instead of waiting cost per second.
+- Limits: waiting cost only, no payments and no choice among models; all orders present together;
+  that an order picks the class of its ratio is assumed, the prices that make it do so are not
+  calculated; the counts of waiting machines are assumed; one scarce place; no stages.

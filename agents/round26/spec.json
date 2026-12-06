@@ -1,0 +1,11 @@
+{
+  "note": "Trial 26: a priority menu against the queue and the order by waiting cost per second. One scarce place; an order holds it for the seconds opus needed for the whole order in trial 20 (drawn from its runs' smallest to largest) and waits at the cost of its waiting machines. Classes are cut on the ratio of waiting cost to seconds; within a class the order is random.",
+  "seconds": "round20/eigen.json",
+  "scarce": "opus",
+  "waiting": {"usdPerHour": 0.47,
+              "counts": {"wide": [1, 2, 10, 15, 20, 30, 30, 60, 100, 200], "narrow": [10, 15, 20, 30, 30]}},
+  "ordersAtOnce": [3, 6, 12],
+  "classes": [1, 2, 3, 4],
+  "draws": 2000,
+  "seed": 26
+}
