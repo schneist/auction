@@ -1,0 +1,10 @@
+{
+  "table": "../round29/tabelle.json",
+  "assumedFrom": "../round29/spec.json",
+  "rounds": 50,
+  "seed": 2901,
+  "placesOfGross": [1, 3, 12],
+  "discountPct": [0, 30],
+  "waiting": ["weit", "eng"],
+  "rules": ["pivot", "pivot-covered"]
+}
