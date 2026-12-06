@@ -28,6 +28,44 @@ import sys
 from pathlib import Path
 
 
+def best(options, rates, at_once, scarce):
+    """options: per order a list of plans (tuples of (bidder, price, seconds)). Returns (sum, scarce lots, cut orders)."""
+    top = None
+    for combo in itertools.product(*options):
+        base = sum(x[1] for plan in combo for x in plan)
+        fixed = sum(r * sum(x[2] for x in plan) for r, plan in zip(rates, combo))
+        if top is not None and base + fixed >= top[0] - 1e-12:
+            continue  # waiting for the scarce bidder only adds to this
+        jobs = [(i, k) for i, plan in enumerate(combo) for k, x in enumerate(plan) if x[0] == scarce]
+        for seq in itertools.permutations(jobs):
+            free = [0.0] * at_once
+            done = [0.0] * len(combo)
+            nxt = [0] * len(combo)
+            ok = True
+
+            def advance(i):
+                while nxt[i] < len(combo[i]) and combo[i][nxt[i]][0] != scarce:
+                    done[i] += combo[i][nxt[i]][2]
+                    nxt[i] += 1
+            for i in range(len(combo)):
+                advance(i)
+            for i, k in seq:
+                if nxt[i] != k:
+                    ok = False
+                    break
+                done[i] = max(done[i], free[0]) + combo[i][k][2]
+                free[0] = done[i]
+                free.sort()
+                nxt[i] += 1
+                advance(i)
+            if not ok:
+                continue
+            s = base + sum(r * d for r, d in zip(rates, done))
+            if top is None or s < top[0] - 1e-12:
+                top = (s, len(jobs), sum(1 for plan in combo if len(plan) > 1))
+    return top
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print(__doc__, file=sys.stderr)
@@ -69,43 +107,6 @@ def main(argv: list[str]) -> int:
                       (b2, (1 - hc) * c2 * (1 + cut), (1 - hs) * s2 * (1 + cut))))
         return w, s
 
-    def best(options, rates, at_once):
-        """options: per order a list of plans (tuples of (bidder, price, seconds)). Returns (sum, scarce lots, cut orders)."""
-        top = None
-        for combo in itertools.product(*options):
-            base = sum(x[1] for plan in combo for x in plan)
-            fixed = sum(r * sum(x[2] for x in plan) for r, plan in zip(rates, combo))
-            if top is not None and base + fixed >= top[0] - 1e-12:
-                continue  # waiting for the scarce bidder only adds to this
-            jobs = [(i, k) for i, plan in enumerate(combo) for k, x in enumerate(plan) if x[0] == scarce]
-            for seq in itertools.permutations(jobs):
-                free = [0.0] * at_once
-                done = [0.0] * len(combo)
-                nxt = [0] * len(combo)
-                ok = True
-
-                def advance(i):
-                    while nxt[i] < len(combo[i]) and combo[i][nxt[i]][0] != scarce:
-                        done[i] += combo[i][nxt[i]][2]
-                        nxt[i] += 1
-                for i in range(len(combo)):
-                    advance(i)
-                for i, k in seq:
-                    if nxt[i] != k:
-                        ok = False
-                        break
-                    done[i] = max(done[i], free[0]) + combo[i][k][2]
-                    free[0] = done[i]
-                    free.sort()
-                    nxt[i] += 1
-                    advance(i)
-                if not ok:
-                    continue
-                s = base + sum(r * d for r, d in zip(rates, done))
-                if top is None or s < top[0] - 1e-12:
-                    top = (s, len(jobs), sum(1 for plan in combo if len(plan) > 1))
-        return top
-
     rows = []
     for at_once, q, cut in itertools.product(spec["scarce"]["atOnce"], spec["rates"], spec["cut"]):
         per_task = {t: lots(t, q, cut) for t in tasks}
@@ -114,9 +115,9 @@ def main(argv: list[str]) -> int:
         for counts in spec["waiting"]["profiles"]:
             for way in sorted(set(itertools.permutations(counts))):
                 rates = [c * per_hour / 3600 for c in way]
-                w = best([per_task[t][0] for t in tasks], rates, at_once)
-                s = best([per_task[t][1] for t in tasks], rates, at_once)
-                b = best([per_task[t][0] + per_task[t][1] for t in tasks], rates, at_once)
+                w = best([per_task[t][0] for t in tasks], rates, at_once, scarce)
+                s = best([per_task[t][1] for t in tasks], rates, at_once, scarce)
+                b = best([per_task[t][0] + per_task[t][1] for t in tasks], rates, at_once, scarce)
                 if b[0] > min(w[0], s[0]) + 1e-9:
                     print("error: the auction over both kinds of lots is worse than over one", file=sys.stderr)
                     return 1

@@ -1,0 +1,103 @@
+{
+ "note": "Trial 24: what the choice is worth. A buyer who gives every order to the provider's large model, one who picks among the provider's models, one with a harness of his own (stage lots, trial 22), and the same with a model he runs himself, under dearer prices of the provider and a large model that is rationed or gone. Two kinds of orders: time dear (the profiles of trial 17) and time cheap (one waiting machine per order).",
+ "whole": "../round20/eigen.json",
+ "shares": {
+  "mahnung": "../round15/mahnung",
+  "lager": "../round15/lager",
+  "gruss": "../round15/gruss"
+ },
+ "waiting": {
+  "usdPerHour": 0.47,
+  "profileSets": {
+   "dear": [
+    [
+     30,
+     10,
+     1
+    ],
+    [
+     30,
+     30,
+     30
+    ],
+    [
+     60,
+     30,
+     15
+    ],
+    [
+     100,
+     30,
+     10
+    ],
+    [
+     200,
+     20,
+     2
+    ]
+   ],
+   "cheap": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "large": "opus",
+ "selfHosted": {
+  "name": "selbst",
+  "source": "McDougall, Sankaralingam: Pricing Time, Not Just Tokens (arXiv 2609.40098), section 5.1 and table 3: Llama3-70B on 8 x H100 at 18.32 USD per hour (Lambda, 2026-02-09); latency in seconds L = a x^2 + b x + c + y (d + e B + f B x) for x tokens of context, y tokens written and batch B, fitted for x up to 8192.",
+  "usdPerHour": 18.32,
+  "latency": {
+   "a": 1.077e-09,
+   "b": 2.815e-05,
+   "c": 0.03344,
+   "d": 0.01191,
+   "e": 3.398e-05,
+   "f": 5.551e-09
+  },
+  "batch": 16,
+  "utilization": [
+   1.0,
+   0.25,
+   0.05
+  ],
+  "tokensLike": "haiku",
+  "rateLike": "haiku"
+ },
+ "rates": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.5,
+   0.75
+  ],
+  [
+   0.1,
+   0.55
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "providerPrice": [
+  1,
+  2,
+  5,
+  10
+ ],
+ "largeModel": [
+  "free",
+  "one",
+  "out"
+ ],
+ "cut": [
+  0.1,
+  0.25
+ ]
+}

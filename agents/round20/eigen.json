@@ -17,6 +17,10 @@
    },
    "turns": 16.3,
    "cacheReadShare": 0.954,
+   "tokens": {
+    "inputSide": 248861,
+    "output": 4772
+   },
    "stages": {
     "cost": 0.0378,
     "seconds": 292.9
@@ -41,6 +45,10 @@
    },
    "turns": 8.5,
    "cacheReadShare": 0.956,
+   "tokens": {
+    "inputSide": 176642,
+    "output": 1788
+   },
    "stages": {
     "cost": 0.15,
     "seconds": 114.2
@@ -65,6 +73,10 @@
    },
    "turns": 9.1,
    "cacheReadShare": 0.959,
+   "tokens": {
+    "inputSide": 212127,
+    "output": 2827
+   },
    "stages": {
     "cost": 0.1626,
     "seconds": 60.0
@@ -89,6 +101,10 @@
    },
    "turns": 19.3,
    "cacheReadShare": 0.953,
+   "tokens": {
+    "inputSide": 252668,
+    "output": 5096
+   },
    "stages": {
     "cost": 0.0119,
     "seconds": 93.1
@@ -113,6 +129,10 @@
    },
    "turns": 9.9,
    "cacheReadShare": 0.965,
+   "tokens": {
+    "inputSide": 222340,
+    "output": 2063
+   },
    "stages": {
     "cost": 0.1254,
     "seconds": 98.4
@@ -137,6 +157,10 @@
    },
    "turns": 11,
    "cacheReadShare": 0.958,
+   "tokens": {
+    "inputSide": 216041,
+    "output": 3046
+   },
    "stages": {
     "cost": 0.1158,
     "seconds": 42.8
@@ -161,6 +185,10 @@
    },
    "turns": 12.6,
    "cacheReadShare": 0.956,
+   "tokens": {
+    "inputSide": 208612,
+    "output": 3152
+   },
    "stages": {
     "cost": 0.0088,
     "seconds": 70.9
@@ -185,6 +213,10 @@
    },
    "turns": 7,
    "cacheReadShare": 0.954,
+   "tokens": {
+    "inputSide": 157845,
+    "output": 1452
+   },
    "stages": {
     "cost": 0.0821,
     "seconds": 58.5
@@ -209,6 +241,10 @@
    },
    "turns": 10.6,
    "cacheReadShare": 0.961,
+   "tokens": {
+    "inputSide": 205500,
+    "output": 2299
+   },
    "stages": {
     "cost": 0.0916,
     "seconds": 33.7
