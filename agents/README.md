@@ -920,3 +920,17 @@ Provider's prices x 1, large model free, USD for the three orders:
   context per turn is that of the provider's CLI; staff, power beyond the rental price and the cost
   of building a harness are not counted; one hardware price from one source; rates and cut as in
   trial 22.
+
+## Other agents on the same tasks: `fremd.sh` (2026-12-06)
+
+`agents/fremd.sh N OUT TASK NAME CMD [ARG...]` runs any agent command in a copy of `TASK/fixture`
+and checks it with `TASK/check.sh`, for agents this repository has no CLI for (another vendor, an
+open model). The goal of `TASK/goal.txt` replaces every argument `{goal}`, or is appended. Runs one
+after the other and keeps `stdout.txt`, `stderr.txt`, `seconds.txt`, `exit.txt`, `check.txt` and
+the work copy under `OUT/<name>/run-<i>`. No measurement yet: it is the tool for the request
+`GEMINI_REVIEW_O71_20261206.md` in agentic-step-engine (a small and a large Gemini model through
+the CLI on the user's machine).
+
+Tried with three stand-ins on `aufgaben/oeffnung`: one that copies the reference (check ok), one
+that does nothing (check fail: "run-tests.sh still red"), one that does not exist (exit 127, script
+exit 1). A second start under the same name is refused, and so is a start without `tools/lauf.sh`.
