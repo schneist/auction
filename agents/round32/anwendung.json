@@ -1,0 +1,566 @@
+{
+ "configs": [
+  {
+   "atGross": 274,
+   "discountPct": 0,
+   "done": 519,
+   "gainPct": "0.7",
+   "inTurnAtGross": 274,
+   "inTurnDone": 525,
+   "inTurnSuppliers": 455351,
+   "inTurnSurplus": 1282219,
+   "orders": 1200,
+   "places": 3,
+   "rounds": 100,
+   "roundsWithDiscount": 0,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 1291547,
+     "balanceOfSuppliersPct": "279.9",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": 7993,
+     "balanceOfSuppliersPct": "1.7",
+     "below": 0,
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 7993,
+     "balanceOfSuppliersPct": "1.7",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 461394,
+   "surplus": 1291547,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 283,
+   "discountPct": "measured",
+   "done": 545,
+   "gainPct": "2.0",
+   "inTurnAtGross": 281,
+   "inTurnDone": 534,
+   "inTurnSuppliers": 385665,
+   "inTurnSurplus": 1410179,
+   "orders": 1200,
+   "places": 3,
+   "rounds": 100,
+   "roundsWithDiscount": 96,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 1437848,
+     "balanceOfSuppliersPct": "361.6",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": -46406,
+     "balanceOfSuppliersPct": "-11.7",
+     "below": 0,
+     "short": 64
+    },
+    "pivot-covered": {
+     "balance": 4709,
+     "balanceOfSuppliersPct": "1.2",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 397587,
+   "surplus": 1437848,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 356,
+   "discountPct": 0,
+   "done": 530,
+   "gainPct": "0.0",
+   "inTurnAtGross": 356,
+   "inTurnDone": 531,
+   "inTurnSuppliers": 440412,
+   "inTurnSurplus": 1333246,
+   "orders": 1200,
+   "places": 6,
+   "rounds": 100,
+   "roundsWithDiscount": 0,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 1333707,
+     "balanceOfSuppliersPct": "302.9",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": 291,
+     "balanceOfSuppliersPct": "0.1",
+     "below": 0,
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 291,
+     "balanceOfSuppliersPct": "0.1",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 440338,
+   "surplus": 1333707,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 413,
+   "discountPct": "measured",
+   "done": 600,
+   "gainPct": "1.6",
+   "inTurnAtGross": 407,
+   "inTurnDone": 586,
+   "inTurnSuppliers": 383441,
+   "inTurnSurplus": 1303240,
+   "orders": 1200,
+   "places": 6,
+   "rounds": 100,
+   "roundsWithDiscount": 98,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 1324111,
+     "balanceOfSuppliersPct": "358.7",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": -47200,
+     "balanceOfSuppliersPct": "-12.8",
+     "below": 0,
+     "short": 90
+    },
+    "pivot-covered": {
+     "balance": 375,
+     "balanceOfSuppliersPct": "0.1",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 369091,
+   "surplus": 1324111,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 376,
+   "discountPct": 0,
+   "done": 560,
+   "gainPct": "0.0",
+   "inTurnAtGross": 376,
+   "inTurnDone": 560,
+   "inTurnSuppliers": 465773,
+   "inTurnSurplus": 1363949,
+   "orders": 1200,
+   "places": 12,
+   "rounds": 100,
+   "roundsWithDiscount": 0,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 1363949,
+     "balanceOfSuppliersPct": "292.8",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "below": 0,
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 465773,
+   "surplus": 1363949,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 414,
+   "discountPct": "measured",
+   "done": 592,
+   "gainPct": "1.0",
+   "inTurnAtGross": 399,
+   "inTurnDone": 569,
+   "inTurnSuppliers": 365166,
+   "inTurnSurplus": 1387805,
+   "orders": 1200,
+   "places": 12,
+   "rounds": 100,
+   "roundsWithDiscount": 98,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 1401497,
+     "balanceOfSuppliersPct": "386.5",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": -42877,
+     "balanceOfSuppliersPct": "-11.8",
+     "below": 0,
+     "short": 94
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 362624,
+   "surplus": 1401497,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 293,
+   "discountPct": 0,
+   "done": 457,
+   "gainPct": "6.3",
+   "inTurnAtGross": 293,
+   "inTurnDone": 521,
+   "inTurnSuppliers": 381270,
+   "inTurnSurplus": 508480,
+   "orders": 1200,
+   "places": 3,
+   "rounds": 100,
+   "roundsWithDiscount": 0,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 540517,
+     "balanceOfSuppliersPct": "135.1",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": 33138,
+     "balanceOfSuppliersPct": "8.3",
+     "below": 0,
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 33138,
+     "balanceOfSuppliersPct": "8.3",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 399977,
+   "surplus": 540517,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 296,
+   "discountPct": "measured",
+   "done": 477,
+   "gainPct": "10.6",
+   "inTurnAtGross": 295,
+   "inTurnDone": 522,
+   "inTurnSuppliers": 328876,
+   "inTurnSurplus": 540257,
+   "orders": 1200,
+   "places": 3,
+   "rounds": 100,
+   "roundsWithDiscount": 95,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 597505,
+     "balanceOfSuppliersPct": "157.5",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": 12437,
+     "balanceOfSuppliersPct": "3.3",
+     "below": 0,
+     "short": 33
+    },
+    "pivot-covered": {
+     "balance": 32029,
+     "balanceOfSuppliersPct": "8.4",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 379422,
+   "surplus": 597505,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 490,
+   "discountPct": 0,
+   "done": 606,
+   "gainPct": "1.3",
+   "inTurnAtGross": 490,
+   "inTurnDone": 623,
+   "inTurnSuppliers": 471153,
+   "inTurnSurplus": 522684,
+   "orders": 1200,
+   "places": 6,
+   "rounds": 100,
+   "roundsWithDiscount": 0,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 529379,
+     "balanceOfSuppliersPct": "109.1",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": 5887,
+     "balanceOfSuppliersPct": "1.2",
+     "below": 0,
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 5887,
+     "balanceOfSuppliersPct": "1.2",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 485145,
+   "surplus": 529379,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 522,
+   "discountPct": "measured",
+   "done": 605,
+   "gainPct": "11.9",
+   "inTurnAtGross": 497,
+   "inTurnDone": 620,
+   "inTurnSuppliers": 342807,
+   "inTurnSurplus": 506284,
+   "orders": 1200,
+   "places": 6,
+   "rounds": 100,
+   "roundsWithDiscount": 99,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 566621,
+     "balanceOfSuppliersPct": "149.0",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": -39407,
+     "balanceOfSuppliersPct": "-10.4",
+     "below": 0,
+     "short": 81
+    },
+    "pivot-covered": {
+     "balance": 3258,
+     "balanceOfSuppliersPct": "0.9",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 380159,
+   "surplus": 566621,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 533,
+   "discountPct": 0,
+   "done": 646,
+   "gainPct": "0.0",
+   "inTurnAtGross": 533,
+   "inTurnDone": 646,
+   "inTurnSuppliers": 411692,
+   "inTurnSurplus": 532207,
+   "orders": 1200,
+   "places": 12,
+   "rounds": 100,
+   "roundsWithDiscount": 0,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 532207,
+     "balanceOfSuppliersPct": "129.3",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "below": 0,
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 411692,
+   "surplus": 532207,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 602,
+   "discountPct": "measured",
+   "done": 682,
+   "gainPct": "9.7",
+   "inTurnAtGross": 522,
+   "inTurnDone": 650,
+   "inTurnSuppliers": 389034,
+   "inTurnSurplus": 647659,
+   "orders": 1200,
+   "places": 12,
+   "rounds": 100,
+   "roundsWithDiscount": 97,
+   "rules": {
+    "pay-as-bid": {
+     "balance": 710779,
+     "balanceOfSuppliersPct": "163.2",
+     "below": 0,
+     "short": 0
+    },
+    "pivot": {
+     "balance": -70093,
+     "balanceOfSuppliersPct": "-16.1",
+     "below": 0,
+     "short": 94
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "below": 0,
+     "short": 0
+    }
+   },
+   "suppliers": 435524,
+   "surplus": 710779,
+   "waiting": "eng"
+  }
+ ],
+ "offers": {
+  "gross": {
+   "k1": [
+    24,
+    434118,
+    917981
+   ],
+   "k2": [
+    67,
+    1271975,
+    962962
+   ],
+   "k3": [
+    1687,
+    23829197,
+    706422
+   ],
+   "k4": [
+    4088,
+    45851587,
+    560906
+   ]
+  },
+  "klein": {
+   "k1": [
+    40,
+    1082113,
+    830188
+   ],
+   "k2": [
+    117,
+    2959290,
+    762237
+   ],
+   "k3": [
+    403,
+    4728362,
+    352112
+   ],
+   "k4": [
+    2734,
+    12367447,
+    135746
+   ]
+  }
+ },
+ "probes": {
+  "measuredLine": {
+   "gross": [
+    4088,
+    1962
+   ],
+   "klein": [
+    2734,
+    1175
+   ]
+  },
+  "oneOrderByHand": [
+   39,
+   -117
+  ]
+ },
+ "spec": {
+  "assumed": {
+   "buyers": 4,
+   "discountFrom": 3,
+   "fixedSharePct": {
+    "gross": 48,
+    "klein": 43
+   },
+   "ordersPerBuyer": 3,
+   "tokensPerSecond": 100,
+   "usdPerMillionTokens": {
+    "gross": 5,
+    "klein": 3
+   },
+   "valueShareOfHumanCostPct": [
+    1,
+    20
+   ],
+   "waitingCentsPerMinute": {
+    "eng": [
+     8,
+     10,
+     12
+    ],
+    "weit": [
+     1,
+     3,
+     10,
+     30,
+     100
+    ]
+   }
+  },
+  "capacityOfGross": [
+   3,
+   6,
+   12
+  ],
+  "discountPct": [
+   0,
+   "measured"
+  ],
+  "rounds": 100,
+  "rules": [
+   "pivot",
+   "pay-as-bid",
+   "pivot-covered"
+  ],
+  "seed": 2901,
+  "table": "../round29/tabelle.json",
+  "waiting": [
+   "weit",
+   "eng"
+  ]
+ },
+ "tableSha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd"
+}

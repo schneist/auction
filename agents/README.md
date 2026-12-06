@@ -1320,3 +1320,54 @@ Checks (L#27): for every session the cost with the cache write at twice the inpu
 cost the CLI reports (to 0.0005 USD; the script stops if not). By hand, sonnet 2 orders session 3:
 18 × 2 + 2690 × 10 + 228 864 × 0.1 + 9776 × 2.5 = 74 262.4 USD per million, 0.0743 USD as in the
 file. The line above reproduces trial 20 in cost.
+
+## Trial 32: the applications of trials 29 and 30 with the measured line (2026-12-06)
+
+The same calculations as trials 29 and 30, but the quantity discount is no longer 10 or 30 % from
+the third order: it is the line of trial 31. The list price is one order alone; every further
+order of the same class at the same supplier costs the list price less the fixed part of a
+session, 48 % for the large model and 43 % for the small one (`fixedSharePct` in
+`round32/spec.json`; in LESS an `IncrementalDiscount` above 1). Everything else as before, same
+seed. `round32/anwendung.json` (as trial 29, 100 rounds a setting), `round32/plaetze.json` (as
+trial 30, 50 rounds a setting). A calculation, no runs.
+
+Exchange against purchase in turn at list prices (units of the large model, as trial 29):
+
+| waiting | units | more surplus, none / measured | rounds with a discount | pivot: rounds short of 100, balance of supplier payments | shortfall shared |
+|---|---|---|---|---|---|
+| weit | 3 | +0.7 / +2.0 % | 96 | 64, −11.7 % | 1.2 % |
+| weit | 6 | +0.0 / +1.6 % | 98 | 90, −12.8 % | 0.1 % |
+| weit | 12 | 0 / +1.0 % | 98 | 94, −11.8 % | 0.0 % |
+| eng | 3 | +6.3 / +10.6 % | 95 | 33, 3.3 % | 8.4 % |
+| eng | 6 | +1.3 / +11.9 % | 99 | 81, −10.4 % | 0.9 % |
+| eng | 12 | 0 / +9.7 % | 97 | 94, −16.1 % | 0.0 % |
+
+Exchange with places against a queue at list prices (as trial 30):
+
+| waiting | places | more surplus, none / measured | pivot: rounds short of 50, balance | shortfall shared |
+|---|---|---|---|---|
+| weit | 1 | +0.5 / +1.6 % | 29, −11.6 % | 1.1 % |
+| weit | 3 | +0.4 / +1.4 % | 29, −11.6 % | 0.3 % |
+| weit | 12 | 0 / +0.8 % | 46, −11.6 % | 0.0 % |
+| eng | 1 | +2.8 / +2.4 % | 14, 0.3 % | 7.9 % |
+| eng | 3 | +1.4 / +4.0 % | 14, 2.8 % | 7.9 % |
+| eng | 12 | 0 / +10.5 % | 48, −19.1 % | 0.0 % |
+
+- With the measured line the discount applies in nearly every round (95 to 99 of 100), because it
+  starts at the second order of a class, not the third. The advantage of the exchange stays in the
+  range of the set 30 %: up to 11.9 % (trial 29: up to 12.4 %) and up to 10.5 % with places
+  (trial 30: up to 10.7 %), large where waiting is dear and places are many, 0.8 to 2.0 % where
+  waiting costs differ widely.
+- The tension is sharper, not weaker: under the pivot rule the buyers' payments fall short of the
+  suppliers' in 33 to 94 of 100 rounds (14 to 48 of 50 with places), up to 16.1 and 19.1 % of what
+  the suppliers get. Sharing the shortfall ends at nothing or above in every round.
+- Limits: the line is measured on tasks of 16 to 33 s and sessions of 2 and 4 orders; here it is
+  used for all four classes (up to hours of human time) and for up to 12 orders, which is beyond
+  what was measured. A fixed part that is smaller for long tasks would bring the numbers towards
+  those without a discount. The other limits of trials 29 and 30 stand.
+
+Checks (L#27, L#33): the rows without a discount are those of trials 29 and 30, field by field
+(same seed); the measured line by hand in the probes: j orders of the largest class cost
+j × price − (j − 1) × fixed part for j = 1 to 4 and both suppliers (4088 and 1962, 2734 and 1175
+cents); every clearing optimal, passes `check_clearing` and is at least as good as the purchase in
+turn or the queue. The calculation with places took 46 minutes against 15 in trial 30.

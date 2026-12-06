@@ -1,0 +1,364 @@
+{
+ "configs": [
+  {
+   "atGross": 115,
+   "discountPct": 0,
+   "done": 243,
+   "gainPct": "0.5",
+   "orders": 600,
+   "places": 1,
+   "queueAtGross": 114,
+   "queueDone": 246,
+   "queueSurplus": 616326,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 4160,
+     "balanceOfSuppliersPct": "2.1",
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 4160,
+     "balanceOfSuppliersPct": "2.1",
+     "short": 0
+    }
+   },
+   "suppliers": 202620,
+   "surplus": 619507,
+   "waitedOrders": 65,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 131,
+   "discountPct": "measured",
+   "done": 266,
+   "gainPct": "1.6",
+   "orders": 600,
+   "places": 1,
+   "queueAtGross": 122,
+   "queueDone": 249,
+   "queueSurplus": 766540,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": -21398,
+     "balanceOfSuppliersPct": "-11.6",
+     "short": 29
+    },
+    "pivot-covered": {
+     "balance": 1982,
+     "balanceOfSuppliersPct": "1.1",
+     "short": 0
+    }
+   },
+   "suppliers": 184231,
+   "surplus": 778769,
+   "waitedOrders": 81,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 181,
+   "discountPct": 0,
+   "done": 275,
+   "gainPct": "0.4",
+   "orders": 600,
+   "places": 3,
+   "queueAtGross": 177,
+   "queueDone": 272,
+   "queueSurplus": 669010,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 2299,
+     "balanceOfSuppliersPct": "1.0",
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 2299,
+     "balanceOfSuppliersPct": "1.0",
+     "short": 0
+    }
+   },
+   "suppliers": 237527,
+   "surplus": 671600,
+   "waitedOrders": 48,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 200,
+   "discountPct": "measured",
+   "done": 287,
+   "gainPct": "1.4",
+   "orders": 600,
+   "places": 3,
+   "queueAtGross": 189,
+   "queueDone": 273,
+   "queueSurplus": 744732,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": -22296,
+     "balanceOfSuppliersPct": "-11.6",
+     "short": 29
+    },
+    "pivot-covered": {
+     "balance": 670,
+     "balanceOfSuppliersPct": "0.3",
+     "short": 0
+    }
+   },
+   "suppliers": 191714,
+   "surplus": 755310,
+   "waitedOrders": 57,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 180,
+   "discountPct": 0,
+   "done": 265,
+   "gainPct": "0.0",
+   "orders": 600,
+   "places": 12,
+   "queueAtGross": 180,
+   "queueDone": 265,
+   "queueSurplus": 597525,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "short": 0
+    }
+   },
+   "suppliers": 227628,
+   "surplus": 597525,
+   "waitedOrders": 0,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 206,
+   "discountPct": "measured",
+   "done": 294,
+   "gainPct": "0.8",
+   "orders": 600,
+   "places": 12,
+   "queueAtGross": 199,
+   "queueDone": 285,
+   "queueSurplus": 686768,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": -21163,
+     "balanceOfSuppliersPct": "-11.6",
+     "short": 46
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "short": 0
+    }
+   },
+   "suppliers": 182579,
+   "surplus": 692205,
+   "waitedOrders": 0,
+   "waiting": "weit"
+  },
+  {
+   "atGross": 114,
+   "discountPct": 0,
+   "done": 200,
+   "gainPct": "2.8",
+   "orders": 600,
+   "places": 1,
+   "queueAtGross": 131,
+   "queueDone": 226,
+   "queueSurplus": 240963,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 15216,
+     "balanceOfSuppliersPct": "8.9",
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 15216,
+     "balanceOfSuppliersPct": "8.9",
+     "short": 0
+    }
+   },
+   "suppliers": 170825,
+   "surplus": 247738,
+   "waitedOrders": 64,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 108,
+   "discountPct": "measured",
+   "done": 209,
+   "gainPct": "2.4",
+   "orders": 600,
+   "places": 1,
+   "queueAtGross": 111,
+   "queueDone": 216,
+   "queueSurplus": 259052,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 413,
+     "balanceOfSuppliersPct": "0.3",
+     "short": 14
+    },
+    "pivot-covered": {
+     "balance": 11535,
+     "balanceOfSuppliersPct": "7.9",
+     "short": 0
+    }
+   },
+   "suppliers": 146248,
+   "surplus": 265283,
+   "waitedOrders": 58,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 190,
+   "discountPct": 0,
+   "done": 255,
+   "gainPct": "1.4",
+   "orders": 600,
+   "places": 3,
+   "queueAtGross": 213,
+   "queueDone": 279,
+   "queueSurplus": 241663,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 10361,
+     "balanceOfSuppliersPct": "5.2",
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 10361,
+     "balanceOfSuppliersPct": "5.2",
+     "short": 0
+    }
+   },
+   "suppliers": 198840,
+   "surplus": 245004,
+   "waitedOrders": 44,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 220,
+   "discountPct": "measured",
+   "done": 273,
+   "gainPct": "4.0",
+   "orders": 600,
+   "places": 3,
+   "queueAtGross": 211,
+   "queueDone": 274,
+   "queueSurplus": 267211,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 4460,
+     "balanceOfSuppliersPct": "2.8",
+     "short": 14
+    },
+    "pivot-covered": {
+     "balance": 12406,
+     "balanceOfSuppliersPct": "7.9",
+     "short": 0
+    }
+   },
+   "suppliers": 156877,
+   "surplus": 277804,
+   "waitedOrders": 73,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 273,
+   "discountPct": 0,
+   "done": 323,
+   "gainPct": "0.0",
+   "orders": 600,
+   "places": 12,
+   "queueAtGross": 273,
+   "queueDone": 323,
+   "queueSurplus": 289906,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "short": 0
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "short": 0
+    }
+   },
+   "suppliers": 218258,
+   "surplus": 289906,
+   "waitedOrders": 0,
+   "waiting": "eng"
+  },
+  {
+   "atGross": 320,
+   "discountPct": "measured",
+   "done": 347,
+   "gainPct": "10.5",
+   "orders": 600,
+   "places": 12,
+   "queueAtGross": 272,
+   "queueDone": 327,
+   "queueSurplus": 349725,
+   "rounds": 50,
+   "rules": {
+    "pivot": {
+     "balance": -46586,
+     "balanceOfSuppliersPct": "-19.1",
+     "short": 48
+    },
+    "pivot-covered": {
+     "balance": 0,
+     "balanceOfSuppliersPct": "0.0",
+     "short": 0
+    }
+   },
+   "suppliers": 243611,
+   "surplus": 386517,
+   "waitedOrders": 0,
+   "waiting": "eng"
+  }
+ ],
+ "spec": {
+  "assumedFrom": "spec.json",
+  "discountPct": [
+   0,
+   "measured"
+  ],
+  "placesOfGross": [
+   1,
+   3,
+   12
+  ],
+  "rounds": 50,
+  "rules": [
+   "pivot",
+   "pivot-covered"
+  ],
+  "seed": 2901,
+  "table": "../round29/tabelle.json",
+  "waiting": [
+   "weit",
+   "eng"
+  ]
+ },
+ "tableSha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd"
+}

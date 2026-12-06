@@ -68,11 +68,23 @@ def announcement(table, n_orders):
             "workflows": [{"id": c, "stages": [c]} for c in classes]}
 
 
-def bid_data(model, offer, n_orders, places, discount_pct, discount_from):
+MEASURED = "measured"
+
+
+def bid_data(model, offer, n_orders, places, discount_pct, discount_from, fixed_share=None):
+    """discount_pct MEASURED: the line of trial 31, a session costs a fixed part and a part per order. The list
+    price is one order alone; every further order of the class costs the list price less the fixed part
+    (fixed_share[model] per cent of it)."""
     d = {"auction": AUCTION_ID, "bidder": model,
          "items": {c: {"price": p, "max": n_orders, "attributes": {"millis": ms, "success-ppm": ppm}} for c, (p, ms, ppm) in offer.items()},
          "rules": [], "exclusive": []}
-    if discount_pct:
+    if discount_pct == MEASURED:
+        for c, (p, _, _) in offer.items():
+            off = p * fixed_share[model] // 100
+            if off:
+                d["rules"].append({"id": f"sitzung-{c}", "if": [{"type": "MinQuantity", "items": [c], "atLeast": 2}],
+                                   "then": {"type": "IncrementalDiscount", "items": [c], "perUnit": off, "above": 1}})
+    elif discount_pct:
         for c, (p, _, _) in offer.items():
             off = p * discount_pct // 100
             if off:
@@ -146,8 +158,9 @@ def in_turn(rng, bids, orders, places):
 def one_round(rng, table, assumed, offer, places, discount_pct, waiting, rules):
     n = assumed["buyers"] * assumed["ordersPerBuyer"]
     orders_data = draw_orders(rng, table, assumed, waiting)
-    bids_data = [bid_data("gross", offer["gross"], n, places, discount_pct, assumed["discountFrom"]),
-                 bid_data("klein", offer["klein"], n, None, discount_pct, assumed["discountFrom"])]
+    share = assumed.get("fixedSharePct")
+    bids_data = [bid_data("gross", offer["gross"], n, places, discount_pct, assumed["discountFrom"], share),
+                 bid_data("klein", offer["klein"], n, None, discount_pct, assumed["discountFrom"], share)]
     auction, bids, orders = load(announcement(table, n), bids_data, orders_data)
     award = exchange.clear(auction, bids, orders, "r", "o")
     assert award["status"] == "optimal" and exchange.check_clearing(auction, bids, orders, "r", "o", award, "award") == []
@@ -176,7 +189,20 @@ def probes(table, assumed, offer):
     for _ in range(20):
         award, turn, _, _ = one_round(rng, table, assumed, offer, None, 0, "weit", ["pivot"])
         assert award["surplus"] == turn[0], ("probe no coupling", award["surplus"], turn[0])
-    return {"oneOrderByHand": by_hand}
+    out = {"oneOrderByHand": by_hand}
+    if "fixedSharePct" in assumed:
+        # the measured line by hand: j orders of a class cost j * price - (j - 1) * fixed part
+        cid, n = table["classes"][-1]["id"], 4
+        auction, bids, _ = load(announcement(table, n), [bid_data(m, offer[m], n, None, MEASURED, 3, assumed["fixedSharePct"]) for m in ("gross", "klein")], [])
+        line = {}
+        for e, b in bids:
+            p = offer[e.bidder][cid][0]
+            fixed = p * assumed["fixedSharePct"][e.bidder] // 100
+            for j in range(1, n + 1):
+                assert best_price(b, {cid: j})[0] == j * p - (j - 1) * fixed, ("probe measured line", e.bidder, j)
+            line[e.bidder] = [p, fixed]
+        out["measuredLine"] = line
+    return out
 
 
 def pct(a, b):

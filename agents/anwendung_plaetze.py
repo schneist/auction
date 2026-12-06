@@ -76,9 +76,9 @@ def run(spec, here):
                        "waitedOrders": 0, "rules": {rule: {"balance": 0, "short": 0} for rule in spec["rules"]}}
                 for _ in range(spec["rounds"]):
                     orders_data = base.draw_orders(rng, table, assumed, waiting)
-                    gross = base.bid_data("gross", offer["gross"], n, None, discount, assumed["discountFrom"])
+                    gross = base.bid_data("gross", offer["gross"], n, None, discount, assumed["discountFrom"], assumed.get("fixedSharePct"))
                     gross["capacity"] = [{"id": "plaetze", "items": sorted(offer["gross"]), "max": n, "places": places}]
-                    bids_data = [gross, base.bid_data("klein", offer["klein"], n, None, discount, assumed["discountFrom"])]
+                    bids_data = [gross, base.bid_data("klein", offer["klein"], n, None, discount, assumed["discountFrom"], assumed.get("fixedSharePct"))]
                     auction, bids, orders = base.load(base.announcement(table, n), bids_data, orders_data)
                     award = exchange.clear(auction, bids, orders, "r", "o")
                     assert award["status"] == "optimal", award["status"]
