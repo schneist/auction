@@ -1,0 +1,101 @@
+{
+ "source": "METR eval-analysis-public, reports/time-horizon-1-1/data/raw/runs.jsonl",
+ "sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd",
+ "runsRead": 24008,
+ "classes": [
+  {
+   "id": "k1",
+   "minutesFrom": 0,
+   "minutesBelow": 15,
+   "tasks": 53,
+   "models": [
+    {
+     "id": "gross",
+     "runs": 317,
+     "accepted": 291,
+     "tokens": 13761526
+    },
+    {
+     "id": "klein",
+     "runs": 212,
+     "accepted": 176,
+     "tokens": 22940793
+    }
+   ],
+   "humanCostMedianCents": 1436
+  },
+  {
+   "id": "k2",
+   "minutesFrom": 15,
+   "minutesBelow": 60,
+   "tasks": 36,
+   "models": [
+    {
+     "id": "gross",
+     "runs": 216,
+     "accepted": 208,
+     "tokens": 27474648
+    },
+    {
+     "id": "klein",
+     "runs": 143,
+     "accepted": 109,
+     "tokens": 42317838
+    }
+   ],
+   "humanCostMedianCents": 6914
+  },
+  {
+   "id": "k3",
+   "minutesFrom": 60,
+   "minutesBelow": 240,
+   "tasks": 18,
+   "models": [
+    {
+     "id": "gross",
+     "runs": 109,
+     "accepted": 77,
+     "tokens": 259738243
+    },
+    {
+     "id": "klein",
+     "runs": 71,
+     "accepted": 25,
+     "tokens": 33571370
+    }
+   ],
+   "humanCostMedianCents": 22249
+  },
+  {
+   "id": "k4",
+   "minutesFrom": 240,
+   "minutesBelow": null,
+   "tasks": 55,
+   "models": [
+    {
+     "id": "gross",
+     "runs": 353,
+     "accepted": 198,
+     "tokens": 1618561016
+    },
+    {
+     "id": "klein",
+     "runs": 221,
+     "accepted": 30,
+     "tokens": 273320562
+    }
+   ],
+   "humanCostMedianCents": 114888
+  }
+ ],
+ "models": [
+  {
+   "id": "gross",
+   "alias": "Claude Opus 4.6 (Inspect)"
+  },
+  {
+   "id": "klein",
+   "alias": "Claude 3.7 Sonnet (Inspect)"
+  }
+ ]
+}
