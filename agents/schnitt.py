@@ -23,6 +23,7 @@ way of giving the counts of a profile to the orders and over the profiles.
 from __future__ import annotations
 
 import itertools
+import math
 import json
 import sys
 from pathlib import Path
@@ -113,7 +114,11 @@ def main(argv: list[str]) -> int:
         acc = {"whole": 0.0, "stages": 0.0, "both": 0.0, "cutOrders": 0.0, "scarceLots": 0.0}
         n = 0
         for counts in spec["waiting"]["profiles"]:
-            for way in list(itertools.permutations(counts)):
+            ways = list(itertools.permutations(counts))
+            if len(ways) != math.factorial(len(counts)):
+                print("error: a profile of waiting machines does not count with all its orders (weights of the profiles differ)", file=sys.stderr)
+                return 1
+            for way in ways:
                 rates = [c * per_hour / 3600 for c in way]
                 w = best([per_task[t][0] for t in tasks], rates, at_once, scarce)
                 s = best([per_task[t][1] for t in tasks], rates, at_once, scarce)
