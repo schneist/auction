@@ -1,0 +1,569 @@
+{
+  "checks": true,
+  "byHand": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "rows": [
+    {
+      "spread": "wide",
+      "orders": 3,
+      "variation": 0,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.4754,
+        0.0082
+      ],
+      "clairvoyantBelowExpected": [
+        0.0,
+        0.0
+      ],
+      "expectedCoversOfTheWay": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 3,
+      "variation": 0.25,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.4754,
+        0.0082
+      ],
+      "clairvoyantBelowExpected": [
+        0.0064,
+        0.0003
+      ],
+      "expectedCoversOfTheWay": [
+        0.9684,
+        0.0024
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 3,
+      "variation": 0.5,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.4754,
+        0.0082
+      ],
+      "clairvoyantBelowExpected": [
+        0.0236,
+        0.0008
+      ],
+      "expectedCoversOfTheWay": [
+        0.9153,
+        0.0041
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 3,
+      "variation": 1,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.4754,
+        0.0082
+      ],
+      "clairvoyantBelowExpected": [
+        0.0636,
+        0.0017
+      ],
+      "expectedCoversOfTheWay": [
+        0.8315,
+        0.0057
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 3,
+      "variation": 2,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.4754,
+        0.0082
+      ],
+      "clairvoyantBelowExpected": [
+        0.1241,
+        0.0037
+      ],
+      "expectedCoversOfTheWay": [
+        0.7518,
+        0.0067
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 6,
+      "variation": 0,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.8182,
+        0.0109
+      ],
+      "clairvoyantBelowExpected": [
+        0.0,
+        0.0
+      ],
+      "expectedCoversOfTheWay": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 6,
+      "variation": 0.25,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.8182,
+        0.0109
+      ],
+      "clairvoyantBelowExpected": [
+        0.013,
+        0.0003
+      ],
+      "expectedCoversOfTheWay": [
+        0.977,
+        0.0011
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 6,
+      "variation": 0.5,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.8182,
+        0.0109
+      ],
+      "clairvoyantBelowExpected": [
+        0.0441,
+        0.0008
+      ],
+      "expectedCoversOfTheWay": [
+        0.9315,
+        0.0022
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 6,
+      "variation": 1,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.8182,
+        0.0109
+      ],
+      "clairvoyantBelowExpected": [
+        0.117,
+        0.0016
+      ],
+      "expectedCoversOfTheWay": [
+        0.8487,
+        0.0034
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 6,
+      "variation": 2,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.8182,
+        0.0109
+      ],
+      "clairvoyantBelowExpected": [
+        0.2206,
+        0.0033
+      ],
+      "expectedCoversOfTheWay": [
+        0.7626,
+        0.0043
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 12,
+      "variation": 0,
+      "draws": 1000,
+      "queueOverExpected": [
+        1.1176,
+        0.011
+      ],
+      "clairvoyantBelowExpected": [
+        0.0,
+        0.0
+      ],
+      "expectedCoversOfTheWay": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 12,
+      "variation": 0.25,
+      "draws": 1000,
+      "queueOverExpected": [
+        1.1176,
+        0.011
+      ],
+      "clairvoyantBelowExpected": [
+        0.0178,
+        0.0002
+      ],
+      "expectedCoversOfTheWay": [
+        0.9818,
+        0.0004
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 12,
+      "variation": 0.5,
+      "draws": 1000,
+      "queueOverExpected": [
+        1.1176,
+        0.011
+      ],
+      "clairvoyantBelowExpected": [
+        0.0605,
+        0.0005
+      ],
+      "expectedCoversOfTheWay": [
+        0.9416,
+        0.001
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 12,
+      "variation": 1,
+      "draws": 1000,
+      "queueOverExpected": [
+        1.1176,
+        0.011
+      ],
+      "clairvoyantBelowExpected": [
+        0.1626,
+        0.0012
+      ],
+      "expectedCoversOfTheWay": [
+        0.8605,
+        0.0019
+      ]
+    },
+    {
+      "spread": "wide",
+      "orders": 12,
+      "variation": 2,
+      "draws": 1000,
+      "queueOverExpected": [
+        1.1176,
+        0.011
+      ],
+      "clairvoyantBelowExpected": [
+        0.3083,
+        0.0027
+      ],
+      "expectedCoversOfTheWay": [
+        0.7701,
+        0.0028
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 3,
+      "variation": 0,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.1497,
+        0.0025
+      ],
+      "clairvoyantBelowExpected": [
+        0.0,
+        0.0
+      ],
+      "expectedCoversOfTheWay": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 3,
+      "variation": 0.25,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.1497,
+        0.0025
+      ],
+      "clairvoyantBelowExpected": [
+        0.0183,
+        0.0004
+      ],
+      "expectedCoversOfTheWay": [
+        0.84,
+        0.0055
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 3,
+      "variation": 0.5,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.1497,
+        0.0025
+      ],
+      "clairvoyantBelowExpected": [
+        0.0582,
+        0.0009
+      ],
+      "expectedCoversOfTheWay": [
+        0.6735,
+        0.0067
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 3,
+      "variation": 1,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.1497,
+        0.0025
+      ],
+      "clairvoyantBelowExpected": [
+        0.1385,
+        0.0016
+      ],
+      "expectedCoversOfTheWay": [
+        0.4973,
+        0.0063
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 3,
+      "variation": 2,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.1497,
+        0.0025
+      ],
+      "clairvoyantBelowExpected": [
+        0.2296,
+        0.0031
+      ],
+      "expectedCoversOfTheWay": [
+        0.3929,
+        0.0057
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 6,
+      "variation": 0,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2236,
+        0.0024
+      ],
+      "clairvoyantBelowExpected": [
+        0.0,
+        0.0
+      ],
+      "expectedCoversOfTheWay": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 6,
+      "variation": 0.25,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2236,
+        0.0024
+      ],
+      "clairvoyantBelowExpected": [
+        0.029,
+        0.0003
+      ],
+      "expectedCoversOfTheWay": [
+        0.8664,
+        0.0028
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 6,
+      "variation": 0.5,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2236,
+        0.0024
+      ],
+      "clairvoyantBelowExpected": [
+        0.0911,
+        0.0007
+      ],
+      "expectedCoversOfTheWay": [
+        0.6916,
+        0.0039
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 6,
+      "variation": 1,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2236,
+        0.0024
+      ],
+      "clairvoyantBelowExpected": [
+        0.2108,
+        0.0014
+      ],
+      "expectedCoversOfTheWay": [
+        0.505,
+        0.0038
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 6,
+      "variation": 2,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2236,
+        0.0024
+      ],
+      "clairvoyantBelowExpected": [
+        0.3605,
+        0.0032
+      ],
+      "expectedCoversOfTheWay": [
+        0.3836,
+        0.0036
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 12,
+      "variation": 0,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2698,
+        0.0018
+      ],
+      "clairvoyantBelowExpected": [
+        0.0,
+        0.0
+      ],
+      "expectedCoversOfTheWay": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 12,
+      "variation": 0.25,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2698,
+        0.0018
+      ],
+      "clairvoyantBelowExpected": [
+        0.0361,
+        0.0002
+      ],
+      "expectedCoversOfTheWay": [
+        0.8756,
+        0.0014
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 12,
+      "variation": 0.5,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2698,
+        0.0018
+      ],
+      "clairvoyantBelowExpected": [
+        0.1127,
+        0.0005
+      ],
+      "expectedCoversOfTheWay": [
+        0.6983,
+        0.0023
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 12,
+      "variation": 1,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2698,
+        0.0018
+      ],
+      "clairvoyantBelowExpected": [
+        0.2644,
+        0.0011
+      ],
+      "expectedCoversOfTheWay": [
+        0.5016,
+        0.0024
+      ]
+    },
+    {
+      "spread": "narrow",
+      "orders": 12,
+      "variation": 2,
+      "draws": 1000,
+      "queueOverExpected": [
+        0.2698,
+        0.0018
+      ],
+      "clairvoyantBelowExpected": [
+        0.4375,
+        0.0026
+      ],
+      "expectedCoversOfTheWay": [
+        0.3825,
+        0.0022
+      ]
+    }
+  ],
+  "incentives": {
+    "realised": {
+      "misreportsTried": 43050,
+      "misreportsThatGain": 0,
+      "casesWithAGain": 0,
+      "cases": 300,
+      "largestGainShareOfOwnCost": 0.0
+    },
+    "reported": {
+      "misreportsTried": 43050,
+      "misreportsThatGain": 11158,
+      "casesWithAGain": 296,
+      "cases": 300,
+      "largestGainShareOfOwnCost": 0.7143
+    }
+  }
+}
