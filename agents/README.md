@@ -1148,3 +1148,76 @@ other rounds and other statements; a buyer alone with a report worth 500 at a pr
 350 under pay-as-bid by stating 150 (by hand: it pays 150 instead of 500); pivot-covered ends at
 nothing in every round where pivot is short; the rules run in the order of a list. The hand cases
 of the two new rules are in `tests/test_settle.py`.
+
+## Trial 29: a first application of the exchange, calibrated on published runs (2026-12-06)
+
+A calculation, no runs (`metr_tabelle.py`, `anwendung.py`, `round29/`), on the branch `boerse`.
+
+From outside: the published runs of METR (`reports/time-horizon-1-1/data/raw/runs.jsonl` of
+`github.com/METR/eval-analysis-public`, 24 008 runs, sha256 `609f904f…` in `round29/tabelle.json`;
+the runs are not in this repository, only sums per class and model). Two models as suppliers,
+four classes of tasks by the time a human needs, SWAA left out:
+
+| class (human minutes) | tasks | human cost, median | gross (Claude Opus 4.6): runs, accepted, tokens a run | klein (Claude 3.7 Sonnet): runs, accepted, tokens a run |
+|---|---|---|---|---|
+| k1 (under 15) | 53 | 14.36 USD | 317, 91.8 %, 43 412 | 212, 83.0 %, 108 211 |
+| k2 (15 to 60) | 36 | 69.14 USD | 216, 96.3 %, 127 197 | 143, 76.2 %, 295 929 |
+| k3 (60 to 240) | 18 | 222.49 USD | 109, 70.6 %, 2 382 920 | 71, 35.2 %, 472 836 |
+| k4 (from 240) | 55 | 1 148.88 USD | 353, 56.1 %, 4 585 159 | 221, 13.6 %, 1 236 745 |
+
+Assumed (`round29/spec.json`), not measured:
+- 5 and 3 USD a million tokens (one price for all tokens of a run; the data has no cost);
+- the time of a run is its tokens at 100 a second. The durations in the data are not service times
+  (a single short answer of GPT-4o takes 1146 to 1166 s there); Elmachtoub, Kanoria and Tan
+  (arXiv 2610.33334, section 7) make the same kind of assumption with cost;
+- a supplier is paid on acceptance and asks price of a run / share accepted; a buyer waits time of
+  a run / share accepted. That gives, in cents and seconds until accepted: gross 24 / 472,
+  67 / 1 320, 1 687 / 33 732, 4 088 / 81 745; klein 40 / 1 303, 117 / 3 882, 403 / 13 428,
+  2 734 / 91 107 (whole seconds);
+- 4 buyers with 3 orders each, classes drawn by their number of tasks; an order is worth 1 to 20 %
+  of what a human costs; waiting costs 1, 3, 10, 30 or 100 cents a minute ("weit") or 8, 10 or 12
+  ("eng");
+- the large model has 3, 6 or 12 places (a place is one order of any class, however long it runs);
+- both suppliers give 0, 10 or 30 % off every unit of a class from 3 units of that class on.
+
+Compared on the same orders, 100 rounds for each of the 18 settings: the exchange (one clearing),
+and a purchase in turn (orders come in a drawn order, each takes what leaves it most at list
+prices while places last; the suppliers are paid what their bids ask for the quantities that came
+about, discounts included).
+
+| waiting | places | discount | surplus of the exchange over the purchase in turn | orders done, exchange / in turn, of 1200 | rounds where pivot is short | left to the exchange under pivot, of the payments to the suppliers | under pivot-covered |
+|---|---|---|---|---|---|---|---|
+| weit | 3 | 0 / 10 / 30 % | +0.7 / +1.1 / +1.9 % | 519/525, 538/540, 563/539 | 0 / 27 / 36 | 1.7 / −1.8 / −14.6 % | 1.7 / 1.5 / 1.7 % |
+| weit | 6 | 0 / 10 / 30 % | +0.0 / +0.4 / +0.9 % | 530/531, 567/560, 599/575 | 0 / 55 / 56 | 0.1 / −3.5 / −9.7 % | 0.1 / 0.2 / 0.1 % |
+| weit | 12 | 0 / 10 / 30 % | 0 / +0.2 / +0.6 % | 560/560, 583/576, 605/589 | 0 / 58 / 60 | 0.0 / −3.7 / −15.7 % | 0 |
+| eng | 3 | 0 / 10 / 30 % | +6.3 / +5.5 / +12.4 % | 457/521, 452/498, 461/508 | 0 / 11 / 24 | 8.3 / 5.3 / −7.0 % | 8.3 / 6.4 / 5.8 % |
+| eng | 6 | 0 / 10 / 30 % | +1.3 / +2.2 / +11.0 % | 606/623, 606/620, 641/654 | 0 / 58 / 59 | 1.2 / −2.4 / −9.9 % | 1.2 / 0.9 / 1.0 % |
+| eng | 12 | 0 / 10 / 30 % | 0 / +1.9 / +9.5 % | 646/646, 664/659, 704/670 | 0 / 64 / 76 | 0.0 / −3.9 / −12.6 % | 0 |
+
+- With places for everybody and no discount nothing couples the orders, and the exchange gains
+  nothing (the surpluses are equal to the cent). Coordination pays where places are scarce or a
+  discount needs several orders together: up to 12.4 % of the surplus here.
+- Where the time values are close ("eng") the purchase in turn does more orders with scarce
+  places (521 against 457) and has less of it: orders take a place that are worth little more
+  than they cost. Why the gain is larger there than with wide time values is not examined.
+- Without a discount the pivot rule leaves the exchange something (0 to 8.3 %); with a discount
+  it is short in 11 to 76 of 100 rounds, over all rounds by up to 15.7 % of what the suppliers
+  get at 30 %. Sharing the shortfall brings every round to at least nothing.
+- No payment of a buyer was below nothing in these rounds.
+- Limits: everything under "assumed"; each setting has its own drawn orders, so differences between
+  rows carry the draw (the surplus at 12 places is not monotone in the discount); a place is not a
+  time; no stages (a workflow is one stage here); two suppliers whose bids are fixed.
+
+Checks (L#27): one order of the smallest class alone gives the surplus computed by hand from the
+table (143 − 24 − 8 started minutes at 10 = 39; at klein −117); with places for every order and no
+discount the exchange and the purchase in turn agree in 20 rounds of the probe and in all 200
+rounds of those settings; in every round the clearing is at least as good as the purchase in turn.
+
+That last check found a defect of the clearing. With runs of hours the rows of the waiting steps
+had coefficients near 1e8 next to 1, and the solver reported clearings as optimal that were not: in
+56 of the 1800 rounds the purchase in turn was better, and on the smallest such case (seven orders)
+trying every assignment gave 29144 against the 28372 of the clearing. `check-clearing` cannot see
+that, it does not check optimality. Cause tested, not only supposed: with the rows divided by the
+step the same case gives 29144, with presolve off too. Fixed in `auction/exchange.py` (8d1a847)
+with a test against trying every assignment at long times; trial 28 computed again is unchanged
+to the byte. The table above is from after the fix.
