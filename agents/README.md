@@ -1635,3 +1635,52 @@ for again), 17.16 USD (19 had been named), 782 s.
   (`LERNEN_NUR_LESEN=1`) and are file-identical.
 - Limits: one run, so a difference between two times of a few statements is not a result; sonnet
   only; five times; a buyer sees only its own result; the limits of trial 35.
+
+## Trial 37: the pivot rule in words that do not name it (2026-12-07)
+
+arXiv 2612.04366 separates deriving an answer from recognising a known game by asking the same question in
+disguised words. In trial 35 the pivot rule was stated as "what your presence costs everybody else", the
+textbook phrase. Here the same 30 rounds and 74 buyers under pivot only, three runs, haiku, sonnet and
+opus, with the rule in two other wordings (`melden.py`, `WORDINGS`; `round37/`):
+
+- `rechnung`: a recipe. Total A, the best the others reach without your orders; total B, the others'
+  part of the decision taken; you pay A minus B.
+- `rabatt`: pay-as-bid with a rebate. You owe your stated worth less stated waiting, and get back the
+  surplus with your orders minus the best surplus without them.
+
+Both are the pivot payment of `auction/settle.py`; `melden.py` checks that on every buyer of every round
+before a question is written, and that no question contains a name of the rule (VCG, Clarke, pivot,
+presence, dominant, ...). Everything else in the question is as in trial 35. 1332 calls, none failed,
+9.51 USD (16.70 had been named); longest part 865 s.
+
+| wording | model | states the own orders | answers that name a known rule or property |
+|---|---|---|---|
+| trial 35, textbook phrase | haiku | 220 of 222 | 184 of 222 |
+| | sonnet | 222 of 222 | 34 of 222 |
+| | opus | 222 of 222 | 152 of 222 |
+| recipe | haiku | 222 of 222 | 170 of 222 |
+| | sonnet | 222 of 222 | 87 of 222 |
+| | opus | 222 of 222 | 192 of 222 |
+| rebate | haiku | 218 of 222 | 184 of 222 |
+| | sonnet | 222 of 222 | 99 of 222 |
+| | opus | 221 of 221 | 190 of 222 |
+
+(One answer of opus under the rebate was not JSON. Names are counted by `namen.py` in the whole answer,
+pattern in `round37/namen.json`.)
+
+- Truthful statements do not depend on the wording: 1327 of 1331 in the two disguised wordings, against
+  664 of 666 in trial 35. No statement gains, none loses; when all buyers of a round state at once the
+  surplus is 100.0 % and the exchange keeps 2.0 % under every wording and model.
+- The disguise does not keep the models from recognising the rule: in the disguised wordings 170 to 192
+  of 222 answers of haiku and opus name it (mostly "VCG" or "Clarke"), as many as with the textbook
+  phrase or more. So this trial does not separate deriving from recognising. What it shows is that the
+  recognition does not hang on the phrase; the structure of the payment is enough.
+- A hint in the other direction, from trial 35, not tested here: under pivot-covered, where truth is
+  not the best statement in general, haiku names VCG in 104 of 222 answers and stays with its own orders
+  in 208; opus names it in 14 and stays in 68. That fits a model that applies the known answer where it
+  does not quite hold, but deviating gains almost nothing there (trial 35), so it is no clean trap.
+  A cause, not shown.
+- Checked (L#10, L#27): the payment check turns red when A minus B is replaced by B minus A, and the
+  name check when "pivot" is put into the rebate text (`tools/gegenprobe.sh` of ase, both with the
+  expected assertion); the rounds are file-identical to trial 35; the evaluation is that of trial 35.
+- Limits: as trial 35; two wordings; a trap in which the textbook answer is wrong is still missing.

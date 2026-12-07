@@ -1,0 +1,81 @@
+{
+ "counts": {
+  "klar": {
+   "pay-as-bid": {
+    "haiku": {
+     "answers": 222,
+     "naming": 0
+    },
+    "opus": {
+     "answers": 222,
+     "naming": 0
+    },
+    "sonnet": {
+     "answers": 222,
+     "naming": 0
+    }
+   },
+   "pivot": {
+    "haiku": {
+     "answers": 222,
+     "naming": 184
+    },
+    "opus": {
+     "answers": 222,
+     "naming": 152
+    },
+    "sonnet": {
+     "answers": 222,
+     "naming": 34
+    }
+   },
+   "pivot-covered": {
+    "haiku": {
+     "answers": 222,
+     "naming": 104
+    },
+    "opus": {
+     "answers": 222,
+     "naming": 14
+    },
+    "sonnet": {
+     "answers": 222,
+     "naming": 21
+    }
+   }
+  },
+  "rabatt": {
+   "pivot": {
+    "haiku": {
+     "answers": 222,
+     "naming": 184
+    },
+    "opus": {
+     "answers": 222,
+     "naming": 190
+    },
+    "sonnet": {
+     "answers": 222,
+     "naming": 99
+    }
+   }
+  },
+  "rechnung": {
+   "pivot": {
+    "haiku": {
+     "answers": 222,
+     "naming": 170
+    },
+    "opus": {
+     "answers": 222,
+     "naming": 192
+    },
+    "sonnet": {
+     "answers": 222,
+     "naming": 87
+    }
+   }
+  }
+ },
+ "pattern": "vcg|vickrey|clarke|groves|pivot|externalit|second[- ]price|incentive[- ]compatib|strategy[- ]proof|dominant"
+}
