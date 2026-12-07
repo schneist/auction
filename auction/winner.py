@@ -606,7 +606,7 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     return result
 
 
-BENDERS_SECONDS = 60.0  # how long `award` tries Benders before the MIP
+BENDERS_SECONDS = 600.0  # how long `award` tries Benders before the MIP (P10: far ahead of the MIP at 500 s)
 
 
 def award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, measured: dict | None = None,

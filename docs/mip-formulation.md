@@ -98,7 +98,7 @@ unit" of everything the bid offers), with no capacities, requirements or scenari
 Same optimum as the MIP on 72 small pilot rounds (`tests/test_benders.py`).
 
 **In the award** (`winner.award`, the `solve` command): where `benders.applicable` allows it and no
-measurements are given, Benders runs first for at most `BENDERS_SECONDS` (60 s). Its award is taken
+measurements are given, Benders runs first for at most `BENDERS_SECONDS` (600 s; at 500 s it was far ahead of the MIP, P10). Its award is taken
 only if it is proven optimal and `benders.verify_master` confirms the bound: the final master
 (every cut, gap 0) is solved again by HiGHS without presolve and, if pyscipopt is installed, by
 SCIP; each must reach the award's total. The award names the confirming solvers
