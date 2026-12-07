@@ -36,14 +36,24 @@ class Entry:
     data: dict
 
 
-def close(auction: Auction, folder: str) -> tuple[dict, list[Issue]]:
-    """Collect every bids/<bidder>/ with a valid bid.json and a matching confirm.txt."""
+def close(auction: Auction, folder: str, log: dict | None = None, log_path: str = "log.json") -> tuple[dict, list[Issue]]:
+    """Collect every bids/<bidder>/ with a valid bid.json and a matching confirm.txt. With the sealed
+    receipt log of commit-reveal (auction/sealed.py) also nonce.txt, whose commitment must be in the
+    log; the round then records the log's head and the order of submission ("order": bidders by the
+    position of their commitment)."""
     from .cli import parse_confirmation  # local import: cli imports this module
+    from . import sealed
 
-    accepted, rejected = [], []
+    accepted, rejected, pos = [], [], {}
     root = Path(folder)
     if not root.is_dir():
         return {}, [Issue("FileUnreadable", folder, "not a directory")]
+    if log is not None:
+        issues = sealed.log_issues(log, auction.id, log_path)
+        if issues:
+            return {}, issues
+        if not log["sealed"]:
+            return {}, [Issue("LogNotSealed", log_path, "seal the log (seal-log) before the bids are revealed")]
     for d in sorted(p for p in root.iterdir() if p.is_dir()):
         reason = None
         bid_path, conf_path = d / "bid.json", d / "confirm.txt"
@@ -63,17 +73,37 @@ def close(auction: Auction, folder: str) -> tuple[dict, list[Issue]]:
                 reason = f"bidder {bid.bidder!r} submitted in folder {d.name!r}"
             elif conf != {"auction": auction.id, "bidder": bid.bidder, "hash": bid_hash(data)}:
                 reason = "confirm.txt does not match the bid (changed after confirmation?)"
+            elif log is not None:
+                nonce_path = d / "nonce.txt"
+                nonce = nonce_path.read_text(encoding="utf-8").strip() if nonce_path.exists() else None
+                n = None if nonce is None else sealed.position(log, auction.id, bid.bidder, bid_hash(data), nonce)
+                if nonce is None:
+                    reason = "nonce.txt missing (sealed submission)"
+                elif n is None:
+                    reason = "no commitment for this bid in the log (changed after commitment, or not committed in time)"
+                else:
+                    pos[d.name] = n
         if reason is None:
             accepted.append({"bidder": d.name, "hash": bid_hash(data), "bid": data})
         else:
             rejected.append({"folder": d.name, "reason": reason})
-    return {"auction": auction.id, "bids": accepted, "rejected": rejected}, []
+    data = {"auction": auction.id, "bids": accepted, "rejected": rejected}
+    if log is not None:
+        data["log"] = sealed.head(log)
+        data["order"] = sorted(pos, key=pos.get)
+    return data, []
+
+
+def round_order(data: dict) -> list[str] | None:
+    """The order of submission of a sealed round (earliest first), None for a round without a log."""
+    return list(data["order"]) if isinstance(data, dict) and "order" in data else None
 
 
 def load_bids(data: object, auction: Auction, path: str) -> tuple[list[tuple[Entry, Bid]] | None, list[Issue]]:
     """Re-check a closed round file: every bid valid, hashes right, one bid per bidder."""
-    if not isinstance(data, dict) or set(data) != {"auction", "bids", "rejected"} or data["auction"] != auction.id:
-        return None, [Issue("InvalidRound", path, "expected {auction, bids, rejected} for this auction")]
+    if not isinstance(data, dict) or set(data) - {"log", "order"} != {"auction", "bids", "rejected"} \
+            or data["auction"] != auction.id or ("log" in data) != ("order" in data):
+        return None, [Issue("InvalidRound", path, "expected {auction, bids, rejected} (and log with order) for this auction")]
     out, seen, issues = [], set(), []
     for i, e in enumerate(data["bids"] if isinstance(data["bids"], list) else []):
         p = f"{path}:$.bids[{i}]"
@@ -90,6 +120,9 @@ def load_bids(data: object, auction: Auction, path: str) -> tuple[list[tuple[Ent
         else:
             seen.add(e["bidder"])
             out.append((Entry(e["bidder"], e["hash"], e["bid"]), bid))
+    if not issues and "order" in data and (not isinstance(data["order"], list) or sorted(data["order"]) != sorted(seen)
+                                           or len(data["order"]) != len(seen)):
+        issues.append(Issue("InvalidRound", f"{path}:$.order", "the order must list every bidder of the round once"))
     return (None, issues) if issues else (out, [])
 
 
@@ -499,13 +532,16 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
           start_quantities: dict | None = None,
           side: tuple[tuple[dict[tuple[str, str], float], float], ...] = (),
           measured: dict | None = None, tight: bool = True, settings: dict | None = None,
-          item_bounds: bool = False, fixed_quantities: dict | None = None) -> dict:
+          item_bounds: bool = False, fixed_quantities: dict | None = None,
+          must_win: frozenset = frozenset(), exclude: frozenset = frozenset(), cutoff: float | None = None) -> dict:
     """settings: solver settings for measurements (_run_highs); an award never uses them.
     item_bounds: add row (c) of _item_bound_rows (with tight); off by default: on one of 72 small pilot
     rounds HiGHS 1.16's presolve then proved a bound 20 cents above a feasible award and called a
     worse one optimal (correct with presolve off), so awards do not use it; measurements may.
     fixed_quantities: {bidder: {item: quantity}}, every other quantity 0: only the rule indicators are
     chosen (the cheapest for these quantities); for allocations found outside the MIP (auction/benders.py).
+    must_win / exclude: bidders that must get at least one unit / none (the tie rule, award);
+    cutoff: only awards cheaper than this count, else status "infeasible".
     time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
     scenario_data: side constraints (auction/scenario.py); the award then records them.
     backend: "highs" (the default, used for every award) or "scip" (for comparisons).
@@ -556,6 +592,13 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     for coefs, bound in side:                                                       # further rows from code
         m.row({xs[b][i]: float(c) for (b, i), c in coefs.items() if b in xs and i in xs[b]}, hi=bound)
 
+    for b in must_win:
+        m.row({k: 1.0 for k in xs[b].values()}, lo=1)
+    for b in exclude:
+        for k in xs[b].values():
+            m.ub[k] = 0.0
+    if cutoff is not None:  # a row, not HiGHS' objective_bound: with that it called a dearer award optimal
+        m.row({k: c for k, c in enumerate(m.cost) if c != 0.0}, hi=float(cutoff))
     if fixed_quantities is not None:
         for b, x in xs.items():
             for item, k in x.items():
@@ -610,29 +653,105 @@ BENDERS_SECONDS = 600.0  # how long `award` tries Benders before the MIP (P10: f
 
 
 def award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, measured: dict | None = None,
-          info: dict | None = None) -> dict:
+          info: dict | None = None, order: list[str] | None = None) -> dict:
     """The award of the `solve` command. Where Benders applies (auction/benders.py: item-local rules
     plus a charge per supplier, no requirements, no measurements) it runs first, for at most
     BENDERS_SECONDS; its award is taken only if proven optimal and the final master confirmed by
     benders.verify_master. Otherwise the MIP (solve, no time limit), started from Benders' best
     allocation if there is one. Either way the award passes check_award before it is written.
-    info: {"benders": its status or why it does not apply, "bendersSeconds"}."""
+    order: the order of submission of a sealed round (earliest first); ties between equally cheap
+    awards are then broken by it (_break_ties), and the award records it under "ties".
+    info: {"benders": its status or why it does not apply, "bendersSeconds", "tieChecks"}."""
     import time
     from . import benders
-    start = None
+    start, master = None, None
     why = benders.applicable(auction, bids) if measured is None else "measurements"
+    got = None
     if why is None:
         binfo: dict = {}
         t0 = time.perf_counter()
         got = benders.solve(auction, bids, round_hash, time_limit=BENDERS_SECONDS, info=binfo, verify=True)
         if info is not None:
             info.update({"benders": got["status"], "bendersSeconds": round(time.perf_counter() - t0, 2)})
-        if got["status"] == "optimal":
-            return got
-        start = binfo.get("quantities")
+        master = binfo.get("master")
+        if got["status"] != "optimal":
+            start, got = binfo.get("quantities"), None
     elif info is not None:
         info["benders"] = f"not applicable: {why}"
-    return solve(auction, bids, round_hash, measured=measured, start_quantities=start)
+    if got is None:
+        got = solve(auction, bids, round_hash, measured=measured, start_quantities=start)
+    if order is None or got["status"] != "optimal":
+        return got
+    return _break_ties(auction, bids, round_hash, got, order, measured, why is None, master, info)
+
+
+def _break_ties(auction, bids, round_hash, base: dict, order: list[str], measured, use_benders: bool,
+                master: dict | None, info: dict | None) -> dict:
+    """The tie rule of a sealed round: among the awards of the optimal total T, the earliest bidder
+    (order of submission) wins if any of them lets it win; given that, the second; and so on.
+    "Wins" means at least one unit. Bidders are decided in order: one that wins in the current
+    award stays a winner; for one that does not, an award of total T is sought in which it and every
+    winner decided so far win, without those decided not to (Benders with these suppliers fixed,
+    where it applies; its master's bound rules out most bidders at once; else the MIP with the row
+    total <= T). Found: it becomes the current award. The final award's winners are exactly the
+    bidders decided as winners. Which quantities they get among equally cheap awards is still up to
+    the solver."""
+    from . import benders
+    T = base["total"]
+    cur, inn, out, checks = base, [], [], []
+    col = {e.bidder: k for k, (e, _) in enumerate(bids)}
+
+    def winners(a: dict) -> set[str]:
+        return {w["bidder"] for w in a["winners"]}
+
+    for b in order:
+        if b in winners(cur):
+            inn.append(b)
+            continue
+        need, found = frozenset(inn) | {b}, None
+        how = "mip"
+        if use_benders and master is not None and \
+                benders.master_bound(master, {col[x] for x in need}, {col[x] for x in out}) > T + 0.5:
+            how = "master bound"
+        else:
+            if use_benders:
+                binfo: dict = {}
+                r = benders.solve(auction, bids, round_hash, time_limit=BENDERS_SECONDS, verify=True, info=binfo,
+                                  fixed_in=need, fixed_out=frozenset(out), rows=master["rows"] if master else None)
+                if r["status"] == "infeasible" or (r["status"] == "optimal" and r["total"] > T):
+                    how = "benders"
+                elif r["status"] == "optimal" and r["total"] == T and need <= winners(r):
+                    how, found = "benders", r
+                elif r["status"] == "optimal" and r["total"] == T:
+                    # in the set but delivering nothing: possible only without a charge. Add every allowed
+                    # supplier without one (cannot raise the total) and ask the items for a cover in which
+                    # all of `need` deliver. If no allowed supplier has a charge, the items are independent
+                    # and the answer is exact either way; otherwise only a found cover decides.
+                    allowed = {e.bidder for e, _ in bids} - set(out)
+                    free = {x for x in allowed if benders._charge(dict((e.bidder, bb) for e, bb in bids)[x]) == 0}
+                    q = benders.forced_cover(auction, bids, set(binfo["set"]) | free, set(need), T)
+                    if q is not None:
+                        a = solve(auction, bids, round_hash, fixed_quantities=q)
+                        if a["status"] == "optimal" and a["total"] == T and need <= winners(a):
+                            how, found = "items", a
+                    elif free == allowed and benders.forced_cover(auction, bids, allowed, set(need), T, budget=10**9) is None:
+                        how = "items"
+            if how == "mip":
+                r = solve(auction, bids, round_hash, measured=measured, must_win=need, exclude=frozenset(out),
+                          cutoff=T + 0.5)
+                if r["status"] == "optimal" and r["total"] == T:
+                    found = r
+                elif r["status"] != "infeasible":
+                    raise RuntimeError(f"tie rule: no decision for {b} ({r['status']})")
+        checks.append({"bidder": b, "wins": found is not None, "by": how})
+        if found is not None:
+            cur = found
+            inn.append(b)
+        else:
+            out.append(b)
+    if info is not None:
+        info["tieChecks"] = checks
+    return dict(cur, ties={"rule": "earliest submission", "order": list(order)})
 
 
 def _requirement_row(r, bids: list[tuple[Entry, Bid]]) -> tuple[dict[tuple[str, str], float], float, float]:
@@ -748,8 +867,13 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     demand covered."""
     issues: list[Issue] = []
     keys = {"auction", "round", "status", "total", "winners", "solver"}
-    if not isinstance(award, dict) or set(award) - {"scenario", "missed", "measured", "over"} != keys:
-        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed, measured, over)")]
+    if not isinstance(award, dict) or set(award) - {"scenario", "missed", "measured", "over", "ties"} != keys:
+        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed, measured, over, ties)")]
+    if "ties" in award:  # the tie rule of a sealed round: its order lists every bidder once
+        t = award["ties"]
+        if not isinstance(t, dict) or set(t) != {"rule", "order"} or t["rule"] != "earliest submission" \
+                or not isinstance(t["order"], list) or sorted(t["order"]) != sorted(e.bidder for e, _ in bids):
+            return [Issue("InvalidAward", f"{path}:$.ties", "expected {rule: earliest submission, order: every bidder once}")]
     counted = bids
     if "measured" in award:  # requirements count the worse of claim and measurement (auction/admit.py)
         from .admit import admitted, parse_measured

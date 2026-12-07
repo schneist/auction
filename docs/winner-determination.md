@@ -155,13 +155,43 @@ them solvable and 86 not.
 - Optimality is the solver's claim (HiGHS with zero gap, one thread, fixed seed, version
   in the award). The tests compare it with brute-force enumeration over all integer allocations on 160 random
   rounds (all five rule types fire among them) and on the example.
-- Ties between equally cheap awards are broken by the solver, reproducibly for the same
-  input and version, but not by a published rule yet.
+- Ties between equally cheap awards: in a sealed round by the rule below; otherwise by the
+  solver, reproducibly for the same input and version.
+
+## Sealed submission and ties
+
+`commit` → `receive` (receipt with position) → `seal-log` at the deadline → reveal → `close ... LOG`
+([auction/sealed.py](../auction/sealed.py)). The receipt log is a hash chain: entry n holds the
+commitment and the hash of entry n−1, so moving, dropping or inserting an entry changes every
+later hash and no earlier receipt matches any more. The commitment is sha256 of {auction, bidder,
+bid hash, 32-byte nonce}: it hides the bid and binds it to the bidder. `close` accepts a revealed
+bid only if its commitment is in the sealed log; the round records the log's head and the order
+of submission. `publish` adds the log (commitments only, no names), and `verify-receipt` lets each
+bidder check their position. What the log does not prove: when the auctioneer received a
+commitment; it could delay one before writing it. A bidder who needs that sends the commitment
+also to a time stamp of their own choice.
+
+**Tie rule** (sealed rounds, `winner._break_ties`): among the awards of the optimal total, the
+earliest bidder wins if any of them lets it win (at least one unit); given that, the second; and
+so on. Bidders are decided in order: one that wins in the current award stays a winner; for one
+that does not, an award of the same total is sought in which it and every winner decided so far
+win, without those decided not to. Where Benders applies: the bound of its final master rules out
+most bidders at once (with a charge per supplier); else Benders with these suppliers fixed decides;
+if its set holds a bidder that delivers nothing (possible only without a charge), the items decide
+(`benders.forced_cover`: with the set fixed the items are independent, each bidder of the
+condition is assigned to an item whose cheapest cover stays the same when it must deliver there;
+exact when no allowed supplier has a charge). Only what none of these decides goes to the MIP with
+the row total ≤ optimum (not HiGHS' `objective_bound`, with which HiGHS 1.16 called a dearer award
+optimal). On six pilot rounds with 10 and 30 suppliers (order reversed) no check needed the MIP;
+the tie stage took 0–105 s on top of the award. The award records the order under `ties`; `check-award` checks that it
+lists every bidder once. Which quantities the winners get among equally cheap awards is still up
+to the solver. With linear prices and no fixed charges every bidder can share an equally cheap
+award, so all of them win in order; with a charge per supplier usually only the earliest.
 
 ## Open
 
 - Scenario constraints (§4.2) and price feedback (§4.2.1).
-- Sealed submission (commit-reveal) and a published tie-breaking rule.
+- Sealed submission in the GUIs; the order of submission on the results page.
 
 ## Measured attributes
 

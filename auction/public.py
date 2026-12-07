@@ -25,7 +25,10 @@ from . import winner
 FORMAT = 1
 
 
-def publish(auction: Auction, announcement: dict, round_data: dict, award: dict) -> tuple[dict | None, list[Issue]]:
+def publish(auction: Auction, announcement: dict, round_data: dict, award: dict,
+            log: dict | None = None) -> tuple[dict | None, list[Issue]]:
+    """log: the sealed receipt log of a sealed round (auction/sealed.py), required for one, published
+    as "commitments" (hashes only) so that every bidder can check their receipt."""
     if isinstance(award, dict) and "scenario" in award:
         return None, [Issue("ScenarioAward", "award.json", "this is a what-if award of a scenario; only the round's award is published")]
     bids, issues = winner.load_bids(round_data, auction, "round.json")
@@ -35,10 +38,19 @@ def publish(auction: Auction, announcement: dict, round_data: dict, award: dict)
     issues = winner.check_award(auction, bids, rh, award, "award.json")
     if issues:
         return None, issues  # never publish an award that does not pass the check
+    if ("log" in round_data) != (log is not None):
+        return None, [Issue("LogMismatch", "log.json", "a sealed round is published with its log, and only it")]
+    if log is not None:
+        from . import sealed
+        issues = sealed.log_issues(log, auction.id, "log.json")
+        if issues:
+            return None, issues
+        if not log["sealed"] or sealed.head(log) != round_data["log"]:
+            return None, [Issue("LogMismatch", "log.json", "not the sealed log the round was closed with")]
     winners = {w["bidder"] for w in award["winners"]}
     considered = sorted(({"hash": e.hash, "bidder": e.bidder if e.bidder in winners else None} for e, _ in bids),
                         key=lambda c: c["hash"])
-    return copy.deepcopy({  # nothing in the result shares state with the inputs
+    doc = {
         "format": FORMAT,
         "announcement": copy.deepcopy(announcement),
         "announcementHash": bid_hash(announcement),
@@ -49,7 +61,12 @@ def publish(auction: Auction, announcement: dict, round_data: dict, award: dict)
                   "winners": [{k: w[k] for k in ("bidder", "hash", "quantities", "rules", "payment")}
                               for w in award["winners"]]},
         "checked": True,
-    }), []
+    }
+    if log is not None:
+        doc["commitments"] = log
+    if "ties" in award:
+        doc["award"]["ties"] = award["ties"]
+    return copy.deepcopy(doc), []  # nothing in the result shares state with the inputs
 
 
 def verify_own(auction_data: dict, public: dict, bid_data: dict) -> tuple[list[str], list[Issue]]:

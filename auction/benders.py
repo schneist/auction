@@ -110,12 +110,16 @@ def _conv(f: np.ndarray, g: np.ndarray) -> np.ndarray:
 
 def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: str, time_limit: float = 60.0,
           info: dict | None = None, settings: dict | None = None, start: set[str] | None = None,
-          verify: bool = False) -> dict:
+          verify: bool = False, fixed_in: frozenset = frozenset(), fixed_out: frozenset = frozenset(),
+          rows: list | None = None) -> dict:
     """An award as winner.solve returns it. settings: {"mipGap", "trace"} as for winner.solve;
     start: a set of suppliers to evaluate first (e.g. those of the greedy start).
     verify: before calling the award optimal, solve the final master again (verify_master); if that
     does not confirm the bound, the status is "unverified". info then also holds "verified" and
-    "quantities" (the allocation, for a start of the MIP)."""
+    "quantities" (the allocation, for a start of the MIP).
+    fixed_in / fixed_out: suppliers that must be / must not be in the set (the tie rule, winner.award);
+    a supplier in the set may still deliver nothing. rows: cuts of an earlier run on the same round
+    (info["master"]["rows"]), valid here too. info["master"]: the final master."""
     why = applicable(auction, bids)
     if why is not None:
         raise ValueError(f"Benders does not apply: {why}")
@@ -163,6 +167,14 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
     master = {"cost": [charge[s] for s in names] + [1.0] * len(items),
               "lb": [0.0] * n + [f_all[i] for i in items], "ub": [1.0] * n + [INF] * len(items),
               "integer": n, "rows": []}  # the master as built, for verify_master
+    for s in names:
+        if s in fixed_in or s in fixed_out:
+            v = 1.0 if s in fixed_in else 0.0
+            h.changeColBounds(col[s], v, v)
+            master["lb"][col[s]] = master["ub"][col[s]] = v
+    for lo, terms in rows or ():
+        h.addRow(lo, INF, len(terms), list(terms), list(terms.values()))
+        master["rows"].append((lo, dict(terms)))
 
     state = {"ub": INF, "best": None, "lb": -INF, "cuts": 0, "sets": 0}
 
@@ -205,9 +217,10 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
             state["ub"], state["best"] = total, S
         mark()
 
+    allowed = frozenset(names) - fixed_out
     if start:
-        evaluate(frozenset(start), None)
-    evaluate(frozenset(names), None)
+        evaluate((frozenset(start) | fixed_in) & allowed, None)
+    evaluate(allowed, None)
     seen: set[frozenset] = set()
     master_optimal = False
     exact = False  # the next master solve without the coarse gap
@@ -222,6 +235,9 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
         h.setOptionValue("time_limit", max(0.1, left))
         h.run()
         hi = h.getInfo()
+        if h.getModelStatus() == hs.HighsModelStatus.kInfeasible:  # no set within fixed_in / fixed_out covers
+            state["lb"] = INF
+            break
         master_optimal = h.getModelStatus() == hs.HighsModelStatus.kOptimal and used == 0.0
         bound = hi.mip_dual_bound
         if used > 0.0 and hi.primal_solution_status == 2:
@@ -245,6 +261,8 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
         for s in names:  # neighbours: one supplier more or less
             if time.perf_counter() - t0 >= time_limit:
                 break
+            if s in fixed_in or s in fixed_out:
+                continue
             T = S - {s} if s in S else S | {s}
             if T and T not in seen:
                 seen.add(T)
@@ -253,7 +271,16 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
     for t in marks:
         trace.append({"seconds": t, "primal": state["ub"], "dual": state["lb"]})
 
+    if info is not None:
+        info["master"] = master
+        info["set"] = sorted(state["best"]) if state["best"] is not None else None
     S = state["best"]
+    if S is None:
+        if state["lb"] == INF:
+            return {"auction": auction.id, "round": round_hash, "status": "infeasible", "total": 0, "winners": [],
+                    "solver": {"name": "Benders (HiGHS master)", "version": h.version(), "threads": 1,
+                               "seed": winner.SOLVER_SEED}}
+        raise RuntimeError("Benders found no set within the time limit")  # cannot happen: `allowed` is evaluated first
     quantities: dict[str, dict[str, int]] = {}
     for i in items:
         order = [s for s in names if s in S]
@@ -292,6 +319,37 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
         if settings.get("trace"):
             info["trace"] = trace
     return award
+
+
+def master_bound(master: dict, ones: set[int] = frozenset(), zeros: set[int] = frozenset()) -> float:
+    """Lower bound of the master with the supplier columns `ones` fixed at 1 and `zeros` at 0 (inf if
+    no set is left), by HiGHS without presolve. Its cuts hold for every set, so this bounds every
+    award whose suppliers include `ones` and exclude `zeros`."""
+    import highspy
+    h = highspy.Highs()
+    for name, value in (("output_flag", False), ("threads", 1), ("random_seed", winner.SOLVER_SEED),
+                        ("presolve", "off"), ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0),
+                        ("mip_feasibility_tolerance", 1e-9)):
+        h.setOptionValue(name, value)
+    for j, c in enumerate(master["cost"]):
+        lb, ub = master["lb"][j], master["ub"][j]
+        if j in ones:
+            lb = max(lb, 1.0)
+        if j in zeros:
+            ub = 0.0
+        h.addVar(lb, ub)
+        h.changeColCost(j, c)
+        if j < master["integer"]:
+            h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
+    for lo, terms in master["rows"]:
+        h.addRow(lo, INF, len(terms), list(terms), list(terms.values()))
+    h.run()
+    st = h.getModelStatus()
+    if st == highspy.HighsModelStatus.kInfeasible:
+        return INF
+    if st != highspy.HighsModelStatus.kOptimal:
+        return -INF
+    return h.getInfo().mip_dual_bound
 
 
 def verify_master(master: dict, total: int) -> tuple[list[str], str | None]:
@@ -341,3 +399,82 @@ def verify_master(master: dict, total: int) -> tuple[list[str], str | None]:
         return ok, f"SCIP: bound {sm.getDualbound():.2f} below {total}"
     ok.append(f"SCIP {sm.version()}")
     return ok, None
+
+
+def forced_cover(auction: Auction, bids: list[tuple[winner.Entry, Bid]], S: set[str], need: set[str],
+                 total: float, budget: int = 20_000) -> dict[str, dict[str, int]] | None:
+    """Quantities over the suppliers S that cost exactly `total` (charges of S plus each item's
+    cheapest cover) and give every supplier in `need` at least one unit, or None if there are none or
+    the search took more than `budget` cover computations. Items are independent once S is fixed, so
+    it is an assignment: each supplier of `need` to an item whose cheapest cover stays the same when
+    it must deliver there (with the others assigned to that item). For the tie rule (winner._break_ties)."""
+    by = {e.bidder: b for e, b in bids}
+    names = [e.bidder for e, _ in bids if e.bidder in S]
+    items = [it.id for it in auction.items]
+    demand = {it.id: it.quantity for it in auction.items}
+    price, arg = {}, {}
+    for s_ in names:
+        for i in items:
+            price[(s_, i)], arg[(s_, i)] = _prices(by[s_], i, demand[i])
+
+    def forced(s_: str, i: str, F) -> np.ndarray:
+        p = price[(s_, i)]
+        if s_ in F:
+            p = p.copy()
+            p[0] = INF
+        return p
+
+    memo: dict = {}
+
+    def cover(i: str, F: frozenset) -> float:
+        if (i, F) not in memo:
+            if len(memo) >= budget:
+                raise TimeoutError
+            acc = np.full(demand[i] + 1, INF)
+            acc[0] = 0.0
+            for s_ in names:
+                acc = _conv(acc, forced(s_, i, F))
+            memo[(i, F)] = float(acc[-1])
+        return memo[(i, F)]
+
+    f = {i: cover(i, frozenset()) for i in items}
+    charges = sum(float(_charge(by[s_])) for s_ in names)
+    if charges + sum(f.values()) > total + 0.5:
+        return None
+    if not need <= set(names):
+        return None
+    todo = sorted(need)
+
+    def assign(k: int, F: dict) -> dict | None:
+        if k == len(todo):
+            return F
+        b = todo[k]
+        for i in items:
+            G = F[i] | {b}
+            if cover(i, G) <= f[i] + 0.5:
+                got = assign(k + 1, dict(F, **{i: G}))
+                if got is not None:
+                    return got
+        return None
+
+    try:
+        F = assign(0, {i: frozenset() for i in items})
+    except TimeoutError:
+        return None
+    if F is None:
+        return None
+    quantities: dict[str, dict[str, int]] = {}
+    for i in items:
+        accs = [np.full(demand[i] + 1, INF)]
+        accs[0][0] = 0.0
+        for s_ in names:
+            accs.append(_conv(accs[-1], forced(s_, i, F[i])))
+        w = demand[i]
+        for k in range(len(names) - 1, -1, -1):
+            s_ = names[k]
+            qq = np.arange(w + 1)
+            b = int(np.argmin(accs[k][w - qq] + forced(s_, i, F[i])[qq]))
+            if b > 0:
+                quantities.setdefault(s_, {})[i] = int(arg[(s_, i)][b])
+            w -= b
+    return quantities
