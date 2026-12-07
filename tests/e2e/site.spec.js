@@ -37,6 +37,26 @@ const shots = process.env.SHOTS || "";
     await page.setViewportSize({ width: 390, height: 800 });
     step("no horizontal scroll at phone width", !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
     step("no console errors", errors.length === 0 || (console.log(errors), false));
+    step("no sealed box for a clear round", await page.locator("#r-sealed").isHidden() && await page.locator("#r-place-head").isHidden());
+    // a sealed round: places of the winners in the order of submission, the log of commitments
+    fs.mkdirSync(path.join(site, "results/tie"));
+    execFileSync("python3", [path.join(ROOT, "tests/e2e/sealed_public.py"), path.join(site, "results/tie/public.json")]);
+    const idx = JSON.parse(fs.readFileSync(path.join(site, "results/index.json"), "utf8"));
+    idx.push({ id: "tie", title: "ties", round: "r" });
+    fs.writeFileSync(path.join(site, "results/index.json"), JSON.stringify(idx));
+    await page.goto(`http://127.0.0.1:${port}/?auction=tie`);
+    await page.waitForSelector("#r-sealed:not([hidden])");
+    const row = await page.textContent("#r-winners tbody tr");
+    step("sealed: the winner's place, 1. of 3", row.includes("carla") && row.includes("1. von 3"));
+    step("sealed: the tie rule is explained", (await page.textContent("#r-ties")).includes("früheste Abgabe"));
+    step("sealed: three commitments and the head", (await page.locator("#r-commitments tbody tr").count()) === 3
+      && (await page.textContent("#r-head")).includes("sha256:"));
+    step("sealed: verify-receipt command", (await page.textContent("#receipt-cmd")).includes("verify-receipt tie-public.json receipt.json"));
+    step("sealed: the losing bidders are not named", !(await page.content()).includes("acme") && !(await page.content()).includes("bora"));
+    if (shots) await page.screenshot({ path: path.join(shots, "sealed-results.png"), fullPage: true });
+    step("sealed: no console errors", errors.length === 0 || (console.log(errors), false));
+    await page.goto(`http://127.0.0.1:${port}/`);
+    await page.waitForSelector("#result:not([hidden])");
     // tampered after publishing: the page says so
     const f = path.join(site, "results/lanes-2027-q1/public.json");
     const doc = JSON.parse(fs.readFileSync(f, "utf8"));

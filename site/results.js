@@ -14,6 +14,9 @@ const T = {
     sumOk: "payments add up to the total", sumBad: "payments do NOT add up to the total", covOk: "the demand of every item is covered",
     covBad: "the demand is NOT covered for", notWon: "did not win", none2: "none", of: "of", rejected: "bids rejected (not confirmed or invalid)",
     solver: "Solver", round: "Round", announcement: "Announcement",
+    place: "Submitted", placeOf: "of", tiesRule: "Among equally cheap awards the earliest submission wins; the column Submitted gives each winner's place in the order of submission among the {n} bids.",
+    sealedTitle: "Sealed submission", commitment: "Commitment", head: "Head of the log",
+    sealedHelp: "Before the deadline the suppliers sent only a commitment (a hash of bid and a secret nonce). The auctioneer recorded them in a chained log and sealed it at the deadline; only bids matching a commitment were considered. With your receipt.json you can check that your commitment is in the published log:",
   },
   de: {
     title: "Auktionsergebnisse", none: "Noch keine Ergebnisse veröffentlicht.", demand: "Was benötigt wurde", item: "Position", quantity: "Bedarf",
@@ -26,6 +29,9 @@ const T = {
     sumOk: "die Zahlungen ergeben die Summe", sumBad: "die Zahlungen ergeben NICHT die Summe", covOk: "der Bedarf jeder Position ist gedeckt",
     covBad: "der Bedarf ist NICHT gedeckt für", notWon: "nicht gewonnen", none2: "keine", of: "von", rejected: "Gebote abgelehnt (nicht bestätigt oder ungültig)",
     solver: "Solver", round: "Runde", announcement: "Ausschreibung",
+    place: "Abgabe", placeOf: "von", tiesRule: "Unter gleich billigen Zuschlägen gewinnt die früheste Abgabe; die Spalte Abgabe nennt den Platz jedes Gewinners in der Reihenfolge der Abgabe unter den {n} Geboten.",
+    sealedTitle: "Verdeckte Abgabe", commitment: "Commitment", head: "Kopf des Buchs",
+    sealedHelp: "Vor der Frist haben die Lieferanten nur ein Commitment gesendet (einen Hash aus Gebot und geheimer Nonce). Der Einkauf hat sie in ein verkettetes Buch eingetragen und es mit der Frist versiegelt; berücksichtigt wurden nur Gebote, die zu einem Commitment passen. Mit Ihrer receipt.json prüfen Sie, dass Ihr Commitment im veröffentlichten Buch steht:",
   },
 };
 
@@ -80,6 +86,7 @@ function render(id, doc) {
     tr.appendChild(el("td", `${it.quantity} ${it.unit}`, "num"));
     return tr;
   }));
+  const ties = aw.ties && aw.ties.places ? aw.ties : null;
   const wb = $("r-winners").querySelector("tbody");
   wb.replaceChildren(...aw.winners.map((w) => {
     const tr = el("tr");
@@ -87,8 +94,24 @@ function render(id, doc) {
     tr.appendChild(el("td", Object.entries(w.quantities).map(([i, q]) => `${q} ${i}`).join(", ")));
     tr.appendChild(el("td", w.rules.length ? w.rules.join(", ") : t("none2")));
     tr.appendChild(el("td", money(w.payment, a), "num"));
+    if (ties) tr.appendChild(el("td", `${ties.places[w.bidder]}. ${t("placeOf")} ${ties.of}`, "num"));
     return tr;
   }));
+  $("r-place-head").hidden = !ties;
+  $("r-ties").hidden = !ties;
+  $("r-ties").textContent = ties ? t("tiesRule").replace("{n}", ties.of) : "";
+  const log = doc.commitments;
+  $("r-sealed").hidden = !log;
+  if (log) {
+    $("r-commitments").querySelector("tbody").replaceChildren(...log.entries.map((e) => {
+      const tr = el("tr");
+      tr.appendChild(el("td", String(e.n), "num"));
+      tr.appendChild(el("td", e.commitment));
+      return tr;
+    }));
+    $("r-head").textContent = log.entries.length ? `${t("head")}: ${log.entries[log.entries.length - 1].hash}` : "";
+    $("receipt-cmd").textContent = "python3 bin/auction.py verify-receipt " + `${id}-public.json` + " receipt.json";
+  }
   $("r-spend").replaceChildren(bars(aw.winners.map((w) => ({ label: w.bidder, value: Number(w.payment), text: money(w.payment, a) }))));
   $("r-coverage").replaceChildren(bars(covered.map((c) => ({
     label: `${c.it.name} [${c.it.id}]`, value: c.got, max: c.it.quantity, warn: c.got < c.it.quantity,

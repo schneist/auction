@@ -64,8 +64,10 @@ def publish(auction: Auction, announcement: dict, round_data: dict, award: dict,
     }
     if log is not None:
         doc["commitments"] = log
-    if "ties" in award:
-        doc["award"]["ties"] = award["ties"]
+    if "ties" in award:  # the order names every bidder; publish only the places of the winners in it
+        order = award["ties"]["order"]
+        doc["award"]["ties"] = {"rule": award["ties"]["rule"], "of": len(order),
+                                "places": {b: k + 1 for k, b in enumerate(order) if b in winners}}
     return copy.deepcopy(doc), []  # nothing in the result shares state with the inputs
 
 

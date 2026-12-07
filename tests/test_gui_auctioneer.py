@@ -266,6 +266,10 @@ class AuctioneerApiTest(unittest.TestCase):
         self.assertEqual(status, 200, s)
         doc = json.loads((self.ws / "public" / aid / "public.json").read_text())
         self.assertEqual(len(doc["commitments"]["entries"]), 3)
+        won = [w["bidder"] for w in doc["award"]["winners"]]
+        self.assertEqual(doc["award"]["ties"]["places"], {b: k + 1 for k, b in enumerate(["carla", "acme", "bora"]) if b in won})
+        text = (self.ws / "public" / aid / "public.json").read_text()
+        self.assertFalse([b for b in ("carla", "acme", "bora") if b not in won and f'"{b}"' in text])  # losers stay unnamed
         lines, issues = sealed.verify_receipt(doc["commitments"], receipts["bora"], "receipt.json")
         self.assertEqual(issues, [])
 

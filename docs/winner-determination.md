@@ -62,7 +62,10 @@ python3 bin/auction.py verify-own auction.json public.json bid.json
 
 It confirms that the bid was considered, and if it won, that the published payment is what the
 bid asks for the awarded quantities with the rules applied, and that the announcement is the one
-they bid on. Locally: `python3 site/build.py _site` and `python3 -m http.server -d _site`.
+they bid on. For a sealed round the page also shows each winner's place in the order of
+submission ("1. of 3"; `award.ties` holds only the places of the winners and the number of bids,
+since the full order would name the losers), the log of commitments with its head, and the
+command `verify-receipt public.json receipt.json` for the receipt. Locally: `python3 site/build.py _site` and `python3 -m http.server -d _site`.
 
 ## Model
 
@@ -197,7 +200,6 @@ rule, and publishing adds the commitments.
 ## Open
 
 - Scenario constraints (§4.2) and price feedback (§4.2.1).
-- The order of submission on the results page (`site/`).
 
 ## Measured attributes
 

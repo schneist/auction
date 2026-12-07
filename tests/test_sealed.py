@@ -154,6 +154,10 @@ class TieRuleTest(unittest.TestCase):
         public = json.loads(r.path("public.json").read_text())
         names = {k for e in public["commitments"]["entries"] for k in e} | set(public["commitments"])
         self.assertEqual(names, {"auction", "sealed", "entries", "n", "commitment", "prev", "hash"})  # no names
+        won = {w["bidder"] for w in public["award"]["winners"]}
+        self.assertEqual(public["award"]["ties"], {"rule": "earliest submission", "of": 3, "places": {"b1": 1}})
+        for b in {"b1", "b2", "b0"} - won:  # a losing bidder is named nowhere, not in the order either
+            self.assertNotIn(f'"{b}"', r.path("public.json").read_text())
         for k, b in enumerate(["b1", "b2", "b0"]):
             code, text = run("verify-receipt", r.path("public.json"), r.receipts[b])
             self.assertEqual(code, 0, text)

@@ -29,13 +29,21 @@
     <h3 data-t="demand">What was needed</h3>
     <table id="r-items"><thead><tr><th data-t="item">Item</th><th data-t="quantity">Demand</th></tr></thead><tbody></tbody></table>
     <h3 data-t="winners">Award</h3>
-    <table id="r-winners"><thead><tr><th data-t="supplier">Supplier</th><th data-t="quantities">Quantities</th><th data-t="rules">Rules applied</th><th data-t="payment">Payment</th></tr></thead><tbody></tbody></table>
+    <table id="r-winners"><thead><tr><th data-t="supplier">Supplier</th><th data-t="quantities">Quantities</th><th data-t="rules">Rules applied</th><th data-t="payment">Payment</th><th id="r-place-head" data-t="place" hidden>Submitted</th></tr></thead><tbody></tbody></table>
+    <p id="r-ties" class="meta" hidden></p>
     <h3 data-t="spend">Spend by supplier</h3>
     <div id="r-spend"></div>
     <h3 data-t="coverage">Demand covered</h3>
     <div id="r-coverage"></div>
     <h3 data-t="considered">Bids considered</h3>
     <table id="r-considered"><thead><tr><th data-t="hash">Bid hash</th><th data-t="supplier">Supplier</th></tr></thead><tbody></tbody></table>
+    <div id="r-sealed" hidden>
+      <h3 data-t="sealedTitle">Sealed submission</h3>
+      <p data-t="sealedHelp">Before the deadline the suppliers sent only a commitment (a hash of bid and a secret nonce). The auctioneer recorded them in a chained log and sealed it at the deadline; only bids matching a commitment were considered. With your receipt.json you can check that your commitment is in the published log:</p>
+      <table id="r-commitments"><thead><tr><th>#</th><th data-t="commitment">Commitment</th></tr></thead><tbody></tbody></table>
+      <p class="meta" id="r-head"></p>
+      <pre id="receipt-cmd"></pre>
+    </div>
     <p class="meta" id="r-meta"></p>
     <a id="r-download" class="button secondary" data-t="download">Download public.json</a>
   </section>
