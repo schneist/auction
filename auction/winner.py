@@ -326,7 +326,10 @@ def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
 
 def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = None,
                settings: dict | None = None):
-    """settings, for measurements only: {"mipGap": relative gap, "threads": n, "trace": [seconds, ...]}.
+    """settings, for measurements only: {"mipGap": relative gap, "threads": n, "trace": [seconds, ...]}; and for
+    a second run of the same model another way: {"presolve": "off", "seed": n}. {"feasibilityTolerance": x} for
+    models with continuous variables (exchange with places), where 1e-9 is at the noise of the solver's own
+    arithmetic and made it call clearings optimal that were not (agents/README.md, trial 34).
     With a gap above 0 a solution within the gap is "gap-limit", never "optimal", so check_award refuses it.
     trace records the best solution and bound as they stood at each of the given times."""
     settings = settings or {}
@@ -335,8 +338,10 @@ def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = 
         h.setOptionValue("time_limit", float(time_limit))
     rel_gap = float(settings.get("mipGap", 0.0))
     threads = int(settings.get("threads", SOLVER_THREADS))
-    for name, value in (("output_flag", False), ("threads", threads), ("random_seed", SOLVER_SEED),
-                        ("mip_rel_gap", rel_gap), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", 1e-9)):
+    if "presolve" in settings:
+        h.setOptionValue("presolve", str(settings["presolve"]))
+    for name, value in (("output_flag", False), ("threads", threads), ("random_seed", int(settings.get("seed", SOLVER_SEED))),
+                        ("mip_rel_gap", rel_gap), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", float(settings.get("feasibilityTolerance", 1e-9)))):
         h.setOptionValue(name, value)
     trace: list = []
     marks = sorted(settings.get("trace", ()))

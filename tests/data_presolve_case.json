@@ -1,0 +1,282 @@
+{
+ "auction": {
+  "id": "anwendung-29",
+  "title": "Trial 33",
+  "currency": "USD",
+  "minorUnits": 2,
+  "items": [
+   {
+    "id": "k1",
+    "name": "k1",
+    "unit": "runs",
+    "quantity": 12
+   },
+   {
+    "id": "k2",
+    "name": "k2",
+    "unit": "runs",
+    "quantity": 12
+   },
+   {
+    "id": "k3",
+    "name": "k3",
+    "unit": "runs",
+    "quantity": 12
+   },
+   {
+    "id": "k4",
+    "name": "k4",
+    "unit": "runs",
+    "quantity": 12
+   }
+  ],
+  "rules": {
+   "maxRules": 8,
+   "maxConditions": 3
+  },
+  "workflows": [
+   {
+    "id": "k1-k2",
+    "stages": [
+     "k1",
+     "k2"
+    ]
+   },
+   {
+    "id": "k1-k3",
+    "stages": [
+     "k1",
+     "k3"
+    ]
+   },
+   {
+    "id": "k1-k4",
+    "stages": [
+     "k1",
+     "k4"
+    ]
+   },
+   {
+    "id": "k2-k1",
+    "stages": [
+     "k2",
+     "k1"
+    ]
+   },
+   {
+    "id": "k2-k3",
+    "stages": [
+     "k2",
+     "k3"
+    ]
+   },
+   {
+    "id": "k2-k4",
+    "stages": [
+     "k2",
+     "k4"
+    ]
+   },
+   {
+    "id": "k3-k1",
+    "stages": [
+     "k3",
+     "k1"
+    ]
+   },
+   {
+    "id": "k3-k2",
+    "stages": [
+     "k3",
+     "k2"
+    ]
+   },
+   {
+    "id": "k3-k4",
+    "stages": [
+     "k3",
+     "k4"
+    ]
+   },
+   {
+    "id": "k4-k1",
+    "stages": [
+     "k4",
+     "k1"
+    ]
+   },
+   {
+    "id": "k4-k2",
+    "stages": [
+     "k4",
+     "k2"
+    ]
+   },
+   {
+    "id": "k4-k3",
+    "stages": [
+     "k4",
+     "k3"
+    ]
+   }
+  ]
+ },
+ "bids": [
+  {
+   "auction": "anwendung-29",
+   "bidder": "gross",
+   "items": {
+    "k1": {
+     "price": 24,
+     "max": 12,
+     "attributes": {
+      "millis": 434118,
+      "success-ppm": 917981
+     }
+    },
+    "k2": {
+     "price": 67,
+     "max": 12,
+     "attributes": {
+      "millis": 1271975,
+      "success-ppm": 962962
+     }
+    },
+    "k3": {
+     "price": 1687,
+     "max": 12,
+     "attributes": {
+      "millis": 23829197,
+      "success-ppm": 706422
+     }
+    },
+    "k4": {
+     "price": 4088,
+     "max": 12,
+     "attributes": {
+      "millis": 45851587,
+      "success-ppm": 560906
+     }
+    }
+   },
+   "rules": [],
+   "exclusive": [],
+   "capacity": [
+    {
+     "id": "plaetze",
+     "items": [
+      "k1",
+      "k2",
+      "k3",
+      "k4"
+     ],
+     "max": 12,
+     "places": 1,
+     "busyUntil": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "auction": "anwendung-29",
+   "bidder": "klein",
+   "items": {
+    "k1": {
+     "price": 40,
+     "max": 12,
+     "attributes": {
+      "millis": 1082113,
+      "success-ppm": 830188
+     }
+    },
+    "k2": {
+     "price": 117,
+     "max": 12,
+     "attributes": {
+      "millis": 2959290,
+      "success-ppm": 762237
+     }
+    },
+    "k3": {
+     "price": 403,
+     "max": 12,
+     "attributes": {
+      "millis": 4728362,
+      "success-ppm": 352112
+     }
+    },
+    "k4": {
+     "price": 2734,
+     "max": 12,
+     "attributes": {
+      "millis": 12367447,
+      "success-ppm": 135746
+     }
+    }
+   },
+   "rules": [],
+   "exclusive": []
+  }
+ ],
+ "orders": [
+  {
+   "auction": "anwendung-29",
+   "buyer": "kunde-0",
+   "orders": [
+    {
+     "id": "o0",
+     "workflow": "k4-k2",
+     "value": 24360,
+     "waiting": {
+      "per": 60000,
+      "amount": 10
+     },
+     "untilAccepted": true
+    }
+   ]
+  },
+  {
+   "auction": "anwendung-29",
+   "buyer": "kunde-1",
+   "orders": [
+    {
+     "id": "o0",
+     "workflow": "k4-k1",
+     "value": 1163,
+     "waiting": {
+      "per": 60000,
+      "amount": 10
+     },
+     "untilAccepted": true
+    },
+    {
+     "id": "o1",
+     "workflow": "k3-k1",
+     "value": 1184,
+     "waiting": {
+      "per": 60000,
+      "amount": 100
+     },
+     "untilAccepted": true
+    }
+   ]
+  },
+  {
+   "auction": "anwendung-29",
+   "buyer": "kunde-2",
+   "orders": [
+    {
+     "id": "o0",
+     "workflow": "k2-k4",
+     "value": 12180,
+     "waiting": {
+      "per": 60000,
+      "amount": 1
+     },
+     "untilAccepted": true
+    }
+   ]
+  }
+ ]
+}

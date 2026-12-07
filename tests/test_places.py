@@ -98,6 +98,13 @@ def brute_force(auction, bids, orders):
     return best
 
 
+def brute_force_many(auction, bids, orders):
+    """brute_force for several buyers: the orders get ids that differ."""
+    from dataclasses import replace
+    flat = [replace(o, id=f"{e.buyer}/{o.id}") for e, bo in orders for o in bo.orders]
+    return brute_force(auction, bids, [(None, type("B", (), {"orders": flat}))])
+
+
 def clear(bid_data, order_data):
     auction, bids, orders = load(AUCTION, bid_data, order_data)
     return auction, bids, orders, exchange.clear(auction, bids, orders, "r", "o")
@@ -284,6 +291,20 @@ class PlacesTest(unittest.TestCase):
         self.assertEqual(codes(lambda c: c.update(busyUntil=[0, -1])), ["OutOfRange"])
         self.assertEqual(codes(lambda c: c.update(busyUntil=[0, 1.5])), ["WrongType"])
         self.assertEqual(codes(lambda c: (c.pop("places"), c.update(busyUntil=[0, 0]))), ["NoPlaces"])
+
+
+    def test_a_clearing_the_solver_got_wrong_alone(self):
+        # trial 34: with presolve and a feasibility tolerance of 1e-9 the solver called 14099 optimal here (one step
+        # of waiting too many). With places the tolerance is 1e-7 now and the clearing is solved a second way.
+        # 14100 is also what trying every way gives.
+        import json
+        d = json.loads((ROOT / "tests" / "data_presolve_case.json").read_text())
+        auction, bids, orders = load(d["auction"], d["bids"], d["orders"])
+        award = exchange.clear(auction, bids, orders, "r", "o")
+        self.assertEqual((award["status"], award["surplus"]), ("optimal", 14100))
+        self.assertEqual((award["solver"]["runs"], award["solver"]["agree"]), (2, 2))
+        self.assertEqual(exchange.check_clearing(auction, bids, orders, "r", "o", award, "award"), [])
+        self.assertEqual(brute_force_many(auction, bids, orders), 14100)
 
 
 if __name__ == "__main__":

@@ -248,6 +248,15 @@ every place is still busy, which is the `busyUntil` of the bids of the next roun
 rules count within one round only. In `tests/test_places.py`: one busy place by hand (354 instead
 of 294), 40 random rounds with busy places against trying every way, the refusals.
 
+Every clearing is solved twice (state 2026-12-07): as before and without the solver's presolve. If
+the two objectives differ, a third run (no presolve, another seed) decides; the clearing is
+`optimal` only if two runs reach the best value, otherwise `inexact`. With places the feasibility
+tolerance is 1e-7 instead of 1e-9. Reason: in trial 34 the solver called two clearings optimal
+that were not (14099 for 14100 with presolve, 21722 for 21732 without); both come out right at
+1e-7 and 1e-6, with and without presolve, for three seeds. The first of them is a test
+(`tests/data_presolve_case.json`, 14100 also by trying every way). The award's `solver` carries
+`runs` and `agree`.
+
 Places are checked in `tests/test_places.py`: two orders on one place by hand (the order with
 the higher cost of waiting runs first; 294 against 444), and 40 random rounds, some with runs of
 hours, against trying every assignment, every place and every order on it.

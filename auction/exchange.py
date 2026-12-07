@@ -27,7 +27,7 @@ from .canonical import bid_hash
 from .less import consistency_issues, payment
 from .model import PPM, SUCCESS_ATTRIBUTE, TIME_ATTRIBUTE, Auction, Bid, Issue, load_json
 from .order import BuyerOrder, Order, parse_order, waiting_cost
-from .winner import Entry, _build_bidder, _Model, _run_highs
+from .winner import SOLVER_SEED, Entry, _build_bidder, _Model, _run_highs
 
 
 @dataclass(frozen=True)
@@ -201,7 +201,7 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
                     m.row({s2: 1.0, s1: -1.0, first: -big, y1: -big, y2: -big}, lo=t1 - 3 * big)
                     m.row({s1: 1.0, s2: -1.0, first: big, y1: -big, y2: -big}, lo=t2 - 2 * big)
 
-    status, v, _, solver = _run_highs(m, time_limit)
+    status, v, _, solver = _run_twice(m, time_limit)
     result = {"auction": auction.id, "round": round_hash, "ordersRound": orders_digest, "status": status, "orders": [],
               "winners": [], "total": 0, "waiting": 0, "value": 0, "surplus": 0, "solver": solver}
     if v is None:
@@ -247,6 +247,36 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
     if placed and result["status"] == "optimal" and result["surplus"] != -round(sum(c * x for c, x in zip(m.cost, v))):
         result["status"] = "inexact"                                 # the exact times give another surplus than the solver counted
     return result
+
+
+STATS = {"clearings": 0, "third": 0}
+
+
+def _run_twice(m: _Model, time_limit: float | None):
+    """The model solved a second time without presolve. The solver has called a clearing optimal that was not
+    (agents/README.md, trial 34: one step of waiting too many, 14099 for 14100, right without presolve or with
+    another seed). If the two runs give another objective, a third (no presolve, another seed) decides: optimal
+    is the best of the three only if two of them reach it, otherwise the status is inexact. With places (times
+    are continuous) the feasibility tolerance is 1e-7, not 1e-9: at 1e-9 two clearings of trial 34 came out wrong,
+    one with presolve and one without, and right at 1e-7 and 1e-6 with and without presolve and three seeds.
+    STATS counts the clearings and how many needed the third run."""
+    base = {"feasibilityTolerance": 1e-7} if getattr(m, "continuous", None) else {}
+    STATS["clearings"] += 1
+    status, v, info, solver = _run_highs(m, time_limit, settings=base)
+    if v is None or status != "optimal":
+        return status, v, info, solver
+    runs = [(status, v)]
+    for settings in ({"presolve": "off"}, {"presolve": "off", "seed": SOLVER_SEED + 1}):
+        s, x, _, _ = _run_highs(m, time_limit, settings=base | settings)
+        if x is not None and s == "optimal":
+            runs.append((s, x))
+        values = [round(sum(c * y for c, y in zip(m.cost, x))) for _, x in runs]
+        if len(runs) == 2 and values[0] == values[1]:
+            break
+    best = min(values)
+    STATS["third"] += len(runs) > 2 or len(values) != 2
+    solver = {**solver, "runs": len(runs), "agree": values.count(best)}
+    return ("optimal" if values.count(best) >= 2 else "inexact"), runs[values.index(best)][1], info, solver
 
 
 def _placed(bids: list[tuple[Entry, Bid]]) -> list[tuple[str, object]]:
