@@ -1463,7 +1463,7 @@ the periods of 1, 5 and 15 minutes that fit (6 orders a window, 100 rounds a set
   bundling, and how it comes out depends on how close the orders arrive, which is assumed here.
 - Against the queue that gets the discount over the whole window the exchange with the measured
   line is behind for a period of one minute (−2.4 to −7.4 %) and ahead only where collecting once
-  was (5.2 % at 5 minutes in 5, 2.2 % at 15 in 15, both eng with 3 places). That queue is an upper
+  was (1.0 and 5.2 % at 5 minutes in 5, 2.2 % at 15 in 15, all with dear waiting). That queue is an upper
   mark, not a way to run: it bundles in one session what arrives at different times and lets
   nobody wait.
 - The pivot rule per clearing: never short without a discount; with the measured line and a
