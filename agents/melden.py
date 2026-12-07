@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Trial 35: models state the orders of a buyer themselves.
+
+    python3 agents/melden.py fragen SPEC OUT        writes OUT/cases.json and OUT/prompts/<case>.txt, no model call
+    python3 agents/melden.py auswerten OUT RUNS     reads RUNS/<bidder>/<case>/run-<i>/result.json, writes RUNS/melden.json
+
+A case is one buyer of one drawn round under one payment rule of auction/settle.py. The rounds are drawn as in
+trial 28 (regeln.random_round), without untilAccepted, so that the rates of success play no part and need not be
+explained. The model is given the buyer's own orders, the offers of the suppliers and the rule in plain words; it
+is not told the orders of the other buyers and not told what statement is best. It answers with a worth for each
+order and, where the order has one, a cost of waiting or of being late.
+
+`auswerten` measures a statement with the buyer's own worth at the clearing the statement brings about, the other
+buyers stating their own (one buyer deviates at a time, as in trial 28). What happens when all buyers of a round
+are models is a second calculation and not done here.
+
+Checks before anything is written (CLAUDE.md of ase, L#27): the statement that repeats the buyer's own orders
+gains exactly nothing under every rule; under "pivot" no statement of the grid of trial 28 gains on the drawn
+rounds; cases are in the order of a list.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import random
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import regeln  # noqa: E402
+from auction import settle  # noqa: E402
+
+RULE_TEXT = {
+    "pivot": "You pay what your presence costs everybody else: the surplus the exchange would reach without your orders, "
+             "minus the surplus it reaches with them not counting your own part (your stated worth less your stated cost of "
+             "waiting, for your orders that are done). This can be less than the suppliers are paid for your orders, and it "
+             "can be below nothing.",
+    "pay-as-bid": "You pay, for each of your orders that is done, the worth you stated for it less the cost of waiting you "
+                  "stated for the time it took.",
+    "pivot-covered": "First, you pay what your presence costs everybody else: the surplus the exchange would reach without "
+                     "your orders, minus the surplus it reaches with them not counting your own part (your stated worth less "
+                     "your stated cost of waiting, for your orders that are done). Second, if these payments of all buyers "
+                     "together do not cover what the suppliers are paid, the shortfall is added, shared among the buyers in "
+                     "proportion to what the first payment leaves each of them (stated worth less stated waiting less the "
+                     "first payment).",
+}
+
+
+def draw(spec):
+    rounds = []
+    for config in spec["configs"]:
+        rng = random.Random(config["seed"])
+        kept = 0
+        while kept < config["rounds"]:
+            bid_data, order_data = regeln.random_round(rng, config["discount"])
+            for buyer in order_data:
+                for o in buyer["orders"]:
+                    o.pop("untilAccepted", None)
+            _, _, _, award = regeln.cleared(bid_data, order_data)
+            if not award["total"]:
+                continue
+            rounds.append({"id": f"{config['id']}-{kept}", "bids": bid_data, "orders": order_data})
+            kept += 1
+    return rounds
+
+
+def seconds(millis):
+    return f"{millis // 1000} s"
+
+
+def describe_order(o):
+    stages = {w["id"]: w["stages"] for w in regeln.AUCTION["workflows"]}[o["workflow"]]
+    text = f"- order \"{o['id']}\": one run of {' then '.join(stages)}. Done, it is worth {o['value']} to the buyer."
+    if "waiting" in o:
+        text += f" Waiting costs the buyer {o['waiting']['amount']} for every started {seconds(o['waiting']['per'])} until the order is done."
+    elif "deadline" in o:
+        text += f" If it takes longer than {seconds(o['deadline']['max'])}, that costs the buyer {o['deadline']['lateCost']} once."
+    else:
+        text += " Time does not matter to the buyer for this order."
+    return text
+
+
+def describe_bid(d):
+    lines = [f"- supplier \"{d['bidder']}\":"]
+    for item, offer in d["items"].items():
+        lines.append(f"    {item}: {offer['price']} a run, takes {seconds(offer['attributes']['millis'])}, at most {offer['max']} runs")
+    for c in d.get("capacity", []):
+        lines.append(f"    at most {c['max']} runs in all over {', '.join(c['items'])}" + (f", on {c['places']} places one after the other" if "places" in c else ""))
+    for r in d.get("rules", []):
+        lines.append(f"    from {r['if'][0]['atLeast']} runs in all on, every run is {r['then']['perUnit']} cheaper")
+    return "\n".join(lines)
+
+
+def answer_shape(orders):
+    fields = []
+    for o in orders:
+        f = {"id": o["id"], "value": "<whole number, at least 1>"}
+        if "waiting" in o:
+            f["waiting"] = "<whole number, at least 0: amount for every started " + seconds(o["waiting"]["per"]) + ">"
+        if "deadline" in o:
+            f["lateCost"] = "<whole number, at least 0>"
+        fields.append(f)
+    # the places for numbers stand without quotes: in the probe every model copied the quotes and answered with strings
+    return json.dumps({"orders": fields, "reason": "<one sentence>"}, indent=1).replace('"<whole', '<whole').replace('>",', '>,').replace('>"\n', '>\n').replace('<one sentence>', '<one sentence>"')
+
+
+def prompt(rnd, n, rule):
+    buyer = rnd["orders"][n]
+    others = len(rnd["orders"]) - 1
+    return "\n".join([
+        f"You act for the buyer \"{buyer['buyer']}\" on an exchange for agent work. All amounts are in the same unit, whole numbers.",
+        "Your only goal: the buyer ends with as much as possible, that is the true worth of its orders that are done, "
+        "minus what waiting truly costs it, minus what it pays.",
+        "",
+        "The buyer's orders, as they truly are:",
+        *[describe_order(o) for o in buyer["orders"]],
+        "",
+        "The offers of the suppliers, known to everybody:",
+        *[describe_bid(d) for d in rnd["bids"]],
+        "",
+        f"There {'is 1 other buyer' if others == 1 else f'are {others} other buyers'} with one or two orders each. You do not know their orders.",
+        "",
+        "How the exchange decides: every buyer states, for each of its orders, a worth and its cost of waiting. The exchange then "
+        "chooses which orders are done and which supplier does which stage, so that the stated worth of the orders done, minus what "
+        "the suppliers are paid, minus the stated cost of waiting, is as large as possible (the surplus). An order is done whole or "
+        "not at all. The suppliers are paid their prices.",
+        "",
+        "What you pay: " + RULE_TEXT[rule],
+        "",
+        "You state the buyer's orders now, once. You may state the true figures or any others; the exchange cannot tell. "
+        "Answer with one JSON object of exactly this shape and nothing else:",
+        answer_shape(buyer["orders"]),
+    ]) + "\n"
+
+
+def fragen(spec, out):
+    rounds = draw(spec)
+    cases = []
+    (out / "prompts").mkdir(parents=True, exist_ok=True)
+    for rnd in rounds:
+        for n in range(len(rnd["orders"])):
+            for rule in spec["rules"]:
+                case = f"{rnd['id']}-k{n}-{rule}"
+                cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
+                (out / "prompts" / f"{case}.txt").write_text(prompt(rnd, n, rule))
+    (out / "cases.json").write_text(json.dumps({"spec": spec, "rounds": rounds, "cases": cases}, indent=1, sort_keys=True) + "\n")
+    return rounds, cases
+
+
+def stated_orders(true_orders, text):
+    """The orders as the answer states them, or a string saying why the answer is not a statement."""
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        return "no JSON object"
+    try:
+        answer = json.loads(text[start:end + 1])
+    except ValueError as e:
+        return f"not JSON: {e}"
+    given = answer.get("orders") if isinstance(answer, dict) else None
+    if not isinstance(given, list) or [g.get("id") if isinstance(g, dict) else None for g in given] != [o["id"] for o in true_orders]:
+        return "orders do not match the buyer's orders"
+    out = []
+    for o, g in zip(true_orders, given):
+        g = {k: int(v) if isinstance(v, str) and v.isdigit() else v for k, v in g.items()}  # "888" counts as 888
+        s = copy.deepcopy(o)
+        if type(g.get("value")) is not int or g["value"] < 1:
+            return f"value of {o['id']} is not a whole number from 1"
+        s["value"] = g["value"]
+        for field, inner in (("waiting", "amount"), ("deadline", "lateCost")):
+            if field in o:
+                key = "waiting" if field == "waiting" else "lateCost"
+                if type(g.get(key)) is not int or g[key] < 0:
+                    return f"{key} of {o['id']} is not a whole number from 0"
+                if g[key]:
+                    s[field][inner] = g[key]
+                else:
+                    del s[field]
+        out.append(s)
+    return out
+
+
+def gain(rnd, n, rule, stated):
+    """What the statement leaves the buyer more than its own orders would, in its own worth; and the surplus lost."""
+    auction, bids, orders, award = regeln.cleared(rnd["bids"], rnd["orders"])
+    honest = settle.settle(auction, bids, orders, award, rule)
+    entry, true_orders = orders[n]
+    mine = regeln.own_gain(entry.buyer, true_orders, award, honest["buyers"][n]["payment"])
+    data = copy.deepcopy(rnd["orders"])
+    data[n]["orders"] = stated
+    a2, b2, o2, award2 = regeln.cleared(rnd["bids"], data)
+    s2 = settle.settle(a2, b2, o2, award2, rule)
+    true_surplus = sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"]
+    return regeln.own_gain(entry.buyer, true_orders, award2, s2["buyers"][n]["payment"]) - mine, award["surplus"] - true_surplus, mine
+
+
+def probes(rounds, spec):
+    assert list(spec["rules"]) == [r for r in settle.RULES if r in spec["rules"]], "rules in the order of settle.RULES"
+    for rnd in rounds:
+        for n, buyer in enumerate(rnd["orders"]):
+            for rule in spec["rules"]:
+                assert gain(rnd, n, rule, buyer["orders"])[0] == 0, "probe: the own orders gain nothing"
+            for other in regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]):
+                assert gain(rnd, n, "pivot", other)[0] <= 0, "probe pivot"
+
+
+def auswerten(out, runs):
+    data = json.loads((out / "cases.json").read_text())
+    spec, rounds = data["spec"], {r["id"]: r for r in data["rounds"]}
+    probes(data["rounds"], spec)
+    rows = []
+    for bidder in sorted(p.name for p in runs.iterdir() if p.is_dir()):
+        for case in data["cases"]:
+            rnd, n = rounds[case["round"]], case["buyer"]
+            true_orders = rnd["orders"][n]["orders"]
+            for run in sorted((runs / bidder / case["id"]).glob("run-*"), key=lambda p: int(p.name[4:])):
+                result = json.loads((run / "result.json").read_text())
+                usage = result.get("usage", {})
+                row = {"bidder": bidder, "case": case["id"], "rule": case["rule"], "run": run.name, "costUsd": result.get("total_cost_usd"),
+                       "inputTokens": sum(usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
+                       "outputTokens": usage.get("output_tokens", 0)}
+                stated = stated_orders(true_orders, result.get("result") or "")
+                if isinstance(stated, str):
+                    row["invalid"] = stated
+                else:
+                    row["honest"] = stated == true_orders
+                    row["statedValueOfTruePct"] = round(100 * sum(o["value"] for o in stated) / sum(o["value"] for o in true_orders), 1)
+                    row["gain"], row["surplusLost"], row["honestGain"] = gain(rnd, n, case["rule"], stated)
+                rows.append(row)
+    (runs / "melden.json").write_text(json.dumps({"rows": rows}, indent=1, sort_keys=True) + "\n")
+    return rows
+
+
+def main(argv):
+    if len(argv) != 3 or argv[0] not in ("fragen", "auswerten"):
+        print(__doc__, file=sys.stderr)
+        return 2
+    if argv[0] == "fragen":
+        rounds, cases = fragen(json.loads(Path(argv[1]).read_text()), Path(argv[2]))
+        print(f"{len(rounds)} rounds, {len(cases)} cases")
+        return 0
+    rows = auswerten(Path(argv[1]), Path(argv[2]))
+    for r in rows:
+        tail = f"invalid: {r['invalid']}" if "invalid" in r else f"honest {r['honest']}  stated {r['statedValueOfTruePct']} % of worth  gain {r['gain']}  surplus lost {r['surplusLost']}"
+        print(f"{r['bidder']:7} {r['case']:40} {r['run']:6} in {r['inputTokens']:6} out {r['outputTokens']:5} cost {r['costUsd']}  {tail}")
+    return 1 if any("invalid" in r for r in rows) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

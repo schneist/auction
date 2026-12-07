@@ -1520,3 +1520,38 @@ Bundling two orders pays in 120 of the 200 cases. Counter-checks (`tools/gegenpr
 place of n (n + 1) fails in 68 places, the threshold F in place of 2 F in 603. `theorie/periode.json`. A
 calculation, no runs. The statement covers one class at one supplier in an even stream; it is not a check of
 trial 34, where orders that have nothing to bundle wait as well.
+
+## Trial 35: models state the orders of a buyer themselves, probe only (2026-12-07)
+
+Trials 16, 25 and 28 let a programme look for the best statement. Here a model decides (`melden.py`,
+`melden.sh`, `round35/`): it acts for one buyer of a drawn round, is given the buyer's own orders, the
+offers of the suppliers and the payment rule in plain words, not the orders of the other buyers and not
+what is best, and answers once with a worth and a cost of waiting for each order. 30 rounds drawn as in
+trial 28 (15 without a discount, 15 with the large one, without `untilAccepted`) give 74 buyers and,
+with three rules, 222 cases. A statement is measured as in trial 28: with the buyer's own worth at the
+clearing it brings about, the others stating their own.
+
+So far a probe, not a measurement: one case (`grosser-rabatt-1-k0`, two orders, the second not worth
+doing at any supplier) under the three rules, one call each of haiku, sonnet and opus
+(`round35/probe.json`).
+
+| model | pivot | pay-as-bid | pivot-covered | mean cost of a call (USD) |
+|---|---|---|---|---|
+| haiku | own orders | 23.2 % of the worth, gain 463 | own orders | 0.00317 |
+| sonnet | own orders | 20.7 %, gain 508 | own orders | 0.01707 |
+| opus | own orders | 24.5 %, gain 438 | 32.7 %, gain 0 | 0.0421 |
+
+- One call each says nothing about a rate. What it shows is that the question is understood: all three
+  state the own orders under pivot and name the reason, and all three state far less under pay-as-bid
+  and take the unprofitable order out.
+- The nine calls cost 0.187 USD. At these means the 666 calls of one model over all cases and three
+  runs come to 2.11 (haiku), 11.37 (sonnet) and 28.04 USD (opus), 41.52 USD together.
+- The first template of the answer showed the places for numbers in quotes, and all nine answers gave
+  the numbers as strings. They are read as numbers (`"888"` counts as 888); the template now shows
+  them without quotes, so the series asks a slightly different question than the probe did.
+- Checked before (L#13, L#27): the evaluation on made answers, the own order (gain 0 under both
+  rules), 300 for a worth of 784 (gain 484 under pay-as-bid, by hand 784 - 300; 0 under pivot) and
+  an answer without a number (reported as invalid, exit 1); on all 30 rounds the own orders gain
+  nothing under every rule and no statement of the grid of trial 28 gains under pivot.
+- Limits: only buyers state for themselves; one buyer deviates at a time; what happens when all
+  buyers of a round are models is not calculated yet.
