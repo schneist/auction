@@ -37,6 +37,22 @@ class BendersTest(unittest.TestCase):
                         solved += 1
         self.assertEqual(solved, 72)
 
+    def test_fixed_quantities_get_the_cheapest_rules(self):
+        """P10: s19 of seed 1 (30×50, variant A, total) with 59 units of i33 costs 59 × 27,543 (both
+        discounts from 21 and from 41 fire). With the quantities fixed, HiGHS 1.16's presolve called
+        3,096,792 optimal (the discount from 41 left out); winner.solve therefore solves such models
+        without presolve."""
+        from dataclasses import replace
+        from pilot import run_multi
+        a, bids, rh, _ = run_multi.instance(1, 30, 50, "total", "A", 5, 5000.0)
+        one = [(e, b) for e, b in bids if e.bidder == "s19"]
+        item = next(i for i in a.items if i.id == "i33")
+        a1 = replace(a, items=(replace(item, quantity=59),))
+        got = winner.solve(a1, one, rh, fixed_quantities={"s19": {"i33": 59}})
+        self.assertEqual(got["status"], "optimal")
+        self.assertEqual(got["total"], 59 * 27_543)
+        self.assertEqual(got["winners"][0]["rules"], ["i33-from-21", "i33-from-41"])
+
     def test_item_bound_rows_keep_the_optimum(self):
         """Row (c) of winner._item_bound_rows cuts off no award: the optimum without it, priced with
         it, costs the same."""

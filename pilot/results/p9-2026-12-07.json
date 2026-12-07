@@ -24743,10 +24743,10 @@
    "start": "greedy",
    "formulation": "tight",
    "startStatus": null,
-   "heuristicSeconds": 1.26,
-   "status": "time-limit",
-   "seconds": 7.04,
-   "gap": 0.020150280121143605,
+   "heuristicSeconds": 1.59,
+   "status": "optimal",
+   "seconds": 10.21,
+   "gap": 0.0,
    "nodes": null,
    "settings": {
     "mipGap": 0.0001,
@@ -24762,7 +24762,7 @@
     {
      "seconds": 5.0,
      "primal": 71567180.0,
-     "dual": 71567180.0
+     "dual": 67094231.25
     },
     {
      "seconds": 10.0,
@@ -24783,9 +24783,10 @@
    "rulesPerBid": 200,
    "split": 66920249,
    "checked": true,
-   "spend": 73038935,
+   "spend": 71567180,
    "winners": 29,
-   "trueCost": 79851295
+   "trueCost": 79851295,
+   "rerun": "2026-12-07: award re-priced without presolve (winner.solve, fixed quantities)"
   },
   {
    "seed": 2,
@@ -25191,10 +25192,10 @@
    "start": "greedy",
    "formulation": "tight",
    "startStatus": null,
-   "heuristicSeconds": 1.25,
-   "status": "time-limit",
-   "seconds": 6.75,
-   "gap": 0.001271991574195227,
+   "heuristicSeconds": 1.54,
+   "status": "optimal",
+   "seconds": 9.49,
+   "gap": 0.0,
    "nodes": null,
    "settings": {
     "mipGap": 0.0001,
@@ -25210,7 +25211,7 @@
     {
      "seconds": 5.0,
      "primal": 72314040.0,
-     "dual": 72314040.0
+     "dual": 67794412.5
     },
     {
      "seconds": 10.0,
@@ -25231,9 +25232,10 @@
    "rulesPerBid": 200,
    "split": 67409774,
    "checked": true,
-   "spend": 72406140,
+   "spend": 72314040,
    "winners": 28,
-   "trueCost": 77786900
+   "trueCost": 77786900,
+   "rerun": "2026-12-07: award re-priced without presolve (winner.solve, fixed quantities)"
   },
   {
    "seed": 10,
