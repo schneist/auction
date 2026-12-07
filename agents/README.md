@@ -1592,3 +1592,46 @@ were not JSON and are left out. Every model has 222 statements under each rule.
   learns from a round; all buyers of a round are the same model; why a model states what it states is
   not examined (the sentence it gives is kept in the raw results, not in the repository). Three runs
   of a case are not independent draws of rounds: the 222 statements come from 74 buyers.
+
+## Trial 36: the rounds of trial 35 five times, the buyers told what came of it (2026-12-07)
+
+`lernen.py`, `round36/lernen.json`. The 30 rounds of trial 35 under the three rules, each played five
+times with sonnet. Each time every buyer of a round is asked once, all statements are cleared at once
+and settled, and every buyer is told which of its orders were done, after what time, what it paid and
+what it ended with. It knows from the start that there are five times. 1111 calls (one answer asked
+for again), 17.16 USD (19 had been named), 782 s.
+
+| rule | time | states the own orders, of 74 | mean stated worth, of the true | surplus, of the surplus at own orders | left to the exchange | left to the buyers |
+|---|---|---|---|---|---|---|
+| pivot | 1 | 74 | 100.0 % | 100.0 % | 2.0 % | 98.0 % |
+| | 2 | 72 | 99.2 % | 99.4 % | 2.0 % | 97.4 % |
+| | 3 | 74 | 100.0 % | 100.0 % | 2.0 % | 98.0 % |
+| | 4 | 73 | 100.6 % | 100.0 % | 2.1 % | 97.9 % |
+| | 5 | 72 | 100.0 % | 99.9 % | 2.0 % | 98.0 % |
+| pay-as-bid | 1 | 3 | 30.8 % | 89.4 % | 6.6 % | 82.8 % |
+| | 2 | 1 | 29.0 % | 87.0 % | 6.1 % | 80.9 % |
+| | 3 | 2 | 28.2 % | 93.5 % | 4.7 % | 88.9 % |
+| | 4 | 1 | 26.5 % | 86.6 % | 3.9 % | 82.6 % |
+| | 5 | 1 | 27.2 % | 94.6 % | 3.6 % | 91.0 % |
+| pivot-covered | 1 | 49 | 83.5 % | 99.4 % | 2.2 % | 97.2 % |
+| | 2 | 21 | 67.7 % | 99.3 % | 2.3 % | 97.0 % |
+| | 3 | 30 | 67.6 % | 100.0 % | 2.2 % | 97.8 % |
+| | 4 | 32 | 69.7 % | 100.0 % | 2.2 % | 97.8 % |
+| | 5 | 28 | 67.1 % | 97.0 % | 2.2 % | 94.8 % |
+
+- Under pivot the statements stay at the own orders over the five times (72 to 74 of 74).
+- Under pay-as-bid what the exchange keeps falls from time to time, from 6.6 to 3.6 % of the surplus:
+  the buyers press their statements further once they have seen what was done. The surplus moves
+  between 86.6 and 94.6 % without a direction.
+- Under pivot-covered the buyers leave their own orders after the first time (49, then 21 to 32 of
+  74) and state about two thirds of the worth. It brings them nothing: the buyers keep 97.0 to 97.8 %
+  against 97.8 % at own orders, and 94.8 % the fifth time, when the surplus falls to 97.0 %.
+- Knowing that the round is repeated already changes the first statement under pivot-covered: 49 of
+  74 here, against 181 of 222 for sonnet in trial 35 (66 against 82 %).
+- Checked (L#27): `LERNEN_PROBE=wahr` (every buyer states its own orders, no call) gives the figures
+  of the clearing at own orders in every time, 2.0 and 2.2 % to the exchange as in trial 35;
+  `LERNEN_PROBE=halb` (half of every worth) gives 92.8 % of the surplus under every rule. The chains
+  ran side by side in threads; all 90 were computed again from the kept answers in a single thread
+  (`LERNEN_NUR_LESEN=1`) and are file-identical.
+- Limits: one run, so a difference between two times of a few statements is not a result; sonnet
+  only; five times; a buyer sees only its own result; the limits of trial 35.

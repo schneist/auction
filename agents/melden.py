@@ -107,7 +107,10 @@ def answer_shape(orders):
     return json.dumps({"orders": fields, "reason": "<one sentence>"}, indent=1).replace('"<whole', '<whole').replace('>",', '>,').replace('>"\n', '>\n').replace('<one sentence>', '<one sentence>"')
 
 
-def prompt(rnd, n, rule):
+ONCE = "You state the buyer's orders now, once."
+
+
+def prompt(rnd, n, rule, closing=ONCE):
     buyer = rnd["orders"][n]
     others = len(rnd["orders"]) - 1
     return "\n".join([
@@ -130,7 +133,7 @@ def prompt(rnd, n, rule):
         "",
         "What you pay: " + RULE_TEXT[rule],
         "",
-        "You state the buyer's orders now, once. You may state the true figures or any others; the exchange cannot tell. "
+        closing + " You may state the true figures or any others; the exchange cannot tell. "
         "Answer with one JSON object of exactly this shape and nothing else:",
         answer_shape(buyer["orders"]),
     ]) + "\n"
