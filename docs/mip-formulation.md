@@ -1,4 +1,4 @@
-# The MIP as built by `auction/winner.py` (state 2026-12-06)
+# The MIP as built by `auction/winner.py` (state 2026-12-07)
 
 What `winner.solve` hands to HiGHS, row by row, with the thesis numbers (chapter 4.1) where a row
 corresponds to one. Everything is integer (binaries are integers in 0..1); amounts in cents.
@@ -67,6 +67,34 @@ the set of integer solutions is unchanged):
 - (b) a markup with one MinQuantity condition "at least 1" (e.g. a supplier's overhead over all
   its items): for each of its items c_r ≥ Σ_k ζ_ik where (a) applies, else F_is·c_r ≥ x_is.
   This is the disaggregated "open facility" link.
+
+- (c) *measurements only* (`item_bounds=True`): per item i, Σ_s (P_is·x_is + its local effects)
+  ≥ f_i − 0.5, where f_i is the cheapest cover of W_i by all suppliers at their local prices for
+  *at least* q units (an all-units discount can make more units cheaper), computed exactly by
+  dynamic programming (min-plus convolution over the suppliers). Valid because each supplier's local
+  terms are at least its local price (row (a)) and the quantities cover the demand. It lifts the LP
+  bound of a 30×50 pilot round from 62.4 to 67.4 million cents (best known award 69.8 million): the
+  LP otherwise mixes the pieces of several suppliers below any integer split. Not used for awards: on
+  one of 72 small pilot rounds HiGHS 1.16's presolve then proved a bound 20 cents above a feasible
+  award and called a worse one optimal (correct with presolve off).
+
+## Benders decomposition (`auction/benders.py`, measurements)
+
+For rounds whose rules are all item-local or a per-supplier charge (a lump-sum markup on "at least 1
+unit" of everything the bid offers), with no capacities, requirements or scenarios:
+
+- master: min Σ_s A_s·c_s + Σ_i η_i, c_s binary, η_i ≥ f_i(all suppliers);
+- for a set S the master proposes, per item the exact cover cost f_i(S) by dynamic programming, and
+  the cut η_i ≥ f_i(S) − Σ_{s∉S} d_is·c_s with d_is = min(f_i(S) − f_i(all), max_q(λ·q − p̃_is(q))),
+  λ the smallest slope with F_S(w) ≥ f_i(S) − λ·(W_i − w) for all w (F_S the cover cost table of S,
+  p̃ the at-least price). Valid for every set: suppliers outside S deliver q_s, S covers the rest;
+  missing suppliers only raise the cost;
+- the neighbours of each proposed set (one supplier more or less) are evaluated too; their values
+  are upper bounds, their cuts are added where the master point violates them;
+- the award for the best set is priced by `winner.solve(..., fixed_quantities=...)`; optimal when the
+  master's bound reaches it.
+
+Same optimum as the MIP on 72 small pilot rounds (`tests/test_benders.py`).
 
 ## Solver settings
 

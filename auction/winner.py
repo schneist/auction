@@ -121,6 +121,8 @@ class _Model:
         self.inf = math.inf
         self.lb, self.ub, self.cost = [], [], []
         self.rows: list[tuple[float, float, dict[int, float]]] = []
+        self.item_use: dict[tuple[int, str], dict[int, float]] = {}  # (bid, item) -> its piece binaries
+        self.item_cost: dict[tuple[int, str], dict[int, float]] = {}  # (bid, item) -> its objective terms
 
     def var(self, lb: int, ub: int, cost: float = 0.0) -> int:
         self.lb.append(float(lb))
@@ -266,6 +268,7 @@ def _tighten(m: _Model, bid: Bid, x: dict[str, int], c: dict[str, int], y: dict[
                 _add(cut, y[r.id], (-1.0 if e.kind in PER_UNIT_DISCOUNTS else 1.0) * e.per_unit)
             else:
                 _add(cut, c[r.id], -float(e.amount) if e.kind == "LumpSumDiscount" else float(e.amount))
+        m.item_cost[(id(bid), item)] = dict(cut)
         zs = {}
         for lo, hi, a, b in pieces:
             z, xs_ = m.var(0, 1), m.var(0, hi)
@@ -283,6 +286,7 @@ def _tighten(m: _Model, bid: Bid, x: dict[str, int], c: dict[str, int], y: dict[
         # in a sub-MIP) past its time limit on 3 of 6 pilot instances; unscaled none did
         m.row(cut, lo=-0.5)
         zsum[item] = zs
+        m.item_use[(id(bid), item)] = zs
     for r in bid.rules:
         if r.effect.is_discount or len(r.conditions) != 1:
             continue
@@ -296,6 +300,68 @@ def _tighten(m: _Model, bid: Bid, x: dict[str, int], c: dict[str, int], y: dict[
                 mx = bid.offer(item).max
                 if mx > 0:
                     m.row({c[r.id]: float(mx), x[item]: -1.0}, lo=0)
+
+
+ITEM_BOUND_MAX_DEMAND = 1_000  # items with a larger demand get no item bound row (quadratic in the demand)
+
+
+def _at_least_prices(bid: Bid, item: str, demand: int) -> list[float] | None:
+    """c[q] for q = 0..demand: the cheapest price under the item's local rules for at least q units
+    (an all-units discount can make more units cheaper), inf where the offer cannot reach q. None if
+    the item has local rules the tight form does not cover."""
+    o = bid.offer(item)
+    inf = math.inf
+    if o is None or o.max == 0:
+        return [0.0] + [inf] * demand
+    pieces = item_segments(bid, item)
+    if pieces is None:
+        if _local_rules(bid, item):
+            return None
+        p = [float(o.price * q) for q in range(o.max + 1)]
+    else:
+        p = [0.0] * (o.max + 1)
+        for lo, hi, a, b in pieces:
+            for q in range(lo, hi + 1):
+                p[q] = float(a + b * q)
+    for q in range(o.max - 1, -1, -1):  # at least q: the cheapest of q..max
+        p[q] = min(p[q], p[q + 1])
+    return (p + [inf] * demand)[:demand + 1]
+
+
+def _item_bound_rows(m: _Model, auction: Auction, bids: list[tuple[Entry, Bid]], xs: dict) -> None:
+    """(c) Per item: what all suppliers charge for it under their local rules is at least the cheapest
+    cover of its demand at those prices, computed exactly by dynamic programming over the suppliers
+    (min-plus convolution of their at-least price arrays). Valid for every award: each supplier's
+    local terms are at least its local price for its quantity (row (a), or base price times quantity
+    where it has no local rule), and together the quantities cover the demand. The LP relaxation of
+    the pieces mixes them across suppliers below that; on the pilot's 30 x 50 instances this row
+    lifts the LP bound by about 8 %."""
+    import numpy as np
+    for item in auction.items:
+        if item.quantity > ITEM_BOUND_MAX_DEMAND:
+            continue
+        terms: dict[int, float] = {}
+        acc = np.full(item.quantity + 1, math.inf)
+        acc[0] = 0.0
+        for entry, bid in bids:
+            if item.id not in xs[entry.bidder]:
+                continue
+            arr = _at_least_prices(bid, item.id, item.quantity)
+            if arr is None:
+                break
+            key = (id(bid), item.id)
+            if key in m.item_cost:
+                for v, c in m.item_cost[key].items():
+                    _add(terms, v, c)
+            else:
+                _add(terms, xs[entry.bidder][item.id], float(bid.offer(item.id).price))
+            g = np.array(arr)
+            n = len(acc)
+            idx = np.arange(n)[:, None] - np.arange(n)[None, :]
+            acc = np.where(idx >= 0, acc[np.clip(idx, 0, n - 1)] + g[None, :], math.inf).min(axis=1)
+        else:
+            if terms and acc[-1] < math.inf:
+                m.row(terms, lo=float(acc[-1]) - 0.5)          # half a cent of slack, as row (a)
 
 
 def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
@@ -330,7 +396,8 @@ def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = 
     a second run of the same model another way: {"presolve": "off", "seed": n}. {"feasibilityTolerance": x} for
     models with continuous variables (exchange with places), where 1e-9 is at the noise of the solver's own
     arithmetic and made it call clearings optimal that were not (agents/README.md, trial 34).
-    With a gap above 0 a solution within the gap is "gap-limit", never "optimal", so check_award refuses it.
+    With a gap above 0 a solution within the gap is "gap-limit", never "optimal", so check_award refuses it;
+    the trace's bounds are then HiGHS's, which may stand above the optimum by up to that gap.
     trace records the best solution and bound as they stood at each of the given times."""
     settings = settings or {}
     h, highspy = _highs()
@@ -383,8 +450,12 @@ def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = 
     if status == highspy.HighsModelStatus.kInfeasible:
         return "infeasible", None, info, solver
     if status == highspy.HighsModelStatus.kOptimal:
-        proven = rel_gap == 0.0 or hi.mip_gap <= 0.0
-        return ("optimal" if proven else "gap-limit"), list(h.getSolution().col_value), info, solver
+        if rel_gap > 0.0:
+            # HiGHS 1.16 prunes by the relative gap and then reports the bound equal to the solution
+            # (gap 0) even when a cheaper award exists (P9): only "within rel_gap" is proven
+            info["bound"] = min(hi.mip_dual_bound, hi.objective_function_value * (1.0 - rel_gap))
+            return "gap-limit", list(h.getSolution().col_value), info, solver
+        return "optimal", list(h.getSolution().col_value), info, solver
     if status == highspy.HighsModelStatus.kTimeLimit and hi.primal_solution_status == 2:
         return "time-limit", list(h.getSolution().col_value), info, solver
     return "failed: " + h.modelStatusToString(status), None, info, solver
@@ -429,8 +500,14 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
           scenario_data: dict | None = None, info: dict | None = None, backend: str = "highs",
           start_quantities: dict | None = None,
           side: tuple[tuple[dict[tuple[str, str], float], float], ...] = (),
-          measured: dict | None = None, tight: bool = True, settings: dict | None = None) -> dict:
+          measured: dict | None = None, tight: bool = True, settings: dict | None = None,
+          item_bounds: bool = False, fixed_quantities: dict | None = None) -> dict:
     """settings: solver settings for measurements (_run_highs); an award never uses them.
+    item_bounds: add row (c) of _item_bound_rows (with tight); off by default: on one of 72 small pilot
+    rounds HiGHS 1.16's presolve then proved a bound 20 cents above a feasible award and called a
+    worse one optimal (correct with presolve off), so awards do not use it; measurements may.
+    fixed_quantities: {bidder: {item: quantity}}, every other quantity 0: only the rule indicators are
+    chosen (the cheapest for these quantities); for allocations found outside the MIP (auction/benders.py).
     time_limit (seconds): stop early and return the best solution found, status \"time-limit\".
     scenario_data: side constraints (auction/scenario.py); the award then records them.
     backend: "highs" (the default, used for every award) or "scip" (for comparisons).
@@ -461,6 +538,8 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     xs, cs, ys = {}, {}, {}
     for entry, bid in bids:
         xs[entry.bidder], cs[entry.bidder], ys[entry.bidder] = _build_bidder(m, bid, tight)
+    if tight and item_bounds:
+        _item_bound_rows(m, auction, bids, xs)
     if scenario is not None:
         _scenario_rows(m, scenario, {e.bidder: b for e, b in bids}, xs, ys)
     for item in auction.items:                                                      # demand (1)
@@ -479,6 +558,10 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     for coefs, bound in side:                                                       # further rows from code
         m.row({xs[b][i]: float(c) for (b, i), c in coefs.items() if b in xs and i in xs[b]}, hi=bound)
 
+    if fixed_quantities is not None:
+        for b, x in xs.items():
+            for item, k in x.items():
+                m.lb[k] = m.ub[k] = float(fixed_quantities.get(b, {}).get(item, 0))
     start = None
     if start_quantities is not None and backend == "highs":
         fixed = _Model()

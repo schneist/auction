@@ -1,0 +1,88 @@
+"""Benders over the supplier choice (auction/benders.py): the same optimum as the MIP on small pilot
+rounds, a lower bound never above it, checked awards, and refusal where it does not apply."""
+import random
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from auction import benders, winner  # noqa: E402
+from auction.canonical import bid_hash  # noqa: E402
+from test_tight import make_auction, random_bid, HAVE_HIGHS  # noqa: E402
+
+
+@unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
+class BendersTest(unittest.TestCase):
+    def test_same_optimum_as_mip(self):
+        from pilot import run_multi
+        solved = 0
+        for seed in range(1, 7):
+            for n_sup, n_items in ((3, 2), (5, 3), (7, 4)):
+                for policy in ("total", "incremental"):
+                    for variant in ("A", "B"):
+                        a, bids, rh, _ = run_multi.instance(seed, n_sup, n_items, policy, variant, 5, 5000.0)
+                        case = (seed, n_sup, n_items, policy, variant)
+                        self.assertIsNone(benders.applicable(a, bids), case)
+                        mip = winner.solve(a, bids, rh)
+                        info = {}
+                        got = benders.solve(a, bids, rh, time_limit=60, info=info)
+                        self.assertEqual(mip["status"], "optimal", case)
+                        self.assertEqual(got["status"], "optimal", case)
+                        self.assertEqual(got["total"], mip["total"], case)
+                        self.assertLessEqual(info["bound"], mip["total"] + 1e-6, case)
+                        self.assertEqual(winner.check_award(a, bids, rh, got, "award"), [], case)
+                        solved += 1
+        self.assertEqual(solved, 72)
+
+    def test_item_bound_rows_keep_the_optimum(self):
+        """Row (c) of winner._item_bound_rows cuts off no award: the optimum without it, priced with
+        it, costs the same."""
+        from pilot import run_multi
+        for seed in range(1, 7):
+            for n_sup, n_items in ((3, 2), (5, 3), (7, 4)):
+                for policy in ("total", "incremental"):
+                    a, bids, rh, _ = run_multi.instance(seed, n_sup, n_items, policy, "B", 5, 5000.0)
+                    best = winner.solve(a, bids, rh)
+                    q = {w["bidder"]: w["quantities"] for w in best["winners"]}
+                    again = winner.solve(a, bids, rh, fixed_quantities=q, item_bounds=True)
+                    self.assertEqual((again["status"], again["total"]), ("optimal", best["total"]),
+                                     (seed, n_sup, n_items, policy))
+
+    def test_gap_setting_never_claims_optimal(self):
+        """With a relative gap HiGHS 1.16 reported gap 0 and a bound equal to an award 887 cents above
+        the optimum (P7, seed 10, 10 x 10, variant B, total): such a run is gap-limit, and its bound is
+        at most the optimum."""
+        from pilot import run_multi
+        a, bids, rh, _ = run_multi.instance(10, 10, 10, "total", "B", 5, 5000.0)
+        exact = winner.solve(a, bids, rh)
+        info = {}
+        loose = winner.solve(a, bids, rh, info=info, settings={"mipGap": 1e-4, "threads": 1})
+        self.assertEqual(exact["status"], "optimal")
+        self.assertEqual(loose["status"], "gap-limit")
+        self.assertLessEqual(info["bound"], exact["total"])
+        self.assertLessEqual(loose["total"], exact["total"] * (1 + 1e-4))
+
+    def test_refuses_other_rounds(self):
+        rng = random.Random(3)
+        refused = 0
+        for _ in range(40):
+            a = make_auction(3, 10)
+            bids = []
+            for s in range(3):
+                got = random_bid(rng, a, f"b{s}", 3, 10)
+                if got is not None:
+                    bids.append((winner.Entry(f"b{s}", bid_hash(got[0]), got[0]), got[1]))
+            why = benders.applicable(a, bids)
+            if why is None:
+                continue
+            refused += 1
+            with self.assertRaises(ValueError):
+                benders.solve(a, bids, "r", time_limit=5)
+        self.assertGreater(refused, 20)
+
+
+if __name__ == "__main__":
+    unittest.main()
