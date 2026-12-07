@@ -94,40 +94,72 @@ def _split(arrays: list[tuple[str, np.ndarray]], demand: int) -> dict[str, int]:
     return out
 
 
-def greedy_start(auction: Auction, bids: list[tuple[str, Bid]]) -> dict[str, dict[str, int]] | None:
-    """{bidder: {item: quantity}} covering every item's demand exactly, or None if the heuristic finds
-    no cover. bids: (bidder id, parsed bid)."""
-    names = [b for b, _ in bids]
+def _charge_and_prices(auction: Auction, bids: list[tuple[str, Bid]]) -> tuple[dict, dict]:
     charge = {b: float(_supplier_charge(bid)) for b, bid in bids}
     price = {(b, it.id): _price_array(bid, it.id, it.quantity) for b, bid in bids for it in auction.items}
+    return charge, price
 
-    def total(open_: set[str]) -> float:
-        cost = sum(charge[b] for b in open_)
+
+def _at(acc: np.ndarray, p: np.ndarray, w: int) -> float:
+    """(acc ⊕ p)[w]: one entry of the min-plus convolution."""
+    return float(np.min(acc[w::-1] + p[:w + 1]))
+
+
+def greedy_start(auction: Auction, bids: list[tuple[str, Bid]]) -> dict[str, dict[str, int]] | None:
+    """{bidder: {item: quantity}} covering every item's demand exactly, or None if the heuristic finds
+    no cover. bids: (bidder id, parsed bid).
+
+    Each pass computes, per item, the convolution of the open suppliers' price arrays before and
+    after every position (prefix and suffix); dropping supplier k then costs one convolution entry
+    of prefix k and suffix k+1, adding one costs one entry of the full convolution with its array.
+    Prices are integers, so every sum is exact and the order of the minima does not change them."""
+    names = [b for b, _ in bids]
+    charge, price = _charge_and_prices(auction, bids)
+
+    def unit(w: int) -> np.ndarray:
+        e = np.full(w + 1, INF)
+        e[0] = 0.0
+        return e
+
+    def scores(open_: set[str]) -> tuple[float, list[tuple[float, str]], list[tuple[float, str]]]:
+        """The cost of open_, and the cost after dropping each open / adding each closed supplier."""
+        members = [b for b in names if b in open_]
+        others = [b for b in names if b not in open_]
+        base = sum(charge[b] for b in members)
+        cost = base
+        drop = [base - charge[b] for b in members]
+        add = [base + charge[b] for b in others]
         for it in auction.items:
-            cost += _item_cost([price[(b, it.id)] for b in names if b in open_], it.quantity)
-            if cost == INF:
-                return INF
-        return cost
+            w = it.quantity
+            arrays = [price[(b, it.id)] for b in members]
+            pre = [unit(w)]
+            for p in arrays:
+                pre.append(_conv(pre[-1], p))
+            suf = [unit(w)]
+            for p in reversed(arrays):
+                suf.append(_conv(suf[-1], p))
+            suf.reverse()
+            cost += float(pre[-1][w])
+            for k in range(len(members)):
+                drop[k] += _at(pre[k], suf[k + 1], w)
+            for k, b in enumerate(others):
+                add[k] += _at(pre[-1], price[(b, it.id)], w)
+        return (cost, [(drop[k], b) for k, b in enumerate(members) if len(members) > 1],
+                [(add[k], b) for k, b in enumerate(others)])
 
     open_ = set(names)
-    best = total(open_)
+    best, drops, adds = scores(open_)
     if best == INF:
         return None
     improved = True
     while improved:
         improved = False
-        for move in ("drop", "add"):
-            candidates = sorted(open_) if move == "drop" else [b for b in names if b not in open_]
-            scored = []
-            for b in candidates:
-                trial = open_ - {b} if move == "drop" else open_ | {b}
-                if trial:
-                    scored.append((total(trial), b))
+        for move, scored in (("drop", drops), ("add", adds)):
             if scored:
                 cost, b = min(scored)
                 if cost < best - 0.5:
-                    best = cost
                     open_ = open_ - {b} if move == "drop" else open_ | {b}
+                    best, drops, adds = scores(open_)
                     improved = True
                     break
     out: dict[str, dict[str, int]] = {}
