@@ -1489,6 +1489,15 @@ rule included); 4 needed the third run, none stayed open. Trials 29, 32 (without
 computed again with the doubled solving give the same files, field by field; trial 33 also with
 the new tolerance.
 
+Trial 32 with places computed again as well (2026-12-07, the 12 settings in parts, two ways and
+tolerance 1e-7): 11 settings give the same fields. One differs, waiting far apart, 1 place, no
+discount: 64 instead of 65 orders waited, 114 instead of 115 at the large model, suppliers' cost
+202636 instead of 202620, with the same surplus (619507), the same lead (+0.5 %) and the same
+balance. `round32/plaetze.json` now holds the recomputed setting. The row of trial 30 for this
+setting (65 waited) is from the earlier solving and was not computed again. Not examined:
+whether this is a second clearing of the same value or the earlier one was off by less than a
+cent before rounding.
+
 Checks (L#27, L#33): collecting once until the end of the window gives the exchange of trial 33
 for every setting and window, and the queue is that of trial 33 (the script stops if not); every
 clearing optimal, passes `check_clearing`, and is at least as good as the queue on its own orders

@@ -1,7 +1,7 @@
 {
  "configs": [
   {
-   "atGross": 115,
+   "atGross": 114,
    "discountPct": 0,
    "done": 243,
    "gainPct": "0.5",
@@ -23,9 +23,9 @@
      "short": 0
     }
    },
-   "suppliers": 202620,
+   "suppliers": 202636,
    "surplus": 619507,
-   "waitedOrders": 65,
+   "waitedOrders": 64,
    "waiting": "weit"
   },
   {
