@@ -240,6 +240,14 @@ The award lists every order (`accepted`, and for an accepted one `stages`, `mill
 `check-clearing` recomputes times, waiting, rates, quantities, payments and sums; that no better
 clearing exists is the solver's claim (status `optimal`, gap 0), as in the procurement auction.
 
+A place can be busy at the start of the round (`busyUntil` in the bid, state 2026-12-07): a stage
+on place k then starts at the earliest when the place is free, S_o,i ≥ Σ_k busy_k · y_o,i,k; the
+exact starts and `check-clearing` (`CapacityExceeded`) respect it. With this an exchange can clear
+one round after the other: `exchange.busy_after` gives, for a clearing and a time later, how long
+every place is still busy, which is the `busyUntil` of the bids of the next round. The suppliers'
+rules count within one round only. In `tests/test_places.py`: one busy place by hand (354 instead
+of 294), 40 random rounds with busy places against trying every way, the refusals.
+
 Places are checked in `tests/test_places.py`: two orders on one place by hand (the order with
 the higher cost of waiting runs first; 294 against 444), and 40 random rounds, some with runs of
 hours, against trying every assignment, every place and every order on it.

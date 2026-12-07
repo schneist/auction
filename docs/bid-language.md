@@ -157,6 +157,17 @@ An item belongs to the places of at most one capacity of a bid (`TwoPlaces`); wi
 `places` is refused (`NoWorkflows`). A capacity without `places` is a number of units and keeps
 its hash.
 
+A capacity with places may also state `busyUntil`, one time for every place in milliseconds from
+the start of the round (0 to 10^10): the place still runs earlier work and is free only from then.
+
+```json
+"capacity": [ { "id": "plaetze", "items": ["reparatur", "bericht"], "max": 12, "places": 2, "busyUntil": [90000, 0] } ]
+```
+
+Refused: `busyUntil` without `places` (`NoPlaces`), another number of times than places
+(`InvalidValue`), a time outside the range (`OutOfRange`), anything but integers (`WrongType`).
+A bid without `busyUntil` keeps its hash.
+
 ## Semantics
 
 For awarded quantities x the bid asks

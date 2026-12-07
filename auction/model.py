@@ -67,11 +67,14 @@ class Requirement:
 @dataclass(frozen=True)
 class Capacity:
     """A limit of the bidder: at most `max` units over these items together. With `places` (exchange only) the
-    units run on that many places, one after the other on each; the clearing decides in which order."""
+    units run on that many places, one after the other on each; the clearing decides in which order. With
+    `busy_until` a place is free only from that many milliseconds after the start of the round (it still runs
+    what an earlier clearing put on it)."""
     id: str
     items: tuple[str, ...]
     max: int
     places: int | None = None
+    busy_until: tuple[int, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -319,6 +322,7 @@ def parse_auction(data: object) -> tuple[Auction | None, list[Issue]]:
 
 MAX_STAGES = 8
 MAX_PLACES = 16     # places of one capacity; the clearing orders the stages on each
+MAX_BUSY = 10**10   # milliseconds a place may be stated busy (about 115 days)
 
 
 def _workflows(obj: dict, item_ids: set[str], issues: list[Issue]) -> tuple[Workflow, ...]:
@@ -460,7 +464,7 @@ def parse_bid(data: object, auction: Auction) -> tuple[Bid | None, list[Issue]]:
         seen_caps: set[str] = set()
         for i, raw in enumerate(_list(obj, "capacity", "$", issues, 1) or []):
             p = f"$.capacity[{i}]"
-            f = _fields(raw, p, ("id", "items", "max"), issues, ("places",))
+            f = _fields(raw, p, ("id", "items", "max"), issues, ("places", "busyUntil"))
             if f is None:
                 continue
             cid = _string(f, "id", p, issues, ID_RE)
@@ -478,8 +482,24 @@ def parse_bid(data: object, auction: Auction) -> tuple[Bid | None, list[Issue]]:
             if places is not None and any(c.places is not None and set(c.items) & set(its) for c in capacity):
                 issues.append(Issue("TwoPlaces", f"{p}.items", "an item runs on the places of one capacity only"))
                 continue
+            busy = None
+            if "busyUntil" in f:
+                raw_busy = f["busyUntil"]
+                if places is None:
+                    issues.append(Issue("NoPlaces", f"{p}.busyUntil", "busyUntil needs places: it says from when each place is free"))
+                    continue
+                if not isinstance(raw_busy, list) or any(not _is_int(t) for t in raw_busy):
+                    issues.append(Issue("WrongType", f"{p}.busyUntil", "expected a list of integers (milliseconds from the start of the round)"))
+                    continue
+                if len(raw_busy) != places:
+                    issues.append(Issue("InvalidValue", f"{p}.busyUntil", f"{len(raw_busy)} times for {places} place(s): state one for every place"))
+                    continue
+                if any(t < 0 or t > MAX_BUSY for t in raw_busy):
+                    issues.append(Issue("OutOfRange", f"{p}.busyUntil", f"every time must be between 0 and {MAX_BUSY}"))
+                    continue
+                busy = tuple(raw_busy)
             seen_caps.add(cid)
-            capacity.append(Capacity(cid, its, mx, places))
+            capacity.append(Capacity(cid, its, mx, places, busy))
 
     if offers is not None and not issues:
         _check_amounts(offers, rules, issues)

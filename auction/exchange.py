@@ -124,7 +124,8 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
     placed = _placed(bids)
     # with places: times in units, so that no row carries milliseconds next to 0/1 (see the comment at the steps)
     horizon = max(1, sum(max((stage_millis(o, bid.offer(stage)) for bid in by.values() if bid.offer(stage) is not None), default=0)
-                         for _, o in _all(orders) for stage in auction.workflow(o.workflow).stages))
+                         for _, o in _all(orders) for stage in auction.workflow(o.workflow).stages)
+                  + max((t for _, c in placed for t in c.busy_until or ()), default=0))
     unit = max(1, horizon // 1000)
     link: dict[tuple[str, str], dict[int, float]] = {(b, i): {k: -1.0} for b, x in xs.items() for i, k in x.items()}
     accept, assign, start = {}, {}, {}
@@ -189,6 +190,8 @@ def clear(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[Or
                 y = on_place[(b, c.id, k, key, stage)] = m.var(0, 1)
                 row[y] = 1.0
             m.row(row, lo=0, hi=0)                                   # a stage at this supplier is on exactly one place
+            if c.busy_until and any(c.busy_until):                   # and starts when its place is free of earlier work
+                m.row({start[(key, stage)]: 1.0} | {on_place[(b, c.id, k, key, stage)]: -t / unit for k, t in enumerate(c.busy_until) if t}, lo=0)
         for i, (key1, stage1, _, t1) in enumerate(jobs):
             for key2, stage2, _, t2 in jobs[i + 1:]:
                 first = m.var(0, 1)                                  # 1: the first of the two runs before the second
@@ -267,7 +270,8 @@ def end_of(o: Order, auction: Auction, by: dict[str, Bid], row: dict) -> int:
 def left_shift(auction: Auction, by: dict[str, Bid], expected: dict, rows: list[dict]) -> None:
     """Replaces the `starts` of the accepted rows by the earliest exact ones, in milliseconds from the start of the
     round, keeping the order on every place (by the starts given, then by buyer, order and stage): a stage starts
-    when the stage before it in its order has ended and the place is free. ValueError if that order goes in a circle."""
+    when the stage before it in its order has ended and the place is free (also of what the bid states it is
+    busy with). ValueError if that order goes in a circle."""
     jobs = {}
     queues: dict[tuple, list] = {}
     for row in rows:
@@ -278,9 +282,10 @@ def left_shift(auction: Auction, by: dict[str, Bid], expected: dict, rows: list[
         before = None
         for stage in auction.workflow(o.workflow).stages:
             b = row["stages"][stage]
-            jobs[(key, stage)] = [stage_millis(o, by[b].offer(stage)), before, None]
+            jobs[(key, stage)] = [stage_millis(o, by[b].offer(stage)), before, None, 0]
             c = place_of(by, b, stage)
             if c is not None:
+                jobs[(key, stage)][3] = c.busy_until[row["places"][stage]] if c.busy_until else 0
                 queues.setdefault((b, c.id, row["places"][stage]), []).append((row["starts"][stage], key, stage))
             before = (key, stage)
     for queue in queues.values():
@@ -290,8 +295,8 @@ def left_shift(auction: Auction, by: dict[str, Bid], expected: dict, rows: list[
     starts = {j: 0 for j in jobs}
     for _ in range(len(jobs) + 1):
         changed = False
-        for j, (_, before, ahead) in jobs.items():
-            s = max([starts[x] + jobs[x][0] for x in (before, ahead) if x is not None], default=0)
+        for j, (_, before, ahead, free) in jobs.items():
+            s = max([starts[x] + jobs[x][0] for x in (before, ahead) if x is not None] + [free])
             if s != starts[j]:
                 starts[j], changed = s, True
         if not changed:
@@ -301,6 +306,24 @@ def left_shift(auction: Auction, by: dict[str, Bid], expected: dict, rows: list[
     for row in rows:
         if row["accepted"]:
             row["starts"] = {stage: starts[((row["buyer"], row["order"]), stage)] for stage in row["stages"]}
+
+
+def busy_after(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list[tuple[OrderEntry, BuyerOrder]], award: dict,
+               later: int) -> dict[str, dict[str, list[int]]]:
+    """bidder -> capacity -> for every place the milliseconds it is still busy `later` milliseconds after the start
+    of this round, with what the bids stated and what this clearing put on it: the `busyUntil` of a next round."""
+    by = {e.bidder: b for e, b in bids}
+    expected = {(e.buyer, o.id): o for e, bo in orders for o in bo.orders}
+    out = {b: {c.id: list(c.busy_until or [0] * c.places) for c in bid.capacity if c.places is not None} for b, bid in by.items()}
+    for row in award["orders"]:
+        if not row["accepted"]:
+            continue
+        o = expected[(row["buyer"], row["order"])]
+        for stage, k in row.get("places", {}).items():
+            b = row["stages"][stage]
+            c = place_of(by, b, stage)
+            out[b][c.id][k] = max(out[b][c.id][k], row["starts"][stage] + stage_millis(o, by[b].offer(stage)))
+    return {b: {cid: [max(0, t - later) for t in ts] for cid, ts in caps.items()} for b, caps in out.items() if caps}
 
 
 def order_millis(order: Order, stages: dict[str, str], by: dict[str, Bid]) -> int:
@@ -399,6 +422,9 @@ def check_clearing(auction: Auction, bids: list[tuple[Entry, Bid]], orders: list
         issues.append(Issue("InvalidAward", path, f"order {key} of the round is missing"))
     for place, runs in sorted(busy.items()):
         runs.sort()
+        free = next(c for c in by[place[0]].capacity if c.id == place[1]).busy_until
+        if free and runs[0][0] < free[place[2]]:
+            issues.append(Issue("CapacityExceeded", path, f"place {place}: {runs[0][2]} {runs[0][3]} starts at {runs[0][0]}, the place is busy until {free[place[2]]}"))
         for (_, end1, key1, s1), (start2, _, key2, s2) in zip(runs, runs[1:]):
             if start2 < end1:
                 issues.append(Issue("CapacityExceeded", path, f"place {place}: {key2} {s2} starts at {start2}, before {key1} {s1} has ended at {end1}"))

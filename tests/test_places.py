@@ -22,9 +22,9 @@ def with_places(bid_data, places, bidder=0):
     return data
 
 
-def earliest(jobs, queues):
+def earliest(jobs, queues, floors=None):
     """jobs: name -> (duration, name of the stage before it in its order or None); queues: lists of names in the
-    order they run on one place. Returns the earliest starts, or None if the order goes in a circle. Written anew
+    order they run on one place; floors: name -> the time its place is free. Returns the earliest starts, or None if the order goes in a circle. Written anew
     here, next to exchange.left_shift."""
     ahead = {b: a for q in queues for a, b in zip(q, q[1:])}
     starts = {}
@@ -34,7 +34,7 @@ def earliest(jobs, queues):
             raise RecursionError
         if j not in starts:
             waits = [x for x in (jobs[j][1], ahead.get(j)) if x is not None]
-            starts[j] = max([start(x, seen + (j,)) + jobs[x][0] for x in waits], default=0)
+            starts[j] = max([start(x, seen + (j,)) + jobs[x][0] for x in waits] + [(floors or {}).get(j, 0)])
         return starts[j]
     try:
         for j in jobs:
@@ -70,7 +70,7 @@ def brute_force(auction, bids, orders):
                 before = (o.id, s)
                 for c in by[b].capacity:
                     if c.places is not None and s in c.items:
-                        at_place.setdefault((b, c.id, c.places), []).append((o.id, s))
+                        at_place.setdefault((b, c.id, c.places, c.busy_until), []).append((o.id, s))
             if o.min_success is not None and rate < Fraction(o.min_success, PPM):
                 ok = False
         for b, x in q.items():
@@ -81,11 +81,12 @@ def brute_force(auction, bids, orders):
         paid = sum(best_price(by[b], x)[0] for b, x in q.items())
         groups = sorted(at_place.items())
         ways = []
-        for (_, _, places), names in groups:
+        for (_, _, places, _), names in groups:
             ways.append([(perm, label) for perm in itertools.permutations(names) for label in itertools.product(range(places), repeat=len(names))])
         for pick in itertools.product(*ways):
             queues = [[n for n, k in zip(perm, label) if k == place] for perm, label in pick for place in set(label)]
-            starts = earliest(jobs, queues)
+            floors = {n: busy[k] for ((_, _, _, busy), _), (perm, label) in zip(groups, pick) if busy for n, k in zip(perm, label)}
+            starts = earliest(jobs, queues, floors)
             if starts is None:
                 continue
             surplus = -paid
@@ -208,6 +209,82 @@ class PlacesTest(unittest.TestCase):
         for offer in bid["items"].values():
             del offer["attributes"]
         self.assertEqual([i.code for i in parse_bid(bid, auction2)[1]], ["NoWorkflows"])
+
+    def test_a_busy_place_by_hand(self):
+        # as test_two_orders_on_one_place_by_hand, but the place is busy for 10 s: y repair 10-40, report 40-52,
+        # x repair 52-82, report 82-94: waiting 5*52 + 94 = 354
+        bid = with_places(BIDS, 1)[:1]
+        bid[0]["capacity"][0]["busyUntil"] = [10000]
+        orders = [{"id": "x", "workflow": "reparatur-bericht", "value": 5000, "waiting": {"per": 1000, "amount": 1}},
+                  {"id": "y", "workflow": "reparatur-bericht", "value": 5000, "waiting": {"per": 1000, "amount": 5}}]
+        auction, bids, parsed, award = clear(bid, one_buyer(orders))
+        self.assertEqual(award["status"], "optimal")
+        self.assertEqual(exchange.check_clearing(auction, bids, parsed, "r", "o", award, "award"), [])
+        rows = {r["order"]: r for r in award["orders"]}
+        self.assertEqual(rows["y"]["starts"], {"reparatur": 10000, "bericht": 40000})
+        self.assertEqual(rows["x"]["starts"], {"reparatur": 52000, "bericht": 82000})
+        self.assertEqual(award["waiting"], 354)
+        # what the place is busy with 60 s later: until 94 s, so 34 s more; 100 s later it is free
+        self.assertEqual(exchange.busy_after(auction, bids, parsed, award, 60000), {"gross": {"plaetze": [34000]}})
+        self.assertEqual(exchange.busy_after(auction, bids, parsed, award, 100000), {"gross": {"plaetze": [0]}})
+        # the check refuses a start while the place is busy
+        a = copy.deepcopy(award)
+        r = {r["order"]: r for r in a["orders"]}
+        r["y"].update(starts={"reparatur": 0, "bericht": 30000}, millis=42000, waiting=210)
+        exchange._totals(a)
+        self.assertIn("CapacityExceeded", [i.code for i in exchange.check_clearing(auction, bids, parsed, "r", "o", a, "award")])
+        # two places, one busy for 100 s, one free: both orders run on the free one or wait, by hand 294 as with one place
+        bid = with_places(BIDS, 2)[:1]
+        bid[0]["capacity"][0]["busyUntil"] = [100000, 0]
+        auction, bids, parsed, award = clear(bid, one_buyer(orders))
+        self.assertEqual(exchange.check_clearing(auction, bids, parsed, "r", "o", award, "award"), [])
+        self.assertEqual(award["waiting"], 294)
+        self.assertEqual({k for r in award["orders"] for k in r["places"].values()}, {1})
+
+    def test_busy_places_against_trying_every_way(self):
+        rng = random.Random(7)
+        late = 0
+        for case in range(40):
+            places = rng.randint(1, 2)
+            bid_data = with_places(BIDS, places)
+            for d in bid_data:
+                for offer in d["items"].values():
+                    offer["price"] = rng.randint(5, 500)
+                    offer["attributes"] = {"millis": rng.randint(5, 120) * 1000, "success-ppm": rng.randint(600, 1000) * 1000}
+            bid_data[1]["rules"][0]["then"]["perUnit"] = rng.randint(1, 4)
+            bid_data[0]["capacity"][0]["busyUntil"] = [rng.choice([0, rng.randint(1, 150) * 1000]) for _ in range(places)]
+            orders = []
+            for k, workflow in enumerate(rng.choice([("reparatur-bericht", "reparatur-bericht"), ("reparatur-bericht", "nur-bericht", "nur-bericht"),
+                                                     ("nur-bericht", "nur-bericht", "nur-bericht"), ("reparatur-bericht", "nur-bericht")])):
+                o = {"id": f"o{k}", "workflow": workflow, "value": rng.randint(200, 3000)}
+                kind = rng.randint(0, 2)
+                if kind <= 1:
+                    o["waiting"] = {"per": rng.choice([1000, 7000, 60000]), "amount": rng.randint(1, 30)}
+                else:
+                    o["deadline"] = {"max": rng.randint(20, 250) * 1000, "lateCost": rng.randint(1, 400)}
+                orders.append(o)
+            with self.subTest(case=case):
+                auction, bids, parsed, award = clear(bid_data, one_buyer(orders))
+                self.assertEqual(award["status"], "optimal")
+                self.assertEqual(exchange.check_clearing(auction, bids, parsed, "r", "o", award, "award"), [])
+                self.assertEqual(award["surplus"], brute_force(auction, bids, parsed))
+                busy = bid_data[0]["capacity"][0]["busyUntil"]
+                late += any(r["accepted"] and any(r["starts"][s] >= busy[k] > 0 for s, k in r["places"].items()) for r in award["orders"])
+        self.assertGreater(late, 5)                     # in some rounds a stage runs on a place after its earlier work
+
+    def test_busy_until_is_checked_in_the_bid(self):
+        auction, _ = parse_auction(AUCTION)
+
+        def codes(change):
+            bid = with_places(BIDS, 2)[0]
+            change(bid["capacity"][0])
+            return [i.code for i in parse_bid(bid, auction)[1]]
+        self.assertEqual(codes(lambda c: c.update(busyUntil=[0, 5000])), [])
+        self.assertEqual(codes(lambda c: c.update(busyUntil=[5000])), ["InvalidValue"])
+        self.assertEqual(codes(lambda c: c.update(busyUntil=[0, -1])), ["OutOfRange"])
+        self.assertEqual(codes(lambda c: c.update(busyUntil=[0, 1.5])), ["WrongType"])
+        self.assertEqual(codes(lambda c: (c.pop("places"), c.update(busyUntil=[0, 0]))), ["NoPlaces"])
+
 
 if __name__ == "__main__":
     unittest.main()
