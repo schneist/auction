@@ -98,11 +98,11 @@ def ways(o, auction, by, arrival, free):
     return stages, out
 
 
-def queue(auction, bid_list, orders, places, arrivals):
+def queue(auction, bid_list, orders, places, arrivals, free=None):
     """arrivals: [(millis, buyer, Order)] in the order served. Returns (surplus, orders done, stages at the large
     model, payments to the suppliers)."""
     by = {e.bidder: b for e, b in bid_list}
-    free = [0] * places
+    free = [0] * places if free is None else list(free)    # free: when each place is free, if not from the start
     q = {m: {} for m in sorted(by)}
     worth = done = 0
     for arrival, _, o in arrivals:

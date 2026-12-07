@@ -1423,3 +1423,76 @@ with all there at once (10 rounds); in all 800 rounds the clearing is optimal, p
 `check_clearing` and is at least as good as that queue, a schedule it could have chosen. Counter-
 check (`tools/gegenprobe.sh`): a queue that ignores busy places trips this bound (860 against
 1066). The waiting before the clearing is whole minutes, so it is the buyer's cost exactly.
+
+## Trial 34: the exchange clears in sequence (2026-12-07)
+
+Trial 33 showed that one clearing at the end of a window does not earn the waiting. Here the
+exchange clears every T minutes (at 0, T, 2T, ...): an order is in the clearing at the next of
+these times, an order a clearing does not accept leaves, and what a clearing puts on a place of
+the large model makes that place busy for the next. That is new in the core: a capacity with
+places may state `busyUntil`, and `exchange.busy_after` gives it for the next round
+(`docs/bid-language.md`, `docs/winner-determination.md`). A supplier's discount counts within one
+clearing. Same orders, arrivals and queue as trial 33 (same seed). The queue is given twice: the
+suppliers paid as their bids ask for the quantities of the whole window (as in trial 33; with the
+measured line this gives the queue a discount over orders that arrive up to an hour apart, with
+no waiting for it), and paid list prices. `anwendung_folge.py`, `round34/spec.json`,
+`round34/folge.json`. A calculation, no runs.
+
+Surplus of the exchange over the queue at list prices; windows of 5, 15 and 60 minutes, in each
+the periods of 1, 5 and 15 minutes that fit (6 orders a window, 100 rounds a setting):
+
+| waiting | places | discount | 5 min: T 1 / 5 | 15 min: T 1 / 5 / 15 | 60 min: T 1 / 5 / 15 |
+|---|---|---|---|---|---|
+| weit | 1 | none | +0.2 / −2.0 % | +0.1 / −2.1 / −7.7 % | 0.0 / −2.3 / −7.7 % |
+| weit | 1 | measured | +2.2 / +3.4 % | +0.5 / +0.5 / −2.3 % | +0.1 / −1.5 / −5.5 % |
+| weit | 3 | none | +0.1 / −2.0 % | +0.1 / −2.4 / −7.9 % | 0.0 / −2.2 / −7.8 % |
+| weit | 3 | measured | +2.2 / +2.8 % | +0.6 / +0.4 / −1.9 % | +0.2 / −1.4 / −5.7 % |
+| eng | 1 | none | +0.6 / −0.9 % | +0.3 / −2.3 / −8.1 % | 0.0 / −3.3 / −11.0 % |
+| eng | 1 | measured | +2.5 / +6.4 % | +1.3 / +0.6 / +0.9 % | +0.3 / −2.0 / −7.1 % |
+| eng | 3 | none | +0.4 / −1.7 % | +0.1 / −2.2 / −8.0 % | +0.3 / −2.2 / −8.5 % |
+| eng | 3 | measured | +5.4 / +13.6 % | +2.0 / +4.6 / +10.7 % | +0.2 / −0.4 / −2.5 % |
+
+- Clearing every minute takes away the loss of collecting: the exchange is then never behind the
+  queue at list prices (0.0 to +5.4 %). Without a discount it is also hardly ahead (0.0 to +0.6 %):
+  where orders come one by one there is nothing to put in order, a clearing of one order chooses
+  as the queue does.
+- What the exchange adds needs orders together. With the measured discount and orders close
+  together (6 in 5 minutes) a clearing every 5 minutes is +2.8 to +13.6 % ahead; with the same
+  orders spread over an hour the same period is behind (−0.4 to −2.0 %). Without a discount every
+  period above a minute loses (−0.9 to −11.0 %). The period is a choice between waiting and
+  bundling, and how it comes out depends on how close the orders arrive, which is assumed here.
+- Against the queue that gets the discount over the whole window the exchange with the measured
+  line is behind for a period of one minute (−2.4 to −7.4 %) and ahead only where collecting once
+  was (5.2 % at 5 minutes in 5, 2.2 % at 15 in 15, both eng with 3 places). That queue is an upper
+  mark, not a way to run: it bundles in one session what arrives at different times and lets
+  nobody wait.
+- The pivot rule per clearing: never short without a discount; with the measured line and a
+  period of 5 minutes in a window of 5, short in 28 to 67 of 167 to 176 clearings (−2.9 to −12.1 %
+  of supplier payments); with a period of 1 minute in an hour in 1 to 6 of about 570 clearings,
+  because few clearings then have two orders of a class.
+- Limits: 6 orders a window; an order not accepted leaves and does not come back; the discount of
+  a session counts within one clearing, not for a session that is still running; one window from
+  an empty system; other limits as trial 33.
+
+The solver, found on the way. The first run stopped with a clearing of status `inexact`: with its
+presolve the solver had called 14099 optimal where 14100 is reached (one step of waiting too
+many; 14100 also by trying every way). A second way, the same model without presolve, was built
+in; the next run stopped again, the other way round: 21732 with presolve, 21722 called optimal
+without it, for two seeds. Probe for the cause: both models, feasibility tolerance 1e-9, 1e-7
+and 1e-6, presolve on and off, seeds 0, 1 and 2. At 1e-9 the first is wrong in 1 of 6 and the
+second in 3 of 6; at 1e-7 and 1e-6 all 24 are right. So the tolerance of 1e-9, taken over from the
+procurement auction where everything is an integer, is too tight for clearings with times. Now
+(`auction/exchange.py`, `_run_twice`): with places the tolerance is 1e-7, every clearing is solved
+with and without presolve, a third run decides if they differ, and without two runs at the best
+value the status is `inexact`. In this trial 45 164 clearings were solved (those of the payment
+rule included); 4 needed the third run, none stayed open. Trials 29, 32 (without places) and 33
+computed again with the doubled solving give the same files, field by field; trial 33 also with
+the new tolerance.
+
+Checks (L#27, L#33): collecting once until the end of the window gives the exchange of trial 33
+for every setting and window, and the queue is that of trial 33 (the script stops if not); every
+clearing optimal, passes `check_clearing`, and is at least as good as the queue on its own orders
+with the same busy places; the queue chooses the same at list prices and with a discount; with a
+period of one minute and no two orders in a minute every clearing has one order. In the core:
+one busy place by hand (354 instead of 294), 40 random rounds with busy places against trying
+every way, counter-checks red for the solver's row, the check and the exact starts.
