@@ -20,7 +20,9 @@ for c in "$@"; do
     (cd "$tmp" && claude -p "$(cat "$fragen/prompts/$c.txt")" --model "$model" --output-format json --setting-sources "" --tools "" \
         < /dev/null > "$run/result.json" 2> "$run/stderr.txt")
     rm -rf "$tmp"
-    [ -s "$run/result.json" ] || { echo "$b $c run $i: no result" >&2; rc=1; }
+    # a call that ended in an error (a limit, a refusal) is no result: set aside, so that a second start asks again
+    python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); sys.exit(0 if r.get("is_error") is False and r.get("result") else 1)' "$run/result.json" 2> /dev/null \
+      || { [ -e "$run/result.json" ] && mv "$run/result.json" "$run/fehler.json"; echo "$b $c run $i: no result" >&2; rc=1; }
   done
 done
 exit $rc

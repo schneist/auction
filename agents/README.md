@@ -1521,7 +1521,7 @@ place of n (n + 1) fails in 68 places, the threshold F in place of 2 F in 603. `
 calculation, no runs. The statement covers one class at one supplier in an even stream; it is not a check of
 trial 34, where orders that have nothing to bundle wait as well.
 
-## Trial 35: models state the orders of a buyer themselves, probe only (2026-12-07)
+## Trial 35: models state the orders of a buyer themselves (2026-12-07)
 
 Trials 16, 25 and 28 let a programme look for the best statement. Here a model decides (`melden.py`,
 `melden.sh`, `round35/`): it acts for one buyer of a drawn round, is given the buyer's own orders, the
@@ -1531,7 +1531,7 @@ trial 28 (15 without a discount, 15 with the large one, without `untilAccepted`)
 with three rules, 222 cases. A statement is measured as in trial 28: with the buyer's own worth at the
 clearing it brings about, the others stating their own.
 
-So far a probe, not a measurement: one case (`grosser-rabatt-1-k0`, two orders, the second not worth
+First a probe: one case (`grosser-rabatt-1-k0`, two orders, the second not worth
 doing at any supplier) under the three rules, one call each of haiku, sonnet and opus
 (`round35/probe.json`).
 
@@ -1555,3 +1555,40 @@ doing at any supplier) under the three rules, one call each of haiku, sonnet and
   nothing under every rule and no statement of the grid of trial 28 gains under pivot.
 - Limits: only buyers state for themselves; one buyer deviates at a time; what happens when all
   buyers of a round are models is not calculated yet.
+
+**The series** (`round35/serie.json`): all 222 cases, three runs each, haiku, sonnet and opus, 1998 calls,
+none failed, 25.09 USD (haiku 0.92, sonnet 7.72, opus 16.45; 41.52 had been named). Three answers of opus
+were not JSON and are left out. Every model has 222 statements under each rule.
+
+| rule | model | states the own orders | mean stated worth, of the true | statements that gain / lose | all buyers of a round at once: surplus, of the surplus at own orders | left to the exchange, of that surplus | left to the buyers |
+|---|---|---|---|---|---|---|---|
+| pivot | haiku | 220 of 222 | 99.6 % | 0 / 0 | 100.0 % | 2.0 % | 98.0 % |
+| | sonnet | 222 of 222 | 100.0 % | 0 / 0 | 100.0 % | 2.0 % | 98.0 % |
+| | opus | 222 of 222 | 100.0 % | 0 / 0 | 100.0 % | 2.0 % | 98.0 % |
+| pay-as-bid | haiku | 43 of 222 | 47.1 % | 127 / 0 | 82.4 % | 10.3 % | 72.2 % |
+| | sonnet | 5 of 222 | 31.9 % | 158 / 0 | 95.2 % | 10.1 % | 85.1 % |
+| | opus | 6 of 221 | 35.6 % | 169 / 0 | 99.8 % (89 of 90 rounds) | 13.4 % | 86.3 % |
+| pivot-covered | haiku | 208 of 222 | 96.5 % | 0 / 2 | 99.2 % | 2.2 % | 97.0 % |
+| | sonnet | 181 of 222 | 89.3 % | 0 / 0 | 100.0 % | 2.2 % | 97.8 % |
+| | opus | 68 of 220 | 63.9 % | 12 / 1 | 99.9 % (88 of 90 rounds) | 2.0 % | 98.0 % |
+
+- Under pivot the models state the own orders, 664 of 666 statements, without being told that this is
+  best. Under pay-as-bid they do not: 54 of 665, and the mean stated worth is a third to a half of the
+  true one.
+- Pay-as-bid does not bring the exchange what the rule promises. At own orders it would keep the whole
+  surplus; with the models' statements it keeps 10.1 to 13.4 % of it, and the buyers keep 72.2 to
+  86.3 %. Pivot leaves it 2.0 %.
+- What pay-as-bid costs in work done depends on the model: with haiku 17.6 % of the surplus is lost
+  when all buyers of a round state at once, with sonnet 4.8 %, with opus 0.2 %. Under pivot nothing is
+  lost.
+- Covering the shortfall moves the stronger model away from its own orders (opus 68 of 220) for a gain
+  that is hardly there: 12 statements gain, 55 in all, and the surplus stays at 99.9 %.
+- Under pivot the exchange is short in 6 of 90 rounds with the large discount (2 rounds, three runs
+  each), as at own orders; under the other two rules in none.
+- Checked (L#27): in the 408 rounds in which every buyer stated its own orders, surplus, balance and
+  the buyers' gains are those of the clearing at own orders, without exception; the single statements
+  are measured by the function checked on made answers above.
+- Limits: rounds are small and drawn; the suppliers' bids are fixed; one question, one answer, nobody
+  learns from a round; all buyers of a round are the same model; why a model states what it states is
+  not examined (the sentence it gives is kept in the raw results, not in the repository). Three runs
+  of a case are not independent draws of rounds: the 222 statements come from 74 buyers.

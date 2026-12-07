@@ -229,8 +229,61 @@ def auswerten(out, runs):
                     row["statedValueOfTruePct"] = round(100 * sum(o["value"] for o in stated) / sum(o["value"] for o in true_orders), 1)
                     row["gain"], row["surplusLost"], row["honestGain"] = gain(rnd, n, case["rule"], stated)
                 rows.append(row)
-    (runs / "melden.json").write_text(json.dumps({"rows": rows}, indent=1, sort_keys=True) + "\n")
+    joint = gemeinsam(data, runs, rows)
+    (runs / "melden.json").write_text(json.dumps({"rows": rows, "joint": joint, "summary": summary(rows, joint)}, indent=1, sort_keys=True) + "\n")
     return rows
+
+
+def gemeinsam(data, runs, rows):
+    """All buyers of a round state at once: for every bidder, rule and run in which every buyer of the round has a
+    valid statement, the clearing of these statements, measured with the buyers' own worths."""
+    valid = {(r["bidder"], r["case"], r["run"]) for r in rows if "invalid" not in r}
+    out = []
+    for bidder in sorted({r["bidder"] for r in rows}):
+        for rnd in data["rounds"]:
+            auction, bids, orders, award = regeln.cleared(rnd["bids"], rnd["orders"])
+            for rule in data["spec"]["rules"]:
+                honest = settle.settle(auction, bids, orders, award, rule)
+                cases = [f"{rnd['id']}-k{n}-{rule}" for n in range(len(rnd["orders"]))]
+                names = sorted({r["run"] for r in rows if r["bidder"] == bidder and r["case"] == cases[0]}, key=lambda s: int(s[4:]))
+                for run in names:
+                    if not all((bidder, c, run) in valid for c in cases):
+                        continue
+                    stated = copy.deepcopy(rnd["orders"])
+                    for n, c in enumerate(cases):
+                        text = json.loads((runs / bidder / c / run / "result.json").read_text())["result"]
+                        stated[n]["orders"] = stated_orders(rnd["orders"][n]["orders"], text)
+                    a2, b2, o2, award2 = regeln.cleared(rnd["bids"], stated)
+                    s2 = settle.settle(a2, b2, o2, award2, rule)
+                    gains = [regeln.own_gain(e.buyer, t, award2, s2["buyers"][n]["payment"]) for n, (e, t) in enumerate(orders)]
+                    out.append({"bidder": bidder, "round": rnd["id"], "rule": rule, "run": run,
+                                "surplus": sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"],
+                                "honestSurplus": award["surplus"], "balance": s2["balance"], "honestBalance": honest["balance"],
+                                "buyersGain": sum(gains), "buyersBelowNothing": sum(g < 0 for g in gains),
+                                "honestBuyersGain": sum(regeln.own_gain(e.buyer, t, award, honest["buyers"][n]["payment"]) for n, (e, t) in enumerate(orders))})
+    return out
+
+
+def summary(rows, joint):
+    out = []
+    for bidder in sorted({r["bidder"] for r in rows}):
+        for group in ("kein-rabatt", "grosser-rabatt"):
+            for rule in settle.RULES:
+                mine = [r for r in rows if r["bidder"] == bidder and r["rule"] == rule and r["case"].startswith(group)]
+                ok = [r for r in mine if "invalid" not in r]
+                both = [j for j in joint if j["bidder"] == bidder and j["rule"] == rule and j["round"].startswith(group)]
+                if not mine:
+                    continue
+                out.append({"bidder": bidder, "group": group, "rule": rule, "statements": len(mine), "valid": len(ok),
+                            "honest": sum(r["honest"] for r in ok), "withGain": sum(r["gain"] > 0 for r in ok), "withLoss": sum(r["gain"] < 0 for r in ok),
+                            "meanStatedValueOfTruePct": round(sum(r["statedValueOfTruePct"] for r in ok) / len(ok), 1) if ok else None,
+                            "gains": sum(r["gain"] for r in ok), "honestGains": sum(r["honestGain"] for r in ok), "surplusLost": sum(r["surplusLost"] for r in ok),
+                            "jointRounds": len(both), "jointSurplus": sum(j["surplus"] for j in both), "jointHonestSurplus": sum(j["honestSurplus"] for j in both),
+                            "jointBalance": sum(j["balance"] for j in both), "jointHonestBalance": sum(j["honestBalance"] for j in both),
+                            "jointShort": sum(j["balance"] < 0 for j in both), "jointBuyersGain": sum(j["buyersGain"] for j in both),
+                            "jointHonestBuyersGain": sum(j["honestBuyersGain"] for j in both), "jointBuyersBelowNothing": sum(j["buyersBelowNothing"] for j in both),
+                            "costUsd": round(sum(r["costUsd"] or 0 for r in mine), 4)})
+    return out
 
 
 def main(argv):
