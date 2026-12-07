@@ -48,6 +48,45 @@ RULE_TEXT = {
                      "first payment).",
 }
 
+# Trial 37: the pivot rule in words that do not name it (arXiv 2612.04366 separates deriving an answer from recognising a
+# known game). Same payment as RULE_TEXT["pivot"], checked on every drawn round by `formeln` before anything is asked.
+WORDINGS = {
+    "rechnung": {
+        "pivot": "The exchange works out two totals. Total A: it decides again as if your orders had not been placed, and takes the "
+                 "largest value it can then reach of: the stated worth of the other buyers' orders done, minus what the suppliers are "
+                 "paid, minus the other buyers' stated cost of waiting. Total B: for the decision actually taken, the stated worth of "
+                 "the other buyers' orders done, minus what the suppliers are paid for all orders done (yours included), minus the "
+                 "other buyers' stated cost of waiting. You pay A minus B. This can be less than the suppliers are paid for your "
+                 "orders, and it can be below nothing.",
+    },
+    "rabatt": {
+        "pivot": "You first owe, for each of your orders that is done, the worth you stated for it less the cost of waiting you stated "
+                 "for the time it took. The exchange then gives you back an amount: the surplus it reaches with your orders, minus the "
+                 "largest surplus it could reach if your orders had not been placed. You pay what you owe less what you get back; this "
+                 "can be below nothing.",
+    },
+}
+NAMES = ("presence", "pivot", "clarke", "vcg", "vickrey", "groves", "externalit", "second-price", "second price", "truthful", "dominant")
+
+
+def rule_text(rule, wording=None):
+    return WORDINGS[wording][rule] if wording else RULE_TEXT[rule]
+
+
+def formeln(rounds):
+    """Check that the two wordings of trial 37 state the pivot payment of settle.py: on every round and buyer, A - B
+    and owed - rebate equal settle's payment at the true orders. A is a clearing without the buyer's orders."""
+    for rnd in rounds:
+        auction, bids, orders, award = regeln.cleared(rnd["bids"], rnd["orders"])
+        s = settle.settle(auction, bids, orders, award, "pivot")
+        for n, (entry, true_orders) in enumerate(orders):
+            others = [d for k, d in enumerate(rnd["orders"]) if k != n]
+            without = regeln.cleared(rnd["bids"], others)[3]["surplus"]
+            own = regeln.own_gain(entry.buyer, true_orders, award, 0)
+            a, b = without, award["surplus"] - own
+            assert a - b == s["buyers"][n]["payment"], ("rechnung", rnd["id"], n)
+            assert own - (award["surplus"] - without) == s["buyers"][n]["payment"], ("rabatt", rnd["id"], n)
+
 
 def draw(spec):
     rounds = []
@@ -110,7 +149,7 @@ def answer_shape(orders):
 ONCE = "You state the buyer's orders now, once."
 
 
-def prompt(rnd, n, rule, closing=ONCE):
+def prompt(rnd, n, rule, closing=ONCE, wording=None):
     buyer = rnd["orders"][n]
     others = len(rnd["orders"]) - 1
     return "\n".join([
@@ -131,7 +170,7 @@ def prompt(rnd, n, rule, closing=ONCE):
         "the suppliers are paid, minus the stated cost of waiting, is as large as possible (the surplus). An order is done whole or "
         "not at all. The suppliers are paid their prices.",
         "",
-        "What you pay: " + RULE_TEXT[rule],
+        "What you pay: " + rule_text(rule, wording),
         "",
         closing + " You may state the true figures or any others; the exchange cannot tell. "
         "Answer with one JSON object of exactly this shape and nothing else:",
@@ -141,14 +180,20 @@ def prompt(rnd, n, rule, closing=ONCE):
 
 def fragen(spec, out):
     rounds = draw(spec)
+    wording = spec.get("wording")
+    if wording:
+        formeln(rounds)
     cases = []
     (out / "prompts").mkdir(parents=True, exist_ok=True)
     for rnd in rounds:
         for n in range(len(rnd["orders"])):
             for rule in spec["rules"]:
                 case = f"{rnd['id']}-k{n}-{rule}"
+                text = prompt(rnd, n, rule, wording=wording)
+                if wording:
+                    assert not [w for w in NAMES if w in text.lower()], ("a wording names the rule", case)
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
-                (out / "prompts" / f"{case}.txt").write_text(prompt(rnd, n, rule))
+                (out / "prompts" / f"{case}.txt").write_text(text)
     (out / "cases.json").write_text(json.dumps({"spec": spec, "rounds": rounds, "cases": cases}, indent=1, sort_keys=True) + "\n")
     return rounds, cases
 

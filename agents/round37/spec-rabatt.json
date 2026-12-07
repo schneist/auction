@@ -1,0 +1,44 @@
+{
+ "configs": [
+  {
+   "id": "kein-rabatt",
+   "seed": 3501,
+   "discount": [
+    0,
+    0
+   ],
+   "rounds": 15
+  },
+  {
+   "id": "grosser-rabatt",
+   "seed": 3502,
+   "discount": [
+    10,
+    40
+   ],
+   "rounds": 15
+  }
+ ],
+ "rules": [
+  "pivot"
+ ],
+ "valueTenths": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  12,
+  20
+ ],
+ "waitingTenths": [
+  0,
+  5,
+  20
+ ],
+ "wording": "rabatt"
+}
