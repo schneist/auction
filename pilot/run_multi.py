@@ -51,8 +51,8 @@ def _one_safe(job: tuple) -> dict:
         return {"job": list(job), "error": f"{type(e).__name__}: {e}"}
 
 
-def _one(job: tuple) -> dict:
-    seed, n_sup, n_items, policy, variant, k, time_limit, overhead, backend, start, form, settings = job
+def instance(seed: int, n_sup: int, n_items: int, policy: str, variant: str, k: int, overhead: float):
+    """(auction, [(entry, bid)], round hash, suppliers) of one pilot instance, or an error text."""
     # built directly: the bids need about 5 rules per item, above the language's limit of 16 per
     # bid (set so that explain can enumerate prices); every other check of parse_bid applies
     a = Auction("multi", "P3", "USD", 2, tuple(Item(f"i{j:02d}", f"Item {j}", "units", multi.W) for j in range(n_items)),
@@ -63,11 +63,20 @@ def _one(job: tuple) -> dict:
         data = multi.bid(s, f"s{s_i:02d}", policy, k, variant)
         b, issues = parse_bid(data, a)
         if issues:
-            return {"job": list(job), "error": issues[0].render()}
+            return issues[0].render()
         e = winner.Entry(data["bidder"], bid_hash(data), data)
         bids.append((e, b))
         entries.append({"bidder": e.bidder, "hash": e.hash, "bid": data})
     rh = winner.round_hash({"auction": "multi", "bids": entries, "rejected": []})
+    return a, bids, rh, ss
+
+
+def _one(job: tuple) -> dict:
+    seed, n_sup, n_items, policy, variant, k, time_limit, overhead, backend, start, form, settings = job
+    built = instance(seed, n_sup, n_items, policy, variant, k, overhead)
+    if isinstance(built, str):
+        return {"job": list(job), "error": built}
+    a, bids, rh, ss = built
     info: dict = {}
     t0 = time.perf_counter()
     sq = multi.split_allocation(ss) if start == "split" else None
