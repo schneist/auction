@@ -32,7 +32,7 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `confirm AUCTION BID OUT` | writes the confirmation (auction, bidder, hash) | same |
 | `check-confirm AUCTION BID CONFIRM` | the confirmation matches this bid (auctioneer side) | same |
 | `close AUCTION BIDS OUT` | collects confirmed bids into a round file | same |
-| `solve AUCTION ROUND OUT` | winner determination on HiGHS, checked before it is written | same |
+| `solve AUCTION ROUND OUT` | winner determination on HiGHS (Benders where the round allows it, else the MIP), checked before it is written | same |
 | `check-award AUCTION ROUND AWARD` | checks an award without the solver | same |
 | `report AUCTION ROUND AWARD [OUT]` | the result in plain language | same |
 | `publish AUCTION ROUND AWARD OUT` | what of the round may be public (`public.json`) | same |
