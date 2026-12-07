@@ -92,7 +92,8 @@ unit" of everything the bid offers), with no capacities, requirements or scenari
 - the neighbours of each proposed set (one supplier more or less) are evaluated too; their values
   are upper bounds, their cuts are added where the master point violates them;
 - the award for the best set is priced by `winner.solve(..., fixed_quantities=...)`; optimal when the
-  master's bound reaches it.
+  master's bound reaches it. Models with all quantities fixed are solved without presolve: with it,
+  HiGHS 1.16 called a price 2 % too high optimal on the tight model (P10).
 
 Same optimum as the MIP on 72 small pilot rounds (`tests/test_benders.py`).
 
@@ -104,4 +105,4 @@ threads and a time limit (`settings`); a solution within a gap above 0 is `gap-l
 
 Optional start (`start_quantities`): quantities for every bid, e.g. from `auction/heuristic.py`
 (drop/add over suppliers, per item the cheapest split by dynamic programming); the rule indicators
-for them come from a solve with those quantities fixed, then HiGHS starts from that solution.
+for them come from a solve with those quantities fixed (without presolve), then HiGHS starts from that solution.

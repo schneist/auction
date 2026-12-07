@@ -391,14 +391,16 @@ def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
 
 
 def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = None,
-               settings: dict | None = None):
+               settings: dict | None = None, presolve: bool = True):
     """settings, for measurements only: {"mipGap": relative gap, "threads": n, "trace": [seconds, ...]}; and for
     a second run of the same model another way: {"presolve": "off", "seed": n}. {"feasibilityTolerance": x} for
     models with continuous variables (exchange with places), where 1e-9 is at the noise of the solver's own
     arithmetic and made it call clearings optimal that were not (agents/README.md, trial 34).
     With a gap above 0 a solution within the gap is "gap-limit", never "optimal", so check_award refuses it;
     the trace's bounds are then HiGHS's, which may stand above the optimum by up to that gap.
-    trace records the best solution and bound as they stood at each of the given times."""
+    trace records the best solution and bound as they stood at each of the given times.
+    presolve=False for models whose quantities are all fixed: HiGHS 1.16's presolve then called a
+    price 2 % too high optimal on a tight model (P10, s19 with 59 units of i33); without it, correct."""
     settings = settings or {}
     h, highspy = _highs()
     if time_limit is not None:
@@ -410,6 +412,8 @@ def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = 
     for name, value in (("output_flag", False), ("threads", threads), ("random_seed", int(settings.get("seed", SOLVER_SEED))),
                         ("mip_rel_gap", rel_gap), ("mip_abs_gap", 0.0), ("mip_feasibility_tolerance", float(settings.get("feasibilityTolerance", 1e-9)))):
         h.setOptionValue(name, value)
+    if not presolve:
+        h.setOptionValue("presolve", "off")
     trace: list = []
     marks = sorted(settings.get("trace", ()))
     if marks:
@@ -570,14 +574,14 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
             for item, k in x.items():
                 q = start_quantities.get(b, {}).get(item, 0)
                 fixed.lb[k] = fixed.ub[k] = float(q)
-        st, values, _, _ = _run_highs(fixed, 30.0)
+        st, values, _, _ = _run_highs(fixed, 30.0, presolve=False)
         start = values if st in ("optimal", "time-limit") else None
         if info is not None:
             info["start"] = st
     if backend == "scip":
         status, v, sinfo, solver = _run_scip(m, time_limit)
     else:
-        status, v, sinfo, solver = _run_highs(m, time_limit, start, settings)
+        status, v, sinfo, solver = _run_highs(m, time_limit, start, settings, presolve=fixed_quantities is None)
     if info is not None:  # for measurements; not part of the award
         info.update(sinfo)
     result = {"auction": auction.id, "round": round_hash, "status": "", "total": 0, "winners": [], "solver": solver}
