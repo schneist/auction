@@ -188,10 +188,16 @@ lists every bidder once. Which quantities the winners get among equally cheap aw
 to the solver. With linear prices and no fixed charges every bidder can share an equally cheap
 award, so all of them win in order; with a charge per supplier usually only the earliest.
 
+In the auctioneer GUI the box "Sealed submission" in step 2 takes `commit.json` files and offers
+each receipt for download; "Close deadline" seals the log. Before that no bid is accepted; after
+it a bid zip must carry `nonce.txt` and match a commitment, and the inbox shows its place. The run
+then uses `ase/round-sealed.flow.json` (close with the log), the award shows the order of the tie
+rule, and publishing adds the commitments.
+
 ## Open
 
 - Scenario constraints (§4.2) and price feedback (§4.2.1).
-- Sealed submission in the GUIs; the order of submission on the results page.
+- The order of submission on the results page (`site/`).
 
 ## Measured attributes
 

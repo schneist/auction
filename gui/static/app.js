@@ -13,6 +13,14 @@ const T = {
     examples: "Examples", quantities: "Quantities", receive: "You receive", applied: "Rules applied",
     hashIs: "Hash of this bid:", typeHash: "To sign exactly this bid, type the first 8 characters after sha256:",
     sign: "Sign this bid", signed: "Signed:", export: "Download bid.json and confirm.txt",
+    exportReveal: "Download the bid for the reveal: bid.json, confirm.txt, nonce.txt",
+    sealedTitle: "Sealed submission", seal: "Seal this bid", commitmentIs: "Commitment:",
+    sealedHelp: "If the buyer asks for sealed bids: seal the bid, send only its commitment before the deadline, and send the bid itself after the deadline. The commitment fixes your bid and your place in the order of submission without showing the bid.",
+    downloadCommit: "1. Download commit.json and send it before the deadline",
+    receiptHelp: "2. Add the buyer's receipt (receipt.json):",
+    revealHelp: "3. After the deadline: download the bid above (now with nonce.txt) and send it to the buyer.",
+    receiptOk: (n) => `Receipt: your commitment is entry ${n} of the buyer's log. Keep receipt.json; with the published result you can check your place (verify-receipt).`,
+    badReceipt: "This file is not a receipt (JSON expected).",
     restart: "Start a new bid for this auction", noRules: "No rules: the base prices apply to every quantity.",
     none: "none", saved: "Saved.", totalLegend: "total", unitLegend: "per unit", exclusive: "At most one of these applies:",
     announcementPh: "Paste the auction.json you received from the buyer", requestPh: "e.g. Munich to Vienna 950 euros per load, up to 20 loads a week. From 10 loads, every load is 50 euros cheaper.",
@@ -34,6 +42,14 @@ const T = {
     examples: "Beispiele", quantities: "Mengen", receive: "Sie erhalten", applied: "Angewandte Regeln",
     hashIs: "Hash dieses Gebots:", typeHash: "Um genau dieses Gebot zu unterschreiben, tippen Sie die ersten 8 Zeichen nach sha256:",
     sign: "Gebot unterschreiben", signed: "Unterschrieben:", export: "bid.json und confirm.txt herunterladen",
+    exportReveal: "Gebot zum Aufdecken herunterladen: bid.json, confirm.txt, nonce.txt",
+    sealedTitle: "Verdeckte Abgabe", seal: "Gebot versiegeln", commitmentIs: "Commitment:",
+    sealedHelp: "Wenn der Einkauf verdeckte Gebote verlangt: Gebot versiegeln, vor der Frist nur das Commitment senden und das Gebot selbst nach der Frist. Das Commitment legt Ihr Gebot und Ihren Platz in der Reihenfolge der Abgabe fest, ohne das Gebot zu zeigen.",
+    downloadCommit: "1. commit.json herunterladen und vor der Frist senden",
+    receiptHelp: "2. Quittung des Einkaufs hinzufügen (receipt.json):",
+    revealHelp: "3. Nach der Frist: das Gebot oben herunterladen (jetzt mit nonce.txt) und an den Einkauf senden.",
+    receiptOk: (n) => `Quittung: Ihr Commitment ist Eintrag ${n} im Buch des Einkaufs. Bewahren Sie receipt.json auf; mit dem veröffentlichten Ergebnis prüfen Sie Ihren Platz (verify-receipt).`,
+    badReceipt: "Diese Datei ist keine Quittung (JSON erwartet).",
     restart: "Neues Gebot für diese Ausschreibung", noRules: "Keine Regeln: Die Grundpreise gelten für jede Menge.",
     none: "keine", saved: "Gespeichert.", totalLegend: "gesamt", unitLegend: "je Einheit", exclusive: "Höchstens eine davon gilt:",
     announcementPh: "auction.json einfügen, die Sie vom Einkauf erhalten haben", requestPh: "z. B. München–Wien 950 Euro je Ladung, bis zu 20 Ladungen pro Woche. Ab 10 Ladungen ist jede Ladung 50 Euro günstiger.",
@@ -210,6 +226,17 @@ function render(s) {
   if (s.status === "confirmed") {
     $("confirmed-hash").textContent = s.confirmed;
     $("export").href = `/api/auction/${encodeURIComponent(a.id)}/export`;
+    const sl = s.sealed;
+    $("export").dataset.t = sl ? "exportReveal" : "export";
+    $("export").textContent = t($("export").dataset.t);
+    $("seal").hidden = !!sl;
+    $("sealed").hidden = !sl;
+    if (sl) {
+      $("commitment").textContent = sl.commitment;
+      $("download-commit").href = `/api/auction/${encodeURIComponent(a.id)}/commit`;
+      $("receipt-status").hidden = !sl.receipt;
+      if (sl.receipt) $("receipt-status").textContent = t("receiptOk")(sl.receipt.n);
+    }
   }
   checkPrefix();
   if (running && s.job && polling !== s.job) guard(() => follow(s.job));  // e.g. after a reload
@@ -369,6 +396,22 @@ function wire() {
       { hash: current.bid.hash, prefix: typedPrefix() });
     $("hash-prefix").value = "";
     render(current);
+  }));
+  $("seal").addEventListener("click", () => guard(async () => {
+    current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/seal`, {});
+    render(current);
+  }));
+  $("receipt").addEventListener("change", () => guard(async () => {
+    const f = $("receipt").files[0];
+    if (!f) return;
+    try {
+      let receipt;
+      try { receipt = JSON.parse(await f.text()); } catch (e) { throw new Error(t("badReceipt")); }
+      current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/receipt`, { receipt });
+      render(current);
+    } finally {
+      $("receipt").value = "";
+    }
   }));
   $("restart").addEventListener("click", () => guard(async () => {
     if (!window.confirm(t("confirmRestart"))) return;

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stand-in for ase in GUI and bin/bid tests: 'plan' prints a hash, 'run' writes a fixed result.
-For the round flow (ase/round.flow.json) 'run' runs its real steps: close, solve, check-award,
+For the round flows (ase/round.flow.json, ase/round-sealed.flow.json) 'run' runs their real steps: close, solve, check-award,
 report, so the auctioneer tests check a real award. Like ase, 'run' refuses a record log inside
 the workspace.
 
@@ -38,9 +38,10 @@ if cmd == "run":
         print("Fehler: Record-Log liegt im Arbeitsverzeichnis; lege es außerhalb ab.")
         sys.exit(1)
     params = json.loads(Path(opt("--plan")).read_text())
-    if params.get("flow", "").endswith("round.flow.json"):
+    if params.get("flow", "").endswith(("round.flow.json", "round-sealed.flow.json")):
         a = f"auctions/{params['auction']}"
-        for step in (["close", f"{a}/auction.json", f"{a}/bids", f"{a}/round/round.json"],
+        log = [f"{a}/commitments/log.json"] if params["flow"].endswith("round-sealed.flow.json") else []
+        for step in (["close", f"{a}/auction.json", f"{a}/bids", f"{a}/round/round.json", *log],
                      ["solve", f"{a}/auction.json", f"{a}/round/round.json", f"{a}/round/award.json"],
                      ["check-award", f"{a}/auction.json", f"{a}/round/round.json", f"{a}/round/award.json"],
                      ["report", f"{a}/auction.json", f"{a}/round/round.json", f"{a}/round/award.json", f"{a}/round/report.md"]):

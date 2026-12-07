@@ -342,7 +342,21 @@ def state(auction_id: str) -> dict:
     out["auction"] = auction_view(cur["auction"])
     out["bid"] = _cached_view(cur) if cur["bid"] is not None else None
     out["confirmed"] = cur["digest"] if cur["status"] == "confirmed" else None
+    out["sealed"] = _sealed_view(cur) if cur["status"] == "confirmed" else None
     return out
+
+
+def _sealed_view(cur: dict) -> dict | None:
+    """Sealed submission of a signed bid: its commitment, and the receipt if the buyer sent one."""
+    b = cur["dir"] / "bid"
+    if not (b / "commit.json").is_file():
+        return None
+    commit, _ = load_json(_read(b / "commit.json"))
+    receipt = None
+    if (b / "receipt.json").is_file():
+        receipt, _ = load_json(_read(b / "receipt.json"))
+    return {"commitment": commit.get("commitment") if isinstance(commit, dict) else None,
+            "receipt": receipt if isinstance(receipt, dict) else None}
 
 
 def list_auctions() -> list[dict]:
@@ -572,6 +586,51 @@ def confirm(auction_id: str, body: dict) -> dict:
     return state(auction_id)
 
 
+def commit(auction_id: str, body: dict) -> dict:
+    """Sealed submission: the commitment of the signed bid (auction/sealed.py), to send to the buyer
+    before the deadline. nonce.txt stays here until the reveal; it is never overwritten."""
+    from auction import sealed
+    with _idle():
+        cur = _current(auction_id)
+        if cur["status"] != "confirmed":
+            raise Problem(409, "sign the bid first")
+        b = cur["dir"] / "bid"
+        if (b / "nonce.txt").exists():
+            raise Problem(409, "this bid is already sealed")
+        data, _ = load_json(_read(b / "bid.json"))
+        nonce = sealed.new_nonce()
+        (b / "nonce.txt").write_text(nonce + "\n", encoding="utf-8")
+        (b / "commit.json").write_text(json.dumps(sealed.commit_file(cur["auction"].id, data, nonce), indent=2,
+                                                  sort_keys=True) + "\n", encoding="utf-8")
+    return state(auction_id)
+
+
+def save_receipt(auction_id: str, body: dict) -> dict:
+    """The buyer's receipt for the commitment: kept to check the published log later."""
+    with _idle():
+        cur = _current(auction_id)
+        view = _sealed_view(cur) if cur["status"] == "confirmed" else None
+        if view is None:
+            raise Problem(409, "seal the bid first")
+        r = body.get("receipt")
+        if not isinstance(r, dict) or set(r) != {"auction", "n", "commitment", "hash"} \
+                or not isinstance(r["n"], int) or isinstance(r["n"], bool) or r["n"] < 1:
+            raise Problem(400, "expected the receipt.json the buyer sent: {auction, n, commitment, hash}")
+        if r["auction"] != cur["auction"].id or r["commitment"] != view["commitment"]:
+            raise Problem(409, "this receipt is not for this bid's commitment")
+        (cur["dir"] / "bid" / "receipt.json").write_text(json.dumps(r, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return state(auction_id)
+
+
+def commit_file(auction_id: str) -> bytes:
+    with _idle():
+        cur = _current(auction_id)
+        f = cur["dir"] / "bid" / "commit.json"
+        if cur["status"] != "confirmed" or not f.is_file():
+            raise Problem(409, "seal the bid first")
+        return f.read_bytes()
+
+
 def restart(auction_id: str) -> dict:
     d = _dir(auction_id)
     with _idle():
@@ -580,14 +639,16 @@ def restart(auction_id: str) -> dict:
 
 
 def export(auction_id: str) -> bytes:
+    """The bid for the buyer; once sealed, with nonce.txt: the reveal, for after the deadline."""
     with _idle():
         cur = _current(auction_id)
         if cur["status"] != "confirmed":
             raise Problem(409, "only a confirmed bid can be exported")
         b = cur["dir"] / "bid"
         buf = io.BytesIO()
+        files = ("bid.json", "confirm.txt", "nonce.txt") if (b / "nonce.txt").is_file() else ("bid.json", "confirm.txt")
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-            for f in ("bid.json", "confirm.txt"):
+            for f in files:
                 z.write(b / f, f"{cur['bid'].bidder}/{f}")
     return buf.getvalue()
 
@@ -661,6 +722,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(200, list_auctions())
                 if len(parts) == 3 and parts[:2] == ["api", "auction"]:
                     return self._json(200, state(parts[2]))
+                if len(parts) == 4 and parts[:2] == ["api", "auction"] and parts[3] == "commit":
+                    return self._send(200, commit_file(parts[2]), "application/json",
+                                      {"Content-Disposition": f'attachment; filename="{parts[2]}-commit.json"'})
                 if len(parts) == 4 and parts[:2] == ["api", "auction"] and parts[3] == "export":
                     data = export(parts[2])
                     return self._send(200, data, "application/zip",
@@ -679,7 +743,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(201, create_auction(body))
             if len(parts) == 4 and parts[:2] == ["api", "auction"]:
                 action = {"request": save_request, "plan": show_plan, "translate": translate,
-                          "confirm": confirm, "restart": lambda a, b: restart(a)}.get(parts[3])
+                          "confirm": confirm, "seal": commit, "receipt": save_receipt,
+                          "restart": lambda a, b: restart(a)}.get(parts[3])
                 if action is None:
                     raise Problem(404, "not found")
                 return self._json(200, action(parts[2], body))

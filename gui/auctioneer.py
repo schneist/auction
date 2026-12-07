@@ -5,6 +5,9 @@ Layout per auction (the same as the round flow expects):
   auctions/<id>/auction.json
   auctions/<id>/bids/<bidder>/bid.json, confirm.txt     as exported by the supplier GUI
   auctions/<id>/round/round.json, award.json, report.md written by the round flow
+  auctions/<id>/commitments/log.json                    sealed submission (auction/sealed.py): the
+                                                        receipt log; with it the bids are revealed
+                                                        after the deadline, with nonce.txt
 """
 
 from __future__ import annotations
@@ -22,16 +25,21 @@ import zipfile
 from pathlib import Path
 
 import server as s
-from auction import winner
+from auction import sealed, winner
 from auction.model import ID_RE, load_json, parse_auction
 
 MAX_FILE = 200_000
 ROUND_LOCK = threading.Lock()   # one round at a time; held for the whole run
 
 
+def _flow(d: Path) -> str:
+    """The round flow: with a receipt log the sealed one, which closes the round with it."""
+    return "ase/round-sealed.flow.json" if _log_path(d).is_file() else "ase/round.flow.json"
+
+
 def ase_plan(auction_id: str, out: Path) -> dict:
     ase, config, _ = s._ase_env()
-    r = subprocess.run([ase, "plan", "--flow", "ase/round.flow.json", f"auction={auction_id}",
+    r = subprocess.run([ase, "plan", "--flow", _flow(s._dir(auction_id)), f"auction={auction_id}",
                         "--envelope", "ase/envelope.json", "--config", config, "--workspace", ".", "--out", str(out)],
                        cwd=s.ROOT, capture_output=True, text=True, timeout=600)
     hashes = [ln.split()[1] for ln in r.stdout.splitlines() if ln.startswith("hash ")]
@@ -82,6 +90,66 @@ def _announcement(d: Path):
     return s._parse_auction(s._read(d / "auction.json"))
 
 
+def _log_path(d: Path) -> Path:
+    return d / "commitments" / "log.json"
+
+
+def _log(d: Path, auction) -> dict | None:
+    """The receipt log of a sealed auction, checked; None for an auction in the clear."""
+    f = _log_path(d)
+    if not f.is_file():
+        return None
+    log, issues = load_json(s._read(f))
+    if not issues:
+        issues = sealed.log_issues(log, auction.id, "commitments/log.json")
+    if issues:
+        raise s.Problem(500, "the receipt log is damaged: " + "; ".join(i.render() for i in issues))
+    return log
+
+
+def _write_log(d: Path, log: dict) -> None:
+    f = _log_path(d)
+    f.parent.mkdir(exist_ok=True)
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(log, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(f)
+
+
+def _has_bids(d: Path) -> bool:
+    return (d / "bids").is_dir() and any((d / "bids").iterdir())
+
+
+def receive_commit(auction_id: str, body: dict) -> dict:
+    """A supplier's commit.json: appended to the receipt log; the receipt goes back to the supplier."""
+    d = s._dir(auction_id)
+    auction = _announcement(d)
+    if (d / "round").exists():
+        raise s.Problem(409, "the round has been run")
+    log = _log(d, auction)
+    if log is None:
+        if _has_bids(d):
+            raise s.Problem(409, "this auction already collects bids in the clear")
+        log = sealed.new_log(auction.id)
+    receipt, issues = sealed.receive(log, body.get("commit"), "commit.json")
+    if issues:
+        raise s.Problem(409 if issues[0].code == "LogSealed" else 422, "; ".join(i.render() for i in issues))
+    _write_log(d, log)
+    return {**state(auction_id), "receipt": receipt}
+
+
+def seal_log(auction_id: str, body: dict) -> dict:
+    """The deadline: no commitment is received after; the bids may now be revealed."""
+    d = s._dir(auction_id)
+    log = _log(d, _announcement(d))
+    if log is None:
+        raise s.Problem(409, "no commitment has been received")
+    if log["sealed"]:
+        raise s.Problem(409, "the deadline has already been closed")
+    log["sealed"] = True
+    _write_log(d, log)
+    return state(auction_id)
+
+
 def list_view() -> list[dict]:
     out = []
     if s.AUCTIONS.is_dir():
@@ -116,7 +184,7 @@ def save_announcement(body: dict) -> dict:
         raise s.Problem(422, "; ".join(issues))
     d = s.AUCTIONS / auction.id
     has_bids = (d / "bids").is_dir() and any((d / "bids").iterdir())
-    if (d / "auction.json").exists() and (has_bids or (d / "round").exists()):
+    if (d / "auction.json").exists() and (has_bids or (d / "round").exists() or _log_path(d).exists()):
         raise s.Problem(409, "bids exist for this auction; the announcement can no longer change")
     d.mkdir(parents=True, exist_ok=True)
     (d / "auction.json").write_text(text, encoding="utf-8")
@@ -125,9 +193,10 @@ def save_announcement(body: dict) -> dict:
 
 def _accepted_now(auction, d: Path) -> dict:
     bids = d / "bids"
-    if not bids.is_dir():
+    log = _log(d, auction)
+    if not bids.is_dir() or (log is not None and not log["sealed"]):
         return {"auction": auction.id, "bids": [], "rejected": []}
-    data, issues = winner.close(auction, str(bids))
+    data, issues = winner.close(auction, str(bids), log, "commitments/log.json")
     if issues:
         raise s.Problem(500, "; ".join(i.render() for i in issues))
     return data
@@ -137,16 +206,22 @@ def state(auction_id: str) -> dict:
     d = s._dir(auction_id)
     auction = _announcement(d)
     closed = _accepted_now(auction, d)
+    order = closed.get("order", [])
     bids = []
     for e in closed["bids"]:
         b, _ = winner.parse_bid(e["bid"], auction)
         bids.append({"bidder": e["bidder"], "status": "accepted", "hash": e["hash"],
+                     "position": order.index(e["bidder"]) + 1 if e["bidder"] in order else None,
                      "view": s.bid_view(auction, b, e["hash"])})
     for r in closed["rejected"]:
         bids.append({"bidder": r["folder"], "status": "rejected", "reason": r["reason"]})
     bids.sort(key=lambda x: x["bidder"])
+    log = _log(d, auction)
+    commitments = None if log is None else {
+        "count": len(log["entries"]), "sealed": log["sealed"], "head": sealed.head(log),
+        "entries": [{"n": e["n"], "commitment": e["commitment"]} for e in log["entries"]]}
     return {"auction": s.auction_view(auction), "announcement": (d / "auction.json").read_text(encoding="utf-8"),
-            "bids": bids, "round": round_view(auction, d, closed)}
+            "bids": bids, "commitments": commitments, "round": round_view(auction, d, closed)}
 
 
 def round_view(auction, d: Path, closed_now: dict) -> dict | None:
@@ -173,14 +248,20 @@ def round_view(auction, d: Path, closed_now: dict) -> dict | None:
             "solver": award.get("solver"), "roundHash": rh, "checked": not problems, "problems": problems,
             "stale": stale, "winners": winners, "coverage": coverage, "rejected": round_data.get("rejected", []),
             "report": report, "published": published.is_file(), "scenarios": _scenarios(d),
+            "ties": award.get("ties"),
             "publishedPath": f"public/{d.name}/public.json"}
 
 
 def import_bid(auction_id: str, body: dict) -> dict:
-    """A zip as exported by the supplier GUI: exactly <bidder>/bid.json and <bidder>/confirm.txt."""
+    """A zip as exported by the supplier GUI: exactly <bidder>/bid.json and <bidder>/confirm.txt, and
+    in a sealed auction <bidder>/nonce.txt, accepted only after the deadline."""
     d = s._dir(auction_id)
     if (d / "round").exists():
         raise s.Problem(409, "the round has been run; start a new auction for new bids")
+    log = _log(d, _announcement(d))
+    if log is not None and not log["sealed"]:
+        raise s.Problem(409, "sealed submission: bids are revealed only after the deadline (close it first)")
+    files = ("bid.json", "confirm.txt", "nonce.txt") if log is not None else ("bid.json", "confirm.txt")
     try:
         raw = base64.b64decode(body.get("zip", ""), validate=True)
         z = zipfile.ZipFile(io.BytesIO(raw))
@@ -191,15 +272,16 @@ def import_bid(auction_id: str, body: dict) -> dict:
     if len(bidders) != 1:
         raise s.Problem(400, "the zip must hold the files of exactly one bidder")
     bidder = s._id(bidders.pop(), "bidder folder")
-    if names != [f"{bidder}/bid.json", f"{bidder}/confirm.txt"]:
-        raise s.Problem(400, f"the zip must hold exactly {bidder}/bid.json and {bidder}/confirm.txt")
+    if names != sorted(f"{bidder}/{f}" for f in files):
+        raise s.Problem(400, f"the zip must hold exactly " + ", ".join(f"{bidder}/{f}" for f in files)
+                        + (" (sealed submission)" if log is not None else ""))
     if any(i.file_size > MAX_FILE for i in z.infolist()):
         raise s.Problem(413, "file too large")
     target = d / "bids" / bidder
     if target.exists():
         raise s.Problem(409, f"a bid of {bidder!r} is already in the inbox; remove it first")
     target.mkdir(parents=True)
-    for f in ("bid.json", "confirm.txt"):
+    for f in files:
         (target / f).write_bytes(z.read(f"{bidder}/{f}"))
     return state(auction_id)
 
@@ -231,6 +313,9 @@ def run_round(auction_id: str, body: dict) -> dict:
     s._records_dir()
     if (d / "round").exists():
         raise s.Problem(409, "this round has been run; its result stays as it is")
+    log = _log(d, _announcement(d))
+    if log is not None and not log["sealed"]:
+        raise s.Problem(409, "sealed submission: close the deadline first")
     if not _accepted_now(_announcement(d), d)["bids"]:
         raise s.Problem(409, "no accepted bid in the inbox")
 
@@ -256,7 +341,7 @@ def _public_doc(auction_id: str) -> tuple[dict, Path]:
         raise s.Problem(422, "round files are not valid JSON")
     auction, issues = parse_auction(ann)
     if not issues:
-        doc, issues = public.publish(auction, ann, round_data, award)
+        doc, issues = public.publish(auction, ann, round_data, award, _log(d, auction))
     if issues:
         raise s.Problem(409, "not published: " + "; ".join(i.render() for i in issues))
     return doc, s.ROOT / "public" / auction_id / "public.json"
@@ -357,13 +442,21 @@ def download(auction_id: str, what: str) -> tuple[bytes, str, str]:
     files = {"announcement": (d / "auction.json", "application/json", f"{auction_id}.json"),
              "report": (d / "round" / "report.md", "text/markdown; charset=utf-8", f"{auction_id}-report.md"),
              "award": (d / "round" / "award.json", "application/json", f"{auction_id}-award.json")}
+    if what.startswith("receipt-") and what[8:].isdigit():  # a supplier's receipt, again
+        log = _log(d, _announcement(d))
+        n = int(what[8:])
+        if log is None or not 1 <= n <= len(log["entries"]):
+            raise s.Problem(404, "no such receipt")
+        e = log["entries"][n - 1]
+        r = {"auction": log["auction"], "n": n, "commitment": e["commitment"], "hash": e["hash"]}
+        return (json.dumps(r, indent=2, sort_keys=True) + "\n").encode("utf-8"), "application/json", f"{auction_id}-receipt-{n}.json"
     if what not in files or not files[what][0].is_file():
         raise s.Problem(404, "not available")
     f, ctype, name = files[what]
     return f.read_bytes(), ctype, name
 
 
-POST_AUCTION = {"import": import_bid, "remove": remove_bid, "plan": plan_round, "run": run_round, "publish": publish,
+POST_AUCTION = {"commit": receive_commit, "seal": seal_log, "import": import_bid, "remove": remove_bid, "plan": plan_round, "run": run_round, "publish": publish,
                 "scenario": run_scenario, "ask": ask}
 
 

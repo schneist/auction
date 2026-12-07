@@ -217,6 +217,81 @@ class AuctioneerApiTest(unittest.TestCase):
         self.assertEqual(status, 409)  # a different published result is not overwritten
         self.assertIn('"total": 1', target.read_text())
 
+    # --- sealed submission
+
+    def sealed_zip(self, bidder, nonce, with_nonce=True):
+        buf = io.BytesIO()
+        src = EX / "round" / "bids" / bidder
+        with zipfile.ZipFile(buf, "w") as z:
+            for name in ("bid.json", "confirm.txt"):
+                z.writestr(f"{bidder}/{name}", (src / name).read_bytes())
+            if with_nonce:
+                z.writestr(f"{bidder}/nonce.txt", nonce + "\n")
+        return base64.b64encode(buf.getvalue()).decode()
+
+    @unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
+    def test_sealed_round(self):
+        from auction import sealed
+        aid = self.announce()
+        nonces, receipts = {}, {}
+        for b in ("carla", "acme", "bora"):  # the order of submission
+            data = json.loads((EX / "round" / "bids" / b / "bid.json").read_text())
+            nonces[b] = sealed.new_nonce()
+            status, s = self.call("POST", f"/api/auction/{aid}/commit", {"commit": sealed.commit_file(aid, data, nonces[b])})
+            self.assertEqual(status, 200, s)
+            receipts[b] = s["receipt"]
+        self.assertEqual([receipts[b]["n"] for b in ("carla", "acme", "bora")], [1, 2, 3])
+        self.assertEqual((s["commitments"]["count"], s["commitments"]["sealed"]), (3, False))
+        self.assertEqual(self.call("POST", "/api/announcement", {"announcement": ANNOUNCEMENT})[0], 409)  # locked
+        status, r = self.call("POST", f"/api/auction/{aid}/import", {"zip": self.sealed_zip("acme", nonces["acme"])})
+        self.assertEqual(status, 409, r)  # not before the deadline
+        self.assertIn("deadline", r["error"])
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/seal", {})[0], 200)
+        late = {"auction": aid, "commitment": "sha256:" + "1" * 64}
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/commit", {"commit": late})[0], 409)
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/import",
+                                   {"zip": self.sealed_zip("acme", nonces["acme"], with_nonce=False)})[0], 400)
+        for b in ("acme", "bora", "carla"):
+            status, s = self.call("POST", f"/api/auction/{aid}/import", {"zip": self.sealed_zip(b, nonces[b])})
+            self.assertEqual(status, 200, s)
+        self.assertEqual({x["bidder"]: x["position"] for x in s["bids"]}, {"carla": 1, "acme": 2, "bora": 3})
+        status, data = self.call("GET", f"/api/auction/{aid}/download/receipt-2")
+        self.assertEqual((status, data), (200, receipts["acme"]))
+        self.assertEqual(self.run_round(aid)["state"], "done")
+        _, s = self.call("GET", f"/api/auction/{aid}")
+        r = s["round"]
+        self.assertEqual((r["status"], r["checked"], r["total"]), ("optimal", True, "3820000"))
+        self.assertEqual(r["ties"], {"rule": "earliest submission", "order": ["carla", "acme", "bora"]})
+        status, s = self.call("POST", f"/api/auction/{aid}/publish", {})
+        self.assertEqual(status, 200, s)
+        doc = json.loads((self.ws / "public" / aid / "public.json").read_text())
+        self.assertEqual(len(doc["commitments"]["entries"]), 3)
+        lines, issues = sealed.verify_receipt(doc["commitments"], receipts["bora"], "receipt.json")
+        self.assertEqual(issues, [])
+
+    def test_sealed_reveal_with_another_bid_is_rejected(self):
+        from auction import sealed
+        aid = self.announce()
+        data = json.loads((EX / "round" / "bids" / "acme" / "bid.json").read_text())
+        n = sealed.new_nonce()
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/commit", {"commit": sealed.commit_file(aid, data, n)})[0], 200)
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/seal", {})[0], 200)
+        status, s = self.call("POST", f"/api/auction/{aid}/import", {"zip": self.sealed_zip("acme", sealed.new_nonce())})
+        self.assertEqual(status, 200, s)
+        self.assertEqual([(x["bidder"], x["status"]) for x in s["bids"]], [("acme", "rejected")])
+        self.assertIn("no commitment", s["bids"][0]["reason"])
+
+    def test_clear_auction_takes_no_commitment(self):
+        from auction import sealed
+        aid = self.announce()
+        self.import_all(aid)
+        data = json.loads((EX / "round" / "bids" / "acme" / "bid.json").read_text())
+        status, r = self.call("POST", f"/api/auction/{aid}/commit", {"commit": sealed.commit_file(aid, data, sealed.new_nonce())})
+        self.assertEqual(status, 409, r)
+        status, r = self.call("POST", f"/api/auction/{aid}/import", {"zip": self.sealed_zip("acme", "x")})
+        self.assertEqual(status, 400, r)  # a zip with nonce.txt is not a bid in the clear
+        self.assertIn("acme/confirm.txt", r["error"])
+
     @unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
     def test_failing_award_is_not_published(self):
         aid = self.announce()

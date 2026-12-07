@@ -43,6 +43,14 @@
 
   <section id="s-inbox" hidden>
     <h2><span class="n">2</span><span data-t="s2">Bids</span></h2>
+    <div id="sealed-box">
+      <h3 data-t="sealedTitle">Sealed submission (optional)</h3>
+      <p data-t="sealedHelp">Before the deadline suppliers send only a commitment (commit.json); each gets a receipt with its place in the log. Close the deadline, then add the bids they reveal. Between equally cheap awards the earliest commitment wins.</p>
+      <label><span data-t="commitHelp">Receive a commitment (commit.json):</span> <input type="file" id="commit" accept=".json,application/json"></label>
+      <table id="commitments" hidden><thead><tr><th>#</th><th data-t="commitment">Commitment</th><th data-t="receipt">Receipt</th></tr></thead><tbody></tbody></table>
+      <button type="button" id="seal-log" hidden data-t="sealLog">Close the deadline</button>
+      <p id="sealed-note" hidden></p>
+    </div>
     <label><span data-t="importHelp">Add a supplier's bid (the zip their GUI exported):</span> <input type="file" id="import" accept=".zip,application/zip"></label>
     <table id="bids"><thead><tr><th data-t="bidder">Supplier</th><th data-t="status">Status</th><th data-t="hash">Hash</th><th></th></tr></thead><tbody></tbody></table>
     <div id="bid-detail" hidden>
