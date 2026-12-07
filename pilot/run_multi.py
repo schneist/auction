@@ -84,8 +84,15 @@ def _one(job: tuple) -> dict:
         from auction.heuristic import greedy_start
         sq = greedy_start(a, [(e.bidder, b) for e, b in bids])
         info["heuristicSeconds"] = round(time.perf_counter() - t0, 2)
-    award = winner.solve(a, bids, rh, time_limit=max(1.0, time_limit - (time.perf_counter() - t0)), info=info, backend=backend, start_quantities=sq,
-                         tight=(form == "tight"), settings=settings or None)
+    left = max(1.0, time_limit - (time.perf_counter() - t0))
+    if backend == "benders":  # auction/benders.py; the greedy start's suppliers are its first set
+        from auction import benders
+        award = benders.solve(a, bids, rh, time_limit=left, info=info, settings=settings or None,
+                              start=set(sq) if sq else None)
+    else:
+        award = winner.solve(a, bids, rh, time_limit=left, info=info, backend=backend, start_quantities=sq,
+                             tight=form in ("tight", "bounds"), item_bounds=(form == "bounds"),
+                             settings=settings or None)
     seconds = time.perf_counter() - t0
     out = {"seed": seed, "suppliers": n_sup, "items": n_items, "policy": policy, "variant": variant,
            "intervals": k, "overhead": overhead, "backend": backend, "start": start, "formulation": form, "startStatus": info.get("start"), "heuristicSeconds": info.get("heuristicSeconds"), "status": award["status"], "seconds": round(seconds, 2),
@@ -120,7 +127,8 @@ def main() -> int:
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--trace", default="", help="times in seconds at which best solution and bound are recorded, e.g. 5,10,20,60,120,500")
     ap.add_argument("--resume", type=Path, help="a partial.json or results.json of the same run: its instances are kept, not run again")
-    ap.add_argument("--configs", default="highs:none", help="backend:start[:tight|basic], e.g. highs:split,scip:none,highs:none:basic")
+    ap.add_argument("--configs", default="highs:none", help="backend:start[:tight|basic|bounds], e.g. highs:split,scip:none,highs:none:basic,"
+                    "highs:greedy:bounds (tight plus the item bound rows), benders:greedy")
     a = ap.parse_args()
     lo, hi = (int(v) for v in a.seeds.split("-"))
     configs = [tuple((c + ":tight").split(":")[:3]) for c in a.configs.split(",")]
