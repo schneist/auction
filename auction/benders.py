@@ -109,9 +109,13 @@ def _conv(f: np.ndarray, g: np.ndarray) -> np.ndarray:
 
 
 def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: str, time_limit: float = 60.0,
-          info: dict | None = None, settings: dict | None = None, start: set[str] | None = None) -> dict:
+          info: dict | None = None, settings: dict | None = None, start: set[str] | None = None,
+          verify: bool = False) -> dict:
     """An award as winner.solve returns it. settings: {"mipGap", "trace"} as for winner.solve;
-    start: a set of suppliers to evaluate first (e.g. those of the greedy start)."""
+    start: a set of suppliers to evaluate first (e.g. those of the greedy start).
+    verify: before calling the award optimal, solve the final master again (verify_master); if that
+    does not confirm the bound, the status is "unverified". info then also holds "verified" and
+    "quantities" (the allocation, for a start of the MIP)."""
     why = applicable(auction, bids)
     if why is not None:
         raise ValueError(f"Benders does not apply: {why}")
@@ -156,6 +160,9 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
     for i in items:
         h.addVar(f_all[i], INF)
         h.changeColCost(eta[i], 1.0)
+    master = {"cost": [charge[s] for s in names] + [1.0] * len(items),
+              "lb": [0.0] * n + [f_all[i] for i in items], "ub": [1.0] * n + [INF] * len(items),
+              "integer": n, "rows": []}  # the master as built, for verify_master
 
     state = {"ub": INF, "best": None, "lb": -INF, "cuts": 0, "sets": 0}
 
@@ -177,6 +184,7 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
                 terms = {col[s]: 1.0 for s in names if s not in S}
                 if at is None or sum(at[k] for k in terms) < 1.0 - 1e-6:
                     h.addRow(1.0, INF, len(terms), list(terms), list(terms.values()))
+                    master["rows"].append((1.0, dict(terms)))
                     state["cuts"] += 1
                 continue
             W = demand[i]
@@ -191,6 +199,7 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
                         terms[col[s]] = d
             if at is None or sum(at[k] * c for k, c in terms.items()) < f - 0.5:  # violated by a cent or more
                 h.addRow(f, INF, len(terms), list(terms), list(terms.values()))
+                master["rows"].append((f, dict(terms)))
                 state["cuts"] += 1
         if total < state["ub"]:
             state["ub"], state["best"] = total, S
@@ -265,12 +274,70 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
     if award["status"] == "optimal":
         award["status"] = "optimal" if proven else (
             "gap-limit" if (award["total"] - state["lb"]) / award["total"] <= rel_gap else "time-limit")
+    verified: list[str] = []
+    if verify and award["status"] == "optimal":
+        verified, why = verify_master(master, award["total"])
+        if why is not None:
+            award["status"] = "unverified"
     award["solver"] = dict(award["solver"], name="Benders (HiGHS master)")
+    if verified:
+        award["solver"]["verified"] = verified
     if info is not None:
         lb = state["lb"]
         info.update({"mipGap": max(0.0, (award["total"] - lb) / award["total"]) if lb > -INF else 1.0,
                      "bound": lb, "nodes": None, "sets": state["sets"], "cuts": state["cuts"],
-                     "masterOptimal": master_optimal})
+                     "masterOptimal": master_optimal, "quantities": quantities})
+        if verify:
+            info["verified"] = verified
         if settings.get("trace"):
             info["trace"] = trace
     return award
+
+
+def verify_master(master: dict, total: int) -> tuple[list[str], str | None]:
+    """Solve the final master (every cut, gap 0) again, independently of the run that proved the
+    bound: HiGHS without presolve (its presolve made three errors in the pilot, P9 and P10), and SCIP
+    if pyscipopt is installed. Each must prove a bound of at least total − 0.5 (prices are integers).
+    (names of the solvers that confirmed it, None) or (those, why not)."""
+    import highspy
+    ok: list[str] = []
+    h = highspy.Highs()
+    for name, value in (("output_flag", False), ("threads", 1), ("random_seed", winner.SOLVER_SEED),
+                        ("presolve", "off"), ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0),
+                        ("mip_feasibility_tolerance", 1e-9)):
+        h.setOptionValue(name, value)
+    for j, c in enumerate(master["cost"]):
+        h.addVar(master["lb"][j], master["ub"][j])
+        h.changeColCost(j, c)
+        if j < master["integer"]:
+            h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
+    for lo, terms in master["rows"]:
+        h.addRow(lo, INF, len(terms), list(terms), list(terms.values()))
+    h.run()
+    if h.getModelStatus() != highspy.HighsModelStatus.kOptimal:
+        return ok, "HiGHS without presolve: " + h.modelStatusToString(h.getModelStatus())
+    bound = h.getInfo().mip_dual_bound
+    if bound < total - 0.5:
+        return ok, f"HiGHS without presolve: bound {bound:.2f} below {total}"
+    ok.append(f"HiGHS {h.version()} without presolve")
+    try:
+        import pyscipopt
+    except ImportError:
+        return ok, None
+    sm = pyscipopt.Model()
+    sm.hideOutput()
+    sm.setParam("randomization/randomseedshift", winner.SOLVER_SEED)
+    sm.setParam("limits/gap", 0.0)
+    sm.setParam("limits/absgap", 0.0)
+    xs = [sm.addVar(lb=master["lb"][j], ub=None if master["ub"][j] == INF else master["ub"][j],
+                    vtype="B" if j < master["integer"] else "C", obj=c) for j, c in enumerate(master["cost"])]
+    for lo, terms in master["rows"]:
+        sm.addCons(pyscipopt.quicksum(c * xs[k] for k, c in terms.items()) >= lo)
+    sm.setMinimize()
+    sm.optimize()
+    if sm.getStatus() != "optimal":
+        return ok, "SCIP: " + sm.getStatus()
+    if sm.getDualbound() < total - 0.5:
+        return ok, f"SCIP: bound {sm.getDualbound():.2f} below {total}"
+    ok.append(f"SCIP {sm.version()}")
+    return ok, None

@@ -78,7 +78,7 @@ the set of integer solutions is unchanged):
   one of 72 small pilot rounds HiGHS 1.16's presolve then proved a bound 20 cents above a feasible
   award and called a worse one optimal (correct with presolve off).
 
-## Benders decomposition (`auction/benders.py`, measurements)
+## Benders decomposition (`auction/benders.py`)
 
 For rounds whose rules are all item-local or a per-supplier charge (a lump-sum markup on "at least 1
 unit" of everything the bid offers), with no capacities, requirements or scenarios:
@@ -96,6 +96,16 @@ unit" of everything the bid offers), with no capacities, requirements or scenari
   HiGHS 1.16 called a price 2 % too high optimal on the tight model (P10).
 
 Same optimum as the MIP on 72 small pilot rounds (`tests/test_benders.py`).
+
+**In the award** (`winner.award`, the `solve` command): where `benders.applicable` allows it and no
+measurements are given, Benders runs first for at most `BENDERS_SECONDS` (600 s; at 500 s it was far ahead of the MIP, P10). Its award is taken
+only if it is proven optimal and `benders.verify_master` confirms the bound: the final master
+(every cut, gap 0) is solved again by HiGHS without presolve and, if pyscipopt is installed, by
+SCIP; each must reach the award's total. The award names the confirming solvers
+(`solver.verified`). Otherwise the MIP decides as before, without time limit, started from
+Benders' best allocation. What the second solve does not check: the validity of the cuts themselves,
+which rests on the derivation above and the tests against the MIP. Ties: Benders and the MIP may
+pick different awards of the same total (no tie-breaking rule yet).
 
 ## Solver settings
 

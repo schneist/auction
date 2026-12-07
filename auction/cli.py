@@ -334,7 +334,7 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
                     issues = [Issue(i.code, f"{args[3]}:{i.path}", i.message) for i in parse_measured(measured, auction, {e.bidder: b for e, b in bids})]
                 if issues:
                     return _fail(issues, out)
-            award = winner.solve(auction, bids, rh, measured=measured)
+            award = winner.award(auction, bids, rh, measured=measured)
             issues = winner.check_award(auction, bids, rh, award, args[2])
             if issues:  # never write an award that does not pass the independent check
                 return _fail(issues, out)

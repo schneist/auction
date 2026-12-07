@@ -100,5 +100,66 @@ class BendersTest(unittest.TestCase):
         self.assertGreater(refused, 20)
 
 
+
+@unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
+class AwardTest(unittest.TestCase):
+    """winner.award, the `solve` command: Benders where it applies and is verified, else the MIP."""
+
+    def test_benders_award_equals_mip(self):
+        from pilot import run_multi
+        for seed, n_sup, n_items, policy, variant in ((1, 5, 3, "total", "B"), (2, 7, 4, "incremental", "B"),
+                                                      (3, 7, 4, "total", "A")):
+            a, bids, rh, _ = run_multi.instance(seed, n_sup, n_items, policy, variant, 5, 5000.0)
+            info = {}
+            got = winner.award(a, bids, rh, info=info)
+            mip = winner.solve(a, bids, rh)
+            self.assertEqual(info["benders"], "optimal")
+            self.assertEqual(got["status"], "optimal")
+            self.assertEqual(got["total"], mip["total"])
+            self.assertTrue(got["solver"]["name"].startswith("Benders"))
+            self.assertTrue(got["solver"]["verified"][0].endswith("without presolve"))
+            self.assertEqual(winner.check_award(a, bids, rh, got, "award"), [])
+
+    def test_unverified_falls_back_to_the_mip(self):
+        from unittest import mock
+        from pilot import run_multi
+        a, bids, rh, _ = run_multi.instance(1, 5, 3, "total", "B", 5, 5000.0)
+        info = {}
+        with mock.patch.object(benders, "verify_master", return_value=([], "refused for the test")):
+            got = winner.award(a, bids, rh, info=info)
+        self.assertEqual(info["benders"], "unverified")
+        self.assertEqual(got["solver"]["name"], "HiGHS")
+        self.assertEqual(got["status"], "optimal")
+        self.assertEqual(got["total"], winner.solve(a, bids, rh)["total"])
+
+    def test_other_rounds_use_the_mip(self):
+        rng = random.Random(5)
+        for _ in range(20):
+            a = make_auction(3, 10)
+            bids = []
+            for s in range(3):
+                got = random_bid(rng, a, f"b{s}", 3, 10)
+                if got is not None:
+                    bids.append((winner.Entry(f"b{s}", bid_hash(got[0]), got[0]), got[1]))
+            if not bids or benders.applicable(a, bids) is None:
+                continue
+            info = {}
+            got = winner.award(a, bids, "r", info=info)
+            self.assertTrue(info["benders"].startswith("not applicable"))
+            self.assertEqual(got["solver"]["name"], "HiGHS")
+            return
+        self.fail("no round that Benders refuses")
+
+    def test_verify_master_refuses_a_bound_below_the_total(self):
+        # min 5 c + eta, eta >= 3, eta + 2 c >= 4: optimum 4 (c = 0)
+        master = {"cost": [5.0, 1.0], "lb": [0.0, 3.0], "ub": [1.0, float("inf")], "integer": 1,
+                  "rows": [(4.0, {1: 1.0, 0: 2.0})]}
+        ok, why = benders.verify_master(master, 4)
+        self.assertIsNone(why)
+        self.assertTrue(ok)
+        ok, why = benders.verify_master(master, 5)
+        self.assertIsNotNone(why)
+
+
 if __name__ == "__main__":
     unittest.main()

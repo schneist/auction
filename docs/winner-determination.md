@@ -16,7 +16,7 @@ auctions/<auction>/round/report.md           written by report
 | step | command | |
 |---|---|---|
 | close | `close AUCTION BIDS OUT` | takes every `bids/<bidder>/` whose bid is valid, whose `bidder` equals the folder name and whose `confirm.txt` matches the bid's hash; lists the others as rejected with the reason |
-| solve | `solve AUCTION ROUND OUT` | mixed-integer program on HiGHS, then the independent check; an award that fails the check is not written |
+| solve | `solve AUCTION ROUND OUT` | where the round allows it, Benders first (at most 10 min, taken only if proven optimal and its bound confirmed by a second solve); otherwise the mixed-integer program on HiGHS; then the independent check; an award that fails the check is not written |
 | check | `check-award AUCTION ROUND AWARD` | again, as a separate fixed step |
 | report | `report AUCTION ROUND AWARD [OUT]` | the result in plain language |
 

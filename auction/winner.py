@@ -612,6 +612,35 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     return result
 
 
+BENDERS_SECONDS = 600.0  # how long `award` tries Benders before the MIP (P10: far ahead of the MIP at 500 s)
+
+
+def award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, measured: dict | None = None,
+          info: dict | None = None) -> dict:
+    """The award of the `solve` command. Where Benders applies (auction/benders.py: item-local rules
+    plus a charge per supplier, no requirements, no measurements) it runs first, for at most
+    BENDERS_SECONDS; its award is taken only if proven optimal and the final master confirmed by
+    benders.verify_master. Otherwise the MIP (solve, no time limit), started from Benders' best
+    allocation if there is one. Either way the award passes check_award before it is written.
+    info: {"benders": its status or why it does not apply, "bendersSeconds"}."""
+    import time
+    from . import benders
+    start = None
+    why = benders.applicable(auction, bids) if measured is None else "measurements"
+    if why is None:
+        binfo: dict = {}
+        t0 = time.perf_counter()
+        got = benders.solve(auction, bids, round_hash, time_limit=BENDERS_SECONDS, info=binfo, verify=True)
+        if info is not None:
+            info.update({"benders": got["status"], "bendersSeconds": round(time.perf_counter() - t0, 2)})
+        if got["status"] == "optimal":
+            return got
+        start = binfo.get("quantities")
+    elif info is not None:
+        info["benders"] = f"not applicable: {why}"
+    return solve(auction, bids, round_hash, measured=measured, start_quantities=start)
+
+
 def _requirement_row(r, bids: list[tuple[Entry, Bid]]) -> tuple[dict[tuple[str, str], float], float, float]:
     """One requirement as a row over quantities: coefficients, bound, and the largest value the row can take.
     A product of rates becomes a sum of logarithms; the tolerance on its bound is for the floating-point
