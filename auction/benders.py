@@ -207,13 +207,18 @@ def solve(auction: Auction, bids: list[tuple[winner.Entry, Bid]], round_hash: st
         if left <= 0:
             break
         gap = (state["ub"] - state["lb"]) / state["ub"] if state["lb"] > -INF else 1.0
-        h.setOptionValue("mip_rel_gap", rel_gap if exact or gap <= rel_gap else max(rel_gap, gap / 4))
+        used = 0.0 if exact or gap <= rel_gap else max(rel_gap, gap / 4)
+        h.setOptionValue("mip_rel_gap", used)
         exact = False
         h.setOptionValue("time_limit", max(0.1, left))
         h.run()
         hi = h.getInfo()
-        master_optimal = h.getModelStatus() == hs.HighsModelStatus.kOptimal and hi.mip_gap <= 0.0
-        state["lb"] = max(state["lb"], hi.mip_dual_bound)
+        master_optimal = h.getModelStatus() == hs.HighsModelStatus.kOptimal and used == 0.0
+        bound = hi.mip_dual_bound
+        if used > 0.0 and hi.primal_solution_status == 2:
+            # pruning by the relative gap, HiGHS reports a bound up to that gap above the master's optimum
+            bound = min(bound, hi.objective_function_value * (1.0 - used))
+        state["lb"] = max(state["lb"], bound)
         mark()
         if state["lb"] >= state["ub"] - 0.5 or (state["ub"] - state["lb"]) / state["ub"] <= rel_gap:
             break

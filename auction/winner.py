@@ -393,7 +393,8 @@ def _scenario_rows(m: _Model, scenario, bids: dict[str, Bid], xs, ys) -> None:
 def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = None,
                settings: dict | None = None):
     """settings, for measurements only: {"mipGap": relative gap, "threads": n, "trace": [seconds, ...]}.
-    With a gap above 0 a solution within the gap is "gap-limit", never "optimal", so check_award refuses it.
+    With a gap above 0 a solution within the gap is "gap-limit", never "optimal", so check_award refuses it;
+    the trace's bounds are then HiGHS's, which may stand above the optimum by up to that gap.
     trace records the best solution and bound as they stood at each of the given times."""
     settings = settings or {}
     h, highspy = _highs()
@@ -443,8 +444,12 @@ def _run_highs(m: _Model, time_limit: float | None, start: list[float] | None = 
     if status == highspy.HighsModelStatus.kInfeasible:
         return "infeasible", None, info, solver
     if status == highspy.HighsModelStatus.kOptimal:
-        proven = rel_gap == 0.0 or hi.mip_gap <= 0.0
-        return ("optimal" if proven else "gap-limit"), list(h.getSolution().col_value), info, solver
+        if rel_gap > 0.0:
+            # HiGHS 1.16 prunes by the relative gap and then reports the bound equal to the solution
+            # (gap 0) even when a cheaper award exists (P9): only "within rel_gap" is proven
+            info["bound"] = min(hi.mip_dual_bound, hi.objective_function_value * (1.0 - rel_gap))
+            return "gap-limit", list(h.getSolution().col_value), info, solver
+        return "optimal", list(h.getSolution().col_value), info, solver
     if status == highspy.HighsModelStatus.kTimeLimit and hi.primal_solution_status == 2:
         return "time-limit", list(h.getSolution().col_value), info, solver
     return "failed: " + h.modelStatusToString(status), None, info, solver

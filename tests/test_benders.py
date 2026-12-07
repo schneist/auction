@@ -51,6 +51,20 @@ class BendersTest(unittest.TestCase):
                     self.assertEqual((again["status"], again["total"]), ("optimal", best["total"]),
                                      (seed, n_sup, n_items, policy))
 
+    def test_gap_setting_never_claims_optimal(self):
+        """With a relative gap HiGHS 1.16 reported gap 0 and a bound equal to an award 887 cents above
+        the optimum (P7, seed 10, 10 x 10, variant B, total): such a run is gap-limit, and its bound is
+        at most the optimum."""
+        from pilot import run_multi
+        a, bids, rh, _ = run_multi.instance(10, 10, 10, "total", "B", 5, 5000.0)
+        exact = winner.solve(a, bids, rh)
+        info = {}
+        loose = winner.solve(a, bids, rh, info=info, settings={"mipGap": 1e-4, "threads": 1})
+        self.assertEqual(exact["status"], "optimal")
+        self.assertEqual(loose["status"], "gap-limit")
+        self.assertLessEqual(info["bound"], exact["total"])
+        self.assertLessEqual(loose["total"], exact["total"] * (1 + 1e-4))
+
     def test_refuses_other_rounds(self):
         rng = random.Random(3)
         refused = 0
