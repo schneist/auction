@@ -78,6 +78,18 @@
     <div id="confirmed" hidden>
       <p class="ok"><span data-t="signed">Signed:</span> <code id="confirmed-hash"></code></p>
       <a id="export" class="button" data-t="export">Download bid.json and confirm.txt</a>
+      <div id="sealed-box">
+        <h3 data-t="sealedTitle">Sealed submission</h3>
+        <p data-t="sealedHelp">If the buyer asks for sealed bids: seal the bid, send only its commitment before the deadline, and send the bid itself after the deadline. The commitment fixes your bid and your place in the order of submission without showing the bid.</p>
+        <button type="button" id="seal" class="secondary" data-t="seal">Seal this bid</button>
+        <div id="sealed" hidden>
+          <p><span data-t="commitmentIs">Commitment:</span> <code id="commitment"></code></p>
+          <a id="download-commit" class="button" data-t="downloadCommit">1. Download commit.json and send it before the deadline</a>
+          <label><span data-t="receiptHelp">2. Add the buyer's receipt (receipt.json):</span> <input type="file" id="receipt" accept=".json,application/json"></label>
+          <p id="receipt-status" class="ok" hidden></p>
+          <p data-t="revealHelp">3. After the deadline: download the bid above (now with nonce.txt) and send it to the buyer.</p>
+        </div>
+      </div>
     </div>
     <button type="button" id="restart" class="secondary" data-t="restart">Start a new bid for this auction</button>
   </section>

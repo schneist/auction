@@ -1,0 +1,189 @@
+{
+  "description": "Auctioneer side, sealed submission: close a round from the bids revealed in auctions/<auction>/bids/ whose commitment is in the sealed receipt log auctions/<auction>/commitments/log.json (with the order of submission for ties), determine the winners with HiGHS, check the award independently, write the report. No agent step: no model sees any bid.",
+  "params": {
+    "auction": "^[a-z0-9][a-z0-9-]{0,39}$"
+  },
+  "envelope": {
+    "allowedOps": [
+      "Shell"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 20,
+    "maxDepth": 0,
+    "shellAllowlist": [
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "bin/auction.py"
+        ]
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "validate",
+          "auctions/${auction}/auction.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The announcement is not valid; see the check above.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "close",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/bids",
+          "auctions/${auction}/round/round.json",
+          "auctions/${auction}/commitments/log.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Closing the round failed; see above.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "solve",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/round/round.json",
+          "auctions/${auction}/round/award.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "Winner determination failed or its result did not pass the check; no award was written.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "check-award",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/round/round.json",
+          "auctions/${auction}/round/award.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The award does not pass the independent check.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "report",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/round/round.json",
+          "auctions/${auction}/round/award.json",
+          "auctions/${auction}/round/report.md"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "report",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/round/round.json",
+          "auctions/${auction}/round/award.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Round closed and solved. Result: auctions/${auction}/round/report.md (award.json, round.json alongside).",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

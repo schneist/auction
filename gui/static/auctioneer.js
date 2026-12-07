@@ -27,6 +27,14 @@ const T = {
     badAmount: "amounts: digits with at most {n} decimal places, e.g. 20000 or 20000,50", none: "none", optimal: "optimal", infeasible: "infeasible: the bids cannot cover the demand",
     checkedOk: "checked independently: ok", checkedBad: "independent check FAILED", total: "Total", solver: "Solver", round: "Round",
     noAuction: "No announcement yet: create one.", removeItem: "remove", confirmRemove: "Move this bid out of the inbox?",
+    sealedTitle: "Sealed submission (optional)", commitHelp: "Receive a commitment (commit.json):",
+    sealedHelp: "Before the deadline suppliers send only a commitment (commit.json); each gets a receipt with its place in the log. Close the deadline, then add the bids they reveal. Between equally cheap awards the earliest commitment wins.",
+    commitment: "Commitment", receipt: "Receipt", sealLog: "Close the deadline", downloadReceipt: "download receipt.json",
+    confirmSeal: "Close the deadline? No commitment can be received afterwards.",
+    openLog: "{n} commitments received; the deadline is open. Bids can be added once it is closed.",
+    closedLog: "Deadline closed with {n} commitments; log head {head}. Add the bids the suppliers reveal.",
+    clearMode: "This auction collects bids in the clear.", place: "place", ties: "Ties: earliest submission, order",
+    badCommit: "This file is not a commitment (JSON expected).",
     noBids: "No bids yet.", of: "of", noRules: "No rules: base prices only.", totalLegend: "total", unitLegend: "per unit",
   },
   de: {
@@ -54,6 +62,14 @@ const T = {
     badAmount: "Beträge: Ziffern mit höchstens {n} Nachkommastellen, z. B. 20000 oder 20000,50", none: "keine", optimal: "optimal", infeasible: "unlösbar: Die Gebote decken den Bedarf nicht",
     checkedOk: "unabhängig geprüft: in Ordnung", checkedBad: "unabhängige Prüfung FEHLGESCHLAGEN", total: "Summe", solver: "Solver", round: "Runde",
     noAuction: "Noch keine Ausschreibung: Legen Sie eine an.", removeItem: "entfernen", confirmRemove: "Dieses Gebot aus dem Eingang nehmen?",
+    sealedTitle: "Verdeckte Abgabe (optional)", commitHelp: "Commitment annehmen (commit.json):",
+    sealedHelp: "Vor der Frist senden Lieferanten nur ein Commitment (commit.json); jeder erhält eine Quittung mit seinem Platz im Buch. Schließen Sie die Frist, dann fügen Sie die aufgedeckten Gebote hinzu. Unter gleich billigen Zuschlägen gewinnt das früheste Commitment.",
+    commitment: "Commitment", receipt: "Quittung", sealLog: "Frist schließen", downloadReceipt: "receipt.json herunterladen",
+    confirmSeal: "Frist schließen? Danach kann kein Commitment mehr angenommen werden.",
+    openLog: "{n} Commitments erhalten; die Frist läuft. Gebote können erst nach dem Schließen hinzugefügt werden.",
+    closedLog: "Frist geschlossen mit {n} Commitments; Kopf des Buchs {head}. Fügen Sie die aufgedeckten Gebote hinzu.",
+    clearMode: "Diese Ausschreibung sammelt Gebote offen.", place: "Platz", ties: "Gleichstand: früheste Abgabe, Reihenfolge",
+    badCommit: "Diese Datei ist kein Commitment (JSON erwartet).",
     noBids: "Noch keine Gebote.", of: "von", noRules: "Keine Regeln: nur Grundpreise.", totalLegend: "gesamt", unitLegend: "je Einheit",
   },
 };
@@ -187,7 +203,7 @@ function render(s) {
   const opt = [...$("auction-select").options].find((o) => o.value === s.auction.id);
   if (opt) opt.textContent = `${s.auction.id} · ${s.bids.length} ${t("s2").toLowerCase()}${s.round ? " · " + t("s4").toLowerCase() : ""}`;
   fillEditor(s.auction);
-  const locked = s.bids.length > 0 || !!s.round;
+  const locked = s.bids.length > 0 || !!s.round || !!s.commitments;
   setEditorLocked(locked);
   $("save-announcement").disabled = locked;
   $("download-announcement").hidden = false;
@@ -195,7 +211,27 @@ function render(s) {
   $("a-issues").replaceChildren();
 
   $("s-inbox").hidden = false;
-  $("import").disabled = !!s.round;
+  const c = s.commitments;
+  const clear = !c && s.bids.length > 0;
+  $("commit").disabled = !!s.round || clear || (c && c.sealed);
+  $("import").disabled = !!s.round || (c && !c.sealed);
+  $("commitments").hidden = !c;
+  $("seal-log").hidden = !c || c.sealed || !!s.round;
+  $("sealed-note").hidden = !c && !clear;
+  $("sealed-note").textContent = c ? fill(t(c.sealed ? "closedLog" : "openLog"), { n: c.count, head: c.head.slice(0, 15) + "…" }) : t("clearMode");
+  const ctb = $("commitments").querySelector("tbody");
+  ctb.replaceChildren();
+  for (const e of (c ? c.entries : [])) {
+    const tr = el("tr");
+    tr.appendChild(el("td", e.n, "num"));
+    tr.appendChild(el("td", e.commitment.slice(0, 23) + "…"));
+    const td = el("td");
+    const a = el("a", t("downloadReceipt"));
+    a.href = `/api/auction/${encodeURIComponent(s.auction.id)}/download/receipt-${e.n}`;
+    td.appendChild(a);
+    tr.appendChild(td);
+    ctb.appendChild(tr);
+  }
   const tb = $("bids").querySelector("tbody");
   tb.replaceChildren();
   if (!s.bids.length) {
@@ -208,7 +244,8 @@ function render(s) {
   for (const b of s.bids) {
     const tr = el("tr");
     tr.appendChild(el("td", b.bidder));
-    tr.appendChild(el("td", b.status === "accepted" ? t("accepted") : `${t("rejected")}: ${b.reason}`, b.status === "accepted" ? "ok" : "bad"));
+    tr.appendChild(el("td", b.status === "accepted" ? t("accepted") + (b.position ? ` · ${t("place")} ${b.position}` : "")
+      : `${t("rejected")}: ${b.reason}`, b.status === "accepted" ? "ok" : "bad"));
     tr.appendChild(el("td", b.hash ? b.hash.slice(0, 15) + "…" : ""));
     const td = el("td");
     if (b.view) {
@@ -387,7 +424,8 @@ function renderAward(r, a) {
     text: `${c.awarded} ${t("of")} ${c.demand} ${c.unit}`,
   }))));
   const sv = r.solver || {};
-  $("award-meta").textContent = `${t("solver")}: ${sv.name || ""} ${sv.version || ""}, threads ${sv.threads}, seed ${sv.seed} · ${t("round")}: ${r.roundHash}`;
+  $("award-meta").textContent = `${t("solver")}: ${sv.name || ""} ${sv.version || ""}, threads ${sv.threads}, seed ${sv.seed} · ${t("round")}: ${r.roundHash}`
+    + (r.ties ? ` · ${t("ties")} ${r.ties.order.join(", ")}` : "");
   $("publish").hidden = !r.checked || r.status !== "optimal";
   $("published").hidden = !r.published;
   $("published").textContent = r.published ? `${t("publishedAt")} ${r.publishedPath}: ${t("commitHint")}` : "";
@@ -417,6 +455,23 @@ function wire() {
   $("save-announcement").addEventListener("click", () => guard(async () => {
     const s = await api("POST", "/api/announcement", { announcement: readEditor() });
     await loadList(s.auction.id);
+  }));
+  $("commit").addEventListener("change", () => guard(async () => {
+    const f = $("commit").files[0];
+    if (!f) return;
+    try {
+      let commit;
+      try { commit = JSON.parse(await f.text()); } catch (e) { throw new Error(t("badCommit")); }
+      current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/commit`, { commit });
+      render(current);
+    } finally {
+      $("commit").value = "";
+    }
+  }));
+  $("seal-log").addEventListener("click", () => guard(async () => {
+    if (!window.confirm(t("confirmSeal"))) return;
+    current = await api("POST", `/api/auction/${encodeURIComponent(current.auction.id)}/seal`, {});
+    render(current);
   }));
   $("import").addEventListener("change", () => guard(async () => {
     const f = $("import").files[0];

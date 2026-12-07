@@ -98,5 +98,7 @@ Measured in [M2](../measure/results/m2-2026-12-01.md), 31 cases × 10 runs: 209 
   the first line of every run.
 - ase refuses a record log inside the workspace; `bin/bid` writes it to `$ASE_RECORDS`
   (default `~/.ase-records`). In Docker, mount a folder there to keep it.
-- Submission is in the clear; sealed submission (commit-reveal) comes with the
-  auctioneer side.
+- Sealed submission (commit-reveal): in the GUI, step 5 "Seal bid" stores `nonce.txt` and
+  offers `commit.json` to send before the deadline; the receipt from the auctioneer is added
+  there and checked; after the deadline the export carries `nonce.txt` as well. On the command
+  line: `commit`, then the reveal after the deadline (README, "How a bid gets in").

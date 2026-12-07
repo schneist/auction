@@ -8,12 +8,21 @@
                                         or a valid DIR/bid.json
   confirm       AUCTION BID OUT         write the confirmation (auction, bidder, hash)
   check-confirm AUCTION BID CONFIRM     the confirmation matches this valid bid
-  close         AUCTION BIDS OUT        collect confirmed bids from BIDS/<bidder>/ into OUT
+  commit        AUCTION BID DIR         sealed submission: write DIR/commit.json (send it) and
+                                        DIR/nonce.txt (keep it until the reveal)
+  receive       AUCTION LOG COMMIT RECEIPT  append a commitment to the receipt log (created if
+                                        missing), write the receipt for the bidder
+  seal-log      AUCTION LOG             the deadline: no commitment is received after
+  verify-receipt PUBLIC RECEIPT         as a supplier: your commitment's position in the published log
+  close         AUCTION BIDS OUT [LOG]  collect confirmed bids from BIDS/<bidder>/ into OUT; with the
+                                        sealed LOG only bids whose commitment (nonce.txt) is in it,
+                                        and the order of submission for ties
   solve         AUCTION ROUND OUT [MEASURED]  winner determination (HiGHS) into OUT; with MEASURED the
                                         requirements count the worse of claim and measurement
   check-award   AUCTION ROUND AWARD     the award is feasible and adds up (independent of the solver)
   report        AUCTION ROUND AWARD [OUT]  the result in plain language
-  publish       AUCTION ROUND AWARD OUT    what of the round may be public (public.json)
+  publish       AUCTION ROUND AWARD OUT [LOG]  what of the round may be public (public.json); the
+                                        sealed LOG of a sealed round is published with it
   scenario      AUCTION ROUND SCENARIO OUT what-if award under side constraints (thesis §4.2)
   ask-price     AUCTION ROUND BIDDER WANT  price feedback: the lump-sum discount BIDDER would have needed
                                         to win the quantities in WANT ({"item": quantity}, §4.2.1)
@@ -300,11 +309,82 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
             return _fail(wrong, out)
         print(f"ok sealed {digest}", file=out)
         return 0
-    if cmd == "close" and len(args) == 3:
+    if cmd == "commit" and len(args) == 3:
+        from . import sealed
+        auction, bid, digest, issues = _load(args[0], args[1])
+        if issues:
+            return _fail(issues, out)
+        d = Path(args[2])
+        if (d / "nonce.txt").exists():
+            return _fail([Issue("NonceExists", str(d / "nonce.txt"), "a nonce is already there; it is never overwritten")], out)
+        bid_data, _ = _read(args[1])
+        nonce = sealed.new_nonce()
+        d.mkdir(parents=True, exist_ok=True)
+        for name, text in (("nonce.txt", nonce + "\n"), ("commit.json", _json(sealed.commit_file(auction.id, bid_data, nonce)))):
+            failed = _write(str(d / name), text, out)
+            if failed is not None:
+                return failed
+        print(f"ok committed {digest} -> {d / 'commit.json'} (send it); keep {d / 'nonce.txt'} until the reveal", file=out)
+        return 0
+    if cmd in ("receive", "seal-log") and len(args) == (4 if cmd == "receive" else 2):
+        from . import sealed
         auction, _, _, issues = _load(args[0], None)
         if issues:
             return _fail(issues, out)
-        data, issues = winner.close(auction, args[1])
+        if cmd == "receive" and not Path(args[1]).exists():
+            log = sealed.new_log(auction.id)
+        else:
+            log, issues = _read(args[1])
+            if issues:
+                return _fail(issues, out)
+            issues = sealed.log_issues(log, auction.id, args[1])
+            if issues:
+                return _fail(issues, out)
+        if cmd == "seal-log":
+            if log["sealed"]:
+                return _fail([Issue("LogSealed", args[1], "the log is already sealed")], out)
+            log["sealed"] = True
+            failed = _write(args[1], _json(log), out)
+            if failed is not None:
+                return failed
+            print(f"ok sealed {len(log['entries'])} commitments, head {sealed.head(log)}", file=out)
+            return 0
+        commit, issues = _read(args[2])
+        if issues:
+            return _fail(issues, out)
+        receipt, issues = sealed.receive(log, commit, args[2])
+        if issues:
+            return _fail(issues, out)
+        for path, data in ((args[1], log), (args[3], receipt)):
+            failed = _write(path, _json(data), out)
+            if failed is not None:
+                return failed
+        print(f"ok received entry {receipt['n']} {receipt['hash']} -> {args[3]}", file=out)
+        return 0
+    if cmd == "verify-receipt" and len(args) == 2:
+        from . import sealed
+        doc, issues = _read(args[0])
+        if not issues:
+            receipt, issues = _read(args[1])
+        if issues:
+            return _fail(issues, out)
+        log = doc.get("commitments", doc) if isinstance(doc, dict) else doc
+        lines, issues = sealed.verify_receipt(log, receipt, args[1])
+        if issues:
+            return _fail(issues, out)
+        for line in lines:
+            print(line, file=out)
+        return 0
+    if cmd == "close" and len(args) in (3, 4):
+        auction, _, _, issues = _load(args[0], None)
+        if issues:
+            return _fail(issues, out)
+        log = None
+        if len(args) == 4:
+            log, issues = _read(args[3])
+            if issues:
+                return _fail(issues, out)
+        data, issues = winner.close(auction, args[1], log, args[3] if len(args) == 4 else "log.json")
         if issues:
             return _fail(issues, out)
         failed = _write(args[2], _json(data), out)
@@ -334,7 +414,7 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
                     issues = [Issue(i.code, f"{args[3]}:{i.path}", i.message) for i in parse_measured(measured, auction, {e.bidder: b for e, b in bids})]
                 if issues:
                     return _fail(issues, out)
-            award = winner.award(auction, bids, rh, measured=measured)
+            award = winner.award(auction, bids, rh, measured=measured, order=winner.round_order(data))
             issues = winner.check_award(auction, bids, rh, award, args[2])
             if issues:  # never write an award that does not pass the independent check
                 return _fail(issues, out)
@@ -361,10 +441,10 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
         else:
             out.write(text)
         return 0
-    if cmd == "publish" and len(args) == 4:
+    if cmd == "publish" and len(args) in (4, 5):
         from . import public
         datas = []
-        for path in args[:3]:
+        for path in args[:3] + args[4:]:
             data, issues = _read(path)
             if issues:
                 return _fail(issues, out)
@@ -372,7 +452,7 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
         auction, issues = parse_auction(datas[0])
         if issues:
             return _fail(issues, out)
-        doc, issues = public.publish(auction, datas[0], datas[1], datas[2])
+        doc, issues = public.publish(auction, datas[0], datas[1], datas[2], datas[3] if len(datas) == 4 else None)
         if issues:
             return _fail(issues, out)
         failed = _write(args[3], _json(doc), out)

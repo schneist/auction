@@ -130,6 +130,38 @@ class GuiApiTest(unittest.TestCase):
         names = sorted(zipfile.ZipFile(io.BytesIO(data)).namelist())
         self.assertEqual(names, ["acme/bid.json", "acme/confirm.txt"])
 
+    def test_sealed_submission(self):
+        """Seal the signed bid: commit.json to send, nonce.txt kept; the buyer's receipt is checked
+        against the commitment; the export becomes the reveal, with nonce.txt. A new bid moves all of
+        it into the history."""
+        from auction import sealed
+        aid = self.create()
+        self.translate(aid)
+        expected = self.file_hash(aid)
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/seal", {})[0], 409)  # not signed yet
+        self.call("POST", f"/api/auction/{aid}/confirm", {"hash": expected, "prefix": prefix(expected)})
+        status, s = self.call("POST", f"/api/auction/{aid}/seal", {})
+        self.assertEqual(status, 200, s)
+        nonce = (self.bid_dir(aid) / "nonce.txt").read_text().strip()
+        data = json.loads((self.bid_dir(aid) / "bid.json").read_text())
+        self.assertEqual(s["sealed"]["commitment"], sealed.commitment(aid, "acme", expected, nonce))
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/seal", {})[0], 409)  # the nonce is never replaced
+        status, commit = self.call("GET", f"/api/auction/{aid}/commit")
+        self.assertEqual((status, commit), (200, sealed.commit_file(aid, data, nonce)))
+        log = sealed.new_log(aid)  # what the buyer does
+        receipt, _ = sealed.receive(log, commit, "commit.json")
+        wrong = dict(receipt, commitment="sha256:" + "2" * 64)
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/receipt", {"receipt": wrong})[0], 409)
+        status, s = self.call("POST", f"/api/auction/{aid}/receipt", {"receipt": receipt})
+        self.assertEqual((status, s["sealed"]["receipt"]), (200, receipt))
+        status, z = self.call("GET", f"/api/auction/{aid}/export")
+        self.assertEqual(sorted(zipfile.ZipFile(io.BytesIO(z)).namelist()), ["acme/bid.json", "acme/confirm.txt", "acme/nonce.txt"])
+        _, s = self.call("POST", f"/api/auction/{aid}/restart", {})
+        self.assertIsNone(s["sealed"])
+        self.assertFalse((self.bid_dir(aid) / "nonce.txt").exists())
+        kept = next((self.ws / "auctions" / aid / "history").iterdir())
+        self.assertTrue((kept / "nonce.txt").is_file() and (kept / "receipt.json").is_file())
+
     def test_questions(self):
         aid = self.create()
         os.environ["FAKE_ASE_MODE"] = "questions"
