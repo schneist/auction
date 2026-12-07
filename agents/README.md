@@ -1505,3 +1505,18 @@ with the same busy places; the queue chooses the same at list prices and with a 
 period of one minute and no two orders in a minute every clearing has one order. In the core:
 one busy place by hand (354 instead of 294), 40 random rounds with busy places against trying
 every way, counter-checks red for the solver's row, the check and the exact starts.
+
+## Check of the statement on the clearing period: `theorie/periode.py` (2026-12-07)
+
+Statement P of `knowledge/o71/theorie.md` in ase: orders of one class arrive at one supplier every a minutes, a
+session of n orders saves the fixed part F for every order after the first (the measured line of trial 31), an
+order costs w a minute of waiting. A bundle of n gains (n − 1) F − w a n (n − 1) / 2 against serving on arrival;
+it gains exactly if w a n < 2 F, and the bundle size with the most gain per minute is the smallest n with
+w a n (n + 1) ≥ 2 F. `periode.py` checks this on 200 cases (2 suppliers, the 4 classes of the table of trial 29,
+w of 1 to 100 cents a minute, gaps of 1 to 60 minutes, sizes 1 to 40): the gain counted directly, with the price
+the bid in LESS asks for the session (`less.best_price`) and the waiting of every order added up, equals the
+formula in every case, its sign is as stated, and the best size found by trying every size is the stated one.
+Bundling two orders pays in 120 of the 200 cases. Counter-checks (`tools/gegenprobe.sh`): the rule with n² in
+place of n (n + 1) fails in 68 places, the threshold F in place of 2 F in 603. `theorie/periode.json`. A
+calculation, no runs. The statement covers one class at one supplier in an even stream; it is not a check of
+trial 34, where orders that have nothing to bundle wait as well.
