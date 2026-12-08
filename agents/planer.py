@@ -332,6 +332,8 @@ def auswerten(out, runs):
                     row.update({"infeasible": got, "surplus": 0, "exchange": regeln.cleared(rnd["bids"], rnd["orders"])[3]["surplus"]})
                 else:
                     assert simulate(rnd, plan, places) == got[0], ("second way", bidder, rid, run.name, got[0])
+                    # the exchange's optimum bounds every feasible plan (L#33): a plan above it means the solver is wrong
+                    assert got[0] <= got[2], ("a plan above the exchange's optimum", bidder, rid, run.name, got)
                     row.update({"surplus": got[0], "done": got[1], "exchange": got[2]})
                 rows.append(row)
     summary = []

@@ -1808,3 +1808,55 @@ Duration 32 s.
   lets stages on a place overlap is caught by the first check.
 - Limits: drawn orders of arrival, not all; ten rounds a setting; all orders there at once (one
   clearing); time from stated durations; nobody behaves strategically in the two ways.
+
+## Trial 41: a model as central coordinator (2026-12-08)
+
+`planer.py`, `round41/`. One model call plans a whole round: it is given every order with its true worth
+and cost of waiting and every offer, and answers which orders are done, which supplier runs each stage
+and, where a supplier has places, the runs on each place in order. A plan is timed by
+`exchange.left_shift`, as the exchange times its own award, and measured as the exchange is measured
+(true worth less waiting less the LESS price of each supplier). Models without tools, `melden.sh`.
+
+Probe on the small rounds of trial 35 (`probe.json`, 3 rounds, 9 calls, 0.18 USD): every plan of haiku,
+sonnet and opus feasible and at the exchange's surplus.
+
+Series on the 80 larger rounds of trial 40 (`serie-gross.json`), one run per round and model, 240 calls,
+11.46 USD; 12 runs of 20 rounds side by side, 242 to 1323 s each. The prompt gives each stage's time at
+each supplier in milliseconds (stages counted until accepted take longer at a supplier with a lower rate).
+
+| buyers | places | discount | orders | queue (trial 40), mean | haiku (at optimum) | sonnet | opus |
+|---|---|---|---|---|---|---|---|
+| 4 to 6 | 1 | none | 86 | 95.4 % | 100.0 % (10) | 99.7 % (7) | 100.0 % (10) |
+| | 1 | large | 74 | 98.3 % | 99.2 % (8) | 99.6 % (7) | 99.2 % (8) |
+| | 3 | none | 81 | 96.8 % | 100.0 % (10) | 99.9 % (8) | 100.0 % (9) |
+| | 3 | large | 68 | 97.6 % | 99.9 % (8) | 99.8 % (8) | 100.0 % (10) |
+| 8 to 12 | 1 | none | 155 | 94.0 % | 99.9 % (9) | 99.8 % (8) | 99.9 % (7) |
+| | 1 | large | 147 | 95.4 % | 99.1 % (7) | 98.0 % (6) | 98.9 % (8) |
+| | 3 | none | 140 | 97.5 % | 99.9 % (9) | 99.8 % (7) | 100.0 % (10) |
+| | 3 | large | 135 | 97.2 % | 99.9 % (9) | 99.9 % (8) | 100.0 % (10) |
+
+(Shares of the exchange's surplus at true statements; in brackets the rounds of ten at exactly the
+optimum.)
+
+- All 240 plans are feasible. Over all 80 rounds haiku reaches 99.72 %, sonnet 99.47 %, opus 99.70 % of
+  the exchange; the queue of trial 40 96.24 %, the contract net 96.42 %. The three worst plans are all on
+  one round, `gross-1p-grosser-rabatt-3` (one place, large discount, optimum 7969): sonnet 90.6 %, opus
+  90.9 %, haiku 93.9 %; every other plan is at 96.4 % or above.
+- So given the true values, a model plans almost as well as the solver, also with places and order on
+  rounds of up to 24 orders. What a central model cannot do by itself is learn the true values: it has to
+  ask the buyers, and trials 35 and 38 show that models state less where that pays (pay-as-bid, the
+  trap). The exchange's pivot rule makes the true statement the best one. The gain of the exchange over a
+  central model lies in the incentive, not in the computation.
+- Cost: haiku 0.39 USD, sonnet 2.61 USD, opus 8.46 USD for 80 calls each. One opus call on
+  `gross-1p-grosser-rabatt-3` took 133 015 output tokens over two turns and 871 s and cost 3.59 USD; its
+  plan reached 90.9 % of the optimum (7247 of 7969), the same round as the worst plan.
+- Checks (L#27, L#33): on every round the exchange's award written as a plan is feasible and at its
+  surplus, by `left_shift` and by a second way, a run-by-run simulation of the places
+  (`planer.simulate`); every model plan is measured both ways and the two agree (asserted); no plan is
+  above the exchange's optimum (asserted); the rounds are the ones trial 40 wrote (same surplus and number
+  of orders in all 80); a plan over the capacity is infeasible; a second stage before the first on one
+  place is a circle. Gegenproben (`tools/gegenprobe.sh` of ase), each red for its reason: order on a place
+  reversed, waiting not counted, circle not caught, rounds drawn differently, a place that does not wait
+  in the second way, the bound check made strict.
+- Limits: one run per round and model; true values given, so this measures planning, not asking; all
+  orders there at once; a model sees the whole round in one prompt, which grows with the round.

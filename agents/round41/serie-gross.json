@@ -1,0 +1,2436 @@
+{
+ "rows": [
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00367609,
+   "done": 3,
+   "exchange": 2172,
+   "round": "klein-1p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 2172
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00653109,
+   "done": 8,
+   "exchange": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 7256
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0045033899999999995,
+   "done": 6,
+   "exchange": 4563,
+   "round": "klein-1p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 4563
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00486089,
+   "done": 6,
+   "exchange": 3354,
+   "round": "klein-1p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3354
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00285629,
+   "done": 6,
+   "exchange": 1974,
+   "round": "klein-1p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 1974
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00305139,
+   "done": 6,
+   "exchange": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 5303
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00473559,
+   "done": 7,
+   "exchange": 4407,
+   "round": "klein-1p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 4407
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00422379,
+   "done": 7,
+   "exchange": 4767,
+   "round": "klein-1p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 4767
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00281689,
+   "done": 7,
+   "exchange": 5351,
+   "round": "klein-1p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 5351
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0026597900000000004,
+   "done": 6,
+   "exchange": 4774,
+   "round": "klein-1p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 4774
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0020540899999999997,
+   "done": 4,
+   "exchange": 2616,
+   "round": "klein-1p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 2616
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00263129,
+   "done": 6,
+   "exchange": 3463,
+   "round": "klein-1p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 3463
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00411629,
+   "done": 3,
+   "exchange": 882,
+   "round": "klein-1p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 882
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.004313000000000001,
+   "done": 7,
+   "exchange": 3072,
+   "round": "klein-1p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 2962
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00402309,
+   "done": 2,
+   "exchange": 804,
+   "round": "klein-1p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 804
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00291069,
+   "done": 5,
+   "exchange": 3966,
+   "round": "klein-1p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 3966
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00413729,
+   "done": 4,
+   "exchange": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 1624
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0021783899999999997,
+   "done": 5,
+   "exchange": 2067,
+   "round": "klein-1p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 2067
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00597829,
+   "done": 10,
+   "exchange": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7488
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00382219,
+   "done": 4,
+   "exchange": 3035,
+   "round": "klein-1p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 3035
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.004719930000000001,
+   "done": 7,
+   "exchange": 3774,
+   "round": "klein-3p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 3774
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00219819,
+   "done": 5,
+   "exchange": 3348,
+   "round": "klein-3p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 3348
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0032221899999999998,
+   "done": 5,
+   "exchange": 3503,
+   "round": "klein-3p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 3503
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00383459,
+   "done": 6,
+   "exchange": 3107,
+   "round": "klein-3p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3107
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00267359,
+   "done": 2,
+   "exchange": 601,
+   "round": "klein-3p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 601
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0029309900000000005,
+   "done": 6,
+   "exchange": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 4526
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00268379,
+   "done": 6,
+   "exchange": 3706,
+   "round": "klein-3p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 3706
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00523199,
+   "done": 7,
+   "exchange": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 4219
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0032960900000000002,
+   "done": 5,
+   "exchange": 4314,
+   "round": "klein-3p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 4314
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0026464900000000005,
+   "done": 7,
+   "exchange": 4541,
+   "round": "klein-3p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 4541
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00357939,
+   "done": 3,
+   "exchange": 1812,
+   "round": "klein-3p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 1785
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00359669,
+   "done": 3,
+   "exchange": 1085,
+   "round": "klein-3p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 1085
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0032278899999999998,
+   "done": 4,
+   "exchange": 2137,
+   "round": "klein-3p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 2137
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00489839,
+   "done": 4,
+   "exchange": 2232,
+   "round": "klein-3p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 2232
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00424829,
+   "done": 7,
+   "exchange": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 4079
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00283819,
+   "done": 4,
+   "exchange": 1579,
+   "round": "klein-3p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 1578
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00258229,
+   "done": 3,
+   "exchange": 2440,
+   "round": "klein-3p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 2440
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00349159,
+   "done": 5,
+   "exchange": 3864,
+   "round": "klein-3p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 3864
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00392839,
+   "done": 4,
+   "exchange": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 1809
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00281299,
+   "done": 4,
+   "exchange": 2809,
+   "round": "klein-3p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 2809
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.011689890000000001,
+   "done": 9,
+   "exchange": 4619,
+   "round": "gross-1p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 4619
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00526729,
+   "done": 10,
+   "exchange": 6568,
+   "round": "gross-1p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 6568
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00466669,
+   "done": 6,
+   "exchange": 3464,
+   "round": "gross-1p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 3464
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00281079,
+   "done": 6,
+   "exchange": 2868,
+   "round": "gross-1p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 2868
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.013572890000000002,
+   "done": 9,
+   "exchange": 5094,
+   "round": "gross-1p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 5094
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00386829,
+   "done": 6,
+   "exchange": 4916,
+   "round": "gross-1p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 4916
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00798449,
+   "done": 9,
+   "exchange": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 4689
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00290319,
+   "done": 12,
+   "exchange": 7847,
+   "round": "gross-1p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 7847
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00472489,
+   "done": 12,
+   "exchange": 10010,
+   "round": "gross-1p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 10010
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.015280430000000001,
+   "done": 16,
+   "exchange": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 10227
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00401039,
+   "done": 10,
+   "exchange": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 5923
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00559929,
+   "done": 6,
+   "exchange": 3243,
+   "round": "gross-1p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 3243
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.01156179,
+   "done": 10,
+   "exchange": 8100,
+   "round": "gross-1p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 8037
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.01510879,
+   "done": 12,
+   "exchange": 7969,
+   "round": "gross-1p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 7485
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00261309,
+   "done": 7,
+   "exchange": 5902,
+   "round": "gross-1p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 5902
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00599259,
+   "done": 11,
+   "exchange": 7564,
+   "round": "gross-1p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 7564
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.010553990000000001,
+   "done": 16,
+   "exchange": 12418,
+   "round": "gross-1p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 12418
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.009018590000000002,
+   "done": 5,
+   "exchange": 4432,
+   "round": "gross-1p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 4432
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.004808089999999999,
+   "done": 11,
+   "exchange": 7824,
+   "round": "gross-1p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7824
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.004521590000000001,
+   "done": 12,
+   "exchange": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 5676
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00471589,
+   "done": 7,
+   "exchange": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 5638
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00380029,
+   "done": 9,
+   "exchange": 6099,
+   "round": "gross-3p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 6099
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.008987990000000003,
+   "done": 12,
+   "exchange": 6069,
+   "round": "gross-3p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 6069
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0050634899999999995,
+   "done": 10,
+   "exchange": 3975,
+   "round": "gross-3p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3923
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0028030900000000003,
+   "done": 6,
+   "exchange": 3521,
+   "round": "gross-3p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 3521
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0025464899999999998,
+   "done": 9,
+   "exchange": 6295,
+   "round": "gross-3p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 6295
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00454449,
+   "done": 7,
+   "exchange": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 3187
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00453939,
+   "done": 11,
+   "exchange": 6453,
+   "round": "gross-3p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 6453
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.011874490000000001,
+   "done": 11,
+   "exchange": 7980,
+   "round": "gross-3p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 7980
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00468529,
+   "done": 8,
+   "exchange": 2826,
+   "round": "gross-3p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 2826
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00558482,
+   "done": 10,
+   "exchange": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 6564
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00293579,
+   "done": 5,
+   "exchange": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 2311
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0040016900000000005,
+   "done": 10,
+   "exchange": 6591,
+   "round": "gross-3p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 6591
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.005539089999999999,
+   "done": 10,
+   "exchange": 6091,
+   "round": "gross-3p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 6091
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00428289,
+   "done": 12,
+   "exchange": 3562,
+   "round": "gross-3p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 3562
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0064611899999999995,
+   "done": 13,
+   "exchange": 5273,
+   "round": "gross-3p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 5273
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.005790989999999999,
+   "done": 10,
+   "exchange": 6350,
+   "round": "gross-3p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 6300
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.0034729900000000005,
+   "done": 8,
+   "exchange": 4832,
+   "round": "gross-3p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 4832
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00534469,
+   "done": 10,
+   "exchange": 7400,
+   "round": "gross-3p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7400
+  },
+  {
+   "bidder": "haiku",
+   "costUsd": 0.00333419,
+   "done": 5,
+   "exchange": 4863,
+   "round": "gross-3p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 4863
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0726504,
+   "done": 3,
+   "exchange": 2172,
+   "round": "klein-1p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 2172
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0695704,
+   "done": 8,
+   "exchange": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 7256
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0652584,
+   "done": 6,
+   "exchange": 4563,
+   "round": "klein-1p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 4563
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0504424,
+   "done": 6,
+   "exchange": 3354,
+   "round": "klein-1p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3354
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0448304,
+   "done": 6,
+   "exchange": 1974,
+   "round": "klein-1p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 1974
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05056240000000001,
+   "done": 6,
+   "exchange": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 5303
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05383840000000001,
+   "done": 7,
+   "exchange": 4407,
+   "round": "klein-1p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 4407
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0679504,
+   "done": 7,
+   "exchange": 4767,
+   "round": "klein-1p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 4767
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0467064,
+   "done": 7,
+   "exchange": 5351,
+   "round": "klein-1p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 5351
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0408104,
+   "done": 6,
+   "exchange": 4774,
+   "round": "klein-1p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 4774
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0384544,
+   "done": 4,
+   "exchange": 2616,
+   "round": "klein-1p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 2616
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0440504,
+   "done": 6,
+   "exchange": 3463,
+   "round": "klein-1p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 3463
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0461784,
+   "done": 3,
+   "exchange": 882,
+   "round": "klein-1p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 882
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05693240000000001,
+   "done": 7,
+   "exchange": 3072,
+   "round": "klein-1p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 3072
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0463704,
+   "done": 2,
+   "exchange": 804,
+   "round": "klein-1p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 800
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.044606400000000004,
+   "done": 5,
+   "exchange": 3966,
+   "round": "klein-1p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 3966
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05411440000000001,
+   "done": 4,
+   "exchange": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 1624
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0406824,
+   "done": 5,
+   "exchange": 2067,
+   "round": "klein-1p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 2067
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.06588640000000001,
+   "done": 11,
+   "exchange": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7382
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0453144,
+   "done": 4,
+   "exchange": 3035,
+   "round": "klein-1p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 3035
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.050203000000000005,
+   "done": 7,
+   "exchange": 3774,
+   "round": "klein-3p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 3774
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0425264,
+   "done": 5,
+   "exchange": 3348,
+   "round": "klein-3p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 3348
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.047526399999999996,
+   "done": 5,
+   "exchange": 3503,
+   "round": "klein-3p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 3503
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0497104,
+   "done": 6,
+   "exchange": 3107,
+   "round": "klein-3p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3107
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.041886400000000004,
+   "done": 2,
+   "exchange": 601,
+   "round": "klein-3p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 601
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.04491439999999999,
+   "done": 6,
+   "exchange": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 4510
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0445384,
+   "done": 6,
+   "exchange": 3706,
+   "round": "klein-3p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 3706
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0669824,
+   "done": 7,
+   "exchange": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 4219
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0490504,
+   "done": 5,
+   "exchange": 4314,
+   "round": "klein-3p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 4314
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0430744,
+   "done": 7,
+   "exchange": 4541,
+   "round": "klein-3p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 4541
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0507824,
+   "done": 4,
+   "exchange": 1812,
+   "round": "klein-3p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 1812
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0557944,
+   "done": 3,
+   "exchange": 1085,
+   "round": "klein-3p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 1085
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0471504,
+   "done": 4,
+   "exchange": 2137,
+   "round": "klein-3p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 2137
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0567864,
+   "done": 4,
+   "exchange": 2232,
+   "round": "klein-3p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 2232
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05763839999999999,
+   "done": 7,
+   "exchange": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 4079
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0475144,
+   "done": 4,
+   "exchange": 1579,
+   "round": "klein-3p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 1579
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0326824,
+   "done": 3,
+   "exchange": 2440,
+   "round": "klein-3p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 2440
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.049134399999999995,
+   "done": 5,
+   "exchange": 3864,
+   "round": "klein-3p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 3864
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0505704,
+   "done": 4,
+   "exchange": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 1809
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0443824,
+   "done": 4,
+   "exchange": 2809,
+   "round": "klein-3p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 2809
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.10865040000000001,
+   "done": 10,
+   "exchange": 4619,
+   "round": "gross-1p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 4539
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0843584,
+   "done": 10,
+   "exchange": 6568,
+   "round": "gross-1p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 6568
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0569824,
+   "done": 6,
+   "exchange": 3464,
+   "round": "gross-1p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 3464
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0651504,
+   "done": 6,
+   "exchange": 2868,
+   "round": "gross-1p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 2868
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.1471144,
+   "done": 9,
+   "exchange": 5094,
+   "round": "gross-1p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 5094
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0587864,
+   "done": 6,
+   "exchange": 4916,
+   "round": "gross-1p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 4916
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0700904,
+   "done": 10,
+   "exchange": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 4687
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05700240000000001,
+   "done": 12,
+   "exchange": 7847,
+   "round": "gross-1p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 7847
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0772784,
+   "done": 12,
+   "exchange": 10010,
+   "round": "gross-1p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 10010
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.099489,
+   "done": 16,
+   "exchange": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 10299
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0674544,
+   "done": 10,
+   "exchange": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 5923
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0844464,
+   "done": 6,
+   "exchange": 3243,
+   "round": "gross-1p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 3243
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.09517840000000001,
+   "done": 10,
+   "exchange": 8100,
+   "round": "gross-1p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 8100
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 3.5910194,
+   "done": 12,
+   "exchange": 7969,
+   "round": "gross-1p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 7247
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0463944,
+   "done": 7,
+   "exchange": 5902,
+   "round": "gross-1p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 5902
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.06347839999999999,
+   "done": 11,
+   "exchange": 7564,
+   "round": "gross-1p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 7564
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.11731440000000001,
+   "done": 17,
+   "exchange": 12418,
+   "round": "gross-1p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 12373
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.058198400000000004,
+   "done": 5,
+   "exchange": 4432,
+   "round": "gross-1p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 4432
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.061790399999999995,
+   "done": 11,
+   "exchange": 7824,
+   "round": "gross-1p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7824
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0820624,
+   "done": 12,
+   "exchange": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 5732
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.061650399999999994,
+   "done": 7,
+   "exchange": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 5638
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05565840000000001,
+   "done": 9,
+   "exchange": 6099,
+   "round": "gross-3p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 6099
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0848384,
+   "done": 12,
+   "exchange": 6069,
+   "round": "gross-3p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 6069
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0950384,
+   "done": 10,
+   "exchange": 3975,
+   "round": "gross-3p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3975
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0454464,
+   "done": 6,
+   "exchange": 3521,
+   "round": "gross-3p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 3521
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0609664,
+   "done": 9,
+   "exchange": 6295,
+   "round": "gross-3p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 6295
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0662784,
+   "done": 7,
+   "exchange": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 3187
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0685144,
+   "done": 11,
+   "exchange": 6453,
+   "round": "gross-3p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 6453
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.1043744,
+   "done": 11,
+   "exchange": 7980,
+   "round": "gross-3p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 7980
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0694784,
+   "done": 8,
+   "exchange": 2826,
+   "round": "gross-3p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 2826
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.056606800000000006,
+   "done": 10,
+   "exchange": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 6564
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0489984,
+   "done": 5,
+   "exchange": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 2311
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0584944,
+   "done": 10,
+   "exchange": 6591,
+   "round": "gross-3p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 6591
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0703304,
+   "done": 10,
+   "exchange": 6091,
+   "round": "gross-3p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 6091
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0711424,
+   "done": 12,
+   "exchange": 3562,
+   "round": "gross-3p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 3562
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0880064,
+   "done": 13,
+   "exchange": 5273,
+   "round": "gross-3p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 5273
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0663584,
+   "done": 11,
+   "exchange": 6350,
+   "round": "gross-3p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 6350
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.05003439999999999,
+   "done": 8,
+   "exchange": 4832,
+   "round": "gross-3p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 4832
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.07720640000000001,
+   "done": 10,
+   "exchange": 7400,
+   "round": "gross-3p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7400
+  },
+  {
+   "bidder": "opus",
+   "costUsd": 0.0497344,
+   "done": 5,
+   "exchange": 4863,
+   "round": "gross-3p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 4863
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0267676,
+   "done": 3,
+   "exchange": 2172,
+   "round": "klein-1p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 2172
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0311016,
+   "done": 8,
+   "exchange": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 7235
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0296896,
+   "done": 6,
+   "exchange": 4563,
+   "round": "klein-1p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 4557
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.029329599999999997,
+   "done": 6,
+   "exchange": 3354,
+   "round": "klein-1p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3354
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0237676,
+   "done": 6,
+   "exchange": 1974,
+   "round": "klein-1p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 1974
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0302336,
+   "done": 6,
+   "exchange": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 5303
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.036803600000000006,
+   "done": 7,
+   "exchange": 4407,
+   "round": "klein-1p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 4323
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.034637600000000004,
+   "done": 7,
+   "exchange": 4767,
+   "round": "klein-1p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 4767
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.023603600000000002,
+   "done": 7,
+   "exchange": 5351,
+   "round": "klein-1p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 5351
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0205616,
+   "done": 6,
+   "exchange": 4774,
+   "round": "klein-1p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 4774
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0196996,
+   "done": 4,
+   "exchange": 2616,
+   "round": "klein-1p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 2616
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0224156,
+   "done": 6,
+   "exchange": 3463,
+   "round": "klein-1p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 3463
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0265616,
+   "done": 3,
+   "exchange": 882,
+   "round": "klein-1p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 882
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0221668,
+   "done": 7,
+   "exchange": 3072,
+   "round": "klein-1p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 2962
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0208016,
+   "done": 2,
+   "exchange": 804,
+   "round": "klein-1p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 800
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0220876,
+   "done": 5,
+   "exchange": 3966,
+   "round": "klein-1p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 3966
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.027607600000000003,
+   "done": 4,
+   "exchange": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 1608
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0208196,
+   "done": 5,
+   "exchange": 2067,
+   "round": "klein-1p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 2067
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0392056,
+   "done": 10,
+   "exchange": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7611
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0256376,
+   "done": 4,
+   "exchange": 3035,
+   "round": "klein-1p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 3035
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.023200099999999998,
+   "done": 6,
+   "exchange": 3774,
+   "round": "klein-3p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 3771
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.021709600000000003,
+   "done": 5,
+   "exchange": 3348,
+   "round": "klein-3p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 3348
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0279896,
+   "done": 5,
+   "exchange": 3503,
+   "round": "klein-3p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 3503
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.029585600000000004,
+   "done": 6,
+   "exchange": 3107,
+   "round": "klein-3p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3107
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0236056,
+   "done": 2,
+   "exchange": 601,
+   "round": "klein-3p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 601
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0253316,
+   "done": 6,
+   "exchange": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 4510
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0218196,
+   "done": 6,
+   "exchange": 3706,
+   "round": "klein-3p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 3706
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0328676,
+   "done": 7,
+   "exchange": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 4219
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0317076,
+   "done": 5,
+   "exchange": 4314,
+   "round": "klein-3p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 4314
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.021675600000000003,
+   "done": 7,
+   "exchange": 4541,
+   "round": "klein-3p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 4541
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.021987600000000003,
+   "done": 3,
+   "exchange": 1812,
+   "round": "klein-3p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 1785
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0302536,
+   "done": 3,
+   "exchange": 1085,
+   "round": "klein-3p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 1085
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0294676,
+   "done": 4,
+   "exchange": 2137,
+   "round": "klein-3p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 2137
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0255076,
+   "done": 4,
+   "exchange": 2232,
+   "round": "klein-3p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 2214
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0335156,
+   "done": 7,
+   "exchange": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 4079
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0242636,
+   "done": 4,
+   "exchange": 1579,
+   "round": "klein-3p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 1579
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.019961600000000003,
+   "done": 3,
+   "exchange": 2440,
+   "round": "klein-3p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 2440
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.025089600000000004,
+   "done": 5,
+   "exchange": 3864,
+   "round": "klein-3p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 3864
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0262036,
+   "done": 4,
+   "exchange": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 1809
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0222796,
+   "done": 4,
+   "exchange": 2809,
+   "round": "klein-3p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 2809
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.041331599999999996,
+   "done": 8,
+   "exchange": 4619,
+   "round": "gross-1p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 4553
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0472436,
+   "done": 10,
+   "exchange": 6568,
+   "round": "gross-1p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 6568
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0292916,
+   "done": 6,
+   "exchange": 3464,
+   "round": "gross-1p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 3464
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0297796,
+   "done": 6,
+   "exchange": 2868,
+   "round": "gross-1p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 2868
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0693276,
+   "done": 9,
+   "exchange": 5094,
+   "round": "gross-1p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 5094
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0334216,
+   "done": 6,
+   "exchange": 4916,
+   "round": "gross-1p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 4916
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0432416,
+   "done": 9,
+   "exchange": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 4689
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0287996,
+   "done": 12,
+   "exchange": 7847,
+   "round": "gross-1p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 7847
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0380456,
+   "done": 12,
+   "exchange": 10010,
+   "round": "gross-1p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 10010
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0529971,
+   "done": 16,
+   "exchange": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 10275
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0342336,
+   "done": 10,
+   "exchange": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 5923
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.045031600000000005,
+   "done": 6,
+   "exchange": 3243,
+   "round": "gross-1p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 3243
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0380356,
+   "done": 9,
+   "exchange": 8100,
+   "round": "gross-1p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 7850
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0713236,
+   "done": 13,
+   "exchange": 7969,
+   "round": "gross-1p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 7219
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0240056,
+   "done": 7,
+   "exchange": 5902,
+   "round": "gross-1p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 5902
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.043481599999999995,
+   "done": 11,
+   "exchange": 7564,
+   "round": "gross-1p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 7564
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0529236,
+   "done": 17,
+   "exchange": 12418,
+   "round": "gross-1p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 12274
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0342616,
+   "done": 5,
+   "exchange": 4432,
+   "round": "gross-1p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 4432
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0328876,
+   "done": 11,
+   "exchange": 7824,
+   "round": "gross-1p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7598
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.047277599999999996,
+   "done": 12,
+   "exchange": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 5732
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0347076,
+   "done": 7,
+   "exchange": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "run": "run-1",
+   "surplus": 5638
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.028699600000000002,
+   "done": 9,
+   "exchange": 6099,
+   "round": "gross-3p-kein-rabatt-1",
+   "run": "run-1",
+   "surplus": 6099
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0490336,
+   "done": 13,
+   "exchange": 6069,
+   "round": "gross-3p-kein-rabatt-2",
+   "run": "run-1",
+   "surplus": 5962
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0506516,
+   "done": 10,
+   "exchange": 3975,
+   "round": "gross-3p-kein-rabatt-3",
+   "run": "run-1",
+   "surplus": 3975
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0241076,
+   "done": 6,
+   "exchange": 3521,
+   "round": "gross-3p-kein-rabatt-4",
+   "run": "run-1",
+   "surplus": 3521
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0307756,
+   "done": 9,
+   "exchange": 6295,
+   "round": "gross-3p-kein-rabatt-5",
+   "run": "run-1",
+   "surplus": 6295
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0327156,
+   "done": 7,
+   "exchange": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "run": "run-1",
+   "surplus": 3185
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0377376,
+   "done": 11,
+   "exchange": 6453,
+   "round": "gross-3p-kein-rabatt-7",
+   "run": "run-1",
+   "surplus": 6453
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0453756,
+   "done": 11,
+   "exchange": 7980,
+   "round": "gross-3p-kein-rabatt-8",
+   "run": "run-1",
+   "surplus": 7962
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.039133600000000004,
+   "done": 8,
+   "exchange": 2826,
+   "round": "gross-3p-kein-rabatt-9",
+   "run": "run-1",
+   "surplus": 2826
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.037792,
+   "done": 9,
+   "exchange": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "run": "run-1",
+   "surplus": 6535
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0261556,
+   "done": 5,
+   "exchange": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "run": "run-1",
+   "surplus": 2311
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0340636,
+   "done": 10,
+   "exchange": 6591,
+   "round": "gross-3p-grosser-rabatt-2",
+   "run": "run-1",
+   "surplus": 6591
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.04438160000000001,
+   "done": 10,
+   "exchange": 6091,
+   "round": "gross-3p-grosser-rabatt-3",
+   "run": "run-1",
+   "surplus": 6091
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.039917600000000004,
+   "done": 12,
+   "exchange": 3562,
+   "round": "gross-3p-grosser-rabatt-4",
+   "run": "run-1",
+   "surplus": 3562
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.047199599999999994,
+   "done": 13,
+   "exchange": 5273,
+   "round": "gross-3p-grosser-rabatt-5",
+   "run": "run-1",
+   "surplus": 5273
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.029445600000000002,
+   "done": 11,
+   "exchange": 6350,
+   "round": "gross-3p-grosser-rabatt-6",
+   "run": "run-1",
+   "surplus": 6350
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0262296,
+   "done": 8,
+   "exchange": 4832,
+   "round": "gross-3p-grosser-rabatt-7",
+   "run": "run-1",
+   "surplus": 4832
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0355916,
+   "done": 10,
+   "exchange": 7400,
+   "round": "gross-3p-grosser-rabatt-8",
+   "run": "run-1",
+   "surplus": 7368
+  },
+  {
+   "bidder": "sonnet",
+   "costUsd": 0.0252036,
+   "done": 5,
+   "exchange": 4863,
+   "round": "gross-3p-grosser-rabatt-9",
+   "run": "run-1",
+   "surplus": 4863
+  }
+ ],
+ "summary": [
+  {
+   "atExchange": 7,
+   "bidder": "haiku",
+   "costUsd": 0.0738,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.1,
+   "group": "gross-1p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.1
+  },
+  {
+   "atExchange": 9,
+   "bidder": "haiku",
+   "costUsd": 0.0728,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.9,
+   "group": "gross-1p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 99.9
+  },
+  {
+   "atExchange": 9,
+   "bidder": "haiku",
+   "costUsd": 0.0467,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.9,
+   "group": "gross-3p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.9
+  },
+  {
+   "atExchange": 9,
+   "bidder": "haiku",
+   "costUsd": 0.0536,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.9,
+   "group": "gross-3p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 99.9
+  },
+  {
+   "atExchange": 8,
+   "bidder": "haiku",
+   "costUsd": 0.0362,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.2,
+   "group": "klein-1p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.2
+  },
+  {
+   "atExchange": 10,
+   "bidder": "haiku",
+   "costUsd": 0.0399,
+   "feasible": 10,
+   "feasibleSurplusPct": 100.0,
+   "group": "klein-1p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 100.0
+  },
+  {
+   "atExchange": 8,
+   "bidder": "haiku",
+   "costUsd": 0.0352,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.9,
+   "group": "klein-3p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.9
+  },
+  {
+   "atExchange": 10,
+   "bidder": "haiku",
+   "costUsd": 0.0334,
+   "feasible": 10,
+   "feasibleSurplusPct": 100.0,
+   "group": "klein-3p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 100.0
+  },
+  {
+   "atExchange": 70,
+   "bidder": "haiku",
+   "costUsd": 0.3916,
+   "feasible": 80,
+   "feasibleSurplusPct": 99.7,
+   "group": "alle",
+   "plans": 80,
+   "surplusPct": 99.7
+  },
+  {
+   "atExchange": 8,
+   "bidder": "opus",
+   "costUsd": 4.2673,
+   "feasible": 10,
+   "feasibleSurplusPct": 98.9,
+   "group": "gross-1p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 98.9
+  },
+  {
+   "atExchange": 7,
+   "bidder": "opus",
+   "costUsd": 0.8249,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.9,
+   "group": "gross-1p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 99.9
+  },
+  {
+   "atExchange": 10,
+   "bidder": "opus",
+   "costUsd": 0.6369,
+   "feasible": 10,
+   "feasibleSurplusPct": 100.0,
+   "group": "gross-3p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 100.0
+  },
+  {
+   "atExchange": 10,
+   "bidder": "opus",
+   "costUsd": 0.7122,
+   "feasible": 10,
+   "feasibleSurplusPct": 100.0,
+   "group": "gross-3p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 100.0
+  },
+  {
+   "atExchange": 8,
+   "bidder": "opus",
+   "costUsd": 0.4826,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.2,
+   "group": "klein-1p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.2
+  },
+  {
+   "atExchange": 10,
+   "bidder": "opus",
+   "costUsd": 0.5626,
+   "feasible": 10,
+   "feasibleSurplusPct": 100.0,
+   "group": "klein-1p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 100.0
+  },
+  {
+   "atExchange": 10,
+   "bidder": "opus",
+   "costUsd": 0.4924,
+   "feasible": 10,
+   "feasibleSurplusPct": 100.0,
+   "group": "klein-3p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 100.0
+  },
+  {
+   "atExchange": 9,
+   "bidder": "opus",
+   "costUsd": 0.4804,
+   "feasible": 10,
+   "feasibleSurplusPct": 100.0,
+   "group": "klein-3p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 100.0
+  },
+  {
+   "atExchange": 72,
+   "bidder": "opus",
+   "costUsd": 8.4595,
+   "feasible": 80,
+   "feasibleSurplusPct": 99.7,
+   "group": "alle",
+   "plans": 80,
+   "surplusPct": 99.7
+  },
+  {
+   "atExchange": 6,
+   "bidder": "sonnet",
+   "costUsd": 0.4235,
+   "feasible": 10,
+   "feasibleSurplusPct": 98.0,
+   "group": "gross-1p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 98.0
+  },
+  {
+   "atExchange": 8,
+   "bidder": "sonnet",
+   "costUsd": 0.4135,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.8,
+   "group": "gross-1p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 99.8
+  },
+  {
+   "atExchange": 8,
+   "bidder": "sonnet",
+   "costUsd": 0.346,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.9,
+   "group": "gross-3p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.9
+  },
+  {
+   "atExchange": 7,
+   "bidder": "sonnet",
+   "costUsd": 0.3729,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.8,
+   "group": "gross-3p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 99.8
+  },
+  {
+   "atExchange": 7,
+   "bidder": "sonnet",
+   "costUsd": 0.247,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.6,
+   "group": "klein-1p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.6
+  },
+  {
+   "atExchange": 7,
+   "bidder": "sonnet",
+   "costUsd": 0.2865,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.7,
+   "group": "klein-1p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 99.7
+  },
+  {
+   "atExchange": 8,
+   "bidder": "sonnet",
+   "costUsd": 0.2585,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.8,
+   "group": "klein-3p-grosser-rabatt",
+   "plans": 10,
+   "surplusPct": 99.8
+  },
+  {
+   "atExchange": 8,
+   "bidder": "sonnet",
+   "costUsd": 0.2595,
+   "feasible": 10,
+   "feasibleSurplusPct": 99.9,
+   "group": "klein-3p-kein-rabatt",
+   "plans": 10,
+   "surplusPct": 99.9
+  },
+  {
+   "atExchange": 59,
+   "bidder": "sonnet",
+   "costUsd": 2.6074,
+   "feasible": 80,
+   "feasibleSurplusPct": 99.5,
+   "group": "alle",
+   "plans": 80,
+   "surplusPct": 99.5
+  }
+ ]
+}
