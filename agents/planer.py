@@ -226,6 +226,46 @@ def measure(rnd, plan, places=None):
     return worth - sum(vergleich.price(by[m], x) for m, x in q.items()), len(rows), award["surplus"]
 
 
+def simulate(rnd, plan, places):
+    """Second way to the surplus of a feasible plan (CLAUDE.md of ase: every calculation checked by a second way): the
+    places run run by run, each takes its next run once the stage before it in its order has ended; no left_shift.
+    None if a place waits for ever (a circle)."""
+    auction, bids, orders, _ = regeln.cleared(rnd["bids"], rnd["orders"])
+    by = {e.bidder: b for e, b in bids}
+    known = {(e.buyer, o.id): o for e, bo in orders for o in bo.orders}
+    stages = {(p["buyer"], p["order"]): [(s, p["stages"][s]) for s in auction.workflow(known[(p["buyer"], p["order"])].workflow).stages] for p in plan}
+    placed = {d["bidder"] for d in rnd["bids"] if vergleich.places_of(d)}
+    queues = [list(q) for m, qs in (places or {}).items() if m in placed for q in qs]
+    pos, free, end = [0] * len(queues), [0] * len(queues), {}
+
+    def ready(key, i):
+        return 0 if i == 0 else end.get((*key, stages[key][i - 1][0]))
+    changed = True
+    while changed:
+        changed = False
+        for key, st in stages.items():
+            for i, (s, m) in enumerate(st):
+                if m not in placed and (*key, s) not in end and ready(key, i) is not None:
+                    end[(*key, s)] = ready(key, i) + exchange.stage_millis(known[key], by[m].offer(s))
+                    changed = True
+        for j, q in enumerate(queues):
+            if pos[j] < len(q):
+                b, o, s = q[pos[j]].split("/")
+                i = [x for x, _ in stages[(b, o)]].index(s)
+                if ready((b, o), i) is not None:
+                    free[j] = end[(b, o, s)] = max(ready((b, o), i), free[j]) + exchange.stage_millis(known[(b, o)], by[stages[(b, o)][i][1]].offer(s))
+                    pos[j] += 1
+                    changed = True
+    if any(pos[j] < len(q) for j, q in enumerate(queues)):
+        return None
+    q = {m: {} for m in by}
+    for st in stages.values():
+        for s, m in st:
+            q[m][s] = q[m].get(s, 0) + 1
+    worth = sum(known[key].value - waiting_cost(known[key], end[(*key, st[-1][0])]) for key, st in stages.items())
+    return worth - sum(vergleich.price(by[m], x) for m, x in q.items())
+
+
 def as_plan(rnd, award):
     """The clearing of the exchange as a plan and its order on every place."""
     accepted = [r for r in award["orders"] if r["accepted"]]
@@ -244,6 +284,7 @@ def probes(rounds):
         award = regeln.cleared(rnd["bids"], rnd["orders"])[3]
         got = measure(rnd, *as_plan(rnd, award))
         assert not isinstance(got, str) and got[0] == award["surplus"], ("probe: the exchange as a plan", rnd["id"], got, award["surplus"])
+        assert simulate(rnd, *as_plan(rnd, award)) == award["surplus"], ("probe: the exchange as a plan, second way", rnd["id"])
         assert measure(rnd, [], {})[0] == 0, "probe: the empty plan"
         cap = rnd["bids"][0]["capacity"][0]
         flow = {w["id"]: w["stages"] for w in regeln.AUCTION["workflows"]}
@@ -290,6 +331,7 @@ def auswerten(out, runs):
                 if isinstance(got, str):
                     row.update({"infeasible": got, "surplus": 0, "exchange": regeln.cleared(rnd["bids"], rnd["orders"])[3]["surplus"]})
                 else:
+                    assert simulate(rnd, plan, places) == got[0], ("second way", bidder, rid, run.name, got[0])
                     row.update({"surplus": got[0], "done": got[1], "exchange": got[2]})
                 rows.append(row)
     summary = []
