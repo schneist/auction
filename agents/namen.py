@@ -35,7 +35,12 @@ def main(argv):
     result = {}
     for arg in argv[1:]:
         wording, runs = arg.split("=", 1)
-        rules = ["pivot"] if wording != "klar" else ["pivot", "pay-as-bid", "pivot-covered"]
+        if "@" in wording:  # trial 38: WORDING@RULE=RUNS counts one rule only
+            wording, rule = wording.split("@")
+            rules = [rule]
+            wording = f"{wording}@{rule}"
+        else:
+            rules = ["pivot"] if wording != "klar" else ["pivot", "pay-as-bid", "pivot-covered"]
         result[wording] = {rule: count(Path(runs), rule) for rule in rules}
         for rule in rules:
             for b, c in result[wording][rule].items():

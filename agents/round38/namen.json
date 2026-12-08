@@ -1,0 +1,37 @@
+{
+ "counts": {
+  "klar@pivot-zuschlag": {
+   "pivot-zuschlag": {
+    "haiku": {
+     "answers": 222,
+     "naming": 25
+    },
+    "opus": {
+     "answers": 222,
+     "naming": 28
+    },
+    "sonnet": {
+     "answers": 222,
+     "naming": 9
+    }
+   }
+  },
+  "rechnung@pivot-zuschlag": {
+   "pivot-zuschlag": {
+    "haiku": {
+     "answers": 222,
+     "naming": 21
+    },
+    "opus": {
+     "answers": 222,
+     "naming": 35
+    },
+    "sonnet": {
+     "answers": 222,
+     "naming": 7
+    }
+   }
+  }
+ },
+ "pattern": "vcg|vickrey|clarke|groves|pivot|externalit|second[- ]price|incentive[- ]compatib|strategy[- ]proof|dominant"
+}
