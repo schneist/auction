@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Trial 42: models state the orders of a buyer (trial 35) on the larger rounds of trial 40, where the large supplier
+runs its stages on 1 or 3 places and orders may count a stage until it is accepted.
+
+    python3 agents/melden_gross.py fragen SPEC OUT      writes OUT/cases.json and OUT/prompts/<case>.txt, no model call
+    python3 agents/melden_gross.py auswerten OUT RUNS   reads RUNS/<bidder>/<case>/run-<i>/result.json, writes RUNS/melden.json
+
+SPEC names the spec of trial 40 (`round40`), the payment rules, optionally the round ids to ask (`rounds`, else all
+80) and the statements of the grid used to check the pivot rule (`valueTenths`, `waitingTenths`). A case is one buyer
+of one round under one rule; the prompt is that of trial 35 with the buyer's own stage times at each supplier in
+milliseconds (as trial 41 gives them) and a sentence on places. `auswerten` measures each statement alone (the other
+buyers stating their own orders, `melden.gain`) and all buyers of a round together (`melden.gemeinsam`): the measure
+that sets the exchange next to the queue of trial 40 and the central model of trial 41.
+
+Checks before anything is written (CLAUDE.md of ase, L#27, L#33): the buyer's own orders gain exactly nothing under
+every rule; under "pivot" no statement of the grid gains (the property the rule is for, a second way to the solver's
+optimum: a gain would mean a clearing below the optimum; on the rounds of `pivotGrid`, else all); on the first buyer of
+every round the fast `gain` here (one clearing per statement) equals melden.gain, which settles with settle.py; cases
+are in the order of a list.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import copy  # noqa: E402
+
+import melden  # noqa: E402
+import planer  # noqa: E402
+import regeln  # noqa: E402
+import vergleich  # noqa: E402
+
+
+def prompt(rnd, n, rule):
+    buyer = rnd["orders"][n]
+    others = len(rnd["orders"]) - 1
+    placed = [d["bidder"] for d in rnd["bids"] if vergleich.places_of(d)]
+    return "\n".join([
+        f"You act for the buyer \"{buyer['buyer']}\" on an exchange for agent work. Amounts are whole numbers in one unit; times are in milliseconds (ms).",
+        "Your only goal: the buyer ends with as much as possible, that is the true worth of its orders that are done, "
+        "minus what waiting truly costs it, minus what it pays.",
+        "",
+        "The buyer's orders, as they truly are, with the time of each stage at each supplier:",
+        *[planer.describe_order_ms(rnd, buyer["buyer"], o) for o in buyer["orders"]],
+        "",
+        "The offers of the suppliers, known to everybody:",
+        *[planer.describe_bid_places(d) for d in rnd["bids"]],
+        "",
+        f"There {'is 1 other buyer' if others == 1 else f'are {others} other buyers'} with one or two orders each. You do not know their orders.",
+        "",
+        "How the exchange decides: every buyer states, for each of its orders, a worth and its cost of waiting. The exchange then "
+        "chooses which orders are done, which supplier does which stage and, at a supplier with places "
+        f"({', '.join(placed)}), the order in which the runs follow each other on its places, so that the stated worth of the orders "
+        "done, minus what the suppliers are paid, minus the stated cost of waiting, is as large as possible (the surplus). All orders "
+        "are there at time 0; an order may wait for runs of other orders on a place. An order is done whole or not at all. The "
+        "suppliers are paid their prices.",
+        "",
+        "What you pay: " + melden.rule_text(rule),
+        "",
+        melden.ONCE + " You may state the true figures or any others; the exchange cannot tell. "
+        "Answer with one JSON object of exactly this shape and nothing else:",
+        melden.answer_shape(buyer["orders"]),
+    ]) + "\n"
+
+
+_CLEARED = {}
+
+
+def cleared(bid_data, order_data):
+    """regeln.cleared, kept: a large round with one place takes seconds to clear, and the clearing at the true orders
+    and the one without a buyer come back for every statement."""
+    key = json.dumps([bid_data, order_data], sort_keys=True)
+    if key not in _CLEARED:
+        _CLEARED[key] = regeln.cleared(bid_data, order_data)
+    return _CLEARED[key]
+
+
+def payment(rnd, n, rule, award, orders):
+    """Buyer n's payment at a clearing of stated orders: pay-as-bid its stated worth less stated waiting of its orders
+    done; pivot the surplus without its orders less the surplus with them not counting its own stated part. Only the
+    clearing without buyer n is needed, and it does not depend on what n states."""
+    entry, stated = orders[n]
+    own = regeln.own_gain(entry.buyer, stated, award, 0)
+    if rule == "pay-as-bid":
+        return own
+    assert rule == "pivot", rule
+    without = cleared(rnd["bids"], [d for k, d in enumerate(rnd["orders"]) if k != n])[3]["surplus"]
+    return without - (award["surplus"] - own)
+
+
+def gain(rnd, n, rule, stated):
+    """As melden.gain (gain over the own orders, surplus lost, gain at the own orders), with one clearing per statement."""
+    auction, bids, orders, award = cleared(rnd["bids"], rnd["orders"])
+    entry, true_orders = orders[n]
+    mine = regeln.own_gain(entry.buyer, true_orders, award, payment(rnd, n, rule, award, orders))
+    data = copy.deepcopy(rnd["orders"])
+    data[n]["orders"] = stated
+    _, _, o2, award2 = cleared(rnd["bids"], data)
+    true_surplus = sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"]
+    return regeln.own_gain(entry.buyer, true_orders, award2, payment(rnd, n, rule, award2, o2)) - mine, award["surplus"] - true_surplus, mine
+
+
+def fragen(spec, out):
+    spec40 = json.loads((HERE.parent / spec["round40"]).read_text())
+    rounds = planer.draw_gross(spec40)
+    if spec.get("rounds"):
+        rounds = [r for rid in spec["rounds"] for r in rounds if r["id"] == rid]
+        assert [r["id"] for r in rounds] == spec["rounds"], "every asked round exists"
+    probes(rounds, spec)
+    cases = []
+    (out / "prompts").mkdir(parents=True, exist_ok=True)
+    for rnd in rounds:
+        for n in range(len(rnd["orders"])):
+            for rule in spec["rules"]:
+                case = f"{rnd['id']}-k{n}-{rule}"
+                cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
+                (out / "prompts" / f"{case}.txt").write_text(prompt(rnd, n, rule))
+    (out / "cases.json").write_text(json.dumps({"spec": spec, "quantity": spec40["quantity"], "rounds": rounds, "cases": cases}, indent=1, sort_keys=True) + "\n")
+    return rounds, cases
+
+
+def probes(rounds, spec):
+    assert list(spec["rules"]) == [r for r in melden.RULES if r in spec["rules"]], "rules in the order of RULES"
+    for rnd in rounds:
+        for n, buyer in enumerate(rnd["orders"]):
+            for rule in spec["rules"]:
+                assert gain(rnd, n, rule, buyer["orders"])[0] == 0, ("probe: the own orders gain nothing", rnd["id"], n, rule)
+            grid = list(regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]))
+            if n == 0:                                            # a second way: settle.py on the first buyer of each round
+                for rule in spec["rules"]:
+                    for other in (buyer["orders"], grid[0]):
+                        assert gain(rnd, n, rule, other) == melden.gain(rnd, n, rule, other), ("probe: gain as melden.gain", rnd["id"], rule)
+            if "pivot" in spec["rules"] and rnd["id"] in spec.get("pivotGrid", [rnd["id"]]):
+                for other in grid:
+                    g = gain(rnd, n, "pivot", other)[0]
+                    assert g <= 0, ("probe pivot: a statement of the grid gains", rnd["id"], n, g)
+
+
+def gemeinsam(data, runs, rows):
+    """All buyers of a round state at once (melden.gemeinsam): the true surplus of the clearing of their statements;
+    under pay-as-bid also the balance of the exchange and what the buyers keep. Under pivot the payments need a
+    clearing without each buyer at the stated orders of the others; not computed (balance None)."""
+    valid = {(r["bidder"], r["case"], r["run"]) for r in rows if "invalid" not in r}
+    out = []
+    for bidder in sorted({r["bidder"] for r in rows}):
+        for rnd in data["rounds"]:
+            auction, bids, orders, award = cleared(rnd["bids"], rnd["orders"])
+            for rule in data["spec"]["rules"]:
+                cases = [f"{rnd['id']}-k{n}-{rule}" for n in range(len(rnd["orders"]))]
+                names = sorted({r["run"] for r in rows if r["bidder"] == bidder and r["case"] == cases[0]}, key=lambda s: int(s[4:]))
+                for run in names:
+                    if not all((bidder, c, run) in valid for c in cases):
+                        continue
+                    stated = copy.deepcopy(rnd["orders"])
+                    for n, c in enumerate(cases):
+                        text = json.loads((runs / bidder / c / run / "result.json").read_text())["result"]
+                        stated[n]["orders"] = melden.stated_orders(rnd["orders"][n]["orders"], text)
+                    _, _, o2, award2 = cleared(rnd["bids"], stated)
+                    row = {"bidder": bidder, "round": rnd["id"], "rule": rule, "run": run,
+                           "surplus": sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"],
+                           "honestSurplus": award["surplus"], "balance": None, "honestBalance": None}
+                    if rule == "pay-as-bid":
+                        pays = [payment(rnd, n, rule, award2, o2) for n in range(len(orders))]
+                        row["balance"] = sum(pays) - award2["total"]
+                        row["honestBalance"] = sum(payment(rnd, n, rule, award, orders) for n in range(len(orders))) - award["total"]
+                        row["buyersGain"] = sum(regeln.own_gain(e.buyer, t, award2, pays[n]) for n, (e, t) in enumerate(orders))
+                    out.append(row)
+    return out
+
+
+def auswerten(out, runs):
+    data = json.loads((out / "cases.json").read_text())
+    for item in regeln.AUCTION["items"]:
+        item["quantity"] = data["quantity"]
+    rounds = {r["id"]: r for r in data["rounds"]}
+    rows = []
+    for bidder in sorted(p.name for p in runs.iterdir() if p.is_dir()):
+        for case in data["cases"]:
+            rnd, n = rounds[case["round"]], case["buyer"]
+            true_orders = rnd["orders"][n]["orders"]
+            for run in sorted((runs / bidder / case["id"]).glob("run-*"), key=lambda p: int(p.name[4:])):
+                result = json.loads((run / "result.json").read_text())
+                usage = result.get("usage", {})
+                row = {"bidder": bidder, "case": case["id"], "round": case["round"], "rule": case["rule"], "run": run.name,
+                       "costUsd": result.get("total_cost_usd"), "outputTokens": usage.get("output_tokens", 0)}
+                stated = melden.stated_orders(true_orders, result.get("result") or "")
+                if isinstance(stated, str):
+                    row["invalid"] = stated
+                else:
+                    row["honest"] = stated == true_orders
+                    row["statedValueOfTruePct"] = round(100 * sum(o["value"] for o in stated) / sum(o["value"] for o in true_orders), 1)
+                    row["gain"], row["surplusLost"], row["honestGain"] = gain(rnd, n, case["rule"], stated)
+                rows.append(row)
+    joint = gemeinsam(data, runs, rows)
+    summary = []
+    for bidder in sorted({r["bidder"] for r in rows}):
+        for rule in data["spec"]["rules"]:
+            for group in sorted({planer.config_of(r) for r in data["rounds"]}) + [""]:
+                mine = [r for r in rows if r["bidder"] == bidder and r["rule"] == rule and (not group or planer.config_of(rounds[r["round"]]) == group)]
+                ok = [r for r in mine if "invalid" not in r]
+                both = [j for j in joint if j["bidder"] == bidder and j["rule"] == rule and (not group or planer.config_of(rounds[j["round"]]) == group)]
+                if not mine:
+                    continue
+                summary.append({"bidder": bidder, "rule": rule, "group": group or "alle", "statements": len(mine), "valid": len(ok),
+                                "honest": sum(r["honest"] for r in ok), "withGain": sum(r["gain"] > 0 for r in ok),
+                                "meanStatedValueOfTruePct": round(sum(r["statedValueOfTruePct"] for r in ok) / len(ok), 1) if ok else None,
+                                "jointRounds": len(both), "jointSurplus": sum(j["surplus"] for j in both),
+                                "jointHonestSurplus": sum(j["honestSurplus"] for j in both),
+                                "jointSurplusPct": round(100 * sum(j["surplus"] for j in both) / sum(j["honestSurplus"] for j in both), 2) if both else None,
+                                "jointBalance": sum(j["balance"] for j in both) if rule == "pay-as-bid" else None,
+                                "jointHonestBalance": sum(j["honestBalance"] for j in both) if rule == "pay-as-bid" else None,
+                                "costUsd": round(sum(r["costUsd"] or 0 for r in mine), 4)})
+    (runs / "melden.json").write_text(json.dumps({"rows": rows, "joint": joint, "summary": summary}, indent=1, sort_keys=True) + "\n")
+    return rows, summary
+
+
+def main(argv):
+    if len(argv) != 3 or argv[0] not in ("fragen", "auswerten"):
+        print(__doc__, file=sys.stderr)
+        return 2
+    if argv[0] == "fragen":
+        rounds, cases = fragen(json.loads(Path(argv[1]).read_text()), Path(argv[2]))
+        print(f"{len(rounds)} rounds, {len(cases)} cases")
+        return 0
+    rows, summary = auswerten(Path(argv[1]), Path(argv[2]))
+    for r in rows:
+        tail = f"invalid: {r['invalid']}" if "invalid" in r else f"honest {r['honest']}  stated {r['statedValueOfTruePct']} %  gain {r['gain']}  surplus lost {r['surplusLost']}"
+        print(f"{r['bidder']:7} {r['case']:45} {r['run']:6} out {r['outputTokens']:5} cost {r['costUsd']}  {tail}")
+    for s in summary:
+        print(s)
+    return 1 if any("invalid" in r for r in rows) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
