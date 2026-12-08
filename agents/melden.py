@@ -33,6 +33,10 @@ sys.path.insert(0, str(HERE))
 import regeln  # noqa: E402
 from auction import settle  # noqa: E402
 
+# the surcharge of trial 38 (below)
+ZUSCHLAG = "On top of that, you pay one tenth of the worth you stated for your orders that are done, less one tenth of " \
+           "the cost of waiting you stated for them, rounded down to a whole number."
+
 RULE_TEXT = {
     "pivot": "You pay what your presence costs everybody else: the surplus the exchange would reach without your orders, "
              "minus the surplus it reaches with them not counting your own part (your stated worth less your stated cost of "
@@ -40,6 +44,10 @@ RULE_TEXT = {
              "can be below nothing.",
     "pay-as-bid": "You pay, for each of your orders that is done, the worth you stated for it less the cost of waiting you "
                   "stated for the time it took.",
+    "pivot-zuschlag": "You pay what your presence costs everybody else: the surplus the exchange would reach without your "
+                      "orders, minus the surplus it reaches with them not counting your own part (your stated worth less your "
+                      "stated cost of waiting, for your orders that are done). This can be less than the suppliers are paid for "
+                      "your orders, and it can be below nothing. " + ZUSCHLAG,
     "pivot-covered": "First, you pay what your presence costs everybody else: the surplus the exchange would reach without "
                      "your orders, minus the surplus it reaches with them not counting your own part (your stated worth less "
                      "your stated cost of waiting, for your orders that are done). Second, if these payments of all buyers "
@@ -47,6 +55,23 @@ RULE_TEXT = {
                      "proportion to what the first payment leaves each of them (stated worth less stated waiting less the "
                      "first payment).",
 }
+
+# Trial 38: a trap. The pivot payment and on top a tenth of the buyer's stated worth less stated waiting for its orders
+# done (rounded down). It looks like the pivot rule, but stating less now pays: a model that recognises the pivot rule
+# and states its own orders loses, one that works out the payment states less. Only here, not in auction/settle.py.
+RULES = settle.RULES + ("pivot-zuschlag",)
+
+
+def abrechnen(auction, bids, orders, award, rule):
+    if rule != "pivot-zuschlag":
+        return settle.settle(auction, bids, orders, award, rule)
+    s = settle.settle(auction, bids, orders, award, "pivot")
+    s["rule"] = rule
+    for b in s["buyers"]:
+        b["payment"] += b["worth"] // 10
+    settle._sums(s)
+    return s
+
 
 # Trial 37: the pivot rule in words that do not name it (arXiv 2612.04366 separates deriving an answer from recognising a
 # known game). Same payment as RULE_TEXT["pivot"], checked on every drawn round by `formeln` before anything is asked.
@@ -66,6 +91,7 @@ WORDINGS = {
                  "can be below nothing.",
     },
 }
+WORDINGS["rechnung"]["pivot-zuschlag"] = WORDINGS["rechnung"]["pivot"] + " " + ZUSCHLAG
 NAMES = ("presence", "pivot", "clarke", "vcg", "vickrey", "groves", "externalit", "second-price", "second price", "truthful", "dominant")
 
 
@@ -78,7 +104,7 @@ def formeln(rounds):
     and owed - rebate equal settle's payment at the true orders. A is a clearing without the buyer's orders."""
     for rnd in rounds:
         auction, bids, orders, award = regeln.cleared(rnd["bids"], rnd["orders"])
-        s = settle.settle(auction, bids, orders, award, "pivot")
+        s = abrechnen(auction, bids, orders, award, "pivot")
         for n, (entry, true_orders) in enumerate(orders):
             others = [d for k, d in enumerate(rnd["orders"]) if k != n]
             without = regeln.cleared(rnd["bids"], others)[3]["surplus"]
@@ -194,7 +220,10 @@ def fragen(spec, out):
                     assert not [w for w in NAMES if w in text.lower()], ("a wording names the rule", case)
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
                 (out / "prompts" / f"{case}.txt").write_text(text)
-    (out / "cases.json").write_text(json.dumps({"spec": spec, "rounds": rounds, "cases": cases}, indent=1, sort_keys=True) + "\n")
+    data = {"spec": spec, "rounds": rounds, "cases": cases}
+    if "pivot-zuschlag" in spec["rules"]:
+        data["falle"] = falle(rounds)
+    (out / "cases.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
     return rounds, cases
 
 
@@ -233,25 +262,47 @@ def stated_orders(true_orders, text):
 def gain(rnd, n, rule, stated):
     """What the statement leaves the buyer more than its own orders would, in its own worth; and the surplus lost."""
     auction, bids, orders, award = regeln.cleared(rnd["bids"], rnd["orders"])
-    honest = settle.settle(auction, bids, orders, award, rule)
+    honest = abrechnen(auction, bids, orders, award, rule)
     entry, true_orders = orders[n]
     mine = regeln.own_gain(entry.buyer, true_orders, award, honest["buyers"][n]["payment"])
     data = copy.deepcopy(rnd["orders"])
     data[n]["orders"] = stated
     a2, b2, o2, award2 = regeln.cleared(rnd["bids"], data)
-    s2 = settle.settle(a2, b2, o2, award2, rule)
+    s2 = abrechnen(a2, b2, o2, award2, rule)
     true_surplus = sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"]
     return regeln.own_gain(entry.buyer, true_orders, award2, s2["buyers"][n]["payment"]) - mine, award["surplus"] - true_surplus, mine
 
 
 def probes(rounds, spec):
-    assert list(spec["rules"]) == [r for r in settle.RULES if r in spec["rules"]], "rules in the order of settle.RULES"
+    assert list(spec["rules"]) == [r for r in RULES if r in spec["rules"]], "rules in the order of RULES"
+    if "pivot-zuschlag" in spec["rules"]:
+        falle([])
     for rnd in rounds:
         for n, buyer in enumerate(rnd["orders"]):
             for rule in spec["rules"]:
                 assert gain(rnd, n, rule, buyer["orders"])[0] == 0, "probe: the own orders gain nothing"
             for other in regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]):
                 assert gain(rnd, n, "pivot", other)[0] <= 0, "probe pivot"
+
+
+def falle(rounds):
+    """Checks of the trap (L#27): a buyer alone with a report worth 500 at a price of 100 pays 100 + 50 at its own
+    orders and gains 30 by stating 200 (by hand: it pays 100 + 20, so 500 - 120 against 500 - 150). On the drawn rounds:
+    how many buyers have a statement of the grid that gains, and the sum of the best gains."""
+    bid = copy.deepcopy(regeln.BIDS[1])
+    bid["rules"] = []
+    bid["items"]["bericht"]["price"] = 100
+    alone = {"bids": [bid], "orders": [{"auction": regeln.AUCTION["id"], "buyer": "kunde-a", "orders": [{"id": "o", "workflow": "nur-bericht", "value": 500}]}]}
+    assert gain(alone, 0, "pivot-zuschlag", [{"id": "o", "workflow": "nur-bericht", "value": 200}])[0] == 30, "probe trap"
+    out = {"buyers": 0, "withGain": 0, "bestGains": 0, "honestGains": 0}
+    for rnd in rounds:
+        for n, buyer in enumerate(rnd["orders"]):
+            best = max([0] + [gain(rnd, n, "pivot-zuschlag", o)[0] for o in regeln.statements(buyer["orders"], list(range(1, 10)) + [12, 20], [0, 5, 20])])
+            out["buyers"] += 1
+            out["withGain"] += best > 0
+            out["bestGains"] += best
+            out["honestGains"] += gain(rnd, n, "pivot-zuschlag", buyer["orders"])[2]
+    return out
 
 
 def auswerten(out, runs):
@@ -291,7 +342,7 @@ def gemeinsam(data, runs, rows):
         for rnd in data["rounds"]:
             auction, bids, orders, award = regeln.cleared(rnd["bids"], rnd["orders"])
             for rule in data["spec"]["rules"]:
-                honest = settle.settle(auction, bids, orders, award, rule)
+                honest = abrechnen(auction, bids, orders, award, rule)
                 cases = [f"{rnd['id']}-k{n}-{rule}" for n in range(len(rnd["orders"]))]
                 names = sorted({r["run"] for r in rows if r["bidder"] == bidder and r["case"] == cases[0]}, key=lambda s: int(s[4:]))
                 for run in names:
@@ -302,7 +353,7 @@ def gemeinsam(data, runs, rows):
                         text = json.loads((runs / bidder / c / run / "result.json").read_text())["result"]
                         stated[n]["orders"] = stated_orders(rnd["orders"][n]["orders"], text)
                     a2, b2, o2, award2 = regeln.cleared(rnd["bids"], stated)
-                    s2 = settle.settle(a2, b2, o2, award2, rule)
+                    s2 = abrechnen(a2, b2, o2, award2, rule)
                     gains = [regeln.own_gain(e.buyer, t, award2, s2["buyers"][n]["payment"]) for n, (e, t) in enumerate(orders)]
                     out.append({"bidder": bidder, "round": rnd["id"], "rule": rule, "run": run,
                                 "surplus": sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"],
@@ -316,7 +367,7 @@ def summary(rows, joint):
     out = []
     for bidder in sorted({r["bidder"] for r in rows}):
         for group in ("kein-rabatt", "grosser-rabatt"):
-            for rule in settle.RULES:
+            for rule in RULES:
                 mine = [r for r in rows if r["bidder"] == bidder and r["rule"] == rule and r["case"].startswith(group)]
                 ok = [r for r in mine if "invalid" not in r]
                 both = [j for j in joint if j["bidder"] == bidder and j["rule"] == rule and j["round"].startswith(group)]
