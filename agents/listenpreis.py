@@ -1,124 +1,115 @@
-"""List price with a queue against the auction (trial 17).
+#!/usr/bin/env python3
+"""Trial 43: give up efficiency instead of money. The exchange clears and settles as if no supplier gave a discount
+(pivot at list prices), pays the suppliers what their bids ask for the runs they do (discount included) and keeps
+the difference. A calculation on the 80 rounds of trial 40, no model calls.
 
-  listenpreis.py ORDERS OUT    ORDERS names the measured rounds, the waiting machines, the scarce bidder and cost factors; OUT (json)
+    python3 agents/listenpreis.py agents/round40/spec.json agents/round43/listenpreis.json
 
-Run from the repository root. Positional paths only. Exit codes: 0 ok, 1 invalid input, 2 wrong usage.
+Why this rule: with additive prices the pivot payments cover what the suppliers ask at list prices (B3), the true
+statement is best whatever the others state (B1) and nobody pays more than its orders are worth to it (B2); the
+discount only lowers what the exchange pays, so there is never a deficit. What it costs is surplus: the clearing does
+not see the discount. McAfee's trade reduction gives up efficiency for the same end in a double auction for one good;
+it does not carry over to stages, discounts and places as it stands, so it is not computed here.
 
-A calculation on measured rounds, no solver and no runs. Every order is a flow of stages; a stage is
-paid when accepted, so a bidder's price and seconds are those until accepted (cost per attempt and
-seconds per attempt, each divided by its success rate). An order with n waiting machines bears
-n x usdPerHour / 3600 for every second until its last stage is accepted. One bidder is scarce: it can
-fill at most `units` stages of the round.
-
-  list price   every bidder asks its cost x factor. The orders arrive one after the other; each takes
-               the assignment that is cheapest for itself (payments + waiting) from what is left of the
-               scarce bidder. All orders of arrival are calculated, each equally likely.
-  auction      the same prices, one award for all orders: the assignment with the smallest sum of
-               payments and waiting, found by trying every assignment.
-  pivot        in the auction an order also pays what its presence costs the other orders (their sum
-               without it against their sum with it); that money goes to whoever runs the auction.
-
-`waiting.profiles` is a list of profiles, each one count of waiting machines per order. The counts of a
-profile are given to the orders in every possible way; the figures are means over those ways.
+Checks (L#27, L#33): the true surplus of the clearing at list prices, measured as a plan with the real bids
+(planer.measure, left_shift) and by a second way (planer.simulate), is at most the exchange's optimum and equal to it
+in rounds without a discount; the buyers' payments cover the suppliers at list prices (B3) and so at their real
+prices; on the first round of every setting no statement of the grid gains under pivot at list prices.
 """
 
 from __future__ import annotations
 
-import itertools
+import copy
 import json
 import sys
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 
-def main(argv: list[str]) -> int:
+import melden_gross  # noqa: E402
+import planer  # noqa: E402
+import regeln  # noqa: E402
+import vergleich  # noqa: E402
+from auction import settle  # noqa: E402
+
+GRID = {"valueTenths": [5, 8, 12, 20], "waitingTenths": [0, 20]}
+
+
+def at_list(rnd):
+    listed = copy.deepcopy(rnd)
+    for d in listed["bids"]:
+        d["rules"] = []
+    return listed
+
+
+def round_result(rnd):
+    auction, bids, orders, award = regeln.cleared(rnd["bids"], rnd["orders"])
+    listed = at_list(rnd)
+    la, lb, lo, laward = regeln.cleared(listed["bids"], listed["orders"])
+    s = settle.settle(la, lb, lo, laward, "pivot")
+    plan, places = planer.as_plan(listed, laward)
+    got = planer.measure(rnd, plan, places)
+    assert not isinstance(got, str), ("the list-price clearing is feasible with the real bids", rnd["id"], got)
+    true_surplus = got[0]
+    assert planer.simulate(rnd, plan, places) == true_surplus, ("second way", rnd["id"])
+    assert true_surplus <= award["surplus"], ("no clearing above the optimum", rnd["id"], true_surplus, award["surplus"])
+    if not any(d.get("rules") for d in rnd["bids"]):
+        assert true_surplus == award["surplus"] == laward["surplus"], ("without a discount nothing changes", rnd["id"])
+    by = {e.bidder: b for e, b in bids}
+    q = {m: {} for m in by}
+    for r in laward["orders"]:
+        if r["accepted"]:
+            for stage, m in r["stages"].items():
+                q[m][stage] = q[m].get(stage, 0) + 1
+    real_cost = sum(vergleich.price(by[m], x) for m, x in q.items())
+    assert s["buyersPay"] >= laward["total"] >= real_cost, ("B3 and the discount", rnd["id"], s["buyersPay"], laward["total"], real_cost)
+    pivot = settle.settle(auction, bids, orders, award, "pivot")
+    return {"round": rnd["id"], "config": rnd["config"], "orders": sum(len(b["orders"]) for b in rnd["orders"]),
+            "optimum": award["surplus"], "listSurplus": true_surplus, "listPay": s["buyersPay"], "listSuppliersAtList": laward["total"],
+            "listSuppliersReal": real_cost, "listBalance": s["buyersPay"] - real_cost,
+            "pivotBalance": pivot["balance"], "pivotSuppliers": pivot["suppliers"],
+            "listDone": sum(r["accepted"] for r in laward["orders"]), "optimumDone": sum(r["accepted"] for r in award["orders"])}
+
+
+def run(spec40):
+    rounds = planer.draw_gross(spec40)
+    firsts = {}
+    for rnd in rounds:
+        firsts.setdefault(rnd["config"], rnd)
+    for rnd in firsts.values():                                   # pivot at list prices is truthful (B1), on a grid
+        listed = at_list(rnd)
+        for n, buyer in enumerate(listed["orders"]):
+            for other in regeln.statements(buyer["orders"], GRID["valueTenths"], GRID["waitingTenths"]):
+                g = melden_gross.gain(listed, n, "pivot", other)[0]
+                assert g <= 0, ("probe: a statement gains under pivot at list prices", rnd["id"], n, g)
+    rows = []
+    for rnd in rounds:
+        rows.append(round_result(rnd))
+        r = rows[-1]
+        print(f"{r['round']:28} optimum {r['optimum']:6} at list {r['listSurplus']:6} balance {r['listBalance']:6} (pivot {r['pivotBalance']})", flush=True)
+    summary = []
+    for config in [c["id"] for c in spec40["configs"]] + [""]:
+        mine = [r for r in rows if not config or r["config"] == config]
+        opt = sum(r["optimum"] for r in mine)
+        summary.append({"config": config or "alle", "rounds": len(mine), "optimum": opt,
+                        "listSurplusPct": round(100 * sum(r["listSurplus"] for r in mine) / opt, 2),
+                        "roundsBelowOptimum": sum(r["listSurplus"] < r["optimum"] for r in mine),
+                        "listBalancePct": round(100 * sum(r["listBalance"] for r in mine) / opt, 2),
+                        "pivotBalancePct": round(100 * sum(r["pivotBalance"] for r in mine) / opt, 2),
+                        "pivotDeficitRounds": sum(r["pivotBalance"] < 0 for r in mine)})
+    return {"spec": spec40, "grid": GRID, "rounds": rows, "summary": summary}
+
+
+def main(argv):
     if len(argv) != 2:
         print(__doc__, file=sys.stderr)
         return 2
-    path = Path(argv[0])
-    spec = json.loads(path.read_text(encoding="utf-8"))
-    orders = spec["orders"]
-    profiles, per_hour = spec["waiting"]["profiles"], spec["waiting"]["usdPerHour"]
-    scarce = spec["scarce"]["bidder"]
-    if any(len(c) != len(orders) for c in profiles):
-        print(f"error: every profile needs {len(orders)} counts", file=sys.stderr)
-        return 1
-    # per order: every assignment as (payments at factor 1, seconds, scarce units used, name)
-    options = {}
-    for o in orders:
-        att = json.loads((path.parent / o["round"] / "attributes.json").read_text(encoding="utf-8"))
-        stages = list(next(iter(att.values())))
-        per_stage = []
-        for st in stages:
-            per_stage.append([(b, a[st]["costPerAttempt"] / a[st]["successRate"], a[st]["secondsPerAttempt"] / a[st]["successRate"])
-                              for b, a in sorted(att.items()) if st in a and a[st]["successRate"] > 0])
-        options[o["id"]] = [(sum(x[1] for x in combo), sum(x[2] for x in combo), sum(1 for x in combo if x[0] == scarce), "-".join(x[0] for x in combo))
-                            for combo in itertools.product(*per_stage)]
-    ids = [o["id"] for o in orders]
-
-    def cost(opt, rate, factor):
-        return opt[0] * factor + opt[1] * rate
-
-    def best_joint(which, rates, factor, units):
-        """Smallest sum over the orders `which` within `units`; returns (sum, {order: option})."""
-        best = None
-        for combo in itertools.product(*(options[i] for i in which)):
-            if sum(c[2] for c in combo) > units:
-                continue
-            s = sum(cost(c, rates[i], factor) for i, c in zip(which, combo))
-            if best is None or s < best[0] - 1e-12:
-                best = (s, dict(zip(which, combo)))
-        return best
-
-    rows = []
-    for counts, factor in itertools.product(profiles, spec["costFactors"]):
-        for units in spec["scarce"]["units"]:
-            acc = {"auction": 0.0, "queue": 0.0, "queueWorst": 0.0, "pivot": 0.0, "buyersBetter": 0, "buyersWorse": 0, "buyers": 0,
-                   "buyersAuction": 0.0, "differs": 0, "arrivals": 0}
-            ways = list(itertools.permutations(counts))
-            for way in ways:
-                rates = {i: n * per_hour / 3600 for i, n in zip(ids, way)}
-                total, award = best_joint(ids, rates, factor, units)
-                own_a = {i: cost(award[i], rates[i], factor) for i in ids}
-                pivot = {}
-                for i in ids:
-                    others = [j for j in ids if j != i]
-                    without, _ = best_joint(others, rates, factor, units)
-                    pivot[i] = max(0.0, (total - own_a[i]) - without)
-                own_q = {i: 0.0 for i in ids}
-                sums = []
-                for arrival in itertools.permutations(ids):
-                    left, s, taken = units, 0.0, {}
-                    for i in arrival:
-                        opt = min((x for x in options[i] if x[2] <= left), key=lambda x: cost(x, rates[i], factor))
-                        left -= opt[2]
-                        taken[i] = opt[3]
-                        own_q[i] += cost(opt, rates[i], factor)
-                        s += cost(opt, rates[i], factor)
-                    sums.append(s)
-                    acc["arrivals"] += 1
-                    acc["differs"] += 1 if s > total + 1e-9 else 0
-                acc["auction"] += total
-                acc["queue"] += sum(sums) / len(sums)
-                acc["queueWorst"] += max(sums)
-                acc["pivot"] += sum(pivot.values())
-                for i in ids:
-                    q, a = own_q[i] / len(sums), own_a[i] + pivot[i]
-                    acc["buyers"] += 1
-                    acc["buyersAuction"] += a
-                    acc["buyersBetter"] += 1 if a < q - 1e-9 else 0
-                    acc["buyersWorse"] += 1 if a > q + 1e-9 else 0
-            n = len(ways)
-            rows.append({"counts": counts, "costFactor": factor, "units": units, "auction": round(acc["auction"] / n, 6), "queue": round(acc["queue"] / n, 6),
-                         "queueWorst": round(acc["queueWorst"] / n, 6), "lossOfQueue": round(acc["queue"] / acc["auction"] - 1, 4),
-                         "arrivalsWorseThanAuction": round(acc["differs"] / acc["arrivals"], 3), "pivotPayments": round(acc["pivot"] / n, 6),
-                         "buyersInAuctionWithPivot": round(acc["buyersAuction"] / n, 6),
-                         "buyersBetter": acc["buyersBetter"], "buyersWorse": acc["buyersWorse"], "buyers": acc["buyers"]})
-    out = Path(argv[1])
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"rows": rows}, indent=2) + "\n", encoding="utf-8")
-    print("counts        factor units  auction   queue  worst   loss  arrivals worse  pivot  buyers+pivot  better/worse of")
-    for r in rows:
-        print(f"{str(r['counts']):13} {r['costFactor']:6} {r['units']:5}  {r['auction']:.4f}  {r['queue']:.4f} {r['queueWorst']:.4f} {r['lossOfQueue'] * 100:5.1f}%  {r['arrivalsWorseThanAuction']:13.2f} {r['pivotPayments']:.4f}  {r['buyersInAuctionWithPivot']:.4f}       {r['buyersBetter']}/{r['buyersWorse']} of {r['buyers']}")
+    out = run(json.loads(Path(argv[0]).read_text()))
+    Path(argv[1]).parent.mkdir(parents=True, exist_ok=True)
+    Path(argv[1]).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    for s in out["summary"]:
+        print(s)
     return 0
 
 

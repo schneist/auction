@@ -1907,3 +1907,44 @@ the exchange's surplus at true statements (in brackets: statements under pivot t
 - Limits: one run per buyer and model; the joint measure under pivot has no balance (it would need a
   clearing without each buyer at the stated orders of the others); each buyer states once, without
   feedback (trial 36 had five periods on the small rounds).
+
+## Trial 43: give up efficiency instead of money, pivot at list prices (2026-12-08)
+
+`listenpreis.py`, `round43/`. A calculation on the 80 rounds of trial 40, no model calls. The exchange clears
+and settles under pivot as if no supplier gave a discount, pays each supplier what its bid asks for the runs
+it does (discount included) and keeps the difference. With prices taken as additive, B1 to B3 hold for this
+rule: the true statement is best, nobody pays more than its orders are worth, the payments cover the
+suppliers at list prices and so at their real prices. What it gives up is surplus: the clearing does not
+see the discount. McAfee's trade reduction pursues the same end in a double auction for one good; it does
+not carry over to stages, discounts and places as it stands and is not computed. Duration 320 s.
+
+| buyers | places | discount | at list prices, share of the optimum | rounds below it | balance at list prices | balance under pivot | rounds with a deficit under pivot |
+|---|---|---|---|---|---|---|---|
+| 4 to 6 | 1 | none | 100.0 % | 0 | 0.58 % | 0.58 % | 0 |
+| | 1 | large | 98.93 % | 3 | 3.08 % | −0.18 % | 1 |
+| | 3 | none | 100.0 % | 0 | 0.04 % | 0.04 % | 0 |
+| | 3 | large | 98.68 % | 4 | 2.53 % | −0.95 % | 2 |
+| 8 to 12 | 1 | none | 100.0 % | 0 | 5.78 % | 5.78 % | 0 |
+| | 1 | large | 99.49 % | 4 | 12.47 % | 3.95 % | 0 |
+| | 3 | none | 100.0 % | 0 | 2.63 % | 2.63 % | 0 |
+| | 3 | large | 98.79 % | 3 | 6.59 % | 2.67 % | 2 |
+| all | | | 99.56 % | 14 | 5.11 % | 2.45 % | 5 |
+
+(Balances as a share of the optimal surplus, all rounds of a setting together.)
+
+- Pivot at list prices loses 0.44 % of the surplus over all 80 rounds, at most 1.32 % in a setting
+  (4 to 6 buyers, 3 places, large discount), and never runs a deficit; pivot runs one in 5 of 80 rounds
+  here. On these rounds the price of covering the suppliers is small, smaller than what a pay-as-bid
+  exchange loses with haiku or sonnet as buyers (trial 42: 7.19 and 2.58 %).
+- So among the rules measured on the same rounds: pivot (100 %, deficit possible), pivot at list prices
+  (99.56 %, no deficit), pay-as-bid with models (92.81 to 99.24 %), queue (96.24 %).
+- Checks (L#27, L#33): the list-price clearing measured as a plan with the real bids (planer.measure) and by
+  the second way (planer.simulate) gives the same surplus, never above the optimum (asserted), equal to it in
+  every round without a discount (asserted); the payments cover the suppliers at list prices and the real
+  prices are at most these (asserted, B3); on the first round of each setting no statement of the grid
+  gains (worth x 0.5, 0.8, 1.2, 2; waiting x 0 and 2). Gegenprobe (`tools/gegenprobe.sh` of ase): a
+  clearing that keeps the discount fails the B3 check on `klein-1p-grosser-rabatt-3` (payments 1665,
+  suppliers 1775).
+- Limits: the discounts of trial 40 (10 to 40 a run off from a threshold); a deeper discount makes the
+  list-price clearing lose more; the suppliers are paid their real prices, so they gain nothing from the
+  exchange keeping the discount.
