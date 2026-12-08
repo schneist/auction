@@ -52,7 +52,7 @@ def load(bid_data, order_data):
     return auction, bids, orders
 
 
-def random_round(rng, discount):
+def random_round(rng, discount, buyers=(2, 3)):
     """discount: [low, high]. Up to 4 it is minor units off each unit; above, per cent of the cheaper price of
     the supplier with the rule. [0, 0] leaves the rule out."""
     bid_data = copy.deepcopy(BIDS)
@@ -69,7 +69,7 @@ def random_round(rng, discount):
     if not drawn:
         bid_data[1]["rules"] = []
     order_data = []
-    for b in range(rng.randint(2, 3)):
+    for b in range(rng.randint(*buyers)):
         orders = []
         for k in range(rng.randint(1, 2)):
             o = {"id": f"o{k}", "workflow": rng.choice(["reparatur-bericht", "nur-bericht"]), "value": rng.randint(1, 1500)}

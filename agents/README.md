@@ -1770,3 +1770,41 @@ mean over every order of the orders of a round is taken (up to 720).
   time does not couple orders here (it did in trials 30 to 34, where the queue was also the comparison);
   the buyers decide with their true worths and the suppliers ask their bids, nobody behaves strategically
   in the two ways; a central model as orchestrator is not compared.
+
+## Trial 40: queue and contract net on larger rounds with places (2026-12-08)
+
+A calculation, no model calls (`vergleich_gross.py`, `round40/`). The comparison of trial 39 on 80 larger
+rounds: 4 to 6 or 8 to 12 buyers with one or two orders each, drawn as in trial 28; the large supplier runs
+up to 12 stages on 1 or 3 places, one after the other on each, so that orders wait for each other; no
+discount or the large one. The queue serves the stages on the place free first, as in trial 30. The
+announcement asks for 24 runs of each item instead of 12. Orders of arrival are drawn, 200 per round.
+Duration 32 s.
+
+| buyers | places | discount | orders | queue, mean | worst drawn order | contract net, mean | worst drawn order |
+|---|---|---|---|---|---|---|---|
+| 4 to 6 | 1 | none | 86 | 95.4 % | 93.1 % | 95.4 % | 93.1 % |
+| | 1 | large | 74 | 98.3 % | 96.9 % | 98.6 % | 97.0 % |
+| | 3 | none | 81 | 96.8 % | 93.8 % | 96.8 % | 93.8 % |
+| | 3 | large | 68 | 97.6 % | 95.9 % | 97.9 % | 95.6 % |
+| 8 to 12 | 1 | none | 155 | 94.0 % | 91.7 % | 94.0 % | 91.7 % |
+| | 1 | large | 147 | 95.4 % | 92.1 % | 95.6 % | 92.2 % |
+| | 3 | none | 140 | 97.5 % | 94.8 % | 97.5 % | 94.8 % |
+| | 3 | large | 135 | 97.2 % | 95.2 % | 97.8 % | 95.0 % |
+
+(Shares of the surplus of the exchange at true statements, ten rounds each.)
+
+- The gain of the exchange grows with the number of orders and with scarcity: from 2.8 % in the small
+  rounds of trial 39 to 6.0 % with 8 to 12 buyers and one place. With three places it stays at 2.5 to
+  3.2 %. It is a few per cent, not a multiple.
+- The contract net with marginal costs gains a little over the queue where a discount is drawn (up to
+  0.6 points), nothing without.
+- So the comparison of trial 39 holds on larger rounds: a pay-as-bid exchange with haiku (82.4 %) or
+  sonnet (95.2 %) as buyers would lose against the queue in most settings here; whether it does on these
+  rounds is not measured (trials 35 to 38 used the small rounds).
+- Checks (L#27, L#33): neither way is above the exchange in any round and drawn order (asserted); in
+  rounds without a discount the two ways are the same; every round with its bounds and places lifted and
+  its discounts taken out: both ways reach the exchange in every drawn order; trial 39 gives its file
+  unchanged after places were added to the queue. Gegenprobe (`tools/gegenprobe.sh` of ase): a queue that
+  lets stages on a place overlap is caught by the first check.
+- Limits: drawn orders of arrival, not all; ten rounds a setting; all orders there at once (one
+  clearing); time from stated durations; nobody behaves strategically in the two ways.
