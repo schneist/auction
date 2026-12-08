@@ -1890,7 +1890,7 @@ the exchange's surplus at true statements (in brackets: statements under pivot t
   Stated worth is on average 66.6 % (haiku), 29.6 % (sonnet), 35.8 % (opus) of the true worth.
   Statements alone gain in 279, 412, 438 cases.
 - All at once under pay-as-bid the exchange loses surplus where orders drop out: with haiku 7.2 % over
-  all rounds and 16.6 % with 8 to 12 buyers and one place, below the queue of trial 40 in 25 of 79 rounds;
+  all rounds and 16.6 % with 8 to 12 buyers, one place and no discount, below the queue of trial 40 in 25 of 79 rounds;
   with sonnet 2.6 % (16 of 80 rounds below the queue), with opus 0.8 % (6 of 80). The exchange keeps
   37.1 % (haiku), 13.4 % (sonnet), 24.7 % (opus) of the surplus as its balance, against all of it at
   true statements.
