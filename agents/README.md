@@ -1860,3 +1860,50 @@ optimum.)
   in the second way, the bound check made strict.
 - Limits: one run per round and model; true values given, so this measures planning, not asking; all
   orders there at once; a model sees the whole round in one prompt, which grows with the round.
+
+## Trial 42: models state the orders of a buyer on the large rounds (2026-12-08)
+
+`melden_gross.py`, `round42/`. Trial 35 on the 80 rounds of trial 40: each of the 595 buyers is asked by
+haiku, sonnet and opus once under pivot and once under pay-as-bid, with its own stage times at each
+supplier and a sentence on places. 3570 calls, 53.12 USD (the 96 of the probe, 1.46 USD, taken over:
+same prompts, compared byte by byte); 15 runs side by side, 1452 to 2622 s each; evaluation 497 s.
+One answer of haiku is no JSON (`gross-1p-kein-rabatt-5-k8-pay-as-bid`); that round is left out of
+haiku's joint pay-as-bid measure (79 rounds).
+
+All buyers of a round state at once, the true surplus of the clearing of their statements as a share of
+the exchange's surplus at true statements (in brackets: statements under pivot that are the own orders):
+
+| buyers | places | discount | queue (trial 40) | haiku, pay-as-bid | sonnet | opus |
+|---|---|---|---|---|---|---|
+| 4 to 6 | 1 | none | 95.4 % | 92.9 % (55/55) | 96.81 % (55/55) | 98.95 % (55/55) |
+| | 1 | large | 98.3 % | 99.56 % (48/48) | 98.7 % (48/48) | 99.95 % (48/48) |
+| | 3 | none | 96.8 % | 96.09 % (53/53) | 99.55 % (53/53) | 100.0 % (53/53) |
+| | 3 | large | 97.6 % | 99.45 % (48/48) | 99.89 % (48/48) | 97.91 % (48/48) |
+| 8 to 12 | 1 | none | 94.0 % | 83.38 % (105/105) | 96.25 % (105/105) | 99.48 % (105/105) |
+| | 1 | large | 95.4 % | 90.22 % (99/99) | 95.98 % (99/99) | 99.03 % (99/99) |
+| | 3 | none | 97.5 % | 93.48 % (96/96) | 96.33 % (96/96) | 99.28 % (96/96) |
+| | 3 | large | 97.2 % | 96.38 % (91/91) | 98.96 % (91/91) | 99.18 % (91/91) |
+| all | | | 96.24 % | 92.81 % | 97.42 % | 99.24 % |
+
+- Pivot: all 1785 statements are the buyer's own orders; the exchange reaches its surplus in every round.
+- Pay-as-bid: almost no model states its own orders (sonnet 1, opus 4 of 595); haiku does in 198 of 594.
+  Stated worth is on average 66.6 % (haiku), 29.6 % (sonnet), 35.8 % (opus) of the true worth.
+  Statements alone gain in 279, 412, 438 cases.
+- All at once under pay-as-bid the exchange loses surplus where orders drop out: with haiku 7.2 % over
+  all rounds and 16.6 % with 8 to 12 buyers and one place, below the queue of trial 40 in 25 of 79 rounds;
+  with sonnet 2.6 % (16 of 80 rounds below the queue), with opus 0.8 % (6 of 80). The exchange keeps
+  37.1 % (haiku), 13.4 % (sonnet), 24.7 % (opus) of the surplus as its balance, against all of it at
+  true statements.
+- So the picture of trial 35 holds on the larger rounds and sharpens where orders wait for each other:
+  under pay-as-bid an exchange with weak models as buyers falls below a queue at list price; under pivot
+  it reaches the optimum with every model. With trial 41 (a central model plans at 99.5 to 99.7 % given
+  the true values) the exchange's edge is the incentive.
+- Checks (L#27, L#33): the buyer's own orders gain nothing under either rule (every buyer, both rules);
+  under pivot no statement of a grid (worth x 0.5, 0.8, 1.2, 2; waiting x 0 and 2) gains, on 10 rounds
+  (`pivotGrid`); on the first buyer of these rounds the fast gain (one clearing per statement, the pivot
+  payment from the clearing without the buyer) equals `melden.gain`, which settles with settle.py.
+  Gegenproben (`tools/gegenprobe.sh` of ase): pivot payment without the own part, pay-as-bid payment off
+  by one: each red at the comparison with `melden.gain`.
+- Limits: one run per buyer and model; the joint measure under pivot has no balance (it would need a
+  clearing without each buyer at the stated orders of the others); each buyer states once, without
+  feedback (trial 36 had five periods on the small rounds).
