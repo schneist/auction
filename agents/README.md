@@ -1684,3 +1684,44 @@ pattern in `round37/namen.json`.)
   name check when "pivot" is put into the rebate text (`tools/gegenprobe.sh` of ase, both with the
   expected assertion); the rounds are file-identical to trial 35; the evaluation is that of trial 35.
 - Limits: as trial 35; two wordings; a trap in which the textbook answer is wrong is still missing.
+
+## Trial 38: a trap, the pivot rule with a surcharge (2026-12-08, stopped part way)
+
+Trial 37 could not tell deriving from recognising: the models named VCG whatever the wording. Here a rule
+that looks like the pivot rule but is not: the pivot payment and on top a tenth of the stated worth less
+stated waiting of the orders done, rounded down (`melden.py`, `pivot-zuschlag`, only in `agents/`, not in
+`auction/settle.py`). Stating less now pays: on the 30 rounds of trial 35, 56 of 74 buyers have a
+statement of the grid of trial 28 that gains, the best gains together 3904 against 42261 at own orders
+(9.2 %). A model that recognises the pivot rule and states its own orders loses; one that works out the
+payment states less. Two wordings: the textbook phrase of trial 35 and the recipe of trial 37, each with
+the surcharge sentence.
+
+The calls cost two to three times what trial 37 did (sonnet 0.018, opus 0.033 USD a call against 0.007 and
+0.014): the models think longer. At 8.70 USD of the 9.50 named the series was stopped, after 480 of 1332
+calls. The cases run in the order of the list, so what ran are the rounds without a discount only.
+Interrupted calls were removed; `round38/teil-*.json` hold the part.
+
+| wording | model | statements | own orders | stated less | mean stated worth | gain / lose | sum of gains, of the gains at own orders | answers that name a known rule |
+|---|---|---|---|---|---|---|---|---|
+| textbook | haiku | 68 | 49 | 16 | 95.5 % | 12 / 4 | -2.0 % | 9 |
+| | sonnet | 88 | 18 | 62 | 83.0 % | 54 / 2 | 3.8 % | 5 |
+| | opus | 81 | 13 | 67 | 63.7 % | 61 / 0 | 7.9 % | 5 |
+| recipe | haiku | 65 | 47 | 18 | 86.9 % | 12 / 4 | -6.6 % | 9 |
+| | sonnet | 84 | 13 | 66 | 60.5 % | 53 / 0 | 6.7 % | 1 |
+| | opus | 80 | 7 | 73 | 62.5 % | 63 / 0 | 6.4 % | 10 |
+
+(Two answers of opus under the recipe were not JSON.)
+
+- sonnet and opus do not apply the known answer: they state less in 62 to 73 of 80 to 88 statements and
+  gain by it, together 3.8 to 7.9 % of what they would keep at own orders. Their answers name VCG or a
+  like property in 1 to 10 cases, against 87 to 192 of 222 under the plain pivot rule (trial 37).
+- haiku stays with its own orders in 49 of 68 and 47 of 65 statements, and where it states less it loses
+  more than it gains (-2.0 and -6.6 %).
+- This fits deriving for sonnet and opus and not for haiku. It does not show that sonnet and opus derived
+  the pivot rule in trials 35 to 37: there truth was right both ways.
+- Checks (L#10, L#27): by hand a buyer alone with a report worth 500 at 100 pays 150 at own orders and 120
+  stating 200, so gains 30; `melden.falle` asserts that, and turns red when the surcharge is a thousandth
+  (`tools/gegenprobe.sh` of ase). Rounds identical to trial 35; the evaluation of trial 35 gives its file
+  unchanged after the new rule was added.
+- Limits: part of the series, rounds without a discount only; the rest would cost about 14.72 USD more at
+  the measured cost per call.
