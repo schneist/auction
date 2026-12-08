@@ -14,9 +14,10 @@ that sets the exchange next to the queue of trial 40 and the central model of tr
 
 Checks before anything is written (CLAUDE.md of ase, L#27, L#33): the buyer's own orders gain exactly nothing under
 every rule; under "pivot" no statement of the grid gains (the property the rule is for, a second way to the solver's
-optimum: a gain would mean a clearing below the optimum; on the rounds of `pivotGrid`, else all); on the first buyer of
-every round the fast `gain` here (one clearing per statement) equals melden.gain, which settles with settle.py; cases
-are in the order of a list.
+optimum: a gain would mean a clearing below the optimum); on the first buyer of a round the fast `gain` here (one
+clearing per statement) equals melden.gain, which settles with settle.py. These two on the rounds of `pivotGrid`
+(else all: settle.py clears once more for every buyer, seconds each on a large round with one place); cases are in
+the order of a list.
 """
 
 from __future__ import annotations
@@ -131,11 +132,12 @@ def probes(rounds, spec):
             for rule in spec["rules"]:
                 assert gain(rnd, n, rule, buyer["orders"])[0] == 0, ("probe: the own orders gain nothing", rnd["id"], n, rule)
             grid = list(regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]))
-            if n == 0:                                            # a second way: settle.py on the first buyer of each round
+            checked = rnd["id"] in spec.get("pivotGrid", [rnd["id"]])
+            if n == 0 and checked:                                # a second way: settle.py on the first buyer of the round
                 for rule in spec["rules"]:
                     for other in (buyer["orders"], grid[0]):
                         assert gain(rnd, n, rule, other) == melden.gain(rnd, n, rule, other), ("probe: gain as melden.gain", rnd["id"], rule)
-            if "pivot" in spec["rules"] and rnd["id"] in spec.get("pivotGrid", [rnd["id"]]):
+            if "pivot" in spec["rules"] and checked:
                 for other in grid:
                     g = gain(rnd, n, "pivot", other)[0]
                     assert g <= 0, ("probe pivot: a statement of the grid gains", rnd["id"], n, g)

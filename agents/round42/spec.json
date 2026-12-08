@@ -1,0 +1,29 @@
+{
+  "round40": "agents/round40/spec.json",
+  "rules": [
+    "pivot",
+    "pay-as-bid"
+  ],
+  "valueTenths": [
+    5,
+    8,
+    12,
+    20
+  ],
+  "waitingTenths": [
+    0,
+    20
+  ],
+  "pivotGrid": [
+    "klein-1p-kein-rabatt-0",
+    "klein-1p-grosser-rabatt-0",
+    "klein-3p-kein-rabatt-0",
+    "klein-3p-grosser-rabatt-0",
+    "gross-1p-kein-rabatt-0",
+    "gross-1p-grosser-rabatt-0",
+    "gross-3p-kein-rabatt-0",
+    "gross-3p-grosser-rabatt-0",
+    "klein-1p-grosser-rabatt-3",
+    "gross-1p-kein-rabatt-9"
+  ]
+}
