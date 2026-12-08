@@ -1728,3 +1728,45 @@ parts), longest part 1581 s. Four answers were not JSON (opus).
   42261 against the gains at own orders over three runs, 126783 = 3 x 42261.
 - Limits: as trial 35; one trap, one size of surcharge; the grid of trial 28 is not the best statement,
   only a bound from below.
+
+## Trial 39: the same rounds without an exchange, queue and contract net (2026-12-08)
+
+A calculation, no model calls (`vergleich.py`, `round39/vergleich.json`). The 30 rounds of trials 35 to 38,
+coordinated in two ways that need nobody to state a worth:
+
+- queue: first come, first served at list prices. Each order takes the suppliers for its stages that leave
+  it the most among those with capacity left, and is done if that is above nothing.
+- contract net with marginal costs (Smith 1980; Sandholm 1993, both from memory, not read at the source):
+  the same, but a supplier asks for an order what its load costs more with it than without it, so a
+  supplier near a quantity discount bids low.
+
+Suppliers are paid at the end their LESS price of all they did; the surplus is the true worth of the orders
+done less waiting less these payments, the measure of trial 35. The order of arrival is unknown, so the
+mean over every order of the orders of a round is taken (up to 720).
+
+| rounds | exchange at true statements | queue, mean | worst order | contract net, mean | worst order |
+|---|---|---|---|---|---|
+| without a discount (15) | 22587 | 96.7 % | 94.0 % | 96.7 % | 94.0 % |
+| large discount (15) | 27119 | 97.5 % | 95.4 % | 97.5 % | 95.2 % |
+| all (30) | 49706 | 97.2 % | 94.7 % | 97.2 % | 94.6 % |
+
+- In these small rounds the exchange gains 2.8 % of the surplus over a queue at list prices, on average
+  over orders of arrival; in 13 (queue) and 14 (contract net) of 30 rounds some order of arrival falls
+  below the exchange, in 1 round every one does.
+- The contract net does not help here: without a discount it is the queue, with the large discount it
+  does a few more orders (72.71 against 72.46 of 108 on average) for slightly less surplus (48292.79
+  against 48302.79 over all rounds).
+- Against the exchange with model statements (trial 35, all buyers of a round at once, share of the
+  surplus at true statements): pivot 100.0 % with every model; pay-as-bid 82.4 % (haiku), 95.2 %
+  (sonnet), 99.8 % (opus). A pay-as-bid exchange with haiku or sonnet as buyers does worse than a plain
+  queue (97.2 %); a pivot exchange does better whatever the model.
+- Checks (L#27, L#33): neither way is above the exchange in any round and order of arrival (asserted);
+  by hand one supplier at 100 a report and 60 off each from two on, two buyers with a report worth 90:
+  exchange 100, queue and contract net 0; on every round with capacity bounds lifted and discounts taken
+  out, both ways reach the exchange in every order of arrival; in the rounds without a discount the two
+  ways are the same. Gegenproben (`tools/gegenprobe.sh` of ase): a contract net that asks the whole price
+  instead of the marginal one turns the third check red, a queue that ignores capacity the first.
+- Limits: small drawn rounds with a capacity of 1 to 3 runs at the large supplier and no places, so
+  time does not couple orders here (it did in trials 30 to 34, where the queue was also the comparison);
+  the buyers decide with their true worths and the suppliers ask their bids, nobody behaves strategically
+  in the two ways; a central model as orchestrator is not compared.

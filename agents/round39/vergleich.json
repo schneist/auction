@@ -1,0 +1,780 @@
+{
+ "rounds": [
+  {
+   "contract-net": {
+    "atOptimum": 6,
+    "best": 2490,
+    "mean": "18297/8",
+    "meanDone": "21/8",
+    "orders of arrival": 24,
+    "worst": 2149
+   },
+   "exchange": 2490,
+   "exchangeDone": 3,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 6,
+    "best": 2490,
+    "mean": "18297/8",
+    "meanDone": "21/8",
+    "orders of arrival": 24,
+    "worst": 2149
+   },
+   "round": "kein-rabatt-0"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 8,
+    "best": 1370,
+    "mean": "3308/3",
+    "meanDone": "7/3",
+    "orders of arrival": 24,
+    "worst": 883
+   },
+   "exchange": 1370,
+   "exchangeDone": 3,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 8,
+    "best": 1370,
+    "mean": "3308/3",
+    "meanDone": "7/3",
+    "orders of arrival": 24,
+    "worst": 883
+   },
+   "round": "kein-rabatt-1"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 6,
+    "best": 1295,
+    "mean": "1295",
+    "meanDone": "3",
+    "orders of arrival": 6,
+    "worst": 1295
+   },
+   "exchange": 1295,
+   "exchangeDone": 3,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 6,
+    "best": 1295,
+    "mean": "1295",
+    "meanDone": "3",
+    "orders of arrival": 6,
+    "worst": 1295
+   },
+   "round": "kein-rabatt-2"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 6,
+    "best": 1255,
+    "mean": "1255",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1255
+   },
+   "exchange": 1255,
+   "exchangeDone": 2,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 6,
+    "best": 1255,
+    "mean": "1255",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1255
+   },
+   "round": "kein-rabatt-3"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 6,
+    "best": 1137,
+    "mean": "1137",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1137
+   },
+   "exchange": 1137,
+   "exchangeDone": 2,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 6,
+    "best": 1137,
+    "mean": "1137",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1137
+   },
+   "round": "kein-rabatt-4"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 4,
+    "best": 1095,
+    "mean": "3275/3",
+    "meanDone": "3",
+    "orders of arrival": 6,
+    "worst": 1085
+   },
+   "exchange": 1095,
+   "exchangeDone": 3,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 4,
+    "best": 1095,
+    "mean": "3275/3",
+    "meanDone": "3",
+    "orders of arrival": 6,
+    "worst": 1085
+   },
+   "round": "kein-rabatt-5"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 120,
+    "best": 1955,
+    "mean": "1955",
+    "meanDone": "3",
+    "orders of arrival": 120,
+    "worst": 1955
+   },
+   "exchange": 1955,
+   "exchangeDone": 3,
+   "orders": 5,
+   "queue": {
+    "atOptimum": 120,
+    "best": 1955,
+    "mean": "1955",
+    "meanDone": "3",
+    "orders of arrival": 120,
+    "worst": 1955
+   },
+   "round": "kein-rabatt-6"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 2,
+    "best": 59,
+    "mean": "59",
+    "meanDone": "1",
+    "orders of arrival": 2,
+    "worst": 59
+   },
+   "exchange": 59,
+   "exchangeDone": 1,
+   "orders": 2,
+   "queue": {
+    "atOptimum": 2,
+    "best": 59,
+    "mean": "59",
+    "meanDone": "1",
+    "orders of arrival": 2,
+    "worst": 59
+   },
+   "round": "kein-rabatt-7"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 1,
+    "best": 1122,
+    "mean": "982",
+    "meanDone": "2",
+    "orders of arrival": 2,
+    "worst": 842
+   },
+   "exchange": 1122,
+   "exchangeDone": 2,
+   "orders": 2,
+   "queue": {
+    "atOptimum": 1,
+    "best": 1122,
+    "mean": "982",
+    "meanDone": "2",
+    "orders of arrival": 2,
+    "worst": 842
+   },
+   "round": "kein-rabatt-8"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 24,
+    "best": 1315,
+    "mean": "1315",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 1315
+   },
+   "exchange": 1315,
+   "exchangeDone": 2,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 24,
+    "best": 1315,
+    "mean": "1315",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 1315
+   },
+   "round": "kein-rabatt-9"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 1,
+    "best": 486,
+    "mean": "725/2",
+    "meanDone": "3/2",
+    "orders of arrival": 2,
+    "worst": 239
+   },
+   "exchange": 486,
+   "exchangeDone": 1,
+   "orders": 2,
+   "queue": {
+    "atOptimum": 1,
+    "best": 486,
+    "mean": "725/2",
+    "meanDone": "3/2",
+    "orders of arrival": 2,
+    "worst": 239
+   },
+   "round": "kein-rabatt-10"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 120,
+    "best": 3000,
+    "mean": "3000",
+    "meanDone": "5",
+    "orders of arrival": 120,
+    "worst": 3000
+   },
+   "exchange": 3000,
+   "exchangeDone": 5,
+   "orders": 5,
+   "queue": {
+    "atOptimum": 120,
+    "best": 3000,
+    "mean": "3000",
+    "meanDone": "5",
+    "orders of arrival": 120,
+    "worst": 3000
+   },
+   "round": "kein-rabatt-11"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 6,
+    "best": 1723,
+    "mean": "1723",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1723
+   },
+   "exchange": 1723,
+   "exchangeDone": 2,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 6,
+    "best": 1723,
+    "mean": "1723",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1723
+   },
+   "round": "kein-rabatt-12"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 24,
+    "best": 2885,
+    "mean": "2885",
+    "meanDone": "3",
+    "orders of arrival": 24,
+    "worst": 2885
+   },
+   "exchange": 2885,
+   "exchangeDone": 3,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 24,
+    "best": 2885,
+    "mean": "2885",
+    "meanDone": "3",
+    "orders of arrival": 24,
+    "worst": 2885
+   },
+   "round": "kein-rabatt-13"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 24,
+    "best": 1400,
+    "mean": "1400",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 1400
+   },
+   "exchange": 1400,
+   "exchangeDone": 2,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 24,
+    "best": 1400,
+    "mean": "1400",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 1400
+   },
+   "round": "kein-rabatt-14"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 24,
+    "best": 2159,
+    "mean": "2159",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 2159
+   },
+   "exchange": 2159,
+   "exchangeDone": 2,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 24,
+    "best": 2159,
+    "mean": "2159",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 2159
+   },
+   "round": "grosser-rabatt-0"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 6,
+    "best": 681,
+    "mean": "681",
+    "meanDone": "1",
+    "orders of arrival": 6,
+    "worst": 681
+   },
+   "exchange": 681,
+   "exchangeDone": 1,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 6,
+    "best": 681,
+    "mean": "681",
+    "meanDone": "1",
+    "orders of arrival": 6,
+    "worst": 681
+   },
+   "round": "grosser-rabatt-1"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 0,
+    "best": 1584,
+    "mean": "1584",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 1584
+   },
+   "exchange": 1596,
+   "exchangeDone": 3,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 0,
+    "best": 1584,
+    "mean": "1584",
+    "meanDone": "2",
+    "orders of arrival": 24,
+    "worst": 1584
+   },
+   "round": "grosser-rabatt-2"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 12,
+    "best": 3570,
+    "mean": "7045/2",
+    "meanDone": "4",
+    "orders of arrival": 24,
+    "worst": 3475
+   },
+   "exchange": 3570,
+   "exchangeDone": 4,
+   "orders": 4,
+   "queue": {
+    "atOptimum": 12,
+    "best": 3570,
+    "mean": "7045/2",
+    "meanDone": "4",
+    "orders of arrival": 24,
+    "worst": 3475
+   },
+   "round": "grosser-rabatt-3"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 40,
+    "best": 2798,
+    "mean": "8020/3",
+    "meanDone": "4",
+    "orders of arrival": 120,
+    "worst": 2611
+   },
+   "exchange": 2798,
+   "exchangeDone": 4,
+   "orders": 5,
+   "queue": {
+    "atOptimum": 40,
+    "best": 2798,
+    "mean": "8020/3",
+    "meanDone": "4",
+    "orders of arrival": 120,
+    "worst": 2611
+   },
+   "round": "grosser-rabatt-4"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 2,
+    "best": 922,
+    "mean": "922",
+    "meanDone": "2",
+    "orders of arrival": 2,
+    "worst": 922
+   },
+   "exchange": 922,
+   "exchangeDone": 2,
+   "orders": 2,
+   "queue": {
+    "atOptimum": 2,
+    "best": 922,
+    "mean": "922",
+    "meanDone": "2",
+    "orders of arrival": 2,
+    "worst": 922
+   },
+   "round": "grosser-rabatt-5"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 360,
+    "best": 2344,
+    "mean": "2260",
+    "meanDone": "4",
+    "orders of arrival": 720,
+    "worst": 2176
+   },
+   "exchange": 2344,
+   "exchangeDone": 4,
+   "orders": 6,
+   "queue": {
+    "atOptimum": 360,
+    "best": 2344,
+    "mean": "2260",
+    "meanDone": "4",
+    "orders of arrival": 720,
+    "worst": 2176
+   },
+   "round": "grosser-rabatt-6"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 120,
+    "best": 923,
+    "mean": "923",
+    "meanDone": "1",
+    "orders of arrival": 120,
+    "worst": 923
+   },
+   "exchange": 923,
+   "exchangeDone": 1,
+   "orders": 5,
+   "queue": {
+    "atOptimum": 120,
+    "best": 923,
+    "mean": "923",
+    "meanDone": "1",
+    "orders of arrival": 120,
+    "worst": 923
+   },
+   "round": "grosser-rabatt-7"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 120,
+    "best": 2151,
+    "mean": "2151",
+    "meanDone": "3",
+    "orders of arrival": 120,
+    "worst": 2151
+   },
+   "exchange": 2151,
+   "exchangeDone": 3,
+   "orders": 5,
+   "queue": {
+    "atOptimum": 120,
+    "best": 2151,
+    "mean": "2151",
+    "meanDone": "3",
+    "orders of arrival": 120,
+    "worst": 2151
+   },
+   "round": "grosser-rabatt-8"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 90,
+    "best": 1681,
+    "mean": "1671",
+    "meanDone": "13/4",
+    "orders of arrival": 120,
+    "worst": 1641
+   },
+   "exchange": 1681,
+   "exchangeDone": 3,
+   "orders": 5,
+   "queue": {
+    "atOptimum": 120,
+    "best": 1681,
+    "mean": "1681",
+    "meanDone": "3",
+    "orders of arrival": 120,
+    "worst": 1681
+   },
+   "round": "grosser-rabatt-9"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 6,
+    "best": 1174,
+    "mean": "1174",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1174
+   },
+   "exchange": 1174,
+   "exchangeDone": 2,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 6,
+    "best": 1174,
+    "mean": "1174",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1174
+   },
+   "round": "grosser-rabatt-10"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 2,
+    "best": 2793,
+    "mean": "2789",
+    "meanDone": "3",
+    "orders of arrival": 6,
+    "worst": 2787
+   },
+   "exchange": 2793,
+   "exchangeDone": 3,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 2,
+    "best": 2793,
+    "mean": "2789",
+    "meanDone": "3",
+    "orders of arrival": 6,
+    "worst": 2787
+   },
+   "round": "grosser-rabatt-11"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 3,
+    "best": 1725,
+    "mean": "1585",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1445
+   },
+   "exchange": 1725,
+   "exchangeDone": 2,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 3,
+    "best": 1725,
+    "mean": "1585",
+    "meanDone": "2",
+    "orders of arrival": 6,
+    "worst": 1445
+   },
+   "round": "grosser-rabatt-12"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 3,
+    "best": 1390,
+    "mean": "1320",
+    "meanDone": "3/2",
+    "orders of arrival": 6,
+    "worst": 1250
+   },
+   "exchange": 1390,
+   "exchangeDone": 1,
+   "orders": 3,
+   "queue": {
+    "atOptimum": 3,
+    "best": 1390,
+    "mean": "1320",
+    "meanDone": "3/2",
+    "orders of arrival": 6,
+    "worst": 1250
+   },
+   "round": "grosser-rabatt-13"
+  },
+  {
+   "contract-net": {
+    "atOptimum": 1,
+    "best": 1212,
+    "mean": "1028",
+    "meanDone": "3/2",
+    "orders of arrival": 2,
+    "worst": 844
+   },
+   "exchange": 1212,
+   "exchangeDone": 1,
+   "orders": 2,
+   "queue": {
+    "atOptimum": 1,
+    "best": 1212,
+    "mean": "1028",
+    "meanDone": "3/2",
+    "orders of arrival": 2,
+    "worst": 844
+   },
+   "round": "grosser-rabatt-14"
+  }
+ ],
+ "spec": {
+  "configs": [
+   {
+    "discount": [
+     0,
+     0
+    ],
+    "id": "kein-rabatt",
+    "rounds": 15,
+    "seed": 3501
+   },
+   {
+    "discount": [
+     10,
+     40
+    ],
+    "id": "grosser-rabatt",
+    "rounds": 15,
+    "seed": 3502
+   }
+  ],
+  "rules": [
+   "pivot",
+   "pay-as-bid",
+   "pivot-covered"
+  ],
+  "valueTenths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12,
+   20
+  ],
+  "waitingTenths": [
+   0,
+   5,
+   20
+  ]
+ },
+ "summary": [
+  {
+   "contract-net": {
+    "mean": 21849.958333333332,
+    "meanDone": 36.46,
+    "meanPct": 96.7,
+    "roundsBelowAlways": 0,
+    "roundsBelowSometimes": 5,
+    "worstPct": 94.0
+   },
+   "exchange": 22587,
+   "exchangeDone": 37,
+   "group": "kein-rabatt",
+   "orders": 51,
+   "queue": {
+    "mean": 21849.958333333332,
+    "meanDone": 36.46,
+    "meanPct": 96.7,
+    "roundsBelowAlways": 0,
+    "roundsBelowSometimes": 5,
+    "worstPct": 94.0
+   },
+   "rounds": 15
+  },
+  {
+   "contract-net": {
+    "mean": 26442.833333333332,
+    "meanDone": 36.25,
+    "meanPct": 97.5,
+    "roundsBelowAlways": 1,
+    "roundsBelowSometimes": 9,
+    "worstPct": 95.2
+   },
+   "exchange": 27119,
+   "exchangeDone": 36,
+   "group": "grosser-rabatt",
+   "orders": 57,
+   "queue": {
+    "mean": 26452.833333333332,
+    "meanDone": 36.0,
+    "meanPct": 97.5,
+    "roundsBelowAlways": 1,
+    "roundsBelowSometimes": 8,
+    "worstPct": 95.4
+   },
+   "rounds": 15
+  },
+  {
+   "contract-net": {
+    "mean": 48292.791666666664,
+    "meanDone": 72.71,
+    "meanPct": 97.2,
+    "roundsBelowAlways": 1,
+    "roundsBelowSometimes": 14,
+    "worstPct": 94.6
+   },
+   "exchange": 49706,
+   "exchangeDone": 73,
+   "group": "alle",
+   "orders": 108,
+   "queue": {
+    "mean": 48302.791666666664,
+    "meanDone": 72.46,
+    "meanPct": 97.2,
+    "roundsBelowAlways": 1,
+    "roundsBelowSometimes": 13,
+    "worstPct": 94.7
+   },
+   "rounds": 30
+  }
+ ]
+}
