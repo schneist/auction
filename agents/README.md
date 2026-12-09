@@ -1976,9 +1976,10 @@ sonnet 91.87 %, opus 98.12 %.
   an answer, in the first pass and again in a second. Under pivot it asked in none of 16, `hydrogen-low` in none of 32.
   That fits a model that knows the answer under pivot and wants to compute under pay-as-bid; a cause, not shown.
   What the commands were for, as the Harrysole session counted them in agy's stored transcripts (tool calls and their
-  short descriptions only, not the thinking; reported to the user on 09.12., to be entered in the answer in ase, not
-  checked here): all 30 refused calls were `run_command` with Python, 19 to check that Python and solver libraries
-  are there, 11 to compute (simulations of the other buyers, two naming a Bayes-Nash equilibrium).
+  short descriptions; the transcripts stay on Harrysole, the counts are in the answer to Nachtrag 1 in ase, not
+  checked here): all 30 refused calls were `run_command` with Python, 19 to check that Python and its libraries are
+  there, 11 to compute (tables of probabilities, equilibrium bids, Monte Carlo). A Bayes-Nash equilibrium is named in
+  10 of the 30 calls, a simulation in 27.
   agy 1.5.25 has no switch that withholds the tools (as `--tools ""` does for `claude`).
 - Tokens per call (from `result.json`): hydrogen-low 1169 output, of them 1074 thinking; neon-xhigh 18 569, of them
   18 462 (answered calls), about 33 000 in the refused ones.
@@ -1998,3 +1999,41 @@ sonnet 91.87 %, opus 98.12 %.
   `melden_agy.sh` names an empty answer and the refused action.
 - Limits: one run per case; 16 cases per rule; the cases the strong model did not answer are the pay-as-bid ones,
   so its pay-as-bid figure rests on one statement.
+
+## Trial 44: Gemini as buyers, series (2026-12-09)
+
+`round44/serie.json`. The 1190 cases of the series of trial 42 (80 rounds, 595 buyers, pivot and pay-as-bid; fingerprint
+of the prompts `aa930cee…`, checked on Harrysole before the start) put to `gemini-4-hydrogen-low` through `agy` 1.5.26,
+one run per case, by the session on Harrysole (answer to Nachtrag 1 in `GEMINI_O71_20261208.md` in ase). Cost 0 USD;
+24 points of the weekly limit of the user's Gemini plan (estimated: about 18). All 1190 calls answered in one turn,
+none asked for a command. Durations (`.dauer`, read on Harrysole): 4180 s (pivot) and 6471 s (pay-as-bid).
+
+| buyers | rule | answers | own orders | mean stated worth | statements that gain | statements that lose surplus (sum) | all buyers at once |
+|---|---|---|---|---|---|---|---|
+| gemini hydrogen-low | pivot | 595 | 595 | 100.0 % | 0 | 0 | 100.00 % |
+| | pay-as-bid | 595 | 7 | 35.8 % | 441 | 33 (3957) | 99.13 % |
+| haiku (trial 42) | pay-as-bid | 594 | 198 | 66.6 % | 279 | 94 (55 251) | 92.81 % (79 rounds) |
+| sonnet (trial 42) | pay-as-bid | 595 | 1 | 29.6 % | 412 | 84 (21 255) | 97.42 % |
+| opus (trial 42) | pay-as-bid | 595 | 4 | 35.8 % | 438 | 32 (3899) | 99.24 % |
+
+- Under pivot the Gemini model states its own orders in 595 of 595 cases, as the three Claude models did (1785 of
+  1785). With it there are four models of two providers and 2380 of 2380 statements.
+- Under pay-as-bid it states its own orders in 7 of 595 cases and 35.8 % of the true worth on average; all buyers at
+  once reach 364 702 of 367 915 (99.13 %). The exchange collects 89 895 instead of 367 915.
+- It behaves like opus, not like the small Claude model: the difference to opus in surplus is −0.12 points
+  [−0.73; 0.43], to the queue of trial 40 (96.24 %) +2.89 points [1.84; 4.05] (bootstrap over the 80 rounds, 10 000
+  draws, variation between rounds only; the same computation gives haiku −3.43 [−6.33; −1.03], sonnet +1.19
+  [0.02; 2.33], opus +3.01 [1.87; 4.24]). It falls below the queue in 5 of 80 rounds (haiku 25 of 79, sonnet 16,
+  opus 6). 71.3 % of its loss (2292 of 3213) lies in 5 rounds.
+- So the loss under pay-as-bid is not ordered by the price class of the model: the cheapest Gemini model loses as
+  little as the most expensive Claude model. What separates haiku from the others in these figures is the spread of
+  its statements (standard deviation of the stated worth within a round: haiku 68.3 points, sonnet 22.0, opus 23.4,
+  Gemini 23.5), and its 198 statements of the true orders, which earn nothing under this rule. That the spread is the
+  cause of the loss is a guess; the test is a round in which every buyer states the same share of its worth.
+- Checks (L#27): from the rows, every statement of the own orders gains 0 (602) and no statement under pivot gains
+  (595), as B1 says; the summary recounted from the rows (7, 441, 35.8 %, 33 and 3957); the surplus at the own orders
+  is the one of trial 42 in every round; the bootstrap reproduces the intervals computed on 09.12. for trial 42 to
+  within 0.05 points. The file has the hash given on Harrysole once its line ends are written as there
+  (`9a518b46…`). The raw answers are on Harrysole, not here; the evaluation ran there and was not repeated.
+- Not run: the probe with `gemini-4-neon-medium` (weekly limit at 47 %, the condition was 50 %).
+- Limits: one run per case; one Gemini model, the smallest offered; all buyers of a round are the same model.
