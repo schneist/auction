@@ -2,7 +2,7 @@
 
 The answers of the models as the command-line tool printed them (`result.json` of every call: the answer text,
 tokens, cost, the name of the model that answered), with the questions put to them and the logs and durations of the
-runs. Kept here so that the figures in `agents/round35` to `agents/round42` can be recomputed (`melden.py auswerten`,
+runs. Kept here so that the figures in `agents/round35` to `agents/round45` can be recomputed (`melden.py auswerten`,
 `melden_gross.py auswerten`, `planer.py auswerten`, `namen.py`). Until 2026-12-09 they lay only in the working
 folder of a cloud session.
 
@@ -13,9 +13,10 @@ folder of a cloud session.
 | `v38.tgz` | 38 | `fragen-klar`, `fragen-rechnung` questions; `serie-klar`, `serie-rechnung` answers; `lauf` logs |
 | `v41.tgz` | 41 | `fragen`, `probe` (small rounds); `gross`, `gprobe`, `gserie` (large rounds); logs |
 | `v42.tgz` | 42 | `fragen`, `fragen-probe` questions; `probe`, `serie` answers; logs |
+| `v45.tgz` | 45 | `fragen-probe`, `fragen` questions; `probe`, `serie` answers; logs and durations |
 | `v44.tgz` | 44 | `fragen-probe`: the 32 questions of the probe as written in the cloud; the answers of Gemini are on the user's own computer, not here |
 
-- `SHA256SUMS`: the hashes of the archives. Unpacked they are 177 MB in 24 817 files; each archive was unpacked once
+- `SHA256SUMS`: the hashes of the archives. Unpacked the first six are 177 MB in 24 817 files (`v45.tgz` was added later the same day); each archive was unpacked once
   and compared with its folder (`diff -r`, no difference).
 - Searched for keys, tokens and mail addresses before packing: none found. A `result.json` also holds what the tool
   measures about itself (timings, a random session id); nothing was removed.
