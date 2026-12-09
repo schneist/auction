@@ -1,0 +1,25 @@
+# Raw answers of the trials with model calls (branch `rohdaten`)
+
+The answers of the models as the command-line tool printed them (`result.json` of every call: the answer text,
+tokens, cost, the name of the model that answered), with the questions put to them and the logs and durations of the
+runs. Kept here so that the figures in `agents/round35` to `agents/round42` can be recomputed (`melden.py auswerten`,
+`melden_gross.py auswerten`, `planer.py auswerten`, `namen.py`). Until 2026-12-09 they lay only in the working
+folder of a cloud session.
+
+| archive | trials | what it holds, as the top folders are named |
+|---|---|---|
+| `v35.tgz` | 35 and 36 | `fragen*` questions, `probe`, `serie` answers; `lernen`, `lernen2` the periods of trial 36; `lauf` logs |
+| `v37.tgz` | 37 | `fragen-rechnung`, `fragen-rabatt` questions; `serie-rechnung`, `serie-rabatt` answers; `lauf` logs |
+| `v38.tgz` | 38 | `fragen-klar`, `fragen-rechnung` questions; `serie-klar`, `serie-rechnung` answers; `lauf` logs |
+| `v41.tgz` | 41 | `fragen`, `probe` (small rounds); `gross`, `gprobe`, `gserie` (large rounds); logs |
+| `v42.tgz` | 42 | `fragen`, `fragen-probe` questions; `probe`, `serie` answers; logs |
+| `v44.tgz` | 44 | `fragen-probe`: the 32 questions of the probe as written in the cloud; the answers of Gemini are on the user's own computer, not here |
+
+- `SHA256SUMS`: the hashes of the archives. Unpacked they are 177 MB in 24 817 files; each archive was unpacked once
+  and compared with its folder (`diff -r`, no difference).
+- Searched for keys, tokens and mail addresses before packing: none found. A `result.json` also holds what the tool
+  measures about itself (timings, a random session id); nothing was removed.
+- Trials 39, 40 and 43 are calculations without model calls and have no raw answers. The raw answers of trial 44 and
+  the transcripts of its refused commands stay on the user's computer.
+- This branch is not meant to be merged; it follows `boerse` only so that the scripts that read the answers are next
+  to them.
