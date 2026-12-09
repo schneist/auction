@@ -1,0 +1,186 @@
+{
+ "configs": [
+  {
+   "inTurnSurplus": 1410179,
+   "listBalance": 75442,
+   "listBelowOptimumRounds": 27,
+   "listOverInTurn": 7584,
+   "listSurplus": 1417763,
+   "lostAtList": 20085,
+   "lostAtListInShortRounds": 20085,
+   "lostAtListPct": 1.4,
+   "lostAtListPerNetOutside": 0.43,
+   "lostAtListPerOutside": 0.39,
+   "netOutside": 46406,
+   "outside": 51115,
+   "pivotBalance": -46406,
+   "pivotShortRounds": 64,
+   "places": 3,
+   "rounds": 100,
+   "suppliers": 397587,
+   "surplus": 1437848,
+   "waiting": "weit"
+  },
+  {
+   "inTurnSurplus": 1303240,
+   "listBalance": 65764,
+   "listBelowOptimumRounds": 28,
+   "listOverInTurn": 2025,
+   "listSurplus": 1305265,
+   "lostAtList": 18846,
+   "lostAtListInShortRounds": 17838,
+   "lostAtListPct": 1.42,
+   "lostAtListPerNetOutside": 0.4,
+   "lostAtListPerOutside": 0.4,
+   "netOutside": 47200,
+   "outside": 47575,
+   "pivotBalance": -47200,
+   "pivotShortRounds": 90,
+   "places": 6,
+   "rounds": 100,
+   "suppliers": 369091,
+   "surplus": 1324111,
+   "waiting": "weit"
+  },
+  {
+   "inTurnSurplus": 1387805,
+   "listBalance": 60681,
+   "listBelowOptimumRounds": 30,
+   "listOverInTurn": 0,
+   "listSurplus": 1387805,
+   "lostAtList": 13692,
+   "lostAtListInShortRounds": 13364,
+   "lostAtListPct": 0.98,
+   "lostAtListPerNetOutside": 0.32,
+   "lostAtListPerOutside": 0.32,
+   "netOutside": 42877,
+   "outside": 42877,
+   "pivotBalance": -42877,
+   "pivotShortRounds": 94,
+   "places": 12,
+   "rounds": 100,
+   "suppliers": 362624,
+   "surplus": 1401497,
+   "waiting": "weit"
+  },
+  {
+   "inTurnSurplus": 540257,
+   "listBalance": 73810,
+   "listBelowOptimumRounds": 35,
+   "listOverInTurn": 23440,
+   "listSurplus": 563697,
+   "lostAtList": 33808,
+   "lostAtListInShortRounds": 26979,
+   "lostAtListPct": 5.66,
+   "lostAtListPerNetOutside": null,
+   "lostAtListPerOutside": 1.73,
+   "netOutside": 0,
+   "outside": 19592,
+   "pivotBalance": 12437,
+   "pivotShortRounds": 33,
+   "places": 3,
+   "rounds": 100,
+   "suppliers": 379422,
+   "surplus": 597505,
+   "waiting": "eng"
+  },
+  {
+   "inTurnSurplus": 506284,
+   "listBalance": 31582,
+   "listBelowOptimumRounds": 36,
+   "listOverInTurn": 10290,
+   "listSurplus": 516574,
+   "lostAtList": 50047,
+   "lostAtListInShortRounds": 49757,
+   "lostAtListPct": 8.83,
+   "lostAtListPerNetOutside": 1.27,
+   "lostAtListPerOutside": 1.17,
+   "netOutside": 39407,
+   "outside": 42665,
+   "pivotBalance": -39407,
+   "pivotShortRounds": 81,
+   "places": 6,
+   "rounds": 100,
+   "suppliers": 380159,
+   "surplus": 566621,
+   "waiting": "eng"
+  },
+  {
+   "inTurnSurplus": 647659,
+   "listBalance": 63873,
+   "listBelowOptimumRounds": 44,
+   "listOverInTurn": 0,
+   "listSurplus": 647659,
+   "lostAtList": 63120,
+   "lostAtListInShortRounds": 63120,
+   "lostAtListPct": 8.88,
+   "lostAtListPerNetOutside": 0.9,
+   "lostAtListPerOutside": 0.9,
+   "netOutside": 70093,
+   "outside": 70093,
+   "pivotBalance": -70093,
+   "pivotShortRounds": 94,
+   "places": 12,
+   "rounds": 100,
+   "suppliers": 435524,
+   "surplus": 710779,
+   "waiting": "eng"
+  }
+ ],
+ "spec": {
+  "assumed": {
+   "buyers": 4,
+   "discountFrom": 3,
+   "fixedSharePct": {
+    "gross": 48,
+    "klein": 43
+   },
+   "ordersPerBuyer": 3,
+   "tokensPerSecond": 100,
+   "usdPerMillionTokens": {
+    "gross": 5,
+    "klein": 3
+   },
+   "valueShareOfHumanCostPct": [
+    1,
+    20
+   ],
+   "waitingCentsPerMinute": {
+    "eng": [
+     8,
+     10,
+     12
+    ],
+    "weit": [
+     1,
+     3,
+     10,
+     30,
+     100
+    ]
+   }
+  },
+  "capacityOfGross": [
+   3,
+   6,
+   12
+  ],
+  "discountPct": [
+   0,
+   "measured"
+  ],
+  "rounds": 100,
+  "rules": [
+   "pivot",
+   "pay-as-bid",
+   "pivot-covered"
+  ],
+  "seed": 2901,
+  "table": "../round29/tabelle.json",
+  "waiting": [
+   "weit",
+   "eng"
+  ]
+ },
+ "tableSha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd"
+}

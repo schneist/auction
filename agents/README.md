@@ -2152,3 +2152,55 @@ Even shading: every buyer states the same share of its true worth, no model take
 - Limits: the statements are those of one run of trial 42; Gemini is not in the mix (its answers are on the user's
   computer); the draws are 3 a round.
 
+
+## Trial 48: what money from outside buys, pivot against pivot at list prices on the rounds of trial 32 (2026-12-09)
+
+A calculation, no runs (`anwendung_listenpreis.py`, `round48/subvention.json`; the figures around it in
+`subvention.py`). The question behind it: the pivot rule is short where suppliers give a discount for quantity
+(trials 28 and 32). Somebody has to pay for that: money from outside (a tax, the overhead of a firm, the operator),
+the buyers by a fee or a share (pivot-covered), or the work done (pivot at list prices, trial 43, which never needs
+money and stays truthful). What does a unit of money from outside buy against the last one?
+
+Where the shortfall comes from, by hand and at the solver (`subvention.py`, asserted): n buyers with one order
+each at one supplier whose every further run costs the list price p less a fixed part f. The supplier gets
+n × p − (n − 1) × f; under pivot every buyer pays what its presence costs the others, p − f; the exchange is short
+by f, one fixed part a session, however many share it (p = 100, f = 40: payments of 60, balance −40 for n = 2, 3,
+5). With a discount on all units from n runs every buyer pays p − n × f (−20 for n = 3: the exchange pays the
+buyers).
+
+The 600 rounds of trial 32 with the measured line (same seed, same order of draws), cleared with the bids as they
+are and as if no supplier gave a discount:
+
+| waiting | units | money from outside (sum of the shortfalls) | surplus lost at list prices | lost for a unit of money from outside | list prices over the purchase in turn |
+|---|---|---|---|---|---|
+| weit | 3 | 51 115 | 20 085 (1.40 %) | 0.39 | 7 584 |
+| weit | 6 | 47 575 | 18 846 (1.42 %) | 0.40 | 2 025 |
+| weit | 12 | 42 877 | 13 692 (0.98 %) | 0.32 | 0 |
+| eng | 3 | 19 592 | 33 808 (5.66 %) | 1.73 | 23 440 |
+| eng | 6 | 42 665 | 50 047 (8.83 %) | 1.17 | 10 290 |
+| eng | 12 | 70 093 | 63 120 (8.88 %) | 0.90 | 0 |
+
+- A subsidy moves money, it does not lose it; what is lost is what raising it costs. So the fifth column is a
+  threshold: pivot with money from outside leaves more than pivot at list prices if raising a unit costs less than
+  that. Where the costs of waiting differ widely a unit buys 0.32 to 0.40 of surplus, where they are close 0.90 to
+  1.73.
+- With 12 units (nothing scarce) the exchange at list prices brings nothing over the purchase in turn: all the
+  exchange gains there is the sharing of sessions, and that is what needs money from outside or a rule under which
+  the statements are no longer safely true.
+- Against the purchase in turn (the exchange's whole gain for a unit of net shortfall, from the files of trial
+  32): below 1 in 8 of the 9 settings with a net shortfall (0.26 to 0.90), once 1.53. Over the 12 settings of
+  trial 32 the net shortfall is 10.4 to 19.1 % of what the suppliers get in 9, and the balance is positive in 3.
+- On the 80 large rounds (trials 42, 43) nothing from outside is needed over the rounds together: the exchange
+  keeps 9 021 (9 438 less 417 in 5 rounds). Under pivot 137 of 595 buyers gain exactly nothing, so any fee above
+  zero leaves them worse off than staying away; an even fee that covers each of the 5 rounds (4 to 28 a buyer)
+  does so for 10 of 29, all of them buyers with a gain of zero.
+- Checks (L#27, L#33): surplus, purchase in turn, payments to the suppliers, balance under pivot and rounds short
+  of every setting are those of trial 32, to the unit (asserted); the clearing at list prices costs quantity times
+  list price (asserted); its worth by a second way, the buyers' own worth of `settle.py` (asserted); never above
+  the optimum; the buyers' payments cover the suppliers (asserted). Gegenproben (`tools/gegenprobe.sh` of ase):
+  another seed is red at the comparison with trial 32; the discount left in the second clearing is red at
+  "quantity times list price". A second run gives the same file. 135 s.
+- Limits: no models; the worths are assumed (1 to 20 % of what a human costs); the line of trial 31 is used far
+  beyond what was measured; only the application without places; the suppliers' bids are fixed, and with money
+  from outside a supplier that asks for a larger fixed part is paid from it; what raising a unit of money costs
+  is not measured here.
