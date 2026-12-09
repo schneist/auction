@@ -2037,3 +2037,118 @@ none asked for a command. Durations (`.dauer`, read on Harrysole): 4180 s (pivot
   (`9a518b46…`). The raw answers are on Harrysole, not here; the evaluation ran there and was not repeated.
 - Not run: the probe with `gemini-4-neon-medium` (weekly limit at 47 %, the condition was 50 %).
 - Limits: one run per case; one Gemini model, the smallest offered; all buyers of a round are the same model.
+
+## Trial 45: a coordinator that asks and charges list prices (2026-12-09)
+
+`melden_gross.py` (rule `list-price`), `decke_probe.py`, `round45/`. The claim of trials 41 and 42, "a central
+coordinator has to ask for the values and cannot learn them", was never measured: trial 41 gives the coordinator the
+true values (review of 09.12. in ase, `knowledge/o71/gegenpruefung-jaamas.md`, A1). Here it asks. The questions are
+those of trial 42 with one change, the payment: "You pay, for each of your orders that is done, the prices of the
+suppliers that do its stages: the price of a run as offered, without a discount for quantity." A higher statement
+then costs nothing, so the exchange takes no figure above a ceiling, and says so (a worth of 10 000, 300 for a
+period of waiting, 4 000 for being late; the largest true figures are 1498, 30 and 396). The clearing is the
+exchange's on the stated orders, as before; what a model would lose by planning itself is trial 41.
+
+The 595 buyers of the 80 rounds, haiku, sonnet and opus, one run each: 1785 calls, 29.24 USD (haiku 0.73, sonnet
+9.83, opus 18.68; the 48 of the probe, 0.85 USD, taken over: same prompts, compared byte by byte; estimated from
+the probe 31.54 USD), 15 runs side by side, 929 to 1109 s each; evaluation 326 s. All 1785 answers are valid, none
+states a figure above a ceiling.
+
+| | haiku | sonnet | opus |
+|---|---|---|---|
+| states its own orders | 544 of 595 | 87 | 48 |
+| states a worth above the true one, for an order | 22 | 292 | 427 |
+| has an order at the ceiling of the worth | 21 | 219 | 385 |
+| mean stated worth, of the true worth | 129.2 % | 439.7 % | 663.7 % |
+| orders worth more than their cheapest list price (722 of 886): stated higher | 26 | 377 | 538 |
+| orders worth at most that price (164): stated lower / higher | 25 / 0 | 156 / 0 | 147 / 0 |
+| a statement alone gains / loses for the buyer | 4 / 0 | 37 / 28 | 43 / 17 |
+| all buyers at once, surplus | 99.94 % [99.85; 100.00] | 97.56 % [96.27; 98.68] | 98.85 % [97.95; 99.48] |
+| minus the queue of trial 40 (96.24 %), points | +3.70 [2.59; 4.90] | +1.33 [0.04; 2.48] | +2.62 [1.34; 3.89] |
+| minus pay-as-bid with the same model (trial 42), points | +7.12 [4.17; 10.51] (79 rounds) | +0.14 [−1.37; 1.56] | −0.39 [−1.32; 0.35] |
+| rounds at the optimum / below the queue, of 80 | 76 / 0 | 51 / 10 | 55 / 6 |
+
+In brackets: 95 % of 10 000 draws of the rounds with replacement; the variation between rounds only, one run a case.
+
+- Asked without a price on the answer, the two stronger models do not state their orders: opus states a worth above
+  the true one in 427 of 595 cases and has an order at the ceiling in 385, sonnet in 292 and 219. They do it where
+  it pays: for an order worth more than its list price they state more (opus 538 of 722 orders, sonnet 377), for an
+  order worth less they state less, so that it is not done at a loss (147 and 156 of 164, never more).
+- haiku states its own orders in 544 of 595 cases, also here where another statement costs nothing. Under
+  pay-as-bid it did in 198 of 594, where its own orders earn nothing.
+- The coordinator then knows who wants an order done, but no longer how much. It loses 2.44 % (sonnet) and 1.15 %
+  (opus) of the surplus, 64.9 % and 30.6 % of what the exchange gains over the queue (3.76 points). That is about
+  what pay-as-bid loses with the same models (2.58 % and 0.76 %; the differences are within their intervals). With
+  haiku it loses 0.06 %.
+- So the sentence of trial 41 holds in a weaker form than it was written: a coordinator that asks and does not
+  price the answer gets overstated answers from the stronger models and loses a part of the exchange's gain, between
+  a third and two thirds on these rounds; it does not fall below the queue on average (sonnet in 10 of 80 rounds,
+  opus in 6). Under pivot the same models state their own orders in 1785 of 1785 cases.
+- Alone, an overstatement rarely pays (opus gains in 43 cases and loses in 17, sonnet 37 and 28; summed over the
+  595 cases opus gains 725, sonnet loses 4526): the others stating their true orders, a place is seldom scarce
+  enough. The loss comes when all overstate at once.
+- Probe before the series (`round45/probe.json`, 2 rounds, 16 buyers): own orders haiku 15, sonnet 3, opus 1 of 16;
+  surplus 99.56 %, 93.42 %, 98.80 %.
+- Checks (L#27, L#33): the list-price payment by two ways for every buyer (the sum of the item prices; the solver's
+  price function on the bids without their rules), summed over the buyers what the suppliers are paid in a round
+  without a discount and at least that with one (asserted on all 80 rounds); the buyer's own orders gain nothing; at
+  every clearing of stated orders the true surplus is at most the optimum and the stated surplus at least that of the
+  plan of the true orders in stated figures (asserted). Before figures of this size: `decke_probe.py`, the solver
+  against trying every way on 400 small rounds with figures up to the ceilings (484 orders at the ceiling of the
+  worth), no difference. The prompts of trial 42 are unchanged by the new code (probe: fingerprint `f24e8b92…`).
+  Gegenproben (`tools/gegenprobe.sh` of ase): the solver taking no order at the ceiling, red in `decke_probe.py`
+  (solver 0, every way 8295) and in `auswerten` ("the solver below a plan it could have taken"); the solver seeing
+  no worth above 5000, red (status inexact); the list-price payment off by one, red at the comparison of the two ways.
+- Limits: one run per case; three models of one provider (Gemini not asked); the coordinator clears with the solver,
+  not a model; the ceilings are a choice (about seven to ten times the largest true figure), and another choice may
+  give another loss; the rule charges list prices and keeps the discount, a coordinator that passed the discount on
+  was not tried; a coordinator could answer overstatement in ways not tried here (a budget of priority points, a
+  price on priority, the priority menu of `theorie.md` in ase).
+
+## Trial 46: what makes pay-as-bid lose surplus, from the answers of trial 42 (2026-12-09)
+
+`mischung.py`, `round46/mischung.json`. A calculation on the kept answers of trial 42 (branch `rohdaten`,
+`v42.tgz`), no model call, 225 s. A buyer of trial 42 answered without seeing the others, so its statement can be
+set next to statements of other models. All figures under pay-as-bid, the true surplus of the clearing of the
+statements as a share of the exchange's surplus at true statements, on the 80 rounds.
+
+Mixed rounds: every buyer of a round is haiku, sonnet or opus, drawn at random, three draws a round.
+
+| | surplus |
+|---|---|
+| every buyer the same model (trial 42) | haiku 92.81 % (79 rounds), sonnet 97.42 %, opus 99.24 % |
+| mixed, 240 draws | 96.12 % |
+| mixed, the 237 draws in which every model has its round alone | 96.06 % |
+| the same draws, the rounds of the models alone, weighted by their buyers | 96.34 % |
+| one haiku among opus / among sonnet | 98.23 % / 96.56 % |
+| one sonnet among opus / among haiku | 99.08 % / 92.29 % (79 rounds) |
+| one opus among sonnet / among haiku | 97.52 % / 91.77 % (79 rounds) |
+
+Even shading: every buyer states the same share of its true worth, no model takes part.
+
+| share of the worth | 10/10 | 8/10 | 6/10 | 5/10 | 4/10 | 3/10 |
+|---|---|---|---|---|---|---|
+| costs of time as they are | 100.0 % | 99.18 % | 94.79 % | 89.56 % | 78.32 % | 64.89 % |
+| costs of time scaled alike | 100.0 % | 99.29 % | 97.36 % | 95.03 % | 86.45 % | 74.52 % |
+
+- Mixing the models costs little by itself: a mixed round reaches 96.06 % where the rounds of its models alone
+  give 96.34 %; it is below the worst of its models alone in 19 of 237 draws and above the best in 1.
+- One buyer of another kind moves a round: a haiku among opus costs a point (98.23 % against 99.24 %), and an opus
+  among haiku lowers the surplus too (91.77 % against 92.81 %), although opus alone loses least.
+- An even shading is not harmless. The models state 29.6 % (sonnet) to 35.8 % (opus) of the true worth on average
+  and lose 2.58 % and 0.76 %; every buyer stating 3/10 of its worth would lose 35.11 %, with the costs of time
+  scaled alike 25.48 %. So the models do not shade by a share. Measured on the orders whose worth is above the
+  cheapest list price of their stages (721 or 722 of 884 or 886), the stated worth is at the median 1.22 times
+  (sonnet), 1.36 times (haiku) and 1.57 times (opus) that price: they state a little more than the work costs. The
+  guess of the review of 09.12. (a like shading keeps the order of the orders and with it the surplus) is refuted
+  by this: a like shading by a share drops the orders whose shaded worth is below their price.
+- Checks (L#27, L#33): a round in which every buyer is the same model gives the surplus trial 42 wrote for it
+  (asserted, 239 rounds; the one round haiku has no answer in is left out as there); the share 10/10 gives the
+  optimum in every round (asserted); at every clearing the true surplus is at most the optimum and the stated
+  surplus at least that of the plan of the true orders in stated figures (asserted). Gegenproben
+  (`tools/gegenprobe.sh` of ase): true orders in place of the stated ones, and the suppliers' pay not subtracted:
+  both red at the comparison with trial 42. The figures on the list price are from a script of the session, not in
+  the repository.
+- Limits: the statements are those of one run of trial 42; Gemini is not in the mix (its answers are on the user's
+  computer); the draws are 3 a round.
+
