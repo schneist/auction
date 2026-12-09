@@ -2153,6 +2153,61 @@ Even shading: every buyer states the same share of its true worth, no model take
   computer); the draws are 3 a round.
 
 
+## Trial 47: the same cases three times, what differs between runs (2026-12-09)
+
+Trials 42 and 45 asked every case once. Here 16 of the 80 large rounds (two of each setting, drawn with
+`random.Random(47)`; 123 buyers) are asked two more times under pivot, pay-as-bid and the list-price rule of trial
+45, with haiku, sonnet and opus: 2214 new calls, none failed, 28.53 USD (34.45 had been named), the part runs took
+430 to 2292 s. Run 1 is the answer of trials 42 and 45; the questions are the same files, byte for byte.
+`round47/spec-*.json`, `round47/serie-*.json` (the evaluation of `melden_gross.py`), `wiederholung.py`,
+`round47/wiederholung.json`. Two answers of opus under the list-price rule were not JSON (run 2); their cases and
+the two rounds they belong to are left out for opus there (121 cases, 14 rounds).
+
+| rule | model | own orders stated, runs 1 / 2 / 3, of 123 | in all three / in none / mixed | median stated worth, of the true | joint surplus, runs 1 / 2 / 3 | rounds with the same surplus in all runs | largest spread of a round |
+|---|---|---|---|---|---|---|---|
+| pivot | haiku | 123 / 123 / 123 | 123 / 0 / 0 | 100 / 100 / 100 % | 100 / 100 / 100 % | 16 of 16 | 0 |
+| | sonnet | 123 / 123 / 123 | 123 / 0 / 0 | 100 / 100 / 100 % | 100 / 100 / 100 % | 16 of 16 | 0 |
+| | opus | 123 / 123 / 123 | 123 / 0 / 0 | 100 / 100 / 100 % | 100 / 100 / 100 % | 16 of 16 | 0 |
+| pay-as-bid | haiku | 35 / 36 / 40 | 12 / 52 / 59 | 41.5 / 41.5 / 40.8 % | 91.63 / 91.30 / 88.43 % | 7 of 16 | 33.02 points |
+| | sonnet | 0 / 1 / 1 | 0 / 122 / 1 | 25.2 / 25.9 / 25.2 % | 96.75 / 96.71 / 91.33 % | 3 of 16 | 82.09 points |
+| | opus | 0 / 5 / 4 | 0 / 116 / 7 | 39.1 / 39.3 / 39.6 % | 99.10 / 98.29 / 98.47 % | 7 of 16 | 25.37 points |
+| list-price | haiku | 116 / 105 / 114 | 94 / 0 / 29 | 100 / 100 / 100 % | 99.93 / 99.77 / 99.79 % | 14 of 16 | 2.15 points |
+| | sonnet | 22 / 19 / 14 | 3 / 81 / 39 | 100 / 140.6 / 118.9 % | 96.95 / 97.18 / 97.61 % | 7 of 16 | 22.84 points |
+| | opus | 8 / 9 / 7 (of 121) | 2 / 103 / 16 | 753.1 / 776.4 / 786.9 % | 97.38 / 96.67 / 97.80 % | 6 of 14 | 22.84 points |
+
+- Under pivot nothing differs: 1107 of 1107 statements are the own orders, and every round ends at the optimum
+  in every run. The result does not depend on the model and not on the run.
+- Under the other two rules the direction is the same in every run and the single statement is not. Counts and
+  medians hardly move (opus states a worth above the true one in 89, 87 and 90 cases under the list-price rule,
+  sonnet in 62, 70 and 66; under pay-as-bid the median is 25 to 26 % for sonnet and 39 to 40 % for opus), but
+  the same worth in all three runs is stated in only 17 to 24 of 123 cases under pay-as-bid and in 50 (sonnet) and
+  92 of 121 (opus) under the list-price rule.
+- What a round ends at is to a large part the luck of the run. One round of sonnet under pay-as-bid
+  (`gross-1p-grosser-rabatt-0`) ends at 100, 96.4 and 17.9 % of its optimum. Of the variation of a round's share
+  the part between runs of the same round is 29.4 % (haiku), 92.2 % (sonnet) and 56.7 % (opus) under pay-as-bid
+  and 65.0 to 77.2 % under the list-price rule (standard deviation between runs 4.15 to 11.70 and 0.35 to 4.43
+  points, between rounds 3.39 to 10.85 and 0.20 to 3.26). So "below the queue in k rounds" is not a property of
+  those rounds.
+- Over the 16 rounds together a model's surplus moves between runs by up to 5.42 points (sonnet under
+  pay-as-bid, 96.75 to 91.33 %). The order of the models under pay-as-bid is the same in every run (opus,
+  sonnet, haiku), but run 3 of sonnet (91.33 %) is below run 1 of haiku (91.63 %).
+- Does an interval over rounds from one run see this? The standard deviation of the three runs' shares against
+  that of run 1 with its rounds drawn again (10 000 draws): 1.76 against 3.56 (haiku), 3.12 against 1.29
+  (sonnet), 0.43 against 0.67 (opus) under pay-as-bid; 0.09 against 0.06, 0.34 against 1.68, 0.57 against 1.92
+  under the list-price rule. In four of six it is wide enough, in one about as wide, and for sonnet under
+  pay-as-bid it is too narrow: the round that fell to 17.9 % in run 3 did not fall in run 1. Three runs give a
+  rough standard deviation only.
+- Checks (L#27): every row and every joint clearing of run 1 is that of trial 42 or 45, on all fields those
+  trials wrote (1251 compared, asserted); the split of the variation and the drawing of rounds by hand on made
+  cases (asserted). Gegenproben (`tools/gegenprobe.sh` of ase): run 2 compared in place of run 1, red at the
+  comparison; the part of the runs not taken out of the variation between rounds, red at the hand case; four
+  times as many rounds drawn, red at the hand case. The first run of the comparison was red for another reason
+  (trial 42 was written before the evaluation had the fields of trial 45); it now compares the fields the earlier
+  trial has.
+- Limits: 16 rounds, three runs, one prompt; in run 1 the 16 rounds are below the 80 for every model under
+  both rules, by 0.01 to 1.47 points (haiku under pay-as-bid 91.63 against 92.81 %, opus under the list-price
+  rule on 14 rounds 97.38 against 98.85 %), so they are not a small copy of the 80; Gemini is not repeated.
+
 ## Trial 48: what money from outside buys, pivot against pivot at list prices on the rounds of trial 32 (2026-12-09)
 
 A calculation, no runs (`anwendung_listenpreis.py`, `round48/subvention.json`; the figures around it in

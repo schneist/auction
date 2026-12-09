@@ -1,0 +1,2075 @@
+{
+ "calls": {
+  "run-1": 1107,
+  "run-2": 1107,
+  "run-3": 1107
+ },
+ "costUsdNew": 28.53,
+ "probeRowsOfRun1": 1251,
+ "rounds": [
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "pivot",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    98.77
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    87.51,
+    80.46,
+    75.42
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    96.97,
+    90.08,
+    71.36
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    68.72,
+    51.68,
+    53.16
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    80.61,
+    100.0,
+    76.72
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    99.51,
+    99.82
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    90.92,
+    100.0,
+    86.95
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    99.28,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    66.98,
+    89.22,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    96.4,
+    17.91
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    84.42,
+    84.68,
+    88.99
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    97.16,
+    98.83,
+    98.83
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    90.8,
+    89.87,
+    91.21
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    95.08,
+    99.56,
+    99.56
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    98.74,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    97.97,
+    98.34,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    99.0,
+    100.0,
+    99.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    98.93,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    94.09,
+    94.09
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    99.28,
+    99.28
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    97.83,
+    100.0,
+    95.85
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    96.3,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    98.36
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    99.06
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    97.56,
+    94.4,
+    95.58
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    89.36,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    99.51,
+    97.97
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    98.38
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    91.55,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    73.91,
+    99.28,
+    74.63
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "pay-as-bid",
+   "surplusPct": [
+    100.0,
+    100.0,
+    99.43
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    97.85,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "list-price",
+   "surplusPct": [
+    99.43,
+    99.43,
+    98.36
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "haiku",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    98.83,
+    97.37
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    99.06,
+    96.65,
+    95.59
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 10307,
+   "round": "gross-1p-kein-rabatt-9",
+   "rule": "list-price",
+   "surplusPct": [
+    91.45,
+    90.46,
+    87.54
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    99.56,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    77.16,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    98.34,
+    98.34,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "list-price",
+   "surplusPct": [
+    99.0,
+    88.52,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 7256,
+   "round": "klein-1p-kein-rabatt-1",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    96.88,
+    96.88
+   ]
+  },
+  {
+   "bidder": "sonnet",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "list-price",
+   "surplusPct": [
+    96.47,
+    100.0,
+    96.47
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5923,
+   "round": "gross-1p-grosser-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5732,
+   "round": "gross-1p-grosser-rabatt-9",
+   "rule": "list-price",
+   "surplusPct": [
+    99.34,
+    95.88,
+    98.36
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4689,
+   "round": "gross-1p-kein-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    94.58,
+    98.12,
+    94.56
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 6564,
+   "round": "gross-3p-grosser-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 2311,
+   "round": "gross-3p-grosser-rabatt-1",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5638,
+   "round": "gross-3p-kein-rabatt-0",
+   "rule": "list-price",
+   "surplusPct": [
+    77.16,
+    77.16,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 3187,
+   "round": "gross-3p-kein-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 1624,
+   "round": "klein-1p-grosser-rabatt-6",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    99.51,
+    99.51
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 7611,
+   "round": "klein-1p-grosser-rabatt-8",
+   "rule": "list-price",
+   "surplusPct": [
+    99.0,
+    98.44,
+    99.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 5303,
+   "round": "klein-1p-kein-rabatt-5",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    93.19
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4079,
+   "round": "klein-3p-grosser-rabatt-4",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 1809,
+   "round": "klein-3p-grosser-rabatt-8",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    87.4
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4526,
+   "round": "klein-3p-kein-rabatt-5",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "bidder": "opus",
+   "honestSurplus": 4219,
+   "round": "klein-3p-kein-rabatt-7",
+   "rule": "list-price",
+   "surplusPct": [
+    100.0,
+    91.28,
+    91.28
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "bidder": "haiku",
+   "bootstrapSdOfRun1Pts": 0.0,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 0.15,
+   "honest": [
+    123,
+    123,
+    123
+   ],
+   "honestInAll": 123,
+   "honestInNone": 0,
+   "honestMixed": 0,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "jointSurplusPctAllRuns": 100.0,
+   "largestSpreadOfARoundPts": 0.0,
+   "meanStatedValueOfTruePct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "medianStatedValueOfTruePct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "outputTokens": [
+    631,
+    613,
+    630
+   ],
+   "roundsSameSurplusInAll": 16,
+   "rule": "pivot",
+   "runsShareOfVariancePct": 0.0,
+   "sameStatedValueInAll": 123,
+   "sdBetweenRoundsPts": 0.0,
+   "sdBetweenRunsPts": 0.0,
+   "sdOfTheRunsPts": 0.0
+  },
+  {
+   "bidder": "sonnet",
+   "bootstrapSdOfRun1Pts": 0.0,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 2.1,
+   "honest": [
+    123,
+    123,
+    123
+   ],
+   "honestInAll": 123,
+   "honestInNone": 0,
+   "honestMixed": 0,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "jointSurplusPctAllRuns": 100.0,
+   "largestSpreadOfARoundPts": 0.0,
+   "meanStatedValueOfTruePct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "medianStatedValueOfTruePct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "outputTokens": [
+    297,
+    303,
+    303
+   ],
+   "roundsSameSurplusInAll": 16,
+   "rule": "pivot",
+   "runsShareOfVariancePct": 0.0,
+   "sameStatedValueInAll": 123,
+   "sdBetweenRoundsPts": 0.0,
+   "sdBetweenRunsPts": 0.0,
+   "sdOfTheRunsPts": 0.0
+  },
+  {
+   "bidder": "opus",
+   "bootstrapSdOfRun1Pts": 0.0,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 3.83,
+   "honest": [
+    123,
+    123,
+    123
+   ],
+   "honestInAll": 123,
+   "honestInNone": 0,
+   "honestMixed": 0,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "jointSurplusPctAllRuns": 100.0,
+   "largestSpreadOfARoundPts": 0.0,
+   "meanStatedValueOfTruePct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "medianStatedValueOfTruePct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "outputTokens": [
+    230,
+    226,
+    229
+   ],
+   "roundsSameSurplusInAll": 16,
+   "rule": "pivot",
+   "runsShareOfVariancePct": 0.0,
+   "sameStatedValueInAll": 123,
+   "sdBetweenRoundsPts": 0.0,
+   "sdBetweenRunsPts": 0.0,
+   "sdOfTheRunsPts": 0.0
+  },
+  {
+   "bidder": "haiku",
+   "bootstrapSdOfRun1Pts": 3.56,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 0.51,
+   "honest": [
+    35,
+    36,
+    40
+   ],
+   "honestInAll": 12,
+   "honestInNone": 52,
+   "honestMixed": 59,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    91.63,
+    91.3,
+    88.43
+   ],
+   "jointSurplusPctAllRuns": 90.45,
+   "largestSpreadOfARoundPts": 33.02,
+   "meanStatedValueOfTruePct": [
+    48.8,
+    106.4,
+    67.2
+   ],
+   "medianStatedValueOfTruePct": [
+    41.5,
+    41.5,
+    40.8
+   ],
+   "outputTokens": [
+    3464,
+    3760,
+    3336
+   ],
+   "roundsSameSurplusInAll": 7,
+   "rule": "pay-as-bid",
+   "runsShareOfVariancePct": 29.4,
+   "sameStatedValueInAll": 17,
+   "sdBetweenRoundsPts": 10.85,
+   "sdBetweenRunsPts": 7.01,
+   "sdOfTheRunsPts": 1.76
+  },
+  {
+   "bidder": "sonnet",
+   "bootstrapSdOfRun1Pts": 1.29,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 3.98,
+   "honest": [
+    0,
+    1,
+    1
+   ],
+   "honestInAll": 0,
+   "honestInNone": 122,
+   "honestMixed": 1,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    96.75,
+    96.71,
+    91.33
+   ],
+   "jointSurplusPctAllRuns": 94.93,
+   "largestSpreadOfARoundPts": 82.09,
+   "meanStatedValueOfTruePct": [
+    30.3,
+    29.6,
+    28.9
+   ],
+   "medianStatedValueOfTruePct": [
+    25.2,
+    25.9,
+    25.2
+   ],
+   "outputTokens": [
+    1030,
+    1080,
+    1075
+   ],
+   "roundsSameSurplusInAll": 3,
+   "rule": "pay-as-bid",
+   "runsShareOfVariancePct": 92.2,
+   "sameStatedValueInAll": 24,
+   "sdBetweenRoundsPts": 3.39,
+   "sdBetweenRunsPts": 11.7,
+   "sdOfTheRunsPts": 3.12
+  },
+  {
+   "bidder": "opus",
+   "bootstrapSdOfRun1Pts": 0.67,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 7.88,
+   "honest": [
+    0,
+    5,
+    4
+   ],
+   "honestInAll": 0,
+   "honestInNone": 116,
+   "honestMixed": 7,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    99.1,
+    98.29,
+    98.47
+   ],
+   "jointSurplusPctAllRuns": 98.62,
+   "largestSpreadOfARoundPts": 25.37,
+   "meanStatedValueOfTruePct": [
+    38.6,
+    39.6,
+    45.0
+   ],
+   "medianStatedValueOfTruePct": [
+    39.1,
+    39.3,
+    39.6
+   ],
+   "outputTokens": [
+    1064,
+    1074,
+    1053
+   ],
+   "roundsSameSurplusInAll": 7,
+   "rule": "pay-as-bid",
+   "runsShareOfVariancePct": 56.7,
+   "sameStatedValueInAll": 22,
+   "sdBetweenRoundsPts": 3.63,
+   "sdBetweenRunsPts": 4.15,
+   "sdOfTheRunsPts": 0.43
+  },
+  {
+   "bidder": "haiku",
+   "bootstrapSdOfRun1Pts": 0.06,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 0.28,
+   "honest": [
+    116,
+    105,
+    114
+   ],
+   "honestInAll": 94,
+   "honestInNone": 0,
+   "honestMixed": 29,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    99.93,
+    99.77,
+    99.79
+   ],
+   "jointSurplusPctAllRuns": 99.83,
+   "largestSpreadOfARoundPts": 2.15,
+   "meanStatedValueOfTruePct": [
+    113.3,
+    171.2,
+    160.7
+   ],
+   "medianStatedValueOfTruePct": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "outputTokens": [
+    1529,
+    1787,
+    1595
+   ],
+   "roundsSameSurplusInAll": 14,
+   "rule": "list-price",
+   "runsShareOfVariancePct": 74.8,
+   "sameStatedValueInAll": 94,
+   "sdBetweenRoundsPts": 0.2,
+   "sdBetweenRunsPts": 0.35,
+   "sdOfTheRunsPts": 0.09,
+   "timeDown": [
+    3,
+    4,
+    1
+   ],
+   "timeDownSameInAll": 116,
+   "timeUp": [
+    4,
+    5,
+    4
+   ],
+   "timeUpSameInAll": 113,
+   "valueDown": [
+    5,
+    10,
+    2
+   ],
+   "valueDownSameInAll": 109,
+   "valueUp": [
+    3,
+    8,
+    7
+   ],
+   "valueUpSameInAll": 107
+  },
+  {
+   "bidder": "sonnet",
+   "bootstrapSdOfRun1Pts": 1.68,
+   "cases": 123,
+   "casesLeftOut": 0,
+   "costUsdNew": 3.44,
+   "honest": [
+    22,
+    19,
+    14
+   ],
+   "honestInAll": 3,
+   "honestInNone": 81,
+   "honestMixed": 39,
+   "invalidAnswers": 0,
+   "jointRounds": 16,
+   "jointRoundsLeftOut": 0,
+   "jointSurplusPct": [
+    96.95,
+    97.18,
+    97.61
+   ],
+   "jointSurplusPctAllRuns": 97.25,
+   "largestSpreadOfARoundPts": 22.84,
+   "meanStatedValueOfTruePct": [
+    512.7,
+    543.1,
+    615.9
+   ],
+   "medianStatedValueOfTruePct": [
+    100.0,
+    140.6,
+    118.9
+   ],
+   "outputTokens": [
+    843,
+    813,
+    867
+   ],
+   "roundsSameSurplusInAll": 7,
+   "rule": "list-price",
+   "runsShareOfVariancePct": 77.2,
+   "sameStatedValueInAll": 50,
+   "sdBetweenRoundsPts": 2.07,
+   "sdBetweenRunsPts": 3.81,
+   "sdOfTheRunsPts": 0.34,
+   "timeDown": [
+    35,
+    35,
+    40
+   ],
+   "timeDownSameInAll": 95,
+   "timeUp": [
+    32,
+    36,
+    38
+   ],
+   "timeUpSameInAll": 79,
+   "valueDown": [
+    45,
+    46,
+    50
+   ],
+   "valueDownSameInAll": 108,
+   "valueUp": [
+    62,
+    70,
+    66
+   ],
+   "valueUpSameInAll": 82
+  },
+  {
+   "bidder": "opus",
+   "bootstrapSdOfRun1Pts": 1.92,
+   "cases": 121,
+   "casesLeftOut": 2,
+   "costUsdNew": 6.37,
+   "honest": [
+    8,
+    9,
+    7
+   ],
+   "honestInAll": 2,
+   "honestInNone": 103,
+   "honestMixed": 16,
+   "invalidAnswers": 2,
+   "jointRounds": 14,
+   "jointRoundsLeftOut": 2,
+   "jointSurplusPct": [
+    97.38,
+    96.67,
+    97.8
+   ],
+   "jointSurplusPctAllRuns": 97.28,
+   "largestSpreadOfARoundPts": 22.84,
+   "meanStatedValueOfTruePct": [
+    735.7,
+    762.3,
+    802.7
+   ],
+   "medianStatedValueOfTruePct": [
+    753.1,
+    776.4,
+    786.9
+   ],
+   "outputTokens": [
+    732,
+    752,
+    710
+   ],
+   "roundsSameSurplusInAll": 6,
+   "rule": "list-price",
+   "runsShareOfVariancePct": 65.0,
+   "sameStatedValueInAll": 92,
+   "sdBetweenRoundsPts": 3.26,
+   "sdBetweenRunsPts": 4.43,
+   "sdOfTheRunsPts": 0.57,
+   "timeDown": [
+    42,
+    43,
+    40
+   ],
+   "timeDownSameInAll": 101,
+   "timeUp": [
+    47,
+    48,
+    48
+   ],
+   "timeUpSameInAll": 97,
+   "valueDown": [
+    48,
+    47,
+    45
+   ],
+   "valueDownSameInAll": 106,
+   "valueUp": [
+    89,
+    87,
+    90
+   ],
+   "valueUpSameInAll": 113
+  }
+ ],
+ "runs": [
+  "run-1",
+  "run-2",
+  "run-3"
+ ]
+}
