@@ -219,11 +219,11 @@ def fragen(spec, out):
                 if wording:
                     assert not [w for w in NAMES if w in text.lower()], ("a wording names the rule", case)
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
-                (out / "prompts" / f"{case}.txt").write_text(text)
+                (out / "prompts" / f"{case}.txt").write_text(text, newline="\n")  # the same bytes on Windows (trial 44)
     data = {"spec": spec, "rounds": rounds, "cases": cases}
     if "pivot-zuschlag" in spec["rules"]:
         data["falle"] = falle(rounds)
-    (out / "cases.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+    (out / "cases.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", newline="\n")
     return rounds, cases
 
 

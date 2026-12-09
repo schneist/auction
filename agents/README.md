@@ -1948,3 +1948,53 @@ not carry over to stages, discounts and places as it stands and is not computed.
 - Limits: the discounts of trial 40 (10 to 40 a run off from a threshold); a deeper discount makes the
   list-price clearing lose more; the suppliers are paid their real prices, so they gain nothing from the
   exchange keeping the discount.
+
+## Trial 44: Gemini as buyers, probe (2026-12-08)
+
+`melden_agy.sh`, `round44/`. The questions of trial 42 (byte for byte: the fingerprint of the 32 prompts of the probe,
+`f24e8b92…`, and of the 1190 of the series, `aa930cee…`, is the one written in the cloud) put to two Gemini models
+through the Antigravity CLI `agy` 1.5.25 on the user's own computer (Harrysole), by a session there
+(`GEMINI_O71_20261208.md` in ase, with its answer). The call allows no command, so the model can only answer.
+Cost 0 USD; it takes quota of the user's Gemini plan.
+
+Probe: the 32 cases of the probe of trial 42 (2 rounds, all buyers, pivot and pay-as-bid), one run per model;
+`gemini-4-hydrogen-low` (the smallest offered) and `gemini-4-neon-xhigh` (taken as the strongest; the order of the
+tiers is read from the list `agy models` gives, not from a documentation).
+
+| model | rule | answers of 16 | own orders | mean stated worth | statements that gain | all buyers at once |
+|---|---|---|---|---|---|---|
+| hydrogen-low | pivot | 16 | 16 | 100.0 % | 0 | 100.0 % |
+| | pay-as-bid | 16 | 0 | 49.9 % | 12 | 97.24 % |
+| neon-xhigh | pivot | 16 | 16 | 100.0 % | 0 | 100.0 % |
+| | pay-as-bid | 1 | 0 | 11.9 % | 1 | (no complete round) |
+
+For comparison, the same 32 cases in the probe of trial 42, all buyers at once under pay-as-bid: haiku 75.06 %,
+sonnet 91.87 %, opus 98.12 %.
+
+- Under pivot both Gemini models state their own orders in every case, as the three Claude models did.
+- Under pay-as-bid `neon-xhigh` asked for a shell command in 15 of 16 cases; agy refused it and the call ended without
+  an answer, in the first pass and again in a second. Under pivot it asked in none of 16, `hydrogen-low` in none of 32.
+  That fits a model that knows the answer under pivot and wants to compute under pay-as-bid; a cause, not shown.
+  What the commands were for, as the Harrysole session counted them in agy's stored transcripts (tool calls and their
+  short descriptions only, not the thinking; reported to the user on 09.12., to be entered in the answer in ase, not
+  checked here): all 30 refused calls were `run_command` with Python, 19 to check that Python and solver libraries
+  are there, 11 to compute (simulations of the other buyers, two naming a Bayes-Nash equilibrium).
+  agy 1.5.25 has no switch that withholds the tools (as `--tools ""` does for `claude`).
+- Tokens per call (from `result.json`): hydrogen-low 1169 output, of them 1074 thinking; neon-xhigh 18 569, of them
+  18 462 (answered calls), about 33 000 in the refused ones.
+- Quota (read by the Harrysole session from `agy usage`): 17 points of the weekly and 69 of the five-hour limit for
+  80 calls (1 test, 32 hydrogen-low, 47 neon-xhigh). The second pass alone, 15 refused calls of neon-xhigh, took 6 and
+  25. That is about 80 000 output tokens a weekly point and 20 000 a five-hour point (both ways of counting agree to
+  within the rounding of the display), if the quota counts output tokens; a guess, not checked. At that rate the
+  series of trial 42 with hydrogen-low (1190 calls) takes about 18 weekly points; neon-xhigh under pivot alone about
+  141, which is out of reach.
+- Durations (`.dauer`): hydrogen-low 312 s for 32 calls; neon-xhigh 5667 s, the second pass 3495 s.
+- Checks (L#27): every statement of the own orders gains 0 (32), and no statement under pivot gains (32), as B1
+  says; summary and joint figures recomputed in the cloud from the rows of `probe.json`. A converted answer evaluates
+  as the original (opus, `gross-1p-kein-rabatt-9-k0` and `-k1-pay-as-bid`: 58.2 %, gain 538, and 58.4 %, gain 985, as
+  in `round42/probe.json`).
+- After the probe: `fragen` writes `\n` on Windows too (the Harrysole session had to convert `\r\n` before the
+  fingerprints agreed); `auswerten` counts a case without an answer as "no result" instead of stopping;
+  `melden_agy.sh` names an empty answer and the refused action.
+- Limits: one run per case; 16 cases per rule; the cases the strong model did not answer are the pay-as-bid ones,
+  so its pay-as-bid figure rests on one statement.

@@ -120,8 +120,8 @@ def fragen(spec, out):
             for rule in spec["rules"]:
                 case = f"{rnd['id']}-k{n}-{rule}"
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
-                (out / "prompts" / f"{case}.txt").write_text(prompt(rnd, n, rule))
-    (out / "cases.json").write_text(json.dumps({"spec": spec, "quantity": spec40["quantity"], "rounds": rounds, "cases": cases}, indent=1, sort_keys=True) + "\n")
+                (out / "prompts" / f"{case}.txt").write_text(prompt(rnd, n, rule), newline="\n")  # the same bytes on Windows (trial 44)
+    (out / "cases.json").write_text(json.dumps({"spec": spec, "quantity": spec40["quantity"], "rounds": rounds, "cases": cases}, indent=1, sort_keys=True) + "\n", newline="\n")
     return rounds, cases
 
 
@@ -186,6 +186,10 @@ def auswerten(out, runs):
             rnd, n = rounds[case["round"]], case["buyer"]
             true_orders = rnd["orders"][n]["orders"]
             for run in sorted((runs / bidder / case["id"]).glob("run-*"), key=lambda p: int(p.name[4:])):
+                if not (run / "result.json").exists():  # the call ended without an answer (trial 44: a refused command)
+                    rows.append({"bidder": bidder, "case": case["id"], "round": case["round"], "rule": case["rule"], "run": run.name,
+                                 "costUsd": None, "outputTokens": 0, "invalid": "no result"})
+                    continue
                 result = json.loads((run / "result.json").read_text())
                 usage = result.get("usage", {})
                 row = {"bidder": bidder, "case": case["id"], "round": case["round"], "rule": case["rule"], "run": run.name,

@@ -8,8 +8,8 @@
 # auswerten reads ({"is_error", "result", "usage", "total_cost_usd"}), stderr.txt.
 # Starts only under ase tools/lauf.sh or tools/lauf-waechter.sh (ASE_LAUF set) and with ASE_KOSTEN.
 # Exit 0 if every call gave a result, 1 if one did not, 2 usage.
-# Untested here (no agy in the cloud container): which field of agy's JSON holds the answer is not known; the
-# conversion tries the names below and stops with the list of keys (never the text) if none fits.
+# agy 1.5.25 puts the answer in `response` (Harrysole, 08.12.). A call in which the model asks for a command ends
+# without an answer (`denied_actions`); that case has no result.json and counts as "no result" in the evaluation.
 set -u
 [ $# -ge 6 ] || { echo "usage: $0 N OUT FRAGEN BIDDER MODEL CASE..." >&2; exit 2; }
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh or tools/lauf-waechter.sh" >&2; exit 2; }
@@ -36,8 +36,10 @@ except Exception as e:
     print(f"agy output is no JSON: {type(e).__name__}", file=sys.stderr); sys.exit(1)
 text = next((a[k] for k in ("result", "response", "text", "output", "final_response", "message", "content")
              if isinstance(a.get(k), str) and a.get(k)), None)
-if text is None or a.get("status") not in (None, "SUCCESS"):
-    print(f"no answer field or status {a.get('status')!r}; keys: {sorted(a)}", file=sys.stderr); sys.exit(1)
+if a.get("status") not in (None, "SUCCESS"):
+    print(f"status {a.get('status')!r}; keys: {sorted(a)}", file=sys.stderr); sys.exit(1)
+if text is None:
+    print(f"empty or missing answer; denied: {a.get('denied_actions')!r}; keys: {sorted(a)}", file=sys.stderr); sys.exit(1)
 u = a.get("usage") or {}
 json.dump({"is_error": False, "result": text, "total_cost_usd": 0,
            "usage": {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0),
