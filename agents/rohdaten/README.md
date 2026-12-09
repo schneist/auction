@@ -14,6 +14,7 @@ folder of a cloud session.
 | `v41.tgz` | 41 | `fragen`, `probe` (small rounds); `gross`, `gprobe`, `gserie` (large rounds); logs |
 | `v42.tgz` | 42 | `fragen`, `fragen-probe` questions; `probe`, `serie` answers; logs |
 | `v45.tgz` | 45 | `fragen-probe`, `fragen` questions; `probe`, `serie` answers; logs and durations |
+| `v47.tgz` | 47 | `a` (pivot, pay-as-bid) and `b` (list-price): `fragen` questions, `serie` answers of three runs (run-1 is the answer of trials 42 and 45, copied); `lauf` logs and durations. Added 2026-12-09, 48 MB in 5977 files unpacked, unpacked once and compared, searched for keys and mail addresses: none |
 | `v44.tgz` | 44 | `fragen-probe`: the 32 questions of the probe as written in the cloud; the answers of Gemini are on the user's own computer, not here |
 
 - `SHA256SUMS`: the hashes of the archives. Unpacked the first six are 177 MB in 24 817 files (`v45.tgz` was added later the same day); each archive was unpacked once
