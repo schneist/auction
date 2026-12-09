@@ -2259,3 +2259,16 @@ are and as if no supplier gave a discount:
   beyond what was measured; only the application without places; the suppliers' bids are fixed, and with money
   from outside a supplier that asks for a larger fixed part is paid from it; what raising a unit of money costs
   is not measured here.
+
+## Figure 1 of the article (2026-12-09)
+
+`abbildung1.py` reads the result files of trials 40, 42, 44 and 45 and writes `artikel/abbildung1.json` and
+`artikel/abbildung1.svg`: the true surplus as a share of the optimum on the 80 large rounds by rule and model, with
+95 % intervals over rounds (10 000 draws, one generator a row), and the queue as a line. No runs. The intervals
+under pay-as-bid for haiku, sonnet and opus are new here: 92.81 % [89.34; 95.85], 97.42 % [96.33; 98.44],
+99.24 % [98.77; 99.63]. Checks (asserted): the shares are those the trials wrote; the queue is the 96.24 % of
+trial 40 from the exact means of its rounds; the intervals of trials 44 and 45, drawn there with another
+generator, are met within 0.1 points (four bounds differ in the second decimal). Gegenproben
+(`tools/gegenprobe.sh` of ase): a share of 99 in place of 100 hundredths, red at the shares of the trials; the
+contract net in place of the queue, red at 96.24; the middle half in place of the 95 % interval, red at the
+earlier intervals. The figure was rendered and looked at.

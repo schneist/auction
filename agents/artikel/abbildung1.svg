@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" width="760" height="486" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" role="img" aria-label="True surplus as a share of the optimum by rule and model, with 95 % intervals over rounds">
+<rect width="760" height="486" fill="#ffffff"/>
+<line x1="250.0" y1="54" x2="250.0" y2="442" stroke="#e7e7e7" stroke-width="1"/>
+<text x="250.0" y="460" text-anchor="middle" fill="#666666" font-size="12">88</text>
+<line x1="301.7" y1="54" x2="301.7" y2="442" stroke="#e7e7e7" stroke-width="1"/>
+<text x="301.7" y="460" text-anchor="middle" fill="#666666" font-size="12">90</text>
+<line x1="353.3" y1="54" x2="353.3" y2="442" stroke="#e7e7e7" stroke-width="1"/>
+<text x="353.3" y="460" text-anchor="middle" fill="#666666" font-size="12">92</text>
+<line x1="405.0" y1="54" x2="405.0" y2="442" stroke="#e7e7e7" stroke-width="1"/>
+<text x="405.0" y="460" text-anchor="middle" fill="#666666" font-size="12">94</text>
+<line x1="456.7" y1="54" x2="456.7" y2="442" stroke="#e7e7e7" stroke-width="1"/>
+<text x="456.7" y="460" text-anchor="middle" fill="#666666" font-size="12">96</text>
+<line x1="508.3" y1="54" x2="508.3" y2="442" stroke="#e7e7e7" stroke-width="1"/>
+<text x="508.3" y="460" text-anchor="middle" fill="#666666" font-size="12">98</text>
+<line x1="560.0" y1="54" x2="560.0" y2="442" stroke="#e7e7e7" stroke-width="1"/>
+<text x="560.0" y="460" text-anchor="middle" fill="#666666" font-size="12">100</text>
+<line x1="250" y1="442" x2="560" y2="442" stroke="#c2c2c2" stroke-width="1"/>
+<text x="405.0" y="478" text-anchor="middle" fill="#666666" font-size="12">true surplus, % of the optimum</text>
+<line x1="462.9" y1="46" x2="462.9" y2="442" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="456.9" y="40" text-anchor="end" fill="#666666" font-size="12">queue 96.24</text>
+<text x="580" y="40" fill="#666666" font-size="12">share [95 % interval]</text>
+<text x="16" y="58" font-weight="600" fill="#191919">pivotal</text>
+<text x="16" y="208" font-weight="600" fill="#191919">charged (pay-as-bid)</text>
+<text x="16" y="358" font-weight="600" fill="#191919">free (list prices)</text>
+<g><title>pivotal, haiku: 100.00 % of the optimum, 80 rounds</title>
+<text x="32" y="82" fill="#191919">haiku</text>
+<circle cx="560.0" cy="78" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="82" fill="#191919" style="font-variant-numeric: tabular-nums">100.00</text></g>
+<g><title>pivotal, sonnet: 100.00 % of the optimum, 80 rounds</title>
+<text x="32" y="106" fill="#191919">sonnet</text>
+<circle cx="560.0" cy="102" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="106" fill="#191919" style="font-variant-numeric: tabular-nums">100.00</text></g>
+<g><title>pivotal, opus: 100.00 % of the optimum, 80 rounds</title>
+<text x="32" y="130" fill="#191919">opus</text>
+<circle cx="560.0" cy="126" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="130" fill="#191919" style="font-variant-numeric: tabular-nums">100.00</text></g>
+<g><title>pivotal, second provider, smallest: 100.00 % of the optimum, 80 rounds</title>
+<text x="32" y="154" fill="#191919">second provider, smallest</text>
+<circle cx="560.0" cy="150" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="154" fill="#191919" style="font-variant-numeric: tabular-nums">100.00</text></g>
+<g><title>charged (pay-as-bid), haiku: 92.81 [89.34; 95.85] % of the optimum, 79 rounds</title>
+<text x="32" y="232" fill="#191919">haiku</text>
+<line x1="284.6" y1="228" x2="452.8" y2="228" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="374.3" cy="228" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="232" fill="#191919" style="font-variant-numeric: tabular-nums">92.81 [89.34; 95.85]</text></g>
+<g><title>charged (pay-as-bid), sonnet: 97.42 [96.33; 98.44] % of the optimum, 80 rounds</title>
+<text x="32" y="256" fill="#191919">sonnet</text>
+<line x1="465.2" y1="252" x2="519.7" y2="252" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="493.4" cy="252" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="256" fill="#191919" style="font-variant-numeric: tabular-nums">97.42 [96.33; 98.44]</text></g>
+<g><title>charged (pay-as-bid), opus: 99.24 [98.77; 99.63] % of the optimum, 80 rounds</title>
+<text x="32" y="280" fill="#191919">opus</text>
+<line x1="528.2" y1="276" x2="550.4" y2="276" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="540.4" cy="276" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="280" fill="#191919" style="font-variant-numeric: tabular-nums">99.24 [98.77; 99.63]</text></g>
+<g><title>charged (pay-as-bid), second provider, smallest: 99.13 [98.49; 99.62] % of the optimum, 80 rounds</title>
+<text x="32" y="304" fill="#191919">second provider, smallest</text>
+<line x1="521.0" y1="300" x2="550.2" y2="300" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="537.5" cy="300" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="304" fill="#191919" style="font-variant-numeric: tabular-nums">99.13 [98.49; 99.62]</text></g>
+<g><title>free (list prices), haiku: 99.94 [99.85; 100.00] % of the optimum, 80 rounds</title>
+<text x="32" y="382" fill="#191919">haiku</text>
+<line x1="556.1" y1="378" x2="560.0" y2="378" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="558.4" cy="378" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="382" fill="#191919" style="font-variant-numeric: tabular-nums">99.94 [99.85; 100.00]</text></g>
+<g><title>free (list prices), sonnet: 97.56 [96.25; 98.69] % of the optimum, 80 rounds</title>
+<text x="32" y="406" fill="#191919">sonnet</text>
+<line x1="463.1" y1="402" x2="526.2" y2="402" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="497.0" cy="402" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="406" fill="#191919" style="font-variant-numeric: tabular-nums">97.56 [96.25; 98.69]</text></g>
+<g><title>free (list prices), opus: 98.85 [97.94; 99.47] % of the optimum, 80 rounds</title>
+<text x="32" y="430" fill="#191919">opus</text>
+<line x1="506.8" y1="426" x2="546.3" y2="426" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="530.3" cy="426" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="580" y="430" fill="#191919" style="font-variant-numeric: tabular-nums">98.85 [97.94; 99.47]</text></g>
+</svg>

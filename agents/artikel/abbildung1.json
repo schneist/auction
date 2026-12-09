@@ -1,0 +1,94 @@
+{
+ "draws": 10000,
+ "queue": 96.24,
+ "rows": [
+  {
+   "bidder": "haiku",
+   "high": 100.0,
+   "low": 100.0,
+   "pct": 100.0,
+   "rounds": 80,
+   "rule": "pivot"
+  },
+  {
+   "bidder": "sonnet",
+   "high": 100.0,
+   "low": 100.0,
+   "pct": 100.0,
+   "rounds": 80,
+   "rule": "pivot"
+  },
+  {
+   "bidder": "opus",
+   "high": 100.0,
+   "low": 100.0,
+   "pct": 100.0,
+   "rounds": 80,
+   "rule": "pivot"
+  },
+  {
+   "bidder": "gemini-hydrogen-low",
+   "high": 100.0,
+   "low": 100.0,
+   "pct": 100.0,
+   "rounds": 80,
+   "rule": "pivot"
+  },
+  {
+   "bidder": "haiku",
+   "high": 95.85,
+   "low": 89.34,
+   "pct": 92.81,
+   "rounds": 79,
+   "rule": "pay-as-bid"
+  },
+  {
+   "bidder": "sonnet",
+   "high": 98.44,
+   "low": 96.33,
+   "pct": 97.42,
+   "rounds": 80,
+   "rule": "pay-as-bid"
+  },
+  {
+   "bidder": "opus",
+   "high": 99.63,
+   "low": 98.77,
+   "pct": 99.24,
+   "rounds": 80,
+   "rule": "pay-as-bid"
+  },
+  {
+   "bidder": "gemini-hydrogen-low",
+   "high": 99.62,
+   "low": 98.49,
+   "pct": 99.13,
+   "rounds": 80,
+   "rule": "pay-as-bid"
+  },
+  {
+   "bidder": "haiku",
+   "high": 100.0,
+   "low": 99.85,
+   "pct": 99.94,
+   "rounds": 80,
+   "rule": "list-price"
+  },
+  {
+   "bidder": "sonnet",
+   "high": 98.69,
+   "low": 96.25,
+   "pct": 97.56,
+   "rounds": 80,
+   "rule": "list-price"
+  },
+  {
+   "bidder": "opus",
+   "high": 99.47,
+   "low": 97.94,
+   "pct": 98.85,
+   "rounds": 80,
+   "rule": "list-price"
+  }
+ ]
+}
