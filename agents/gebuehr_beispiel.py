@@ -10,7 +10,9 @@ X, truth is not a best answer under the fee: two buyers, each order worth 500. A
 each, a buyer pays 80 and gains 420. If buyer 0 states 61, both orders are still done (401 against 400 with one),
 its own pivot payment stays 60, but buyer 1 now pays 99: without it the order of buyer 0 would not be done at a
 stated 61, so the world without buyer 1 is worth 0 instead of 400. The shortfall is 1, buyer 0 pays 61 and gains 439,
-19 more. The same statement gains 20 under the covered rule.
+19 more. The same statement gains 20 under the covered rule. Every statement from 61 to 98 gains under the fee, the
+lower the more (the shortfall is the statement less 60); from 99 on nothing is gained. All of them lie below the
+price of a single run: a buyer that is alone and states 98 is not served.
 
 Y, a buyer served can be worse off than staying away under the fee: three buyers, orders worth 500, 500 and 61. Each
 pays 60 under the pivot rule, buyer 2 gains 1. The shortfall of 40 in equal parts is 14, 13, 13: buyer 2 pays 73
@@ -79,11 +81,18 @@ def main(argv):
     assert x1["pivot-fee"]["payments"] == [61, 99] and x1["pivot-fee"]["gains"][0] - x0["pivot-fee"]["gains"][0] == 19, x1
     assert x1["pivot-covered"]["payments"] == [60, 100] and x1["pivot-covered"]["gains"][0] - x0["pivot-covered"]["gains"][0] == 20, x1
     assert x1["pivot"]["gains"][0] == x0["pivot"]["gains"][0], "under the pivot rule the statement changes nothing for the buyer"
+    # X, every statement of buyer 0 below the price of a single run: the shortfall is s - 60, buyer 0 bears the larger half
+    more = {s: settle((500, 500), (s, 500))["pivot-fee"]["gains"][0] - x0["pivot-fee"]["gains"][0] for s in list(range(61, 101)) + [250]}
+    assert all(more[s] == 20 - (s - 59) // 2 for s in range(61, 100)), more
+    assert all(more[s] > 0 for s in range(61, 99)) and more[99] == more[100] == more[250] == 0, more
+    # ... and what it risks: alone, an order stated below 100 is not done
+    alone = settle((500,), (98,))
+    assert alone["done"] == 0 and alone["pivot-fee"]["gains"] == [0] and settle((500,), (500,))["pivot-fee"]["gains"] == [400], alone
     # Y at the true orders
     assert (y["done"], y["suppliers"], y["pivot"]) == (3, 220, {"payments": [60, 60, 60], "gains": [440, 440, 1], "balance": -40}), y
     assert y["pivot-fee"] == {"payments": [74, 73, 73], "gains": [426, 427, -12], "balance": 0}, y
     assert y["pivot-covered"] == {"payments": [80, 80, 60], "gains": [420, 420, 1], "balance": 0}, y
-    Path(argv[0]).write_text(json.dumps({"p": P, "f": F, "X": {"truth": x0, "buyer0States61": x1}, "Y": y}, indent=1, sort_keys=True) + "\n")
+    Path(argv[0]).write_text(json.dumps({"p": P, "f": F, "X": {"truth": x0, "buyer0States61": x1, "gainOfBuyer0ByStatement": {str(s): g for s, g in more.items()}, "aloneStating98": alone}, "Y": y}, indent=1, sort_keys=True) + "\n")
     print("X: at the true orders a buyer pays", x0["pivot-fee"]["payments"][0], "under the fee and gains", x0["pivot-fee"]["gains"][0],
           "; stating 61 it pays", x1["pivot-fee"]["payments"][0], "and gains", x1["pivot-fee"]["gains"][0], "; under the covered rule", x1["pivot-covered"]["gains"][0])
     print("Y: the buyer with an order worth 61 pays", y["pivot-fee"]["payments"][2], "under the fee, gain", y["pivot-fee"]["gains"][2],

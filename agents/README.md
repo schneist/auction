@@ -2416,7 +2416,8 @@ rounds only, one run a case.
 
 - Two of the three ways keep the statements. Under `pivot-list` 854 of the 858 statements are the buyer's own
   orders, under `pivot-fee` 842, and under neither does one statement gain. Of the 16 others under `pivot-fee`, 15
-  change nothing for the buyer (an order that is not done either way, stated lower) and one of sonnet loses 18;
+  change nothing for the buyer (13 state less than 1 % of the true worth, 2 of sonnet 43 and 45 %) and one of
+  sonnet, at 0.3 % of the true worth, loses 18;
   under `pivot-list` haiku loses 197 and sonnet 67 with one statement each.
 - The covered rule does not, for the model that works the payment out: opus states a worth below the true one in
   159 of 286 cases. 12 of them gain (1 to 23), all in the 5 rounds where the pivot rule is short, where opus states
@@ -2459,13 +2460,16 @@ best answer and a buyer served can be worse off than staying away. One supplier,
 and 60 for every further one, every buyer one order of one run. X: two buyers, orders worth 500; at the true orders
 each pays 60 and 20 of the shortfall of 40 and gains 420; stating 61 a buyer keeps its order and its pivot payment
 of 60, the other's pivot payment rises to 99 (without it an order stated at 61 would not be done), the shortfall is
-1, and the buyer gains 439, 19 more (20 more under `pivot-covered`). Y: three buyers, orders worth 500, 500 and 61;
+1, and the buyer gains 439, 19 more (20 more under `pivot-covered`). Every statement from 61 to 98 gains under
+the fee, the lower the more (15 at 70, 10 at 80, 1 at 98, nothing from 99 on); all of them lie below the price of
+a single run, and a buyer that is alone and states 98 is not served. Y: three buyers, orders worth 500, 500 and 61;
 the third gains 1 under the pivot rule and pays 73 under the fee, 12 more than its order is worth; under
 `pivot-covered` its part is 0, as nobody pays more than its stated worth there. Every figure is asserted against the
-hand calculation (counter-check: a discount of 30 for 40 went red at the first assertion). The grid of the series
-does not hold such a statement: it scales all worths of a buyer by 0.5, 0.8, 1.2 or 2, and the statement that gains
-lies just above the worth at which the order is no longer done, which a buyer that does not know the others' orders
-cannot place without risk. Of the 16 statements under `pivot-fee` that are not the own orders none is of this kind
-(15 state next to nothing for an order that is not done either way). And opus under `pivot-covered` states a worth
+hand calculation (counter-checks: a discount of 30 for 40 went red at the first assertion; asserting that 98 gains nothing went red with a gain of 1). The grid of the series
+need not hold such a statement: it scales all worths of a buyer by 0.5, 0.8, 1.2 or 2, and in X the statements that
+gain lie below the price of a single run, where the order is lost if nobody shares the session; whether a statement
+gains in the 5 short rounds of the series is known only for the 160 of the grid. Of the 16 statements under
+`pivot-fee` that are not the own orders none gains (14 state less than 1 % of the true worth, 2 of sonnet 43 and
+45 %). And opus under `pivot-covered` states a worth
 below the true one as often where the rule never adds anything as where it does: 145 of 257 cases in the 35 rounds
 without a shortfall, 14 of 29 in the 5 with one.
