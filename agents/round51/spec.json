@@ -1,0 +1,5 @@
+{
+ "round40": "agents/round40/spec.json",
+ "optima": "agents/round43/listenpreis.json",
+ "without": false
+}

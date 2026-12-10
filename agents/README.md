@@ -2473,3 +2473,32 @@ gains in the 5 short rounds of the series is known only for the 160 of the grid.
 45 %). And opus under `pivot-covered` states a worth
 below the true one as often where the rule never adds anything as where it does: 145 of 257 cases in the 35 rounds
 without a shortfall, 14 of 29 in the 5 with one.
+
+## Trial 51: a second solver for the optimum of the 80 large rounds (2026-12-10)
+
+Open since trial 40: the optimum of a large round was the value that repeated runs of one solver, HiGHS, agree on
+(`exchange._run_twice`), and that solver has called a clearing optimal that was not (trial 34). `zweiter_loeser.py`
+solves every clearing once more with CBC 2.10.11 (COIN-OR branch and cut, the package `coinor-cbc` of the
+distribution; another code base). No model call. The model `exchange.clear` builds is written to a file in LP
+format by the script, CBC solves it with both gaps at 0, and `exchange.clear` turns CBC's solution into an award
+as it does with its own solver's: exact times, exact integer surplus, status "inexact" if that surplus is not the
+one the solver counted. The award is then checked by `exchange.check_clearing`, which calls no solver.
+
+| | clearings | both solvers at the same surplus | same orders done | CBC, seconds in all | slowest clearing |
+|---|---|---|---|---|---|
+| the 80 rounds at the true orders (`round51/zweiter-loeser.json`) | 80 | 80 | 80 | 174.5 | 129.98 |
+| these and every round without each of its buyers (`round51/zweiter-loeser-ohne.json`) | 675 | 675 | 675 | 481.4 | 126.52 |
+
+- On all 80 rounds CBC reaches the optimum trial 43 wrote (`round43/listenpreis.json`, asserted per round; 367915
+  in all), and on the 595 clearings without one buyer, of which the pivot payments are made, the surplus HiGHS
+  reaches. In every one of the 675 the same orders are done.
+- The largest model has 664 columns and 2358 rows. CBC needs more than 10 s in 3 of the 80 and in 10 of the 675;
+  the slowest is `klein-3p-kein-rabatt-7` (130 s, 214 columns, 677 rows). The run of the 80 took 193 s and that
+  of the 675 took 631 s; from 6 rounds tried before, 45 s and 6 minutes were expected.
+- What this does not show: that the model is the right one (the award is checked without a solver, the model is
+  shared by both), and nothing about clearings of stated orders in the series, which were not solved again.
+
+Counter-checks (L#10), each red for the reason named: CBC allowed a gap of 0.5 ("CBC ends optimal …": its status
+then reads "Optimal (within gap tolerance)" and is not taken as optimal); some terms of the objective left out of
+the file ("CBC ends optimal and its exact surplus is the one it counted": -3530 against 2172); the optimum of
+trial 43 raised by 1 ("the optimum trial 43 wrote").
