@@ -15,7 +15,7 @@ folder of a cloud session.
 | `v42.tgz` | 42 | `fragen`, `fragen-probe` questions; `probe`, `serie` answers; logs |
 | `v45.tgz` | 45 | `fragen-probe`, `fragen` questions; `probe`, `serie` answers; logs and durations |
 | `v47.tgz` | 47 | `a` (pivot, pay-as-bid) and `b` (list-price): `fragen` questions, `serie` answers of three runs (run-1 is the answer of trials 42 and 45, copied); `lauf` logs and durations. Added 2026-12-09, 48 MB in 5977 files unpacked, unpacked once and compared, searched for keys and mail addresses: none |
-| `v50.tgz` | 50 | `fragen-probe`: the 36 questions of the probe (2 rounds, 12 buyers, rules pivot-covered, pivot-list, pivot-fee); `probe`: 108 answers of haiku, sonnet and opus; `lauf` logs and durations. Added 2026-12-10, 2.0 MB in 268 files unpacked, unpacked once and compared, searched for keys and mail addresses: none |
+| `v50.tgz` | 50 | `fragen-probe`, `probe`: the 36 questions and 108 answers of the probe (2 rounds, 12 buyers, rules pivot-covered, pivot-list, pivot-fee); `fragen`, `serie`: the 858 questions and 2574 answers of the series on the 40 rounds with a discount (haiku, sonnet, opus; the 108 of the probe copied); `lauf`: logs, durations, the parts of the two halves, the cost guard. Replaced 2026-12-10 (first the probe alone), 48 MB in 6330 files unpacked, unpacked once and compared, searched for keys and mail addresses: none |
 | `v44.tgz` | 44 | `fragen-probe`: the 32 questions of the probe as written in the cloud; the answers of Gemini are on the user's own computer, not here |
 
 - `SHA256SUMS`: the hashes of the archives. Unpacked the first six are 177 MB in 24 817 files (`v45.tgz` was added later the same day); each archive was unpacked once
