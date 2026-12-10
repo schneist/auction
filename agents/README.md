@@ -2294,3 +2294,20 @@ cost the trial's summary has for all cases (to 0.0001 USD); the other eleven mea
 9 December. Gegenproben (`tools/gegenprobe.sh` of ase): the ratio turned round, red at the earlier figures; only
 calls above 300 tokens, red at 595 calls; one call left out of the sum, red at the earlier means. A second run
 writes the same file.
+
+## Trial 49 (set-up): a third provider through the Codex CLI (2026-12-10)
+
+The user wants a third provider "as with Gemini": on Harrysole, through the user's own login and a command-line
+client, not through an API key. `melden_codex.sh` is `melden_agy.sh` for `codex exec`: one call a case in an empty
+directory, read-only; it keeps the events (`codex.jsonl`), the last message and a `result.json` in the shape
+`melden_gross.py auswerten` reads. A call in which the model ran a command or asked for one gets no result and
+counts as "no result", because the other models answered without tools.
+
+Not checked against the real client: the flags (`--model`, `--sandbox read-only`, `--skip-git-repo-check`,
+`--json`, `--output-last-message`) and the shape of the events are from memory. Tried here only against a
+stand-in that prints events of that shape: an answer (the answer of opus to `gross-1p-kein-rabatt-9-k0-pay-as-bid`
+of the probe of trial 42) evaluates to the figures of the original (58.2 % of the true worth, gain 538, no surplus
+lost); a call with an event `command_execution` and a call without a last message end with exit 1 and no
+`result.json`, and `auswerten` counts both as "no result"; without `ASE_KOSTEN` the script does not start. No
+model was called. The request to the session on Harrysole is `OPENAI_O71_20261210.md` in ase: first whether the
+client is there and how it is called, then a probe on the 32 cases of the probe of trial 42.
