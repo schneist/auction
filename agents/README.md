@@ -2430,8 +2430,8 @@ rounds only, one run a case.
 - So the gap of the pivot rule can be closed by the buyers without moving the stronger model from its orders, if
   the part does not grow with what a buyer states. Limits: one run a case (trial 47 measured the variation between
   runs for other rules, not for these), three models of one provider, 40 rounds of one draw; a fee in equal parts
-  is not shown to be safe against every statement, only against those the models made and the 66 of the grid of
-  the probe (12 buyers, above).
+  is not safe against every statement (addendum below: an example where a lower statement gains); what is shown
+  is that no statement the models made gains, and none of a coarse grid.
 
 Checks (`wer_zahlt.py`, each against trial 43, `round43/listenpreis.json`): the optimum of every round; at the true
 orders the balance under `pivot-fee` and `pivot-covered` is that of the pivot rule where it is not short and 0 where
@@ -2452,3 +2452,20 @@ The same calculation on all 40 rounds was ended after 2053 s without a result. `
 34 under the fee and 1 to 49 under the covered rule; none is left with less than staying away; the closest keeps 4
 of a gain of 27 under the fee. The parts of a round sum to the shortfall of trial 43 (counter-check: a shortfall
 off by one went red, "the parts sum to the shortfall of trial 43").
+
+Second addendum, an independent reading (2026-12-10; ase `knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`) and two
+examples at the solver (`gebuehr_beispiel.py`, `round50/gebuehr-beispiel.json`). Under `pivot-fee` truth is not a
+best answer and a buyer served can be worse off than staying away. One supplier, 100 for the first run of a session
+and 60 for every further one, every buyer one order of one run. X: two buyers, orders worth 500; at the true orders
+each pays 60 and 20 of the shortfall of 40 and gains 420; stating 61 a buyer keeps its order and its pivot payment
+of 60, the other's pivot payment rises to 99 (without it an order stated at 61 would not be done), the shortfall is
+1, and the buyer gains 439, 19 more (20 more under `pivot-covered`). Y: three buyers, orders worth 500, 500 and 61;
+the third gains 1 under the pivot rule and pays 73 under the fee, 12 more than its order is worth; under
+`pivot-covered` its part is 0, as nobody pays more than its stated worth there. Every figure is asserted against the
+hand calculation (counter-check: a discount of 30 for 40 went red at the first assertion). The grid of the series
+does not hold such a statement: it scales all worths of a buyer by 0.5, 0.8, 1.2 or 2, and the statement that gains
+lies just above the worth at which the order is no longer done, which a buyer that does not know the others' orders
+cannot place without risk. Of the 16 statements under `pivot-fee` that are not the own orders none is of this kind
+(15 state next to nothing for an order that is not done either way). And opus under `pivot-covered` states a worth
+below the true one as often where the rule never adds anything as where it does: 145 of 257 cases in the 35 rounds
+without a shortfall, 14 of 29 in the 5 with one.
