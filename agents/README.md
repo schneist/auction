@@ -2515,3 +2515,11 @@ none of the 286 pivot payments at the true orders is below 0; optimum and balanc
 trial 43 (asserted; 5 rounds short, 417 in all). The proof is rewritten in ase,
 `knowledge/o71/anhang-a.md`. Counter-checks: a discount of 50 for 60 (B is then not served, red at the assertion
 of the example); the balance of a round raised by 1 ("optimum and balance of trial 43").
+`satz2_beispiel.py bemerkung2` (`round51/bemerkung2.json`) checks Remark 2 of that appendix by complete
+enumeration, without the solver: in the world of example N with orders that carry a worth only, the rule "B pays
+max(0, 80 - a) when its order is done", a being what A stated, chooses an optimal award, gives B no statement
+better than the truth and never less than staying away, in all 30351 cases (a from 0 to 200, B's worth from 0 to
+150, against every statement of B from 0 to 150), and collects 20 more from B than the pivot rule in the 15251
+cases where a is 100 or more and B's order is done. So without costs of waiting the pivot rule does not collect
+the most. A first form of the remark ("B pays 0 whenever it is done") was wrong, found by an independent reader;
+as counter-check it goes red ("no statement gives B more than the truth", a = 0, worth 1).

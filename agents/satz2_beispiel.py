@@ -4,6 +4,7 @@ discount on every unit, under which an order worth nothing can be worth doing fo
 
     python3 agents/satz2_beispiel.py OUT.json
     python3 agents/satz2_beispiel.py zahlungen OUT.json
+    python3 agents/satz2_beispiel.py bemerkung2 OUT.json
 
 Example N (first form). One supplier asks 100 for a report and, from 2 reports on, 60 less for every report: 1
 report costs 100, 2 cost 80. Buyer A has an order worth 500, buyer B one worth 1. Both are done (421 against 400
@@ -15,6 +16,13 @@ nothing" but "its orders are not worth doing", and that needs a cost of waiting.
 
 zahlungen: the pivot payments of every buyer at the true orders on the 40 large rounds with a discount (rounds and
 optima of trial 43), how many are below 0, and the balance of each round, asserted against trial 43.
+
+bemerkung2: Remark 2 of Appendix A by complete enumeration, without the solver (the rule is not in the program).
+In the world of example N with orders that carry a worth only, B pays max(0, 80 - a) when its order is done, a
+being what A stated. For every whole a from 0 to 200, true worth of B from 0 to 150 and statement of B from 0 to
+150: the award is optimal, no statement gives B more than its true worth does, B's utility is at least 0, and where
+a is 100 or more and B's order is done the rule collects 20 more from B than the pivot rule. (A first form of the
+remark, "B pays 0 whenever it is done", was wrong: with a = 10 a buyer B with worth 1 gains by stating 100.)
 """
 from __future__ import annotations
 
@@ -78,8 +86,40 @@ def payments():
     return rows
 
 
+def remark2():
+    cost = {0: 0, 1: 100, 2: 80}
+
+    def award(a, s):                                                 # (A done, B done) at the stated worths, ties to more orders done
+        return max(((x, y) for x in (1, 0) for y in (1, 0)), key=lambda d: (a * d[0] + s * d[1] - cost[d[0] + d[1]], d[0] + d[1]))
+
+    def surplus(a, s, d):
+        return a * d[0] + s * d[1] - cost[d[0] + d[1]]
+
+    def utility(a, v, s):                                            # B with true worth v states s
+        return (v - max(0, 80 - a)) * award(a, s)[1]
+
+    cases = more = 0
+    for a in range(201):
+        without = max(0, a - 100)                                    # the optimum without B
+        for v in range(151):
+            d = award(a, v)
+            assert surplus(a, v, d) == max(surplus(a, v, (x, y)) for x in (0, 1) for y in (0, 1)), "the award is optimal"
+            truth = utility(a, v, v)
+            assert truth >= 0, ("B is not worse off than staying away", a, v)
+            assert all(utility(a, v, s) <= truth for s in range(151)), ("no statement gives B more than the truth", a, v)
+            cases += 1
+            if d[1] and a >= 100:
+                pivot = without - (surplus(a, v, d) - v)
+                assert pivot == -20 and max(0, 80 - a) - pivot == 20, (a, v, pivot)
+                more += 1
+    return {"statesOfA": 201, "worthsOfB": 151, "statementsOfB": 151, "cases": cases, "casesWith20More": more}
+
+
 def main(argv):
-    if len(argv) == 1:
+    if len(argv) == 2 and argv[0] == "bemerkung2":
+        out = remark2()
+        print(out)
+    elif len(argv) == 1:
         out = example()
         print("N: B pays", out["aAndB"]["pivot"][1], "and the exchange is short", -out["aAndB"]["balance"], "; with a cost of waiting B is not served and pays", out["bWithCostOfWaiting"]["pivot"][1])
     elif len(argv) == 2 and argv[0] == "zahlungen":
