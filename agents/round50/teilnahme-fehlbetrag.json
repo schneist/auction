@@ -1,0 +1,292 @@
+[
+ {
+  "buyer": 0,
+  "gainPivot": 776,
+  "leftCovered": 749,
+  "leftFee": 748,
+  "partCovered": 27,
+  "partFee": 28,
+  "round": "klein-1p-grosser-rabatt-3",
+  "served": true
+ },
+ {
+  "buyer": 1,
+  "gainPivot": 620,
+  "leftCovered": 599,
+  "leftFee": 592,
+  "partCovered": 21,
+  "partFee": 28,
+  "round": "klein-1p-grosser-rabatt-3",
+  "served": true
+ },
+ {
+  "buyer": 2,
+  "gainPivot": 537,
+  "leftCovered": 518,
+  "leftFee": 510,
+  "partCovered": 19,
+  "partFee": 27,
+  "round": "klein-1p-grosser-rabatt-3",
+  "served": true
+ },
+ {
+  "buyer": 3,
+  "gainPivot": 1249,
+  "leftCovered": 1206,
+  "leftFee": 1222,
+  "partCovered": 43,
+  "partFee": 27,
+  "round": "klein-1p-grosser-rabatt-3",
+  "served": true
+ },
+ {
+  "buyer": 0,
+  "gainPivot": 971,
+  "leftCovered": 923,
+  "leftFee": 947,
+  "partCovered": 48,
+  "partFee": 24,
+  "round": "klein-3p-grosser-rabatt-0",
+  "served": true
+ },
+ {
+  "buyer": 1,
+  "gainPivot": 162,
+  "leftCovered": 154,
+  "leftFee": 139,
+  "partCovered": 8,
+  "partFee": 23,
+  "round": "klein-3p-grosser-rabatt-0",
+  "served": true
+ },
+ {
+  "buyer": 2,
+  "gainPivot": 745,
+  "leftCovered": 709,
+  "leftFee": 722,
+  "partCovered": 36,
+  "partFee": 23,
+  "round": "klein-3p-grosser-rabatt-0",
+  "served": true
+ },
+ {
+  "buyer": 3,
+  "gainPivot": 27,
+  "leftCovered": 26,
+  "leftFee": 4,
+  "partCovered": 1,
+  "partFee": 23,
+  "round": "klein-3p-grosser-rabatt-0",
+  "served": true
+ },
+ {
+  "buyer": 0,
+  "gainPivot": 1148,
+  "leftCovered": 1112,
+  "leftFee": 1114,
+  "partCovered": 36,
+  "partFee": 34,
+  "round": "klein-3p-grosser-rabatt-4",
+  "served": true
+ },
+ {
+  "buyer": 1,
+  "gainPivot": 801,
+  "leftCovered": 776,
+  "leftFee": 768,
+  "partCovered": 25,
+  "partFee": 33,
+  "round": "klein-3p-grosser-rabatt-4",
+  "served": true
+ },
+ {
+  "buyer": 2,
+  "gainPivot": 719,
+  "leftCovered": 696,
+  "leftFee": 686,
+  "partCovered": 23,
+  "partFee": 33,
+  "round": "klein-3p-grosser-rabatt-4",
+  "served": true
+ },
+ {
+  "buyer": 3,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "klein-3p-grosser-rabatt-4",
+  "served": false
+ },
+ {
+  "buyer": 4,
+  "gainPivot": 1544,
+  "leftCovered": 1495,
+  "leftFee": 1511,
+  "partCovered": 49,
+  "partFee": 33,
+  "round": "klein-3p-grosser-rabatt-4",
+  "served": true
+ },
+ {
+  "buyer": 0,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": false
+ },
+ {
+  "buyer": 1,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": false
+ },
+ {
+  "buyer": 2,
+  "gainPivot": 1264,
+  "leftCovered": 1235,
+  "leftFee": 1246,
+  "partCovered": 29,
+  "partFee": 18,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": true
+ },
+ {
+  "buyer": 3,
+  "gainPivot": 349,
+  "leftCovered": 341,
+  "leftFee": 331,
+  "partCovered": 8,
+  "partFee": 18,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": true
+ },
+ {
+  "buyer": 4,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": false
+ },
+ {
+  "buyer": 5,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": false
+ },
+ {
+  "buyer": 6,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": false
+ },
+ {
+  "buyer": 7,
+  "gainPivot": 752,
+  "leftCovered": 735,
+  "leftFee": 734,
+  "partCovered": 17,
+  "partFee": 18,
+  "round": "gross-3p-grosser-rabatt-1",
+  "served": true
+ },
+ {
+  "buyer": 0,
+  "gainPivot": 604,
+  "leftCovered": 601,
+  "leftFee": 597,
+  "partCovered": 3,
+  "partFee": 7,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": true
+ },
+ {
+  "buyer": 1,
+  "gainPivot": 1000,
+  "leftCovered": 994,
+  "leftFee": 993,
+  "partCovered": 6,
+  "partFee": 7,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": true
+ },
+ {
+  "buyer": 2,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": false
+ },
+ {
+  "buyer": 3,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": false
+ },
+ {
+  "buyer": 4,
+  "gainPivot": 1969,
+  "leftCovered": 1958,
+  "leftFee": 1962,
+  "partCovered": 11,
+  "partFee": 7,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": true
+ },
+ {
+  "buyer": 5,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": false
+ },
+ {
+  "buyer": 6,
+  "gainPivot": 1317,
+  "leftCovered": 1310,
+  "leftFee": 1311,
+  "partCovered": 7,
+  "partFee": 6,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": true
+ },
+ {
+  "buyer": 7,
+  "gainPivot": 0,
+  "leftCovered": 0,
+  "leftFee": 0,
+  "partCovered": 0,
+  "partFee": 0,
+  "round": "gross-3p-grosser-rabatt-9",
+  "served": false
+ }
+]

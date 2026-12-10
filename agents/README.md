@@ -2441,3 +2441,14 @@ counter-checks went red for the expected reason: a shortfall expected uncovered 
 as pivot"), one round left out ("every round at once", 39), the share upside down ("a share of the optimum",
 100.99). `fragen` ran the checks of the probe on all 40 rounds (payments under `pivot-list` as trial 43, the fee in
 equal parts that cover the suppliers, the real cost of every plan) and on 8 of them the grid under `pivot-list`.
+
+Addendum, the 5 rounds where the pivot rule is short (2026-12-10, no model call; `round50/spec-fehlbetrag.json`).
+Under `pivot-fee` and `pivot-covered` a statement can gain only there: without a shortfall at the true orders a
+buyer pays at least its pivot payment whatever it states and exactly that at its own orders. `melden_gross.py
+raster` (`round50/raster-fehlbetrag.json`, 55 s): of the 160 statements of the grid of the 29 buyers none gains
+under `pivot-list`, none under `pivot-fee`, 35 gain under `pivot-covered` (for 15 of the 29 buyers, at most 34).
+The same calculation on all 40 rounds was ended after 2053 s without a result. `wer_zahlt.py teilnahme`
+(`round50/teilnahme-fehlbetrag.json`): 19 of the 29 buyers have an order done and pay a part of the shortfall, 6 to
+34 under the fee and 1 to 49 under the covered rule; none is left with less than staying away; the closest keeps 4
+of a gain of 27 under the fee. The parts of a round sum to the shortfall of trial 43 (counter-check: a shortfall
+off by one went red, "the parts sum to the shortfall of trial 43").

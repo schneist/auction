@@ -2,6 +2,7 @@
 """Trial 50: the table "who pays where the pivot rule is short", from the series on the 40 rounds with a discount.
 
     python3 agents/wer_zahlt.py OUT.json
+    python3 agents/wer_zahlt.py teilnahme OUT.json   what the fee and the covered rule leave each buyer served, see below
 
 Reads round50/serie.json (rules pivot-list, pivot-fee, pivot-covered), round42/serie.json (the pivot rule on the same
 rounds) and round43/listenpreis.json (the figures at the true orders, calculated without a model). A row is one rule
@@ -14,6 +15,11 @@ Checks, each against trial 43: the optimum of every round; at the true orders th
 pivot-covered is that of the pivot rule where it is not short and 0 where it is, under pivot-list the payments at
 list prices less the suppliers' real pay; the plan of pivot-list is worth what trial 43 measured. Every cell has all
 buyers of the 40 rounds, all valid; no share is above 100 %; the cost is that of the summary of the evaluation.
+
+`teilnahme` (no model, the true orders of the rounds of round50/spec-fehlbetrag.json, where the pivot rule is short):
+for every buyer with an order done, its gain under the pivot rule, the part of the shortfall it pays under pivot-fee
+and under pivot-covered, and what is left; a buyer left with less than 0 would be better off staying away. Checks:
+the parts of a round sum to its shortfall, which is that of trial 43, and no part is negative.
 """
 from __future__ import annotations
 
@@ -78,7 +84,44 @@ def table():
     return out
 
 
+def teilnahme():
+    import melden_gross
+    import planer
+    import regeln
+    spec = json.loads((HERE / "round50" / "spec-fehlbetrag.json").read_text())
+    was = {r["round"]: r for r in json.loads((HERE / "round43" / "listenpreis.json").read_text())["rounds"]}
+    drawn = {r["id"]: r for r in planer.draw_gross(json.loads((HERE.parent / spec["round40"]).read_text()))}
+    out = []
+    for rid in spec["rounds"]:
+        rnd = drawn[rid]
+        _, _, orders, award = melden_gross.cleared(rnd["bids"], rnd["orders"])
+        served = {r["buyer"] for r in award["orders"] if r["accepted"]}
+        rows = []
+        for n, (entry, true_orders) in enumerate(orders):
+            pay = {rule: melden_gross.payment(rnd, n, rule, award, orders) for rule in ("pivot", "pivot-fee", "pivot-covered")}
+            worth = regeln.own_gain(entry.buyer, true_orders, award, 0)
+            parts = {rule: pay[rule] - pay["pivot"] for rule in ("pivot-fee", "pivot-covered")}
+            assert min(parts.values()) >= 0 and (entry.buyer in served or max(parts.values()) == 0), ("a part of the shortfall", rid, n, parts)
+            rows.append({"round": rid, "buyer": n, "served": entry.buyer in served, "gainPivot": worth - pay["pivot"],
+                         "partFee": parts["pivot-fee"], "leftFee": worth - pay["pivot-fee"],
+                         "partCovered": parts["pivot-covered"], "leftCovered": worth - pay["pivot-covered"]})
+        for key in ("partFee", "partCovered"):
+            assert sum(r[key] for r in rows) == -was[rid]["pivotBalance"] > 0, ("the parts sum to the shortfall of trial 43", rid, key)
+        out += rows
+    return out
+
+
 def main(argv):
+    if len(argv) == 2 and argv[0] == "teilnahme":
+        rows = teilnahme()
+        Path(argv[1]).write_text(json.dumps(rows, indent=1, sort_keys=True) + "\n")
+        served = [r for r in rows if r["served"]]
+        closest = min(served, key=lambda r: r["leftFee"])
+        print(f"{len(rows)} buyers in {len({r['round'] for r in rows})} rounds, {len(served)} with an order done; parts of the fee {min(r['partFee'] for r in served)} to "
+              f"{max(r['partFee'] for r in served)}, of the covered rule {min(r['partCovered'] for r in served)} to {max(r['partCovered'] for r in served)}; "
+              f"left with less than 0: fee {sum(r['leftFee'] < 0 for r in served)}, covered {sum(r['leftCovered'] < 0 for r in served)}; "
+              f"closest under the fee: {closest['leftFee']} of a gain of {closest['gainPivot']} ({closest['round']}, buyer {closest['buyer']})")
+        return 0
     if len(argv) != 1:
         print(__doc__, file=sys.stderr)
         return 2

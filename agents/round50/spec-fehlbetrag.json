@@ -1,0 +1,25 @@
+{
+  "round40": "agents/round40/spec.json",
+  "rules": [
+    "pivot-covered",
+    "pivot-list",
+    "pivot-fee"
+  ],
+  "rounds": [
+    "klein-1p-grosser-rabatt-3",
+    "klein-3p-grosser-rabatt-0",
+    "klein-3p-grosser-rabatt-4",
+    "gross-3p-grosser-rabatt-1",
+    "gross-3p-grosser-rabatt-9"
+  ],
+  "valueTenths": [
+    5,
+    8,
+    12,
+    20
+  ],
+  "waitingTenths": [
+    0,
+    20
+  ]
+}
