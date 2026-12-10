@@ -2523,3 +2523,63 @@ better than the truth and never less than staying away, in all 30351 cases (a fr
 cases where a is 100 or more and B's order is done. So without costs of waiting the pivot rule does not collect
 the most. A first form of the remark ("B pays 0 whenever it is done") was wrong, found by an independent reader;
 as counter-check it goes red ("no statement gives B more than the truth", a = 0, worth 1).
+
+## Trial 52: the series of trial 50 two more times (2026-12-10)
+
+`wer_zahlt_wiederholung.py`, `vollstaendig.py`, `round52/` (`serie-haiku.json`, `serie-sonnet.json`,
+`serie-opus.json`: the evaluation of `melden_gross.py auswerten` for the three runs; `wiederholung.json`). Trial 50
+asked every case once. Here every case is asked two more times, the same question files: 5148 new calls, each with
+a result, 57.61 USD (run 2 36.18, run 3 21.43; said before: at most 75 USD, estimated 72.70 from trial 50). Run 3
+cost less because more of each question was read from the provider's cache: 0.52 to 0.54 million tokens written to
+the cache per model against 1.76 to 1.78 million in run 2, the output tokens as before; the answers are new ones
+(the same text as in the run before in 5 of 2574 cases, 6 between runs 1 and 2). One answer of opus under
+`pivot-covered` in run 2 is not JSON; where the three runs are compared its case and its round are left out for
+opus under that rule (285 cases, 39 rounds). 4 waves of 15 runs side by side, 2363 s in all; evaluation one process
+a model, 159, 196 and 1046 s.
+
+| rule | model | own orders, runs 1 / 2 / 3, of 286 | in all three / in none / mixed | worth below the true one | statements that gain | that lose | joint surplus, % of the optimum | rounds at the optimum, of 40 |
+|---|---|---|---|---|---|---|---|---|
+| `pivot-list` | haiku | 285 / 286 / 285 | 284 / 0 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 1 / 0 / 1 | 99.02 / 99.07 / 98.86 | 25 / 26 / 26 |
+| | sonnet | 283 / 286 / 286 | 283 / 0 / 3 | 2 / 0 / 0 | 0 / 0 / 0 | 1 / 0 / 0 | 99.04 / 99.07 / 99.07 | 25 / 26 / 26 |
+| | opus | 286 / 286 / 286 | 286 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 99.07 / 99.07 / 99.07 | 26 / 26 / 26 |
+| `pivot-fee` | haiku | 285 / 283 / 286 | 282 / 0 / 4 | 1 / 3 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 40 / 40 / 40 |
+| | sonnet | 274 / 278 / 277 | 262 / 0 / 24 | 12 / 8 / 9 | 0 / 0 / 0 | 1 / 0 / 0 | 99.99 / 100.00 / 100.00 | 39 / 40 / 40 |
+| | opus | 283 / 282 / 284 | 277 / 0 / 9 | 3 / 3 / 2 | 0 / 0 / 0 | 0 / 3 / 0 | 100.00 / 99.79 / 100.00 | 40 / 37 / 40 |
+| `pivot-covered` | haiku | 282 / 274 / 284 | 268 / 0 / 18 | 4 / 11 / 2 | 1 / 0 / 0 | 0 / 3 / 0 | 100.00 / 99.94 / 100.00 | 40 / 37 / 40 |
+| | sonnet | 277 / 277 / 280 | 265 / 0 / 21 | 8 / 8 / 5 | 0 / 0 / 1 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 40 / 40 / 40 |
+| | opus | 127 / 134 / 129 | 57 / 76 / 152 | 159 / 151 / 157 | 12 / 9 / 14 | 5 / 5 / 0 | 99.64 / 99.90 / 100.00 | 35 / 35 / 40 |
+
+opus under `pivot-covered`, run 2: 285 statements and 39 rounds (35 of them at the optimum).
+
+- What trial 50 counted holds in every run. Under `pivot-list` 2569 of the 2574 statements of the three runs are
+  the buyer's own orders, under `pivot-fee` 2532, and under neither does one statement gain in any run. Under
+  `pivot-covered` opus states a worth below the true one in 159, 151 and 157 of its cases and its own orders in
+  127, 134 and 129; haiku and sonnet state their orders (274 to 284 and 277 to 280 of 286).
+- Which cases opus understates is not fixed. Of its 285 cases under `pivot-covered` it states a worth below the true
+  one in all three runs in 76, in none in 57, and in 152 in one or two of them; the count of a run is stable, the
+  case is not. 18 of its cases gain in at least one run (9 to 14 a run, at most 37).
+- The surplus of a run moves little: the standard deviation of the three runs is at most 0.19 points of the optimum
+  (opus under `pivot-covered`; 0.12 for opus under `pivot-fee`, 0.11 for haiku under `pivot-list`, at most 0.03
+  elsewhere). The largest single effect is run 2 of opus under `pivot-fee`: 3 statements lose (at most 239), 3
+  rounds leave the optimum and the surplus is 99.79 %. In run 3 opus understates 157 times under `pivot-covered` and
+  every round is at the optimum.
+- In no run and under none of the three rules is a round short.
+- Limits: the same 40 rounds, three models of one provider, three runs.
+
+Checks (`wer_zahlt_wiederholung.py`): every row and joint clearing of run 1 is that of trial 50, field by field
+(2934 compared); the cells of run 1 are those of `round50/wer-zahlt.json`, made by another script; in every run the
+optimum of a round and the balance at the true orders are those of trial 43; the agreement counts on a case made by
+hand and against the counts of the runs. Counter-checks, each red for the expected reason: a worth above for a worth
+below ("probe run-1 is the table of trial 50", 1 for 0), "in none" and "in all" counted wrongly ("probe agreement
+by hand", twice), one row of run 1 changed ("probe run-1 is trial 50"). A first check that the agreement counts sum
+to the cases could not fail and is replaced. On made data (trial 50 three times) every run agrees; with 10 cases
+changed in run 3 the count is 117 for 127 and 10 are mixed; three files a model give the same result as one file.
+`vollstaendig.py` counts the results of a series: 7722 of 7722 (858 cases, 3 runs, 3 models); with one result moved
+away it exits 1 and names it. It was written because the wave lists of trial 50 lack the 36 cases of its probe: the
+two runs ended with exit 0 and 108 results a run short, seen by counting, and asked while run 3 went (558 s).
+
+`anhang_b.py` and `anhang_d.py` write Appendices B and D of the article (ase `knowledge/o71/`): the wording of the
+questions from the functions that made the prompts, compared by SHA-256 with 7 questions as they were sent (a
+changed word in a rule went red, "the question as it was sent"), and calls, cost and duration of every series from
+the result files, compared with what this README states (two counter-checks red: the cost of the wrong models, the
+first run of trial 47 counted as new). All series with the three models: 20193 calls, 275.00 USD.
