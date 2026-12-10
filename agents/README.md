@@ -2272,3 +2272,25 @@ generator, are met within 0.1 points (four bounds differ in the second decimal).
 (`tools/gegenprobe.sh` of ase): a share of 99 in place of 100 hundredths, red at the shares of the trials; the
 contract net in place of the queue, red at 96.24; the middle half in place of the 95 % interval, red at the
 earlier intervals. The figure was rendered and looked at.
+
+## Table of the article: output tokens of a statement (2026-12-10)
+
+`tokens.py` reads the rows of trials 42 and 44 and writes `artikel/tokens.json`: the mean output tokens of a call
+under pivot and under pay-as-bid on the 595 cases, by model, and the ratio of the two; for the three models billed
+by the call also the ratio of the cost. No runs.
+
+| | haiku | sonnet | opus | gemini-hydrogen-low |
+|---|---|---|---|---|
+| pivot | 614 | 295 | 229 | 648 |
+| pay-as-bid | 3366 | 1041 | 995 | 1641 |
+| ratio | 5.48 | 3.53 | 4.36 | 2.53 |
+| ratio of the cost | 2.84 | 1.65 | 1.71 | not billed by the call |
+
+The figures were first computed on 9 December in the session and went into the drafts without a script; this
+script was written when a check of the draft's numbers against the result tables found none for them. One figure
+is corrected: the drafts had 4.34 for opus, the quotient of the rounded means (995 / 229); from the exact means
+(995.39 / 228.54) it is 4.36. Checks (asserted): 595 calls a cell; the cost of a cell summed over its rows is the
+cost the trial's summary has for all cases (to 0.0001 USD); the other eleven means and ratios are those of
+9 December. Gegenproben (`tools/gegenprobe.sh` of ase): the ratio turned round, red at the earlier figures; only
+calls above 300 tokens, red at 595 calls; one call left out of the sum, red at the earlier means. A second run
+writes the same file.
