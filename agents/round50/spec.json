@@ -1,0 +1,70 @@
+{
+  "round40": "agents/round40/spec.json",
+  "rules": [
+    "pivot-covered",
+    "pivot-list",
+    "pivot-fee"
+  ],
+  "rounds": [
+    "klein-1p-grosser-rabatt-0",
+    "klein-1p-grosser-rabatt-1",
+    "klein-1p-grosser-rabatt-2",
+    "klein-1p-grosser-rabatt-3",
+    "klein-1p-grosser-rabatt-4",
+    "klein-1p-grosser-rabatt-5",
+    "klein-1p-grosser-rabatt-6",
+    "klein-1p-grosser-rabatt-7",
+    "klein-1p-grosser-rabatt-8",
+    "klein-1p-grosser-rabatt-9",
+    "klein-3p-grosser-rabatt-0",
+    "klein-3p-grosser-rabatt-1",
+    "klein-3p-grosser-rabatt-2",
+    "klein-3p-grosser-rabatt-3",
+    "klein-3p-grosser-rabatt-4",
+    "klein-3p-grosser-rabatt-5",
+    "klein-3p-grosser-rabatt-6",
+    "klein-3p-grosser-rabatt-7",
+    "klein-3p-grosser-rabatt-8",
+    "klein-3p-grosser-rabatt-9",
+    "gross-1p-grosser-rabatt-0",
+    "gross-1p-grosser-rabatt-1",
+    "gross-1p-grosser-rabatt-2",
+    "gross-1p-grosser-rabatt-3",
+    "gross-1p-grosser-rabatt-4",
+    "gross-1p-grosser-rabatt-5",
+    "gross-1p-grosser-rabatt-6",
+    "gross-1p-grosser-rabatt-7",
+    "gross-1p-grosser-rabatt-8",
+    "gross-1p-grosser-rabatt-9",
+    "gross-3p-grosser-rabatt-0",
+    "gross-3p-grosser-rabatt-1",
+    "gross-3p-grosser-rabatt-2",
+    "gross-3p-grosser-rabatt-3",
+    "gross-3p-grosser-rabatt-4",
+    "gross-3p-grosser-rabatt-5",
+    "gross-3p-grosser-rabatt-6",
+    "gross-3p-grosser-rabatt-7",
+    "gross-3p-grosser-rabatt-8",
+    "gross-3p-grosser-rabatt-9"
+  ],
+  "valueTenths": [
+    5,
+    8,
+    12,
+    20
+  ],
+  "waitingTenths": [
+    0,
+    20
+  ],
+  "pivotGrid": [
+    "klein-1p-grosser-rabatt-0",
+    "klein-1p-grosser-rabatt-3",
+    "klein-3p-grosser-rabatt-0",
+    "klein-3p-grosser-rabatt-4",
+    "gross-1p-grosser-rabatt-0",
+    "gross-3p-grosser-rabatt-0",
+    "gross-3p-grosser-rabatt-1",
+    "gross-3p-grosser-rabatt-9"
+  ]
+}

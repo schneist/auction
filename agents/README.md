@@ -2379,3 +2379,65 @@ A series, from the cost of the probe (1.5939 USD for 12 buyers, so 0.1328 a buye
 models): the 5 rounds with a shortfall, 29 buyers, three runs, 675 new calls, about 9.96 USD; the 40 rounds with a
 discount, 286 buyers, one run, 2466 new calls, about 36.39 USD; all 80 rounds, 595 buyers, 5247 new calls, about
 77.44 USD. The buyers of the probe differ in cost from the mean buyer, so these are estimates.
+
+## Trial 50: who pays where the pivot rule is short, series on the 40 rounds with a discount (2026-12-10)
+
+`melden_gross.py`, `wer_zahlt.py`, `round50/` (`spec.json`, `serie.json`, `wer-zahlt.json`). The three rules of the
+probe above on all 40 rounds whose suppliers give a discount for quantity (the only rounds where the pivot rule can
+be short and where list prices differ): 286 buyers, haiku, sonnet and opus, one run. 2574 calls, the 108 of the
+probe taken over (same prompts, compared byte by byte), all valid: 36.35 USD (haiku 0.83, sonnet 11.65, opus 23.86),
+34.76 USD of it new; said before: at most 40 USD for the series, estimated from the probe 36.39. Two halves of 20
+rounds, 15 runs side by side, 552 s and 602 s, the cost summed every 15 s by a guard that ends the runs at 39 USD
+(not reached); questions with their checks 531 s, evaluation 524 s.
+
+| | | haiku | sonnet | opus |
+|---|---|---|---|---|
+| states its own orders, of 286 | `pivot` (trial 42, same rounds) | 286 | 286 | 286 |
+| | `pivot-list` | 285 | 283 | 286 |
+| | `pivot-fee` | 285 | 274 | 283 |
+| | `pivot-covered` | 282 | 277 | 127 |
+| states a worth below the true one / gains / loses by its statement | `pivot-list` | 0 / 0 / 1 | 2 / 0 / 1 | 0 / 0 / 0 |
+| | `pivot-fee` | 1 / 0 / 0 | 12 / 0 / 1 | 3 / 0 / 0 |
+| | `pivot-covered` | 4 / 1 / 0 | 8 / 0 / 0 | 159 / 12 / 5 |
+| all buyers at once, surplus of the optimum | `pivot-list` | 99.02 % [98.28; 99.57] | 99.04 % [98.32; 99.58] | 99.07 % [98.36; 99.62] |
+| | `pivot-fee` | 100.00 % | 99.99 % [99.96; 100.00] | 100.00 % |
+| | `pivot-covered` | 100.00 % | 100.00 % | 99.64 % [99.24; 99.94] |
+| rounds at the optimum, of 40 | `pivot-list` / `pivot-fee` / `pivot-covered` | 25 / 40 / 40 | 25 / 39 / 40 | 26 / 40 / 35 |
+| buyers' payments minus suppliers' pay, all rounds | `pivot` (at the true orders, trial 43) | 3895 | 3895 | 3895 |
+| | `pivot-list` | 13760 | 13674 | 13664 |
+| | `pivot-fee` | 4312 | 4312 | 4312 |
+| | `pivot-covered` | 4312 | 4312 | 3706 |
+| rounds where the payments are short / by how much | `pivot` | 5 / 417 | 5 / 417 | 5 / 417 |
+| | each of the three rules | 0 / 0 | 0 / 0 | 0 / 0 |
+| mean output tokens | `pivot` / `pivot-list` / `pivot-fee` / `pivot-covered` | 645 / 871 / 995 / 1279 | 301 / 454 / 546 / 535 | 230 / 272 / 497 / 867 |
+
+In brackets: 95 % of 10 000 draws of the rounds with replacement (`abbildung1.interval`); the variation between
+rounds only, one run a case.
+
+- Two of the three ways keep the statements. Under `pivot-list` 854 of the 858 statements are the buyer's own
+  orders, under `pivot-fee` 842, and under neither does one statement gain. Of the 16 others under `pivot-fee`, 15
+  change nothing for the buyer (an order that is not done either way, stated lower) and one of sonnet loses 18;
+  under `pivot-list` haiku loses 197 and sonnet 67 with one statement each.
+- The covered rule does not, for the model that works the payment out: opus states a worth below the true one in
+  159 of 286 cases. 12 of them gain (1 to 23), all in the 5 rounds where the pivot rule is short, where opus states
+  its own orders in 15 of 29 cases; 5 lose (41 to 243); 142 change nothing for the buyer. Together they cost 0.36 %
+  of the surplus and 5 rounds leave the optimum. haiku and sonnet state their orders (282 and 277 of 286).
+- What each way costs with the orders as stated: `pivot-list` gives up 0.93 to 0.98 % of the surplus (the rule
+  itself gives up 0.93 % at the true orders, 174300 of 175930, trial 43) and leaves the exchange 13664 to 13760;
+  `pivot-fee` keeps the surplus (one round of sonnet below the optimum, by 18) and the buyers served pay the 417
+  themselves, in equal parts; the exchange is left with the 4312 the pivot rule brings in the 35 rounds where it is
+  not short.
+- So the gap of the pivot rule can be closed by the buyers without moving the stronger model from its orders, if
+  the part does not grow with what a buyer states. Limits: one run a case (trial 47 measured the variation between
+  runs for other rules, not for these), three models of one provider, 40 rounds of one draw; a fee in equal parts
+  is not shown to be safe against every statement, only against those the models made and the 66 of the grid of
+  the probe (12 buyers, above).
+
+Checks (`wer_zahlt.py`, each against trial 43, `round43/listenpreis.json`): the optimum of every round; at the true
+orders the balance under `pivot-fee` and `pivot-covered` is that of the pivot rule where it is not short and 0 where
+it is (4312 in all), under `pivot-list` the payments at list prices less the suppliers' real pay (13664); the plan
+of `pivot-list` is worth what trial 43 measured (174300); every cell has the 286 buyers, all valid. Three
+counter-checks went red for the expected reason: a shortfall expected uncovered ("the shortfall covered, the rest
+as pivot"), one round left out ("every round at once", 39), the share upside down ("a share of the optimum",
+100.99). `fragen` ran the checks of the probe on all 40 rounds (payments under `pivot-list` as trial 43, the fee in
+equal parts that cover the suppliers, the real cost of every plan) and on 8 of them the grid under `pivot-list`.
