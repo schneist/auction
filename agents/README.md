@@ -2502,3 +2502,16 @@ Counter-checks (L#10), each red for the reason named: CBC allowed a gap of 0.5 (
 then reads "Optimal (within gap tolerance)" and is not taken as optimal); some terms of the objective left out of
 the file ("CBC ends optimal and its exact surplus is the one it counted": -3530 against 2172); the optimum of
 trial 43 raised by 1 ("the optimum trial 43 wrote").
+
+Addendum to trial 51, for Proposition 2 of the article (2026-12-10, no model call; `satz2_beispiel.py`). The
+proof that the pivot rule collects the most used the buyer to whom nothing is worth anything, and said that the
+clearing then picks the best award without it. Under a discount on every unit that is not so. Example N
+(`round51/satz2-beispiel.json`): one supplier asks 100 for a report and, from 2 reports on, 60 less for every
+report (2 cost 80); buyer A has an order worth 500, buyer B one worth 1. Both are done (421 against 400 with A
+alone), under the pivot rule A pays 79 and B pays -20, and the exchange is short 21. With a cost of waiting of
+1000 a period B's order is not done, the surplus is 400 and B pays 0. `satz2_beispiel.py zahlungen`
+(`round51/pivot-zahlungen.json`, 64 s): on the 40 large rounds with a discount, whose discounts are of this kind,
+none of the 286 pivot payments at the true orders is below 0; optimum and balance of every round are those of
+trial 43 (asserted; 5 rounds short, 417 in all). The proof is rewritten in ase,
+`knowledge/o71/anhang-a.md`. Counter-checks: a discount of 50 for 60 (B is then not served, red at the assertion
+of the example); the balance of a round raised by 1 ("optimum and balance of trial 43").

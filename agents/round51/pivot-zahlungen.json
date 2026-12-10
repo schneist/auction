@@ -1,0 +1,619 @@
+{
+ "rows": [
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 6,
+   "payments": [
+    0,
+    110,
+    0,
+    110,
+    110,
+    110
+   ],
+   "round": "klein-1p-grosser-rabatt-0"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    338,
+    326,
+    0,
+    326
+   ],
+   "round": "klein-1p-grosser-rabatt-1"
+  },
+  {
+   "balance": 59,
+   "below0": 0,
+   "buyers": 5,
+   "payments": [
+    514,
+    359,
+    0,
+    359,
+    0
+   ],
+   "round": "klein-1p-grosser-rabatt-2"
+  },
+  {
+   "balance": -110,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    434,
+    83,
+    982,
+    166
+   ],
+   "round": "klein-1p-grosser-rabatt-3"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    0,
+    600,
+    0,
+    0
+   ],
+   "round": "klein-1p-grosser-rabatt-4"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 5,
+   "payments": [
+    0,
+    82,
+    66,
+    66,
+    148
+   ],
+   "round": "klein-1p-grosser-rabatt-5"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 5,
+   "payments": [
+    0,
+    0,
+    619,
+    288,
+    345
+   ],
+   "round": "klein-1p-grosser-rabatt-6"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 5,
+   "payments": [
+    0,
+    356,
+    356,
+    295,
+    712
+   ],
+   "round": "klein-1p-grosser-rabatt-7"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 6,
+   "payments": [
+    156,
+    156,
+    618,
+    431,
+    431,
+    431
+   ],
+   "round": "klein-1p-grosser-rabatt-8"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    331,
+    160,
+    0,
+    171
+   ],
+   "round": "klein-1p-grosser-rabatt-9"
+  },
+  {
+   "balance": -93,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    427,
+    636,
+    260,
+    236
+   ],
+   "round": "klein-3p-grosser-rabatt-0"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    0,
+    562,
+    603,
+    0
+   ],
+   "round": "klein-3p-grosser-rabatt-1"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 6,
+   "payments": [
+    835,
+    0,
+    0,
+    450,
+    450,
+    0
+   ],
+   "round": "klein-3p-grosser-rabatt-2"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    0,
+    228,
+    398,
+    266
+   ],
+   "round": "klein-3p-grosser-rabatt-3"
+  },
+  {
+   "balance": -133,
+   "below0": 0,
+   "buyers": 5,
+   "payments": [
+    658,
+    388,
+    658,
+    0,
+    859
+   ],
+   "round": "klein-3p-grosser-rabatt-4"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 6,
+   "payments": [
+    0,
+    400,
+    0,
+    0,
+    293,
+    799
+   ],
+   "round": "klein-3p-grosser-rabatt-5"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    100,
+    100,
+    0,
+    100
+   ],
+   "round": "klein-3p-grosser-rabatt-6"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 6,
+   "payments": [
+    0,
+    0,
+    220,
+    220,
+    87,
+    275
+   ],
+   "round": "klein-3p-grosser-rabatt-7"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 5,
+   "payments": [
+    498,
+    374,
+    505,
+    505,
+    0
+   ],
+   "round": "klein-3p-grosser-rabatt-8"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 4,
+   "payments": [
+    0,
+    233,
+    466,
+    131
+   ],
+   "round": "klein-3p-grosser-rabatt-9"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 11,
+   "payments": [
+    237,
+    0,
+    178,
+    0,
+    237,
+    474,
+    0,
+    178,
+    439,
+    511,
+    676
+   ],
+   "round": "gross-1p-grosser-rabatt-0"
+  },
+  {
+   "balance": 255,
+   "below0": 0,
+   "buyers": 9,
+   "payments": [
+    0,
+    433,
+    433,
+    488,
+    0,
+    0,
+    0,
+    613,
+    886
+   ],
+   "round": "gross-1p-grosser-rabatt-1"
+  },
+  {
+   "balance": 300,
+   "below0": 0,
+   "buyers": 10,
+   "payments": [
+    75,
+    75,
+    412,
+    36,
+    36,
+    0,
+    328,
+    36,
+    496,
+    364
+   ],
+   "round": "gross-1p-grosser-rabatt-2"
+  },
+  {
+   "balance": 500,
+   "below0": 0,
+   "buyers": 12,
+   "payments": [
+    309,
+    0,
+    881,
+    272,
+    233,
+    414,
+    258,
+    606,
+    0,
+    881,
+    719,
+    233
+   ],
+   "round": "gross-1p-grosser-rabatt-3"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    24,
+    0,
+    12,
+    12,
+    164,
+    12,
+    0,
+    12
+   ],
+   "round": "gross-1p-grosser-rabatt-4"
+  },
+  {
+   "balance": 38,
+   "below0": 0,
+   "buyers": 9,
+   "payments": [
+    419,
+    730,
+    0,
+    365,
+    98,
+    98,
+    365,
+    196,
+    196
+   ],
+   "round": "gross-1p-grosser-rabatt-5"
+  },
+  {
+   "balance": 1156,
+   "below0": 0,
+   "buyers": 11,
+   "payments": [
+    532,
+    161,
+    540,
+    161,
+    322,
+    379,
+    161,
+    322,
+    161,
+    540,
+    161
+   ],
+   "round": "gross-1p-grosser-rabatt-6"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 9,
+   "payments": [
+    0,
+    13,
+    13,
+    149,
+    0,
+    0,
+    0,
+    360,
+    0
+   ],
+   "round": "gross-1p-grosser-rabatt-7"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    118,
+    490,
+    236,
+    520,
+    236,
+    236,
+    490,
+    118
+   ],
+   "round": "gross-1p-grosser-rabatt-8"
+  },
+  {
+   "balance": 484,
+   "below0": 0,
+   "buyers": 12,
+   "payments": [
+    279,
+    279,
+    47,
+    47,
+    47,
+    306,
+    47,
+    279,
+    0,
+    279,
+    279,
+    47
+   ],
+   "round": "gross-1p-grosser-rabatt-9"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    141,
+    298,
+    0,
+    282,
+    0,
+    298,
+    314,
+    157
+   ],
+   "round": "gross-3p-grosser-rabatt-0"
+  },
+  {
+   "balance": -54,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    0,
+    0,
+    400,
+    294,
+    0,
+    0,
+    0,
+    147
+   ],
+   "round": "gross-3p-grosser-rabatt-1"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 9,
+   "payments": [
+    22,
+    22,
+    120,
+    22,
+    120,
+    170,
+    142,
+    22,
+    22
+   ],
+   "round": "gross-3p-grosser-rabatt-2"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 12,
+   "payments": [
+    429,
+    349,
+    349,
+    395,
+    349,
+    790,
+    349,
+    0,
+    0,
+    0,
+    349,
+    395
+   ],
+   "round": "gross-3p-grosser-rabatt-3"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    96,
+    192,
+    173,
+    192,
+    96,
+    96,
+    96,
+    341
+   ],
+   "round": "gross-3p-grosser-rabatt-4"
+  },
+  {
+   "balance": 980,
+   "below0": 0,
+   "buyers": 12,
+   "payments": [
+    0,
+    945,
+    450,
+    1130,
+    945,
+    0,
+    450,
+    0,
+    450,
+    945,
+    1222,
+    0
+   ],
+   "round": "gross-3p-grosser-rabatt-5"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 10,
+   "payments": [
+    0,
+    380,
+    416,
+    380,
+    416,
+    796,
+    380,
+    380,
+    380,
+    796
+   ],
+   "round": "gross-3p-grosser-rabatt-6"
+  },
+  {
+   "balance": 0,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    0,
+    0,
+    352,
+    422,
+    176,
+    176,
+    246,
+    176
+   ],
+   "round": "gross-3p-grosser-rabatt-7"
+  },
+  {
+   "balance": 540,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    231,
+    231,
+    274,
+    51,
+    43,
+    51,
+    43,
+    86
+   ],
+   "round": "gross-3p-grosser-rabatt-8"
+  },
+  {
+   "balance": -27,
+   "below0": 0,
+   "buyers": 8,
+   "payments": [
+    101,
+    101,
+    0,
+    0,
+    65,
+    0,
+    46,
+    0
+   ],
+   "round": "gross-3p-grosser-rabatt-9"
+  }
+ ],
+ "summary": {
+  "buyers": 286,
+  "least": 0,
+  "paymentsBelow0": 0,
+  "rounds": 40,
+  "roundsShort": 5,
+  "roundsWithOne": 0,
+  "shortfall": 417
+ }
+}
