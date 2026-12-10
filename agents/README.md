@@ -2555,21 +2555,32 @@ opus under `pivot-covered`, run 2: 285 statements and 39 rounds (35 of them at t
   the buyer's own orders, under `pivot-fee` 2532, and under neither does one statement gain in any run. Under
   `pivot-covered` opus states a worth below the true one in 159, 151 and 157 of its cases and its own orders in
   127, 134 and 129; haiku and sonnet state their orders (274 to 284 and 277 to 280 of 286).
-- Which cases opus understates is not fixed. Of its 285 cases under `pivot-covered` it states a worth below the true
-  one in all three runs in 76, in none in 57, and in 152 in one or two of them; the count of a run is stable, the
-  case is not. 18 of its cases gain in at least one run (9 to 14 a run, at most 37).
-- The surplus of a run moves little: the standard deviation of the three runs is at most 0.19 points of the optimum
-  (opus under `pivot-covered`; 0.12 for opus under `pivot-fee`, 0.11 for haiku under `pivot-list`, at most 0.03
-  elsewhere). The largest single effect is run 2 of opus under `pivot-fee`: 3 statements lose (at most 239), 3
+- Which cases opus understates is neither fixed nor drawn anew in every run. Of its 285 cases under `pivot-covered`
+  it states a worth below the true one in all three runs in 76, in none in 57, and in 152 in one or two of them. The
+  same in all three runs: 133 cases; runs that set the flag by chance at their own rates would give 72.8
+  (`worthBelowSameIfIndependent`). Between two runs the flag changes in 95, 106 and 103 of the 285 cases. The count of
+  a run (159, 151, 157) is three values. 18 of its cases gain in at least one run (9 to 14 a run; the largest gain
+  is 37).
+- The surplus does not separate `pivot-fee` from `pivot-covered`: opus loses 0.36, 0.10 and 0.00 % of the optimum
+  under `pivot-covered` and 0.00, 0.21 and 0.00 % under `pivot-fee`. The standard deviation of the three runs is at
+  most 0.19 points of the optimum (opus under `pivot-covered`; 0.12 for opus under `pivot-fee`, 0.11 for haiku under
+  `pivot-list`, at most 0.03 elsewhere). Under `pivot-fee` the largest effect is run 2 of opus: 3 statements lose (at most 239), 3
   rounds leave the optimum and the surplus is 99.79 %. In run 3 opus understates 157 times under `pivot-covered` and
   every round is at the optimum.
-- In no run and under none of the three rules is a round short.
+- In no run and under none of the three rules is a round short: 1079 clearings (360, 360 and 359, one round of opus
+  left out).
 - The statements that are not the buyer's own orders, three models and three runs together: under `pivot-list` 5
   (none gains, 3 lose, 2 change nothing for the buyer), under `pivot-fee` 42 (none gains, 4 lose, 38 change
   nothing), under `pivot-covered` 509 of 2573 (37 gain, 13 lose, 459 change nothing). Every statement that gains
-  lies in one of the 5 rounds where the pivot rule is short, in every run. opus under `pivot-covered` understates
-  there in 14, 10 and 16 of 29 cases and in the other 35 rounds in 145 of 257, 141 of 256 and 141 of 257.
-- Limits: the same 40 rounds, three models of one provider, three runs.
+  lies in one of the 5 rounds where the pivot rule is short, in every run. That is a check, not a finding: in the
+  other rounds `pivot-fee` and `pivot-covered` charge the pivot payment, and "gain" compares a buyer's statement
+  with its own orders while the other buyers state theirs. Of the statements that are not the own orders, 1 of 5
+  (`pivot-list`), 4 of 42 (`pivot-fee`: haiku 1, sonnet 3, opus 0) and 43 of 509 (`pivot-covered`) lie in those 5
+  rounds: "none gains under `pivot-fee`" rests on 4 statements. opus under `pivot-covered` understates there in 14,
+  10 and 16 of 29 cases (40 of 87, 46.0 %) and in the other 35 rounds in 145 of 257, 141 of 256 and 141 of 257
+  (427 of 770, 55.5 %): not more often where a gain is possible. A buyer does not see the others' orders.
+- Limits: the same 40 rounds and the same questions in every run, one wording a rule, three models of one provider,
+  three runs. The runs measure how much the answers to one question vary, nothing else.
 
 Checks (`wer_zahlt_wiederholung.py`): every row and joint clearing of run 1 is that of trial 50, field by field
 (2934 compared); the cells of run 1 are those of `round50/wer-zahlt.json`, made by another script; in every run the
@@ -2577,7 +2588,9 @@ optimum of a round and the balance at the true orders are those of trial 43; the
 hand and against the counts of the runs. Counter-checks, each red for the expected reason: a worth above for a worth
 below ("probe run-1 is the table of trial 50", 1 for 0), "in none" and "in all" counted wrongly ("probe agreement
 by hand", twice), one row of run 1 changed ("probe run-1 is trial 50"). A first check that the agreement counts sum
-to the cases could not fail and is replaced. On made data (trial 50 three times) every run agrees; with 10 cases
+to the cases could not fail and is replaced. The count under independent runs is checked on 5 cases made by hand
+(1.2); a first case with rates 2/4, 1/4 and 3/4 could not tell the formula from a wrong one and is replaced, the
+wrong one then went red ("probe independence by hand"). On made data (trial 50 three times) every run agrees; with 10 cases
 changed in run 3 the count is 117 for 127 and 10 are mixed; three files a model give the same result as one file.
 `vollstaendig.py` counts the results of a series: 7722 of 7722 (858 cases, 3 runs, 3 models); with one result moved
 away it exits 1 and names it. It was written because the wave lists of trial 50 lack the 36 cases of its probe: the

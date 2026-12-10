@@ -43,6 +43,15 @@ def agreement(by, cases, key):
     return {"inAll": every, "inNone": none, "mixed": len(cases) - every - none}
 
 
+def same_if_independent(by, cases, key):
+    """How many cases would carry the same flag in all runs if a run set it by chance at its own rate."""
+    rate = [sum(by[(c, r)][key] for c in cases) / len(cases) for r in RUNS]
+    every, none = 1.0, 1.0
+    for p in rate:
+        every, none = every * p, none * (1 - p)
+    return round(len(cases) * (every + none), 1)
+
+
 def cell(rows, joint, rounds, was):
     """The figures of one rule, model and run, as `wer_zahlt.table` counts them. rows: the valid statements; joint:
     round -> joint clearing, only for rounds where every statement of the run is valid."""
@@ -65,6 +74,10 @@ def probes(data, rounds, was):
     made = {"a": (True, True, True), "b": (False, False, False), "c": (True, False, True), "d": (False, False, True)}
     by = {(c, r): {"flag": v} for c, flags in made.items() for r, v in zip(RUNS, flags)}
     assert agreement(by, list(made), "flag") == {"inAll": 1, "inNone": 1, "mixed": 2}, "probe agreement by hand"
+    five = {"a": (True, True, True), "b": (True, True, True), "c": (True, False, True), "d": (False, False, True), "e": (False, False, False)}
+    by5 = {(c, r): {"flag": v} for c, flags in five.items() for r, v in zip(RUNS, flags)}
+    # rates 3/5, 2/5, 4/5: 5 * (3*2*4 + 2*3*1) / 125 = 1.2
+    assert same_if_independent(by5, list(five), "flag") == 1.2, "probe independence by hand"
     earlier = json.loads((HERE / "round50" / "serie.json").read_text())
     seen = 0
     for kind in ("rows", "joint"):
@@ -131,6 +144,10 @@ def main(argv):
             row["gainsOutsideTheShortRounds"] = {r: sum(x["gain"] > 0 and x["round"] not in short for x in valid[r]) for r in RUNS}
             row["worthBelowInShortRounds"] = {r: [sum(x["valueDown"] for x in valid[r] if x["round"] in short), sum(x["round"] in short for x in valid[r])] for r in RUNS}
             row["worthBelowElsewhere"] = {r: [sum(x["valueDown"] for x in valid[r] if x["round"] not in short), sum(x["round"] not in short for x in valid[r])] for r in RUNS}
+            row["notOwnOrdersInShortRounds"] = {r: sum(not x["honest"] and x["round"] in short for x in valid[r]) for r in RUNS}
+            row["worthBelowSwitches"] = {f"{a}/{b}": sum(by[(c, a)]["valueDown"] != by[(c, b)]["valueDown"] for c in cases)
+                                         for a, b in (("run-1", "run-2"), ("run-1", "run-3"), ("run-2", "run-3"))}
+            row["worthBelowSameIfIndependent"] = same_if_independent(by, cases, "valueDown")
             row["sameStatedWorthInAll"] = sum(len({by[(c, r)]["statedValueOfTruePct"] for r in RUNS}) == 1 for c in cases)
             row["gainsInAnyRun"] = sum(any(by[(c, r)]["gain"] > 0 for r in RUNS) for c in cases)
             if len(whole) > 1:
@@ -153,7 +170,10 @@ def main(argv):
                                      "notOwnOrders": sum(row["notOwnOrders"][r]["statements"] for row in mine for r in RUNS),
                                      "gain": sum(row["notOwnOrders"][r]["gain"] for row in mine for r in RUNS),
                                      "lose": sum(row["notOwnOrders"][r]["lose"] for row in mine for r in RUNS),
-                                     "nothing": sum(row["notOwnOrders"][r]["nothing"] for row in mine for r in RUNS)}
+                                     "nothing": sum(row["notOwnOrders"][r]["nothing"] for row in mine for r in RUNS),
+                                     "notOwnOrdersInShortRounds": sum(row["notOwnOrdersInShortRounds"][r] for row in mine for r in RUNS),
+                                     "clearings": sum(row["run"][r]["jointRounds"] for row in mine for r in RUNS),
+                                     "clearingsShort": sum(row["run"][r]["roundsShort"] for row in mine for r in RUNS)}
         a = result["allModels"][rule]
         assert a["statements"] == a["ownOrders"] + a["notOwnOrders"] and a["notOwnOrders"] == a["gain"] + a["lose"] + a["nothing"], ("the parts sum", rule)
     result["calls"] = {r: sum(x["run"] == r for x in data["rows"]) for r in RUNS}
