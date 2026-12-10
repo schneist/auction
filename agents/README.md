@@ -2601,3 +2601,15 @@ questions from the functions that made the prompts, compared by SHA-256 with 7 q
 changed word in a rule went red, "the question as it was sent"), and calls, cost and duration of every series from
 the result files, compared with what this README states (two counter-checks red: the cost of the wrong models, the
 first run of trial 47 counted as new). All series with the three models: 20193 calls, 275.00 USD.
+
+`anhang_c.py` writes Appendix C: the application (the table of classes of trial 29, the 12 settings of trial 32
+with the measured line, the 6 rows of trial 48) and the series of trials 50 and 52 (the cells of the three runs,
+the grid, what the fee and the covered rule leave each of the 29 buyers of the 5 short rounds). It computes
+nothing anew and compares before it writes: the figures of trials 32, 48 and 52 with those this README states
+(typed into the script), 9 of 12 settings with a net shortfall of 10.4 to 19.1 %, 0.98 to 8.88 % lost at list
+prices, 160 statements of the grid for 29 buyers (22 of them with a cost of waiting: 4 × 29 + 2 × 22), 19 buyers
+served whose parts under the fee are 6 to 34 and of whom the closest keeps 4 of 27. Counter-checks, each red for
+the expected reason: the covered balance read for the pivot balance ("trial 32 as the README states it"), the
+buyer with the most left for the one with the least ("the closest keeps 4 of 27"), every buyer counted as gaining
+on the grid (29 for 15), the statements read for the own orders ("trial 52 as the README states it"), the buyers
+with 4 statements counted for those with 6 (first green: the 22 was not checked; now red at "give 160").
