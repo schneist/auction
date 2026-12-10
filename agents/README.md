@@ -2564,6 +2564,11 @@ opus under `pivot-covered`, run 2: 285 statements and 39 rounds (35 of them at t
   rounds leave the optimum and the surplus is 99.79 %. In run 3 opus understates 157 times under `pivot-covered` and
   every round is at the optimum.
 - In no run and under none of the three rules is a round short.
+- The statements that are not the buyer's own orders, three models and three runs together: under `pivot-list` 5
+  (none gains, 3 lose, 2 change nothing for the buyer), under `pivot-fee` 42 (none gains, 4 lose, 38 change
+  nothing), under `pivot-covered` 509 of 2573 (37 gain, 13 lose, 459 change nothing). Every statement that gains
+  lies in one of the 5 rounds where the pivot rule is short, in every run. opus under `pivot-covered` understates
+  there in 14, 10 and 16 of 29 cases and in the other 35 rounds in 145 of 257, 141 of 256 and 141 of 257.
 - Limits: the same 40 rounds, three models of one provider, three runs.
 
 Checks (`wer_zahlt_wiederholung.py`): every row and joint clearing of run 1 is that of trial 50, field by field

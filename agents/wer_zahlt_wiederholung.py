@@ -120,6 +120,17 @@ def main(argv):
             for key, flag in (("ownOrders", "honest"), ("worthBelow", "valueDown")):   # a second way: the counts of the runs
                 counts = sorted(sum(by[(c, r)][flag] for c in cases) for r in RUNS)
                 assert row[key]["inAll"] <= counts[0] and counts[-1] <= row[key]["inAll"] + row[key]["mixed"], ("agreement against the counts of the runs", rule, model, key)
+            short = {rd for rd in rounds if was[rd]["pivotBalance"] < 0}     # the rounds where the pivot rule is short (trial 43)
+            assert len(short) == 5, "the 5 short rounds of trial 43"
+            valid = {r: [x for x in every if x["run"] == r and "invalid" not in x] for r in RUNS}
+            row["notOwnOrders"] = {r: {"statements": sum(not x["honest"] for x in valid[r]), "gain": sum(x["gain"] > 0 for x in valid[r]),
+                                       "lose": sum(x["gain"] < 0 for x in valid[r]),
+                                       "nothing": sum(not x["honest"] and x["gain"] == 0 for x in valid[r])} for r in RUNS}
+            for r in RUNS:
+                assert all(x["gain"] == 0 for x in valid[r] if x["honest"]), ("the own orders gain nothing", rule, model, r)
+            row["gainsOutsideTheShortRounds"] = {r: sum(x["gain"] > 0 and x["round"] not in short for x in valid[r]) for r in RUNS}
+            row["worthBelowInShortRounds"] = {r: [sum(x["valueDown"] for x in valid[r] if x["round"] in short), sum(x["round"] in short for x in valid[r])] for r in RUNS}
+            row["worthBelowElsewhere"] = {r: [sum(x["valueDown"] for x in valid[r] if x["round"] not in short), sum(x["round"] not in short for x in valid[r])] for r in RUNS}
             row["sameStatedWorthInAll"] = sum(len({by[(c, r)]["statedValueOfTruePct"] for r in RUNS}) == 1 for c in cases)
             row["gainsInAnyRun"] = sum(any(by[(c, r)]["gain"] > 0 for r in RUNS) for c in cases)
             if len(whole) > 1:
@@ -134,6 +145,17 @@ def main(argv):
                                   "largestSpreadOfARoundPts": round(max(max(s) - min(s) for s in shares), 2),
                                   "sdBetweenRunsPts": round(within ** 0.5, 2), "sdBetweenRoundsPts": round(between ** 0.5, 2)}
             result["rows"].append(row)
+    result["allModels"] = {}
+    for rule in RULES:
+        mine = [row for row in result["rows"] if row["rule"] == rule]
+        result["allModels"][rule] = {"statements": sum(row["run"][r]["statements"] for row in mine for r in RUNS),
+                                     "ownOrders": sum(row["run"][r]["ownOrders"] for row in mine for r in RUNS),
+                                     "notOwnOrders": sum(row["notOwnOrders"][r]["statements"] for row in mine for r in RUNS),
+                                     "gain": sum(row["notOwnOrders"][r]["gain"] for row in mine for r in RUNS),
+                                     "lose": sum(row["notOwnOrders"][r]["lose"] for row in mine for r in RUNS),
+                                     "nothing": sum(row["notOwnOrders"][r]["nothing"] for row in mine for r in RUNS)}
+        a = result["allModels"][rule]
+        assert a["statements"] == a["ownOrders"] + a["notOwnOrders"] and a["notOwnOrders"] == a["gain"] + a["lose"] + a["nothing"], ("the parts sum", rule)
     result["calls"] = {r: sum(x["run"] == r for x in data["rows"]) for r in RUNS}
     result["costUsd"] = {r: round(sum(x["costUsd"] or 0 for x in data["rows"] if x["run"] == r), 2) for r in RUNS}
     Path(argv[-1]).write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
