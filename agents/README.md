@@ -2311,3 +2311,71 @@ lost); a call with an event `command_execution` and a call without a last messag
 `result.json`, and `auswerten` counts both as "no result"; without `ASE_KOSTEN` the script does not start. No
 model was called. The request to the session on Harrysole is `OPENAI_O71_20261210.md` in ase: first whether the
 client is there and how it is called, then a probe on the 32 cases of the probe of trial 42.
+
+## Trial 50 (probe): who pays where the pivot rule is short, three rules with models (2026-12-10)
+
+`melden_gross.py` (rules `pivot-list`, `pivot-fee`, `pivot-covered`; command `raster`), `round50/`. Under the pivot
+rule the models state their orders (trial 42), but with discounts for quantity the buyers' payments can fall short
+of what the suppliers are paid: in 5 of the 80 rounds (trial 43). The ways to close the gap were only calculated
+(trials 43 and 48) or measured on the small rounds (the covered rule, trial 35: opus states its orders in 68 of 220 cases). Here the buyers of two of the 5
+rounds are asked under three rules, with the questions of trial 42 and only the payment changed:
+
+- `pivot-list`: the exchange decides and settles as if no supplier gave a discount (trial 43); the question says so
+  ("minus what the suppliers ask at their prices without a discount for quantity … what a discount saves, the
+  exchange keeps").
+- `pivot-fee`: the pivot payment, and a shortfall "shared in equal parts among the buyers that have an order done".
+- `pivot-covered`: the pivot payment, and a shortfall shared in proportion to what the pivot payment leaves each
+  buyer of its stated worth (`auction/settle.py`).
+
+The rounds: `klein-1p-grosser-rabatt-3` (4 buyers, all served, pivot short by 110) and `gross-3p-grosser-rabatt-1`
+(8 buyers, 3 served, short by 54). 12 buyers, 3 rules, haiku, sonnet and opus, one run: 108 calls, all valid,
+1.59 USD (haiku 0.04, sonnet 0.50, opus 1.06), said before: at most 2 USD. haiku 253 s, sonnet 201 s, opus in
+three parts of 47, 84 and 143 s with the cost summed in between; evaluation 5 s.
+
+| of 12 buyers | haiku | sonnet | opus |
+|---|---|---|---|
+| `pivot-list`: states its own orders | 11 | 12 | 12 |
+| `pivot-fee`: states its own orders | 11 | 11 | 12 |
+| `pivot-covered`: states its own orders | 11 | 12 | 5 |
+| `pivot-covered`: states a worth below the true one / gains by its statement | 1 / 1 | 0 / 0 | 7 / 5 |
+| all buyers at once, surplus of the optimum (5383): `pivot-list` | 5172 | 5273 | 5273 |
+| `pivot-fee` | 5383 | 5383 | 5383 |
+| `pivot-covered` | 5383 | 5383 | 5243 |
+| buyers' payments minus suppliers' pay: `pivot-list` / `pivot-fee` / `pivot-covered` | 384 / 0 / 0 | 288 / 0 / 0 | 288 / 0 / 0 |
+| mean output tokens: `pivot-list` / `pivot-fee` / `pivot-covered` | 1186 / 900 / 1415 | 487 / 515 / 549 | 273 / 551 / 1020 |
+
+Without a model (`raster`, `round50/raster-probe.json`): of the 66 statements of the grid of the 12 buyers, the
+others at their true orders, none gains under `pivot-list`, none under `pivot-fee`, 13 gain under `pivot-covered`
+(for 6 of the 12 buyers, at most 20).
+
+- Under `pivot-list` and under `pivot-fee` the models state their orders as under the pivot rule, in 35 and 34 of
+  36 cases. The three exceptions change nothing for the buyer or cost it: under `pivot-fee` haiku and sonnet state
+  a worth of 1 for the same order that is not done either way (gain 0); under `pivot-list` haiku states more for an
+  order that is then done at a loss (gain −197, surplus −101).
+- Under `pivot-covered` opus states a worth below the true one in 7 of 12 cases and says why ("shrinking the stated
+  surplus that sets our share of any supplier-payment shortfall"); 5 of the 7 gain (4 to 14), one loses 121 and
+  costs the round 140 of 3072. As on the small rounds (trial 35) the share that grows with the stated worth is what
+  a model that works out the payment shades against; the equal part of `pivot-fee` gives it nothing to shade, and
+  opus states its orders there in 12 of 12 cases.
+- What each rule costs here, at the orders as stated by sonnet and opus: `pivot-list` loses the 110 of the small
+  round (the exchange does not use the discount, 2962 of 3072) and keeps 288 in the large one, where its plan is
+  the optimum and the buyers pay list prices; `pivot-fee` and `pivot-covered` cover the suppliers exactly.
+- Two rounds, one run, 12 buyers: a probe. It says the questions work and what a series costs, not how often.
+
+Checks. Every figure of the rules has a second way: under `pivot-list` the payments at the true orders (1715 and
+1183), the worth of the plan at the real prices (2962 and 2311) and its cost at list prices equal trial 43
+(`round43/listenpreis.json`), and the balance under the pivot rule equals trial 43 (−110, −54); the real cost of a
+plan by the price function of the solver equals the total of the clearing; `pivot-covered` equals `settle.py` on
+all 66 statements of the grid; the fee by hand: 110 over 4 buyers served is 28, 28, 27, 27 on pivot payments of 434,
+83, 982, 166, so 462, 111, 1009, 193 and 1775 in all, what the suppliers are paid; 54 over 3 is 18 each. Four
+counter-checks went red for the expected reason: `pivot-list` paying the stated worth ("a statement of the grid
+gains", 261), list prices that keep the discount ("payments, worth and cost at list prices as trial 43"), a fee
+also for buyers not served ("equal parts that cover the suppliers", parts 7, 7, 7, 7, 7, 7, 6, 6), the real cost
+counted double (3550 for 1775). The questions of trial 42 are unchanged by the new rules (32 prompts, fingerprint
+`f24e8b92…0aed`, 669 s), and the evaluation of the probe of trial 42 gives `round42/probe.json` again but for the
+five fields added since trial 45 (135 s).
+
+A series, from the cost of the probe (1.5939 USD for 12 buyers, so 0.1328 a buyer under three rules and three
+models): the 5 rounds with a shortfall, 29 buyers, three runs, 675 new calls, about 9.96 USD; the 40 rounds with a
+discount, 286 buyers, one run, 2466 new calls, about 36.39 USD; all 80 rounds, 595 buyers, 5247 new calls, about
+77.44 USD. The buyers of the probe differ in cost from the mean buyer, so these are estimates.

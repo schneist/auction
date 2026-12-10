@@ -4,6 +4,7 @@ runs its stages on 1 or 3 places and orders may count a stage until it is accept
 
     python3 agents/melden_gross.py fragen SPEC OUT      writes OUT/cases.json and OUT/prompts/<case>.txt, no model call
     python3 agents/melden_gross.py auswerten OUT RUNS   reads RUNS/<bidder>/<case>/run-<i>/result.json, writes RUNS/melden.json
+    python3 agents/melden_gross.py raster SPEC FILE      trial 50: which statements of the grid gain under each rule, no model call
 
 SPEC names the spec of trial 40 (`round40`), the payment rules, optionally the round ids to ask (`rounds`, else all
 80) and the statements of the grid used to check the pivot rule (`valueTenths`, `waitingTenths`). A case is one buyer
@@ -25,6 +26,17 @@ them). Checks for it: the payment summed over the buyers equals what the supplie
 discount and is at least that with one; by a second way (the price function of the solver on the bids without their
 rules) it is the same for every buyer; and at every clearing of stated orders the stated surplus is at least that
 of the plan cleared at the true orders, measured with the stated figures (a bound the solver must not fall below).
+
+Trial 50 (who pays where the pivot rule is short): "pivot-list", the exchange decides and settles as if no supplier
+gave a discount (trial 43) and pays the suppliers their real prices; "pivot-fee", the pivot payments and a shortfall
+shared in equal parts among the buyers served; and "pivot-covered" of settle.py on the large rounds. Under these
+the payment of a buyer needs the pivot payments of all buyers, a clearing without each of them at the orders as
+stated. Checks (`probes_who_pays`): the real cost of a plan, by the price function of the solver, is the total of
+the clearing; under "pivot-list" the payments at the true orders sum to the figure of trial 43 and the plan is worth
+what trial 43 measured, no statement of the grid gains, and the payments cover the real cost; under "pivot-fee" the
+payments are the pivot payments where these cover the suppliers and else sum to exactly what the suppliers are
+paid, with equal parts (to one unit) for the buyers served and nothing for the others; "pivot-covered" equals
+settle.py on the first buyer of a round as the other rules of settle.py do.
 """
 
 from __future__ import annotations
@@ -42,6 +54,14 @@ import melden  # noqa: E402
 import planer  # noqa: E402
 import regeln  # noqa: E402
 import vergleich  # noqa: E402
+from auction import settle  # noqa: E402
+
+BALANCED = ("pay-as-bid", "list-price", "pivot-list", "pivot-fee", "pivot-covered")   # rules whose balance gemeinsam computes
+
+
+# Trial 50, "pivot-list": the exchange decides as if no supplier gave a discount, and says so
+AT_LIST = ("what the suppliers ask at their prices without a discount for quantity",
+           "suppliers are paid their prices, with the discount where one applies; what a discount saves, the exchange keeps.")
 
 
 def prompt(rnd, n, rule, cap=None):
@@ -64,9 +84,9 @@ def prompt(rnd, n, rule, cap=None):
         "How the exchange decides: every buyer states, for each of its orders, a worth and its cost of waiting. The exchange then "
         "chooses which orders are done, which supplier does which stage and, at a supplier with places "
         f"({', '.join(placed)}), the order in which the runs follow each other on its places, so that the stated worth of the orders "
-        "done, minus what the suppliers are paid, minus the stated cost of waiting, is as large as possible (the surplus). All orders "
+        f"done, minus {AT_LIST[0] if rule == 'pivot-list' else 'what the suppliers are paid'}, minus the stated cost of waiting, is as large as possible (the surplus). All orders "
         "are there at time 0; an order may wait for runs of other orders on a place. An order is done whole or not at all. The "
-        "suppliers are paid their prices.",
+        f"{AT_LIST[1] if rule == 'pivot-list' else 'suppliers are paid their prices.'}",
         "",
         "What you pay: " + melden.rule_text(rule),
         *(["", melden.ceiling_text(cap)] if cap else []),
@@ -111,32 +131,84 @@ def list_payment_second_way(rnd, buyer, award):
     return sum(vergleich.price(by[m], x) for m, x in q.items())
 
 
+def listed(rnd):
+    """The bids as if no supplier gave a discount for quantity (trial 43)."""
+    out = copy.deepcopy(rnd["bids"])
+    for d in out:
+        d["rules"] = []
+    return out
+
+
+def bids_of(rnd, rule):
+    """The bids the exchange clears and settles with under a rule: the real ones, under "pivot-list" those at list prices."""
+    return listed(rnd) if rule == "pivot-list" else rnd["bids"]
+
+
+def real_cost(rnd, award):
+    """What the suppliers ask, with their rules for quantity, for the runs of a plan (the award of any clearing of the
+    round): the price function of the solver on the real bids."""
+    _, bids, _ = regeln.load(rnd["bids"], rnd["orders"])
+    by = {e.bidder: b for e, b in bids}
+    q = {m: {} for m in by}
+    for r in award["orders"]:
+        if r["accepted"]:
+            for stage, m in r["stages"].items():
+                q[m][stage] = q[m].get(stage, 0) + 1
+    return sum(vergleich.price(by[m], x) for m, x in q.items())
+
+
+def pivot_payment(bid_data, orders, award, n):
+    """The pivot payment of buyer n at a clearing of the orders as stated (`orders`, all buyers): the surplus without
+    its orders less the surplus with them not counting its own stated part."""
+    entry, stated = orders[n]
+    without = cleared(bid_data, [e.data for k, (e, _) in enumerate(orders) if k != n])[3]["surplus"]
+    return without - (award["surplus"] - regeln.own_gain(entry.buyer, stated, award, 0))
+
+
 def payment(rnd, n, rule, award, orders):
     """Buyer n's payment at a clearing of stated orders: pay-as-bid its stated worth less stated waiting of its orders
     done; pivot the surplus without its orders less the surplus with them not counting its own stated part. Only the
     clearing without buyer n is needed, and it does not depend on what n states. list-price: the list prices of its
-    stages, whatever it stated."""
+    stages, whatever it stated. Trial 50: pivot-list the pivot payment at the clearing at list prices (`award` is that
+    clearing); pivot-fee and pivot-covered the pivot payment and a part of what the pivot payments of all buyers
+    leave uncovered of the suppliers' pay, in equal parts among the buyers served or in proportion to what the pivot
+    payment leaves each (settle.shares, as settle.py)."""
     entry, stated = orders[n]
     if rule == "list-price":
         return list_payment(rnd, entry.buyer, award)
     own = regeln.own_gain(entry.buyer, stated, award, 0)
     if rule == "pay-as-bid":
         return own
+    if rule == "pivot-list":
+        return pivot_payment(listed(rnd), orders, award, n)
+    if rule in ("pivot-fee", "pivot-covered"):
+        pays = [pivot_payment(rnd["bids"], orders, award, k) for k in range(len(orders))]
+        if rule == "pivot-covered":
+            left = [regeln.own_gain(e.buyer, s, award, 0) - x for (e, s), x in zip(orders, pays)]
+        else:
+            served = {r["buyer"] for r in award["orders"] if r["accepted"]}
+            left = [1 if e.buyer in served else 0 for e, _ in orders]
+        return pays[n] + settle.shares(award["total"] - sum(pays), left)[n]
     assert rule == "pivot", rule
     without = cleared(rnd["bids"], [d for k, d in enumerate(rnd["orders"]) if k != n])[3]["surplus"]
     return without - (award["surplus"] - own)
 
 
 def gain(rnd, n, rule, stated):
-    """As melden.gain (gain over the own orders, surplus lost, gain at the own orders), with one clearing per statement."""
-    auction, bids, orders, award = cleared(rnd["bids"], rnd["orders"])
+    """As melden.gain (gain over the own orders, surplus lost, gain at the own orders), with one clearing per statement.
+    Under "pivot-list" the exchange clears at list prices; the surplus lost is then that of its plan at the suppliers'
+    real prices against the optimum, so the own orders already lose what the rule costs."""
+    bid_data = bids_of(rnd, rule)
+    auction, bids, orders, award = cleared(bid_data, rnd["orders"])
+    optimum = cleared(rnd["bids"], rnd["orders"])[3]["surplus"]
     entry, true_orders = orders[n]
     mine = regeln.own_gain(entry.buyer, true_orders, award, payment(rnd, n, rule, award, orders))
     data = copy.deepcopy(rnd["orders"])
     data[n]["orders"] = stated
-    _, _, o2, award2 = cleared(rnd["bids"], data)
-    true_surplus = sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"]
-    return regeln.own_gain(entry.buyer, true_orders, award2, payment(rnd, n, rule, award2, o2)) - mine, award["surplus"] - true_surplus, mine
+    _, _, o2, award2 = cleared(bid_data, data)
+    cost = real_cost(rnd, award2) if rule == "pivot-list" else award2["total"]
+    true_surplus = sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - cost
+    return regeln.own_gain(entry.buyer, true_orders, award2, payment(rnd, n, rule, award2, o2)) - mine, optimum - true_surplus, mine
 
 
 def fragen(spec, out):
@@ -148,6 +220,7 @@ def fragen(spec, out):
     probes(rounds, spec)
     if "list-price" in spec["rules"]:
         probes_list(rounds)
+    probes_who_pays(rounds, spec)
     cases = []
     (out / "prompts").mkdir(parents=True, exist_ok=True)
     for rnd in rounds:
@@ -169,13 +242,45 @@ def probes(rounds, spec):
             grid = list(regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]))
             checked = rnd["id"] in spec.get("pivotGrid", [rnd["id"]])
             if n == 0 and checked:                                # a second way: settle.py on the first buyer of the round
-                for rule in [r for r in spec["rules"] if r != "list-price"]:
+                for rule in [r for r in spec["rules"] if r not in ("list-price", "pivot-list", "pivot-fee")]:
                     for other in (buyer["orders"], grid[0]):
                         assert gain(rnd, n, rule, other) == melden.gain(rnd, n, rule, other), ("probe: gain as melden.gain", rnd["id"], rule)
-            if "pivot" in spec["rules"] and checked:
+            for rule in [r for r in ("pivot", "pivot-list") if r in spec["rules"] and checked]:
                 for other in grid:
-                    g = gain(rnd, n, "pivot", other)[0]
-                    assert g <= 0, ("probe pivot: a statement of the grid gains", rnd["id"], n, g)
+                    g = gain(rnd, n, rule, other)[0]
+                    assert g <= 0, (f"probe {rule}: a statement of the grid gains", rnd["id"], n, g)
+
+
+def probes_who_pays(rounds, spec):
+    """Trial 50, at the true orders of every round asked (see the head of the file)."""
+    if not {"pivot-list", "pivot-fee", "pivot-covered"} & set(spec["rules"]):
+        return
+    earlier = {r["round"]: r for r in json.loads((HERE / "round43" / "listenpreis.json").read_text())["rounds"]}
+    for rnd in rounds:
+        _, _, orders, award = cleared(rnd["bids"], rnd["orders"])
+        assert real_cost(rnd, award) == award["total"], ("probe: the real cost of the plan", rnd["id"], real_cost(rnd, award), award["total"])
+        pivots = [pivot_payment(rnd["bids"], orders, award, n) for n in range(len(orders))]
+        assert pivots == [payment(rnd, n, "pivot", award, orders) for n in range(len(orders))], ("probe: pivot payment two ways", rnd["id"])
+        assert sum(pivots) - award["total"] == earlier[rnd["id"]]["pivotBalance"], ("probe: balance under pivot as trial 43", rnd["id"])
+        if "pivot-list" in spec["rules"]:
+            _, _, o_list, a_list = cleared(listed(rnd), rnd["orders"])
+            pays = [payment(rnd, n, "pivot-list", a_list, o_list) for n in range(len(orders))]
+            worth = sum(regeln.own_gain(e.buyer, t, a_list, 0) for e, t in orders) - real_cost(rnd, a_list)
+            was = earlier[rnd["id"]]
+            assert (sum(pays), worth, a_list["total"]) == (was["listPay"], was["listSurplus"], was["listSuppliersAtList"]), \
+                ("probe pivot-list: payments, worth and cost at list prices as trial 43", rnd["id"], sum(pays), worth, a_list["total"], was)
+            assert real_cost(rnd, a_list) == was["listSuppliersReal"] <= a_list["total"] <= sum(pays), ("probe pivot-list: the payments cover the suppliers", rnd["id"])
+        if "pivot-fee" in spec["rules"]:
+            pays = [payment(rnd, n, "pivot-fee", award, orders) for n in range(len(orders))]
+            short = award["total"] - sum(pivots)
+            served = {r["buyer"] for r in award["orders"] if r["accepted"]}
+            extra = [x - y for x, y in zip(pays, pivots)]
+            if short <= 0:
+                assert pays == pivots, ("probe pivot-fee: no shortfall, no fee", rnd["id"])
+            else:
+                parts = [x for x, (e, _) in zip(extra, orders) if e.buyer in served]
+                assert sum(pays) == award["total"] and sum(parts) == short and max(parts) - min(parts) <= 1 and min(parts) >= 0, \
+                    ("probe pivot-fee: equal parts that cover the suppliers", rnd["id"], short, extra)
 
 
 def probes_list(rounds):
@@ -218,19 +323,25 @@ def gemeinsam(data, runs, rows):
                     for n, c in enumerate(cases):
                         text = json.loads((runs / bidder / c / run / "result.json").read_text())["result"]
                         stated[n]["orders"] = stated_of(data, rule, rnd["orders"][n]["orders"], text)[0]
-                    _, _, o2, award2 = cleared(rnd["bids"], stated)
+                    bid_data = bids_of(rnd, rule)
+                    _, _, orders_r, award_r = cleared(bid_data, rnd["orders"])   # the rule's clearing of the true orders
+                    _, _, o2, award2 = cleared(bid_data, stated)
+                    cost2 = real_cost(rnd, award2) if rule == "pivot-list" else award2["total"]
+                    cost_r = real_cost(rnd, award_r) if rule == "pivot-list" else award_r["total"]
                     row = {"bidder": bidder, "round": rnd["id"], "rule": rule, "run": run,
-                           "surplus": sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - award2["total"],
+                           "surplus": sum(regeln.own_gain(e.buyer, t, award2, 0) for e, t in orders) - cost2,
                            "honestSurplus": award["surplus"], "balance": None, "honestBalance": None}
+                    if rule == "pivot-list":   # what the rule itself reaches at the true orders, at the real prices
+                        row["ruleSurplus"] = sum(regeln.own_gain(e.buyer, t, award_r, 0) for e, t in orders) - cost_r
                     # bounds from a second way (L#33): no plan is worth more than the optimum at the true orders, and the
                     # clearing of the stated orders is worth at least the plan of the true orders in stated figures
                     assert row["surplus"] <= award["surplus"], ("a clearing above the optimum", bidder, rnd["id"], rule, row["surplus"], award["surplus"])
-                    floor = sum(regeln.own_gain(e.buyer, t, award, 0) for e, t in o2) - award["total"]
+                    floor = sum(regeln.own_gain(e.buyer, t, award_r, 0) for e, t in o2) - award_r["total"]
                     assert award2["surplus"] >= floor, ("the solver below a plan it could have taken", bidder, rnd["id"], rule, award2["surplus"], floor)
-                    if rule in ("pay-as-bid", "list-price"):
+                    if rule in BALANCED:
                         pays = [payment(rnd, n, rule, award2, o2) for n in range(len(orders))]
-                        row["balance"] = sum(pays) - award2["total"]
-                        row["honestBalance"] = sum(payment(rnd, n, rule, award, orders) for n in range(len(orders))) - award["total"]
+                        row["balance"] = sum(pays) - cost2
+                        row["honestBalance"] = sum(payment(rnd, n, rule, award_r, orders_r) for n in range(len(orders))) - cost_r
                         row["buyersGain"] = sum(regeln.own_gain(e.buyer, t, award2, pays[n]) for n, (e, t) in enumerate(orders))
                     out.append(row)
     return out
@@ -294,8 +405,8 @@ def auswerten(out, runs):
                                 "jointRounds": len(both), "jointSurplus": sum(j["surplus"] for j in both),
                                 "jointHonestSurplus": sum(j["honestSurplus"] for j in both),
                                 "jointSurplusPct": round(100 * sum(j["surplus"] for j in both) / sum(j["honestSurplus"] for j in both), 2) if both else None,
-                                "jointBalance": sum(j["balance"] for j in both) if rule in ("pay-as-bid", "list-price") else None,
-                                "jointHonestBalance": sum(j["honestBalance"] for j in both) if rule in ("pay-as-bid", "list-price") else None,
+                                "jointBalance": sum(j["balance"] for j in both) if rule in BALANCED else None,
+                                "jointHonestBalance": sum(j["honestBalance"] for j in both) if rule in BALANCED else None,
                                 **{k: sum(r[k] for r in ok) for k in ("valueUp", "valueDown", "timeUp", "timeDown")},
                                 "aboveCeiling": sum(r["aboveCeiling"] > 0 for r in ok),
                                 "costUsd": round(sum(r["costUsd"] or 0 for r in mine), 4)})
@@ -303,7 +414,30 @@ def auswerten(out, runs):
     return rows, summary
 
 
+def raster(spec):
+    """Trial 50, without a model: for every buyer of the rounds asked and every rule, which statements of the grid
+    gain over the own orders, the other buyers at their true orders."""
+    spec40 = json.loads((HERE.parent / spec["round40"]).read_text())
+    rounds = [r for rid in spec["rounds"] for r in planer.draw_gross(spec40) if r["id"] == rid]
+    out = []
+    for rule in spec["rules"]:
+        for rnd in rounds:
+            for n, buyer in enumerate(rnd["orders"]):
+                gains = [gain(rnd, n, rule, s)[0] for s in regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"])]
+                out.append({"rule": rule, "round": rnd["id"], "buyer": n, "statements": len(gains),
+                            "gaining": sum(g > 0 for g in gains), "bestGain": max(gains)})
+    return out
+
+
 def main(argv):
+    if len(argv) == 3 and argv[0] == "raster":
+        rows = raster(json.loads(Path(argv[1]).read_text()))
+        Path(argv[2]).write_text(json.dumps(rows, indent=1, sort_keys=True) + "\n")
+        for rule in sorted({r["rule"] for r in rows}):
+            mine = [r for r in rows if r["rule"] == rule]
+            print(f"{rule}: {sum(r['gaining'] for r in mine)} of {sum(r['statements'] for r in mine)} statements of the grid gain, "
+                  f"for {sum(r['gaining'] > 0 for r in mine)} of {len(mine)} buyers; largest gain {max(r['bestGain'] for r in mine)}")
+        return 0
     if len(argv) != 3 or argv[0] not in ("fragen", "auswerten"):
         print(__doc__, file=sys.stderr)
         return 2

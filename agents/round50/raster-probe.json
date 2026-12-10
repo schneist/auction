@@ -1,0 +1,290 @@
+[
+ {
+  "bestGain": 7,
+  "buyer": 0,
+  "gaining": 1,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-covered",
+  "statements": 4
+ },
+ {
+  "bestGain": 11,
+  "buyer": 1,
+  "gaining": 2,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-covered",
+  "statements": 4
+ },
+ {
+  "bestGain": -9,
+  "buyer": 2,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 20,
+  "buyer": 3,
+  "gaining": 3,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 0,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 4
+ },
+ {
+  "bestGain": 0,
+  "buyer": 1,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 4,
+  "buyer": 2,
+  "gaining": 2,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 3,
+  "buyer": 3,
+  "gaining": 2,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 4,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 5,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 6,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 13,
+  "buyer": 7,
+  "gaining": 3,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-covered",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 0,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-list",
+  "statements": 4
+ },
+ {
+  "bestGain": 0,
+  "buyer": 1,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-list",
+  "statements": 4
+ },
+ {
+  "bestGain": 0,
+  "buyer": 2,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 3,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 0,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 4
+ },
+ {
+  "bestGain": 0,
+  "buyer": 1,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 2,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 3,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 4,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 5,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 6,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 7,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-list",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 0,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-fee",
+  "statements": 4
+ },
+ {
+  "bestGain": 0,
+  "buyer": 1,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-fee",
+  "statements": 4
+ },
+ {
+  "bestGain": 0,
+  "buyer": 2,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 3,
+  "gaining": 0,
+  "round": "klein-1p-grosser-rabatt-3",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 0,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 4
+ },
+ {
+  "bestGain": 0,
+  "buyer": 1,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 2,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 3,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 4,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 5,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 6,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 6
+ },
+ {
+  "bestGain": 0,
+  "buyer": 7,
+  "gaining": 0,
+  "round": "gross-3p-grosser-rabatt-1",
+  "rule": "pivot-fee",
+  "statements": 6
+ }
+]

@@ -57,12 +57,22 @@ RULE_TEXT = {
     # Trial 45: a coordinator that asks and charges no more than the work costs. Only in melden_gross.py.
     "list-price": "You pay, for each of your orders that is done, the prices of the suppliers that do its stages: the price of "
                   "a run as offered, without a discount for quantity.",
+    # Trial 50: who pays where the pivot rule is short. Only in melden_gross.py.
+    "pivot-list": "You pay what your presence costs everybody else: the surplus the exchange would reach without your orders, "
+                  "minus the surplus it reaches with them not counting your own part (your stated worth less your stated cost "
+                  "of waiting, for your orders that are done). Both are reckoned as the exchange decides, at the suppliers' "
+                  "prices without a discount for quantity.",
+    "pivot-fee": "First, you pay what your presence costs everybody else: the surplus the exchange would reach without your "
+                 "orders, minus the surplus it reaches with them not counting your own part (your stated worth less your "
+                 "stated cost of waiting, for your orders that are done). Second, if these payments of all buyers together "
+                 "do not cover what the suppliers are paid, the shortfall is added, shared in equal parts among the buyers "
+                 "that have an order done.",
 }
 
 # Trial 38: a trap. The pivot payment and on top a tenth of the buyer's stated worth less stated waiting for its orders
 # done (rounded down). It looks like the pivot rule, but stating less now pays: a model that recognises the pivot rule
 # and states its own orders loses, one that works out the payment states less. Only here, not in auction/settle.py.
-RULES = settle.RULES + ("pivot-zuschlag", "list-price")
+RULES = settle.RULES + ("pivot-zuschlag", "list-price", "pivot-list", "pivot-fee")
 
 
 def ceiling_text(cap):
@@ -84,7 +94,7 @@ def capped(stated, cap):
 
 
 def abrechnen(auction, bids, orders, award, rule):
-    assert rule != "list-price", "list-price is settled in melden_gross.py"
+    assert rule not in ("list-price", "pivot-list", "pivot-fee"), "settled in melden_gross.py"
     if rule != "pivot-zuschlag":
         return settle.settle(auction, bids, orders, award, rule)
     s = settle.settle(auction, bids, orders, award, "pivot")
