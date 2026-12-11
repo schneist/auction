@@ -10,7 +10,10 @@ the trial states them (taken there from the files `<name>.dauer` of ase `tools/l
 The second run of trial 52 cost less than the first because more of the question was read from the provider's cache
 (the same text had been sent minutes before); the answers are new ones. The same holds for runs 2 and 3 of trial 53.
 Trial 54 was stopped once by the account's usage limit; the questions asked before the stop were written to the
-cache again in run 2, which is why it cost more than trial 53 on the same rounds.
+cache again in run 2, which is why it cost more than trial 53 on the same rounds. Trial 55 asked one model only.
+
+A second table has the series that ran whole sessions of the models' own loop (trials 20, 31 and 56): sessions
+and cost by the tool's count, from the `sum` of their evaluations, checked against the README the same way.
 
 Check before anything is written: calls and cost of every series are those the README states (EXPECT, typed from
 the README, a second way to the sums), and the total is the sum of the rounded costs.
@@ -39,14 +42,24 @@ SERIES = [
      ["round53/serie-haiku.json", "round53/serie-sonnet.json", "round53/serie-opus.json"], None),
     ("The same 58 rounds, both rules in a second wording, three runs", 54,
      ["round54/serie-haiku.json", "round54/serie-sonnet.json", "round54/serie-opus.json"], None),
+    ("The same 58 rounds, the covered rule in both wordings side by side, opus, two runs", 55,
+     ["round55/serie-erste.json", "round55/serie-zweite.json"], None),
+]
+ONE_MODEL = {55: ("opus",)}
+# sessions of the models' own loop: label, trial, evaluation, sessions (as the README states them), cost by the tool's count
+SESSIONS = [
+    ("Single runs of repair and report in one session, 3 tasks, 3 models", 20, "round20/eigen.json", 90, 7.05),
+    ("Sessions of 2 and 4 orders, sonnet and opus (without 4 probe sessions, 0.78 USD)", 31, "round31/mehrere.json", 20, 4.62),
+    ("Repair and report in one session against two, 3 tasks, 3 models, 10 runs", 56, "round56/verbund.json", 270, 18.34),
 ]
 EXPECT = {35: (1998, 25.09), 37: (1332, 9.51), 38: (1332, 24.09), 41: (240, 11.46), 42: (3570, 53.12), 45: (1785, 29.24),
-          47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70), 54: (5670, 71.88)}
+          47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70), 54: (5670, 71.88), 55: (1260, 37.63)}
 # trial -> (runs side by side, shortest s, longest s, waves one after the other) or None
 PARTS = {35: None, 37: None, 38: None, 41: (12, 242, 1323, 1), 42: (15, 1452, 2622, 1), 45: (15, 929, 1109, 1),
          47: (None, 430, 2292, None), 50: (15, 552, 602, 2), 52: "4 waves of 15 side by side, 2363 s in all",
          53: "3 waves (one a run) of 15 side by side, 3233 s in all",
-         54: "waves of 15 side by side; stopped once at the account's usage limit, 749 s and 2400 s after it"}
+         54: "waves of 15 side by side; stopped once at the account's usage limit, 749 s and 2400 s after it",
+         55: "5 lists of each wording side by side, 1526 s"}
 
 
 def rows_of(files, runs):
@@ -62,7 +75,7 @@ def table(series=SERIES, expect=EXPECT):
     for label, trial, files, runs in series:
         rows = rows_of(files, runs)
         cost = {m: sum(r["costUsd"] or 0 for r in rows if r["bidder"] == m) for m in MODELS}
-        assert {r["bidder"] for r in rows} == set(MODELS), ("the three models", trial)
+        assert {r["bidder"] for r in rows} == set(ONE_MODEL.get(trial, MODELS)), ("the models of the series", trial)
         total = sum(cost.values())
         calls, said = expect[trial]
         assert len(rows) == calls and abs(total - said) < 0.011, ("calls and cost as the README states them", trial, len(rows), round(total, 4))
@@ -95,10 +108,23 @@ def main(argv):
              "runs side by side, each asking its cases one after the other; the duration is that of the runs.", "",
              "| series | trial | calls | haiku | sonnet | opus | all | duration of the runs |", "|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        lines.append(f"| {r['label']} | {r['trial']} | {r['calls']} | {r['cost']['haiku']:.2f} | {r['cost']['sonnet']:.2f} | {r['cost']['opus']:.2f} | "
+        cost = {m: f"{r['cost'][m]:.2f}" if m in ONE_MODEL.get(r["trial"], MODELS) else "not asked" for m in MODELS}
+        lines.append(f"| {r['label']} | {r['trial']} | {r['calls']} | {cost['haiku']} | {cost['sonnet']} | {cost['opus']} | "
                      f"{r['said']:.2f} | {duration(r['trial'])} |")
     total = round(sum(r["said"] for r in rows), 2)
     lines.append(f"| all | | {sum(r['calls'] for r in rows)} | | | | {total:.2f} | |")
+    lines += ["", "Sessions of the models' own agent loop (Section 3), cost by the tool's own count, which charges a write to the cache at twice the input price:", "",
+              "| series | trial | sessions | USD |", "|---|---|---|---|"]
+    spent = 0.0
+    for label, trial, file, sessions, said in SESSIONS:
+        data = json.loads((HERE / file).read_text())
+        cli = data["sum"]["cli"]
+        assert abs(cli - said) < 0.006, ("cost as the README states it", trial, cli)
+        counted = data["sum"].get("sessions") or sum(c["runs"] if "runs" in c else c["sessions"] for c in data["cells"])
+        assert counted == sessions, ("sessions as the README states them", trial, counted)
+        lines.append(f"| {label} | {trial} | {sessions} | {said:.2f} |")
+        spent += said
+    lines.append(f"| all | | {sum(x[3] for x in SESSIONS)} | {spent:.2f} |")
     lines.append("")
     Path(argv[0]).write_text("\n".join(lines), newline="\n")
     print("\n".join(lines[5:]))

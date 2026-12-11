@@ -210,6 +210,36 @@ def parts():
     return data
 
 
+def side_by_side():
+    """Trial 55: `round55/wechsel.json`, its tables as `wechsel.py` prints them (and checks them against the README)."""
+    import wechsel
+    w = load("round55/wechsel.json")
+    assert w["reading"] == "the clause" and w["runs"] == 2, "the reading and the runs of trial 55"
+    rows, tabs = wechsel.tables(w), []
+    for i, line in enumerate(rows):
+        if i + 1 < len(rows) and rows[i + 1].startswith("|---"):
+            tabs.append([])
+        tabs[-1].append(line)
+    assert len(tabs) == 6, len(tabs)
+    c, t = w["calls"], w["answersBelowByRound"]
+    L = ["### C.5 The covered rule in both wordings, side by side (trial 55)", "",
+         f"The {w['rounds']} rounds and {w['buyersInAll']} buyers again, opus under the covered rule, each case in the first and in the second wording at the same place of two lists "
+         f"that ran side by side, {w['runs']} runs ({c['first']['calls'] + c['second']['calls']} calls; {c['first']['invalid']} answers under the first wording are not valid, "
+         f"{c['second']['invalid']} under the second). Fixed before the series: the reading is \"the clause\" if the answers below the true worth are more under the second wording by the "
+         f"exact sign test over the rounds (two-sided, p < 0.05). The counts are over the {w['buyers']} buyers that gain at their own orders and have a valid answer in both runs of both "
+         "wordings.", "",
+         "**Table C.9.** Trial 55, the two wordings side by side.", ""] + tabs[0] + ["",
+         "**Table C.10.** The same buyers and runs, asked one after the other (trials 53 and 54) and side by side (trial 55).", ""] + tabs[1] + ["",
+         "**Table C.11.** The round as the unit.", ""] + tabs[2] + ["",
+         f"The reading is \"{w['reading']}\". For the comparison of Table C.10 no reading was fixed before.", "",
+         "**Table C.12.** Counted after the series, at the request of an independent reader: all valid answers, also of buyers without a gain; how deep, on the answers that are below "
+         "under both wordings for the same buyer in the same run; and each run alone.", ""] + tabs[3] + [""] + tabs[4] + [""] + tabs[5] + ["",
+         "What the trial does not show: why. The second clause is a bundle of differences (it names the key, writes the proportion out and is longer), both clauses state the rule truly, "
+         "and each is one text written by us; a control with a clause that is only longer and a second rewording are missing. One model, one rule, one day. The other cells that moved "
+         "between trials 53 and 54 were not asked again.", ""]
+    return L
+
+
 def main(argv):
     if len(argv) != 1:
         print(__doc__, file=sys.stderr)
@@ -443,6 +473,7 @@ def main(argv):
           f"**Trial 52 by run.** The balance of {back['balance']} of the answers of opus under the covered rule on the 40 rounds of trial 52 is {', '.join(str(x) for x in back['balanceByRun'][:-1])} and "
           f"{back['balanceByRun'][-1]} in the three runs; the {back['lose']} losing answers are for {back['buyersThatLose']} buyers, and the two largest losses "
           f"({' and '.join(str(x) for x in reversed(back['theTwoLargestLosses']))}) are {sum(back['theTwoLargestLosses'])} of the {back['sumOfLosses']}.", ""]
+    L += side_by_side()
     Path(argv[0]).write_text("\n".join(L), newline="\n")
     print(f"{len(L)} lines; tables C.1 ({len(units) + len(places)} settings), C.2 ({len(money)}), C.3 ({len(RULES) * len(MODELS)} cells), C.4 ({len(left)} buyers), C.5 ({len(more_rows)} cells), C.6 ({len(cuts['pivot-fee']['levels'])} levels), C.7 ({len(second_rows)} cells), C.8 ({len(by)} cells)")
     return 0

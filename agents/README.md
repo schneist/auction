@@ -3152,6 +3152,32 @@ and 54 still gives the counts of `formulierung.py`. The rows of the three tables
 `wechsel.py --readme` and checked against this file (ase L#53). The raw answers are on the branch `rohdaten`
 (`agents/rohdaten/v55.tgz`).
 
+After an independent reader (2026-12-11; `further` in `wechsel.py`, the counts of `compare` unchanged). The
+reader confirmed the counts above from the rows with scripts of its own and added these, which `wechsel.py` now
+prints too:
+
+| counted after the series | first wording | second wording |
+|---|---|---|
+| answers below the true worth, all valid answers | 310 of 628 | 397 of 630 |
+| stated worth at the median, the 254 answers below under both wordings for the same buyer and run | 62.65 % | 60.15 % |
+
+| run | rounds with more answers below under the second wording | fewer | as many |
+|---|---|---|---|
+| 1 | 30 | 5 | 23 |
+| 2 | 33 | 6 | 19 |
+
+| of the 254 answers | deeper under the second wording | less deep | the same | mean difference, points |
+|---|---|---|---|---|
+| | 125 | 108 | 21 | -1.81 |
+
+- Two sentences above say more than was counted. "Not the day or the series": for the comparison of 16.8 with
+  17.7 points no reading was fixed before, and the rule had no outcome "both"; what the counts carry is that in
+  this cell the difference comes with the clause. "Not how deep": the two medians above are taken over different
+  answers. On the 254 answers that are below under both wordings for the same buyer and run a difference in depth
+  is not found (125 deeper, 108 less deep), and a small one is not excluded.
+- The second clause is a bundle: it names the key, writes the proportion out and is longer. A control with a
+  clause that is only longer, and a second rewording, are missing.
+
 ## Trial 56: repair and report in one session cost less than in two (2026-12-11)
 
 What was run. As prepared above: 3 tasks, 3 bidders, 10 runs, each run with its 18 arms side by side (9 sessions
@@ -3211,13 +3237,12 @@ The pairs where both arms are accepted, cost by the tariff:
 | sonnet | 30 of 30 | 30 of 30 | 19 of 30 | 15.6 | 23.3 |
 | opus | 30 of 30 | 30 of 30 | 29 of 30 | 23.3 | 36.1 |
 
-- Not in the reading fixed before the series: the report of a session of its own is less often accepted. For
-  sonnet 19 of 30 against 30 of 30; in 11 runs only `zusammen` is accepted and in none only `getrennt` (exact
-  sign test, two-sided, p = 0.001; a description, chosen after seeing the data). In 10 of the 11 the check says
-  "REPORT.md does not give the test result", in 1 "REPORT.md missing"; the repair session left the tests green in
-  all 30. The same
-  message for the 1 report of opus; the 1 session of haiku in `zusammen` "does not name TextTest". So for sonnet
-  the cost is compared on 19 of 30 pairs; over all 30 started pairs the ratio is no other (below).
+- Not in the reading fixed before the series, and not a finding (corrected after an independent reader, below):
+  the report of a session of its own is less often accepted, for sonnet 19 of 30 against 30 of 30. In 10 of the
+  11 the check says "REPORT.md does not give the test result", in 1 "REPORT.md missing"; the same message for
+  the 1 report of opus; the 1 session of haiku in `zusammen` "does not name TextTest". The cause lies in our
+  harness: in each of these 12 report sessions it refused a call of the tests. So for sonnet the cost is compared
+  on 19 of 30 pairs; over all 30 started pairs the ratio is no other (below).
 - What this does not show. Three small tasks of one kind, one harness, the same model in both sessions. Where
   the saving comes from: the fixed part of a session, which any two orders in one session would share (trial
   31), is not separated from what the report gains from the repair that went before it in the same session. The
@@ -3236,3 +3261,273 @@ The rows of the five tables above are printed by `verbund.py auswerten --readme`
 changed; the second stage taken over the repair in place of the report; `getrennt` counted as accepted without
 its report; the share of the cache with the output in place of the cache read. The raw answers are on the branch
 `rohdaten` (`agents/rohdaten/v56.tgz`).
+
+After an independent reader (2026-12-11; `further` in `verbund.py`, the pairs and the reading unchanged). The
+reader confirmed the counts above from the raw results with scripts of its own, and found what follows; each
+point was looked up in the raw results again, and `verbund.py` now prints the tables.
+
+| bidder | pairs | `zusammen` cheaper at the price charged | exact sign test, two-sided | saving at the price charged | runs | runs with `zusammen` cheaper, by the tariff | at the price charged | exact sign test, two-sided |
+|---|---|---|---|---|---|---|---|---|
+| haiku | 29 | 28 | p = 1.1e-07 | 40.0 % | 10 | 10 | 10 | p = 0.0020 |
+| sonnet | 19 | 19 | p = 3.8e-06 | 37.6 % | 9 | 9 | 9 | p = 0.0039 |
+| opus | 29 | 29 | p = 3.7e-09 | 39.3 % | 10 | 10 | 10 | p = 0.0020 |
+
+- The price. Every session wrote to the cache for one hour, none for five minutes (last table but one), so
+  the price charged is the CLI's count, not the tariff fixed before the series. At that price `zusammen` is
+  cheaper in 76 of the 77 pairs (haiku 28 of 29) and costs 37.6 to 40.0 % less. Pairs of one run share the same
+  minutes and the provider's cache and are not independent; with the run as the unit `zusammen` is cheaper in
+  every run of every bidder (10, 9 and 10 runs).
+
+| bidder | calls the harness refused, a session: `zusammen` | repair session | report session | sessions with a refused call | report sessions not accepted | of them with a refused call |
+|---|---|---|---|---|---|---|
+| haiku | 2.37 | 2.10 | 2.77 | 90 of 90 | 0 | 0 |
+| sonnet | 1.83 | 0.37 | 2.47 | 68 of 90 | 11 | 11 |
+| opus | 2.07 | 1.80 | 2.47 | 90 of 90 | 1 | 1 |
+
+- The harness. Only the exact call `./run-tests.sh` is released, and the goal of the report session does not
+  name it (it stands in the repair half of the goal). The harness refused calls in 248 of the 270 sessions, in
+  every arm (a call with a path, with `bash`, or with `; echo` after it). In all 12 report sessions that were not
+  accepted a call of the tests was among them, and the closing texts say the test run was not released and no
+  result was made up (read by the reader). So "less often accepted" is an artifact of the release, the fault of
+  the first probe of trial 31 again, and not a finding about reports. A refused call costs a turn, and
+  `getrennt` has two sessions that meet it; a part of the saving is therefore the harness. How large it is we
+  cannot say: there is no pair without a refused call.
+
+| bidder | all started pairs at the price charged, ratio: run 1 | runs 2 to 10 | all runs | tokens written to the cache | of them for one hour |
+|---|---|---|---|---|---|
+| haiku | 0.883 | 0.566 | 0.599 | 920866 | 920866 |
+| sonnet | 0.650 | 0.609 | 0.613 | 666233 | 666233 |
+| opus | 0.687 | 0.595 | 0.605 | 721771 | 721771 |
+
+- The cache reaches across sessions. In 266 of the 270 sessions the context of the last request is larger
+  than all the session wrote to the cache, by 15984 to 19441 tokens: an opening part read from a cache the
+  session did not write (the reader's count, counted again by hand from `usage.iterations`; no script here). The
+  4 that wrote it themselves are sessions of haiku in run 1, among them the one pair above where `zusammen` is
+  dearer at the price charged. Run 1 therefore works
+  against the finding, and the size holds for sessions whose opening part is already in the provider's cache.
+
+| bidder | fixed part of a session in trial 31, USD | difference `getrennt` less `zusammen` here, USD | the fixed part over the difference |
+|---|---|---|---|
+| sonnet | 0.0227 | 0.0327 | 69.4 % |
+| opus | 0.0681 | 0.0824 | 82.7 % |
+
+- Scope or scale. The fixed part of a session measured in trial 31 is 69.4 % (sonnet) and 82.7 % (opus) of the
+  difference here; the comparison is across two days. What is measured is, for the larger part, what any two
+  orders in one session would share. Whether the report gains anything from the repair that went before it in
+  the same session is not shown; a control (the repair of one task and a report on another, green task in one
+  session against two) would separate the two and needs new calls. The reading fixed before the series names
+  the result "economy of scope"; it is one in the sense that the two stages cost less together than apart, and
+  the trial does not show that it is more than the shared session.
+
+Counter-checks on these tables (ase L#10), red for the expected reason: the pairs at the price charged counted
+by the tariff; the refused calls of the report session taken from the repair session.
+
+## Trial 57, as prepared before the series: is it the order or only the session? (2026-12-11)
+
+Why. Trial 56 found repair and report cheaper in one session than in two (76 of 77 pairs at the price charged),
+but its independent reader showed that the fixed part of a session, as trial 31 measured it, is 69.4 % (sonnet)
+and 82.7 % (opus) of the difference, and that the harness refused calls in 248 of the 270 sessions. So that
+trial does not tell an economy of scope (the stages of one order share their context) from an economy of scale
+(any two pieces of work share a session). The user (2026-12-11) asked for the control that tells them apart.
+
+Design. The three tasks, bidders, tools and `check.sh` of trial 56. Four arms for a task A and the task B after
+it in the rotation mahnung, lager, folge (`verbund57.py ROTATION`), so that over the three tasks of a run every
+arm holds the same three repairs and the same three reports:
+
+- `zusammen`: one session repairs A and reports on A (as trial 56).
+- `getrennt`: one session repairs A, a second fresh session reports on A in the directory the first left (as
+  trial 56).
+- `fremd`, the control: one session repairs A and reports on B. B lies in a directory of A's work directory
+  (`mahnung/`, `lager/` or `gruss/`), repaired by the reference repair (`verbund57.py referenz`: the one changed
+  line in each red file); the goal says that its build is green and that nothing in it is to be changed.
+- `bericht`: one fresh session reports on A as the reference repair leaves it.
+
+That is 15 sessions for a bidder in a run and 45 in a run. The 12 arms of a bidder in a run start at the same
+moment; bidders and runs follow one another (`verbund57.sh`, `verbund57_serie.sh`).
+
+The harness, changed after trial 56 (ase L#60). The release is as narrow as before (Read, Edit, Write, Glob,
+Grep and `./run-tests.sh`; in the control session also the other project's `./<name>/run-tests.sh`), but every
+goal now ends with one sentence that says so: "Freigegeben sind nur die Werkzeuge Read, Edit, Write, Glob und
+Grep und der Shell-Aufruf ./run-tests.sh, genau so geschrieben (ohne Zusätze, Verkettung oder Umleitung); jeder
+andere Shell-Aufruf wird abgelehnt." In trial 56 the calls refused most often were the test call with an
+addition (`./run-tests.sh; echo "exit=$?"`, 111 of 547), loops over `cat` and `sed -i`. `abgelehnt.py` runs on
+the first run before the others start. The goals of trial 56 and 57 differ by that sentence, so the two trials
+are not one series.
+
+The check of the control session (`fremd_check.sh`): A by its own `check.sh` on a copy without B's directory,
+with a reference report (`round57/referenz/`) where `check.sh` asks for one, so a `REPORT.md` at the root is a
+new file and fails; B by its own `check.sh` in its directory, so the report is there and nothing else changed.
+
+Reading, fixed before the series. The unit is a run of a bidder: its three sessions `zusammen` against its three
+sessions `fremd`, summed at the price charged (the CLI's count; every session of trial 56 wrote to the one-hour
+cache), counted where all six are accepted. For a bidder the stages of one order share more than a session if
+`zusammen` costs less than `fremd` in the runs by the exact sign test (two-sided, p < 0.05), which 10 runs reach
+at 9 of 10; its size is 1 less the ratio of the sums. Otherwise "none shown"; if `fremd` is the cheaper one at
+p < 0.05, that is said. Beside the reading: trial 56 again with the changed harness (`zusammen` against
+`getrennt`, pairs of a task and a run); the control session against its two parts alone (`fremd` against the
+repair session of A and `bericht` on B); and, over the runs where all 15 sessions are accepted, the saving of
+`zusammen` over `getrennt` split into what the control session saves as well, `fremd` less `zusammen`, and the
+report after its own repair less the report alone. The split is arithmetic and sums exactly.
+
+What it will not show. Three small tasks of one kind and one harness, as before. The control session has a
+second project in a directory, the others have none: what the directory itself costs (longer paths, a larger
+listing) counts against `fremd`. The report on B is on a project the session did not repair, so "unrelated" here
+means another project, not another kind of work. Every session reads its opening part from a cache other
+sessions wrote (trial 56: 266 of 270), in all arms alike.
+
+Checks without a model call (`verbund57_probe.sh`, 23 checks against a stand-in for the CLI,
+`round57/attrappe/claude`, which repairs and reports with the reference repair and reports and costs by a fixed
+rule): a series of 2 runs gives 90 sessions, all accepted, none refused; opus by hand, at 4, 20, 8 and 0.2 USD
+per million tokens of input, output, cache write and cache read: `zusammen` 20 × 4 + 1600 × 20 + 13 000 × 8 +
+200 000 × 0.2 = 176 080, so 0.5282 USD for the three of a run; `fremd` 199 080 and 0.5972 USD; ratio 0.884;
+`getrennt` less `zusammen` 0.2642 USD a run, of it 0.1952 that the control session saves as well and 0.0690
+`fremd` less `zusammen`, as the script prints. A second start asks nothing again. A stand-in that answers with
+the account's refusal (HTTP 429) ends the series after the first bidder (12 calls, all set aside). Sessions that
+cost 1 USD more stop before the second run at a limit of 60 USD. A cost that differs from the tokens stops the
+evaluation. A session that dies without output is set aside, the series goes on, and its run is not counted.
+The control check passes the session as asked and fails, each with its reason: the report at the root, no
+report, the other project changed, A not repaired, a new file, a test changed. A refused call is seen by
+`abgelehnt.py` (15 of 15 sessions, exit 1). The reading on 6 runs of one bidder (sign test 0.0312): `zusammen`
+cheaper in 6 of 6, `fremd` cheaper in 6 of 6, no difference; and "none shown" on 2 runs.
+
+Counter-checks (ase L#10), 10, each red for the expected reason: the reading turned; the split taken against
+the wrong arm (the assert that the parts sum); runs counted without acceptance; the report at the root not
+looked at; the other project not checked; the account's refusal not looked at; a result that is there asked
+again; the other project's test call not released; the ratio upside down; an unreadable error file not
+tolerated by the series.
+
+Cost, from the sessions of trial 56 by the CLI's count (means a session: `zusammen` 0.0061, 0.0672 and 0.1576
+USD for haiku, sonnet and opus; repair 0.0043, 0.0457, 0.1198; report 0.0060, 0.0639, 0.1409): a run of trial
+57 costs 3.16 USD if the control session costs what `zusammen` costs and 3.61 USD if it costs what its two
+parts cost alone (haiku 0.09 to 0.10, sonnet 0.92 to 1.05, opus 2.15 to 2.46). Ten runs: 31.59 USD expected,
+36.08 USD at the upper end; the series is started with a limit of 42 USD, named to the user before (2026-12-11,
+"Ja"), and caps of 0.05, 0.40 and 0.80 USD a session (the dearest session of trial 56 cost 0.0102, 0.0856 and
+0.1958 USD). The first run is the probe (L#13, L#20, L#60).
+
+## Trial 57: the stages of one order share more than a session (2026-12-11)
+
+What was run. As prepared above: 10 runs, three bidders, three tasks, the arms `zusammen`, `getrennt`, `fremd`
+and `bericht`, 450 sessions of the models' own loop (claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5). Run 1
+of haiku and sonnet was the probe (19:54 UTC, 54 s); run 1 of opus (22:51 UTC, 41 s) and runs 2 to 10 (881 s,
+to 23:06 UTC) followed when the account's five-hour window had room. `verbund57.py auswerten`,
+`round57/verbund57.json`.
+
+| sessions with a result | errors set aside | USD by the CLI's count |
+|---|---|---|
+| 450 | 0 | 30.90 |
+
+30.90 USD by the CLI's count (named before the start: at most 42, expected 31.59). Every session gave a result
+and was accepted, and the harness refused no call (`abgelehnt.py`: 0 of 450 sessions; trial 56: 248 of 270):
+
+| bidder | accepted: `zusammen` | repair session | `getrennt` | `fremd` | `bericht` | sessions with a refused call | tokens written to the cache | of them for one hour |
+|---|---|---|---|---|---|---|---|---|
+| haiku | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 0 of 150 | 1806446 | 1806446 |
+| sonnet | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 0 of 150 | 1154988 | 1154988 |
+| opus | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 | 0 of 150 | 1243177 | 1243177 |
+
+The reading, as fixed before the series. The unit is a run of a bidder, its three sessions `zusammen` against
+its three sessions `fremd`, at the price charged:
+
+| bidder | runs counted | `zusammen` cheaper than `fremd` | dearer | exact sign test, two-sided | `zusammen`, USD a run | `fremd`, USD a run | ratio | saving | cheaper by the tariff | reading |
+|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | 10 | 10 | 0 | p = 0.0020 | 0.0171 | 0.0198 | 0.861 | 13.9 % | 10 | more than a session is shared |
+| sonnet | 10 | 10 | 0 | p = 0.0020 | 0.1982 | 0.2405 | 0.824 | 17.6 % | 10 | more than a session is shared |
+| opus | 10 | 10 | 0 | p = 0.0020 | 0.4281 | 0.5243 | 0.816 | 18.4 % | 10 | more than a session is shared |
+
+- For each of the three bidders one session that repairs a task and reports on it costs less than one session
+  that repairs the same task and reports on another one, in 10 of 10 runs (exact sign test, two-sided,
+  p = 0.0020), by 13.9 %, 17.6 % and 18.4 % of the cost of the control sessions. Both arms are one session, with
+  the same three repairs and the same three reports in a run. So the stages of one order share more than the
+  session: there is an economy of scope beside the economy of scale, in these tasks and this harness.
+- Session by session, with the same repair in both, `zusammen` is the cheaper one in 25, 29 and 29 of 30. The
+  exceptions are all in the task lager, whose own report covers five files and whose control session reports on
+  the two files of gruss; that is why the run, which holds every report once in each arm, is the unit.
+
+| bidder | sessions with the same repair, `zusammen` cheaper than `fremd`: mahnung (`fremd` reports on lager) | lager (`fremd` reports on folge) | folge (`fremd` reports on mahnung) | all |
+|---|---|---|---|---|
+| haiku | 10 of 10 | 5 of 10 | 10 of 10 | 25 of 30 |
+| sonnet | 10 of 10 | 9 of 10 | 10 of 10 | 29 of 30 |
+| opus | 10 of 10 | 9 of 10 | 10 of 10 | 29 of 30 |
+
+Trial 56 again, with the harness that refuses nothing (pairs of a task and a run, at the price charged):
+
+| bidder | pairs | `zusammen` cheaper than `getrennt` | dearer | exact sign test, two-sided | `zusammen`, USD | `getrennt`, USD | saving |
+|---|---|---|---|---|---|---|---|
+| haiku | 30 | 30 | 0 | p = 1.9e-09 | 0.0057 | 0.0097 | 41.2 % |
+| sonnet | 30 | 30 | 0 | p = 1.9e-09 | 0.0661 | 0.1072 | 38.4 % |
+| opus | 30 | 30 | 0 | p = 1.9e-09 | 0.1427 | 0.2475 | 42.4 % |
+
+- `zusammen` is cheaper than `getrennt` in all 90 pairs, by 41.2 %, 38.4 % and 42.4 % (trial 56, at the price
+  charged: 76 of 77 pairs, 40.0 %, 37.6 % and 39.3 %). The refused calls of trial 56 did not make that result.
+
+The control session against its two parts alone (the repair session of the task and `bericht` on the other
+task):
+
+| bidder | cases | `fremd` cheaper than its two parts alone | dearer | exact sign test, two-sided | `fremd`, USD | repair alone and report alone, USD | saving |
+|---|---|---|---|---|---|---|---|
+| haiku | 30 | 30 | 0 | p = 1.9e-09 | 0.0066 | 0.0101 | 34.6 % |
+| sonnet | 30 | 30 | 0 | p = 1.9e-09 | 0.0802 | 0.1077 | 25.6 % |
+| opus | 30 | 30 | 0 | p = 1.9e-09 | 0.1748 | 0.2495 | 29.9 % |
+
+- Sharing a session saves without a shared order as well: 34.6 %, 25.6 % and 29.9 %. That is the part trial 56
+  could not tell from the rest.
+
+The saving of `zusammen` over `getrennt`, split over the runs (arithmetic; the three parts sum to it):
+
+| bidder | runs with all 15 sessions accepted | `getrennt` less `zusammen`, USD a run | of it: the control session saves as well | `fremd` less `zusammen` | the report after its own repair less the report alone |
+|---|---|---|---|---|---|
+| haiku | 10 | 0.0120 | 0.0105 (87.4 %) | 0.0027 (22.9 %) | -0.0012 (-10.3 %) |
+| sonnet | 10 | 0.1234 | 0.0827 (67.0 %) | 0.0423 (34.3 %) | -0.0016 (-1.3 %) |
+| opus | 10 | 0.3145 | 0.2240 (71.2 %) | 0.0963 (30.6 %) | -0.0058 (-1.8 %) |
+
+- Of what one session saves against two, a session with an unrelated report saves 87.4 %, 67.0 % and 71.2 % as
+  well, and 22.9 %, 34.3 % and 30.6 % is `fremd` less `zusammen`, the part tied to the order. The third part is
+  small and negative: the report session after its own repair costs a little less than the report on the
+  reference state (-10.3 %, -1.3 % and -1.8 % of the saving). For haiku that part is run 1 above all, where
+  the report session after the repair started later than the others and read a cache they had written.
+
+| bidder | `fremd` less `zusammen` at the price charged, USD a run | output | cache write (one hour) | cache read | input |
+|---|---|---|---|---|---|
+| haiku | 0.0027 | 0.0008 | 0.0006 | 0.0013 | 0.0000 |
+| sonnet | 0.0423 | 0.0161 | 0.0131 | 0.0131 | 0.0000 |
+| opus | 0.0963 | 0.0364 | 0.0320 | 0.0278 | 0.0000 |
+
+| bidder | turns a session, all started: `zusammen` | `fremd` | repair session | report session after it | `bericht` |
+|---|---|---|---|---|---|
+| haiku | 14.6 | 21.5 | 11.7 | 12.8 | 12.6 |
+| sonnet | 14.6 | 20.7 | 11.4 | 10.8 | 10.7 |
+| opus | 15.1 | 21.8 | 11.2 | 12.7 | 12.7 |
+
+- The difference between the control session and `zusammen` is spread over output, cache write and cache read
+  in about equal parts for sonnet and opus. The control session takes 20.7 to 21.8 turns against 14.6 to 15.1.
+  A guess, not probed (the results hold no count by tool): it reads the files of the second project, which
+  `zusammen` has read for the repair already.
+
+| bidder | seconds a session: `zusammen` | `getrennt`, both | `fremd` | `bericht` | ratio `zusammen` over `fremd`, all started: run 1 | later runs |
+|---|---|---|---|---|---|---|
+| haiku | 13.9 | 23.6 | 16.3 | 12.5 | 0.892 | 0.856 |
+| sonnet | 13.8 | 21.1 | 18.1 | 10.2 | 0.832 | 0.823 |
+| opus | 21.2 | 34.3 | 26.7 | 19.8 | 0.782 | 0.821 |
+
+- Run 1 does not stand apart: the ratio `zusammen` over `fremd` is 0.892, 0.832 and 0.782 in run 1 and 0.856,
+  0.823 and 0.821 in the later runs.
+
+What it does not show. Three small tasks of one kind in one harness. The second project lies in a directory of
+the first, and what the directory itself costs (longer paths, a larger listing, two more sentences in the goal)
+counts against `fremd`; a control with an empty directory was not run. "Unrelated" is another project of the
+same kind, not another kind of work. The sizes are for these tasks: a larger project to report on would move
+both parts. The discount in the article's rounds is drawn, not fitted to these numbers.
+
+Checks. A second way (`round57/zweiter_weg.py`, which reads only `total_cost_usd` of the raw results and does
+not use `verbund57.py`): the same counts and sums for the three bidders (opus: 10 of 10 runs, 0.4281 against
+0.5243 USD a run, ratio 0.816, `getrennt` less `zusammen` 0.3145, the parts alone less `fremd` 0.2240, `fremd`
+less `zusammen` 0.0963). The cost of every session by its tokens, with the cache write at twice the input
+price, is what the CLI reports (the evaluation stops if not). `verbund57.py auswerten --readme` checks that the
+rows of the tables above stand here as the script prints them.
+
+Counter-checks on these tables (ase L#10): the reading taken against `bericht` in place of `fremd`, and the
+price charged replaced by the tariff, are red for the expected reason (the rows are not in this file). A third,
+the control session set against the report on the task it repairs in place of the task it reports on, stayed
+green: over the rotation the sums are the same, and here the count is 30 of 30 either way. `verbund57_probe.sh`
+now holds a check that sees it (a report on lager that costs more in every arm; 24 checks), and the fault turns
+it red (4 cheaper, 2 dearer in place of 6 of 6).
