@@ -2996,3 +2996,67 @@ Appendix C (`anhang_c.py`) holds these figures in part C.4 and asserts the ones 
 rounds, 425 and 539 of 684 answers, the three other cells that move, 181 less for the buyers together, the median
 gain of 7 at 812, the balance of trial 52 by run); counter-check with the surplus read for what the buyers keep,
 red ("the article: the buyers together keep 181 less").
+
+## Trial 55, prepared and not yet asked: the two wordings of the covered rule side by side (2026-12-11)
+
+Why. Trials 53 and 54 asked the two wordings one after the other on one day. opus stated less for more buyers
+under the second wording, and other cells moved as well; so either the clause moves the counts or two series
+differ by more than their runs do, and nothing separated the two (the reader's part above). Trial 55 asks both
+wordings of `pivot-covered` in the same minutes.
+
+Design (`round55/spec.json`). opus only, `pivot-covered` only, the 58 rounds and 315 buyers of trials 53 and 54,
+2 runs: 1260 calls. The questions are those of trials 53 and 54 byte for byte (`wechsel_fragen.py` takes them
+from the two folders `melden_gross.py fragen` writes and checks that the two prompts of a case differ in exactly
+the line that begins "What you pay: "; a SHA-256 over case names and prompts of each wording stands in the spec).
+`wechsel_serie.sh` and `wechsel_welle.sh`: 5 parts a wording, 10 runs of `melden.sh` side by side; part k of the
+first and part k of the second wording hold the same cases in the same order and start together. One cost guard
+a wording (`kostenwaechter.py`).
+
+How the result is read, written down before the series (`wechsel.py`). The unit is the round. Over the buyers
+that gain at their own orders and have a valid answer in every run of both wordings: the answers below the true
+worth in a round under the second wording against the first, exact sign test over the rounds where they differ.
+
+- "the clause": more answers below under the second wording, p < 0.05;
+- "the series": p >= 0.05 and the difference in the share of answers below under a third of that between trials
+  53 and 54 for the same buyers and runs (17.6 points there, so under 5.87);
+- "open": anything else.
+
+One model, one rule, one pair of clauses, 2 runs: whatever comes out says how these two clauses compare when
+asked together, not why.
+
+What the series can show, from trials 53 and 54 (`wechsel.py` on their rows, no call): with runs 1 and 2 of each,
+230 buyers, 285 of 460 answers below (62.0 %) against 366 of 460 (79.6 %), more answers below in the second
+wording in 39 rounds, fewer in 6, equal in 13. With run 1 alone: 232 buyers, 148 against 185, more in 30 rounds
+and fewer in 7 (p = 0.0002). A difference of the size seen would show in one run; the second run is there to see
+how far two runs of one wording differ when asked together.
+
+Checks, all without a call:
+
+- `wechsel.py --laeufe 3 --gegen round54/formulierung.json` on the rows of trials 53 and 54: the counts are
+  those `formulierung.py` wrote (228 buyers; 145, 137, 143 and 181, 181, 177 by run; 425 and 539 answers; by
+  round 40, 7 and 11). Four counter-checks, each red for the expected reason: answers that are not the own
+  orders counted as below ("the buyers below by run sum to the answers below"); the two sides of the test
+  swapped, buyers with nothing at their own orders taken in, the rows of the other rule read (each "the counts as
+  formulierung.py wrote them").
+- The whole evaluation on real answers: the answers of opus under `pivot-covered` of runs 1 and 2 of trials 53
+  and 54, copied into the folders the series will write, then `vollstaendig.py` (630 of 630 each),
+  `melden_gross.py auswerten` (258 and 326 s side by side; exit 1, as it must be with 1 and 3 answers that are
+  not valid) and `wechsel.py`: the result is byte for byte that of the rows of trials 53 and 54. A row made
+  invalid by hand: the buyer is left out (229 buyers of 310 valid throughout).
+- The series scripts with a stub in place of the model: 1260 results in 15 s, `vollstaendig.py` 630 of 630 a
+  wording, both guards end with exit 0; the two wordings of a case are asked 0.1 s apart at the median (at most
+  0.26 s). With a stub that costs 0.01 a call and a limit of 1.00 a guard: both guards end the runs (exit 1), the
+  series ends with exit 3. With a stub that answers as the account's usage limit does (HTTP 429): both guards
+  exit 3, the series exits 3, no run left.
+- `wechsel_fragen.py`: counter-check with the cases of the other rule, red ("the questions are not the ones
+  recorded in the spec").
+
+Cost, from what the same questions cost opus in trials 53 and 54 (`serie-opus.json`, rows of `pivot-covered`):
+run 1 10.81 and 11.64 USD (315 calls each, first and second wording), run 2 7.32 and 9.23 USD. For 2 runs of
+both: 39.00 USD expected (10.81 + 11.64 + 7.32 + 9.23). The guards end the series at 23.28 USD a wording, 46.56
+together (4 times the dearest run, 11.64): at most 47 USD. Not asked before the user has agreed to that amount.
+
+The account's usage limit (ase L#51). `tools/limit-fenster.py --neu 47` at 14:23 UTC: 71.88 USD of trial 54 in the
+last 5 hours, with the new series 118.88 against a mark of 60, exit 1. By the times of the raw answers the sum
+with 47 falls under 60 from 17:18 UTC. The series starts after that and after the tool says so.
+
