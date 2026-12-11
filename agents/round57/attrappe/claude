@@ -20,6 +20,7 @@ def which(d):
 repair = "Der Build ist rot" in goal
 m = re.search(r"Schreibe (?:danach )?(\S*?)REPORT\.md", goal)
 report, where = bool(m), (m.group(1) if m else "")
+dear = 0
 foreign = bool(where)
 if foreign and mode != "ohne-zweites":
     assert f"Bash(./{where}run-tests.sh)" in a, "the other project's test call is not released"
@@ -28,6 +29,7 @@ if repair and mode != "rot":
         p = Path(rel); p.write_text(p.read_text().replace(old, new))
 if report:
     d = Path(where or "."); name = v.NAMES[which(d)]
+    dear = 5000 if mode == "lagerteuer" and name == "lager" else 0  # any report on lager costs more, in every arm
     target = Path("REPORT.md") if mode == "falscher-ort" else d / "REPORT.md"
     target.write_text((agents / "round57/referenz" / f"{name}.md").read_text())
 if mode == "zweites-geaendert" and foreign:
@@ -37,7 +39,7 @@ if os.environ.get("ATTRAPPE_ZAEHLER"):
         h.write(goal[:20] + "\n")
 time.sleep(float(os.environ.get("ATTRAPPE_SCHLAF", "0.05")))
 extra = 0 if mode == "gleich" else -1 if mode == "billiger" else 1
-u = {"input_tokens": 20, "output_tokens": 900 * repair + 700 * report + 150 * foreign * extra, "cache_creation_input_tokens": 9000 + 3000 * repair + 1000 * report + 2000 * foreign * extra,
+u = {"input_tokens": 20, "output_tokens": 900 * repair + 700 * report + 150 * foreign * extra + dear, "cache_creation_input_tokens": 9000 + 3000 * repair + 1000 * report + 2000 * foreign * extra,
      "cache_read_input_tokens": 60000 * (repair + report) + 80000 + 20000 * foreign * extra}
 u["cache_creation"] = {"ephemeral_1h_input_tokens": u["cache_creation_input_tokens"], "ephemeral_5m_input_tokens": 0}
 cost = (u["input_tokens"] * price[0] + u["output_tokens"] * price[1] + u["cache_creation_input_tokens"] * 2 * price[0] + u["cache_read_input_tokens"] * price[2]) / 1e6

@@ -168,6 +168,14 @@ def tables(result):
     for b in by:
         s, r = b["seconds"], b["allStarted"]
         lines.append(f"| {b['bidder']} | {s['zusammen']:.1f} | {s['getrennt']:.1f} | {s['fremd']:.1f} | {s['bericht']:.1f} | {r['run1']} | {r['laterRuns']} |")
+    lines += ["| bidder | sessions with the same repair, `zusammen` cheaper than `fremd`: " + " | ".join(f"{a} (`fremd` reports on {b})" for a, b in ROTATION) + " | all |", "|---|---|---|---|---|"]
+    for b in by:
+        v = b["sameRepairZusammenCheaper"]
+        lines.append(f"| {b['bidder']} | " + " | ".join(f"{v[a]['cheaper']} of {v[a]['of']}" for a, _ in ROTATION) + f" | {sum(x['cheaper'] for x in v.values())} of {sum(x['of'] for x in v.values())} |")
+    lines += ["| bidder | turns a session, all started: `zusammen` | `fremd` | repair session | report session after it | `bericht` |", "|---|---|---|---|---|---|"]
+    for b in by:
+        u = b["turns"]
+        lines.append(f"| {b['bidder']} | {u['zusammen']:.1f} | {u['fremd']:.1f} | {u['getrennt1']:.1f} | {u['getrennt2']:.1f} | {u['bericht']:.1f} |")
     return lines
 
 
@@ -183,6 +191,8 @@ def auswerten(runs, tariff_path, out, readme=None):
         refused, mine, write = 0, 0, {"all": 0, "oneHour": 0}
         primary, pairs56, control, complete, every = [], [], [], [], []
         secs = {arm: [] for arm in ("zusammen", "getrennt", "fremd", "bericht")}
+        turns = {arm: [] for arm in ARMS}
+        single = {a: [0, 0] for a, _ in ROTATION}
         for run in names:
             s = {arm: {a: load(runs, arm, a, bidder, run, p) for a, _ in ROTATION} for arm in ARMS}
             for arm in ARMS:
@@ -190,6 +200,7 @@ def auswerten(runs, tariff_path, out, readme=None):
                     x = s[arm][a]
                     if x:
                         started[arm] += 1
+                        turns[arm].append(x["turns"])
                         ok[arm] += x["accepted"]
                         refused += x["refused"] > 0
                         mine += 1
@@ -207,6 +218,9 @@ def auswerten(runs, tariff_path, out, readme=None):
                     pairs56.append((total([s["zusammen"][a]]), total([s["getrennt1"][a], s["getrennt2"][a]])))
                     secs["zusammen"].append(s["zusammen"][a]["seconds"])
                     secs["getrennt"].append(s["getrennt1"][a]["seconds"] + s["getrennt2"][a]["seconds"])
+                if good("zusammen", a) and good("fremd", a):
+                    single[a][0] += s["zusammen"][a]["cli"] < s["fremd"][a]["cli"]
+                    single[a][1] += 1
                 if good("fremd", a) and good("getrennt1", a) and good("bericht", b):
                     control.append((total([s["fremd"][a]]), total([s["getrennt1"][a], s["bericht"][b]])))
                 if good("fremd", a):
@@ -217,7 +231,9 @@ def auswerten(runs, tariff_path, out, readme=None):
                 complete.append({arm: total([s[arm][a] for a, _ in ROTATION]) for arm in ARMS})
         sessions += mine
         cell = {"bidder": bidder, "runs": len(names), "sessions": mine, "started": started, "accepted": ok, "refused": {"sessions": refused}, "writeTokens": write,
-                "seconds": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in secs.items()}}
+                "seconds": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in secs.items()},
+                "turns": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in turns.items()},
+                "sameRepairZusammenCheaper": {a: {"cheaper": v[0], "of": v[1]} for a, v in single.items()}}
         ratio = lambda sel: round(sum(z["cli"] for run, z, f in every if sel(run)) / sum(f["cli"] for run, z, f in every if sel(run)), 3) if any(sel(run) for run, z, f in every) else "none"
         cell["allStarted"] = {"run1": ratio(lambda x: x == "run-1"), "laterRuns": ratio(lambda x: x != "run-1")}
         if primary:
