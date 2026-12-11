@@ -2665,9 +2665,15 @@ opus under `pivot-covered`: 314, 315 and 314 statements and 57, 58 and 57 rounds
   gains in 154 of 254 answers under `pivot-covered` (57, 46 and 51) and in 0 of 255 under `pivot-fee`. All three
   models: 165 of 764 against 1 of 765.
 - opus understates under `pivot-covered` in 419 of the 667 answers of the 223 buyers (62.8 %) and in 44 of the 276
-  answers of the other 92 (15.9 %). In trial 52 it understated no more often in the 5 short rounds than elsewhere
-  (46.0 against 55.5 %). Why the two groups differ here is not measured: the 92 are buyers for whom no statement of
-  the grid gains, 90 of them with no part of the shortfall at their true orders.
+  answers of the other 92 (15.9 %). That split follows the buyer, not the round (`byStanding`,
+  `trial52ByStanding`): opus states a worth below the true one for a buyer that gains at its own orders in 434 of
+  700 answers here (62.0 %), in 36 of 57 in the 5 short rounds of trial 52 (63.2 %) and in 401 of 596 in its 35
+  other rounds (67.3 %); for a buyer that has nothing at its own orders in 29 of 243, 4 of 30 and 26 of 174 (11.9,
+  13.3 and 14.9 %). Where the round is short these statements gain (397 of the 434 here, 35 of the 36 in trial
+  52); in the other rounds none can.
+- Under `pivot-fee` 1 of the 315 buyers loses at its own orders (by 12: its part of the shortfall is more than its
+  gain under the pivot rule); under `pivot-covered` none does, as the rule is built (a check). In the 5 short
+  rounds of trial 43 no buyer did.
 - Which cases opus understates is, as in trial 52, neither fixed nor drawn anew: of 313 cases in all three runs 75,
   in none 86, in one or two 152; the same in all three runs in 161 cases, 78.2 if the runs set the flag by chance
   at their own rates. Between two runs it changes in 106, 98 and 100 cases.
@@ -2690,7 +2696,9 @@ buyer's part of the shortfall at the true orders, computed here from the payment
 the parts of a round sum to its shortfall; the agreement against the counts of the runs. Counter-checks, each red
 for the expected reason: the bound at a quarter of the part (models and grid), an own order allowed to gain, the
 optimum off by 1, every buyer counted as one with a gain on the grid, a part off by 1, "mixed" left out of the
-agreement, the evaluation of two models only. Before the series the evaluation ran on the 54 answers of the probe
+agreement, the evaluation of two models only, the covered rule checked for the fee's losses ("the covered rule is
+voluntary"), the short rounds of trial 52 read for the others ("no statement gains in a round that is not short"),
+a group of the split left out. Before the series the evaluation ran on the 54 answers of the probe
 (exit 0) and with one answer broken on purpose (exit 1, "no JSON object").
 
 The grid took longer than said: a sample of 20 rounds held none of the slowest setting (`gross-1p`) and gave 16

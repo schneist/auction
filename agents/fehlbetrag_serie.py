@@ -61,6 +61,19 @@ def parts_at_truth(spec, drawn):
     return out
 
 
+def by_standing(rows):
+    """Answers split by what the buyer has at its own orders under the rule: a gain (it is served and keeps something),
+    nothing, or a loss (its part of the shortfall is more than its gain under the pivot rule; `pivot-fee` only)."""
+    out = {}
+    for name, pick in (("gainsAtOwnOrders", lambda x: x["honestGain"] > 0), ("nothingAtOwnOrders", lambda x: x["honestGain"] == 0),
+                       ("losesAtOwnOrders", lambda x: x["honestGain"] < 0)):
+        mine = [x for x in rows if pick(x)]
+        out[name] = {"answers": len(mine), "worthBelow": sum(x["valueDown"] for x in mine), "gains": sum(x["gain"] > 0 for x in mine),
+                     "worthBelowThatGain": sum(x["valueDown"] and x["gain"] > 0 for x in mine)}
+    assert sum(g["answers"] for g in out.values()) == len(rows), "the three groups are all answers"
+    return out
+
+
 def cell(rows, joint, rounds, drawn):
     pairs = [(joint[r]["surplus"], joint[r]["honestSurplus"]) for r in rounds if r in joint]
     for r in rounds:
@@ -156,6 +169,10 @@ def main(argv):
                                                       for r in RUNS}
             for r in RUNS:
                 assert row["whereTheGridGainsUnderBothRules"][r]["gains"] <= row["whereTheGridGains"][r]["gains"], ("the buyers of both rules are among those of this rule", rule, model, r)
+            row["byStanding"] = by_standing([x for r in RUNS for x in valid[r]])
+            worse = {(x["round"], x["buyer"]) for r in RUNS for x in valid[r] if x["honestGain"] < 0}
+            assert rule == "pivot-fee" or not worse, ("the covered rule is voluntary: no buyer loses at its own orders", model)
+            row["buyersThatLoseAtOwnOrders"] = len(worse)
             row["notOwnOrders"] = {r: {"statements": sum(not x["honest"] for x in valid[r]), "gain": sum(x["gain"] > 0 for x in valid[r]),
                                        "lose": sum(x["gain"] < 0 for x in valid[r]),
                                        "nothing": sum(not x["honest"] and x["gain"] == 0 for x in valid[r])} for r in RUNS}
@@ -190,6 +207,15 @@ def main(argv):
                                                   "gainingStatementsOfTheGrid": sum(grid[b][rule]["gaining"] for b in mine),
                                                   "bestGain": max(grid[b][rule]["bestGain"] for b in grid if b[0] in old),
                                                   "trial52": {"statements": len(there), "ownOrders": sum(x["honest"] for x in there), "gains": sum(x["gain"] > 0 for x in there)}}
+    # the same split on the 40 rounds of trial 52, the 5 short ones and the 35 others: does the split follow the round or the buyer?
+    all52 = [x for m in MODELS for x in json.loads((HERE / "round52" / f"serie-{m}.json").read_text())["rows"] if "invalid" not in x]
+    result["trial52ByStanding"] = {}
+    for rule in RULES:
+        for model in MODELS:
+            mine = [x for x in all52 if x["rule"] == rule and x["bidder"] == model]
+            result["trial52ByStanding"][f"{rule}/{model}"] = {"shortRounds": by_standing([x for x in mine if x["round"] in old]),
+                                                              "otherRounds": by_standing([x for x in mine if x["round"] not in old])}
+            assert sum(g["gains"] for g in result["trial52ByStanding"][f"{rule}/{model}"]["otherRounds"].values()) == 0, ("no statement gains in a round that is not short", rule, model)
     result["calls"] = {r: sum(x["run"] == r for x in data["rows"]) for r in RUNS}
     result["costUsd"] = {r: round(sum(x["costUsd"] or 0 for x in data["rows"] if x["run"] == r), 2) for r in RUNS}
     Path(argv[-1]).write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", newline="\n")
@@ -205,6 +231,11 @@ def main(argv):
         b = row["whereTheGridGainsUnderBothRules"]
         print(f"both rules ({result['buyersWithAGainUnderBothRules']} buyers) {row['rule']:14} {row['model']:7} own {'/'.join(str(b[r]['ownOrders']) for r in RUNS)} of {'/'.join(str(b[r]['statements']) for r in RUNS)}  "
               f"gains {'/'.join(str(b[r]['gains']) for r in RUNS)}  sum {'/'.join(str(b[r]['sumOfGains']) for r in RUNS)} of the grid's best {'/'.join(str(b[r]['sumOfGridBest']) for r in RUNS)}")
+    for row in result["rows"]:
+        st = row["byStanding"]
+        print(f"by standing {row['rule']:14} {row['model']:7} " + "  ".join(f"{k}: below {v['worthBelow']} of {v['answers']}, gains {v['gains']}" for k, v in sorted(st.items())))
+    o = result["trial52ByStanding"]["pivot-covered/opus"]
+    print("trial 52, opus, pivot-covered, by standing", json.dumps(o, sort_keys=True))
     print("the 5 rounds of trial 43", json.dumps(result["theFiveRoundsOfTrial43"], sort_keys=True))
     print("calls", result["calls"], "cost", result["costUsd"])
     return 0
