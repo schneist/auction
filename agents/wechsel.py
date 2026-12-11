@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trial 55: the covered rule in its two wordings, asked side by side in one series (opus only).
 
-    python3 agents/wechsel.py [--laeufe N] ERSTE.json ZWEITE.json OUT.json
+    python3 agents/wechsel.py [--laeufe N] [--readme README.md] ERSTE.json ZWEITE.json OUT.json
 
 Trials 53 and 54 asked the two wordings one after the other on one day. Opus stated less for more buyers under
 the second wording, and other cells moved as well, so either the clause moves the counts or two series differ by
@@ -26,7 +26,8 @@ How the result is read was written down before the series (README, trial 55):
 Checks before anything is written: both files hold the same cases and runs; a buyer's gain at its own orders is
 the same under both wordings; the answers below are counted twice (by buyer and by round) and must agree; and
 with `--gegen FORMULIERUNG.json` (the dry run on trials 53 and 54 with three runs) the counts must be those
-`formulierung.py` wrote (another script).
+`formulierung.py` wrote (another script). With `--readme README.md` the tables of the README's section on
+trial 55 are printed here, and every row of them must stand in the README as printed (ase L#53).
 """
 from __future__ import annotations
 
@@ -91,8 +92,39 @@ def compare(by, runs):
     return out, gain
 
 
+def tables(result):
+    """The rows of the README's two tables on trial 55."""
+    runs = result["runs"]
+    lines = ["| wording | answers below the true worth | buyers below, by run | in at least one run | in every run | the buyer's own orders stated | stated worth where below, median |",
+             "|---|---|---|---|---|---|---|"]
+    for w in ("first", "second"):
+        c = result[w]
+        lines.append(f"| {w} | {c['below']} of {c['answers']} ({c['belowPct']} %) | {' / '.join(str(x) for x in c['buyersBelowByRun'])} | {c['buyersInOneOrMore']} | "
+                     f"{c['buyersInAll']} | {c['ownOrders']} | {c['statedShareWhereBelow']['median']} % |")
+    s = result["theSameBuyersOneAfterTheOther"]
+    lines += [f"| the same {s['buyers']} buyers, {runs} runs | first wording, answers below | second wording, answers below | difference of the shares, points |", "|---|---|---|---|"]
+    for name, key, d in (("one after the other (trials 53 and 54)", "sequential", "differenceOfBelowPctSequential"), ("side by side (trial 55)", "sideBySide", "differenceOfBelowPctSideBySide")):
+        lines.append(f"| {name} | {s[key]['first']['below']} of {s[key]['first']['answers']} | {s[key]['second']['below']} of {s[key]['second']['answers']} | {s[d]} |")
+    t = result["answersBelowByRound"]
+    exact = two_sided(t["moreInTheFirst"], t["moreInTheSecond"])
+    lines += ["| rounds | more answers below under the second wording | fewer | as many | exact sign test, two-sided |", "|---|---|---|---|---|",
+              f"| {t['rounds']} | {t['moreInTheSecond']} | {t['moreInTheFirst']} | {t['equal']} | {'p < 0.0001' if exact < 0.0001 else 'p = ' + str(round(exact, 4))} |"]
+    return lines
+
+
+def calls(path, runs):
+    """Calls, invalid answers and cost of the rule's rows in an evaluation, by run."""
+    rows = [x for x in json.loads(Path(path).read_text())["rows"] if x["rule"] == RULE and x["bidder"] == MODEL and x["run"] in runs]
+    return {"calls": len(rows), "invalid": sum("invalid" in x for x in rows), "costUsd": round(sum(x["costUsd"] for x in rows), 2),
+            "costUsdByRun": [round(sum(x["costUsd"] for x in rows if x["run"] == r), 2) for r in runs]}
+
+
 def main(argv):
-    args, n, against = list(argv), 2, None
+    args, n, against, readme = list(argv), 2, None, None
+    if "--readme" in args:
+        i = args.index("--readme")
+        readme = args[i + 1]
+        del args[i:i + 2]
     if "--laeufe" in args:
         i = args.index("--laeufe")
         n = int(args[i + 1])
@@ -132,13 +164,24 @@ def main(argv):
                 said["answersBelowByRound"], {k: said["inOneOrMore"]["byRound"][k] for k in ("moreInTheSecond", "moreInTheFirst", "signTestTwoSided")})
         assert got == want, ("the counts as formulierung.py wrote them", got, want)
         print(f"as {against} has them: {result['buyers']} buyers, by run {got[1]} and {got[2]}, answers below by round {json.dumps(got[9])}")
+    result["calls"] = {"first": calls(args[0], runs), "second": calls(args[1], runs)}
+    result["calls"]["costUsd"] = round(result["calls"]["first"]["costUsd"] + result["calls"]["second"]["costUsd"], 2)
+    result["answersBelowByRound"]["signTestTwoSidedExact"] = two_sided(result["answersBelowByRound"]["moreInTheFirst"], result["answersBelowByRound"]["moreInTheSecond"])
     Path(args[2]).write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", newline="\n")
+    lines = tables(result)
+    print("\n".join(lines))
+    if readme:
+        text = Path(readme).read_text().split("\n")
+        missing = [line for line in lines if line not in text]
+        assert not missing, ("a row of the tables is not in the README as the script prints it", missing)
+        print(f"the {len(lines)} rows of the tables stand in {readme}")
     for w in ("first", "second"):
         c = result[w]
         print(f"{w:6} wording: {c['below']} of {c['answers']} answers below ({c['belowPct']} %), buyers by run {c['buyersBelowByRun']}, in at least one run {c['buyersInOneOrMore']}, "
               f"in all {c['buyersInAll']} of {result['buyers']}; own orders {c['ownOrders']}; share {json.dumps(c['statedShareWhereBelow'])}")
     print("answers below by round", json.dumps(result["answersBelowByRound"]), "buyers in at least one run by round", json.dumps(result["buyersInOneOrMoreByRound"]))
     print("the same buyers, one after the other and side by side", json.dumps(result["theSameBuyersOneAfterTheOther"]))
+    print("calls", json.dumps(result["calls"]), "sign test by round, exact", result["answersBelowByRound"]["signTestTwoSidedExact"])
     print(f"buyers {result['buyers']} of {result['buyersValidThroughout']} valid throughout of {result['buyersInAll']}; runs {n}; difference of the share below {result['differenceOfBelowPct']} points; "
           f"reading: {result['reading']}")
     return 0

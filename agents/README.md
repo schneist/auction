@@ -3104,3 +3104,50 @@ tariff): one run of the 9 cells of `zusammen` costs 0.705 USD. `getrennt` is not
 2 times; the series is started with a limit of 22 USD and caps of 0.05, 0.40 and 0.80 USD a session (haiku,
 sonnet, opus; the dearest single run of trial 20 cost 0.012, 0.0809 and 0.2038 USD). The first run of the
 series is the probe (L#13, L#20): 27 sessions, every configuration once, expected 1.76 USD.
+
+## Trial 55: the two wordings of the covered rule side by side (2026-12-11)
+
+What was run. As prepared above: opus, `pivot-covered`, the 58 rounds and 315 buyers of trials 53 and 54, each
+case in the first and in the second wording at the same place of two lists that ran side by side, 2 runs: 1260
+calls from 17:24:48 to 17:50:02 UTC (times of the raw answers; the series took 1526 s), no call refused,
+`vollstaendig.py`: 630 of 630 results for each wording. 37.63 USD by the CLI's count (18.03 under the first
+wording, 19.60 under the second; named before the start: at most 47, expected 39.00). 2 answers under the first
+wording are invalid, none under the second. `wechsel.py`, `round55/wechsel.json`; the evaluations of
+`melden_gross.py auswerten` are `round55/serie-erste.json` and `round55/serie-zweite.json` (269 and 346 s side
+by side).
+
+Over the 233 buyers that gain at their own orders and have a valid answer in both runs of both wordings:
+
+| wording | answers below the true worth | buyers below, by run | in at least one run | in every run | the buyer's own orders stated | stated worth where below, median |
+|---|---|---|---|---|---|---|
+| first | 290 of 466 (62.2 %) | 146 / 144 | 185 | 105 | 176 | 64.4 % |
+| second | 370 of 466 (79.4 %) | 188 / 182 | 213 | 157 | 94 | 63.6 % |
+
+| the same 229 buyers, 2 runs | first wording, answers below | second wording, answers below | difference of the shares, points |
+|---|---|---|---|
+| one after the other (trials 53 and 54) | 283 of 458 | 364 of 458 | 17.7 |
+| side by side (trial 55) | 288 of 458 | 365 of 458 | 16.8 |
+
+| rounds | more answers below under the second wording | fewer | as many | exact sign test, two-sided |
+|---|---|---|---|---|
+| 58 | 40 | 7 | 11 | p < 0.0001 |
+
+- The reading as fixed before the series is "the clause". With the round as the unit, the answers below the
+  true worth are more under the second wording in 40 of the 58 rounds, fewer in 7 and as many in 11 (exact sign
+  test, two-sided, p < 0.0001). Counted by buyers below in at least one run: more in 26 and fewer in 5 of the 31
+  rounds where a buyer differs (p = 0.0002).
+- Asked in the same minutes the difference is as large as it was between two series: for the same 229 buyers
+  and 2 runs, 16.8 points side by side against 17.7 points one after the other. So what set trial 54 apart from
+  trial 53 in this cell was the clause, not the day or the series.
+- The clause changes how many answers are cut, not how deep: where the stated worth is below, it is 64.4 % of
+  the true worth at the median under the first wording and 63.6 % under the second.
+- What this does not show. Why the clause does it: both wordings state the rule truly, and each is one text
+  written by us. One model, one rule, one rewording. The other cells that moved between trials 53 and 54
+  (haiku under the covered rule, opus and sonnet under the fee) were not asked again; for them two series that
+  differ remain a possible reading.
+
+Checks. The counts a second way, from the rows without `wechsel.py`: 233 buyers, 290 and 370 answers below,
+40, 7 and 11 rounds, 18.03 + 19.60 USD. `wechsel.py --laeufe 3 --gegen round54/formulierung.json` on trials 53
+and 54 still gives the counts of `formulierung.py`. The rows of the three tables above are printed by
+`wechsel.py --readme` and checked against this file (ase L#53). The raw answers are on the branch `rohdaten`
+(`agents/rohdaten/v55.tgz`).
