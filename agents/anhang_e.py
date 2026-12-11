@@ -94,7 +94,7 @@ def main(argv):
          "What trial 56 does not show. Whether the report gains from the repair that went before it in the same session: the fixed part of a session, which any two orders in a session "
          "share, is the larger part of the difference (Table E.10), and a control with the repair of one task and a report on another in one session was not run. How much of the saving "
          "is the harness: a refused call costs a turn, the arm with two sessions meets it twice, and there is no pair without a refused call. The size without a warm cache: all but 4 "
-         "sessions read their opening part from a cache they had not written (the reader's count), and in run 1, where the 4 are, the saving is smaller (Table E.9). Three small tasks "
+         "sessions read their opening part from a cache they had not written (counted by hand from the raw results), and in run 1, where the 4 are, the saving is smaller (Table E.9). Three small tasks "
          "of one kind, one harness, the same model in both sessions, one day.", ""]
     Path(argv[0]).write_text("\n".join(L), newline="\n")
     print("\n".join(L))
