@@ -17,6 +17,15 @@ for b in ["haiku", "sonnet", "opus"]:
     print("   single sessions of the same repair, zusammen below fremd:", sum(x < y for x, y in pairs), "of 30;",
           " ".join("%s %d" % (t, sum(cost("zusammen", t, b, i) < cost("fremd", t, b, i) for i in range(1, 11))) for t in tasks))
 print("two-sided sign test at 10 of 10: %.4f" % (2 * 0.5 ** 10))
+# asked for by the independent reader after the series: what a report adds to a repair session, and the saving against two sessions that share nothing
+for b in ["haiku", "sonnet", "opus"]:
+    for name, use in (("all runs", range(1, 11)), ("runs 3 to 10", range(3, 11))):
+        s = lambda arm: sum(cost(arm, t, b, i) for t in tasks for i in use)
+        z, f, g1, r = s("zusammen"), s("fremd"), s("getrennt1"), s("bericht")
+        print(b, name, "a report added: own %.1f %% and other %.1f %% of a report alone, own of other %.3f; against repair and report alone zusammen saves %.1f %%, of it the control %.1f %% and fremd less zusammen %.1f %%; zusammen less than fremd %.1f %%"
+              % (100 * (z - g1) / r, 100 * (f - g1) / r, (z - g1) / (f - g1), 100 * (g1 + r - z) / (g1 + r), 100 * (g1 + r - f) / (g1 + r - z), 100 * (f - z) / (g1 + r - z), 100 * (1 - z / f)))
+    s = lambda arm, use: sum(cost(arm, t, b, i) for t in tasks for i in use)
+    print("  ", b, "runs 1 and 2: zusammen less than fremd %.1f %%" % (100 * (1 - s("zusammen", (1, 2)) / s("fremd", (1, 2)))))
 import statistics as st
 res = lambda arm, task, b, i: json.loads((runs / f"{arm}-{task}" / b / f"run-{i}" / "result.json").read_text())
 for b in ["haiku", "sonnet", "opus"]:

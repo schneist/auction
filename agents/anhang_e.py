@@ -66,7 +66,7 @@ def control():
         if i + 1 < len(rows) and rows[i + 1].startswith("|---"):
             tabs.append([])
         tabs[-1].append(line)
-    assert len(tabs) == 10, len(tabs)
+    assert len(tabs) == 14, len(tabs)
     return data, tabs
 
 
@@ -116,14 +116,15 @@ def main(argv):
          "sessions read their opening part from a cache they had not written (counted by hand from the raw results), and in run 1, where the 4 are, the saving is smaller (Table E.9). Three small tasks "
          "of one kind, one harness, the same model in both sessions, one day.", "",
          "### E.3 The order or only the session: a control session (trial 57)", "",
-         f"Four arms for a task A and the task B after it in the rotation mahnung, lager, folge, so that a run holds the same three repairs and the same three reports in every arm. "
+         f"Four arms for a task A and the task B after it in the rotation mahnung, lager, folge, so that a run holds repairs of the same three tasks and reports on the same three tasks in the arms \"zusammen\" and \"fremd\". "
          f"\"zusammen\": one session repairs A and reports on A. \"getrennt\": a session repairs A, then a fresh session reports on A in the directory the first left. \"fremd\", the "
          f"control: one session repairs A and reports on B, which lies in a directory of A's work directory, repaired by a reference repair (the one changed line in each failing "
          f"file); the goal says that its build is green and that nothing in it is to be changed. \"bericht\": a fresh session reports on A as the reference repair leaves it. "
          f"Haiku, sonnet and opus, 10 runs, the 12 arms of a model in a run started at the same moment: {data57['sum']['sessions']} sessions, {data57['sum']['setAside']} errors. "
          f"The release of the harness is as in trial 56, but every goal ends with a sentence that names it; no call was refused. Fixed before the series: the unit is a run of a "
          f"model, its three sessions \"zusammen\" against its three sessions \"fremd\", summed at the price charged and counted where all six are accepted; the stages of one order "
-         f"share more than a session if \"zusammen\" costs less in the runs by the exact sign test (two-sided, p < 0.05).", "",
+         f"share more than a session if \"zusammen\" costs less in the runs by the exact sign test (two-sided, p < 0.05). Measured is a report on the project the session has "
+         f"just repaired against a report on another project; a report of another order on the same project would have the same advantage.", "",
          "**Table E.11.** The reading: the session on one order against the control session, by run.", ""] + t57[0] + ["",
          "**Table E.12.** Session by session with the same repair. The report of the control session is on another task, of another size; the run, which holds every report once in "
          "each arm, is the unit of Table E.11.", ""] + t57[7] + ["",
@@ -137,7 +138,17 @@ def main(argv):
          "**Table E.19.** Sessions that wrote their opening part to the cache themselves. The sessions of a run that start together do so when the cache is cold (haiku in runs 1 "
          "and 2, which ran three hours apart); the report session after a repair starts later and reads it, which moves the third part of Table E.15 for haiku.", ""] + t57[8] + ["",
          "**Table E.20.** Duration, and run 1 against the later runs.", ""] + t57[6] + ["",
-         "What trial 57 does not show. The second project lies in a directory of the first, and what the directory itself costs (longer paths, a larger listing, two more sentences "
+         "Counted after the series, at the request of an independent reader (Tables E.21 to E.24); the series, the arms and the reading are unchanged.", "",
+         "**Table E.21.** What a report adds to a repair session (\"zusammen\" or \"fremd\" less the repair session of \"getrennt\"), beside a report session alone.", ""] + t57[10] + ["",
+         "**Table E.22.** The saving against two sessions that share nothing (the repair session and the report alone), split in two parts that sum to it: what the control "
+         "session saves as well, and the control session less the session on one order. The share of the second part is given for the runs with the least and the most.", ""] + t57[11] + ["",
+         "**Table E.23.** The runs in which sessions wrote their opening part themselves against the others. The threshold of 20000 tokens was chosen after the series.", ""] + t57[12] + ["",
+         "**Table E.24.** By repair: the turns and streams the control session takes more, beside the number of files its second project has under src/ and test/ and one call of "
+         "its tests. The streams are a field of the tool's result that we read as requests to the model.", ""] + t57[13] + ["",
+         "What trial 57 does not show. Whether the advantage belongs to the order or to the project: a report of another order on the project just repaired was not run. The size "
+         "elsewhere: the report asks for exactly the files the repair reads, the files are a few lines long, and each task is paired with one other task only, so the 10 runs repeat "
+         "3 pairs of tasks. The size with a cold cache: the percentages are percentages with a warm cache (Table E.23), and for sonnet and opus the cache was warm from sessions "
+         "outside the series. Whether the two arms write the same reports: the reports were checked by keyword and number of lines and were not kept. The second project lies in a directory of the first, and what the directory itself costs (longer paths, a larger listing, two more sentences "
          "in the goal) counts against the control session; a control with an empty directory was not run. The other project is of the same kind, not another kind of work. Three "
          "small tasks, one harness, the same model in every session, one day.", ""]
     Path(argv[0]).write_text("\n".join(L), newline="\n")
