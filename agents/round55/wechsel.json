@@ -60,6 +60,41 @@
    "quartile3": 79.2
   }
  },
+ "further": {
+  "allValidAnswers": {
+   "first": {
+    "answers": 628,
+    "below": 310
+   },
+   "second": {
+    "answers": 630,
+    "below": 397
+   }
+  },
+  "answersBelowByRoundByRun": [
+   {
+    "equal": 23,
+    "moreInTheFirst": 5,
+    "moreInTheSecond": 30,
+    "run": "run-1"
+   },
+   {
+    "equal": 19,
+    "moreInTheFirst": 6,
+    "moreInTheSecond": 33,
+    "run": "run-2"
+   }
+  ],
+  "belowUnderBothInTheSameRun": {
+   "answers": 254,
+   "deeperInTheSecond": 125,
+   "equal": 21,
+   "meanDifference": -1.81,
+   "medianFirst": 62.65,
+   "medianSecond": 60.15,
+   "shallowerInTheSecond": 108
+  }
+ },
  "reading": "the clause",
  "rounds": 58,
  "runs": 2,
