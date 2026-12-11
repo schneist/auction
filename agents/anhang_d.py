@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Appendix D of the article: calls, cost and duration of every series with model calls.
+
+    python3 agents/anhang_d.py OUT.md
+
+Calls and cost are summed from the result files of the series (one row a call, `costUsd` as the command-line tool
+reported it, at list price). Durations are not in the result files: PARTS holds, for every series, how many runs
+of `melden.sh` or `planer.sh` went side by side and the shortest and longest of them in seconds, as the README of
+the trial states them (taken there from the files `<name>.dauer` of ase `tools/lauf.sh`); None where none was kept.
+The second run of trial 52 cost less than the first because more of the question was read from the provider's cache
+(the same text had been sent minutes before); the answers are new ones. The same holds for runs 2 and 3 of trial 53.
+
+Check before anything is written: calls and cost of every series are those the README states (EXPECT, typed from
+the README, a second way to the sums), and the total is the sum of the rounded costs.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MODELS = ("haiku", "sonnet", "opus")
+
+# series: label, trial, result files, which runs count as new calls of this series (None: all)
+SERIES = [
+    ("Small rounds: pivot, pay-as-bid, the covered rule", 35, ["round35/serie.json"], None),
+    ("Small rounds: pivot in two other wordings", 37, ["round37/serie-rabatt.json", "round37/serie-rechnung.json"], None),
+    ("Small rounds: the trap, in two wordings", 38, ["round38/serie-klar.json", "round38/serie-rechnung.json"], None),
+    ("Large rounds: the central model", 41, ["round41/serie-gross.json"], None),
+    ("Large rounds: pivot and pay-as-bid", 42, ["round42/serie.json"], None),
+    ("Large rounds: list prices", 45, ["round45/serie.json"], None),
+    ("16 large rounds, two more runs", 47, ["round47/serie-pivot-pay-as-bid.json", "round47/serie-list-price.json"], ("run-2", "run-3")),
+    ("40 rounds with a discount: three rules around the deficit", 50, ["round50/serie.json"], None),
+    ("The same 40 rounds, two more runs", 52, ["round52/serie-haiku.json", "round52/serie-sonnet.json", "round52/serie-opus.json"], ("run-2", "run-3")),
+    ("58 more rounds where the pivot rule is short: the fee and the covered rule, three runs", 53,
+     ["round53/serie-haiku.json", "round53/serie-sonnet.json", "round53/serie-opus.json"], None),
+]
+EXPECT = {35: (1998, 25.09), 37: (1332, 9.51), 38: (1332, 24.09), 41: (240, 11.46), 42: (3570, 53.12), 45: (1785, 29.24),
+          47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70)}
+# trial -> (runs side by side, shortest s, longest s, waves one after the other) or None
+PARTS = {35: None, 37: None, 38: None, 41: (12, 242, 1323, 1), 42: (15, 1452, 2622, 1), 45: (15, 929, 1109, 1),
+         47: (None, 430, 2292, None), 50: (15, 552, 602, 2), 52: "4 waves of 15 side by side, 2363 s in all",
+         53: "3 waves (one a run) of 15 side by side, 3233 s in all"}
+
+
+def rows_of(files, runs):
+    out = []
+    for f in files:
+        data = json.loads((HERE / f).read_text())
+        out += [r for r in data["rows"] if runs is None or r["run"] in runs]
+    return out
+
+
+def table(series=SERIES, expect=EXPECT):
+    out = []
+    for label, trial, files, runs in series:
+        rows = rows_of(files, runs)
+        cost = {m: sum(r["costUsd"] or 0 for r in rows if r["bidder"] == m) for m in MODELS}
+        assert {r["bidder"] for r in rows} == set(MODELS), ("the three models", trial)
+        total = sum(cost.values())
+        calls, said = expect[trial]
+        assert len(rows) == calls and abs(total - said) < 0.011, ("calls and cost as the README states them", trial, len(rows), round(total, 4))
+        out.append({"label": label, "trial": trial, "calls": len(rows), "cost": {m: round(cost[m], 2) for m in MODELS}, "total": round(total, 2),
+                    "said": said})
+    return out
+
+
+def duration(trial):
+    p = PARTS.get(trial)
+    if p is None:
+        return "not kept"
+    if isinstance(p, str):
+        return p
+    side, low, high, waves = p
+    if side is None:
+        return f"parts of {low} to {high} s"
+    if waves == 1:
+        return f"{side} side by side, {low} to {high} s each"
+    return f"{waves} waves of {side} side by side, {low} and {high} s"
+
+
+def main(argv):
+    if len(argv) != 1:
+        print(__doc__, file=sys.stderr)
+        return 2
+    rows = table()
+    lines = ["## Appendix D: calls, cost and duration of every series", "",
+             "Cost is what the provider's command-line tool reported for each call, at list price, in USD. A series ran as several "
+             "runs side by side, each asking its cases one after the other; the duration is that of the runs.", "",
+             "| series | trial | calls | haiku | sonnet | opus | all | duration of the runs |", "|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['label']} | {r['trial']} | {r['calls']} | {r['cost']['haiku']:.2f} | {r['cost']['sonnet']:.2f} | {r['cost']['opus']:.2f} | "
+                     f"{r['said']:.2f} | {duration(r['trial'])} |")
+    total = round(sum(r["said"] for r in rows), 2)
+    lines.append(f"| all | | {sum(r['calls'] for r in rows)} | | | | {total:.2f} | |")
+    lines.append("")
+    Path(argv[0]).write_text("\n".join(lines), newline="\n")
+    print("\n".join(lines[5:]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

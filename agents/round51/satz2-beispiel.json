@@ -1,0 +1,64 @@
+{
+ "aAlone": {
+  "balance": 0,
+  "done": [
+   true
+  ],
+  "orders": [
+   {
+    "value": 500
+   }
+  ],
+  "pivot": [
+   100
+  ],
+  "suppliers": 100,
+  "surplus": 400
+ },
+ "aAndB": {
+  "balance": -21,
+  "done": [
+   true,
+   true
+  ],
+  "orders": [
+   {
+    "value": 500
+   },
+   {
+    "value": 1
+   }
+  ],
+  "pivot": [
+   79,
+   -20
+  ],
+  "suppliers": 80,
+  "surplus": 421
+ },
+ "bWithCostOfWaiting": {
+  "balance": 0,
+  "done": [
+   true,
+   false
+  ],
+  "orders": [
+   {
+    "value": 500
+   },
+   {
+    "value": 1,
+    "waiting": {
+     "amount": 1000,
+     "per": 1000
+    }
+   }
+  ],
+  "pivot": [
+   100,
+   0
+  ],
+  "suppliers": 100,
+  "surplus": 400
+ }
+}

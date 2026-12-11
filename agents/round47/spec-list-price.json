@@ -1,0 +1,39 @@
+{
+  "round40": "agents/round40/spec.json",
+  "rules": [
+    "list-price"
+  ],
+  "cap": {
+    "value": 10000,
+    "waiting": 300,
+    "lateCost": 4000
+  },
+  "valueTenths": [
+    5,
+    8,
+    12,
+    20
+  ],
+  "waitingTenths": [
+    0,
+    20
+  ],
+  "rounds": [
+    "klein-1p-kein-rabatt-1",
+    "klein-1p-kein-rabatt-5",
+    "klein-1p-grosser-rabatt-6",
+    "klein-1p-grosser-rabatt-8",
+    "klein-3p-kein-rabatt-5",
+    "klein-3p-kein-rabatt-7",
+    "klein-3p-grosser-rabatt-4",
+    "klein-3p-grosser-rabatt-8",
+    "gross-1p-kein-rabatt-6",
+    "gross-1p-kein-rabatt-9",
+    "gross-1p-grosser-rabatt-0",
+    "gross-1p-grosser-rabatt-9",
+    "gross-3p-kein-rabatt-0",
+    "gross-3p-kein-rabatt-6",
+    "gross-3p-grosser-rabatt-0",
+    "gross-3p-grosser-rabatt-1"
+  ]
+}

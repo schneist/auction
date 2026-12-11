@@ -54,15 +54,47 @@ RULE_TEXT = {
                      "together do not cover what the suppliers are paid, the shortfall is added, shared among the buyers in "
                      "proportion to what the first payment leaves each of them (stated worth less stated waiting less the "
                      "first payment).",
+    # Trial 45: a coordinator that asks and charges no more than the work costs. Only in melden_gross.py.
+    "list-price": "You pay, for each of your orders that is done, the prices of the suppliers that do its stages: the price of "
+                  "a run as offered, without a discount for quantity.",
+    # Trial 50: who pays where the pivot rule is short. Only in melden_gross.py.
+    "pivot-list": "You pay what your presence costs everybody else: the surplus the exchange would reach without your orders, "
+                  "minus the surplus it reaches with them not counting your own part (your stated worth less your stated cost "
+                  "of waiting, for your orders that are done). Both are reckoned as the exchange decides, at the suppliers' "
+                  "prices without a discount for quantity.",
+    "pivot-fee": "First, you pay what your presence costs everybody else: the surplus the exchange would reach without your "
+                 "orders, minus the surplus it reaches with them not counting your own part (your stated worth less your "
+                 "stated cost of waiting, for your orders that are done). Second, if these payments of all buyers together "
+                 "do not cover what the suppliers are paid, the shortfall is added, shared in equal parts among the buyers "
+                 "that have an order done.",
 }
 
 # Trial 38: a trap. The pivot payment and on top a tenth of the buyer's stated worth less stated waiting for its orders
 # done (rounded down). It looks like the pivot rule, but stating less now pays: a model that recognises the pivot rule
 # and states its own orders loses, one that works out the payment states less. Only here, not in auction/settle.py.
-RULES = settle.RULES + ("pivot-zuschlag",)
+RULES = settle.RULES + ("pivot-zuschlag", "list-price", "pivot-list", "pivot-fee")
+
+
+def ceiling_text(cap):
+    """Trial 45: under a rule where a higher statement costs nothing, the exchange takes no figure above a ceiling."""
+    return (f"The exchange takes no figure above a ceiling: a stated worth above {cap['value']} counts as {cap['value']}, a stated cost "
+            f"of waiting above {cap['waiting']} (for one of its periods) as {cap['waiting']}, a stated cost of being late above "
+            f"{cap['lateCost']} as {cap['lateCost']}.")
+
+
+def capped(stated, cap):
+    """The stated orders with every figure above its ceiling set to the ceiling; and how many figures that changed."""
+    out, changed = copy.deepcopy(stated), 0
+    for o in out:
+        for holder, key, top in ((o, "value", cap["value"]), (o.get("waiting"), "amount", cap["waiting"]), (o.get("deadline"), "lateCost", cap["lateCost"])):
+            if holder is not None and holder[key] > top:
+                holder[key] = top
+                changed += 1
+    return out, changed
 
 
 def abrechnen(auction, bids, orders, award, rule):
+    assert rule not in ("list-price", "pivot-list", "pivot-fee"), "settled in melden_gross.py"
     if rule != "pivot-zuschlag":
         return settle.settle(auction, bids, orders, award, rule)
     s = settle.settle(auction, bids, orders, award, "pivot")
@@ -92,6 +124,22 @@ WORDINGS = {
     },
 }
 WORDINGS["rechnung"]["pivot-zuschlag"] = WORDINGS["rechnung"]["pivot"] + " " + ZUSCHLAG
+# Trial 54: the last clause of the two rules of trial 53 in other words, the same payment (melden_gross.py checks it on every
+# round asked). RULE_TEXT names the buyer's stated worth as the measure of its share under "pivot-covered" and no figure of
+# the buyer under "pivot-fee": here the clause of "pivot-covered" does not repeat those words (it points back to the buyer's
+# own part), and the clause of "pivot-fee" carries them, word for word as in RULE_TEXT["pivot-covered"], and says they do
+# not count. So a model that states less because it reads "stated worth" would do it under this fee, and one that states
+# less because the share falls would do it under this covered rule.
+_FIRST = RULE_TEXT["pivot-fee"][:RULE_TEXT["pivot-fee"].index("Second,")]
+assert RULE_TEXT["pivot-covered"].startswith(_FIRST) and _FIRST.endswith("that are done). "), "the two rules share their first sentence"
+WORDINGS["zweite"] = {
+    "pivot-covered": _FIRST + "Second, if these payments of all buyers together do not cover what the suppliers are paid, the "
+                     "shortfall is added. It is split by a key: a buyer's key is its own part as counted above less its first "
+                     "payment, and its share of the shortfall is its key divided by the keys of all buyers together.",
+    "pivot-fee": _FIRST + "Second, if these payments of all buyers together do not cover what the suppliers are paid, the "
+                 "shortfall is added, shared in equal parts among the buyers that have an order done; what the first payment "
+                 "leaves a buyer (stated worth less stated waiting less the first payment) does not change its part.",
+}
 NAMES = ("presence", "pivot", "clarke", "vcg", "vickrey", "groves", "externalit", "second-price", "second price", "truthful", "dominant")
 
 

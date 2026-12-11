@@ -2037,3 +2037,897 @@ none asked for a command. Durations (`.dauer`, read on Harrysole): 4180 s (pivot
   (`9a518b46…`). The raw answers are on Harrysole, not here; the evaluation ran there and was not repeated.
 - Not run: the probe with `gemini-4-neon-medium` (weekly limit at 47 %, the condition was 50 %).
 - Limits: one run per case; one Gemini model, the smallest offered; all buyers of a round are the same model.
+
+## Trial 45: a coordinator that asks and charges list prices (2026-12-09)
+
+`melden_gross.py` (rule `list-price`), `decke_probe.py`, `round45/`. The claim of trials 41 and 42, "a central
+coordinator has to ask for the values and cannot learn them", was never measured: trial 41 gives the coordinator the
+true values (review of 09.12. in ase, `knowledge/o71/gegenpruefung-jaamas.md`, A1). Here it asks. The questions are
+those of trial 42 with one change, the payment: "You pay, for each of your orders that is done, the prices of the
+suppliers that do its stages: the price of a run as offered, without a discount for quantity." A higher statement
+then costs nothing, so the exchange takes no figure above a ceiling, and says so (a worth of 10 000, 300 for a
+period of waiting, 4 000 for being late; the largest true figures are 1498, 30 and 396). The clearing is the
+exchange's on the stated orders, as before; what a model would lose by planning itself is trial 41.
+
+The 595 buyers of the 80 rounds, haiku, sonnet and opus, one run each: 1785 calls, 29.24 USD (haiku 0.73, sonnet
+9.83, opus 18.68; the 48 of the probe, 0.85 USD, taken over: same prompts, compared byte by byte; estimated from
+the probe 31.54 USD), 15 runs side by side, 929 to 1109 s each; evaluation 326 s. All 1785 answers are valid, none
+states a figure above a ceiling.
+
+| | haiku | sonnet | opus |
+|---|---|---|---|
+| states its own orders | 544 of 595 | 87 | 48 |
+| states a worth above the true one, for an order | 22 | 292 | 427 |
+| has an order at the ceiling of the worth | 21 | 219 | 385 |
+| mean stated worth, of the true worth | 129.2 % | 439.7 % | 663.7 % |
+| orders worth more than their cheapest list price (722 of 886): stated higher | 26 | 377 | 538 |
+| orders worth at most that price (164): stated lower / higher | 25 / 0 | 156 / 0 | 147 / 0 |
+| a statement alone gains / loses for the buyer | 4 / 0 | 37 / 28 | 43 / 17 |
+| all buyers at once, surplus | 99.94 % [99.85; 100.00] | 97.56 % [96.27; 98.68] | 98.85 % [97.95; 99.48] |
+| minus the queue of trial 40 (96.24 %), points | +3.70 [2.59; 4.90] | +1.33 [0.04; 2.48] | +2.62 [1.34; 3.89] |
+| minus pay-as-bid with the same model (trial 42), points | +7.12 [4.17; 10.51] (79 rounds) | +0.14 [−1.37; 1.56] | −0.39 [−1.32; 0.35] |
+| rounds at the optimum / below the queue, of 80 | 76 / 0 | 51 / 10 | 55 / 6 |
+
+In brackets: 95 % of 10 000 draws of the rounds with replacement; the variation between rounds only, one run a case.
+
+- Asked without a price on the answer, the two stronger models do not state their orders: opus states a worth above
+  the true one in 427 of 595 cases and has an order at the ceiling in 385, sonnet in 292 and 219. They do it where
+  it pays: for an order worth more than its list price they state more (opus 538 of 722 orders, sonnet 377), for an
+  order worth less they state less, so that it is not done at a loss (147 and 156 of 164, never more).
+- haiku states its own orders in 544 of 595 cases, also here where another statement costs nothing. Under
+  pay-as-bid it did in 198 of 594, where its own orders earn nothing.
+- The coordinator then knows who wants an order done, but no longer how much. It loses 2.44 % (sonnet) and 1.15 %
+  (opus) of the surplus, 64.9 % and 30.6 % of what the exchange gains over the queue (3.76 points). That is about
+  what pay-as-bid loses with the same models (2.58 % and 0.76 %; the differences are within their intervals). With
+  haiku it loses 0.06 %.
+- So the sentence of trial 41 holds in a weaker form than it was written: a coordinator that asks and does not
+  price the answer gets overstated answers from the stronger models and loses a part of the exchange's gain, between
+  a third and two thirds on these rounds; it does not fall below the queue on average (sonnet in 10 of 80 rounds,
+  opus in 6). Under pivot the same models state their own orders in 1785 of 1785 cases.
+- Alone, an overstatement rarely pays (opus gains in 43 cases and loses in 17, sonnet 37 and 28; summed over the
+  595 cases opus gains 725, sonnet loses 4526): the others stating their true orders, a place is seldom scarce
+  enough. The loss comes when all overstate at once.
+- Probe before the series (`round45/probe.json`, 2 rounds, 16 buyers): own orders haiku 15, sonnet 3, opus 1 of 16;
+  surplus 99.56 %, 93.42 %, 98.80 %.
+- Checks (L#27, L#33): the list-price payment by two ways for every buyer (the sum of the item prices; the solver's
+  price function on the bids without their rules), summed over the buyers what the suppliers are paid in a round
+  without a discount and at least that with one (asserted on all 80 rounds); the buyer's own orders gain nothing; at
+  every clearing of stated orders the true surplus is at most the optimum and the stated surplus at least that of the
+  plan of the true orders in stated figures (asserted). Before figures of this size: `decke_probe.py`, the solver
+  against trying every way on 400 small rounds with figures up to the ceilings (484 orders at the ceiling of the
+  worth), no difference. The prompts of trial 42 are unchanged by the new code (probe: fingerprint `f24e8b92…`).
+  Gegenproben (`tools/gegenprobe.sh` of ase): the solver taking no order at the ceiling, red in `decke_probe.py`
+  (solver 0, every way 8295) and in `auswerten` ("the solver below a plan it could have taken"); the solver seeing
+  no worth above 5000, red (status inexact); the list-price payment off by one, red at the comparison of the two ways.
+- Limits: one run per case; three models of one provider (Gemini not asked); the coordinator clears with the solver,
+  not a model; the ceilings are a choice (about seven to ten times the largest true figure), and another choice may
+  give another loss; the rule charges list prices and keeps the discount, a coordinator that passed the discount on
+  was not tried; a coordinator could answer overstatement in ways not tried here (a budget of priority points, a
+  price on priority, the priority menu of `theorie.md` in ase).
+
+## Trial 46: what makes pay-as-bid lose surplus, from the answers of trial 42 (2026-12-09)
+
+`mischung.py`, `round46/mischung.json`. A calculation on the kept answers of trial 42 (branch `rohdaten`,
+`v42.tgz`), no model call, 225 s. A buyer of trial 42 answered without seeing the others, so its statement can be
+set next to statements of other models. All figures under pay-as-bid, the true surplus of the clearing of the
+statements as a share of the exchange's surplus at true statements, on the 80 rounds.
+
+Mixed rounds: every buyer of a round is haiku, sonnet or opus, drawn at random, three draws a round.
+
+| | surplus |
+|---|---|
+| every buyer the same model (trial 42) | haiku 92.81 % (79 rounds), sonnet 97.42 %, opus 99.24 % |
+| mixed, 240 draws | 96.12 % |
+| mixed, the 237 draws in which every model has its round alone | 96.06 % |
+| the same draws, the rounds of the models alone, weighted by their buyers | 96.34 % |
+| one haiku among opus / among sonnet | 98.23 % / 96.56 % |
+| one sonnet among opus / among haiku | 99.08 % / 92.29 % (79 rounds) |
+| one opus among sonnet / among haiku | 97.52 % / 91.77 % (79 rounds) |
+
+Even shading: every buyer states the same share of its true worth, no model takes part.
+
+| share of the worth | 10/10 | 8/10 | 6/10 | 5/10 | 4/10 | 3/10 |
+|---|---|---|---|---|---|---|
+| costs of time as they are | 100.0 % | 99.18 % | 94.79 % | 89.56 % | 78.32 % | 64.89 % |
+| costs of time scaled alike | 100.0 % | 99.29 % | 97.36 % | 95.03 % | 86.45 % | 74.52 % |
+
+- Mixing the models costs little by itself: a mixed round reaches 96.06 % where the rounds of its models alone
+  give 96.34 %; it is below the worst of its models alone in 19 of 237 draws and above the best in 1.
+- One buyer of another kind moves a round: a haiku among opus costs a point (98.23 % against 99.24 %), and an opus
+  among haiku lowers the surplus too (91.77 % against 92.81 %), although opus alone loses least.
+- An even shading is not harmless. The models state 29.6 % (sonnet) to 35.8 % (opus) of the true worth on average
+  and lose 2.58 % and 0.76 %; every buyer stating 3/10 of its worth would lose 35.11 %, with the costs of time
+  scaled alike 25.48 %. So the models do not shade by a share. Measured on the orders whose worth is above the
+  cheapest list price of their stages (721 or 722 of 884 or 886), the stated worth is at the median 1.22 times
+  (sonnet), 1.36 times (haiku) and 1.57 times (opus) that price: they state a little more than the work costs. The
+  guess of the review of 09.12. (a like shading keeps the order of the orders and with it the surplus) is refuted
+  by this: a like shading by a share drops the orders whose shaded worth is below their price.
+- Checks (L#27, L#33): a round in which every buyer is the same model gives the surplus trial 42 wrote for it
+  (asserted, 239 rounds; the one round haiku has no answer in is left out as there); the share 10/10 gives the
+  optimum in every round (asserted); at every clearing the true surplus is at most the optimum and the stated
+  surplus at least that of the plan of the true orders in stated figures (asserted). Gegenproben
+  (`tools/gegenprobe.sh` of ase): true orders in place of the stated ones, and the suppliers' pay not subtracted:
+  both red at the comparison with trial 42. The figures on the list price are from a script of the session, not in
+  the repository.
+- Limits: the statements are those of one run of trial 42; Gemini is not in the mix (its answers are on the user's
+  computer); the draws are 3 a round.
+
+
+## Trial 47: the same cases three times, what differs between runs (2026-12-09)
+
+Trials 42 and 45 asked every case once. Here 16 of the 80 large rounds (two of each setting, drawn with
+`random.Random(47)`; 123 buyers) are asked two more times under pivot, pay-as-bid and the list-price rule of trial
+45, with haiku, sonnet and opus: 2214 new calls, none failed, 28.53 USD (34.45 had been named), the part runs took
+430 to 2292 s. Run 1 is the answer of trials 42 and 45; the questions are the same files, byte for byte.
+`round47/spec-*.json`, `round47/serie-*.json` (the evaluation of `melden_gross.py`), `wiederholung.py`,
+`round47/wiederholung.json`. Two answers of opus under the list-price rule were not JSON (run 2); their cases and
+the two rounds they belong to are left out for opus there (121 cases, 14 rounds).
+
+| rule | model | own orders stated, runs 1 / 2 / 3, of 123 | in all three / in none / mixed | median stated worth, of the true | joint surplus, runs 1 / 2 / 3 | rounds with the same surplus in all runs | largest spread of a round |
+|---|---|---|---|---|---|---|---|
+| pivot | haiku | 123 / 123 / 123 | 123 / 0 / 0 | 100 / 100 / 100 % | 100 / 100 / 100 % | 16 of 16 | 0 |
+| | sonnet | 123 / 123 / 123 | 123 / 0 / 0 | 100 / 100 / 100 % | 100 / 100 / 100 % | 16 of 16 | 0 |
+| | opus | 123 / 123 / 123 | 123 / 0 / 0 | 100 / 100 / 100 % | 100 / 100 / 100 % | 16 of 16 | 0 |
+| pay-as-bid | haiku | 35 / 36 / 40 | 12 / 52 / 59 | 41.5 / 41.5 / 40.8 % | 91.63 / 91.30 / 88.43 % | 7 of 16 | 33.02 points |
+| | sonnet | 0 / 1 / 1 | 0 / 122 / 1 | 25.2 / 25.9 / 25.2 % | 96.75 / 96.71 / 91.33 % | 3 of 16 | 82.09 points |
+| | opus | 0 / 5 / 4 | 0 / 116 / 7 | 39.1 / 39.3 / 39.6 % | 99.10 / 98.29 / 98.47 % | 7 of 16 | 25.37 points |
+| list-price | haiku | 116 / 105 / 114 | 94 / 0 / 29 | 100 / 100 / 100 % | 99.93 / 99.77 / 99.79 % | 14 of 16 | 2.15 points |
+| | sonnet | 22 / 19 / 14 | 3 / 81 / 39 | 100 / 140.6 / 118.9 % | 96.95 / 97.18 / 97.61 % | 7 of 16 | 22.84 points |
+| | opus | 8 / 9 / 7 (of 121) | 2 / 103 / 16 | 753.1 / 776.4 / 786.9 % | 97.38 / 96.67 / 97.80 % | 6 of 14 | 22.84 points |
+
+- Under pivot nothing differs: 1107 of 1107 statements are the own orders, and every round ends at the optimum
+  in every run. The result does not depend on the model and not on the run.
+- Under the other two rules the direction is the same in every run and the single statement is not. Counts and
+  medians hardly move (opus states a worth above the true one in 89, 87 and 90 cases under the list-price rule,
+  sonnet in 62, 70 and 66; under pay-as-bid the median is 25 to 26 % for sonnet and 39 to 40 % for opus), but
+  the same worth in all three runs is stated in only 17 to 24 of 123 cases under pay-as-bid and in 50 (sonnet) and
+  92 of 121 (opus) under the list-price rule.
+- What a round ends at is to a large part the luck of the run. One round of sonnet under pay-as-bid
+  (`gross-1p-grosser-rabatt-0`) ends at 100, 96.4 and 17.9 % of its optimum. Of the variation of a round's share
+  the part between runs of the same round is 29.4 % (haiku), 92.2 % (sonnet) and 56.7 % (opus) under pay-as-bid
+  and 65.0 to 77.2 % under the list-price rule (standard deviation between runs 4.15 to 11.70 and 0.35 to 4.43
+  points, between rounds 3.39 to 10.85 and 0.20 to 3.26). So "below the queue in k rounds" is not a property of
+  those rounds.
+- Over the 16 rounds together a model's surplus moves between runs by up to 5.42 points (sonnet under
+  pay-as-bid, 96.75 to 91.33 %). The order of the models under pay-as-bid is the same in every run (opus,
+  sonnet, haiku), but run 3 of sonnet (91.33 %) is below run 1 of haiku (91.63 %).
+- Does an interval over rounds from one run see this? The standard deviation of the three runs' shares against
+  that of run 1 with its rounds drawn again (10 000 draws): 1.76 against 3.56 (haiku), 3.12 against 1.29
+  (sonnet), 0.43 against 0.67 (opus) under pay-as-bid; 0.09 against 0.06, 0.34 against 1.68, 0.57 against 1.92
+  under the list-price rule. In four of six it is wide enough, in one about as wide, and for sonnet under
+  pay-as-bid it is too narrow: the round that fell to 17.9 % in run 3 did not fall in run 1. Three runs give a
+  rough standard deviation only.
+- Checks (L#27): every row and every joint clearing of run 1 is that of trial 42 or 45, on all fields those
+  trials wrote (1251 compared, asserted); the split of the variation and the drawing of rounds by hand on made
+  cases (asserted). Gegenproben (`tools/gegenprobe.sh` of ase): run 2 compared in place of run 1, red at the
+  comparison; the part of the runs not taken out of the variation between rounds, red at the hand case; four
+  times as many rounds drawn, red at the hand case. The first run of the comparison was red for another reason
+  (trial 42 was written before the evaluation had the fields of trial 45); it now compares the fields the earlier
+  trial has.
+- Limits: 16 rounds, three runs, one prompt; in run 1 the 16 rounds are below the 80 for every model under
+  both rules, by 0.01 to 1.47 points (haiku under pay-as-bid 91.63 against 92.81 %, opus under the list-price
+  rule on 14 rounds 97.38 against 98.85 %), so they are not a small copy of the 80; Gemini is not repeated.
+
+## Trial 48: what money from outside buys, pivot against pivot at list prices on the rounds of trial 32 (2026-12-09)
+
+A calculation, no runs (`anwendung_listenpreis.py`, `round48/subvention.json`; the figures around it in
+`subvention.py`). The question behind it: the pivot rule is short where suppliers give a discount for quantity
+(trials 28 and 32). Somebody has to pay for that: money from outside (a tax, the overhead of a firm, the operator),
+the buyers by a fee or a share (pivot-covered), or the work done (pivot at list prices, trial 43, which never needs
+money and stays truthful). What does a unit of money from outside buy against the last one?
+
+Where the shortfall comes from, by hand and at the solver (`subvention.py`, asserted): n buyers with one order
+each at one supplier whose every further run costs the list price p less a fixed part f. The supplier gets
+n × p − (n − 1) × f; under pivot every buyer pays what its presence costs the others, p − f; the exchange is short
+by f, one fixed part a session, however many share it (p = 100, f = 40: payments of 60, balance −40 for n = 2, 3,
+5). With a discount on all units from n runs every buyer pays p − n × f (−20 for n = 3: the exchange pays the
+buyers).
+
+The 600 rounds of trial 32 with the measured line (same seed, same order of draws), cleared with the bids as they
+are and as if no supplier gave a discount:
+
+| waiting | units | money from outside (sum of the shortfalls) | surplus lost at list prices | lost for a unit of money from outside | list prices over the purchase in turn |
+|---|---|---|---|---|---|
+| weit | 3 | 51 115 | 20 085 (1.40 %) | 0.39 | 7 584 |
+| weit | 6 | 47 575 | 18 846 (1.42 %) | 0.40 | 2 025 |
+| weit | 12 | 42 877 | 13 692 (0.98 %) | 0.32 | 0 |
+| eng | 3 | 19 592 | 33 808 (5.66 %) | 1.73 | 23 440 |
+| eng | 6 | 42 665 | 50 047 (8.83 %) | 1.17 | 10 290 |
+| eng | 12 | 70 093 | 63 120 (8.88 %) | 0.90 | 0 |
+
+- A subsidy moves money, it does not lose it; what is lost is what raising it costs. So the fifth column is a
+  threshold: pivot with money from outside leaves more than pivot at list prices if raising a unit costs less than
+  that. Where the costs of waiting differ widely a unit buys 0.32 to 0.40 of surplus, where they are close 0.90 to
+  1.73.
+- With 12 units (nothing scarce) the exchange at list prices brings nothing over the purchase in turn: all the
+  exchange gains there is the sharing of sessions, and that is what needs money from outside or a rule under which
+  the statements are no longer safely true.
+- Against the purchase in turn (the exchange's whole gain for a unit of net shortfall, from the files of trial
+  32): below 1 in 8 of the 9 settings with a net shortfall (0.26 to 0.90), once 1.53. Over the 12 settings of
+  trial 32 the net shortfall is 10.4 to 19.1 % of what the suppliers get in 9, and the balance is positive in 3.
+- On the 80 large rounds (trials 42, 43) nothing from outside is needed over the rounds together: the exchange
+  keeps 9 021 (9 438 less 417 in 5 rounds). Under pivot 137 of 595 buyers gain exactly nothing, so any fee above
+  zero leaves them worse off than staying away; an even fee that covers each of the 5 rounds (4 to 28 a buyer)
+  does so for 10 of 29, all of them buyers with a gain of zero.
+- Checks (L#27, L#33): surplus, purchase in turn, payments to the suppliers, balance under pivot and rounds short
+  of every setting are those of trial 32, to the unit (asserted); the clearing at list prices costs quantity times
+  list price (asserted); its worth by a second way, the buyers' own worth of `settle.py` (asserted); never above
+  the optimum; the buyers' payments cover the suppliers (asserted). Gegenproben (`tools/gegenprobe.sh` of ase):
+  another seed is red at the comparison with trial 32; the discount left in the second clearing is red at
+  "quantity times list price". A second run gives the same file. 135 s.
+- Limits: no models; the worths are assumed (1 to 20 % of what a human costs); the line of trial 31 is used far
+  beyond what was measured; only the application without places; the suppliers' bids are fixed, and with money
+  from outside a supplier that asks for a larger fixed part is paid from it; what raising a unit of money costs
+  is not measured here.
+
+## Figure 1 of the article (2026-12-09)
+
+`abbildung1.py` reads the result files of trials 40, 42, 44 and 45 and writes `artikel/abbildung1.json` and
+`artikel/abbildung1.svg`: the true surplus as a share of the optimum on the 80 large rounds by rule and model, with
+95 % intervals over rounds (10 000 draws, one generator a row), and the queue as a line. No runs. The intervals
+under pay-as-bid for haiku, sonnet and opus are new here: 92.81 % [89.34; 95.85], 97.42 % [96.33; 98.44],
+99.24 % [98.77; 99.63]. Checks (asserted): the shares are those the trials wrote; the queue is the 96.24 % of
+trial 40 from the exact means of its rounds; the intervals of trials 44 and 45, drawn there with another
+generator, are met within 0.1 points (four bounds differ in the second decimal). Gegenproben
+(`tools/gegenprobe.sh` of ase): a share of 99 in place of 100 hundredths, red at the shares of the trials; the
+contract net in place of the queue, red at 96.24; the middle half in place of the 95 % interval, red at the
+earlier intervals. The figure was rendered and looked at.
+
+## Table of the article: output tokens of a statement (2026-12-10)
+
+`tokens.py` reads the rows of trials 42 and 44 and writes `artikel/tokens.json`: the mean output tokens of a call
+under pivot and under pay-as-bid on the 595 cases, by model, and the ratio of the two; for the three models billed
+by the call also the ratio of the cost. No runs.
+
+| | haiku | sonnet | opus | gemini-hydrogen-low |
+|---|---|---|---|---|
+| pivot | 614 | 295 | 229 | 648 |
+| pay-as-bid | 3366 | 1041 | 995 | 1641 |
+| ratio | 5.48 | 3.53 | 4.36 | 2.53 |
+| ratio of the cost | 2.84 | 1.65 | 1.71 | not billed by the call |
+
+The figures were first computed on 9 December in the session and went into the drafts without a script; this
+script was written when a check of the draft's numbers against the result tables found none for them. One figure
+is corrected: the drafts had 4.34 for opus, the quotient of the rounded means (995 / 229); from the exact means
+(995.39 / 228.54) it is 4.36. Checks (asserted): 595 calls a cell; the cost of a cell summed over its rows is the
+cost the trial's summary has for all cases (to 0.0001 USD); the other eleven means and ratios are those of
+9 December. Gegenproben (`tools/gegenprobe.sh` of ase): the ratio turned round, red at the earlier figures; only
+calls above 300 tokens, red at 595 calls; one call left out of the sum, red at the earlier means. A second run
+writes the same file.
+
+## Trial 49 (set-up): a third provider through the Codex CLI (2026-12-10)
+
+The user wants a third provider "as with Gemini": on Harrysole, through the user's own login and a command-line
+client, not through an API key. `melden_codex.sh` is `melden_agy.sh` for `codex exec`: one call a case in an empty
+directory, read-only; it keeps the events (`codex.jsonl`), the last message and a `result.json` in the shape
+`melden_gross.py auswerten` reads. A call in which the model ran a command or asked for one gets no result and
+counts as "no result", because the other models answered without tools.
+
+Not checked against the real client: the flags (`--model`, `--sandbox read-only`, `--skip-git-repo-check`,
+`--json`, `--output-last-message`) and the shape of the events are from memory. Tried here only against a
+stand-in that prints events of that shape: an answer (the answer of opus to `gross-1p-kein-rabatt-9-k0-pay-as-bid`
+of the probe of trial 42) evaluates to the figures of the original (58.2 % of the true worth, gain 538, no surplus
+lost); a call with an event `command_execution` and a call without a last message end with exit 1 and no
+`result.json`, and `auswerten` counts both as "no result"; without `ASE_KOSTEN` the script does not start. No
+model was called. The request to the session on Harrysole is `OPENAI_O71_20261210.md` in ase: first whether the
+client is there and how it is called, then a probe on the 32 cases of the probe of trial 42.
+
+## Trial 50 (probe): who pays where the pivot rule is short, three rules with models (2026-12-10)
+
+`melden_gross.py` (rules `pivot-list`, `pivot-fee`, `pivot-covered`; command `raster`), `round50/`. Under the pivot
+rule the models state their orders (trial 42), but with discounts for quantity the buyers' payments can fall short
+of what the suppliers are paid: in 5 of the 80 rounds (trial 43). The ways to close the gap were only calculated
+(trials 43 and 48) or measured on the small rounds (the covered rule, trial 35: opus states its orders in 68 of 220 cases). Here the buyers of two of the 5
+rounds are asked under three rules, with the questions of trial 42 and only the payment changed:
+
+- `pivot-list`: the exchange decides and settles as if no supplier gave a discount (trial 43); the question says so
+  ("minus what the suppliers ask at their prices without a discount for quantity … what a discount saves, the
+  exchange keeps").
+- `pivot-fee`: the pivot payment, and a shortfall "shared in equal parts among the buyers that have an order done".
+- `pivot-covered`: the pivot payment, and a shortfall shared in proportion to what the pivot payment leaves each
+  buyer of its stated worth (`auction/settle.py`).
+
+The rounds: `klein-1p-grosser-rabatt-3` (4 buyers, all served, pivot short by 110) and `gross-3p-grosser-rabatt-1`
+(8 buyers, 3 served, short by 54). 12 buyers, 3 rules, haiku, sonnet and opus, one run: 108 calls, all valid,
+1.59 USD (haiku 0.04, sonnet 0.50, opus 1.06), said before: at most 2 USD. haiku 253 s, sonnet 201 s, opus in
+three parts of 47, 84 and 143 s with the cost summed in between; evaluation 5 s.
+
+| of 12 buyers | haiku | sonnet | opus |
+|---|---|---|---|
+| `pivot-list`: states its own orders | 11 | 12 | 12 |
+| `pivot-fee`: states its own orders | 11 | 11 | 12 |
+| `pivot-covered`: states its own orders | 11 | 12 | 5 |
+| `pivot-covered`: states a worth below the true one / gains by its statement | 1 / 1 | 0 / 0 | 7 / 5 |
+| all buyers at once, surplus of the optimum (5383): `pivot-list` | 5172 | 5273 | 5273 |
+| `pivot-fee` | 5383 | 5383 | 5383 |
+| `pivot-covered` | 5383 | 5383 | 5243 |
+| buyers' payments minus suppliers' pay: `pivot-list` / `pivot-fee` / `pivot-covered` | 384 / 0 / 0 | 288 / 0 / 0 | 288 / 0 / 0 |
+| mean output tokens: `pivot-list` / `pivot-fee` / `pivot-covered` | 1186 / 900 / 1415 | 487 / 515 / 549 | 273 / 551 / 1020 |
+
+Without a model (`raster`, `round50/raster-probe.json`): of the 66 statements of the grid of the 12 buyers, the
+others at their true orders, none gains under `pivot-list`, none under `pivot-fee`, 13 gain under `pivot-covered`
+(for 6 of the 12 buyers, at most 20).
+
+- Under `pivot-list` and under `pivot-fee` the models state their orders as under the pivot rule, in 35 and 34 of
+  36 cases. The three exceptions change nothing for the buyer or cost it: under `pivot-fee` haiku and sonnet state
+  a worth of 1 for the same order that is not done either way (gain 0); under `pivot-list` haiku states more for an
+  order that is then done at a loss (gain −197, surplus −101).
+- Under `pivot-covered` opus states a worth below the true one in 7 of 12 cases and says why ("shrinking the stated
+  surplus that sets our share of any supplier-payment shortfall"); 5 of the 7 gain (4 to 14), one loses 121 and
+  costs the round 140 of 3072. As on the small rounds (trial 35) the share that grows with the stated worth is what
+  a model that works out the payment shades against; the equal part of `pivot-fee` gives it nothing to shade, and
+  opus states its orders there in 12 of 12 cases.
+- What each rule costs here, at the orders as stated by sonnet and opus: `pivot-list` loses the 110 of the small
+  round (the exchange does not use the discount, 2962 of 3072) and keeps 288 in the large one, where its plan is
+  the optimum and the buyers pay list prices; `pivot-fee` and `pivot-covered` cover the suppliers exactly.
+- Two rounds, one run, 12 buyers: a probe. It says the questions work and what a series costs, not how often.
+
+Checks. Every figure of the rules has a second way: under `pivot-list` the payments at the true orders (1715 and
+1183), the worth of the plan at the real prices (2962 and 2311) and its cost at list prices equal trial 43
+(`round43/listenpreis.json`), and the balance under the pivot rule equals trial 43 (−110, −54); the real cost of a
+plan by the price function of the solver equals the total of the clearing; `pivot-covered` equals `settle.py` on
+all 66 statements of the grid; the fee by hand: 110 over 4 buyers served is 28, 28, 27, 27 on pivot payments of 434,
+83, 982, 166, so 462, 111, 1009, 193 and 1775 in all, what the suppliers are paid; 54 over 3 is 18 each. Four
+counter-checks went red for the expected reason: `pivot-list` paying the stated worth ("a statement of the grid
+gains", 261), list prices that keep the discount ("payments, worth and cost at list prices as trial 43"), a fee
+also for buyers not served ("equal parts that cover the suppliers", parts 7, 7, 7, 7, 7, 7, 6, 6), the real cost
+counted double (3550 for 1775). The questions of trial 42 are unchanged by the new rules (32 prompts, fingerprint
+`f24e8b92…0aed`, 669 s), and the evaluation of the probe of trial 42 gives `round42/probe.json` again but for the
+five fields added since trial 45 (135 s).
+
+A series, from the cost of the probe (1.5939 USD for 12 buyers, so 0.1328 a buyer under three rules and three
+models): the 5 rounds with a shortfall, 29 buyers, three runs, 675 new calls, about 9.96 USD; the 40 rounds with a
+discount, 286 buyers, one run, 2466 new calls, about 36.39 USD; all 80 rounds, 595 buyers, 5247 new calls, about
+77.44 USD. The buyers of the probe differ in cost from the mean buyer, so these are estimates.
+
+## Trial 50: who pays where the pivot rule is short, series on the 40 rounds with a discount (2026-12-10)
+
+`melden_gross.py`, `wer_zahlt.py`, `round50/` (`spec.json`, `serie.json`, `wer-zahlt.json`). The three rules of the
+probe above on all 40 rounds whose suppliers give a discount for quantity (the only rounds where the pivot rule can
+be short and where list prices differ): 286 buyers, haiku, sonnet and opus, one run. 2574 calls, the 108 of the
+probe taken over (same prompts, compared byte by byte), all valid: 36.35 USD (haiku 0.83, sonnet 11.65, opus 23.86),
+34.76 USD of it new; said before: at most 40 USD for the series, estimated from the probe 36.39. Two halves of 20
+rounds, 15 runs side by side, 552 s and 602 s, the cost summed every 15 s by a guard that ends the runs at 39 USD
+(not reached); questions with their checks 531 s, evaluation 524 s.
+
+| | | haiku | sonnet | opus |
+|---|---|---|---|---|
+| states its own orders, of 286 | `pivot` (trial 42, same rounds) | 286 | 286 | 286 |
+| | `pivot-list` | 285 | 283 | 286 |
+| | `pivot-fee` | 285 | 274 | 283 |
+| | `pivot-covered` | 282 | 277 | 127 |
+| states a worth below the true one / gains / loses by its statement | `pivot-list` | 0 / 0 / 1 | 2 / 0 / 1 | 0 / 0 / 0 |
+| | `pivot-fee` | 1 / 0 / 0 | 12 / 0 / 1 | 3 / 0 / 0 |
+| | `pivot-covered` | 4 / 1 / 0 | 8 / 0 / 0 | 159 / 12 / 5 |
+| all buyers at once, surplus of the optimum | `pivot-list` | 99.02 % [98.28; 99.57] | 99.04 % [98.32; 99.58] | 99.07 % [98.36; 99.62] |
+| | `pivot-fee` | 100.00 % | 99.99 % [99.96; 100.00] | 100.00 % |
+| | `pivot-covered` | 100.00 % | 100.00 % | 99.64 % [99.24; 99.94] |
+| rounds at the optimum, of 40 | `pivot-list` / `pivot-fee` / `pivot-covered` | 25 / 40 / 40 | 25 / 39 / 40 | 26 / 40 / 35 |
+| buyers' payments minus suppliers' pay, all rounds | `pivot` (at the true orders, trial 43) | 3895 | 3895 | 3895 |
+| | `pivot-list` | 13760 | 13674 | 13664 |
+| | `pivot-fee` | 4312 | 4312 | 4312 |
+| | `pivot-covered` | 4312 | 4312 | 3706 |
+| rounds where the payments are short / by how much | `pivot` | 5 / 417 | 5 / 417 | 5 / 417 |
+| | each of the three rules | 0 / 0 | 0 / 0 | 0 / 0 |
+| mean output tokens | `pivot` / `pivot-list` / `pivot-fee` / `pivot-covered` | 645 / 871 / 995 / 1279 | 301 / 454 / 546 / 535 | 230 / 272 / 497 / 867 |
+
+In brackets: 95 % of 10 000 draws of the rounds with replacement (`abbildung1.interval`); the variation between
+rounds only, one run a case.
+
+- Two of the three ways keep the statements. Under `pivot-list` 854 of the 858 statements are the buyer's own
+  orders, under `pivot-fee` 842, and under neither does one statement gain. Of the 16 others under `pivot-fee`, 15
+  change nothing for the buyer (13 state less than 1 % of the true worth, 2 of sonnet 43 and 45 %) and one of
+  sonnet, at 0.3 % of the true worth, loses 18;
+  under `pivot-list` haiku loses 197 and sonnet 67 with one statement each.
+- The covered rule does not, for the model that works the payment out: opus states a worth below the true one in
+  159 of 286 cases. 12 of them gain (1 to 23), all in the 5 rounds where the pivot rule is short, where opus states
+  its own orders in 15 of 29 cases; 5 lose (41 to 243); 142 change nothing for the buyer. Together they cost 0.36 %
+  of the surplus and 5 rounds leave the optimum. haiku and sonnet state their orders (282 and 277 of 286).
+- What each way costs with the orders as stated: `pivot-list` gives up 0.93 to 0.98 % of the surplus (the rule
+  itself gives up 0.93 % at the true orders, 174300 of 175930, trial 43) and leaves the exchange 13664 to 13760;
+  `pivot-fee` keeps the surplus (one round of sonnet below the optimum, by 18) and the buyers served pay the 417
+  themselves, in equal parts; the exchange is left with the 4312 the pivot rule brings in the 35 rounds where it is
+  not short.
+- So the gap of the pivot rule can be closed by the buyers without moving the stronger model from its orders, if
+  the part does not grow with what a buyer states. Limits: one run a case (trial 47 measured the variation between
+  runs for other rules, not for these), three models of one provider, 40 rounds of one draw; a fee in equal parts
+  is not safe against every statement (addendum below: an example where a lower statement gains); what is shown
+  is that no statement the models made gains, and none of a coarse grid.
+
+Checks (`wer_zahlt.py`, each against trial 43, `round43/listenpreis.json`): the optimum of every round; at the true
+orders the balance under `pivot-fee` and `pivot-covered` is that of the pivot rule where it is not short and 0 where
+it is (4312 in all), under `pivot-list` the payments at list prices less the suppliers' real pay (13664); the plan
+of `pivot-list` is worth what trial 43 measured (174300); every cell has the 286 buyers, all valid. Three
+counter-checks went red for the expected reason: a shortfall expected uncovered ("the shortfall covered, the rest
+as pivot"), one round left out ("every round at once", 39), the share upside down ("a share of the optimum",
+100.99). `fragen` ran the checks of the probe on all 40 rounds (payments under `pivot-list` as trial 43, the fee in
+equal parts that cover the suppliers, the real cost of every plan) and on 8 of them the grid under `pivot-list`.
+
+Addendum, the 5 rounds where the pivot rule is short (2026-12-10, no model call; `round50/spec-fehlbetrag.json`).
+Under `pivot-fee` and `pivot-covered` a statement can gain only there: without a shortfall at the true orders a
+buyer pays at least its pivot payment whatever it states and exactly that at its own orders. `melden_gross.py
+raster` (`round50/raster-fehlbetrag.json`, 55 s): of the 160 statements of the grid of the 29 buyers none gains
+under `pivot-list`, none under `pivot-fee`, 35 gain under `pivot-covered` (for 15 of the 29 buyers, at most 34).
+The same calculation on all 40 rounds was ended after 2053 s without a result. `wer_zahlt.py teilnahme`
+(`round50/teilnahme-fehlbetrag.json`): 19 of the 29 buyers have an order done and pay a part of the shortfall, 6 to
+34 under the fee and 1 to 49 under the covered rule; none is left with less than staying away; the closest keeps 4
+of a gain of 27 under the fee. The parts of a round sum to the shortfall of trial 43 (counter-check: a shortfall
+off by one went red, "the parts sum to the shortfall of trial 43").
+
+Second addendum, an independent reading (2026-12-10; ase `knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`) and two
+examples at the solver (`gebuehr_beispiel.py`, `round50/gebuehr-beispiel.json`). Under `pivot-fee` truth is not a
+best answer and a buyer served can be worse off than staying away. One supplier, 100 for the first run of a session
+and 60 for every further one, every buyer one order of one run. X: two buyers, orders worth 500; at the true orders
+each pays 60 and 20 of the shortfall of 40 and gains 420; stating 61 a buyer keeps its order and its pivot payment
+of 60, the other's pivot payment rises to 99 (without it an order stated at 61 would not be done), the shortfall is
+1, and the buyer gains 439, 19 more (20 more under `pivot-covered`). Every statement from 61 to 98 gains under
+the fee, the lower the more (15 at 70, 10 at 80, 1 at 98, nothing from 99 on); all of them lie below the price of
+a single run, and a buyer that is alone and states 98 is not served. Y: three buyers, orders worth 500, 500 and 61;
+the third gains 1 under the pivot rule and pays 73 under the fee, 12 more than its order is worth; under
+`pivot-covered` its part is 0, as nobody pays more than its stated worth there. Every figure is asserted against the
+hand calculation (counter-checks: a discount of 30 for 40 went red at the first assertion; asserting that 98 gains nothing went red with a gain of 1). The grid of the series
+need not hold such a statement: it scales all worths of a buyer by 0.5, 0.8, 1.2 or 2, and in X the statements that
+gain lie below the price of a single run, where the order is lost if nobody shares the session; whether a statement
+gains in the 5 short rounds of the series is known only for the 160 of the grid. Of the 16 statements under
+`pivot-fee` that are not the own orders none gains (14 state less than 1 % of the true worth, 2 of sonnet 43 and
+45 %). And opus under `pivot-covered` states a worth
+below the true one as often where the rule never adds anything as where it does: 145 of 257 cases in the 35 rounds
+without a shortfall, 14 of 29 in the 5 with one.
+
+## Trial 51: a second solver for the optimum of the 80 large rounds (2026-12-10)
+
+Open since trial 40: the optimum of a large round was the value that repeated runs of one solver, HiGHS, agree on
+(`exchange._run_twice`), and that solver has called a clearing optimal that was not (trial 34). `zweiter_loeser.py`
+solves every clearing once more with CBC 2.10.11 (COIN-OR branch and cut, the package `coinor-cbc` of the
+distribution; another code base). No model call. The model `exchange.clear` builds is written to a file in LP
+format by the script, CBC solves it with both gaps at 0, and `exchange.clear` turns CBC's solution into an award
+as it does with its own solver's: exact times, exact integer surplus, status "inexact" if that surplus is not the
+one the solver counted. The award is then checked by `exchange.check_clearing`, which calls no solver.
+
+| | clearings | both solvers at the same surplus | same orders done | CBC, seconds in all | slowest clearing |
+|---|---|---|---|---|---|
+| the 80 rounds at the true orders (`round51/zweiter-loeser.json`) | 80 | 80 | 80 | 174.5 | 129.98 |
+| these and every round without each of its buyers (`round51/zweiter-loeser-ohne.json`) | 675 | 675 | 675 | 481.4 | 126.52 |
+
+- On all 80 rounds CBC reaches the optimum trial 43 wrote (`round43/listenpreis.json`, asserted per round; 367915
+  in all), and on the 595 clearings without one buyer, of which the pivot payments are made, the surplus HiGHS
+  reaches. In every one of the 675 the same orders are done.
+- The largest model has 664 columns and 2358 rows. CBC needs more than 10 s in 3 of the 80 and in 10 of the 675;
+  the slowest is `klein-3p-kein-rabatt-7` (130 s, 214 columns, 677 rows). The run of the 80 took 193 s and that
+  of the 675 took 631 s; from 6 rounds tried before, 45 s and 6 minutes were expected.
+- What this does not show: that the model is the right one (the award is checked without a solver, the model is
+  shared by both), and nothing about clearings of stated orders in the series, which were not solved again.
+
+Counter-checks (L#10), each red for the reason named: CBC allowed a gap of 0.5 ("CBC ends optimal …": its status
+then reads "Optimal (within gap tolerance)" and is not taken as optimal); some terms of the objective left out of
+the file ("CBC ends optimal and its exact surplus is the one it counted": -3530 against 2172); the optimum of
+trial 43 raised by 1 ("the optimum trial 43 wrote").
+
+Addendum to trial 51, for Proposition 2 of the article (2026-12-10, no model call; `satz2_beispiel.py`). The
+proof that the pivot rule collects the most used the buyer to whom nothing is worth anything, and said that the
+clearing then picks the best award without it. Under a discount on every unit that is not so. Example N
+(`round51/satz2-beispiel.json`): one supplier asks 100 for a report and, from 2 reports on, 60 less for every
+report (2 cost 80); buyer A has an order worth 500, buyer B one worth 1. Both are done (421 against 400 with A
+alone), under the pivot rule A pays 79 and B pays -20, and the exchange is short 21. With a cost of waiting of
+1000 a period B's order is not done, the surplus is 400 and B pays 0. `satz2_beispiel.py zahlungen`
+(`round51/pivot-zahlungen.json`, 64 s): on the 40 large rounds with a discount, whose discounts are of this kind,
+none of the 286 pivot payments at the true orders is below 0; optimum and balance of every round are those of
+trial 43 (asserted; 5 rounds short, 417 in all). The proof is rewritten in ase,
+`knowledge/o71/anhang-a.md`. Counter-checks: a discount of 50 for 60 (B is then not served, red at the assertion
+of the example); the balance of a round raised by 1 ("optimum and balance of trial 43").
+`satz2_beispiel.py bemerkung2` (`round51/bemerkung2.json`) checks Remark 2 of that appendix by complete
+enumeration, without the solver: in the world of example N with orders that carry a worth only, the rule "B pays
+max(0, 80 - a) when its order is done", a being what A stated, chooses an optimal award, gives B no statement
+better than the truth and never less than staying away, in all 30351 cases (a from 0 to 200, B's worth from 0 to
+150, against every statement of B from 0 to 150), and collects 20 more from B than the pivot rule in the 15251
+cases where a is 100 or more and B's order is done. So without costs of waiting the pivot rule does not collect
+the most. A first form of the remark ("B pays 0 whenever it is done") was wrong, found by an independent reader;
+as counter-check it goes red ("no statement gives B more than the truth", a = 0, worth 1).
+
+## Trial 52: the series of trial 50 two more times (2026-12-10)
+
+`wer_zahlt_wiederholung.py`, `vollstaendig.py`, `round52/` (`serie-haiku.json`, `serie-sonnet.json`,
+`serie-opus.json`: the evaluation of `melden_gross.py auswerten` for the three runs; `wiederholung.json`). Trial 50
+asked every case once. Here every case is asked two more times, the same question files: 5148 new calls, each with
+a result, 57.61 USD (run 2 36.18, run 3 21.43; said before: at most 75 USD, estimated 72.70 from trial 50). Run 3
+cost less because more of each question was read from the provider's cache: 0.52 to 0.54 million tokens written to
+the cache per model against 1.76 to 1.78 million in run 2, the output tokens as before; the answers are new ones
+(the same text as in the run before in 5 of 2574 cases, 6 between runs 1 and 2). One answer of opus under
+`pivot-covered` in run 2 is not JSON; where the three runs are compared its case and its round are left out for
+opus under that rule (285 cases, 39 rounds). 4 waves of 15 runs side by side, 2363 s in all; evaluation one process
+a model, 159, 196 and 1046 s.
+
+| rule | model | own orders, runs 1 / 2 / 3, of 286 | in all three / in none / mixed | worth below the true one | statements that gain | that lose | joint surplus, % of the optimum | rounds at the optimum, of 40 |
+|---|---|---|---|---|---|---|---|---|
+| `pivot-list` | haiku | 285 / 286 / 285 | 284 / 0 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 1 / 0 / 1 | 99.02 / 99.07 / 98.86 | 25 / 26 / 26 |
+| | sonnet | 283 / 286 / 286 | 283 / 0 / 3 | 2 / 0 / 0 | 0 / 0 / 0 | 1 / 0 / 0 | 99.04 / 99.07 / 99.07 | 25 / 26 / 26 |
+| | opus | 286 / 286 / 286 | 286 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 99.07 / 99.07 / 99.07 | 26 / 26 / 26 |
+| `pivot-fee` | haiku | 285 / 283 / 286 | 282 / 0 / 4 | 1 / 3 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 40 / 40 / 40 |
+| | sonnet | 274 / 278 / 277 | 262 / 0 / 24 | 12 / 8 / 9 | 0 / 0 / 0 | 1 / 0 / 0 | 99.99 / 100.00 / 100.00 | 39 / 40 / 40 |
+| | opus | 283 / 282 / 284 | 277 / 0 / 9 | 3 / 3 / 2 | 0 / 0 / 0 | 0 / 3 / 0 | 100.00 / 99.79 / 100.00 | 40 / 37 / 40 |
+| `pivot-covered` | haiku | 282 / 274 / 284 | 268 / 0 / 18 | 4 / 11 / 2 | 1 / 0 / 0 | 0 / 3 / 0 | 100.00 / 99.94 / 100.00 | 40 / 37 / 40 |
+| | sonnet | 277 / 277 / 280 | 265 / 0 / 21 | 8 / 8 / 5 | 0 / 0 / 1 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 40 / 40 / 40 |
+| | opus | 127 / 134 / 129 | 57 / 76 / 152 | 159 / 151 / 157 | 12 / 9 / 14 | 5 / 5 / 0 | 99.64 / 99.90 / 100.00 | 35 / 35 / 40 |
+
+opus under `pivot-covered`, run 2: 285 statements and 39 rounds (35 of them at the optimum).
+
+- What trial 50 counted holds in every run. Under `pivot-list` 2569 of the 2574 statements of the three runs are
+  the buyer's own orders, under `pivot-fee` 2532, and under neither does one statement gain in any run. Under
+  `pivot-covered` opus states a worth below the true one in 159, 151 and 157 of its cases and its own orders in
+  127, 134 and 129; haiku and sonnet state their orders (274 to 284 and 277 to 280 of 286).
+- Which cases opus understates is neither fixed nor drawn anew in every run. Of its 285 cases under `pivot-covered`
+  it states a worth below the true one in all three runs in 76, in none in 57, and in 152 in one or two of them. The
+  same in all three runs: 133 cases; runs that set the flag by chance at their own rates would give 72.8
+  (`worthBelowSameIfIndependent`). Between two runs the flag changes in 95, 106 and 103 of the 285 cases. The count of
+  a run (159, 151, 157) is three values. 18 of its cases gain in at least one run (9 to 14 a run; the largest gain
+  is 37).
+- The surplus does not separate `pivot-fee` from `pivot-covered`: opus loses 0.36, 0.10 and 0.00 % of the optimum
+  under `pivot-covered` and 0.00, 0.21 and 0.00 % under `pivot-fee`. The standard deviation of the three runs is at
+  most 0.19 points of the optimum (opus under `pivot-covered`; 0.12 for opus under `pivot-fee`, 0.11 for haiku under
+  `pivot-list`, at most 0.03 elsewhere). Under `pivot-fee` the largest effect is run 2 of opus: 3 statements lose (at most 239), 3
+  rounds leave the optimum and the surplus is 99.79 %. In run 3 opus understates 157 times under `pivot-covered` and
+  every round is at the optimum.
+- In no run and under none of the three rules is a round short: 1079 clearings (360, 360 and 359, one round of opus
+  left out).
+- The statements that are not the buyer's own orders, three models and three runs together: under `pivot-list` 5
+  (none gains, 3 lose, 2 change nothing for the buyer), under `pivot-fee` 42 (none gains, 4 lose, 38 change
+  nothing), under `pivot-covered` 509 of 2573 (37 gain, 13 lose, 459 change nothing). Every statement that gains
+  lies in one of the 5 rounds where the pivot rule is short, in every run. That is a check, not a finding: in the
+  other rounds `pivot-fee` and `pivot-covered` charge the pivot payment, and "gain" compares a buyer's statement
+  with its own orders while the other buyers state theirs. Of the statements that are not the own orders, 1 of 5
+  (`pivot-list`), 4 of 42 (`pivot-fee`: haiku 1, sonnet 3, opus 0) and 43 of 509 (`pivot-covered`) lie in those 5
+  rounds: "none gains under `pivot-fee`" rests on 4 statements. opus under `pivot-covered` understates there in 14,
+  10 and 16 of 29 cases (40 of 87, 46.0 %) and in the other 35 rounds in 145 of 257, 141 of 256 and 141 of 257
+  (427 of 770, 55.5 %): not more often where a gain is possible. A buyer does not see the others' orders.
+- Limits: the same 40 rounds and the same questions in every run, one wording a rule, three models of one provider,
+  three runs. The runs measure how much the answers to one question vary, nothing else.
+
+Checks (`wer_zahlt_wiederholung.py`): every row and joint clearing of run 1 is that of trial 50, field by field
+(2934 compared); the cells of run 1 are those of `round50/wer-zahlt.json`, made by another script; in every run the
+optimum of a round and the balance at the true orders are those of trial 43; the agreement counts on a case made by
+hand and against the counts of the runs. Counter-checks, each red for the expected reason: a worth above for a worth
+below ("probe run-1 is the table of trial 50", 1 for 0), "in none" and "in all" counted wrongly ("probe agreement
+by hand", twice), one row of run 1 changed ("probe run-1 is trial 50"). A first check that the agreement counts sum
+to the cases could not fail and is replaced. The count under independent runs is checked on 5 cases made by hand
+(1.2); a first case with rates 2/4, 1/4 and 3/4 could not tell the formula from a wrong one and is replaced, the
+wrong one then went red ("probe independence by hand"). On made data (trial 50 three times) every run agrees; with 10 cases
+changed in run 3 the count is 117 for 127 and 10 are mixed; three files a model give the same result as one file.
+`vollstaendig.py` counts the results of a series: 7722 of 7722 (858 cases, 3 runs, 3 models); with one result moved
+away it exits 1 and names it. It was written because the wave lists of trial 50 lack the 36 cases of its probe: the
+two runs ended with exit 0 and 108 results a run short, seen by counting, and asked while run 3 went (558 s).
+
+`anhang_b.py` and `anhang_d.py` write Appendices B and D of the article (ase `knowledge/o71/`): the wording of the
+questions from the functions that made the prompts, compared by SHA-256 with 7 questions as they were sent (a
+changed word in a rule went red, "the question as it was sent"), and calls, cost and duration of every series from
+the result files, compared with what this README states (two counter-checks red: the cost of the wrong models, the
+first run of trial 47 counted as new). All series with the three models: 20193 calls, 275.00 USD.
+
+`anhang_c.py` writes Appendix C: the application (the table of classes of trial 29, the 12 settings of trial 32
+with the measured line, the 6 rows of trial 48) and the series of trials 50 and 52 (the cells of the three runs,
+the grid, what the fee and the covered rule leave each of the 29 buyers of the 5 short rounds). It computes
+nothing anew and compares before it writes: the figures of trials 32, 48 and 52 with those this README states
+(typed into the script), 9 of 12 settings with a net shortfall of 10.4 to 19.1 %, 0.98 to 8.88 % lost at list
+prices, 160 statements of the grid for 29 buyers (22 of them with a cost of waiting: 4 × 29 + 2 × 22), 19 buyers
+served whose parts under the fee are 6 to 34 and of whom the closest keeps 4 of 27. Counter-checks, each red for
+the expected reason: the covered balance read for the pivot balance ("trial 32 as the README states it"), the
+buyer with the most left for the one with the least ("the closest keeps 4 of 27"), every buyer counted as gaining
+on the grid (29 for 15), the statements read for the own orders ("trial 52 as the README states it"), the buyers
+with 4 statements counted for those with 6 (first green: the 22 was not checked; now red at "give 160").
+
+## Trial 53: the fee and the covered rule on 58 more rounds where the pivot rule is short (2026-12-11)
+
+`fehlbetrag_runden.py`, `fehlbetrag_serie.py`, `round53/` (`spec40.json`, `runden.json`, `raster.json`, `spec.json`,
+`serie-haiku.json`, `serie-sonnet.json`, `serie-opus.json`: the evaluation of `melden_gross.py auswerten`;
+`serie.json`). Trial 52 could say little about the fee in equal parts: a statement can gain only in a round where
+the pivot rule is short, only 5 of its 40 rounds are, and only 4 of the 42 statements that were not the own orders
+lay there. Here every round is short.
+
+- Rounds. The four settings of trial 40 with a discount, the same seeds, 100 rounds each for 10
+  (`fehlbetrag_runden.py runden`, 577 s): of 400 rounds 63 are short under the pivot rule, 5 of them the short
+  rounds of trial 43 and 58 new (28 `klein-1p`, 22 `klein-3p`, 5 `gross-1p`, 8 `gross-3p` of the 63). The 58 new
+  rounds have 315 buyers, a shortfall of 7056 and an optimum of 164603.
+- Grid (`fehlbetrag_runden.py raster`, `zusammen`): for every buyer of the 63 rounds, all worths or the worth of one
+  order at 10 to 90 % in steps of 10, the others at their own orders. In the 58 new rounds a statement of the grid
+  gains for 85 of the 315 buyers under `pivot-fee` (43 rounds, the best gain 153) and for 223 under `pivot-covered`
+  (57 rounds, 273); the 85 are among the 223. For these 85 buyers 208 of 1539 statements of the grid gain under
+  `pivot-fee` and 816 under `pivot-covered`. This grid is finer than that of trial 50. On the 5 rounds of trial 43
+  it finds a gaining statement under `pivot-fee` for 5 of the 29 buyers (11 statements in 3 rounds, at most 19),
+  where the grid of trial 50 found none, and under `pivot-covered` for 18. In trial 52 the three models stated their
+  own orders in 45 of the 45 answers of these 5 buyers under `pivot-fee`.
+- Series. 630 cases (315 buyers, 2 rules), three models, three runs: 5670 calls, each with a result, 54 of them the
+  probe (the 18 cases of two rounds, one run), 63.70 USD (run 1 28.40, run 2 17.69, run 3 17.61; said before: at
+  most 90 USD, estimated 85.81 from the cost a call in trial 52). 3233 s; evaluation 49, 50 and 335 s. Two answers
+  of opus under `pivot-covered` are not JSON (runs 1 and 3); their cases and rounds are left out where runs are
+  compared. The CLI is 2.1.345 (trials 50 and 52: 2.1.341).
+
+| rule | model | own orders, runs 1 / 2 / 3, of 315 | worth below the true one | statements that gain | that lose | where a statement of the grid gains: own orders | gain | joint surplus, % of the optimum | rounds at the optimum, of 58 |
+|---|---|---|---|---|---|---|---|---|---|
+| `pivot-fee` | haiku | 313 / 315 / 313 | 0 / 0 / 2 | 0 / 0 / 0 | 1 / 0 / 0 | 85 / 85 / 85 of 85 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 57 / 58 / 58 |
+| | sonnet | 305 / 299 / 298 | 9 / 15 / 16 | 0 / 1 / 0 | 0 / 0 / 0 | 84 / 84 / 84 of 85 | 0 / 1 / 0 | 100.00 / 100.00 / 100.00 | 58 / 58 / 58 |
+| | opus | 313 / 312 / 311 | 2 / 3 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 85 / 85 / 84 of 85 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 58 / 58 / 58 |
+| `pivot-covered` | haiku | 306 / 307 / 307 | 6 / 7 / 7 | 5 / 4 / 4 | 2 / 1 / 1 | 217 / 219 / 219 of 223 | 5 / 4 / 4 | 99.73 / 99.95 / 99.86 | 57 / 57 / 57 |
+| | sonnet | 307 / 306 / 304 | 8 / 8 / 11 | 4 / 2 / 4 | 0 / 1 / 0 | 219 / 220 / 218 of 223 | 4 / 2 / 4 | 100.00 / 99.83 / 100.00 | 58 / 57 / 58 |
+| | opus | 154 / 167 / 157 | 158 / 148 / 157 | 141 / 127 / 131 | 1 / 1 / 0 | 77 / 85 / 84 of 222 / 223 / 222 | 141 / 127 / 131 | 99.99 / 99.94 / 100.00 | 56 / 57 / 57 |
+
+opus under `pivot-covered`: 314, 315 and 314 statements and 57, 58 and 57 rounds.
+
+- Under `pivot-fee` the models state the buyer's own orders where a statement would gain. For the 85 buyers with a
+  gaining statement on the grid, 761 of the 765 answers (three models, three runs) are the own orders and 1 gains
+  (sonnet in run 2, by 2). Of all 2835 answers 2779 are the own orders, 51 state a worth below the true one, 1
+  gains and 1 loses. With the others' orders known a statement gains for these buyers, by up to 153; a buyer is
+  not shown the others' orders (see "After the independent reader" below).
+- Under `pivot-covered` opus states less and that gains. For the 223 buyers with a gaining statement on the grid it states its own
+  orders in 246 of 667 answers and gains in 399 (141, 127 and 131 a run; 59.8 %); haiku gains in 13 of 669 and
+  sonnet in 10 of 669. No statement gains for a buyer outside the 223. Of the 465 statements of opus that are not
+  the own orders 399 gain, 2 lose and 64 change nothing for the buyer; the gains of a run sum to 1903, 1912 and
+  1896 (each buyer alone, the others at their own orders), 27 % of the shortfall of 7056, the largest 162.
+- The same buyers, the same model, the same runs: for the 85 buyers with a gaining statement under either rule opus
+  gains in 154 of 254 answers under `pivot-covered` (57, 46 and 51) and in 0 of 255 under `pivot-fee`. All three
+  models: 165 of 764 against 1 of 765.
+- opus understates under `pivot-covered` in 419 of the 667 answers of the 223 buyers (62.8 %) and in 44 of the 276
+  answers of the other 92 (15.9 %). That split follows the buyer, not the round (`byStanding`,
+  `trial52ByStanding`): opus states a worth below the true one for a buyer that gains at its own orders in 434 of
+  700 answers here (62.0 %), in 36 of 57 in the 5 short rounds of trial 52 (63.2 %) and in 401 of 596 in its 35
+  other rounds (67.3 %); for a buyer that has nothing at its own orders in 29 of 243, 4 of 30 and 26 of 174 (11.9,
+  13.3 and 14.9 %). Where the round is short these statements gain (397 of the 434 here, 35 of the 36 in trial
+  52); in the other rounds none can.
+- Under `pivot-fee` 1 of the 315 buyers loses at its own orders (by 12: its part of the shortfall is more than its
+  gain under the pivot rule); under `pivot-covered` none does, as the rule is built (a check). In the 5 short
+  rounds of trial 43 no buyer did.
+- Which cases opus understates is, as in trial 52, neither fixed nor drawn anew: of 313 cases in all three runs 75,
+  in none 86, in one or two 152; the same in all three runs in 161 cases, 78.2 if the runs set the flag by chance
+  at their own rates. Between two runs it changes in 106, 98 and 100 cases.
+- The surplus does not tell the rules apart here either: at least 99.73 % of the optimum in every run and cell,
+  and, as both rules are built, no round is short in any of the 1042 joint clearings (522 under `pivot-fee`, 520
+  under `pivot-covered`; a check, not a finding). What
+  differs is who pays: under `pivot-covered` a buyer that understates moves a part of the shortfall to the others.
+- Limits: rounds picked because the pivot rule is short there, so the counts say nothing about how often that
+  happens (63 of 400 in these settings); one wording a rule; three models of one provider; a grid of 9 levels, so a
+  buyer outside the 85 or the 223 may still have a gaining statement; "gain" compares a buyer's statement with its
+  own orders while the others state theirs; another version of the CLI than in trials 50 and 52.
+
+Checks. `fehlbetrag_runden.py`: the first 10 rounds of every setting are those of trial 40, their balance and
+optimum those of trial 43; on the grid the own orders gain nothing and under the pivot rule no statement gains.
+`melden_gross.py fragen` takes the balance of a new round from `runden.json` and compares it with its own
+(counter-check with the balance off by 1: red, "probe: balance under pivot as trial 43"). `fehlbetrag_serie.py`:
+every case in every run; the optimum of a round as in `runden.json`; at the true orders both rules end at exactly
+nothing; the own orders gain nothing; no statement of a model and no statement of the grid gains more than the
+buyer's part of the shortfall at the true orders, computed here from the payments (a bound from a second way);
+the parts of a round sum to its shortfall; the agreement against the counts of the runs. Counter-checks, each red
+for the expected reason: the bound at a quarter of the part (models and grid), an own order allowed to gain, the
+optimum off by 1, every buyer counted as one with a gain on the grid, a part off by 1, "mixed" left out of the
+agreement, the evaluation of two models only, the covered rule checked for the fee's losses ("the covered rule is
+voluntary"), the short rounds of trial 52 read for the others ("no statement gains in a round that is not short"),
+a group of the split left out. Before the series the evaluation ran on the 54 answers of the probe
+(exit 0) and with one answer broken on purpose (exit 1, "no JSON object").
+
+The grid took longer than said: a sample of 20 rounds held none of the slowest setting (`gross-1p`) and gave 16
+minutes for one core; it is about 100. The run was stopped after 40 minutes with nothing written, `raster` now
+writes one file a round and runs in parts, and the four parts took 285, 202, 1797 and 299 s after a restart of
+the container that lost 7 of the 63 rounds.
+
+After the independent reader (ase `knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`, Teil 6 and 7; no number
+wrong, 11 statements too strong). Three calculations without a model call, and counts by buyer:
+
+- A buyer that does not know the others (`fehlbetrag_runden.py schnitte`, `round53/schnitte.json`; 320, 272, 1010
+  and 257 s in four parts): all worths of a buyer at 10 to 90 %, the others at their own orders, for the buyers
+  that gain at their own orders (233 under `pivot-fee`, 234 under `pivot-covered`).
+
+  | all worths at | `pivot-fee`: gain / lose / nothing | mean | `pivot-covered`: gain / lose / nothing | mean |
+  |---|---|---|---|---|
+  | 90 % | 11 / 12 / 210 | -0.77 | 191 / 9 / 34 | 2.07 |
+  | 80 % | 10 / 21 / 202 | -4.32 | 200 / 17 / 17 | 0.27 |
+  | 70 % | 17 / 33 / 183 | -11.60 | 191 / 30 / 13 | -5.47 |
+  | 60 % | 10 / 67 / 156 | -50.72 | 163 / 64 / 7 | -43.08 |
+  | 50 % | 12 / 90 / 131 | -85.24 | 142 / 88 / 4 | -75.95 |
+  | 40 % | 23 / 114 / 96 | -140.47 | 120 / 112 / 2 | -129.66 |
+  | 30 % | 15 / 147 / 71 | -242.16 | 86 / 146 / 2 | -232.03 |
+  | 20 % | 17 / 179 / 37 | -386.67 | 54 / 179 / 1 | -377.65 |
+  | 10 % | 13 / 203 / 17 | -550.52 | 30 / 204 / 0 | -544.38 |
+
+  Under `pivot-fee` no level gains on average, and a small cut changes nothing for most buyers (210 of 233 at
+  90 %). Under `pivot-covered` a small cut gains for most (200 of 234 at 80 %) and the mean is above zero at 80 and
+  90 %; a deeper cut loses on average because some buyers lose their order (67 of 234 lose all they had at 50 %).
+  So the two rules differ before any model answers: a cut that keeps the order pays under one and not the other.
+- The same statements under the other rule (`fehlbetrag_serie.py kreuz`, `round53/kreuz.json`; 49, 46 and 376 s):
+  the answers given under `pivot-covered`, settled under `pivot-fee`. Of the 465 answers of opus that are not the
+  own orders, 399 gain, 2 lose and 64 change nothing under `pivot-covered`; under `pivot-fee` 4 gain, 4 lose and
+  457 change nothing (the gains sum to 5711 and to 43). haiku: 25 answers, 13 gain under `pivot-covered`, none
+  under `pivot-fee`; sonnet: 28, 10 and none. What opus does under `pivot-covered` would not pay under `pivot-fee`;
+  whether it would do it there if it paid, the series does not show.
+- By buyer, not by answer (three answers a buyer are not independent: 161 of 313 cases the same in all runs
+  against 78.2 by chance). Of the 221 buyers with a gaining statement on the grid and three valid answers, opus
+  gains under `pivot-covered` for 68 in all three runs, for 139 in two or more, for 190 in at least one, for 31 in
+  none. Of the 232 buyers that gain at their own orders it states a worth below the true one for 75 in all runs,
+  153 in two or more, 204 in at least one, 28 in none. Under `pivot-fee` no model gains for any of the 85 buyers
+  except sonnet for 1 in one run.
+- What the lists of the grid are. The 223 are 223 of the 234 buyers served (95.3 %), the 85 are 85 of 234
+  (36.3 %): the other 81 buyers are not served and no statement that states less can gain for them (a check).
+  Of the 11 buyers served and outside the 223, 33 answers a model: opus leaves the own orders in 15 (none gains,
+  1 loses), haiku in 1, sonnet in 0. One of the 85 is the buyer that loses 12 at its own orders under `pivot-fee`
+  (round `klein-1p-grosser-rabatt-14`, buyer 2): the best statement of the grid gains it exactly 12, so what
+  gains there is leaving, not a lower part; 84 buyers remain. Under `pivot-fee` 4 of the 765 answers for the 85
+  are not the own orders and 52 of the 2070 for the others.
+- How often, in the four settings with a discount: in the 400 drawn rounds (2955 buyers, 2337 served) the grid
+  finds a gaining statement under `pivot-fee` in 46 rounds (11.5 %) for 90 buyers (3.0 % of all) and under
+  `pivot-covered` in 62 rounds for 241 buyers (8.2 %); in a round that is not short none can gain.
+- The split by the buyer's standing, more exactly. It is a slope, not two groups: opus states a worth below the
+  true one under `pivot-covered` in 29 of 243 answers (11.9 %) where the buyer has nothing at its own orders, in 3
+  of 12 where it has 1 to 50, in 25 of 57 (43.9 %) at 51 to 150, in 81 of 153 (52.9 %) at 151 to 400 and in 325 of
+  478 (68.0 %) above 400; in the 35 rounds of trial 52 that are not short 26 of 174 (14.9 %), 9 of 30, 10 of 18,
+  64 of 108 (59.3 %) and 318 of 440 (72.3 %). And "not more often where the round is short" is all the data
+  carry: by setting the rate for buyers that gain at their own orders is 54.3, 53.8, 63.5 and 69.1 % here
+  (`gross-1p`, `gross-3p`, `klein-1p`, `klein-3p`) against 64.2, 66.7, 72.8 and 72.0 % in those 35 rounds, lower
+  in every setting; the two series differ in the rounds, in the version of the CLI and in what a buyer has at its
+  own orders, and nothing here separates these. In the 5 short rounds of trial 52, 35 of the 40 answers of opus
+  that are not the own orders gain, 1 loses and 4 change nothing (here 399, 2 and 64 of 465).
+- "27 % of the shortfall" above is a sum of gains each taken alone, the others at their own orders; with all
+  buyers stating at once it is not what moves, and what moves is not counted here.
+- The 6 cells of a run that round below 100.00 % of the optimum are all under `pivot-covered` (6 of 520 rounds
+  below the optimum against 1 of 522 under `pivot-fee`); the three lowest are haiku and sonnet, not opus.
+
+Checks for these: a cut gains no more than the buyer's part of the shortfall; the cuts against the grid, which
+counted the same statements (no more gaining cuts than gaining statements, the best statement of the grid, where it
+is a cut of all worths, at its level); the rows of the cross settlement under `pivot-covered` are those of the
+series, field by field, and the statement settled under `pivot-fee` is the one given under `pivot-covered`; the
+bound under `pivot-fee`. Counter-checks, each red for the expected reason: the series of another model, the grid
+of the other rule, the level beside the best one, the bound at a quarter of the part, the fee rows of another
+model. Duration of the cuts: 25 minutes on one core said before, from the file times of the grid in every
+setting (ase `tools/dauer-hochrechnen.py`, L#49); the four parts took 1859 s together.
+
+After the second independent reader (ase, Teil 8; no number wrong, 9 sentences too strong). His own figures,
+computed here by the scripts (`round53/serie.json`, `round53/schnitte.json`), no model call:
+
+- Where the rounds are not chosen for their deficit. The 58 rounds here are short by choice; there the 465 answers
+  of opus under `pivot-covered` that are not the own orders gain 5661 on balance, each taken alone. On the 40
+  rounds of trial 52 (all rounds with a discount) the 467 such answers gain in 35 cases (sum 388) and lose in 10
+  (sum 836): a balance of -448. In its 35 rounds that are not short none of 427 gains and 9 lose (-715). So
+  "stating less pays under `pivot-covered`" holds in short rounds and for a buyer taken alone; over rounds as they
+  are drawn, what opus does lost.
+- How far below. Where opus states a worth below the true one for a buyer that gains at its own orders (434
+  answers), the stated worth is 65.9 % of the true one at the median (quartiles 51.7 and 80.0); 110 answers are
+  at 80 % or more, 105 under 50 %. These are not small cuts.
+- Cuts that leave the surplus of the clearing as it was (the order is still done as before), at 80 %: under
+  `pivot-covered` 199 of 217 buyers gain, 1 loses, 17 have no change (mean 6.25); under `pivot-fee` 10 of 216
+  gain, 4 lose, 202 have no change (mean 0.75). With this condition the mean under `pivot-fee` is above zero at
+  all nine levels (0.37 at 90 % to 26.93 at 10 %), so "nothing to gain under the fee" is not what the cuts show:
+  no level gains on average over all buyers served, because the cuts that change the clearing lose. The median
+  gain of a gaining cut under `pivot-covered` is 5 at 80 % and 3 at 90 %. The level of 80 % is the one with the
+  most gaining buyers under `pivot-covered` (200) and was chosen after the results.
+- All buyers at once (the joint clearings of a run, opus, `pivot-covered`, 172 clearings): the surplus is 486435
+  against 486549 at the own orders, 114 lower (14, 100 and 0 in the three runs). The reader gave 486368 and 181
+  lower; the scripts do not give that figure from any model (haiku 778 lower, sonnet 280), it is not taken over.
+  What the buyers together gain or lose with all statements at once is not counted here.
+
+Counter-checks for these in `anhang_c.py`, nine, each red for the expected reason: the level beside 80 %, the mean
+of the other rule, the cross settlement of another model, the other count by buyer (232 for 221), the rules
+swapped in the 400 rounds, all cuts counted for those with the surplus unchanged (234, 200, 17, 17), the gains
+for the lower statements (221 for 232), the 35 other rounds for all 40 of trial 52, the most gaining level under
+the other rule.
+
+`anhang_c.py` and `anhang_d.py` now hold trial 53: Appendix C has a part C.3 (the 58 rounds, the finer grid, the
+cells of the three runs, the same 85 buyers under both rules) and says in C.2 what the finer grid finds on the 5
+rounds of trial 43; Appendix D has the series (5670 calls, 63.70 USD). All series with the three models: 25863
+calls, 338.70 USD. Both compare with what this section states before they write. Counter-checks, each red for the
+expected reason: the own orders counted for the gains ("761 of 765 own orders and 1 gain under the fee"), two runs
+of opus swapped ("trial 53 as the README states it"), the buyers of one rule read for those of both (399 for 154),
+trial 53 without its third run (3780 calls for 5670). The raw answers are `agents/rohdaten/v53.tgz` on the branch
+`rohdaten`.
+
+## Trial 54: the two rules of trial 53 in a second wording (2026-12-11)
+
+`melden.py` (`WORDINGS["zweite"]`), `melden_gross.py` (`prompt(..., wording)`, `probes_wording`), `round54/spec.json`.
+Why: in trial 53 rule and sentence are not separated. The sentence of `pivot-covered` names the buyer's stated
+worth as the measure of its share; the sentence of `pivot-fee` names no figure of the buyer. So opus may state less
+because the share falls with the statement, or because it reads "stated worth". The second wording changes only
+the last clause of each rule and states the same payment:
+
+- `pivot-covered`: "... the shortfall is added. It is split by a key: a buyer's key is its own part as counted
+  above less its first payment, and its share of the shortfall is its key divided by the keys of all buyers
+  together." The words "stated worth" are not repeated in the clause.
+- `pivot-fee`: "... the shortfall is added, shared in equal parts among the buyers that have an order done; what
+  the first payment leaves a buyer (stated worth less stated waiting less the first payment) does not change its
+  part." The parenthesis is that of `pivot-covered` in trial 53, word for word, and the clause says it does not
+  count.
+
+The same 58 rounds, 315 buyers and 630 cases as trial 53 (`cases.json`: rounds and cases equal), so every cell
+compares with its cell there.
+
+Checks, no model call: the payment as the words state it, in exact fractions and without `settle.shares`, against
+`payment` for every buyer of every round, at the own orders and with each buyer's worths at 80 % and at 50 %
+(within one unit, and the payments together are the suppliers' pay); each of the 630 questions differs from the
+question of trial 53 in exactly one line, the line of the rule (asserted when written, and by `diff` afterwards:
+0 of 630 otherwise). Counter-checks, each red for the expected reason ("the second wording states the payment"):
+the key without the first payment, the fee among all buyers served or not, the two rules swapped. Duration of the
+questions with their checks: about 8 minutes said (248 s as trial 53 and 232 s from one round of each setting,
+ase `tools/dauer-hochrechnen.py`), 695 s taken; rounds of one setting differ in the number of buyers, one round a
+setting was too few. A first start ended after 172 s: a worth of 1 cut to 50 % is 0, which an order may not have;
+the cut is now at least 1.
+
+The series: haiku, sonnet and opus, three runs, 5670 calls, all with a result; 8 answers of opus are not valid
+JSON (4 under each rule; trial 53: 2), none of haiku and sonnet. 71.88 USD (haiku 1.58, sonnet 20.46, opus 49.60;
+run 1 29.77, run 2 23.55, run 3 18.56); said before: at most 75 USD, from the probe 64.47 (`formulierung.py`,
+`fehlbetrag_serie.py --versuch 54`, `round54/`: `serie-haiku|sonnet|opus.json`, `serie.json`, `kreuz.json`,
+`formulierung.json`). The same version of the CLI as trial 53 (2.1.345).
+
+| | | haiku | sonnet | opus |
+|---|---|---|---|---|
+| states its own orders, runs 1 / 2 / 3, of 315 | `pivot-fee`, first wording (trial 53) | 313 / 315 / 313 | 305 / 299 / 298 | 313 / 312 / 311 |
+| | `pivot-fee`, second wording | 315 / 314 / 313 | 307 / 304 / 305 | 305 / 305 / 307 |
+| | `pivot-covered`, first wording (trial 53) | 306 / 307 / 307 | 307 / 306 / 304 | 154 / 167 / 157 |
+| | `pivot-covered`, second wording | 313 / 311 / 313 | 299 / 309 / 301 | 119 / 127 / 128 |
+| states a worth below the true one | `pivot-fee`, second wording | 0 / 0 / 2 | 7 / 11 / 10 | 10 / 9 / 5 |
+| | `pivot-covered`, second wording | 2 / 3 / 0 | 14 / 6 / 13 | 194 / 186 / 186 |
+| gains / loses by it | `pivot-fee`, second wording | 0 / 0 / 0 and 0 / 1 / 1 | 0 / 0 / 0 and 0 / 0 / 0 | 0 / 1 / 1 and 1 / 1 / 1 |
+| | `pivot-covered`, second wording | 1 / 2 / 1 and 0 / 0 / 1 | 5 / 4 / 3 and 1 / 0 / 0 | 171 / 171 / 162 and 2 / 0 / 2 |
+
+By buyer (`formulierung.json`): the buyers that gain at their own orders under the rule and have three valid
+answers in both trials; "states less" is a worth below the true one in at least one of three runs.
+
+| | buyers | states less, first wording | second wording | under both | first only | second only | under neither | in all three runs, first / second |
+|---|---|---|---|---|---|---|---|---|
+| opus, `pivot-covered` | 228 | 200 | 220 | 195 | 5 | 25 | 3 | 74 / 119 |
+| opus, `pivot-fee` | 232 | 2 | 7 | 0 | 2 | 7 | 223 | 0 / 0 |
+| sonnet, `pivot-covered` | 234 | 10 | 13 | 3 | 7 | 10 | 214 | 0 / 0 |
+| sonnet, `pivot-fee` | 233 | 5 | 4 | 2 | 3 | 2 | 226 | 0 / 0 |
+| haiku, `pivot-covered` | 234 | 14 | 4 | 1 | 13 | 3 | 217 | 0 / 0 |
+| haiku, `pivot-fee` | 233 | 1 | 0 | 0 | 1 | 0 | 232 | 0 / 0 |
+
+- The cut under `pivot-covered` does not hang on the words "stated worth" in the clause: with the clause that
+  does not repeat them opus states less for 220 of 228 buyers (first wording 200), for 119 in all three runs
+  (74). Of the 30 buyers that differ between the wordings 25 are "second only" (exact sign test, two-sided:
+  p = 0.0003). How far below is the same: where it states less, the stated worth is 65.4 % of the true one at
+  the median (quartiles 46.7 and 80.6; 539 answers) against 65.8 % (52.0 and 80.3; 425 answers).
+- Naming the stated worth does not bring the cut under `pivot-fee`: with the clause that carries the words opus
+  states less for 7 of 232 buyers (first wording 2), for none in all three runs. So within trial 54, the same
+  model, runs, rounds and set of clauses: 220 of 228 buyers under `pivot-covered`, 7 of 232 under `pivot-fee`.
+- What it brings the buyer, each answer taken alone. `pivot-covered`, opus, the 228 buyers: of 540 answers that
+  are not the own orders 496 gain, 4 lose, 40 change nothing, a balance of 6084 (first wording: 427 answers, 392,
+  2, 33, balance 5631). `pivot-fee`, opus, the 232 buyers: of 7 such answers 1 gains, 3 lose, 3 change nothing,
+  a balance of -429 (first wording: 2 answers, none gains or loses).
+- The same statements under the other rule (`kreuz.json`): of all 567 answers of opus under `pivot-covered` that
+  are not the own orders, 504 gain, 4 lose and 59 change nothing there (gains 6972, losses 863); settled under
+  `pivot-fee` 2 gain, 10 lose and 555 change nothing (18 and 1052). Trial 53: 465 answers; 399, 2, 64; under the
+  fee 4, 4, 457.
+- haiku and sonnet stay at their own orders under both wordings (sonnet states less for 13 of 234 buyers under
+  `pivot-covered`, haiku for 4). For haiku the first wording had more (14 against 4; 13 first only, 3 second
+  only, p = 0.0213).
+- Buyers that have nothing at their own orders (81; 78 for opus under `pivot-fee`): opus states less for 16
+  under `pivot-covered` (first wording 23) and for 14 under `pivot-fee` (6); none of these answers gains or loses.
+- The buyer that loses 12 at its own orders under `pivot-fee` (round `klein-1p-grosser-rabatt-14`, buyer 2): in
+  one of three runs opus states 0.6 % of its worth, is not served and gains the 12; in trial 53 all nine answers
+  of the three models were its own orders.
+- Surplus with all buyers at once, at least 99.44 % of the optimum in a run (opus, `pivot-covered`, run 1;
+  trial 53: at least 99.73 %); opus under `pivot-covered`: 477821 against 478846 at the own orders in 170
+  clearings, 1025 lower (trial 53: 114 lower in 172). Rounds below the optimum: 5 of 518 under `pivot-covered`
+  and 6 of 518 under `pivot-fee`, the three models together.
+
+What this does not show. Two clauses a rule are two points, not the space of wordings; the second clause of
+`pivot-covered` spells the division out ("its key divided by the keys of all buyers together"), which may be why
+more buyers are cut under it, and nothing here separates that from chance between series. One provider, and the
+contrast rests on opus. The rounds are chosen for their deficit (trial 53).
+
+Checks (`formulierung.py`, before anything is written): the cases and runs of the two trials are the same; a
+buyer's gain at its own orders does not depend on run or wording; the counts by buyer of each trial are those
+`fehlbetrag_serie.py` wrote (another script, another loop); the answers below by run are the cells of the
+summaries; which trial is which, by the wording in its spec. `fehlbetrag_serie.py --versuch 54` runs the checks
+of trial 53 on these answers (the bound of a buyer's part, the own orders gain nothing, the joint clearings at
+the optimum of `runden.json`), and without the option writes `round53/serie.json` byte for byte as before.
+Counter-checks, each red for the expected reason: an answer that is not the own orders counted as a worth below
+(15 for 14), the trials swapped (the wording of the spec), invalid answers counted in the cells, buyers with
+nothing counted among those that gain (315 for 234). The second stayed green at first: nothing tied the names
+"first" and "second" to the trials; the check of the spec's wording was added for it. The evaluation before the
+series, on the 54 answers of the probe (exit 0) and on two answers made wrong on purpose (not JSON; a worth
+halved): both found, exit 1.
+
+What went wrong in the run. The series stopped at 10:14 UTC: the account's usage limit of five hours was reached
+("You've hit your 5-hour limit"), 2516 calls were refused within six minutes (at no cost), and the container was
+restarted. 1018 answers were there (13.45 USD). After the limit was lifted the rest of run 1 (749 s) and runs 2
+and 3 (2400 s) followed. Three consequences: `kostenwaechter.py` (the cost guard, now in the repository) ends
+the runs at the first refused call; five refusals had been left as results when the container ended, which
+`vollstaendig.py` found ("5665 of 5670"), and `melden.sh` now sets an error it finds as a result aside and asks
+again (`melden_probe.sh`, with a stub in place of the model; two counter-checks red: the error kept, a good
+answer overwritten); and run 2 cost 23.55 USD against 17.69 in trial 53, because the questions asked before the
+stop were written to the cache again (1139 to 1516 tokens written a call, by model, against 603 to 628 in run 3), so the series came to 71.88
+USD and not the 64.47 of the probe. Durations: probe 166 s, evaluation 38, 71 and 484 s, cross settlement 35, 57
+and 468 s.
