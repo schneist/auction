@@ -72,13 +72,23 @@
    "bestGain": 273,
    "buyersWithAGain": 223,
    "buyersWithAPart": 225,
-   "roundsWithAGain": 57
+   "gainingStatements": 2131,
+   "gainingStatementsOfTheBuyersOfBothRules": 816,
+   "roundsWithAGain": 57,
+   "statements": 5301,
+   "statementsOfTheBuyersOfBothRules": 1539,
+   "statementsOfTheBuyersWithAGain": 4095
   },
   "pivot-fee": {
    "bestGain": 153,
    "buyersWithAGain": 85,
    "buyersWithAPart": 227,
-   "roundsWithAGain": 43
+   "gainingStatements": 208,
+   "gainingStatementsOfTheBuyersOfBothRules": 208,
+   "roundsWithAGain": 43,
+   "statements": 5301,
+   "statementsOfTheBuyersOfBothRules": 1539,
+   "statementsOfTheBuyersWithAGain": 1539
   }
  },
  "optimum": 164603,

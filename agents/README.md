@@ -2629,7 +2629,8 @@ lay there. Here every round is short.
 - Grid (`fehlbetrag_runden.py raster`, `zusammen`): for every buyer of the 63 rounds, all worths or the worth of one
   order at 10 to 90 % in steps of 10, the others at their own orders. In the 58 new rounds a statement of the grid
   gains for 85 of the 315 buyers under `pivot-fee` (43 rounds, the best gain 153) and for 223 under `pivot-covered`
-  (57 rounds, 273); the 85 are among the 223. This grid is finer than that of trial 50. On the 5 rounds of trial 43
+  (57 rounds, 273); the 85 are among the 223. For these 85 buyers 208 of 1539 statements of the grid gain under
+  `pivot-fee` and 816 under `pivot-covered`. This grid is finer than that of trial 50. On the 5 rounds of trial 43
   it finds a gaining statement under `pivot-fee` for 5 of the 29 buyers (11 statements in 3 rounds, at most 19),
   where the grid of trial 50 found none, and under `pivot-covered` for 18. In trial 52 the three models stated their
   own orders in 45 of the 45 answers of these 5 buyers under `pivot-fee`.
@@ -2696,3 +2697,12 @@ The grid took longer than said: a sample of 20 rounds held none of the slowest s
 minutes for one core; it is about 100. The run was stopped after 40 minutes with nothing written, `raster` now
 writes one file a round and runs in parts, and the four parts took 285, 202, 1797 and 299 s after a restart of
 the container that lost 7 of the 63 rounds.
+
+`anhang_c.py` and `anhang_d.py` now hold trial 53: Appendix C has a part C.3 (the 58 rounds, the finer grid, the
+cells of the three runs, the same 85 buyers under both rules) and says in C.2 what the finer grid finds on the 5
+rounds of trial 43; Appendix D has the series (5670 calls, 63.70 USD). All series with the three models: 25863
+calls, 338.70 USD. Both compare with what this section states before they write. Counter-checks, each red for the
+expected reason: the own orders counted for the gains ("761 of 765 own orders and 1 gain under the fee"), two runs
+of opus swapped ("trial 53 as the README states it"), the buyers of one rule read for those of both (399 for 154),
+trial 53 without its third run (3780 calls for 5670). The raw answers are `agents/rohdaten/v53.tgz` on the branch
+`rohdaten`.

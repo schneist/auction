@@ -107,7 +107,12 @@ def main(argv):
               "optimum": sum(drawn[r]["optimum"] for r in rounds),
               "grid": {rule: {"buyersWithAGain": len(could[rule]), "roundsWithAGain": len({b[0] for b in could[rule]}),
                               "bestGain": max(grid[b][rule]["bestGain"] for b in buyers),
-                              "buyersWithAPart": sum(part[(b[0], b[1], rule)] > 0 for b in buyers)} for rule in RULES},
+                              "buyersWithAPart": sum(part[(b[0], b[1], rule)] > 0 for b in buyers),
+                              "statements": sum(grid[b][rule]["statements"] for b in buyers),
+                              "gainingStatements": sum(grid[b][rule]["gaining"] for b in buyers),
+                              "statementsOfTheBuyersWithAGain": sum(grid[b][rule]["statements"] for b in could[rule]),
+                              "gainingStatementsOfTheBuyersOfBothRules": sum(grid[b][rule]["gaining"] for b in both),
+                              "statementsOfTheBuyersOfBothRules": sum(grid[b][rule]["statements"] for b in both)} for rule in RULES},
               "buyersWithAGainUnderBothRules": len(both), "rows": []}
     for rule in RULES:
         for model in MODELS:

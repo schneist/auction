@@ -40,6 +40,10 @@ EXPECT_52 = {("pivot-list", "haiku"): (285, 286, 285), ("pivot-list", "sonnet"):
              ("pivot-covered", "haiku"): (282, 274, 284), ("pivot-covered", "sonnet"): (277, 277, 280), ("pivot-covered", "opus"): (127, 134, 129)}
 
 
+EXPECT_53 = {("pivot-fee", "haiku"): (313, 315, 313), ("pivot-fee", "sonnet"): (305, 299, 298), ("pivot-fee", "opus"): (313, 312, 311),
+             ("pivot-covered", "haiku"): (306, 307, 307), ("pivot-covered", "sonnet"): (307, 306, 304), ("pivot-covered", "opus"): (154, 167, 157)}
+
+
 def load(name):
     return json.loads((HERE / name).read_text())
 
@@ -87,6 +91,26 @@ def series():
     return rows
 
 
+def more_rounds():
+    """Trial 53: the cells of `round53/serie.json` (written by `fehlbetrag_serie.py`), compared with the README and the sentences of the article."""
+    data = load("round53/serie.json")
+    rows = {(r["rule"], r["model"]): r for r in data["rows"]}
+    for key, said in EXPECT_53.items():
+        got = tuple(rows[key]["run"][r]["ownOrders"] for r in RUNS)
+        assert got == said, ("trial 53 as the README states it", key, got)
+    total = lambda row, group, key: sum(row[group][r][key] for r in RUNS)
+    fee = [rows[("pivot-fee", m)] for m in MODELS]
+    assert (sum(total(r, "whereTheGridGains", "statements") for r in fee), sum(total(r, "whereTheGridGains", "ownOrders") for r in fee),
+            sum(total(r, "whereTheGridGains", "gains") for r in fee)) == (765, 761, 1), "the article: 761 of 765 own orders and 1 gain under the fee"
+    opus = rows[("pivot-covered", "opus")]
+    assert (total(opus, "whereTheGridGains", "statements"), total(opus, "whereTheGridGains", "gains")) == (667, 399), "the article: opus gains in 399 of 667"
+    both = (total(opus, "whereTheGridGainsUnderBothRules", "gains"), total(opus, "whereTheGridGainsUnderBothRules", "statements"),
+            total(rows[("pivot-fee", "opus")], "whereTheGridGainsUnderBothRules", "gains"), total(rows[("pivot-fee", "opus")], "whereTheGridGainsUnderBothRules", "statements"))
+    assert both == (154, 254, 0, 255), ("the article: the same 85 buyers, opus gains in 154 of 254 against 0 of 255", both)
+    assert all(sum(row["elsewhere"][r]["gains"] for r in RUNS) == 0 for row in rows.values()), "the article: no statement gains for a buyer outside the grid's list"
+    return data, rows, total
+
+
 def grid():
     data = load("round50/raster-fehlbetrag.json")
     out = {}
@@ -129,6 +153,7 @@ def main(argv):
     rows = series()
     raster = grid()
     left = parts()
+    more, more_rows, total = more_rounds()
     L = ["## Appendix C: the application behind Section 7.1 and the series behind Table 4", "",
          "### C.1 The application (trials 29, 32 and 48)", "",
          "A calculation; no model states anything here. Two models are the suppliers, four classes of tasks the work, "
@@ -192,15 +217,55 @@ def main(argv):
           "that cost dropped or doubled; 160 statements a rule. "
           f"Under pivot at list prices {raster['pivot-list']['gaining']} gain, under the fee {raster['pivot-fee']['gaining']}, under the covered rule "
           f"{raster['pivot-covered']['gaining']}, for {raster['pivot-covered']['buyers']} of the 29 buyers, by at most {raster['pivot-covered']['best']}. "
-          "A grid without a statement that gains does not show that none exists.", "",
+          "A grid without a statement that gains does not show that none exists: the finer grid of C.3 finds one under the fee for "
+          f"{more['theFiveRoundsOfTrial43']['pivot-fee']['buyersWithAGain']} of these 29 buyers ({more['theFiveRoundsOfTrial43']['pivot-fee']['gainingStatementsOfTheGrid']} statements in "
+          f"{more['theFiveRoundsOfTrial43']['pivot-fee']['roundsWithAGain']} of the 5 rounds, at most {more['theFiveRoundsOfTrial43']['pivot-fee']['bestGain']}). In the three runs the "
+          f"models stated the buyer's own orders in {more['theFiveRoundsOfTrial43']['pivot-fee']['trial52']['ownOrders']} of the "
+          f"{more['theFiveRoundsOfTrial43']['pivot-fee']['trial52']['statements']} answers for these buyers under the fee.", "",
           "**Table C.4.** What the two rules leave each buyer of the 5 short rounds at the true orders: the gain under the pivot rule, the buyer's part of the shortfall, what is left.", "",
           "| round | buyer | served | gain under the pivot rule | part under the fee | left | part under the covered rule | left |", "|---|---|---|---|---|---|---|---|"]
     for x in left:
         L.append(f"| {x['round']} | {x['buyer']} | {'yes' if x['served'] else 'no'} | {x['gainPivot']} | {x['partFee']} | {x['leftFee']} | {x['partCovered']} | {x['leftCovered']} |")
     L += ["", "Every one of the 19 buyers served keeps part of its gain under both rules; the 10 not served gain nothing and pay nothing. A fee on every buyer "
           "of a short round would leave those 10 worse off than staying away.", ""]
+    g = more["grid"]
+    L += ["### C.3 The 58 more rounds where the pivot rule is short (trial 53)", "",
+          "The four settings with a discount, the same seeds, 100 rounds a setting for 10: of 400 rounds 63 are short under the pivot rule, 5 of them the short rounds "
+          f"of C.2. The other {more['rounds']} have {more['buyers']} buyers and a shortfall of {more['shortfall']} at an optimum of {more['optimum']}. They are picked because "
+          "the pivot rule is short there; the counts say nothing about how often that is. The fee and the covered rule, three models, three runs of the same questions.", "",
+          "**The grid.** For every buyer, every statement of a finer grid is tried alone, the others stating their own orders: all worths of the buyer, or the worth of "
+          f"one order, at 10 to 90 % in steps of 10; {g['pivot-fee']['statements']} statements a rule. Under the fee a statement gains for {g['pivot-fee']['buyersWithAGain']} "
+          f"buyers in {g['pivot-fee']['roundsWithAGain']} rounds ({g['pivot-fee']['gainingStatements']} statements, at most {g['pivot-fee']['bestGain']}), under the covered rule for "
+          f"{g['pivot-covered']['buyersWithAGain']} buyers in {g['pivot-covered']['roundsWithAGain']} rounds ({g['pivot-covered']['gainingStatements']} statements, at most "
+          f"{g['pivot-covered']['bestGain']}). The {more['buyersWithAGainUnderBothRules']} are among the {g['pivot-covered']['buyersWithAGain']}; for them "
+          f"{g['pivot-fee']['gainingStatementsOfTheBuyersOfBothRules']} of {g['pivot-fee']['statementsOfTheBuyersOfBothRules']} statements of the grid gain under the fee and "
+          f"{g['pivot-covered']['gainingStatementsOfTheBuyersOfBothRules']} under the covered rule. A buyer outside these lists may have a gaining statement outside the grid.", "",
+          "**Table C.5.** Runs 1 / 2 / 3. \"Where the grid gains\": the answers for the buyers for whom a statement of the grid gains under the rule.", "",
+          f"| rule | model | own orders, of {more['buyers']} | a worth below the true one | statements that gain | that lose | where the grid gains: answers | own orders | gain | "
+          f"surplus, % | rounds at the optimum, of {more['rounds']} |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for rule, label in RULES:
+        if rule == "pivot-list":
+            continue
+        for i, model in enumerate(MODELS):
+            row = more_rows[(rule, model)]
+            cell = lambda key, fmt="{}", group="run": " / ".join(fmt.format(row[group][r][key]) for r in RUNS)
+            L.append(f"| {label if i == 0 else ''} | {model} | {cell('ownOrders')} | {cell('worthBelow')} | {cell('gains')} | {cell('loses')} | "
+                     f"{cell('statements', group='whereTheGridGains')} | {cell('ownOrders', group='whereTheGridGains')} | {cell('gains', group='whereTheGridGains')} | "
+                     f"{cell('surplusPct', '{:.2f}')} | {cell('roundsAtOptimum')} |")
+    opus = more_rows[("pivot-covered", "opus")]
+    both = "whereTheGridGainsUnderBothRules"
+    agree, switch = opus["worthBelow"], opus["worthBelowSwitches"]
+    L += ["", f"Two answers of opus under the covered rule are not valid (runs 1 and 3): those runs have {opus['run']['run-1']['statements']} statements and "
+          f"{opus['run']['run-1']['jointRounds']} rounds, and where the runs are compared {opus['casesLeftOut']} cases are left out.", "",
+          f"The same {more['buyersWithAGainUnderBothRules']} buyers under both rules, three runs together: opus gains in {total(opus, both, 'gains')} of "
+          f"{total(opus, both, 'statements')} answers under the covered rule and in {total(more_rows[('pivot-fee', 'opus')], both, 'gains')} of "
+          f"{total(more_rows[('pivot-fee', 'opus')], both, 'statements')} under the fee; the three models in {more['allModels']['pivot-covered'][both]['gains']} of "
+          f"{more['allModels']['pivot-covered'][both]['statements']} and in {more['allModels']['pivot-fee'][both]['gains']} of {more['allModels']['pivot-fee'][both]['statements']}.", "",
+          f"Opus under the covered rule states a worth below the true one in all three runs in {agree['inAll']} of {opus['cases']} cases, in none in {agree['inNone']}, in one or two in "
+          f"{agree['mixed']}; runs that did so by chance at their own rates would agree in {opus['worthBelowSameIfIndependent']} cases, not in {agree['inAll'] + agree['inNone']}. "
+          f"Between runs 1 and 2 the answer changes in {switch['run-1/run-2']} cases, between 1 and 3 in {switch['run-1/run-3']}, between 2 and 3 in {switch['run-2/run-3']}.", ""]
     Path(argv[0]).write_text("\n".join(L), newline="\n")
-    print(f"{len(L)} lines; tables C.1 ({len(units) + len(places)} settings), C.2 ({len(money)}), C.3 ({len(RULES) * len(MODELS)} cells), C.4 ({len(left)} buyers)")
+    print(f"{len(L)} lines; tables C.1 ({len(units) + len(places)} settings), C.2 ({len(money)}), C.3 ({len(RULES) * len(MODELS)} cells), C.4 ({len(left)} buyers), C.5 ({len(more_rows)} cells)")
     return 0
 
 
