@@ -15,7 +15,13 @@ for c in "$@"; do [ -f "$fragen/prompts/$c.txt" ] || { echo "no prompt for case 
 rc=0
 for c in "$@"; do
   for i in $(seq 1 "$n"); do
-    run="$out/$b/$c/run-$i"; [ -s "$run/result.json" ] && continue
+    run="$out/$b/$c/run-$i"
+    # an answer that is there is not asked again; an error left as a result (trial 54: the run was ended between
+    # writing it and setting it aside) is set aside now and asked again
+    if [ -s "$run/result.json" ]; then
+      python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); sys.exit(0 if r.get("is_error") is False and r.get("result") else 1)' "$run/result.json" 2> /dev/null && continue
+      mv "$run/result.json" "$run/fehler.json"
+    fi
     mkdir -p "$run"; tmp=$(mktemp -d)
     (cd "$tmp" && claude -p "$(cat "$fragen/prompts/$c.txt")" --model "$model" --output-format json --setting-sources "" --tools "" \
         < /dev/null > "$run/result.json" 2> "$run/stderr.txt")

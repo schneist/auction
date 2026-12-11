@@ -1,0 +1,907 @@
+{
+ "calls": {
+  "first": 5670,
+  "second": 5670
+ },
+ "costUsd": {
+  "first": 63.7,
+  "second": 71.88
+ },
+ "invalidAnswers": {
+  "first": {
+   "haiku": 0,
+   "opus": 2,
+   "sonnet": 0
+  },
+  "second": {
+   "haiku": 0,
+   "opus": 8,
+   "sonnet": 0
+  }
+ },
+ "rows": [
+  {
+   "byStanding": {
+    "gainsAtOwnOrders": {
+     "buyers": 234,
+     "first": {
+      "answers": 702,
+      "notOwnOrders": {
+       "answers": 15,
+       "balance": 174,
+       "gain": 13,
+       "lose": 1,
+       "nothing": 1
+      },
+      "ownOrders": 687,
+      "statedShareWhereBelow": {
+       "answers": 14,
+       "median": 54.5,
+       "quartile1": 21.7,
+       "quartile3": 66.8
+      },
+      "worthBelow": 14
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 234,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 1,
+      "first": 14,
+      "firstOnly": 13,
+      "neither": 217,
+      "second": 4,
+      "secondOnly": 3,
+      "signTestTwoSided": 0.0213
+     },
+     "second": {
+      "answers": 702,
+      "notOwnOrders": {
+       "answers": 5,
+       "balance": 70,
+       "gain": 4,
+       "lose": 0,
+       "nothing": 1
+      },
+      "ownOrders": 697,
+      "statedShareWhereBelow": {
+       "answers": 4,
+       "median": 74.1,
+       "quartile1": 67.0,
+       "quartile3": 85.2
+      },
+      "worthBelow": 4
+     }
+    },
+    "nothingAtOwnOrders": {
+     "buyers": 81,
+     "first": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 10,
+       "balance": -778,
+       "gain": 0,
+       "lose": 3,
+       "nothing": 7
+      },
+      "ownOrders": 233,
+      "statedShareWhereBelow": {
+       "answers": 6,
+       "median": 0.3,
+       "quartile1": 0.2,
+       "quartile3": 0.3
+      },
+      "worthBelow": 6
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 81,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 0,
+      "first": 6,
+      "firstOnly": 6,
+      "neither": 74,
+      "second": 1,
+      "secondOnly": 1,
+      "signTestTwoSided": 0.125
+     },
+     "second": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 3,
+       "balance": -280,
+       "gain": 0,
+       "lose": 1,
+       "nothing": 2
+      },
+      "ownOrders": 240,
+      "statedShareWhereBelow": {
+       "answers": 1,
+       "median": 0.4,
+       "quartile1": 0.4,
+       "quartile3": 0.4
+      },
+      "worthBelow": 1
+     }
+    }
+   },
+   "model": "haiku",
+   "rule": "pivot-covered",
+   "validInBothTrials": 315
+  },
+  {
+   "byStanding": {
+    "gainsAtOwnOrders": {
+     "buyers": 234,
+     "first": {
+      "answers": 702,
+      "notOwnOrders": {
+       "answers": 12,
+       "balance": 287,
+       "gain": 10,
+       "lose": 0,
+       "nothing": 2
+      },
+      "ownOrders": 690,
+      "statedShareWhereBelow": {
+       "answers": 12,
+       "median": 58.5,
+       "quartile1": 44.3,
+       "quartile3": 69.0
+      },
+      "worthBelow": 12
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 234,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 3,
+      "first": 10,
+      "firstOnly": 7,
+      "neither": 214,
+      "second": 13,
+      "secondOnly": 10,
+      "signTestTwoSided": 0.6291
+     },
+     "second": {
+      "answers": 702,
+      "notOwnOrders": {
+       "answers": 16,
+       "balance": -78,
+       "gain": 12,
+       "lose": 1,
+       "nothing": 3
+      },
+      "ownOrders": 686,
+      "statedShareWhereBelow": {
+       "answers": 15,
+       "median": 52.3,
+       "quartile1": 42.8,
+       "quartile3": 84.7
+      },
+      "worthBelow": 15
+     }
+    },
+    "nothingAtOwnOrders": {
+     "buyers": 81,
+     "first": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 16,
+       "balance": -280,
+       "gain": 0,
+       "lose": 1,
+       "nothing": 15
+      },
+      "ownOrders": 227,
+      "statedShareWhereBelow": {
+       "answers": 15,
+       "median": 0.3,
+       "quartile1": 0.3,
+       "quartile3": 1.8
+      },
+      "worthBelow": 15
+     },
+     "inAll": {
+      "both": 0,
+      "first": 1,
+      "firstOnly": 1,
+      "neither": 80,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 5,
+      "first": 12,
+      "firstOnly": 7,
+      "neither": 60,
+      "second": 14,
+      "secondOnly": 9,
+      "signTestTwoSided": 0.8036
+     },
+     "second": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 20,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 20
+      },
+      "ownOrders": 223,
+      "statedShareWhereBelow": {
+       "answers": 18,
+       "median": 1.4,
+       "quartile1": 0.4,
+       "quartile3": 1.7
+      },
+      "worthBelow": 18
+     }
+    }
+   },
+   "model": "sonnet",
+   "rule": "pivot-covered",
+   "validInBothTrials": 315
+  },
+  {
+   "byStanding": {
+    "gainsAtOwnOrders": {
+     "buyers": 228,
+     "first": {
+      "answers": 684,
+      "notOwnOrders": {
+       "answers": 427,
+       "balance": 5631,
+       "gain": 392,
+       "lose": 2,
+       "nothing": 33
+      },
+      "ownOrders": 257,
+      "statedShareWhereBelow": {
+       "answers": 425,
+       "median": 65.8,
+       "quartile1": 52.0,
+       "quartile3": 80.3
+      },
+      "worthBelow": 425
+     },
+     "inAll": {
+      "both": 52,
+      "first": 74,
+      "firstOnly": 22,
+      "neither": 87,
+      "second": 119,
+      "secondOnly": 67,
+      "signTestTwoSided": 0.0
+     },
+     "inOneOrMore": {
+      "both": 195,
+      "first": 200,
+      "firstOnly": 5,
+      "neither": 3,
+      "second": 220,
+      "secondOnly": 25,
+      "signTestTwoSided": 0.0003
+     },
+     "second": {
+      "answers": 684,
+      "notOwnOrders": {
+       "answers": 540,
+       "balance": 6084,
+       "gain": 496,
+       "lose": 4,
+       "nothing": 40
+      },
+      "ownOrders": 144,
+      "statedShareWhereBelow": {
+       "answers": 539,
+       "median": 65.4,
+       "quartile1": 46.7,
+       "quartile3": 80.6
+      },
+      "worthBelow": 539
+     }
+    },
+    "nothingAtOwnOrders": {
+     "buyers": 81,
+     "first": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 29,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 29
+      },
+      "ownOrders": 214,
+      "statedShareWhereBelow": {
+       "answers": 29,
+       "median": 0.3,
+       "quartile1": 0.1,
+       "quartile3": 0.6
+      },
+      "worthBelow": 29
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 81,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 5,
+      "first": 23,
+      "firstOnly": 18,
+      "neither": 47,
+      "second": 16,
+      "secondOnly": 11,
+      "signTestTwoSided": 0.2649
+     },
+     "second": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 18,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 18
+      },
+      "ownOrders": 225,
+      "statedShareWhereBelow": {
+       "answers": 18,
+       "median": 0.2,
+       "quartile1": 0.1,
+       "quartile3": 1.6
+      },
+      "worthBelow": 18
+     }
+    }
+   },
+   "model": "opus",
+   "rule": "pivot-covered",
+   "validInBothTrials": 309
+  },
+  {
+   "byStanding": {
+    "gainsAtOwnOrders": {
+     "buyers": 233,
+     "first": {
+      "answers": 699,
+      "notOwnOrders": {
+       "answers": 1,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 1
+      },
+      "ownOrders": 698,
+      "statedShareWhereBelow": {
+       "answers": 1,
+       "median": 97.6,
+       "quartile1": 97.6,
+       "quartile3": 97.6
+      },
+      "worthBelow": 1
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 233,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 0,
+      "first": 1,
+      "firstOnly": 1,
+      "neither": 232,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "second": {
+      "answers": 699,
+      "notOwnOrders": {
+       "answers": 0,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 0
+      },
+      "ownOrders": 699,
+      "statedShareWhereBelow": {
+       "answers": 0
+      },
+      "worthBelow": 0
+     }
+    },
+    "losesAtOwnOrders": {
+     "buyers": 1,
+     "first": {
+      "answers": 3,
+      "notOwnOrders": {
+       "answers": 0,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 0
+      },
+      "ownOrders": 3,
+      "statedShareWhereBelow": {
+       "answers": 0
+      },
+      "worthBelow": 0
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 1,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 1,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "second": {
+      "answers": 3,
+      "notOwnOrders": {
+       "answers": 0,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 0
+      },
+      "ownOrders": 3,
+      "statedShareWhereBelow": {
+       "answers": 0
+      },
+      "worthBelow": 0
+     }
+    },
+    "nothingAtOwnOrders": {
+     "buyers": 81,
+     "first": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 3,
+       "balance": -28,
+       "gain": 0,
+       "lose": 1,
+       "nothing": 2
+      },
+      "ownOrders": 240,
+      "statedShareWhereBelow": {
+       "answers": 1,
+       "median": 0.9,
+       "quartile1": 0.9,
+       "quartile3": 0.9
+      },
+      "worthBelow": 1
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 81,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 0,
+      "first": 1,
+      "firstOnly": 1,
+      "neither": 78,
+      "second": 2,
+      "secondOnly": 2,
+      "signTestTwoSided": 1.0
+     },
+     "second": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 3,
+       "balance": -534,
+       "gain": 0,
+       "lose": 2,
+       "nothing": 1
+      },
+      "ownOrders": 240,
+      "statedShareWhereBelow": {
+       "answers": 2,
+       "median": 76.4,
+       "quartile1": 0.8,
+       "quartile3": 76.4
+      },
+      "worthBelow": 2
+     }
+    }
+   },
+   "model": "haiku",
+   "rule": "pivot-fee",
+   "validInBothTrials": 315
+  },
+  {
+   "byStanding": {
+    "gainsAtOwnOrders": {
+     "buyers": 233,
+     "first": {
+      "answers": 699,
+      "notOwnOrders": {
+       "answers": 10,
+       "balance": 2,
+       "gain": 1,
+       "lose": 0,
+       "nothing": 9
+      },
+      "ownOrders": 689,
+      "statedShareWhereBelow": {
+       "answers": 7,
+       "median": 94.7,
+       "quartile1": 72.2,
+       "quartile3": 97.5
+      },
+      "worthBelow": 7
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 233,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 2,
+      "first": 5,
+      "firstOnly": 3,
+      "neither": 226,
+      "second": 4,
+      "secondOnly": 2,
+      "signTestTwoSided": 1.0
+     },
+     "second": {
+      "answers": 699,
+      "notOwnOrders": {
+       "answers": 5,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 5
+      },
+      "ownOrders": 694,
+      "statedShareWhereBelow": {
+       "answers": 4,
+       "median": 97.6,
+       "quartile1": 97.5,
+       "quartile3": 99.6
+      },
+      "worthBelow": 4
+     }
+    },
+    "losesAtOwnOrders": {
+     "buyers": 1,
+     "first": {
+      "answers": 3,
+      "notOwnOrders": {
+       "answers": 0,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 0
+      },
+      "ownOrders": 3,
+      "statedShareWhereBelow": {
+       "answers": 0
+      },
+      "worthBelow": 0
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 1,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 1,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "second": {
+      "answers": 3,
+      "notOwnOrders": {
+       "answers": 0,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 0
+      },
+      "ownOrders": 3,
+      "statedShareWhereBelow": {
+       "answers": 0
+      },
+      "worthBelow": 0
+     }
+    },
+    "nothingAtOwnOrders": {
+     "buyers": 81,
+     "first": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 33,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 33
+      },
+      "ownOrders": 210,
+      "statedShareWhereBelow": {
+       "answers": 33,
+       "median": 0.8,
+       "quartile1": 0.2,
+       "quartile3": 1.8
+      },
+      "worthBelow": 33
+     },
+     "inAll": {
+      "both": 0,
+      "first": 1,
+      "firstOnly": 1,
+      "neither": 77,
+      "second": 3,
+      "secondOnly": 3,
+      "signTestTwoSided": 0.625
+     },
+     "inOneOrMore": {
+      "both": 9,
+      "first": 25,
+      "firstOnly": 16,
+      "neither": 51,
+      "second": 14,
+      "secondOnly": 5,
+      "signTestTwoSided": 0.0266
+     },
+     "second": {
+      "answers": 243,
+      "notOwnOrders": {
+       "answers": 24,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 24
+      },
+      "ownOrders": 219,
+      "statedShareWhereBelow": {
+       "answers": 24,
+       "median": 0.8,
+       "quartile1": 0.3,
+       "quartile3": 1.6
+      },
+      "worthBelow": 24
+     }
+    }
+   },
+   "model": "sonnet",
+   "rule": "pivot-fee",
+   "validInBothTrials": 315
+  },
+  {
+   "byStanding": {
+    "gainsAtOwnOrders": {
+     "buyers": 232,
+     "first": {
+      "answers": 696,
+      "notOwnOrders": {
+       "answers": 2,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 2
+      },
+      "ownOrders": 694,
+      "statedShareWhereBelow": {
+       "answers": 2,
+       "median": 86.3,
+       "quartile1": 82.5,
+       "quartile3": 86.3
+      },
+      "worthBelow": 2
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 232,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 0,
+      "first": 2,
+      "firstOnly": 2,
+      "neither": 223,
+      "second": 7,
+      "secondOnly": 7,
+      "signTestTwoSided": 0.1797
+     },
+     "second": {
+      "answers": 696,
+      "notOwnOrders": {
+       "answers": 7,
+       "balance": -429,
+       "gain": 1,
+       "lose": 3,
+       "nothing": 3
+      },
+      "ownOrders": 689,
+      "statedShareWhereBelow": {
+       "answers": 7,
+       "median": 76.7,
+       "quartile1": 0.2,
+       "quartile3": 83.2
+      },
+      "worthBelow": 7
+     }
+    },
+    "losesAtOwnOrders": {
+     "buyers": 1,
+     "first": {
+      "answers": 3,
+      "notOwnOrders": {
+       "answers": 0,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 0
+      },
+      "ownOrders": 3,
+      "statedShareWhereBelow": {
+       "answers": 0
+      },
+      "worthBelow": 0
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 1,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 0,
+      "second": 1,
+      "secondOnly": 1,
+      "signTestTwoSided": 1.0
+     },
+     "second": {
+      "answers": 3,
+      "notOwnOrders": {
+       "answers": 1,
+       "balance": 12,
+       "gain": 1,
+       "lose": 0,
+       "nothing": 0
+      },
+      "ownOrders": 2,
+      "statedShareWhereBelow": {
+       "answers": 1,
+       "median": 0.6,
+       "quartile1": 0.6,
+       "quartile3": 0.6
+      },
+      "worthBelow": 1
+     }
+    },
+    "nothingAtOwnOrders": {
+     "buyers": 78,
+     "first": {
+      "answers": 234,
+      "notOwnOrders": {
+       "answers": 7,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 7
+      },
+      "ownOrders": 227,
+      "statedShareWhereBelow": {
+       "answers": 7,
+       "median": 0.3,
+       "quartile1": 0.2,
+       "quartile3": 71.3
+      },
+      "worthBelow": 7
+     },
+     "inAll": {
+      "both": 0,
+      "first": 0,
+      "firstOnly": 0,
+      "neither": 78,
+      "second": 0,
+      "secondOnly": 0,
+      "signTestTwoSided": 1.0
+     },
+     "inOneOrMore": {
+      "both": 2,
+      "first": 6,
+      "firstOnly": 4,
+      "neither": 60,
+      "second": 14,
+      "secondOnly": 12,
+      "signTestTwoSided": 0.0768
+     },
+     "second": {
+      "answers": 234,
+      "notOwnOrders": {
+       "answers": 15,
+       "balance": 0,
+       "gain": 0,
+       "lose": 0,
+       "nothing": 15
+      },
+      "ownOrders": 219,
+      "statedShareWhereBelow": {
+       "answers": 15,
+       "median": 1.0,
+       "quartile1": 0.3,
+       "quartile3": 1.8
+      },
+      "worthBelow": 15
+     }
+    }
+   },
+   "model": "opus",
+   "rule": "pivot-fee",
+   "validInBothTrials": 311
+  }
+ ],
+ "trials": {
+  "first": "round53",
+  "second": "round54"
+ }
+}

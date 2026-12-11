@@ -3,6 +3,7 @@
 
     python3 agents/fehlbetrag_serie.py MELDEN.json [MELDEN.json ...] OUT.json
     python3 agents/fehlbetrag_serie.py kreuz KREUZ-MELDEN.json [...] OUT.json     the covered rule's answers settled under the fee
+    python3 agents/fehlbetrag_serie.py --versuch 54 ...                           trial 54: the same rounds, the answers of `round54/`
 
 Trial 52 could say little about the fee in equal parts: a statement can gain only in a round that is short under
 the pivot rule, and only 5 of its 40 rounds are. Here every round is short: the 58 new ones among 400 drawn
@@ -117,6 +118,9 @@ def cell(rows, joint, rounds, drawn):
             "costUsd": round(sum(r["costUsd"] or 0 for r in rows), 4)}
 
 
+TRIAL = "round53"                                             # the folder of the answers; "round54" with `--versuch 54` (the same rounds, a second wording)
+
+
 def kreuz(files, out):
     """The answers given under the covered rule, settled under the fee. FILES are evaluations of `melden_gross.py auswerten`
     on a folder in which the answers of every case `…-pivot-fee` are those of `…-pivot-covered`. Kept: the rows under the fee.
@@ -126,7 +130,7 @@ def kreuz(files, out):
         part = json.loads(Path(f).read_text())["rows"]
         models = {x["bidder"] for x in part}
         assert len(models) == 1, "one model a file"
-        series = {(x["case"], x["run"]): x for x in json.loads((HERE / "round53" / f"serie-{models.pop()}.json").read_text())["rows"]}
+        series = {(x["case"], x["run"]): x for x in json.loads((HERE / TRIAL / f"serie-{models.pop()}.json").read_text())["rows"]}
         covered = [x for x in part if x["rule"] == "pivot-covered"]
         assert len(covered) == 945 and all(series[(x["case"], x["run"])] == x for x in covered), ("the rows under the covered rule are those of the series", f)
         fee = [x for x in part if x["rule"] == "pivot-fee"]
@@ -142,6 +146,10 @@ def kreuz(files, out):
 
 
 def main(argv):
+    global TRIAL
+    if len(argv) >= 2 and argv[0] == "--versuch":
+        assert argv[1] in ("53", "54"), "trial 53, or trial 54 on the same rounds"
+        TRIAL, argv = f"round{argv[1]}", argv[2:]
     if len(argv) >= 3 and argv[0] == "kreuz":
         return kreuz(argv[1:-1], argv[-1])
     if len(argv) < 2:
@@ -327,7 +335,7 @@ def main(argv):
     result["buyersThatLoseUnderTheFee"] = [{"round": b[0], "buyer": b[1], "amongTheBuyersWithAGainOnTheGrid": b in could["pivot-fee"],
                                             "gainingStatementsOfTheGrid": grid[b]["pivot-fee"]["gaining"], "bestGainOfTheGrid": grid[b]["pivot-fee"]["bestGain"]} for b in sorted(lost)]
     # the answers given under the covered rule, settled under the fee: is it the rule or the statement?
-    crossed = json.loads((HERE / "round53" / "kreuz.json").read_text())["rows"]
+    crossed = json.loads((HERE / TRIAL / "kreuz.json").read_text())["rows"]
     result["coveredAnswersSettledUnderTheFee"] = {}
     for model in MODELS:
         mine = [x for x in crossed if x["bidder"] == model and "invalid" not in x]

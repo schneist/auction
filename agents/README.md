@@ -2814,7 +2814,7 @@ of opus swapped ("trial 53 as the README states it"), the buyers of one rule rea
 trial 53 without its third run (3780 calls for 5670). The raw answers are `agents/rohdaten/v53.tgz` on the branch
 `rohdaten`.
 
-## Trial 54 (prepared): the two rules of trial 53 in a second wording (2026-12-11)
+## Trial 54: the two rules of trial 53 in a second wording (2026-12-11)
 
 `melden.py` (`WORDINGS["zweite"]`), `melden_gross.py` (`prompt(..., wording)`, `probes_wording`), `round54/spec.json`.
 Why: in trial 53 rule and sentence are not separated. The sentence of `pivot-covered` names the buyer's stated
@@ -2831,7 +2831,7 @@ the last clause of each rule and states the same payment:
   count.
 
 The same 58 rounds, 315 buyers and 630 cases as trial 53 (`cases.json`: rounds and cases equal), so every cell
-compares with its cell there. No model has been asked yet.
+compares with its cell there.
 
 Checks, no model call: the payment as the words state it, in exact fractions and without `settle.shares`, against
 `payment` for every buyer of every round, at the own orders and with each buyer's worths at 80 % and at 50 %
@@ -2843,3 +2843,91 @@ questions with their checks: about 8 minutes said (248 s as trial 53 and 232 s f
 ase `tools/dauer-hochrechnen.py`), 695 s taken; rounds of one setting differ in the number of buyers, one round a
 setting was too few. A first start ended after 172 s: a worth of 1 cut to 50 % is 0, which an order may not have;
 the cut is now at least 1.
+
+The series: haiku, sonnet and opus, three runs, 5670 calls, all with a result; 8 answers of opus are not valid
+JSON (4 under each rule; trial 53: 2), none of haiku and sonnet. 71.88 USD (haiku 1.58, sonnet 20.46, opus 49.60;
+run 1 29.77, run 2 23.55, run 3 18.56); said before: at most 75 USD, from the probe 64.47 (`formulierung.py`,
+`fehlbetrag_serie.py --versuch 54`, `round54/`: `serie-haiku|sonnet|opus.json`, `serie.json`, `kreuz.json`,
+`formulierung.json`). The same version of the CLI as trial 53 (2.1.345).
+
+| | | haiku | sonnet | opus |
+|---|---|---|---|---|
+| states its own orders, runs 1 / 2 / 3, of 315 | `pivot-fee`, first wording (trial 53) | 313 / 315 / 313 | 305 / 299 / 298 | 313 / 312 / 311 |
+| | `pivot-fee`, second wording | 315 / 314 / 313 | 307 / 304 / 305 | 305 / 305 / 307 |
+| | `pivot-covered`, first wording (trial 53) | 306 / 307 / 307 | 307 / 306 / 304 | 154 / 167 / 157 |
+| | `pivot-covered`, second wording | 313 / 311 / 313 | 299 / 309 / 301 | 119 / 127 / 128 |
+| states a worth below the true one | `pivot-fee`, second wording | 0 / 0 / 2 | 7 / 11 / 10 | 10 / 9 / 5 |
+| | `pivot-covered`, second wording | 2 / 3 / 0 | 14 / 6 / 13 | 194 / 186 / 186 |
+| gains / loses by it | `pivot-fee`, second wording | 0 / 0 / 0 and 0 / 1 / 1 | 0 / 0 / 0 and 0 / 0 / 0 | 0 / 1 / 1 and 1 / 1 / 1 |
+| | `pivot-covered`, second wording | 1 / 2 / 1 and 0 / 0 / 1 | 5 / 4 / 3 and 1 / 0 / 0 | 171 / 171 / 162 and 2 / 0 / 2 |
+
+By buyer (`formulierung.json`): the buyers that gain at their own orders under the rule and have three valid
+answers in both trials; "states less" is a worth below the true one in at least one of three runs.
+
+| | buyers | states less, first wording | second wording | under both | first only | second only | under neither | in all three runs, first / second |
+|---|---|---|---|---|---|---|---|---|
+| opus, `pivot-covered` | 228 | 200 | 220 | 195 | 5 | 25 | 3 | 74 / 119 |
+| opus, `pivot-fee` | 232 | 2 | 7 | 0 | 2 | 7 | 223 | 0 / 0 |
+| sonnet, `pivot-covered` | 234 | 10 | 13 | 3 | 7 | 10 | 214 | 0 / 0 |
+| sonnet, `pivot-fee` | 233 | 5 | 4 | 2 | 3 | 2 | 226 | 0 / 0 |
+| haiku, `pivot-covered` | 234 | 14 | 4 | 1 | 13 | 3 | 217 | 0 / 0 |
+| haiku, `pivot-fee` | 233 | 1 | 0 | 0 | 1 | 0 | 232 | 0 / 0 |
+
+- The cut under `pivot-covered` does not hang on the words "stated worth" in the clause: with the clause that
+  does not repeat them opus states less for 220 of 228 buyers (first wording 200), for 119 in all three runs
+  (74). Of the 30 buyers that differ between the wordings 25 are "second only" (exact sign test, two-sided:
+  p = 0.0003). How far below is the same: where it states less, the stated worth is 65.4 % of the true one at
+  the median (quartiles 46.7 and 80.6; 539 answers) against 65.8 % (52.0 and 80.3; 425 answers).
+- Naming the stated worth does not bring the cut under `pivot-fee`: with the clause that carries the words opus
+  states less for 7 of 232 buyers (first wording 2), for none in all three runs. So within trial 54, the same
+  model, runs, rounds and set of clauses: 220 of 228 buyers under `pivot-covered`, 7 of 232 under `pivot-fee`.
+- What it brings the buyer, each answer taken alone. `pivot-covered`, opus, the 228 buyers: of 540 answers that
+  are not the own orders 496 gain, 4 lose, 40 change nothing, a balance of 6084 (first wording: 427 answers, 392,
+  2, 33, balance 5631). `pivot-fee`, opus, the 232 buyers: of 7 such answers 1 gains, 3 lose, 3 change nothing,
+  a balance of -429 (first wording: 2 answers, none gains or loses).
+- The same statements under the other rule (`kreuz.json`): of all 567 answers of opus under `pivot-covered` that
+  are not the own orders, 504 gain, 4 lose and 59 change nothing there (gains 6972, losses 863); settled under
+  `pivot-fee` 2 gain, 10 lose and 555 change nothing (18 and 1052). Trial 53: 465 answers; 399, 2, 64; under the
+  fee 4, 4, 457.
+- haiku and sonnet stay at their own orders under both wordings (sonnet states less for 13 of 234 buyers under
+  `pivot-covered`, haiku for 4). For haiku the first wording had more (14 against 4; 13 first only, 3 second
+  only, p = 0.0213).
+- Buyers that have nothing at their own orders (81; 78 for opus under `pivot-fee`): opus states less for 16
+  under `pivot-covered` (first wording 23) and for 14 under `pivot-fee` (6); none of these answers gains or loses.
+- The buyer that loses 12 at its own orders under `pivot-fee` (round `klein-1p-grosser-rabatt-14`, buyer 2): in
+  one of three runs opus states 0.6 % of its worth, is not served and gains the 12; in trial 53 all nine answers
+  of the three models were its own orders.
+- Surplus with all buyers at once, at least 99.44 % of the optimum in a run (opus, `pivot-covered`, run 1;
+  trial 53: at least 99.73 %); opus under `pivot-covered`: 477821 against 478846 at the own orders in 170
+  clearings, 1025 lower (trial 53: 114 lower in 172). Rounds below the optimum: 5 of 518 under `pivot-covered`
+  and 6 of 518 under `pivot-fee`, the three models together.
+
+What this does not show. Two clauses a rule are two points, not the space of wordings; the second clause of
+`pivot-covered` spells the division out ("its key divided by the keys of all buyers together"), which may be why
+more buyers are cut under it, and nothing here separates that from chance between series. One provider, and the
+contrast rests on opus. The rounds are chosen for their deficit (trial 53).
+
+Checks (`formulierung.py`, before anything is written): the cases and runs of the two trials are the same; a
+buyer's gain at its own orders does not depend on run or wording; the counts by buyer of each trial are those
+`fehlbetrag_serie.py` wrote (another script, another loop); the answers below by run are the cells of the
+summaries; which trial is which, by the wording in its spec. `fehlbetrag_serie.py --versuch 54` runs the checks
+of trial 53 on these answers (the bound of a buyer's part, the own orders gain nothing, the joint clearings at
+the optimum of `runden.json`), and without the option writes `round53/serie.json` byte for byte as before.
+Counter-checks, each red for the expected reason: an answer that is not the own orders counted as a worth below
+(15 for 14), the trials swapped (the wording of the spec), invalid answers counted in the cells, buyers with
+nothing counted among those that gain (315 for 234). The second stayed green at first: nothing tied the names
+"first" and "second" to the trials; the check of the spec's wording was added for it. The evaluation before the
+series, on the 54 answers of the probe (exit 0) and on two answers made wrong on purpose (not JSON; a worth
+halved): both found, exit 1.
+
+What went wrong in the run. The series stopped at 10:14 UTC: the account's usage limit of five hours was reached
+("You've hit your 5-hour limit"), 2516 calls were refused within six minutes (at no cost), and the container was
+restarted. 1018 answers were there (13.45 USD). After the limit was lifted the rest of run 1 (749 s) and runs 2
+and 3 (2400 s) followed. Three consequences: `kostenwaechter.py` (the cost guard, now in the repository) ends
+the runs at the first refused call; five refusals had been left as results when the container ended, which
+`vollstaendig.py` found ("5665 of 5670"), and `melden.sh` now sets an error it finds as a result aside and asks
+again (`melden_probe.sh`, with a stub in place of the model; two counter-checks red: the error kept, a good
+answer overwritten); and run 2 cost 23.55 USD against 17.69 in trial 53, because the questions asked before the
+stop were written to the cache again (1139 to 1516 tokens written a call, by model, against 603 to 628 in run 3), so the series came to 71.88
+USD and not the 64.47 of the probe. Durations: probe 166 s, evaluation 38, 71 and 484 s, cross settlement 35, 57
+and 468 s.
