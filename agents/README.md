@@ -3061,7 +3061,7 @@ last 5 hours, with the new series 118.88 against a mark of 60, exit 1. By the ti
 with 47 falls under 60 from 17:18 UTC. The series starts after that and after the tool says so.
 
 
-## Trial 56, prepared and not yet asked: is there an economy of scope between repair and report? (2026-12-11)
+## Trial 56, as prepared before the series: is there an economy of scope between repair and report? (2026-12-11)
 
 Why. The article's orders have one or two stages, and nothing in this series says whether the two stages cost
 less together than apart. Trial 2 looked and could not find it: each stage was a fresh call, so nothing could
@@ -3151,3 +3151,88 @@ Checks. The counts a second way, from the rows without `wechsel.py`: 233 buyers,
 and 54 still gives the counts of `formulierung.py`. The rows of the three tables above are printed by
 `wechsel.py --readme` and checked against this file (ase L#53). The raw answers are on the branch `rohdaten`
 (`agents/rohdaten/v55.tgz`).
+
+## Trial 56: repair and report in one session cost less than in two (2026-12-11)
+
+What was run. As prepared above: 3 tasks, 3 bidders, 10 runs, each run with its 18 arms side by side (9 sessions
+`zusammen`, 9 repair sessions and after them 9 report sessions): 270 sessions, no call refused, none set aside.
+18.3424 USD by the CLI's count (named before the start: at most 22, expected 17.62). The first run was the probe
+(27 sessions in 42 s, 2.0397 USD); runs 2 to 10 took 391 s. On each of the 270 sessions the cost by the tariff with
+the cache write at twice the input price is the CLI's own count. `verbund.py`, `round56/verbund.json`.
+
+The pairs where both arms are accepted, cost by the tariff:
+
+| bidder | pairs | `zusammen` cheaper | dearer | exact sign test, two-sided | `zusammen`, USD | `getrennt`, USD | ratio | saving |
+|---|---|---|---|---|---|---|---|---|
+| haiku | 29 | 29 | 0 | p = 3.7e-09 | 0.0052 | 0.0088 | 0.596 | 40.4 % |
+| sonnet | 19 | 19 | 0 | p = 3.8e-06 | 0.0576 | 0.0903 | 0.638 | 36.2 % |
+| opus | 29 | 29 | 0 | p = 3.7e-09 | 0.1316 | 0.2140 | 0.615 | 38.5 % |
+
+| task | bidder | pairs | `zusammen`, USD | `getrennt`, USD | ratio |
+|---|---|---|---|---|---|
+| mahnung | haiku | 9 | 0.0054 | 0.0092 | 0.588 |
+| mahnung | sonnet | 5 | 0.0580 | 0.0848 | 0.684 |
+| mahnung | opus | 9 | 0.1263 | 0.2198 | 0.575 |
+| lager | haiku | 10 | 0.0057 | 0.0099 | 0.574 |
+| lager | sonnet | 9 | 0.0623 | 0.0977 | 0.638 |
+| lager | opus | 10 | 0.1430 | 0.2237 | 0.639 |
+| gruss | haiku | 10 | 0.0046 | 0.0072 | 0.635 |
+| gruss | sonnet | 5 | 0.0486 | 0.0825 | 0.589 |
+| gruss | opus | 10 | 0.1250 | 0.1991 | 0.628 |
+
+- The reading as fixed before the series is "economy of scope" for each of the three bidders: `zusammen` costs
+  less than `getrennt` in every pair (29 of 29, 19 of 19, 29 of 29), and in each of the 9 cells of task and
+  bidder (ratio 0.574 to 0.684). One session for both stages costs 36.2 to 40.4 % less than two.
+
+| bidder | repair alone, USD | report alone, USD | both in one session, USD | the report as a second stage (one session less the repair alone), USD | of the report alone |
+|---|---|---|---|---|---|
+| haiku | 0.0036 | 0.0052 | 0.0052 | 0.0016 | 31.7 % |
+| sonnet | 0.0370 | 0.0533 | 0.0576 | 0.0205 | 38.6 % |
+| opus | 0.0973 | 0.1167 | 0.1316 | 0.0344 | 29.4 % |
+
+- The report costs less as a second stage than alone: 29.4 to 38.6 % of a report session of its own. This is
+  arithmetic across the arms (the session with both stages less the repair session of the other arm), not a
+  measurement inside a session.
+
+| bidder | difference `getrennt` less `zusammen`, USD | output | cache write | cache read | cache, both | input |
+|---|---|---|---|---|---|---|
+| haiku | 0.0035 | 30.5 % | 24.5 % | 44.9 % | 69.4 % | 0.0 % |
+| sonnet | 0.0327 | 24.6 % | 47.8 % | 27.5 % | 75.3 % | 0.1 % |
+| opus | 0.0824 | 26.3 % | 39.9 % | 33.8 % | 73.6 % | 0.1 % |
+
+- By kind of token, the cache (written and read) carries 69.4 to 75.3 % of the difference and the output 24.6 to
+  30.5 %. That split is arithmetic, not a cause. A session of its own writes and reads its opening part (system
+  prompt, tools) once more and reads the work directory once more, and it writes more; these are not separated
+  here.
+
+| bidder | `zusammen` accepted | repair session green | `getrennt` accepted (repair and report) | seconds `zusammen` | seconds `getrennt`, both sessions |
+|---|---|---|---|---|---|
+| haiku | 29 of 30 | 30 of 30 | 30 of 30 | 16.1 | 27.5 |
+| sonnet | 30 of 30 | 30 of 30 | 19 of 30 | 15.6 | 23.3 |
+| opus | 30 of 30 | 30 of 30 | 29 of 30 | 23.3 | 36.1 |
+
+- Not in the reading fixed before the series: the report of a session of its own is less often accepted. For
+  sonnet 19 of 30 against 30 of 30; in 11 runs only `zusammen` is accepted and in none only `getrennt` (exact
+  sign test, two-sided, p = 0.001; a description, chosen after seeing the data). In 10 of the 11 the check says
+  "REPORT.md does not give the test result", in 1 "REPORT.md missing"; the repair session left the tests green in
+  all 30. The same
+  message for the 1 report of opus; the 1 session of haiku in `zusammen` "does not name TextTest". So for sonnet
+  the cost is compared on 19 of 30 pairs; over all 30 started pairs the ratio is no other (below).
+- What this does not show. Three small tasks of one kind, one harness, the same model in both sessions. Where
+  the saving comes from: the fixed part of a session, which any two orders in one session would share (trial
+  31), is not separated from what the report gains from the repair that went before it in the same session. The
+  second session is not told what was repaired. The seconds are fewer in one session, but all sessions of a run
+  ran side by side.
+
+Checks. A second way, by hand from the 270 `result.json` and `check.txt` without `verbund.py`, with the CLI's own
+count in place of the tariff: over the accepted pairs the ratio is 0.600, 0.624 and 0.607 (haiku, sonnet, opus),
+over all 30 started pairs of a bidder 0.599, 0.613 and 0.605. By that count `zusammen` is cheaper in 28 of the
+29 pairs of haiku, in 19 of 19 and in 29 of 29; the one pair is `lager`, run 1: 0.0079 against 0.0084 USD by the
+tariff, 0.0102 against 0.0098 USD by the CLI, whose cache write costs twice the input price (the session with
+both stages wrote 30250 tokens to the cache there). The means of a bidder are taken over its pairs themselves
+since the series; over the rounded means of its cells, as first printed, the ratios were 0.597, 0.637 and 0.615.
+The rows of the five tables above are printed by `verbund.py auswerten --readme` and checked against this file
+(ase L#53). Counter-checks (ase L#10), red for the expected reason, each on that check: a row of the README
+changed; the second stage taken over the repair in place of the report; `getrennt` counted as accepted without
+its report; the share of the cache with the output in place of the cache read. The raw answers are on the branch
+`rohdaten` (`agents/rohdaten/v56.tgz`).
