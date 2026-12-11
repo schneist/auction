@@ -19,6 +19,11 @@ Added after the series (2026-12-11), the counting of pairs and the reading uncha
 taken over its pairs themselves, not over the rounded means of its cells; the exact p; by bidder the acceptance
 by arm, the stages alone, the seconds and the shares of the difference by kind of token; the tables of the
 README's section on trial 56 (`tables`), which --readme checks against that file (ase L#53).
+
+Added after an independent reader (2026-12-11, `further`): every session wrote to the one-hour cache, so the price
+charged is the CLI's count, and the pairs are counted at that price too; the run as the unit (pairs of a run
+summed); the calls the harness refused, by arm; run 1 against runs 2 to 10; and the fixed part of a session of
+trial 31 (`round31/mehrere.json`) beside the difference here.
 """
 import json
 import statistics as st
@@ -50,7 +55,8 @@ def session(d, p):
     if abs(one_hour - r["total_cost_usd"]) > 0.0005:
         raise SystemExit(f"{d}: cost {one_hour:.4f} by the tariff (one hour), CLI {r['total_cost_usd']:.4f}")
     return {"parts": parts, "tokens": {name: u[key] for name, key, _ in KINDS}, "cost": sum(parts.values()),
-            "cli": r["total_cost_usd"], "seconds": r["duration_ms"] / 1000, "turns": r["num_turns"]}
+            "cli": r["total_cost_usd"], "seconds": r["duration_ms"] / 1000, "turns": r["num_turns"],
+            "refused": len(r.get("permission_denials", [])), "writeOneHour": u.get("cache_creation", {}).get("ephemeral_1h_input_tokens", 0)}
 
 
 def accepted(d):
@@ -61,7 +67,42 @@ def accepted(d):
 
 def add(a, b):
     return {"parts": {k: a["parts"][k] + b["parts"][k] for k in a["parts"]}, "tokens": {k: a["tokens"][k] + b["tokens"][k] for k in a["tokens"]},
-            "cost": a["cost"] + b["cost"], "cli": a["cli"] + b["cli"], "seconds": a["seconds"] + b["seconds"], "turns": a["turns"] + b["turns"]}
+            "cost": a["cost"] + b["cost"], "cli": a["cli"] + b["cli"], "seconds": a["seconds"] + b["seconds"], "turns": a["turns"] + b["turns"],
+            "refused": a["refused"] + b["refused"], "writeOneHour": a["writeOneHour"] + b["writeOneHour"]}
+
+
+def further(full, every):
+    """Counts an independent reader asked for after the series; the pairs and the reading are unchanged."""
+    out = {}
+    lines = {x["bidder"]: x["cost"]["fixed"] for x in json.loads((Path(__file__).resolve().parent / "round31/mehrere.json").read_text())["lines"]}
+    for bidder, rows in full.items():
+        if not rows:
+            continue
+        less = sum(r["zusammen"]["cli"] < r["getrennt"]["cli"] for r in rows)
+        more = sum(r["zusammen"]["cli"] > r["getrennt"]["cli"] for r in rows)
+        runs = sorted({r["run"] for r in rows}, key=lambda x: int(x[4:]))
+        by_run = {basis: [(sum(r["zusammen"][basis] for r in rows if r["run"] == x), sum(r["getrennt"][basis] for r in rows if r["run"] == x)) for x in runs] for basis in ("cost", "cli")}
+        run_less = {basis: sum(z < g for z, g in v) for basis, v in by_run.items()}
+        run_more = {basis: sum(z > g for z, g in v) for basis, v in by_run.items()}
+        started = every[bidder]
+        ratio = lambda sel: round(sum(z["cli"] for run, z, g1, g2 in started if sel(run)) / sum(g1["cli"] + g2["cli"] for run, z, g1, g2 in started if sel(run)), 3)
+        arm = lambda i: [x[i] for x in started]
+        not_accepted = [g2 for run, z, g1, g2 in started if not g2["accepted"]]
+        cell = {"priceCharged": {"pairs": len(rows), "zusammenCheaper": less, "zusammenDearer": more, "signTestTwoSidedExact": two_sided(less, more),
+                                 "saving": round(1 - sum(r["zusammen"]["cli"] for r in rows) / sum(r["getrennt"]["cli"] for r in rows), 3)},
+                "byRun": {"runs": len(runs), "zusammenCheaper": run_less, "zusammenDearer": run_more,
+                          "signTestTwoSidedExact": {basis: two_sided(run_less[basis], run_more[basis]) for basis in run_less}},
+                "refusedCallsASession": {"zusammen": round(st.mean(x["refused"] for x in arm(1)), 2), "reparatur": round(st.mean(x["refused"] for x in arm(2)), 2),
+                                         "bericht": round(st.mean(x["refused"] for x in arm(3)), 2),
+                                         "sessionsWithARefusedCall": sum(x["refused"] > 0 for i in (1, 2, 3) for x in arm(i)), "sessions": 3 * len(started)},
+                "reportSessionsNotAccepted": {"sessions": len(not_accepted), "withARefusedCall": sum(x["refused"] > 0 for x in not_accepted)},
+                "allStartedPairsAtThePriceCharged": {"run1": ratio(lambda x: x == "run-1"), "runs2To10": ratio(lambda x: x != "run-1"), "all": ratio(lambda x: True)},
+                "writeTokens": {"all": sum(x["tokens"]["cacheWrite"] for i in (1, 2, 3) for x in arm(i)), "oneHour": sum(x["writeOneHour"] for i in (1, 2, 3) for x in arm(i))}}
+        if bidder in lines:
+            diff = st.mean(r["getrennt"]["cost"] - r["zusammen"]["cost"] for r in rows)
+            cell["fixedPartOfTrial31"] = {"fixed": lines[bidder], "difference": round(diff, 4), "share": round(lines[bidder] / diff, 3)}
+        out[bidder] = cell
+    return out
 
 
 def pct(x):
@@ -91,12 +132,34 @@ def tables(result):
     for b in by:
         a, n = b["accepted"], b["started"]
         lines.append(f"| {b['bidder']} | {a['zusammen']} of {n['zusammen']} | {a['reparatur']} of {n['getrennt']} | {a['getrennt']} of {n['getrennt']} | {b['seconds']['zusammen']:.1f} | {b['seconds']['getrennt']:.1f} |")
+    f = result["further"]
+    lines += ["| bidder | pairs | `zusammen` cheaper at the price charged | exact sign test, two-sided | saving at the price charged | runs | runs with `zusammen` cheaper, by the tariff | at the price charged | exact sign test, two-sided |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    for bidder, c in f.items():
+        pc, r = c["priceCharged"], c["byRun"]
+        assert r["zusammenCheaper"]["cost"] == r["zusammenCheaper"]["cli"], "one test for the runs by both counts"
+        lines.append(f"| {bidder} | {pc['pairs']} | {pc['zusammenCheaper']} | p = {pc['signTestTwoSidedExact']:.1e} | {pct(pc['saving'])} | {r['runs']} | {r['zusammenCheaper']['cost']} | {r['zusammenCheaper']['cli']} | "
+                     f"p = {r['signTestTwoSidedExact']['cli']:.4f} |")
+    lines += ["| bidder | calls the harness refused, a session: `zusammen` | repair session | report session | sessions with a refused call | report sessions not accepted | of them with a refused call |",
+              "|---|---|---|---|---|---|---|"]
+    for bidder, c in f.items():
+        d, n = c["refusedCallsASession"], c["reportSessionsNotAccepted"]
+        lines.append(f"| {bidder} | {d['zusammen']:.2f} | {d['reparatur']:.2f} | {d['bericht']:.2f} | {d['sessionsWithARefusedCall']} of {d['sessions']} | {n['sessions']} | {n['withARefusedCall']} |")
+    lines += ["| bidder | all started pairs at the price charged, ratio: run 1 | runs 2 to 10 | all runs | tokens written to the cache | of them for one hour |", "|---|---|---|---|---|---|"]
+    for bidder, c in f.items():
+        a, w = c["allStartedPairsAtThePriceCharged"], c["writeTokens"]
+        lines.append(f"| {bidder} | {a['run1']:.3f} | {a['runs2To10']:.3f} | {a['all']:.3f} | {w['all']} | {w['oneHour']} |")
+    lines += ["| bidder | fixed part of a session in trial 31, USD | difference `getrennt` less `zusammen` here, USD | the fixed part over the difference |", "|---|---|---|---|"]
+    for bidder, c in f.items():
+        if "fixedPartOfTrial31" in c:
+            x = c["fixedPartOfTrial31"]
+            lines.append(f"| {bidder} | {x['fixed']:.4f} | {x['difference']:.4f} | {pct(x['share'])} |")
     return lines
 
 
 def auswerten(runs, tariff_path, out, readme=None):
     runs, tariff = Path(runs), json.loads(Path(tariff_path).read_text())["perMillionTokens"]
-    cells, total_cli, sessions, full = [], 0.0, 0, {b: [] for b in BIDDERS}
+    cells, total_cli, sessions, full, every = [], 0.0, 0, {b: [] for b in BIDDERS}, {b: [] for b in BIDDERS}
     for folder, task in NAMES.items():
         for bidder in BIDDERS:
             p, rows, started = tariff[bidder], [], {"zusammen": 0, "getrennt": 0}
@@ -116,6 +179,8 @@ def auswerten(runs, tariff_path, out, readme=None):
                 ok["zusammen"] += az
                 ok["reparatur"] += a1
                 ok["getrennt"] += a2
+                if all(have):
+                    every[bidder].append((dz.name, z, g1, dict(g2, accepted=bool(a2))))
                 if az and a1 and a2:
                     g = add(g1, g2)
                     diff = {k: g["parts"][k] - z["parts"][k] for k in g["parts"]}
@@ -166,7 +231,7 @@ def auswerten(runs, tariff_path, out, readme=None):
                    "accepted": {arm: sum(c["accepted"][arm] for c in cells if c["bidder"] == bidder) for arm in ("zusammen", "reparatur", "getrennt")},
                    "seconds": {arm: round(st.mean(r[arm]["seconds"] for r in rows), 1) for arm in ("zusammen", "getrennt")},
                    "reading": "economy of scope" if p < 0.05 and less > more else "diseconomy of scope" if p < 0.05 else "none shown"})
-    result = {"trial": 56, "cells": cells, "byBidder": by, "sum": {"sessions": sessions, "cli": round(total_cli, 4)}}
+    result = {"trial": 56, "cells": cells, "byBidder": by, "sum": {"sessions": sessions, "cli": round(total_cli, 4)}, "further": further(full, every)}
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     for c in cells:
         print(c["task"], c["bidder"], "started", c["started"], "accepted", c["accepted"], "pairs", c["pairs"],
