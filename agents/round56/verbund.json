@@ -989,5 +989,149 @@
  "sum": {
   "sessions": 270,
   "cli": 18.3424
+ },
+ "further": {
+  "haiku": {
+   "priceCharged": {
+    "pairs": 29,
+    "zusammenCheaper": 28,
+    "zusammenDearer": 1,
+    "signTestTwoSidedExact": 1.1175870895385742e-07,
+    "saving": 0.4
+   },
+   "byRun": {
+    "runs": 10,
+    "zusammenCheaper": {
+     "cost": 10,
+     "cli": 10
+    },
+    "zusammenDearer": {
+     "cost": 0,
+     "cli": 0
+    },
+    "signTestTwoSidedExact": {
+     "cost": 0.001953125,
+     "cli": 0.001953125
+    }
+   },
+   "refusedCallsASession": {
+    "zusammen": 2.37,
+    "reparatur": 2.1,
+    "bericht": 2.77,
+    "sessionsWithARefusedCall": 90,
+    "sessions": 90
+   },
+   "reportSessionsNotAccepted": {
+    "sessions": 0,
+    "withARefusedCall": 0
+   },
+   "allStartedPairsAtThePriceCharged": {
+    "run1": 0.883,
+    "runs2To10": 0.566,
+    "all": 0.599
+   },
+   "writeTokens": {
+    "all": 920866,
+    "oneHour": 920866
+   }
+  },
+  "sonnet": {
+   "priceCharged": {
+    "pairs": 19,
+    "zusammenCheaper": 19,
+    "zusammenDearer": 0,
+    "signTestTwoSidedExact": 3.814697265625e-06,
+    "saving": 0.376
+   },
+   "byRun": {
+    "runs": 9,
+    "zusammenCheaper": {
+     "cost": 9,
+     "cli": 9
+    },
+    "zusammenDearer": {
+     "cost": 0,
+     "cli": 0
+    },
+    "signTestTwoSidedExact": {
+     "cost": 0.00390625,
+     "cli": 0.00390625
+    }
+   },
+   "refusedCallsASession": {
+    "zusammen": 1.83,
+    "reparatur": 0.37,
+    "bericht": 2.47,
+    "sessionsWithARefusedCall": 68,
+    "sessions": 90
+   },
+   "reportSessionsNotAccepted": {
+    "sessions": 11,
+    "withARefusedCall": 11
+   },
+   "allStartedPairsAtThePriceCharged": {
+    "run1": 0.65,
+    "runs2To10": 0.609,
+    "all": 0.613
+   },
+   "writeTokens": {
+    "all": 666233,
+    "oneHour": 666233
+   },
+   "fixedPartOfTrial31": {
+    "fixed": 0.0227,
+    "difference": 0.0327,
+    "share": 0.694
+   }
+  },
+  "opus": {
+   "priceCharged": {
+    "pairs": 29,
+    "zusammenCheaper": 29,
+    "zusammenDearer": 0,
+    "signTestTwoSidedExact": 3.725290298461914e-09,
+    "saving": 0.393
+   },
+   "byRun": {
+    "runs": 10,
+    "zusammenCheaper": {
+     "cost": 10,
+     "cli": 10
+    },
+    "zusammenDearer": {
+     "cost": 0,
+     "cli": 0
+    },
+    "signTestTwoSidedExact": {
+     "cost": 0.001953125,
+     "cli": 0.001953125
+    }
+   },
+   "refusedCallsASession": {
+    "zusammen": 2.07,
+    "reparatur": 1.8,
+    "bericht": 2.47,
+    "sessionsWithARefusedCall": 90,
+    "sessions": 90
+   },
+   "reportSessionsNotAccepted": {
+    "sessions": 1,
+    "withARefusedCall": 1
+   },
+   "allStartedPairsAtThePriceCharged": {
+    "run1": 0.687,
+    "runs2To10": 0.595,
+    "all": 0.605
+   },
+   "writeTokens": {
+    "all": 721771,
+    "oneHour": 721771
+   },
+   "fixedPartOfTrial31": {
+    "fixed": 0.0681,
+    "difference": 0.0824,
+    "share": 0.827
+   }
+  }
  }
 }
