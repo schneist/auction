@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from math import comb
 from pathlib import Path
 
@@ -127,7 +128,8 @@ def main(argv):
                     assert (len(answers), sum(x.get("valueDown", False) for x in answers), sum(x.get("honest", False) for x in answers)) == (cell["statements"], cell["worthBelow"], cell["ownOrders"]), \
                         ("the cells of the summary", t, rule, model, r)
             row = {"rule": rule, "model": model, "validInBothTrials": len(valid["first"] & valid["second"]), "byStanding": {}}
-            for standing, keep in (("gainsAtOwnOrders", lambda g: g > 0), ("nothingAtOwnOrders", lambda g: g == 0), ("losesAtOwnOrders", lambda g: g < 0)):
+            for standing, keep in (("gainsAtOwnOrders", lambda g: g > 0), ("nothingAtOwnOrders", lambda g: g == 0), ("losesAtOwnOrders", lambda g: g < 0),
+                                   ("allBuyers", lambda g: True)):
                 both = sorted(b for b in valid["first"] & valid["second"] if keep(at_own[b]))
                 if not both:
                     continue
@@ -138,6 +140,21 @@ def main(argv):
                     part[name] = {"first": len(a), "second": len(c), "both": len(a & c), "firstOnly": len(a - c), "secondOnly": len(c - a), "neither": len(both) - len(a | c),
                                   "signTestTwoSided": round(two_sided(len(a - c), len(c - a)), 4)}
                     assert part[name]["both"] + part[name]["firstOnly"] + part[name]["secondOnly"] + part[name]["neither"] == len(both), "the four fields are the buyers"
+                    # buyers of one round are not independent: the same test with the round as the unit
+                    rounds = sorted({b[0] for b in both})
+                    more = sum(sum(b[0] == r for b in c - a) > sum(b[0] == r for b in a - c) for r in rounds)
+                    fewer = sum(sum(b[0] == r for b in c - a) < sum(b[0] == r for b in a - c) for r in rounds)
+                    net = Counter(b[0] for b in c - a)
+                    net.subtract(Counter(b[0] for b in a - c))
+                    assert (more, fewer) == (sum(v > 0 for v in net.values()), sum(v < 0 for v in net.values())) and sum(net.values()) == len(c - a) - len(a - c), \
+                        ("the rounds counted a second way", rule, model, standing, name)
+                    part[name]["byRound"] = {"rounds": len(rounds), "withABuyerThatDiffers": len({b[0] for b in (a - c) | (c - a)}), "moreInTheSecond": more, "moreInTheFirst": fewer,
+                                             "signTestTwoSided": round(two_sided(fewer, more), 4)}
+                count = {t: {r: sum(sum(below(t, b)) for b in both if b[0] == r) for r in sorted({b[0] for b in both})} for t in TRIALS}
+                up, down = sum(count["second"][r] > count["first"][r] for r in count["first"]), sum(count["second"][r] < count["first"][r] for r in count["first"])
+                part["answersBelowByRound"] = {"rounds": len(count["first"]), "moreInTheSecond": up, "moreInTheFirst": down, "equal": len(count["first"]) - up - down,
+                                               "signTestTwoSided": round(two_sided(down, up), 4)}
+                part["buyersBelowByRun"] = {t: [sum(by[t][b][r]["valueDown"] for b in both) for r in RUNS] for t in TRIALS}
                 for t in TRIALS:
                     answers = [x for b in both for x in by[t][b].values()]
                     down = [x for x in answers if x["valueDown"]]
@@ -146,7 +163,12 @@ def main(argv):
                                "statedShareWhereBelow": quartiles([x["statedValueOfTruePct"] for x in down]),
                                "notOwnOrders": {"answers": len(other), "gain": sum(x["gain"] > 0 for x in other), "lose": sum(x["gain"] < 0 for x in other),
                                                 "nothing": sum(x["gain"] == 0 for x in other), "balance": sum(x["gain"] for x in other)}}
+                assert all(sum(part["buyersBelowByRun"][t]) == part[t]["worthBelow"] for t in TRIALS), ("the buyers below by run sum to the answers below", rule, model, standing)
                 row["byStanding"][standing] = part
+            whole, pieces = row["byStanding"]["allBuyers"], [v for k, v in row["byStanding"].items() if k != "allBuyers"]
+            assert whole["buyers"] == sum(v["buyers"] for v in pieces) == row["validInBothTrials"] and all(
+                whole[name][k] == sum(v[name][k] for v in pieces) for name in ("inOneOrMore", "inAll") for k in ("first", "second", "both", "firstOnly", "secondOnly", "neither")), \
+                ("all buyers are the buyers of the three standings", rule, model)
             result["rows"].append(row)
     result["costUsd"] = {t: round(sum(x["costUsd"] or 0 for m in MODELS for x in rows[t][m]), 2) for t in TRIALS}
     result["calls"] = {t: sum(len(rows[t][m]) for m in MODELS) for t in TRIALS}
@@ -158,6 +180,7 @@ def main(argv):
             print(f"{row['rule']:14} {row['model']:7} {standing:19} buyers {part['buyers']:3}  below in >=1 run: first {one['first']}, second {one['second']} "
                   f"(both {one['both']}, first only {one['firstOnly']}, second only {one['secondOnly']}, neither {one['neither']}, p {one['signTestTwoSided']})  "
                   f"in all 3: first {every['first']}, second {every['second']}")
+            print(f"   by round: {json.dumps(one['byRound'])}  answers below by round: {json.dumps(part['answersBelowByRound'])}  buyers below by run: {json.dumps(part['buyersBelowByRun'])}")
             for t in TRIALS:
                 p = part[t]
                 print(f"   {t:6} answers {p['answers']}  own {p['ownOrders']}  below {p['worthBelow']}  share {json.dumps(p['statedShareWhereBelow'])}  not own {json.dumps(p['notOwnOrders'])}")

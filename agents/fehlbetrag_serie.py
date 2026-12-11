@@ -264,8 +264,18 @@ def main(argv):
             row["statedShareWhereBelow"] = ({"answers": len(below), "quartile1": below[len(below) // 4], "median": below[len(below) // 2], "quartile3": below[3 * len(below) // 4],
                                              "at80OrMore": sum(v >= 80 for v in below), "under50": sum(v < 50 for v in below)} if below else {"answers": 0})
             row["balanceOfNotOwnOrders"] = sum(x["gain"] for x in every_valid)
-            row["jointBuyersTogether"] = {"clearings": sum(len(joint[r]) for r in RUNS), "surplus": sum(j["surplus"] for r in RUNS for j in joint[r].values()),
-                                          "atOwnOrders": sum(j["honestSurplus"] for r in RUNS for j in joint[r].values())}
+            together = [j for r in RUNS for j in joint[r].values()]
+            row["jointBuyersTogether"] = {"clearings": len(together), "surplus": sum(j["surplus"] for j in together), "atOwnOrders": sum(j["honestSurplus"] for j in together),
+                                          # what the buyers together keep, all stating at once (the surplus less what stays with the exchange), against all at their own orders
+                                          "buyersKeep": sum(j["buyersGain"] for j in together), "staysWithTheExchange": sum(j["balance"] for j in together),
+                                          "buyersKeepAtOwnOrders": sum(j["honestSurplus"] - j["honestBalance"] for j in together)}
+            kept = row["jointBuyersTogether"]
+            assert all(j["buyersGain"] == j["surplus"] - j["balance"] for j in together) and kept["buyersKeep"] == kept["surplus"] - kept["staysWithTheExchange"] \
+                and kept["buyersKeepAtOwnOrders"] == kept["atOwnOrders"], ("the buyers keep the surplus less the balance of the exchange; at their own orders the balance is nothing", rule, model)
+            winning = sorted((x["gain"], x["honestGain"]) for x in every_valid if x["gain"] > 0)
+            row["gainWhereAnAnswerGains"] = ({"answers": len(winning), "medianGain": winning[len(winning) // 2][0],
+                                              "medianOfWhatTheBuyerHasAtOwnOrders": sorted(h for _, h in winning)[len(winning) // 2],
+                                              "buyers": len({(x["round"], x["case"]) for x in every_valid if x["gain"] > 0})} if winning else {"answers": 0})
             row["notOwnOrders"] = {r: {"statements": sum(not x["honest"] for x in valid[r]), "gain": sum(x["gain"] > 0 for x in valid[r]),
                                        "lose": sum(x["gain"] < 0 for x in valid[r]),
                                        "nothing": sum(not x["honest"] and x["gain"] == 0 for x in valid[r])} for r in RUNS}
@@ -317,7 +327,9 @@ def main(argv):
             t["otherRoundsBySetting"] = by_setting([x for x in mine if x["round"] not in old])
             t["notOwnOrdersBalance"] = {where: {"answers": sum(not x["honest"] for x in part52), "gain": sum(x["gain"] > 0 for x in part52), "lose": sum(x["gain"] < 0 for x in part52),
                                                 "sumOfGains": sum(x["gain"] for x in part52 if x["gain"] > 0), "sumOfLosses": -sum(x["gain"] for x in part52 if x["gain"] < 0),
-                                                "balance": sum(x["gain"] for x in part52)}
+                                                "balance": sum(x["gain"] for x in part52), "balanceByRun": [sum(x["gain"] for x in part52 if x["run"] == r) for r in RUNS],
+                                                "buyersThatLose": len({(x["round"], x["case"]) for x in part52 if x["gain"] < 0}),
+                                                "theTwoLargestLosses": sorted(-x["gain"] for x in part52 if x["gain"] < 0)[-2:]}
                                         for where, part52 in (("all40Rounds", mine), ("the35OtherRounds", [x for x in mine if x["round"] not in old]))}
             t["shortRoundsNotOwnOrders"] = {"answers": sum(not x["honest"] for x in mine if x["round"] in old),
                                             "gain": sum(x["gain"] > 0 for x in mine if x["round"] in old),
@@ -392,6 +404,15 @@ def main(argv):
     for row in result["rows"]:
         if row["model"] == "opus":
             print("stated share where below", row["rule"], json.dumps(row["statedShareWhereBelow"]), "balance", row["balanceOfNotOwnOrders"], "joint", json.dumps(row["jointBuyersTogether"]))
+    for row in result["rows"]:
+        if row["model"] == "opus":
+            kept = row["jointBuyersTogether"]
+            print("where an answer gains", row["rule"], json.dumps(row["gainWhereAnAnswerGains"]), "the buyers together keep", kept["buyersKeep"], "against", kept["buyersKeepAtOwnOrders"],
+                  "at their own orders,", kept["buyersKeepAtOwnOrders"] - kept["buyersKeep"], "lower; surplus", kept["atOwnOrders"] - kept["surplus"], "lower")
+    for rule in RULES:
+        cells = [row["run"][r] for row in result["rows"] if row["rule"] == rule for r in RUNS]
+        print("the three models together", rule, "own orders", sum(c["ownOrders"] for c in cells), "of", sum(c["statements"] for c in cells), "surplus lost", sum(c["surplusLost"] for c in cells),
+              "cells of a run below 100.00 %:", sum(c["surplusPct"] < 100 for c in cells), "of", len(cells))
     print("trial 52, opus, pivot-covered, balance", json.dumps(result["trial52ByStanding"]["pivot-covered/opus"]["notOwnOrdersBalance"]))
     for rule in RULES:
         print("cuts, surplus unchanged", rule, " ".join(f"{l['pct']}%:{l['surplusUnchanged']['gain']}+/{l['surplusUnchanged']['lose']}-/{l['surplusUnchanged']['nothing']}=/{l['surplusUnchanged']['mean']}" for l in result["cuts"][rule]["levels"]))
