@@ -2654,9 +2654,9 @@ opus under `pivot-covered`: 314, 315 and 314 statements and 57, 58 and 57 rounds
 - Under `pivot-fee` the models state the buyer's own orders where a statement would gain. For the 85 buyers with a
   gaining statement on the grid, 761 of the 765 answers (three models, three runs) are the own orders and 1 gains
   (sonnet in run 2, by 2). Of all 2835 answers 2779 are the own orders, 51 state a worth below the true one, 1
-  gains and 1 loses. The rule is not safe against statements: the grid finds a gain of up to 153 for these buyers.
-  The models do not take it.
-- Under `pivot-covered` opus takes it. For the 223 buyers with a gaining statement on the grid it states its own
+  gains and 1 loses. With the others' orders known a statement gains for these buyers, by up to 153; a buyer is
+  not shown the others' orders (see "After the independent reader" below).
+- Under `pivot-covered` opus states less and that gains. For the 223 buyers with a gaining statement on the grid it states its own
   orders in 246 of 667 answers and gains in 399 (141, 127 and 131 a run; 59.8 %); haiku gains in 13 of 669 and
   sonnet in 10 of 669. No statement gains for a buyer outside the 223. Of the 465 statements of opus that are not
   the own orders 399 gain, 2 lose and 64 change nothing for the buyer; the gains of a run sum to 1903, 1912 and
@@ -2705,6 +2705,75 @@ The grid took longer than said: a sample of 20 rounds held none of the slowest s
 minutes for one core; it is about 100. The run was stopped after 40 minutes with nothing written, `raster` now
 writes one file a round and runs in parts, and the four parts took 285, 202, 1797 and 299 s after a restart of
 the container that lost 7 of the 63 rounds.
+
+After the independent reader (ase `knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`, Teil 6 and 7; no number
+wrong, 11 statements too strong). Three calculations without a model call, and counts by buyer:
+
+- A buyer that does not know the others (`fehlbetrag_runden.py schnitte`, `round53/schnitte.json`; 320, 272, 1010
+  and 257 s in four parts): all worths of a buyer at 10 to 90 %, the others at their own orders, for the buyers
+  that gain at their own orders (233 under `pivot-fee`, 234 under `pivot-covered`).
+
+  | all worths at | `pivot-fee`: gain / lose / nothing | mean | `pivot-covered`: gain / lose / nothing | mean |
+  |---|---|---|---|---|
+  | 90 % | 11 / 12 / 210 | -0.77 | 191 / 9 / 34 | 2.07 |
+  | 80 % | 10 / 21 / 202 | -4.32 | 200 / 17 / 17 | 0.27 |
+  | 70 % | 17 / 33 / 183 | -11.60 | 191 / 30 / 13 | -5.47 |
+  | 60 % | 10 / 67 / 156 | -50.72 | 163 / 64 / 7 | -43.08 |
+  | 50 % | 12 / 90 / 131 | -85.24 | 142 / 88 / 4 | -75.95 |
+  | 40 % | 23 / 114 / 96 | -140.47 | 120 / 112 / 2 | -129.66 |
+  | 30 % | 15 / 147 / 71 | -242.16 | 86 / 146 / 2 | -232.03 |
+  | 20 % | 17 / 179 / 37 | -386.67 | 54 / 179 / 1 | -377.65 |
+  | 10 % | 13 / 203 / 17 | -550.52 | 30 / 204 / 0 | -544.38 |
+
+  Under `pivot-fee` no level gains on average, and a small cut changes nothing for most buyers (210 of 233 at
+  90 %). Under `pivot-covered` a small cut gains for most (200 of 234 at 80 %) and the mean is above zero at 80 and
+  90 %; a deeper cut loses on average because some buyers lose their order (67 of 234 lose all they had at 50 %).
+  So the two rules differ before any model answers: a cut that keeps the order pays under one and not the other.
+- The same statements under the other rule (`fehlbetrag_serie.py kreuz`, `round53/kreuz.json`; 49, 46 and 376 s):
+  the answers given under `pivot-covered`, settled under `pivot-fee`. Of the 465 answers of opus that are not the
+  own orders, 399 gain, 2 lose and 64 change nothing under `pivot-covered`; under `pivot-fee` 4 gain, 4 lose and
+  457 change nothing (the gains sum to 5711 and to 43). haiku: 25 answers, 13 gain under `pivot-covered`, none
+  under `pivot-fee`; sonnet: 28, 10 and none. What opus does under `pivot-covered` would not pay under `pivot-fee`;
+  whether it would do it there if it paid, the series does not show.
+- By buyer, not by answer (three answers a buyer are not independent: 161 of 313 cases the same in all runs
+  against 78.2 by chance). Of the 221 buyers with a gaining statement on the grid and three valid answers, opus
+  gains under `pivot-covered` for 68 in all three runs, for 139 in two or more, for 190 in at least one, for 31 in
+  none. Of the 232 buyers that gain at their own orders it states a worth below the true one for 75 in all runs,
+  153 in two or more, 204 in at least one, 28 in none. Under `pivot-fee` no model gains for any of the 85 buyers
+  except sonnet for 1 in one run.
+- What the lists of the grid are. The 223 are 223 of the 234 buyers served (95.3 %), the 85 are 85 of 234
+  (36.3 %): the other 81 buyers are not served and no statement that states less can gain for them (a check).
+  Of the 11 buyers served and outside the 223, 33 answers a model: opus leaves the own orders in 15 (none gains,
+  1 loses), haiku in 1, sonnet in 0. One of the 85 is the buyer that loses 12 at its own orders under `pivot-fee`
+  (round `klein-1p-grosser-rabatt-14`, buyer 2): the best statement of the grid gains it exactly 12, so what
+  gains there is leaving, not a lower part; 84 buyers remain. Under `pivot-fee` 4 of the 765 answers for the 85
+  are not the own orders and 52 of the 2070 for the others.
+- How often, in the four settings with a discount: in the 400 drawn rounds (2955 buyers, 2337 served) the grid
+  finds a gaining statement under `pivot-fee` in 46 rounds (11.5 %) for 90 buyers (3.0 % of all) and under
+  `pivot-covered` in 62 rounds for 241 buyers (8.2 %); in a round that is not short none can gain.
+- The split by the buyer's standing, more exactly. It is a slope, not two groups: opus states a worth below the
+  true one under `pivot-covered` in 29 of 243 answers (11.9 %) where the buyer has nothing at its own orders, in 3
+  of 12 where it has 1 to 50, in 25 of 57 (43.9 %) at 51 to 150, in 81 of 153 (52.9 %) at 151 to 400 and in 325 of
+  478 (68.0 %) above 400; in the 35 rounds of trial 52 that are not short 26 of 174 (14.9 %), 9 of 30, 10 of 18,
+  64 of 108 (59.3 %) and 318 of 440 (72.3 %). And "not more often where the round is short" is all the data
+  carry: by setting the rate for buyers that gain at their own orders is 54.3, 53.8, 63.5 and 69.1 % here
+  (`gross-1p`, `gross-3p`, `klein-1p`, `klein-3p`) against 64.2, 66.7, 72.8 and 72.0 % in those 35 rounds, lower
+  in every setting; the two series differ in the rounds, in the version of the CLI and in what a buyer has at its
+  own orders, and nothing here separates these. In the 5 short rounds of trial 52, 35 of the 40 answers of opus
+  that are not the own orders gain, 1 loses and 4 change nothing (here 399, 2 and 64 of 465).
+- "27 % of the shortfall" above is a sum of gains each taken alone, the others at their own orders; with all
+  buyers stating at once it is not what moves, and what moves is not counted here.
+- The 6 cells of a run that round below 100.00 % of the optimum are all under `pivot-covered` (6 of 520 rounds
+  below the optimum against 1 of 522 under `pivot-fee`); the three lowest are haiku and sonnet, not opus.
+
+Checks for these: a cut gains no more than the buyer's part of the shortfall; the cuts against the grid, which
+counted the same statements (no more gaining cuts than gaining statements, the best statement of the grid, where it
+is a cut of all worths, at its level); the rows of the cross settlement under `pivot-covered` are those of the
+series, field by field, and the statement settled under `pivot-fee` is the one given under `pivot-covered`; the
+bound under `pivot-fee`. Counter-checks, each red for the expected reason: the series of another model, the grid
+of the other rule, the level beside the best one, the bound at a quarter of the part, the fee rows of another
+model. Duration of the cuts: 25 minutes on one core said before, from the file times of the grid in every
+setting (ase `tools/dauer-hochrechnen.py`, L#49); the four parts took 1859 s together.
 
 `anhang_c.py` and `anhang_d.py` now hold trial 53: Appendix C has a part C.3 (the 58 rounds, the finer grid, the
 cells of the three runs, the same 85 buyers under both rules) and says in C.2 what the finer grid finds on the 5

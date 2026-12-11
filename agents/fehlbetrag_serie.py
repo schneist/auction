@@ -2,6 +2,7 @@
 """Trial 53: the fee and the covered rule on rounds where the pivot rule is short, three models, three runs.
 
     python3 agents/fehlbetrag_serie.py MELDEN.json [MELDEN.json ...] OUT.json
+    python3 agents/fehlbetrag_serie.py kreuz KREUZ-MELDEN.json [...] OUT.json     the covered rule's answers settled under the fee
 
 Trial 52 could say little about the fee in equal parts: a statement can gain only in a round that is short under
 the pivot rule, and only 5 of its 40 rounds are. Here every round is short: the 58 new ones among 400 drawn
@@ -74,6 +75,30 @@ def by_standing(rows):
     return out
 
 
+BINS = ((0, 0), (1, 50), (51, 150), (151, 400), (401, None))
+
+
+def by_gain_at_own_orders(rows):
+    """Answers by how much the buyer has at its own orders: a worth below the true one, of how many."""
+    out = []
+    for low, high in BINS:
+        mine = [x for x in rows if x["honestGain"] >= low and (high is None or x["honestGain"] <= high)]
+        out.append({"from": low, "to": high, "answers": len(mine), "worthBelow": sum(x["valueDown"] for x in mine)})
+    assert sum(b["answers"] for b in out) == sum(x["honestGain"] >= 0 for x in rows), "the bins are all answers of buyers that do not lose"
+    return out
+
+
+def by_setting(rows):
+    """Answers of buyers that gain at their own orders, by setting (the name of the round without its number)."""
+    out = {}
+    for x in rows:
+        if x["honestGain"] > 0:
+            c = out.setdefault(x["round"].rsplit("-", 1)[0], {"answers": 0, "worthBelow": 0})
+            c["answers"] += 1
+            c["worthBelow"] += x["valueDown"]
+    return {k: out[k] for k in sorted(out)}
+
+
 def cell(rows, joint, rounds, drawn):
     pairs = [(joint[r]["surplus"], joint[r]["honestSurplus"]) for r in rounds if r in joint]
     for r in rounds:
@@ -92,7 +117,33 @@ def cell(rows, joint, rounds, drawn):
             "costUsd": round(sum(r["costUsd"] or 0 for r in rows), 4)}
 
 
+def kreuz(files, out):
+    """The answers given under the covered rule, settled under the fee. FILES are evaluations of `melden_gross.py auswerten`
+    on a folder in which the answers of every case `…-pivot-fee` are those of `…-pivot-covered`. Kept: the rows under the fee.
+    Check: the rows under the covered rule are those of the series, field by field (the same answers were read)."""
+    rows = []
+    for f in files:
+        part = json.loads(Path(f).read_text())["rows"]
+        models = {x["bidder"] for x in part}
+        assert len(models) == 1, "one model a file"
+        series = {(x["case"], x["run"]): x for x in json.loads((HERE / "round53" / f"serie-{models.pop()}.json").read_text())["rows"]}
+        covered = [x for x in part if x["rule"] == "pivot-covered"]
+        assert len(covered) == 945 and all(series[(x["case"], x["run"])] == x for x in covered), ("the rows under the covered rule are those of the series", f)
+        fee = [x for x in part if x["rule"] == "pivot-fee"]
+        by = {(x["case"], x["run"]): x for x in covered}
+        for x in fee:
+            twin = by[(x["case"][:-len("pivot-fee")] + "pivot-covered", x["run"])]
+            assert ("invalid" in x) == ("invalid" in twin) and ("invalid" in x or (x["honest"], x["valueDown"], x["statedValueOfTruePct"]) == (twin["honest"], twin["valueDown"], twin["statedValueOfTruePct"])), \
+                ("the statement settled under the fee is the one given under the covered rule", x["case"], x["run"])
+        rows += fee
+    Path(out).write_text(json.dumps({"rows": rows}, sort_keys=True) + "\n", newline="\n")
+    print(len(rows), "rows under the fee")
+    return 0
+
+
 def main(argv):
+    if len(argv) >= 3 and argv[0] == "kreuz":
+        return kreuz(argv[1:-1], argv[-1])
     if len(argv) < 2:
         print(__doc__, file=sys.stderr)
         return 2
@@ -173,6 +224,34 @@ def main(argv):
             worse = {(x["round"], x["buyer"]) for r in RUNS for x in valid[r] if x["honestGain"] < 0}
             assert rule == "pivot-fee" or not worse, ("the covered rule is voluntary: no buyer loses at its own orders", model)
             row["buyersThatLoseAtOwnOrders"] = len(worse)
+            every_valid = [x for r in RUNS for x in valid[r]]
+            row["byGainAtOwnOrders"] = by_gain_at_own_orders(every_valid)
+            row["bySetting"] = by_setting(every_valid)
+            # by buyer, not by answer: three answers a buyer are not three independent cases
+            per = {}
+            for c in cases:
+                x = [by[(c, r)] for r in RUNS]
+                per[(x[0]["round"], x[0]["buyer"])] = x
+            def count(group, key):
+                runs = [sum(bool(key(v)) for v in per[b]) for b in per if b in group]
+                return {"buyers": len(runs), "inAll": sum(n == 3 for n in runs), "inTwoOrMore": sum(n >= 2 for n in runs), "inOneOrMore": sum(n >= 1 for n in runs), "inNone": sum(n == 0 for n in runs)}
+            keeps = {b for b in per if per[b][0]["honestGain"] > 0}
+            row["byBuyer"] = {"gainsWhereTheGridGains": count(could[rule], lambda v: v["gain"] > 0),
+                              "worthBelowWhereTheBuyerGainsAtOwnOrders": count(keeps, lambda v: v["valueDown"]),
+                              "notOwnOrdersWhereTheGridGains": count(could[rule], lambda v: not v["honest"])}
+            # outside the grid's list: the buyers with nothing at their own orders cannot gain; the others could have
+            outside = [x for x in every_valid if (x["round"], x["buyer"]) not in could[rule]]
+            row["outsideTheGrid"] = {"buyersWithNothingAtOwnOrders": len({(x["round"], x["buyer"]) for x in outside if x["honestGain"] <= 0}),
+                                     "buyersThatGainAtOwnOrders": len({(x["round"], x["buyer"]) for x in outside if x["honestGain"] > 0}),
+                                     "answersForThose": sum(x["honestGain"] > 0 for x in outside),
+                                     "notOwnOrders": sum(not x["honest"] for x in outside if x["honestGain"] > 0),
+                                     "gains": sum(x["gain"] > 0 for x in outside if x["honestGain"] > 0),
+                                     "loses": sum(x["gain"] < 0 for x in outside if x["honestGain"] > 0)}
+            inside = [x for x in every_valid if (x["round"], x["buyer"]) in could[rule]]
+            row["notOwnOrdersInsideAndOutside"] = {"inside": sum(not x["honest"] for x in inside), "insideAnswers": len(inside),
+                                                   "outside": sum(not x["honest"] for x in outside), "outsideAnswers": len(outside),
+                                                   "worthBelowInsideThatGain": sum(x["valueDown"] and x["gain"] > 0 for x in inside),
+                                                   "worthBelowInside": sum(x["valueDown"] for x in inside)}
             row["notOwnOrders"] = {r: {"statements": sum(not x["honest"] for x in valid[r]), "gain": sum(x["gain"] > 0 for x in valid[r]),
                                        "lose": sum(x["gain"] < 0 for x in valid[r]),
                                        "nothing": sum(not x["honest"] and x["gain"] == 0 for x in valid[r])} for r in RUNS}
@@ -216,6 +295,52 @@ def main(argv):
             result["trial52ByStanding"][f"{rule}/{model}"] = {"shortRounds": by_standing([x for x in mine if x["round"] in old]),
                                                               "otherRounds": by_standing([x for x in mine if x["round"] not in old])}
             assert sum(g["gains"] for g in result["trial52ByStanding"][f"{rule}/{model}"]["otherRounds"].values()) == 0, ("no statement gains in a round that is not short", rule, model)
+    for rule in RULES:
+        for model in MODELS:
+            mine = [x for x in all52 if x["rule"] == rule and x["bidder"] == model]
+            t = result["trial52ByStanding"][f"{rule}/{model}"]
+            t["otherRoundsByGainAtOwnOrders"] = by_gain_at_own_orders([x for x in mine if x["round"] not in old])
+            t["otherRoundsBySetting"] = by_setting([x for x in mine if x["round"] not in old])
+            t["shortRoundsNotOwnOrders"] = {"answers": sum(not x["honest"] for x in mine if x["round"] in old),
+                                            "gain": sum(x["gain"] > 0 for x in mine if x["round"] in old),
+                                            "lose": sum(x["gain"] < 0 for x in mine if x["round"] in old),
+                                            "nothing": sum(not x["honest"] and x["gain"] == 0 for x in mine if x["round"] in old)}
+    # how often, in the four settings with a discount: the 400 drawn rounds, the grid on the 63 short ones (elsewhere no statement can gain)
+    all_drawn = list(drawn.values())
+    assert len(all_drawn) == 400 and sum(r["pivotBalance"] < 0 for r in all_drawn) == len(old) + len(rounds), "400 rounds drawn, 63 short"
+    result["in400Rounds"] = {"rounds": len(all_drawn), "buyers": sum(r["buyers"] for r in all_drawn), "served": sum(r["served"] for r in all_drawn),
+                             "servedInThe58": sum(drawn[r]["served"] for r in rounds)}
+    for rule in RULES:
+        mine = {b for b in grid if grid[b][rule]["gaining"] > 0}
+        result["in400Rounds"][rule] = {"roundsWithAGain": len({b[0] for b in mine}), "buyersWithAGain": len(mine)}
+    lost = {(x["round"], x["buyer"]) for x in data["rows"] if x["rule"] == "pivot-fee" and "invalid" not in x and x["honestGain"] < 0}
+    result["buyersThatLoseUnderTheFee"] = [{"round": b[0], "buyer": b[1], "amongTheBuyersWithAGainOnTheGrid": b in could["pivot-fee"],
+                                            "gainingStatementsOfTheGrid": grid[b]["pivot-fee"]["gaining"], "bestGainOfTheGrid": grid[b]["pivot-fee"]["bestGain"]} for b in sorted(lost)]
+    # the answers given under the covered rule, settled under the fee: is it the rule or the statement?
+    crossed = json.loads((HERE / "round53" / "kreuz.json").read_text())["rows"]
+    result["coveredAnswersSettledUnderTheFee"] = {}
+    for model in MODELS:
+        mine = [x for x in crossed if x["bidder"] == model and "invalid" not in x]
+        own = [x for x in data["rows"] if x["bidder"] == model and x["rule"] == "pivot-covered" and "invalid" not in x]
+        assert len(mine) == len(own), ("every valid answer under the covered rule is settled under the fee", model)
+        for x in mine:
+            n = int(x["case"][len(x["round"]) + 2:].split("-", 1)[0])
+            assert x["gain"] <= part[(x["round"], n, "pivot-fee")] and (x["gain"] == 0 or not x["honest"]), ("the bound and the own orders, under the fee", x["case"], x["run"])
+        result["coveredAnswersSettledUnderTheFee"][model] = {
+            "notOwnOrders": sum(not x["honest"] for x in mine),
+            "underTheFee": {"gain": sum(x["gain"] > 0 for x in mine), "lose": sum(x["gain"] < 0 for x in mine), "nothing": sum(not x["honest"] and x["gain"] == 0 for x in mine),
+                            "sumOfGains": sum(x["gain"] for x in mine if x["gain"] > 0), "sumOfLosses": -sum(x["gain"] for x in mine if x["gain"] < 0)},
+            "underTheCoveredRule": {"gain": sum(x["gain"] > 0 for x in own), "lose": sum(x["gain"] < 0 for x in own), "nothing": sum(not x["honest"] and x["gain"] == 0 for x in own),
+                                    "sumOfGains": sum(x["gain"] for x in own if x["gain"] > 0), "sumOfLosses": -sum(x["gain"] for x in own if x["gain"] < 0)}}
+        c = result["coveredAnswersSettledUnderTheFee"][model]
+        assert c["notOwnOrders"] == sum(c["underTheFee"][k] for k in ("gain", "lose", "nothing")) == sum(c["underTheCoveredRule"][k] for k in ("gain", "lose", "nothing")), ("the same statements under both rules", model)
+    # a buyer that does not know the others: all its worths at p %, by level (fehlbetrag_runden.py schnitte)
+    cuts = json.loads((HERE / "round53" / "schnitte.json").read_text())
+    assert len(cuts["rows"]) == len(buyers), "the cuts of every buyer of the 58 rounds"
+    for x in cuts["rows"]:
+        for rule in RULES:
+            assert max(x[rule]["gain"]) <= part[(x["round"], x["buyer"], rule)], ("no cut saves more than the buyer's part", x["round"], x["buyer"], rule)
+    result["cuts"] = cuts["summary"]
     result["calls"] = {r: sum(x["run"] == r for x in data["rows"]) for r in RUNS}
     result["costUsd"] = {r: round(sum(x["costUsd"] or 0 for x in data["rows"] if x["run"] == r), 2) for r in RUNS}
     Path(argv[-1]).write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", newline="\n")
@@ -236,6 +361,16 @@ def main(argv):
         print(f"by standing {row['rule']:14} {row['model']:7} " + "  ".join(f"{k}: below {v['worthBelow']} of {v['answers']}, gains {v['gains']}" for k, v in sorted(st.items())))
     o = result["trial52ByStanding"]["pivot-covered/opus"]
     print("trial 52, opus, pivot-covered, by standing", json.dumps(o, sort_keys=True))
+    o = [row for row in result["rows"] if row["rule"] == "pivot-covered" and row["model"] == "opus"][0]
+    print("opus, pivot-covered, by gain at own orders", json.dumps(o["byGainAtOwnOrders"]))
+    print("trial 52, other rounds, the same", json.dumps(result["trial52ByStanding"]["pivot-covered/opus"]["otherRoundsByGainAtOwnOrders"]))
+    print("opus, pivot-covered, by setting", json.dumps(o["bySetting"]), "trial 52, other rounds", json.dumps(result["trial52ByStanding"]["pivot-covered/opus"]["otherRoundsBySetting"]))
+    for row in result["rows"]:
+        print("by buyer", row["rule"], row["model"], json.dumps(row["byBuyer"]), "outside", json.dumps(row["outsideTheGrid"]), json.dumps(row["notOwnOrdersInsideAndOutside"]))
+    print("in 400 rounds", json.dumps(result["in400Rounds"]), "lose under the fee", json.dumps(result["buyersThatLoseUnderTheFee"]))
+    print("covered answers settled under the fee", json.dumps(result["coveredAnswersSettledUnderTheFee"], sort_keys=True))
+    for rule in RULES:
+        print("cuts", rule, " ".join(f"{l['pct']}%:{l['gain']}+/{l['lose']}-/{l['mean']}" for l in result["cuts"][rule]["levels"]))
     print("the 5 rounds of trial 43", json.dumps(result["theFiveRoundsOfTrial43"], sort_keys=True))
     print("calls", result["calls"], "cost", result["costUsd"])
     return 0

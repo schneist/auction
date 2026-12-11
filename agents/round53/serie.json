@@ -56,6 +56,15 @@
   }
  },
  "buyers": 315,
+ "buyersThatLoseUnderTheFee": [
+  {
+   "amongTheBuyersWithAGainOnTheGrid": true,
+   "bestGainOfTheGrid": 12,
+   "buyer": 2,
+   "gainingStatementsOfTheGrid": 7,
+   "round": "klein-1p-grosser-rabatt-14"
+  }
+ ],
  "buyersWithAGainUnderBothRules": 85,
  "calls": {
   "run-1": 1890,
@@ -66,6 +75,278 @@
   "run-1": 28.4,
   "run-2": 17.69,
   "run-3": 17.61
+ },
+ "coveredAnswersSettledUnderTheFee": {
+  "haiku": {
+   "notOwnOrders": 25,
+   "underTheCoveredRule": {
+    "gain": 13,
+    "lose": 4,
+    "nothing": 8,
+    "sumOfGains": 175,
+    "sumOfLosses": 779
+   },
+   "underTheFee": {
+    "gain": 0,
+    "lose": 3,
+    "nothing": 22,
+    "sumOfGains": 0,
+    "sumOfLosses": 779
+   }
+  },
+  "opus": {
+   "notOwnOrders": 465,
+   "underTheCoveredRule": {
+    "gain": 399,
+    "lose": 2,
+    "nothing": 64,
+    "sumOfGains": 5711,
+    "sumOfLosses": 50
+   },
+   "underTheFee": {
+    "gain": 4,
+    "lose": 4,
+    "nothing": 457,
+    "sumOfGains": 43,
+    "sumOfLosses": 96
+   }
+  },
+  "sonnet": {
+   "notOwnOrders": 28,
+   "underTheCoveredRule": {
+    "gain": 10,
+    "lose": 1,
+    "nothing": 17,
+    "sumOfGains": 287,
+    "sumOfLosses": 280
+   },
+   "underTheFee": {
+    "gain": 0,
+    "lose": 1,
+    "nothing": 27,
+    "sumOfGains": 0,
+    "sumOfLosses": 292
+   }
+  }
+ },
+ "cuts": {
+  "pivot-covered": {
+   "buyers": 315,
+   "buyersThatGainAtOwnOrders": 234,
+   "levels": [
+    {
+     "gain": 30,
+     "lose": 204,
+     "losesAllItHad": 195,
+     "mean": -544.38,
+     "nothing": 0,
+     "pct": 10,
+     "sum": -127385,
+     "sumOfGains": 1603,
+     "sumOfLosses": 128988
+    },
+    {
+     "gain": 54,
+     "lose": 179,
+     "losesAllItHad": 158,
+     "mean": -377.65,
+     "nothing": 1,
+     "pct": 20,
+     "sum": -88369,
+     "sumOfGains": 2749,
+     "sumOfLosses": 91118
+    },
+    {
+     "gain": 86,
+     "lose": 146,
+     "losesAllItHad": 120,
+     "mean": -232.03,
+     "nothing": 2,
+     "pct": 30,
+     "sum": -54295,
+     "sumOfGains": 3009,
+     "sumOfLosses": 57304
+    },
+    {
+     "gain": 120,
+     "lose": 112,
+     "losesAllItHad": 84,
+     "mean": -129.66,
+     "nothing": 2,
+     "pct": 40,
+     "sum": -30340,
+     "sumOfGains": 3164,
+     "sumOfLosses": 33504
+    },
+    {
+     "gain": 142,
+     "lose": 88,
+     "losesAllItHad": 67,
+     "mean": -75.95,
+     "nothing": 4,
+     "pct": 50,
+     "sum": -17773,
+     "sumOfGains": 2748,
+     "sumOfLosses": 20521
+    },
+    {
+     "gain": 163,
+     "lose": 64,
+     "losesAllItHad": 46,
+     "mean": -43.08,
+     "nothing": 7,
+     "pct": 60,
+     "sum": -10080,
+     "sumOfGains": 2336,
+     "sumOfLosses": 12416
+    },
+    {
+     "gain": 191,
+     "lose": 30,
+     "losesAllItHad": 19,
+     "mean": -5.47,
+     "nothing": 13,
+     "pct": 70,
+     "sum": -1281,
+     "sumOfGains": 2033,
+     "sumOfLosses": 3314
+    },
+    {
+     "gain": 200,
+     "lose": 17,
+     "losesAllItHad": 10,
+     "mean": 0.27,
+     "nothing": 17,
+     "pct": 80,
+     "sum": 63,
+     "sumOfGains": 1391,
+     "sumOfLosses": 1328
+    },
+    {
+     "gain": 191,
+     "lose": 9,
+     "losesAllItHad": 3,
+     "mean": 2.07,
+     "nothing": 34,
+     "pct": 90,
+     "sum": 484,
+     "sumOfGains": 777,
+     "sumOfLosses": 293
+    }
+   ],
+   "levelsWithAMeanAboveZero": [
+    80,
+    90
+   ],
+   "sumAtOwnOrders": 164603
+  },
+  "pivot-fee": {
+   "buyers": 315,
+   "buyersThatGainAtOwnOrders": 233,
+   "levels": [
+    {
+     "gain": 13,
+     "lose": 203,
+     "losesAllItHad": 194,
+     "mean": -550.52,
+     "nothing": 17,
+     "pct": 10,
+     "sum": -128271,
+     "sumOfGains": 800,
+     "sumOfLosses": 129071
+    },
+    {
+     "gain": 17,
+     "lose": 179,
+     "losesAllItHad": 157,
+     "mean": -386.67,
+     "nothing": 37,
+     "pct": 20,
+     "sum": -90094,
+     "sumOfGains": 707,
+     "sumOfLosses": 90801
+    },
+    {
+     "gain": 15,
+     "lose": 147,
+     "losesAllItHad": 119,
+     "mean": -242.16,
+     "nothing": 71,
+     "pct": 30,
+     "sum": -56423,
+     "sumOfGains": 487,
+     "sumOfLosses": 56910
+    },
+    {
+     "gain": 23,
+     "lose": 114,
+     "losesAllItHad": 83,
+     "mean": -140.47,
+     "nothing": 96,
+     "pct": 40,
+     "sum": -32730,
+     "sumOfGains": 394,
+     "sumOfLosses": 33124
+    },
+    {
+     "gain": 12,
+     "lose": 90,
+     "losesAllItHad": 66,
+     "mean": -85.24,
+     "nothing": 131,
+     "pct": 50,
+     "sum": -19860,
+     "sumOfGains": 141,
+     "sumOfLosses": 20001
+    },
+    {
+     "gain": 10,
+     "lose": 67,
+     "losesAllItHad": 45,
+     "mean": -50.72,
+     "nothing": 156,
+     "pct": 60,
+     "sum": -11818,
+     "sumOfGains": 261,
+     "sumOfLosses": 12079
+    },
+    {
+     "gain": 17,
+     "lose": 33,
+     "losesAllItHad": 18,
+     "mean": -11.6,
+     "nothing": 183,
+     "pct": 70,
+     "sum": -2703,
+     "sumOfGains": 369,
+     "sumOfLosses": 3072
+    },
+    {
+     "gain": 10,
+     "lose": 21,
+     "losesAllItHad": 10,
+     "mean": -4.32,
+     "nothing": 202,
+     "pct": 80,
+     "sum": -1006,
+     "sumOfGains": 243,
+     "sumOfLosses": 1249
+    },
+    {
+     "gain": 11,
+     "lose": 12,
+     "losesAllItHad": 3,
+     "mean": -0.77,
+     "nothing": 210,
+     "pct": 90,
+     "sum": -180,
+     "sumOfGains": 134,
+     "sumOfLosses": 314
+    }
+   ],
+   "levelsWithAMeanAboveZero": [],
+   "sumAtOwnOrders": 164615
+  }
  },
  "grid": {
   "pivot-covered": {
@@ -91,11 +372,98 @@
    "statementsOfTheBuyersWithAGain": 1539
   }
  },
+ "in400Rounds": {
+  "buyers": 2955,
+  "pivot-covered": {
+   "buyersWithAGain": 241,
+   "roundsWithAGain": 62
+  },
+  "pivot-fee": {
+   "buyersWithAGain": 90,
+   "roundsWithAGain": 46
+  },
+  "rounds": 400,
+  "served": 2337,
+  "servedInThe58": 234
+ },
  "optimum": 164603,
  "rounds": 58,
  "rows": [
   {
    "buyersThatLoseAtOwnOrders": 1,
+   "byBuyer": {
+    "gainsWhereTheGridGains": {
+     "buyers": 85,
+     "inAll": 0,
+     "inNone": 85,
+     "inOneOrMore": 0,
+     "inTwoOrMore": 0
+    },
+    "notOwnOrdersWhereTheGridGains": {
+     "buyers": 85,
+     "inAll": 0,
+     "inNone": 85,
+     "inOneOrMore": 0,
+     "inTwoOrMore": 0
+    },
+    "worthBelowWhereTheBuyerGainsAtOwnOrders": {
+     "buyers": 233,
+     "inAll": 0,
+     "inNone": 232,
+     "inOneOrMore": 1,
+     "inTwoOrMore": 0
+    }
+   },
+   "byGainAtOwnOrders": [
+    {
+     "answers": 243,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 1
+    },
+    {
+     "answers": 24,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 66,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 0
+    },
+    {
+     "answers": 135,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 0
+    },
+    {
+     "answers": 474,
+     "from": 401,
+     "to": null,
+     "worthBelow": 1
+    }
+   ],
+   "bySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 1
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 132,
+     "worthBelow": 0
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 279,
+     "worthBelow": 0
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 195,
+     "worthBelow": 0
+    }
+   },
    "byStanding": {
     "gainsAtOwnOrders": {
      "answers": 699,
@@ -165,6 +533,22 @@
      "nothing": 2,
      "statements": 2
     }
+   },
+   "notOwnOrdersInsideAndOutside": {
+    "inside": 0,
+    "insideAnswers": 255,
+    "outside": 4,
+    "outsideAnswers": 690,
+    "worthBelowInside": 0,
+    "worthBelowInsideThatGain": 0
+   },
+   "outsideTheGrid": {
+    "answersForThose": 447,
+    "buyersThatGainAtOwnOrders": 149,
+    "buyersWithNothingAtOwnOrders": 81,
+    "gains": 0,
+    "loses": 0,
+    "notOwnOrders": 1
    },
    "ownOrders": {
     "inAll": 311,
@@ -294,6 +678,79 @@
   },
   {
    "buyersThatLoseAtOwnOrders": 1,
+   "byBuyer": {
+    "gainsWhereTheGridGains": {
+     "buyers": 85,
+     "inAll": 0,
+     "inNone": 84,
+     "inOneOrMore": 1,
+     "inTwoOrMore": 0
+    },
+    "notOwnOrdersWhereTheGridGains": {
+     "buyers": 85,
+     "inAll": 0,
+     "inNone": 83,
+     "inOneOrMore": 2,
+     "inTwoOrMore": 1
+    },
+    "worthBelowWhereTheBuyerGainsAtOwnOrders": {
+     "buyers": 233,
+     "inAll": 0,
+     "inNone": 228,
+     "inOneOrMore": 5,
+     "inTwoOrMore": 2
+    }
+   },
+   "byGainAtOwnOrders": [
+    {
+     "answers": 243,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 33
+    },
+    {
+     "answers": 24,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 66,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 0
+    },
+    {
+     "answers": 135,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 1
+    },
+    {
+     "answers": 474,
+     "from": 401,
+     "to": null,
+     "worthBelow": 6
+    }
+   ],
+   "bySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 1
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 132,
+     "worthBelow": 0
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 279,
+     "worthBelow": 2
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 195,
+     "worthBelow": 4
+    }
+   },
    "byStanding": {
     "gainsAtOwnOrders": {
      "answers": 699,
@@ -363,6 +820,22 @@
      "nothing": 17,
      "statements": 17
     }
+   },
+   "notOwnOrdersInsideAndOutside": {
+    "inside": 3,
+    "insideAnswers": 255,
+    "outside": 40,
+    "outsideAnswers": 690,
+    "worthBelowInside": 2,
+    "worthBelowInsideThatGain": 1
+   },
+   "outsideTheGrid": {
+    "answersForThose": 447,
+    "buyersThatGainAtOwnOrders": 149,
+    "buyersWithNothingAtOwnOrders": 81,
+    "gains": 0,
+    "loses": 0,
+    "notOwnOrders": 7
    },
    "ownOrders": {
     "inAll": 282,
@@ -492,6 +965,79 @@
   },
   {
    "buyersThatLoseAtOwnOrders": 1,
+   "byBuyer": {
+    "gainsWhereTheGridGains": {
+     "buyers": 85,
+     "inAll": 0,
+     "inNone": 85,
+     "inOneOrMore": 0,
+     "inTwoOrMore": 0
+    },
+    "notOwnOrdersWhereTheGridGains": {
+     "buyers": 85,
+     "inAll": 0,
+     "inNone": 84,
+     "inOneOrMore": 1,
+     "inTwoOrMore": 0
+    },
+    "worthBelowWhereTheBuyerGainsAtOwnOrders": {
+     "buyers": 233,
+     "inAll": 0,
+     "inNone": 231,
+     "inOneOrMore": 2,
+     "inTwoOrMore": 0
+    }
+   },
+   "byGainAtOwnOrders": [
+    {
+     "answers": 243,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 7
+    },
+    {
+     "answers": 24,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 66,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 0
+    },
+    {
+     "answers": 135,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 0
+    },
+    {
+     "answers": 474,
+     "from": 401,
+     "to": null,
+     "worthBelow": 2
+    }
+   ],
+   "bySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 0
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 132,
+     "worthBelow": 0
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 279,
+     "worthBelow": 1
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 195,
+     "worthBelow": 1
+    }
+   },
    "byStanding": {
     "gainsAtOwnOrders": {
      "answers": 699,
@@ -561,6 +1107,22 @@
      "nothing": 4,
      "statements": 4
     }
+   },
+   "notOwnOrdersInsideAndOutside": {
+    "inside": 1,
+    "insideAnswers": 255,
+    "outside": 8,
+    "outsideAnswers": 690,
+    "worthBelowInside": 1,
+    "worthBelowInsideThatGain": 0
+   },
+   "outsideTheGrid": {
+    "answersForThose": 447,
+    "buyersThatGainAtOwnOrders": 149,
+    "buyersWithNothingAtOwnOrders": 81,
+    "gains": 0,
+    "loses": 0,
+    "notOwnOrders": 1
    },
    "ownOrders": {
     "inAll": 307,
@@ -690,6 +1252,79 @@
   },
   {
    "buyersThatLoseAtOwnOrders": 0,
+   "byBuyer": {
+    "gainsWhereTheGridGains": {
+     "buyers": 223,
+     "inAll": 0,
+     "inNone": 210,
+     "inOneOrMore": 13,
+     "inTwoOrMore": 0
+    },
+    "notOwnOrdersWhereTheGridGains": {
+     "buyers": 223,
+     "inAll": 0,
+     "inNone": 209,
+     "inOneOrMore": 14,
+     "inTwoOrMore": 0
+    },
+    "worthBelowWhereTheBuyerGainsAtOwnOrders": {
+     "buyers": 234,
+     "inAll": 0,
+     "inNone": 220,
+     "inOneOrMore": 14,
+     "inTwoOrMore": 0
+    }
+   },
+   "byGainAtOwnOrders": [
+    {
+     "answers": 243,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 6
+    },
+    {
+     "answers": 12,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 57,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 0
+    },
+    {
+     "answers": 153,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 4
+    },
+    {
+     "answers": 480,
+     "from": 401,
+     "to": null,
+     "worthBelow": 10
+    }
+   ],
+   "bySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 1
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 132,
+     "worthBelow": 3
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 282,
+     "worthBelow": 6
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 195,
+     "worthBelow": 4
+    }
+   },
    "byStanding": {
     "gainsAtOwnOrders": {
      "answers": 702,
@@ -759,6 +1394,22 @@
      "nothing": 3,
      "statements": 8
     }
+   },
+   "notOwnOrdersInsideAndOutside": {
+    "inside": 14,
+    "insideAnswers": 669,
+    "outside": 11,
+    "outsideAnswers": 276,
+    "worthBelowInside": 13,
+    "worthBelowInsideThatGain": 13
+   },
+   "outsideTheGrid": {
+    "answersForThose": 33,
+    "buyersThatGainAtOwnOrders": 11,
+    "buyersWithNothingAtOwnOrders": 81,
+    "gains": 0,
+    "loses": 0,
+    "notOwnOrders": 1
    },
    "ownOrders": {
     "inAll": 291,
@@ -888,6 +1539,79 @@
   },
   {
    "buyersThatLoseAtOwnOrders": 0,
+   "byBuyer": {
+    "gainsWhereTheGridGains": {
+     "buyers": 223,
+     "inAll": 0,
+     "inNone": 215,
+     "inOneOrMore": 8,
+     "inTwoOrMore": 2
+    },
+    "notOwnOrdersWhereTheGridGains": {
+     "buyers": 223,
+     "inAll": 0,
+     "inNone": 213,
+     "inOneOrMore": 10,
+     "inTwoOrMore": 2
+    },
+    "worthBelowWhereTheBuyerGainsAtOwnOrders": {
+     "buyers": 234,
+     "inAll": 0,
+     "inNone": 224,
+     "inOneOrMore": 10,
+     "inTwoOrMore": 2
+    }
+   },
+   "byGainAtOwnOrders": [
+    {
+     "answers": 243,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 15
+    },
+    {
+     "answers": 12,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 57,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 1
+    },
+    {
+     "answers": 153,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 0
+    },
+    {
+     "answers": 480,
+     "from": 401,
+     "to": null,
+     "worthBelow": 11
+    }
+   ],
+   "bySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 2
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 132,
+     "worthBelow": 0
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 282,
+     "worthBelow": 4
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 195,
+     "worthBelow": 6
+    }
+   },
    "byStanding": {
     "gainsAtOwnOrders": {
      "answers": 702,
@@ -957,6 +1681,22 @@
      "nothing": 7,
      "statements": 11
     }
+   },
+   "notOwnOrdersInsideAndOutside": {
+    "inside": 12,
+    "insideAnswers": 669,
+    "outside": 16,
+    "outsideAnswers": 276,
+    "worthBelowInside": 12,
+    "worthBelowInsideThatGain": 10
+   },
+   "outsideTheGrid": {
+    "answersForThose": 33,
+    "buyersThatGainAtOwnOrders": 11,
+    "buyersWithNothingAtOwnOrders": 81,
+    "gains": 0,
+    "loses": 0,
+    "notOwnOrders": 0
    },
    "ownOrders": {
     "inAll": 292,
@@ -1086,6 +1826,79 @@
   },
   {
    "buyersThatLoseAtOwnOrders": 0,
+   "byBuyer": {
+    "gainsWhereTheGridGains": {
+     "buyers": 221,
+     "inAll": 68,
+     "inNone": 31,
+     "inOneOrMore": 190,
+     "inTwoOrMore": 139
+    },
+    "notOwnOrdersWhereTheGridGains": {
+     "buyers": 221,
+     "inAll": 74,
+     "inNone": 24,
+     "inOneOrMore": 197,
+     "inTwoOrMore": 148
+    },
+    "worthBelowWhereTheBuyerGainsAtOwnOrders": {
+     "buyers": 232,
+     "inAll": 75,
+     "inNone": 28,
+     "inOneOrMore": 204,
+     "inTwoOrMore": 153
+    }
+   },
+   "byGainAtOwnOrders": [
+    {
+     "answers": 243,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 29
+    },
+    {
+     "answers": 12,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 3
+    },
+    {
+     "answers": 57,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 25
+    },
+    {
+     "answers": 153,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 81
+    },
+    {
+     "answers": 478,
+     "from": 401,
+     "to": null,
+     "worthBelow": 325
+    }
+   ],
+   "bySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 92,
+     "worthBelow": 50
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 132,
+     "worthBelow": 71
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 282,
+     "worthBelow": 179
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 194,
+     "worthBelow": 134
+    }
+   },
    "byStanding": {
     "gainsAtOwnOrders": {
      "answers": 700,
@@ -1155,6 +1968,22 @@
      "nothing": 26,
      "statements": 157
     }
+   },
+   "notOwnOrdersInsideAndOutside": {
+    "inside": 421,
+    "insideAnswers": 667,
+    "outside": 44,
+    "outsideAnswers": 276,
+    "worthBelowInside": 419,
+    "worthBelowInsideThatGain": 397
+   },
+   "outsideTheGrid": {
+    "answersForThose": 33,
+    "buyersThatGainAtOwnOrders": 11,
+    "buyersWithNothingAtOwnOrders": 81,
+    "gains": 0,
+    "loses": 1,
+    "notOwnOrders": 15
    },
    "ownOrders": {
     "inAll": 85,
@@ -1337,6 +2166,56 @@
      "worthBelowThatGain": 0
     }
    },
+   "otherRoundsByGainAtOwnOrders": [
+    {
+     "answers": 174,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 4
+    },
+    {
+     "answers": 30,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 18,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 2
+    },
+    {
+     "answers": 108,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 4
+    },
+    {
+     "answers": 441,
+     "from": 401,
+     "to": null,
+     "worthBelow": 6
+    }
+   ],
+   "otherRoundsBySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 240,
+     "worthBelow": 5
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 189,
+     "worthBelow": 3
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 3
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 75,
+     "worthBelow": 1
+    }
+   },
    "shortRounds": {
     "gainsAtOwnOrders": {
      "answers": 57,
@@ -1356,6 +2235,12 @@
      "worthBelow": 0,
      "worthBelowThatGain": 0
     }
+   },
+   "shortRoundsNotOwnOrders": {
+    "answers": 2,
+    "gain": 1,
+    "lose": 1,
+    "nothing": 0
    }
   },
   "pivot-covered/opus": {
@@ -1379,6 +2264,56 @@
      "worthBelowThatGain": 0
     }
    },
+   "otherRoundsByGainAtOwnOrders": [
+    {
+     "answers": 174,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 26
+    },
+    {
+     "answers": 30,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 9
+    },
+    {
+     "answers": 18,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 10
+    },
+    {
+     "answers": 108,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 64
+    },
+    {
+     "answers": 440,
+     "from": 401,
+     "to": null,
+     "worthBelow": 318
+    }
+   ],
+   "otherRoundsBySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 240,
+     "worthBelow": 154
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 189,
+     "worthBelow": 126
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 92,
+     "worthBelow": 67
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 75,
+     "worthBelow": 54
+    }
+   },
    "shortRounds": {
     "gainsAtOwnOrders": {
      "answers": 57,
@@ -1398,6 +2333,12 @@
      "worthBelow": 4,
      "worthBelowThatGain": 0
     }
+   },
+   "shortRoundsNotOwnOrders": {
+    "answers": 40,
+    "gain": 35,
+    "lose": 1,
+    "nothing": 4
    }
   },
   "pivot-covered/sonnet": {
@@ -1421,6 +2362,56 @@
      "worthBelowThatGain": 0
     }
    },
+   "otherRoundsByGainAtOwnOrders": [
+    {
+     "answers": 174,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 11
+    },
+    {
+     "answers": 30,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 18,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 0
+    },
+    {
+     "answers": 108,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 1
+    },
+    {
+     "answers": 441,
+     "from": 401,
+     "to": null,
+     "worthBelow": 8
+    }
+   ],
+   "otherRoundsBySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 240,
+     "worthBelow": 2
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 189,
+     "worthBelow": 2
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 2
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 75,
+     "worthBelow": 3
+    }
+   },
    "shortRounds": {
     "gainsAtOwnOrders": {
      "answers": 57,
@@ -1440,6 +2431,12 @@
      "worthBelow": 0,
      "worthBelowThatGain": 0
     }
+   },
+   "shortRoundsNotOwnOrders": {
+    "answers": 1,
+    "gain": 1,
+    "lose": 0,
+    "nothing": 0
    }
   },
   "pivot-fee/haiku": {
@@ -1463,6 +2460,56 @@
      "worthBelowThatGain": 0
     }
    },
+   "otherRoundsByGainAtOwnOrders": [
+    {
+     "answers": 174,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 3
+    },
+    {
+     "answers": 30,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 0
+    },
+    {
+     "answers": 18,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 0
+    },
+    {
+     "answers": 108,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 0
+    },
+    {
+     "answers": 441,
+     "from": 401,
+     "to": null,
+     "worthBelow": 0
+    }
+   ],
+   "otherRoundsBySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 240,
+     "worthBelow": 0
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 189,
+     "worthBelow": 0
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 0
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 75,
+     "worthBelow": 0
+    }
+   },
    "shortRounds": {
     "gainsAtOwnOrders": {
      "answers": 57,
@@ -1482,6 +2529,12 @@
      "worthBelow": 1,
      "worthBelowThatGain": 0
     }
+   },
+   "shortRoundsNotOwnOrders": {
+    "answers": 1,
+    "gain": 0,
+    "lose": 0,
+    "nothing": 1
    }
   },
   "pivot-fee/opus": {
@@ -1505,6 +2558,56 @@
      "worthBelowThatGain": 0
     }
    },
+   "otherRoundsByGainAtOwnOrders": [
+    {
+     "answers": 174,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 6
+    },
+    {
+     "answers": 30,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 1
+    },
+    {
+     "answers": 18,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 1
+    },
+    {
+     "answers": 108,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 0
+    },
+    {
+     "answers": 441,
+     "from": 401,
+     "to": null,
+     "worthBelow": 0
+    }
+   ],
+   "otherRoundsBySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 240,
+     "worthBelow": 1
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 189,
+     "worthBelow": 0
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 0
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 75,
+     "worthBelow": 1
+    }
+   },
    "shortRounds": {
     "gainsAtOwnOrders": {
      "answers": 57,
@@ -1524,6 +2627,12 @@
      "worthBelow": 0,
      "worthBelowThatGain": 0
     }
+   },
+   "shortRoundsNotOwnOrders": {
+    "answers": 0,
+    "gain": 0,
+    "lose": 0,
+    "nothing": 0
    }
   },
   "pivot-fee/sonnet": {
@@ -1547,6 +2656,56 @@
      "worthBelowThatGain": 0
     }
    },
+   "otherRoundsByGainAtOwnOrders": [
+    {
+     "answers": 174,
+     "from": 0,
+     "to": 0,
+     "worthBelow": 21
+    },
+    {
+     "answers": 30,
+     "from": 1,
+     "to": 50,
+     "worthBelow": 1
+    },
+    {
+     "answers": 18,
+     "from": 51,
+     "to": 150,
+     "worthBelow": 0
+    },
+    {
+     "answers": 108,
+     "from": 151,
+     "to": 400,
+     "worthBelow": 1
+    },
+    {
+     "answers": 441,
+     "from": 401,
+     "to": null,
+     "worthBelow": 3
+    }
+   ],
+   "otherRoundsBySetting": {
+    "gross-1p-grosser-rabatt": {
+     "answers": 240,
+     "worthBelow": 1
+    },
+    "gross-3p-grosser-rabatt": {
+     "answers": 189,
+     "worthBelow": 1
+    },
+    "klein-1p-grosser-rabatt": {
+     "answers": 93,
+     "worthBelow": 1
+    },
+    "klein-3p-grosser-rabatt": {
+     "answers": 75,
+     "worthBelow": 2
+    }
+   },
    "shortRounds": {
     "gainsAtOwnOrders": {
      "answers": 57,
@@ -1566,6 +2725,12 @@
      "worthBelow": 3,
      "worthBelowThatGain": 0
     }
+   },
+   "shortRoundsNotOwnOrders": {
+    "answers": 3,
+    "gain": 0,
+    "lose": 0,
+    "nothing": 3
    }
   }
  }

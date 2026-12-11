@@ -3,6 +3,8 @@
 
     python3 agents/fehlbetrag_runden.py runden SPEC40 OUT.json            draws the rounds, the balance under the pivot rule
     python3 agents/fehlbetrag_runden.py raster SPEC40 RUNDEN.json DIR K N   a grid of statements for the buyers of the short rounds
+    python3 agents/fehlbetrag_runden.py schnitte SPEC40 RUNDEN.json DIR K N   all worths of a buyer at p %: the gain of every such cut
+    python3 agents/fehlbetrag_runden.py schnitte-zusammen RUNDEN.json DIR RASTER.json OUT.json   the cuts of the 58 new rounds by level
     python3 agents/fehlbetrag_runden.py zusammen RUNDEN.json DIR OUT.json   the grid of all short rounds in one file
 
 Trial 52 could say little about the fee in equal parts: only 5 of its 40 rounds are short under the pivot rule, and
@@ -104,6 +106,60 @@ def raster(spec40, drawn, out_dir, k, n_parts):
         tmp.rename(out_dir / f"{rid}.json")
 
 
+def schnitte(spec40, drawn, out_dir, k, n_parts):
+    """All worths of a buyer at p %, the others at their own orders: the gain of every such statement under both rules
+    (the grid keeps only how many gain). One file a round, as `raster`."""
+    short = [r["round"] for r in drawn if r["pivotBalance"] < 0]
+    rounds = {r["id"]: r for r in draw(spec40)}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for i, rid in enumerate(short):
+        if i % n_parts != k or (out_dir / f"{rid}.json").exists():
+            continue
+        rnd = rounds[rid]
+        out = []
+        for n, buyer in enumerate(rnd["orders"]):
+            row = {"round": rid, "buyer": n}
+            for rule in RULES:
+                got = [melden_gross.gain(rnd, n, rule, s) for what, s in statements(buyer["orders"]) if what["what"] == "all"]
+                assert len(got) == len(PCTS) and len({g[2] for g in got}) == 1, ("one statement a level, one gain at the own orders", rid, n, rule)
+                row[rule] = {"atOwnOrders": got[0][2], "gain": [g[0] for g in got], "surplusLost": [g[1] for g in got]}
+            out.append(row)
+        tmp = out_dir / f"{rid}.json.tmp"
+        tmp.write_text(json.dumps(out, sort_keys=True) + "\n", newline="\n")
+        tmp.rename(out_dir / f"{rid}.json")
+
+
+def schnitte_zusammen(drawn, out_dir, grid):
+    """The cuts of the 58 new rounds together, by level: for the buyers that gain at their own orders under the rule,
+    how many cuts gain, lose, change nothing, and the mean. Checked against the grid, which counted the same statements."""
+    grid = {(r["round"], r["buyer"]): r for r in grid}
+    rows = []
+    for r in drawn:
+        if r["pivotBalance"] < 0 and not r["inTrial40"]:
+            mine = json.loads((out_dir / f"{r['round']}.json").read_text())
+            assert [x["buyer"] for x in mine] == list(range(r["buyers"])), ("every buyer of the round, in order", r["round"])
+            rows += mine
+    summary = {}
+    for rule in RULES:
+        for x in rows:
+            g = grid[(x["round"], x["buyer"])][rule]
+            assert sum(v > 0 for v in x[rule]["gain"]) <= g["gaining"] and max(x[rule]["gain"]) <= g["bestGain"], ("the grid counted these statements too", x["round"], x["buyer"], rule)
+            if g["best"] and g["best"]["what"] == "all":
+                assert x[rule]["gain"][PCTS.index(g["best"]["pct"])] == g["bestGain"], ("the best statement of the grid is this cut", x["round"], x["buyer"], rule)
+            assert x[rule]["atOwnOrders"] > 0 or max(x[rule]["gain"]) <= max(0, -x[rule]["atOwnOrders"]), ("a buyer with nothing at its own orders gains nothing by a cut", x["round"], x["buyer"], rule)
+        keeps = [x for x in rows if x[rule]["atOwnOrders"] > 0]
+        levels = []
+        for i, pct in enumerate(PCTS):
+            gains = [x[rule]["gain"][i] for x in keeps]
+            lost_all = sum(x[rule]["gain"][i] == -x[rule]["atOwnOrders"] for x in keeps)
+            levels.append({"pct": pct, "gain": sum(v > 0 for v in gains), "lose": sum(v < 0 for v in gains), "nothing": sum(v == 0 for v in gains),
+                           "losesAllItHad": lost_all, "sum": sum(gains), "mean": round(sum(gains) / len(gains), 2),
+                           "sumOfGains": sum(v for v in gains if v > 0), "sumOfLosses": -sum(v for v in gains if v < 0)})
+        summary[rule] = {"buyers": len(rows), "buyersThatGainAtOwnOrders": len(keeps), "sumAtOwnOrders": sum(x[rule]["atOwnOrders"] for x in keeps),
+                         "levels": levels, "levelsWithAMeanAboveZero": [l["pct"] for l in levels if l["sum"] > 0]}
+    return rows, summary
+
+
 def zusammen(drawn, out_dir):
     rows = []
     for r in drawn:
@@ -128,6 +184,18 @@ def main(argv):
         return 0
     if len(argv) == 6 and argv[0] == "raster":
         raster(json.loads(Path(argv[1]).read_text()), json.loads(Path(argv[2]).read_text())["rounds"], Path(argv[3]), int(argv[4]), int(argv[5]))
+        return 0
+    if len(argv) == 6 and argv[0] == "schnitte":
+        schnitte(json.loads(Path(argv[1]).read_text()), json.loads(Path(argv[2]).read_text())["rounds"], Path(argv[3]), int(argv[4]), int(argv[5]))
+        return 0
+    if len(argv) == 5 and argv[0] == "schnitte-zusammen":
+        drawn = json.loads(Path(argv[1]).read_text())["rounds"]
+        rows, summary = schnitte_zusammen(drawn, Path(argv[2]), json.loads(Path(argv[3]).read_text())["rows"])
+        Path(argv[4]).write_text(json.dumps({"pcts": list(PCTS), "rows": rows, "summary": summary}, indent=1, sort_keys=True) + "\n", newline="\n")
+        for rule in RULES:
+            print(rule, summary[rule]["buyersThatGainAtOwnOrders"], "buyers that gain at their own orders;", "levels with a mean above zero:", summary[rule]["levelsWithAMeanAboveZero"])
+            for l in summary[rule]["levels"]:
+                print(f"  {l['pct']:3} %  gain {l['gain']:3}  lose {l['lose']:3}  nothing {l['nothing']:3}  loses all {l['losesAllItHad']:3}  mean {l['mean']:8.2f}")
         return 0
     if len(argv) == 4 and argv[0] == "zusammen":
         drawn = json.loads(Path(argv[1]).read_text())["rounds"]
