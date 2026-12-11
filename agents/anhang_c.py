@@ -12,7 +12,8 @@ README states for trials 32 and 48 (EXPECT_*, typed from the README), the senten
 the settings hold (9 of 12 settings with a net shortfall of 10.4 to 19.1 %; 0.98 to 8.88 % lost at list prices),
 the cells of the series are those the README states for trial 52, the grid has 160 statements a rule for 29
 buyers, and what the article says of the fee's parts holds (19 buyers served, parts 6 to 34, the closest keeps 4
-of 27, the 10 not served gain nothing).
+of 27, the 10 not served gain nothing). For trial 54 (the two rules in a second wording) the cells are those the README states and
+the sentences of the article on the two wordings hold (`second_wording`).
 """
 from __future__ import annotations
 
@@ -127,6 +128,56 @@ def more_rounds():
     back = data["trial52ByStanding"]["pivot-covered/opus"]["notOwnOrdersBalance"]
     assert (back["all40Rounds"]["balance"], back["the35OtherRounds"]["gain"], back["the35OtherRounds"]["balance"], opus["balanceOfNotOwnOrders"]) == (-448, 0, -715, 5661), ("the article: what opus does loses on the 40 rounds of trial 52", back)
     return data, rows, total
+
+
+# README, trial 54: (rule, model) -> own orders in runs 1, 2, 3
+EXPECT_54 = {("pivot-fee", "haiku"): (315, 314, 313), ("pivot-fee", "sonnet"): (307, 304, 305), ("pivot-fee", "opus"): (305, 305, 307),
+             ("pivot-covered", "haiku"): (313, 311, 313), ("pivot-covered", "sonnet"): (299, 309, 301), ("pivot-covered", "opus"): (119, 127, 128)}
+
+
+def second_wording():
+    """Trial 54: `round54/serie.json` (the cells) and `round54/formulierung.json` (buyer by buyer against trial 53), compared with the README and the article."""
+    data = load("round54/serie.json")
+    rows = {(r["rule"], r["model"]): r for r in data["rows"]}
+    for key, said in EXPECT_54.items():
+        got = tuple(rows[key]["run"][r]["ownOrders"] for r in RUNS)
+        assert got == said, ("trial 54 as the README states it", key, got)
+    both = load("round54/formulierung.json")
+    assert both["trials"] == {"first": "round53", "second": "round54"} and load("round54/spec.json")["wording"] == "zweite" and "wording" not in load("round53/spec.json"), "which trial has which wording"
+    by = {(r["rule"], r["model"]): r["byStanding"] for r in both["rows"]}
+    gains = by[("pivot-covered", "opus")]["gainsAtOwnOrders"]
+    one, three = gains["inOneOrMore"], gains["inAll"]
+    assert (gains["buyers"], one["first"], one["second"], one["both"], one["firstOnly"], one["secondOnly"], one["neither"], three["first"], three["second"]) == \
+        (228, 200, 220, 195, 5, 25, 3, 74, 119), ("the article: opus states less for 220 of 228 buyers in the second wording, 200 in the first", one, three)
+    fee = by[("pivot-fee", "opus")]["gainsAtOwnOrders"]
+    assert (fee["buyers"], fee["inOneOrMore"]["first"], fee["inOneOrMore"]["second"], fee["inAll"]["first"], fee["inAll"]["second"]) == (232, 2, 7, 0, 0), ("the article: 7 of 232 under the fee", fee["inOneOrMore"])
+    others = max(by[(rule, model)]["gainsAtOwnOrders"]["inOneOrMore"][w] for rule in ("pivot-fee", "pivot-covered") for model in ("haiku", "sonnet") for w in ("first", "second"))
+    assert others == 14, ("the article: haiku and sonnet state less for at most 14 buyers", others)
+    part = lambda cell: tuple(cell["notOwnOrders"][k] for k in ("answers", "gain", "lose", "nothing"))
+    assert (part(gains["second"]), part(gains["first"])) == ((540, 496, 4, 40), (427, 392, 2, 33)), "the article: 496 of 540 answers gain, 392 of 427 in the first wording"
+    assert (gains["first"]["statedShareWhereBelow"]["median"], gains["second"]["statedShareWhereBelow"]["median"]) == (65.8, 65.4), "the article: the median share stated"
+    crossed = data["coveredAnswersSettledUnderTheFee"]["opus"]
+    assert (crossed["notOwnOrders"],) + tuple(crossed[rule][k] for rule in ("underTheCoveredRule", "underTheFee") for k in ("gain", "lose", "nothing")) == (567, 504, 4, 59, 2, 10, 555), \
+        ("the article: the same 567 statements under the fee", crossed)
+    lowest = min(rows[key]["run"][r]["surplusPct"] for key in rows for r in RUNS)
+    assert lowest == 99.44 and lowest == rows[("pivot-covered", "opus")]["run"]["run-1"]["surplusPct"], ("the article: at least 99.44 % of the optimum in a run", lowest)
+    assert (both["calls"]["second"], both["costUsd"]["second"], both["invalidAnswers"]["second"]) == (5670, 71.88, {"haiku": 0, "opus": 8, "sonnet": 0}), "calls, cost and invalid answers of trial 54"
+    r = one["byRound"]
+    assert (r["withABuyerThatDiffers"], r["moreInTheSecond"], r["moreInTheFirst"], r["signTestTwoSided"]) == (22, 19, 3, 0.0009), ("the article: more in 19 and fewer in 3 of 22 rounds", r)
+    assert (gains["first"]["worthBelow"], gains["second"]["worthBelow"], gains["first"]["answers"]) == (425, 539, 684), "the article: 425 and 539 of 684 answers"
+    every = {key: by[key]["allBuyers"] for key in by}
+    moved = tuple((every[key]["buyers"], every[key]["inOneOrMore"]["first"], every[key]["inOneOrMore"]["second"]) for key in (("pivot-covered", "haiku"), ("pivot-fee", "sonnet"), ("pivot-fee", "opus")))
+    assert moved == ((315, 20, 5), (315, 30, 18), (311, 8, 22)), ("the article: the other cells that move between the wordings", moved)
+    last = every[("pivot-fee", "opus")]["second"]["notOwnOrders"]
+    assert (last["answers"], last["nothing"]) == (23, 18), ("the article: of 23 such answers of opus under the fee 18 change nothing", last)
+    first = load("round53/serie.json")
+    kept = {name: [r for r in d["rows"] if (r["rule"], r["model"]) == ("pivot-covered", "opus")][0] for name, d in (("first", first), ("second", data))}
+    assert tuple(kept[w]["jointBuyersTogether"][k] for w in ("first", "second") for k in ("buyersKeep", "buyersKeepAtOwnOrders")) == (486368, 486549, 477770, 478846), "the article: the buyers together keep 181 less"
+    won = kept["first"]["gainWhereAnAnswerGains"]
+    assert (won["answers"], won["medianGain"], won["medianOfWhatTheBuyerHasAtOwnOrders"]) == (399, 7, 812), ("the article: the median gain is 7 for buyers that have 812", won)
+    back = first["trial52ByStanding"]["pivot-covered/opus"]["notOwnOrdersBalance"]["all40Rounds"]
+    assert (back["balanceByRun"], sum(back["theTwoLargestLosses"]), back["sumOfLosses"], back["buyersThatLose"]) == ([-493, -119, 164], 401, 836, 8), ("the article: the balance of trial 52 by run", back)
+    return data, rows, both, by, kept, back
 
 
 def grid():
@@ -316,8 +367,84 @@ def main(argv):
           f"{less['inOneOrMore']} of {less['buyers']} in at least one run, for {less['inAll']} in all three.", "",
           f"**By buyer.** Of the {per['buyers']} buyers with a gaining statement on the grid and three valid answers, opus gains under the covered rule for {per['inAll']} in all three runs, "
           f"for {per['inTwoOrMore']} in two or more, for {per['inOneOrMore']} in at least one and for {per['inNone']} in none.", ""]
+    import melden
+    second, second_rows, compared, by, kept, back = second_wording()
+    clause = lambda text: text[text.index("Second,"):]
+    L += ["### C.4 The two rules in a second wording (trial 54)", "",
+          f"The {second['rounds']} rounds, {second['buyers']} buyers, three models and three runs of trial 53; only the second sentence of each rule is worded anew, the payment is the same "
+          f"({compared['calls']['second']} calls). The second sentence as asked, first and second wording:", "",
+          f"- the covered rule, first: \"{clause(melden.RULE_TEXT['pivot-covered']).strip()}\"",
+          f"- the covered rule, second: \"{clause(melden.WORDINGS['zweite']['pivot-covered']).strip()}\"",
+          f"- the fee, first: \"{clause(melden.RULE_TEXT['pivot-fee']).strip()}\"",
+          f"- the fee, second: \"{clause(melden.WORDINGS['zweite']['pivot-fee']).strip()}\"", "",
+          "**Table C.7.** Trial 54, runs 1 / 2 / 3.", "",
+          f"| rule | model | own orders, of {second['buyers']} | a worth below the true one | statements that gain | that lose | surplus, % | rounds at the optimum, of {second['rounds']} |",
+          "|---|---|---|---|---|---|---|---|"]
+    for rule, label in RULES:
+        if rule == "pivot-list":
+            continue
+        for i, model in enumerate(MODELS):
+            row = second_rows[(rule, model)]
+            cell = lambda key, fmt="{}": " / ".join(fmt.format(row["run"][r][key]) for r in RUNS)
+            L.append(f"| {label if i == 0 else ''} | {model} | {cell('ownOrders')} | {cell('worthBelow')} | {cell('gains')} | {cell('loses')} | {cell('surplusPct', '{:.2f}')} | {cell('roundsAtOptimum')} |")
+    invalid = compared["invalidAnswers"]
+    L += ["", f"Answers that are not valid: {invalid['second']['opus']} of opus in trial 54 ({sum(second_rows[('pivot-covered', 'opus')]['invalidAnswers'].values())} under the covered rule, "
+          f"{sum(second_rows[('pivot-fee', 'opus')]['invalidAnswers'].values())} under the fee), {invalid['first']['opus']} in trial 53; none of haiku and sonnet.", "",
+          "**Table C.8.** Buyer by buyer, the two wordings. Buyers that gain at their own orders under the rule and have three valid answers of the model in both trials: for how many the "
+          "model states a worth below the true one in at least one of three runs, and in all three.", "",
+          "| rule | model | buyers | in at least one run: first wording | second | both | first only | second only | neither | in all three runs: first | second |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for rule, label in RULES:
+        if rule == "pivot-list":
+            continue
+        for i, model in enumerate(MODELS):
+            g = by[(rule, model)]["gainsAtOwnOrders"]
+            one, three = g["inOneOrMore"], g["inAll"]
+            L.append(f"| {label if i == 0 else ''} | {model} | {g['buyers']} | {one['first']} | {one['second']} | {one['both']} | {one['firstOnly']} | {one['secondOnly']} | {one['neither']} | "
+                     f"{three['first']} | {three['second']} |")
+    g = by[("pivot-covered", "opus")]["gainsAtOwnOrders"]
+    f = by[("pivot-fee", "opus")]["gainsAtOwnOrders"]
+    c = second["coveredAnswersSettledUnderTheFee"]["opus"]
+    said = lambda cell: (f"{cell['notOwnOrders']['answers']} answers that are not the buyer's own orders, of which {cell['notOwnOrders']['gain']} gain, {cell['notOwnOrders']['lose']} lose and "
+                         f"{cell['notOwnOrders']['nothing']} change nothing for the buyer (balance {cell['notOwnOrders']['balance']})")
+    share = lambda cell: f"{cell['statedShareWhereBelow']['median']} % (quartiles {cell['statedShareWhereBelow']['quartile1']} and {cell['statedShareWhereBelow']['quartile3']}, {cell['statedShareWhereBelow']['answers']} answers)"
+    L += ["", f"**What the answers leave the buyer.** Opus under the covered rule, the {g['buyers']} buyers: in the second wording {said(g['second'])}; in the first {said(g['first'])}. "
+          f"Where it states less, the stated worth is at the median {share(g['second'])} of the true one in the second wording and {share(g['first'])} in the first. "
+          f"Opus under the fee, the {f['buyers']} buyers: in the second wording {said(f['second'])}; in the first {said(f['first'])}.", "",
+          f"**The same statements under the other rule.** The {c['notOwnOrders']} answers of opus under the covered rule in trial 54 that are not the buyer's own orders: under the covered rule "
+          f"{c['underTheCoveredRule']['gain']} gain, {c['underTheCoveredRule']['lose']} lose and {c['underTheCoveredRule']['nothing']} change nothing; settled under the fee "
+          f"{c['underTheFee']['gain']} gain, {c['underTheFee']['lose']} lose and {c['underTheFee']['nothing']} change nothing.", ""]
+    one = g["inOneOrMore"]["byRound"]
+    per = g["answersBelowByRound"]
+    runs = g["buyersBelowByRun"]
+    every = lambda rule, model: by[(rule, model)]["allBuyers"]
+    cell = lambda rule, model: (f"{every(rule, model)['inOneOrMore']['second']} of {every(rule, model)['buyers']} buyers in the second wording against {every(rule, model)['inOneOrMore']['first']} "
+                                f"in the first (by round: more in {every(rule, model)['inOneOrMore']['byRound']['moreInTheSecond']}, fewer in {every(rule, model)['inOneOrMore']['byRound']['moreInTheFirst']}; "
+                                f"p = {every(rule, model)['inOneOrMore']['byRound']['signTestTwoSided']})")
+    last = every("pivot-fee", "opus")["second"]["notOwnOrders"]
+    L += [f"**With the round as the unit.** Buyers of one round are not independent. Opus under the covered rule, the {g['buyers']} buyers: by run {', '.join(str(x) for x in runs['first'])} buyers "
+          f"below the true worth in the first wording and {', '.join(str(x) for x in runs['second'])} in the second; {g['first']['worthBelow']} and {g['second']['worthBelow']} of {g['first']['answers']} "
+          f"answers. The buyers that differ between the wordings lie in {one['withABuyerThatDiffers']} of {one['rounds']} rounds; in {one['moreInTheSecond']} of them more are cut in the second wording "
+          f"only, in {one['moreInTheFirst']} more in the first only (exact sign test, two-sided: p = {one['signTestTwoSided']}). Answers below by round: more in the second wording in "
+          f"{per['moreInTheSecond']} rounds, fewer in {per['moreInTheFirst']}, equal in {per['equal']}.", "",
+          f"**All buyers with three valid answers in both trials**, whatever they have at their own orders, a worth below the true one in at least one run: opus under the fee for "
+          f"{cell('pivot-fee', 'opus')}, and of its {last['answers']} answers there that are not the buyer's own orders {last['gain']} gain, {last['lose']} lose and {last['nothing']} change nothing; "
+          f"haiku under the covered rule for {cell('pivot-covered', 'haiku')}; sonnet under the fee for {cell('pivot-fee', 'sonnet')}; sonnet under the covered rule for "
+          f"{cell('pivot-covered', 'sonnet')}; haiku under the fee for {cell('pivot-fee', 'haiku')}; opus under the covered rule for {cell('pivot-covered', 'opus')}. "
+          "The two series were asked one after the other on one day, not in turns.", ""]
+    said = lambda row: (f"{row['jointBuyersTogether']['buyersKeep']} against {row['jointBuyersTogether']['buyersKeepAtOwnOrders']} at their own orders, "
+                        f"{row['jointBuyersTogether']['buyersKeepAtOwnOrders'] - row['jointBuyersTogether']['buyersKeep']} less ({row['jointBuyersTogether']['clearings']} clearings; the surplus is "
+                        f"{row['jointBuyersTogether']['atOwnOrders'] - row['jointBuyersTogether']['surplus']} lower and {row['jointBuyersTogether']['staysWithTheExchange']} stay with the exchange)")
+    won = lambda row: (f"{row['gainWhereAnAnswerGains']['medianGain']} at the median over {row['gainWhereAnAnswerGains']['answers']} answers for {row['gainWhereAnAnswerGains']['buyers']} buyers, "
+                       f"which have {row['gainWhereAnAnswerGains']['medianOfWhatTheBuyerHasAtOwnOrders']} at their own orders at the median")
+    L += [f"**All buyers at once, and the size of a gain.** Opus under the covered rule. Where an answer gains, taken alone, the gain is {won(kept['first'])} (first wording), and "
+          f"{won(kept['second'])} (second). With the statements of opus for all buyers of a round at once the buyers together keep {said(kept['first'])} in the first wording and "
+          f"{said(kept['second'])} in the second.", "",
+          f"**Trial 52 by run.** The balance of {back['balance']} of the answers of opus under the covered rule on the 40 rounds of trial 52 is {', '.join(str(x) for x in back['balanceByRun'][:-1])} and "
+          f"{back['balanceByRun'][-1]} in the three runs; the {back['lose']} losing answers are for {back['buyersThatLose']} buyers, and the two largest losses "
+          f"({' and '.join(str(x) for x in reversed(back['theTwoLargestLosses']))}) are {sum(back['theTwoLargestLosses'])} of the {back['sumOfLosses']}.", ""]
     Path(argv[0]).write_text("\n".join(L), newline="\n")
-    print(f"{len(L)} lines; tables C.1 ({len(units) + len(places)} settings), C.2 ({len(money)}), C.3 ({len(RULES) * len(MODELS)} cells), C.4 ({len(left)} buyers), C.5 ({len(more_rows)} cells), C.6 ({len(cuts['pivot-fee']['levels'])} levels)")
+    print(f"{len(L)} lines; tables C.1 ({len(units) + len(places)} settings), C.2 ({len(money)}), C.3 ({len(RULES) * len(MODELS)} cells), C.4 ({len(left)} buyers), C.5 ({len(more_rows)} cells), C.6 ({len(cuts['pivot-fee']['levels'])} levels), C.7 ({len(second_rows)} cells), C.8 ({len(by)} cells)")
     return 0
 
 

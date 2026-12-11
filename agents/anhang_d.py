@@ -9,6 +9,8 @@ of `melden.sh` or `planer.sh` went side by side and the shortest and longest of 
 the trial states them (taken there from the files `<name>.dauer` of ase `tools/lauf.sh`); None where none was kept.
 The second run of trial 52 cost less than the first because more of the question was read from the provider's cache
 (the same text had been sent minutes before); the answers are new ones. The same holds for runs 2 and 3 of trial 53.
+Trial 54 was stopped once by the account's usage limit; the questions asked before the stop were written to the
+cache again in run 2, which is why it cost more than trial 53 on the same rounds.
 
 Check before anything is written: calls and cost of every series are those the README states (EXPECT, typed from
 the README, a second way to the sums), and the total is the sum of the rounded costs.
@@ -35,13 +37,16 @@ SERIES = [
     ("The same 40 rounds, two more runs", 52, ["round52/serie-haiku.json", "round52/serie-sonnet.json", "round52/serie-opus.json"], ("run-2", "run-3")),
     ("58 more rounds where the pivot rule is short: the fee and the covered rule, three runs", 53,
      ["round53/serie-haiku.json", "round53/serie-sonnet.json", "round53/serie-opus.json"], None),
+    ("The same 58 rounds, both rules in a second wording, three runs", 54,
+     ["round54/serie-haiku.json", "round54/serie-sonnet.json", "round54/serie-opus.json"], None),
 ]
 EXPECT = {35: (1998, 25.09), 37: (1332, 9.51), 38: (1332, 24.09), 41: (240, 11.46), 42: (3570, 53.12), 45: (1785, 29.24),
-          47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70)}
+          47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70), 54: (5670, 71.88)}
 # trial -> (runs side by side, shortest s, longest s, waves one after the other) or None
 PARTS = {35: None, 37: None, 38: None, 41: (12, 242, 1323, 1), 42: (15, 1452, 2622, 1), 45: (15, 929, 1109, 1),
          47: (None, 430, 2292, None), 50: (15, 552, 602, 2), 52: "4 waves of 15 side by side, 2363 s in all",
-         53: "3 waves (one a run) of 15 side by side, 3233 s in all"}
+         53: "3 waves (one a run) of 15 side by side, 3233 s in all",
+         54: "waves of 15 side by side; stopped once at the account's usage limit, 749 s and 2400 s after it"}
 
 
 def rows_of(files, runs):

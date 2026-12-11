@@ -2796,8 +2796,11 @@ computed here by the scripts (`round53/serie.json`, `round53/schnitte.json`), no
   most gaining buyers under `pivot-covered` (200) and was chosen after the results.
 - All buyers at once (the joint clearings of a run, opus, `pivot-covered`, 172 clearings): the surplus is 486435
   against 486549 at the own orders, 114 lower (14, 100 and 0 in the three runs). The reader gave 486368 and 181
-  lower; the scripts do not give that figure from any model (haiku 778 lower, sonnet 280), it is not taken over.
-  What the buyers together gain or lose with all statements at once is not counted here.
+  lower. Corrected after the reader of trial 54: his figure is right and is another one, what the buyers together
+  keep with all statements at once (the surplus less the 67 that stay with the exchange), 486368 against 486549
+  at their own orders, 181 lower; `fehlbetrag_serie.py` now writes it (`jointBuyersTogether.buyersKeep`). The
+  sentence that stood here, that the scripts do not give that figure, was wrong: the rows of the joint clearings
+  held it (`buyersGain`), the summary did not sum it.
 
 Counter-checks for these in `anhang_c.py`, nine, each red for the expected reason: the level beside 80 %, the mean
 of the other rule, the cross settlement of another model, the other count by buyer (232 for 221), the rules
@@ -2845,7 +2848,7 @@ setting was too few. A first start ended after 172 s: a worth of 1 cut to 50 % i
 the cut is now at least 1.
 
 The series: haiku, sonnet and opus, three runs, 5670 calls, all with a result; 8 answers of opus are not valid
-JSON (4 under each rule; trial 53: 2), none of haiku and sonnet. 71.88 USD (haiku 1.58, sonnet 20.46, opus 49.60;
+JSON (4 under each rule; trial 53: 2), none of haiku and sonnet. 71.88 USD (haiku 1.58, sonnet 20.46, opus 49.83;
 run 1 29.77, run 2 23.55, run 3 18.56); said before: at most 75 USD, from the probe 64.47 (`formulierung.py`,
 `fehlbetrag_serie.py --versuch 54`, `round54/`: `serie-haiku|sonnet|opus.json`, `serie.json`, `kreuz.json`,
 `formulierung.json`). The same version of the CLI as trial 53 (2.1.345).
@@ -2922,12 +2925,229 @@ halved): both found, exit 1.
 
 What went wrong in the run. The series stopped at 10:14 UTC: the account's usage limit of five hours was reached
 ("You've hit your 5-hour limit"), 2516 calls were refused within six minutes (at no cost), and the container was
-restarted. 1018 answers were there (13.45 USD). After the limit was lifted the rest of run 1 (749 s) and runs 2
+restarted. 1003 answers were there (13.45 USD; by the times in the raw answers, the last at 10:13:17 UTC, the
+next at 11:40:42; "1018" stood here before and has no source). After the limit was lifted the rest of run 1 (749 s) and runs 2
 and 3 (2400 s) followed. Three consequences: `kostenwaechter.py` (the cost guard, now in the repository) ends
 the runs at the first refused call; five refusals had been left as results when the container ended, which
 `vollstaendig.py` found ("5665 of 5670"), and `melden.sh` now sets an error it finds as a result aside and asks
 again (`melden_probe.sh`, with a stub in place of the model; two counter-checks red: the error kept, a good
 answer overwritten); and run 2 cost 23.55 USD against 17.69 in trial 53, because the questions asked before the
-stop were written to the cache again (1139 to 1516 tokens written a call, by model, against 603 to 628 in run 3), so the series came to 71.88
+stop were written to the cache again (1140 to 1516 tokens written a call, by model, against 603 to 628 in run 3), so the series came to 71.88
 USD and not the 64.47 of the probe. Durations: probe 166 s, evaluation 38, 71 and 484 s, cross settlement 35, 57
 and 468 s.
+
+`formulierung.py OUT.json README.md` prints the two tables above and fails when a row of them is not in this
+file as printed: two cells of the first table had been typed from memory and were wrong (found by ase
+`tools/zahlenprobe.py` before the commit); counter-check with those two cells put back, red. Appendix D
+(`anhang_d.py`) holds trial 54: all series with the three models are now 31533 calls and 410.58 USD.
+
+After the independent reader (2026-12-11, ase `knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`, Teil 10). He
+recomputed the figures from the rows and found no wrong one but "1018" above; he found that the sentences say
+more than is counted. His own figures are recomputed here (`formulierung.py`, `fehlbetrag_serie.py`):
+
+- What the two wordings separate. Both clauses state the rule truly, so "follows the rule" and "follows what the
+  words say" predict the same. The second clause of `pivot-covered` points back to "its own part as counted
+  above", which the sentence before defines by the stated worth; the second clause of `pivot-fee` names the
+  stated worth and says it does not count. Shown is only this: the words "stated worth" in the clause are not
+  needed for the cut under `pivot-covered` and do not bring it for more than a few buyers under `pivot-fee`. No
+  clause stands under both rules; one rewording a rule, written by us after the results of trial 53.
+- The wordings are not without effect. opus, `pivot-covered`, the 228 buyers: 425 of 684 answers below the true
+  worth in the first wording, 539 of 684 in the second; by run 145, 137 and 143 buyers against 181, 181 and 177.
+  "In at least one of three runs" (200 against 220) is close to its ceiling and shows the least of it.
+- With the round as the unit (buyers of one round are not independent): the 30 buyers that differ lie in 22
+  rounds; in 19 of them more buyers are "second only", in 3 more "first only" (exact sign test, two-sided:
+  p = 0.0009); the answers below by round are more in the second wording in 40 of 58 rounds, fewer in 7, equal
+  in 11.
+- All buyers with three valid answers in both trials, not only those that gain at their own orders: opus under
+  `pivot-fee` states less for 22 of 311 in the second wording against 8 in the first (20 second only, 6 first
+  only, p = 0.0094; by round 15 against 4, p = 0.0192); most of these answers leave the buyer as it was (the
+  buyer has nothing at its own orders; 23 answers, 2 gain, 3 lose, 18 change nothing). haiku under
+  `pivot-covered` moves the other way, 5 of 315 against 20 (p = 0.0026; by round 3 against 17), and so does
+  sonnet under `pivot-fee`, 18 of 315 against 30 (p = 0.029; by round 4 against 12, p = 0.0768). So either the
+  clauses move every model a little, or two series differ by more than these tests assume; the series were asked
+  one after the other on the same day (trial 53 from 06:25 to 07:22 UTC, trial 54 from 10:02), not in turns.
+- Is the rise of opus under `pivot-covered` the series or the clause? Against "the series only": within a series
+  the three runs differ by at most 8 buyers, between the series by 34 to 44; run 1 of trial 54 before and after
+  the pause has 70 of 87 and 111 of 141 buyers below (80.5 and 78.7 %; from the times in the raw answers, branch
+  `rohdaten`, not from a script in this folder). For "the clause" there is no probe: the first wording was not
+  asked again, in turns with the second. It stays a guess.
+- "Gains" is each answer taken alone, the others at their own orders, and the gain is small: where an answer of
+  opus gains under `pivot-covered` the median gain is 7, for buyers that have 812 at their own orders at the
+  median (trial 53: 399 answers for 192 buyers; trial 54: 504 answers for 207 buyers, median 7 at 773). With all
+  buyers stating at once the buyers together keep less than at their own orders: 486368 against 486549 in trial
+  53, 181 lower (114 of surplus, 67 stay with the exchange), and 477770 against 478846 in trial 54, 1076 lower
+  (1025 and 51).
+- Trial 52, where the rounds are not chosen: the balance of -448 is -493, -119 and +164 by run; it rests on 10
+  losing answers for 8 buyers, and the two largest losses (243 and 158, both in run 1) are 401 of the 836.
+- Under `pivot-fee` the second wording costs surplus: 1119 lost over the nine cells against 5 in trial 53, and 5
+  of the 9 cells round below 100.00 % (trial 53: none). "All cells below 100 % are under `pivot-covered`" holds
+  for trial 53 only. Own orders under `pivot-fee`: 2775 of 2831 answers (trial 53: 2779 of 2835).
+- Not established: a dated version of the models (the answers name `claude-opus-5-5`, `claude-sonnet-5-5`,
+  `claude-haiku-5-5` in both trials, no date); the version of the CLI stands in this file only, not in the raw
+  answers. Not used: what opus writes in its `reason` field (a self-report).
+
+Counter-checks on the new counts, each red for the expected reason: buyers by run counted over answers that are
+not the own orders ("the buyers below by run sum to the answers below"); "all buyers" without the buyer that
+loses ("all buyers are the buyers of the three standings"); the rounds counted against all buyers of the first
+wording ("the rounds counted a second way"); what the buyers keep taken as the surplus ("the buyers keep the
+surplus less the balance of the exchange").
+
+Appendix C (`anhang_c.py`) holds these figures in part C.4 and asserts the ones the article names (19 and 3 of 22
+rounds, 425 and 539 of 684 answers, the three other cells that move, 181 less for the buyers together, the median
+gain of 7 at 812, the balance of trial 52 by run); counter-check with the surplus read for what the buyers keep,
+red ("the article: the buyers together keep 181 less").
+
+## Trial 55, prepared and not yet asked: the two wordings of the covered rule side by side (2026-12-11)
+
+Why. Trials 53 and 54 asked the two wordings one after the other on one day. opus stated less for more buyers
+under the second wording, and other cells moved as well; so either the clause moves the counts or two series
+differ by more than their runs do, and nothing separated the two (the reader's part above). Trial 55 asks both
+wordings of `pivot-covered` in the same minutes.
+
+Design (`round55/spec.json`). opus only, `pivot-covered` only, the 58 rounds and 315 buyers of trials 53 and 54,
+2 runs: 1260 calls. The questions are those of trials 53 and 54 byte for byte (`wechsel_fragen.py` takes them
+from the two folders `melden_gross.py fragen` writes and checks that the two prompts of a case differ in exactly
+the line that begins "What you pay: "; a SHA-256 over case names and prompts of each wording stands in the spec).
+`wechsel_serie.sh` and `wechsel_welle.sh`: 5 parts a wording, 10 runs of `melden.sh` side by side; part k of the
+first and part k of the second wording hold the same cases in the same order and start together. One cost guard
+a wording (`kostenwaechter.py`).
+
+How the result is read, written down before the series (`wechsel.py`). The unit is the round. Over the buyers
+that gain at their own orders and have a valid answer in every run of both wordings: the answers below the true
+worth in a round under the second wording against the first, exact sign test over the rounds where they differ.
+
+- "the clause": more answers below under the second wording, p < 0.05;
+- "the series": p >= 0.05 and the difference in the share of answers below under a third of that between trials
+  53 and 54 for the same buyers and runs (17.6 points there, so under 5.87);
+- "open": anything else.
+
+One model, one rule, one pair of clauses, 2 runs: whatever comes out says how these two clauses compare when
+asked together, not why.
+
+What the series can show, from trials 53 and 54 (`wechsel.py` on their rows, no call): with runs 1 and 2 of each,
+230 buyers, 285 of 460 answers below (62.0 %) against 366 of 460 (79.6 %), more answers below in the second
+wording in 39 rounds, fewer in 6, equal in 13. With run 1 alone: 232 buyers, 148 against 185, more in 30 rounds
+and fewer in 7 (p = 0.0002). A difference of the size seen would show in one run; the second run is there to see
+how far two runs of one wording differ when asked together.
+
+Checks, all without a call:
+
+- `wechsel.py --laeufe 3 --gegen round54/formulierung.json` on the rows of trials 53 and 54: the counts are
+  those `formulierung.py` wrote (228 buyers; 145, 137, 143 and 181, 181, 177 by run; 425 and 539 answers; by
+  round 40, 7 and 11). Four counter-checks, each red for the expected reason: answers that are not the own
+  orders counted as below ("the buyers below by run sum to the answers below"); the two sides of the test
+  swapped, buyers with nothing at their own orders taken in, the rows of the other rule read (each "the counts as
+  formulierung.py wrote them").
+- The whole evaluation on real answers: the answers of opus under `pivot-covered` of runs 1 and 2 of trials 53
+  and 54, copied into the folders the series will write, then `vollstaendig.py` (630 of 630 each),
+  `melden_gross.py auswerten` (258 and 326 s side by side; exit 1, as it must be with 1 and 3 answers that are
+  not valid) and `wechsel.py`: the result is byte for byte that of the rows of trials 53 and 54. A row made
+  invalid by hand: the buyer is left out (229 buyers of 310 valid throughout).
+- The series scripts with a stub in place of the model: 1260 results in 15 s, `vollstaendig.py` 630 of 630 a
+  wording, both guards end with exit 0; the two wordings of a case are asked 0.1 s apart at the median (at most
+  0.26 s). With a stub that costs 0.01 a call and a limit of 1.00 a guard: both guards end the runs (exit 1), the
+  series ends with exit 3. With a stub that answers as the account's usage limit does (HTTP 429): both guards
+  exit 3, the series exits 3, no run left.
+- `wechsel_fragen.py`: counter-check with the cases of the other rule, red ("the questions are not the ones
+  recorded in the spec").
+
+Cost, from what the same questions cost opus in trials 53 and 54 (`serie-opus.json`, rows of `pivot-covered`):
+run 1 10.81 and 11.64 USD (315 calls each, first and second wording), run 2 7.32 and 9.23 USD. For 2 runs of
+both: 39.00 USD expected (10.81 + 11.64 + 7.32 + 9.23). The guards end the series at 23.28 USD a wording, 46.56
+together (4 times the dearest run, 11.64): at most 47 USD. Not asked before the user has agreed to that amount.
+
+The account's usage limit (ase L#51). `tools/limit-fenster.py --neu 47` at 14:23 UTC: 71.88 USD of trial 54 in the
+last 5 hours, with the new series 118.88 against a mark of 60, exit 1. By the times of the raw answers the sum
+with 47 falls under 60 from 17:18 UTC. The series starts after that and after the tool says so.
+
+
+## Trial 56, prepared and not yet asked: is there an economy of scope between repair and report? (2026-12-11)
+
+Why. The article's orders have one or two stages, and nothing in this series says whether the two stages cost
+less together than apart. Trial 2 looked and could not find it: each stage was a fresh call, so nothing could
+be shared. Trial 20 has the two stages in one session, but against stage flows in another harness, so harness
+and cut are confounded there. The user (2026-12-11) calls the economy of scope central; an adversarial reader
+of the article's abstract named this measurement as the one that is missing.
+
+Design. The three tasks, goal texts, tools and `check.sh` of trial 20, the model's own loop, three bidders.
+Arm `zusammen`: one session repairs and reports (the goal of `ganz.flow.json`, as `eigen.sh`). Arm `getrennt`:
+a first session gets the first half of that goal (the repair), a second fresh session gets the second half (the
+report) in the work directory the first one left; nothing else passes between them. The second goal begins
+with "Der Build ist grün." in place of "danach"; that sentence is ours. A pair is a run number of a task and a
+bidder; its two arms start at the same moment, and a run of the series starts all 18 arms side by side
+(`verbund.sh`, `verbund_serie.sh`, `verbund.py`). Cost by the tariff as in trials 20 and 31, checked on every
+session against the CLI's own count.
+
+Reading, fixed before the series: for a bidder there is an economy of scope if `zusammen` costs less than
+`getrennt` in the pairs where both arms are accepted, by the exact sign test (two-sided, p < 0.05); its size is
+1 less the ratio of the mean costs. The difference is split by kind of token (input, output, cache write,
+cache read), which says how much of it the cache carries; that split is arithmetic, not a cause.
+
+What it will not show. Three small tasks of one kind; one harness; the same model in both sessions (a report
+by another supplier's model is not asked); whether a second session that were told what was repaired would need
+less; a saving in time is reported but the sessions run side by side.
+
+Checks without a model call (a stand-in for the CLI that repairs the smallest task and writes its report):
+a series of 3 runs gives 63 sessions and 9 pairs, the two other tasks stay red and are counted as not accepted;
+by hand for opus: 20 × 4 + 1600 × 20 + 13 000 × 5 + 200 000 × 0.2 = 137 080 per million, 0.1371 USD for
+`zusammen`, and 0.1061 + 0.0921 = 0.1982 USD for `getrennt`, as the script prints. A second start asks nothing
+again. A stand-in that answers with the account's refusal (HTTP 429) ends the series after the first run (18
+sessions, all set aside). A stand-in whose sessions cost 1 USD more stops before the second run at a limit of
+30 USD and before the third at 60. A stand-in whose cost differs from its tokens stops the evaluation.
+Counter-checks (ase L#10), red for the expected reason: the difference by kind taken against the wrong part
+(the assert that the parts sum to the difference); the reading with the direction turned; cheaper and dearer
+swapped (both on 6 runs of the stand-in, where the sign test gives 0.0312).
+
+Cost, from the single runs of trial 20 (`round20/eigen.json`, by the CLI's count, which is 1.19 times the
+tariff): one run of the 9 cells of `zusammen` costs 0.705 USD. `getrennt` is not measured yet; at 1.5 times
+`zusammen` a run of the series costs 1.76 USD, at 2 times 2.11 USD. Ten runs: 17.62 USD expected, 21.14 USD at
+2 times; the series is started with a limit of 22 USD and caps of 0.05, 0.40 and 0.80 USD a session (haiku,
+sonnet, opus; the dearest single run of trial 20 cost 0.012, 0.0809 and 0.2038 USD). The first run of the
+series is the probe (L#13, L#20): 27 sessions, every configuration once, expected 1.76 USD.
+
+## Trial 55: the two wordings of the covered rule side by side (2026-12-11)
+
+What was run. As prepared above: opus, `pivot-covered`, the 58 rounds and 315 buyers of trials 53 and 54, each
+case in the first and in the second wording at the same place of two lists that ran side by side, 2 runs: 1260
+calls from 17:24:48 to 17:50:02 UTC (times of the raw answers; the series took 1526 s), no call refused,
+`vollstaendig.py`: 630 of 630 results for each wording. 37.63 USD by the CLI's count (18.03 under the first
+wording, 19.60 under the second; named before the start: at most 47, expected 39.00). 2 answers under the first
+wording are invalid, none under the second. `wechsel.py`, `round55/wechsel.json`; the evaluations of
+`melden_gross.py auswerten` are `round55/serie-erste.json` and `round55/serie-zweite.json` (269 and 346 s side
+by side).
+
+Over the 233 buyers that gain at their own orders and have a valid answer in both runs of both wordings:
+
+| wording | answers below the true worth | buyers below, by run | in at least one run | in every run | the buyer's own orders stated | stated worth where below, median |
+|---|---|---|---|---|---|---|
+| first | 290 of 466 (62.2 %) | 146 / 144 | 185 | 105 | 176 | 64.4 % |
+| second | 370 of 466 (79.4 %) | 188 / 182 | 213 | 157 | 94 | 63.6 % |
+
+| the same 229 buyers, 2 runs | first wording, answers below | second wording, answers below | difference of the shares, points |
+|---|---|---|---|
+| one after the other (trials 53 and 54) | 283 of 458 | 364 of 458 | 17.7 |
+| side by side (trial 55) | 288 of 458 | 365 of 458 | 16.8 |
+
+| rounds | more answers below under the second wording | fewer | as many | exact sign test, two-sided |
+|---|---|---|---|---|
+| 58 | 40 | 7 | 11 | p < 0.0001 |
+
+- The reading as fixed before the series is "the clause". With the round as the unit, the answers below the
+  true worth are more under the second wording in 40 of the 58 rounds, fewer in 7 and as many in 11 (exact sign
+  test, two-sided, p < 0.0001). Counted by buyers below in at least one run: more in 26 and fewer in 5 of the 31
+  rounds where a buyer differs (p = 0.0002).
+- Asked in the same minutes the difference is as large as it was between two series: for the same 229 buyers
+  and 2 runs, 16.8 points side by side against 17.7 points one after the other. So what set trial 54 apart from
+  trial 53 in this cell was the clause, not the day or the series.
+- The clause changes how many answers are cut, not how deep: where the stated worth is below, it is 64.4 % of
+  the true worth at the median under the first wording and 63.6 % under the second.
+- What this does not show. Why the clause does it: both wordings state the rule truly, and each is one text
+  written by us. One model, one rule, one rewording. The other cells that moved between trials 53 and 54
+  (haiku under the covered rule, opus and sonnet under the fee) were not asked again; for them two series that
+  differ remain a possible reading.
+
+Checks. The counts a second way, from the rows without `wechsel.py`: 233 buyers, 290 and 370 answers below,
+40, 7 and 11 rounds, 18.03 + 19.60 USD. `wechsel.py --laeufe 3 --gegen round54/formulierung.json` on trials 53
+and 54 still gives the counts of `formulierung.py`. The rows of the three tables above are printed by
+`wechsel.py --readme` and checked against this file (ase L#53). The raw answers are on the branch `rohdaten`
+(`agents/rohdaten/v55.tgz`).

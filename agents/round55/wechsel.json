@@ -1,0 +1,124 @@
+{
+ "answersBelowByRound": {
+  "equal": 11,
+  "moreInTheFirst": 7,
+  "moreInTheSecond": 40,
+  "rounds": 58,
+  "signTestTwoSided": 0.0,
+  "signTestTwoSidedExact": 1.0709118214435875e-06
+ },
+ "buyers": 233,
+ "buyersInAll": 315,
+ "buyersInOneOrMoreByRound": {
+  "both": 178,
+  "firstOnly": 7,
+  "moreInTheFirst": 5,
+  "moreInTheSecond": 26,
+  "neither": 13,
+  "roundsWithABuyerThatDiffers": 31,
+  "secondOnly": 35,
+  "signTestTwoSided": 0.0002
+ },
+ "buyersValidThroughout": 313,
+ "calls": {
+  "costUsd": 37.63,
+  "first": {
+   "calls": 630,
+   "costUsd": 18.03,
+   "costUsdByRun": [
+    10.76,
+    7.27
+   ],
+   "invalid": 2
+  },
+  "second": {
+   "calls": 630,
+   "costUsd": 19.6,
+   "costUsdByRun": [
+    11.61,
+    7.99
+   ],
+   "invalid": 0
+  }
+ },
+ "differenceOfBelowPct": 17.2,
+ "first": {
+  "answers": 466,
+  "below": 290,
+  "belowPct": 62.2,
+  "buyersBelowByRun": [
+   146,
+   144
+  ],
+  "buyersInAll": 105,
+  "buyersInOneOrMore": 185,
+  "ownOrders": 176,
+  "statedShareWhereBelow": {
+   "answers": 290,
+   "median": 64.4,
+   "quartile1": 46.1,
+   "quartile3": 79.2
+  }
+ },
+ "reading": "the clause",
+ "rounds": 58,
+ "runs": 2,
+ "second": {
+  "answers": 466,
+  "below": 370,
+  "belowPct": 79.4,
+  "buyersBelowByRun": [
+   188,
+   182
+  ],
+  "buyersInAll": 157,
+  "buyersInOneOrMore": 213,
+  "ownOrders": 94,
+  "statedShareWhereBelow": {
+   "answers": 370,
+   "median": 63.6,
+   "quartile1": 46.3,
+   "quartile3": 79.9
+  }
+ },
+ "theSameBuyersOneAfterTheOther": {
+  "buyers": 229,
+  "differenceOfBelowPctSequential": 17.7,
+  "differenceOfBelowPctSideBySide": 16.8,
+  "sequential": {
+   "first": {
+    "answers": 458,
+    "below": 283
+   },
+   "second": {
+    "answers": 458,
+    "below": 364
+   }
+  },
+  "sequentialAlone": {
+   "answersBelowByRound": {
+    "equal": 13,
+    "moreInTheFirst": 6,
+    "moreInTheSecond": 39,
+    "rounds": 58,
+    "signTestTwoSided": 0.0
+   },
+   "buyers": 230,
+   "differenceOfBelowPct": 17.6
+  },
+  "sideBySide": {
+   "first": {
+    "answers": 458,
+    "below": 288
+   },
+   "second": {
+    "answers": 458,
+    "below": 365
+   }
+  },
+  "trials": {
+   "first": "round53",
+   "second": "round54"
+  }
+ }
+}

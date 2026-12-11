@@ -1,0 +1,20 @@
+{
+ "model": "opus",
+ "questions": {
+  "cases": 315,
+  "parts": 5,
+  "sha256OfCaseNamesAndPrompts": {
+   "erste": "ca7a5ef14e26603ab2f7aff256ce2c9bbd6cf77dd6fde8499b22ae94fbe2d54f",
+   "zweite": "31ac3db42d85124f90a6d0762abab3ba05ff79de249d64f6fde65698d5b77d85"
+  }
+ },
+ "rounds": "round53/runden.json (the 58 rounds of trials 53 and 54)",
+ "rule": "pivot-covered",
+ "runs": 2,
+ "sideBySide": "part k of the first and part k of the second wording hold the same cases in the same order and start together; 5 parts a wording, 10 runs of melden.sh side by side",
+ "trial": 55,
+ "wordings": {
+  "erste": "melden.RULE_TEXT (the questions of round53/spec.json)",
+  "zweite": "melden.WORDINGS['zweite'] (the questions of round54/spec.json)"
+ }
+}
