@@ -78,6 +78,12 @@ for m in ok billiger gleich; do serie $m "$d/h-$m" 6 100 1 1 1 opus; werte "$d/h
 [ "$(feld "$d/h-gleich.json" opus reading)" = "none shown" ] && ok "reading, no difference" || no "reading gleich: $(feld "$d/h-gleich.json" opus reading)"
 [ "$(feld "$d/a.json" opus reading)" = "none shown" ] && ok "reading, 2 runs are too few" || no "reading on 2 runs: $(feld "$d/a.json" opus reading)"
 
+# 10 the control session is set against the report on the task it reports on, not on the task it repairs:
+# a report on lager that costs 0.10 USD more in every arm leaves the control session cheaper than its parts in every case
+serie lagerteuer "$d/j" 2 100 1 1 1 opus; werte "$d/j" || no "evaluation with a dear report on lager"
+[ "$(feld "$d/j.json" opus control.cheaper) $(feld "$d/j.json" opus control.dearer)" = "6 0" ] && ok "control against the report on the other task: 6 of 6 cheaper" \
+  || no "control against the wrong report: $(feld "$d/j.json" opus control.cheaper) cheaper, $(feld "$d/j.json" opus control.dearer) dearer"
+
 # 9 a session that dies without a word: set aside, the series goes on, the run is not counted
 serie absturz "$d/i" 2 100 1 1 1 opus; s=$?; werte "$d/i" || no "evaluation with sessions that died"
 [ $s -eq 1 ] && [ "$(find "$d/i" -name result.json | wc -l)" -eq 24 ] && [ "$(find "$d/i" -name fehler.json | wc -l)" -eq 6 ] && grep -qxF "| 24 | 6 | $(python3 -c 'import json,sys; print(format(json.load(open(sys.argv[1]))["sum"]["cli"], ".2f"))' "$d/i.json") |" "$d/i.txt" \
