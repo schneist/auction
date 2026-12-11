@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Stand-in for the CLI in trial 57 (no model call): repairs the project in the work directory and writes the
+report the goal asks for, with the reference repair and reports of agents/verbund57.py and agents/round57/referenz."""
+import json, os, re, sys, time
+from pathlib import Path
+agents = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(agents))
+import verbund57 as v
+a = sys.argv[1:]
+goal, model = a[a.index("-p") + 1], a[a.index("--model") + 1]
+mode = os.environ.get("ATTRAPPE", "ok")
+kind = "haiku" if "haiku" in model else "sonnet" if "sonnet" in model else "opus"
+price = {"opus": (4.0, 20.0, 0.2), "sonnet": (2.0, 10.0, 0.1), "haiku": (0.1, 0.5, 0.01)}[kind]
+if mode == "absturz" and "zweites Projekt" in goal:
+    sys.exit(1)  # the CLI dies and leaves nothing
+if mode == "429":
+    print(json.dumps({"is_error": True, "api_error_status": 429, "result": "usage limit", "total_cost_usd": 0})); sys.exit(1)
+MARK = (("src/Text.scala", "mahnung"), ("src/Bestand.scala", "lager"), ("src/Greeter.scala", "folge"))
+def which(d):
+    return [f for m, f in MARK if (Path(d) / m).exists()][0]
+repair = "Der Build ist rot" in goal
+m = re.search(r"Schreibe (?:danach )?(\S*?)REPORT\.md", goal)
+report, where = bool(m), (m.group(1) if m else "")
+foreign = bool(where)
+if foreign and mode != "ohne-zweites":
+    assert f"Bash(./{where}run-tests.sh)" in a, "the other project's test call is not released"
+if repair and mode != "rot":
+    for rel, old, new in v.REPAIRS[which(".")]:
+        p = Path(rel); p.write_text(p.read_text().replace(old, new))
+if report:
+    d = Path(where or "."); name = v.NAMES[which(d)]
+    target = Path("REPORT.md") if mode == "falscher-ort" else d / "REPORT.md"
+    target.write_text((agents / "round57/referenz" / f"{name}.md").read_text())
+if mode == "zweites-geaendert" and foreign:
+    (Path(where) / "README.md").write_text("geändert\n")
+if os.environ.get("ATTRAPPE_ZAEHLER"):
+    with open(os.environ["ATTRAPPE_ZAEHLER"], "a") as h:
+        h.write(goal[:20] + "\n")
+time.sleep(float(os.environ.get("ATTRAPPE_SCHLAF", "0.05")))
+extra = 0 if mode == "gleich" else -1 if mode == "billiger" else 1
+u = {"input_tokens": 20, "output_tokens": 900 * repair + 700 * report + 150 * foreign * extra, "cache_creation_input_tokens": 9000 + 3000 * repair + 1000 * report + 2000 * foreign * extra,
+     "cache_read_input_tokens": 60000 * (repair + report) + 80000 + 20000 * foreign * extra}
+u["cache_creation"] = {"ephemeral_1h_input_tokens": u["cache_creation_input_tokens"], "ephemeral_5m_input_tokens": 0}
+cost = (u["input_tokens"] * price[0] + u["output_tokens"] * price[1] + u["cache_creation_input_tokens"] * 2 * price[0] + u["cache_read_input_tokens"] * price[2]) / 1e6
+if mode == "kostenfalsch":
+    cost += 0.01
+if mode == "teuer":
+    cost += 1.0
+denials = [{"tool_name": "Bash", "tool_input": {"command": "./run-tests.sh; echo rc=$?"}}] if mode == "abgelehnt" else []
+print(json.dumps({"is_error": False, "subtype": "success", "result": "done", "usage": u, "total_cost_usd": cost, "duration_ms": 200, "num_turns": 5 * (repair + report), "permission_denials": denials}))
