@@ -3299,9 +3299,11 @@ point was looked up in the raw results again, and `verbund.py` now prints the ta
 | sonnet | 0.650 | 0.609 | 0.613 | 666233 | 666233 |
 | opus | 0.687 | 0.595 | 0.605 | 721771 | 721771 |
 
-- The cache reaches across sessions. By the reader's count 266 of the 270 sessions read their opening part from
-  a cache they did not write (not counted again here); the 4 that wrote it themselves are sessions of haiku in
-  run 1, among them the one pair above where `zusammen` is dearer at the price charged. Run 1 therefore works
+- The cache reaches across sessions. In 266 of the 270 sessions the context of the last request is larger
+  than all the session wrote to the cache, by 15984 to 19441 tokens: an opening part read from a cache the
+  session did not write (the reader's count, counted again by hand from `usage.iterations`; no script here). The
+  4 that wrote it themselves are sessions of haiku in run 1, among them the one pair above where `zusammen` is
+  dearer at the price charged. Run 1 therefore works
   against the finding, and the size holds for sessions whose opening part is already in the provider's cache.
 
 | bidder | fixed part of a session in trial 31, USD | difference `getrennt` less `zusammen` here, USD | the fixed part over the difference |
