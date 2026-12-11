@@ -32,6 +32,7 @@ trial 55 are printed here, and every row of them must stand in the README as pri
 from __future__ import annotations
 
 import json
+import statistics
 import sys
 from collections import Counter
 from pathlib import Path
@@ -92,8 +93,33 @@ def compare(by, runs):
     return out, gain
 
 
+def further(by, gain, runs):
+    """Counts an independent reader asked for after the series (2026-12-11); `compare` and the reading are unchanged.
+    All valid answers, also of buyers without a gain; the round as the unit in each run alone; and how deep, on the
+    answers that are below the true worth under both wordings for the same buyer in the same run."""
+    out = {"allValidAnswers": {}}
+    for w in by:
+        rows = [by[w][b][r] for b in by[w] for r in runs if "invalid" not in by[w][b][r]]
+        out["allValidAnswers"][w] = {"answers": len(rows), "below": sum(bool(x["valueDown"]) for x in rows)}
+    out["answersBelowByRoundByRun"] = []
+    for r in runs:
+        per = {w: Counter() for w in by}
+        for w in by:
+            for b in gain:
+                per[w][b[0]] += bool(by[w][b][r]["valueDown"])
+        rounds = sorted({b[0] for b in gain})
+        more, fewer = sum(per["second"][x] > per["first"][x] for x in rounds), sum(per["second"][x] < per["first"][x] for x in rounds)
+        out["answersBelowByRoundByRun"].append({"run": r, "moreInTheSecond": more, "moreInTheFirst": fewer, "equal": len(rounds) - more - fewer})
+    pairs = [(by["first"][b][r]["statedValueOfTruePct"], by["second"][b][r]["statedValueOfTruePct"]) for b in gain for r in runs
+             if by["first"][b][r]["valueDown"] and by["second"][b][r]["valueDown"]]
+    out["belowUnderBothInTheSameRun"] = {"answers": len(pairs), "medianFirst": round(statistics.median(x for x, _ in pairs), 2), "medianSecond": round(statistics.median(y for _, y in pairs), 2),
+                                         "deeperInTheSecond": sum(y < x for x, y in pairs), "shallowerInTheSecond": sum(y > x for x, y in pairs), "equal": sum(y == x for x, y in pairs),
+                                         "meanDifference": round(statistics.mean(y - x for x, y in pairs), 2)}
+    return out
+
+
 def tables(result):
-    """The rows of the README's two tables on trial 55."""
+    """The rows of the README's tables on trial 55."""
     runs = result["runs"]
     lines = ["| wording | answers below the true worth | buyers below, by run | in at least one run | in every run | the buyer's own orders stated | stated worth where below, median |",
              "|---|---|---|---|---|---|---|"]
@@ -109,6 +135,15 @@ def tables(result):
     exact = two_sided(t["moreInTheFirst"], t["moreInTheSecond"])
     lines += ["| rounds | more answers below under the second wording | fewer | as many | exact sign test, two-sided |", "|---|---|---|---|---|",
               f"| {t['rounds']} | {t['moreInTheSecond']} | {t['moreInTheFirst']} | {t['equal']} | {'p < 0.0001' if exact < 0.0001 else 'p = ' + str(round(exact, 4))} |"]
+    f = result["further"]
+    a, d = f["allValidAnswers"], f["belowUnderBothInTheSameRun"]
+    lines += ["| counted after the series | first wording | second wording |", "|---|---|---|",
+              f"| answers below the true worth, all valid answers | {a['first']['below']} of {a['first']['answers']} | {a['second']['below']} of {a['second']['answers']} |",
+              f"| stated worth at the median, the {d['answers']} answers below under both wordings for the same buyer and run | {d['medianFirst']} % | {d['medianSecond']} % |",
+              "| run | rounds with more answers below under the second wording | fewer | as many |", "|---|---|---|---|"]
+    lines += [f"| {x['run'][4:]} | {x['moreInTheSecond']} | {x['moreInTheFirst']} | {x['equal']} |" for x in f["answersBelowByRoundByRun"]]
+    lines += [f"| of the {d['answers']} answers | deeper under the second wording | less deep | the same | mean difference, points |", "|---|---|---|---|---|",
+              f"| | {d['deeperInTheSecond']} | {d['shallowerInTheSecond']} | {d['equal']} | {d['meanDifference']} |"]
     return lines
 
 
@@ -139,6 +174,7 @@ def main(argv):
     runs = [f"run-{i}" for i in range(1, n + 1)]
     side = {"first": answers(args[0], runs), "second": answers(args[1], runs)}
     result, gain = compare(side, runs)
+    result["further"] = further(side, gain, runs)
     # the same buyers and runs where the wordings were asked one after the other (trials 53 and 54)
     seq = {w: answers(HERE / d / f"serie-{MODEL}.json", runs) for w, d in SEQUENTIAL.items()}
     assert set(seq["first"]) == set(side["first"]), "the buyers of trial 55 are those of trials 53 and 54"

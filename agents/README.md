@@ -3152,6 +3152,32 @@ and 54 still gives the counts of `formulierung.py`. The rows of the three tables
 `wechsel.py --readme` and checked against this file (ase L#53). The raw answers are on the branch `rohdaten`
 (`agents/rohdaten/v55.tgz`).
 
+After an independent reader (2026-12-11; `further` in `wechsel.py`, the counts of `compare` unchanged). The
+reader confirmed the counts above from the rows with scripts of its own and added these, which `wechsel.py` now
+prints too:
+
+| counted after the series | first wording | second wording |
+|---|---|---|
+| answers below the true worth, all valid answers | 310 of 628 | 397 of 630 |
+| stated worth at the median, the 254 answers below under both wordings for the same buyer and run | 62.65 % | 60.15 % |
+
+| run | rounds with more answers below under the second wording | fewer | as many |
+|---|---|---|---|
+| 1 | 30 | 5 | 23 |
+| 2 | 33 | 6 | 19 |
+
+| of the 254 answers | deeper under the second wording | less deep | the same | mean difference, points |
+|---|---|---|---|---|
+| | 125 | 108 | 21 | -1.81 |
+
+- Two sentences above say more than was counted. "Not the day or the series": for the comparison of 16.8 with
+  17.7 points no reading was fixed before, and the rule had no outcome "both"; what the counts carry is that in
+  this cell the difference comes with the clause. "Not how deep": the two medians above are taken over different
+  answers. On the 254 answers that are below under both wordings for the same buyer and run a difference in depth
+  is not found (125 deeper, 108 less deep), and a small one is not excluded.
+- The second clause is a bundle: it names the key, writes the proportion out and is longer. A control with a
+  clause that is only longer, and a second rewording, are missing.
+
 ## Trial 56: repair and report in one session cost less than in two (2026-12-11)
 
 What was run. As prepared above: 3 tasks, 3 bidders, 10 runs, each run with its 18 arms side by side (9 sessions
