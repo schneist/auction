@@ -3060,3 +3060,47 @@ The account's usage limit (ase L#51). `tools/limit-fenster.py --neu 47` at 14:23
 last 5 hours, with the new series 118.88 against a mark of 60, exit 1. By the times of the raw answers the sum
 with 47 falls under 60 from 17:18 UTC. The series starts after that and after the tool says so.
 
+
+## Trial 56, prepared and not yet asked: is there an economy of scope between repair and report? (2026-12-11)
+
+Why. The article's orders have one or two stages, and nothing in this series says whether the two stages cost
+less together than apart. Trial 2 looked and could not find it: each stage was a fresh call, so nothing could
+be shared. Trial 20 has the two stages in one session, but against stage flows in another harness, so harness
+and cut are confounded there. The user (2026-12-11) calls the economy of scope central; an adversarial reader
+of the article's abstract named this measurement as the one that is missing.
+
+Design. The three tasks, goal texts, tools and `check.sh` of trial 20, the model's own loop, three bidders.
+Arm `zusammen`: one session repairs and reports (the goal of `ganz.flow.json`, as `eigen.sh`). Arm `getrennt`:
+a first session gets the first half of that goal (the repair), a second fresh session gets the second half (the
+report) in the work directory the first one left; nothing else passes between them. The second goal begins
+with "Der Build ist grün." in place of "danach"; that sentence is ours. A pair is a run number of a task and a
+bidder; its two arms start at the same moment, and a run of the series starts all 18 arms side by side
+(`verbund.sh`, `verbund_serie.sh`, `verbund.py`). Cost by the tariff as in trials 20 and 31, checked on every
+session against the CLI's own count.
+
+Reading, fixed before the series: for a bidder there is an economy of scope if `zusammen` costs less than
+`getrennt` in the pairs where both arms are accepted, by the exact sign test (two-sided, p < 0.05); its size is
+1 less the ratio of the mean costs. The difference is split by kind of token (input, output, cache write,
+cache read), which says how much of it the cache carries; that split is arithmetic, not a cause.
+
+What it will not show. Three small tasks of one kind; one harness; the same model in both sessions (a report
+by another supplier's model is not asked); whether a second session that were told what was repaired would need
+less; a saving in time is reported but the sessions run side by side.
+
+Checks without a model call (a stand-in for the CLI that repairs the smallest task and writes its report):
+a series of 3 runs gives 63 sessions and 9 pairs, the two other tasks stay red and are counted as not accepted;
+by hand for opus: 20 × 4 + 1600 × 20 + 13 000 × 5 + 200 000 × 0.2 = 137 080 per million, 0.1371 USD for
+`zusammen`, and 0.1061 + 0.0921 = 0.1982 USD for `getrennt`, as the script prints. A second start asks nothing
+again. A stand-in that answers with the account's refusal (HTTP 429) ends the series after the first run (18
+sessions, all set aside). A stand-in whose sessions cost 1 USD more stops before the second run at a limit of
+30 USD and before the third at 60. A stand-in whose cost differs from its tokens stops the evaluation.
+Counter-checks (ase L#10), red for the expected reason: the difference by kind taken against the wrong part
+(the assert that the parts sum to the difference); the reading with the direction turned; cheaper and dearer
+swapped (both on 6 runs of the stand-in, where the sign test gives 0.0312).
+
+Cost, from the single runs of trial 20 (`round20/eigen.json`, by the CLI's count, which is 1.19 times the
+tariff): one run of the 9 cells of `zusammen` costs 0.705 USD. `getrennt` is not measured yet; at 1.5 times
+`zusammen` a run of the series costs 1.76 USD, at 2 times 2.11 USD. Ten runs: 17.62 USD expected, 21.14 USD at
+2 times; the series is started with a limit of 22 USD and caps of 0.05, 0.40 and 0.80 USD a session (haiku,
+sonnet, opus; the dearest single run of trial 20 cost 0.012, 0.0809 and 0.2038 USD). The first run of the
+series is the probe (L#13, L#20): 27 sessions, every configuration once, expected 1.76 USD.
