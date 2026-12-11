@@ -2928,7 +2928,7 @@ the runs at the first refused call; five refusals had been left as results when 
 `vollstaendig.py` found ("5665 of 5670"), and `melden.sh` now sets an error it finds as a result aside and asks
 again (`melden_probe.sh`, with a stub in place of the model; two counter-checks red: the error kept, a good
 answer overwritten); and run 2 cost 23.55 USD against 17.69 in trial 53, because the questions asked before the
-stop were written to the cache again (1139 to 1516 tokens written a call, by model, against 603 to 628 in run 3), so the series came to 71.88
+stop were written to the cache again (1140 to 1516 tokens written a call, by model, against 603 to 628 in run 3), so the series came to 71.88
 USD and not the 64.47 of the probe. Durations: probe 166 s, evaluation 38, 71 and 484 s, cross settlement 35, 57
 and 468 s.
 
