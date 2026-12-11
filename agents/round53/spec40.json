@@ -1,0 +1,66 @@
+{
+ "samples": 200,
+ "quantity": 24,
+ "configs": [
+  {
+   "id": "klein-1p-grosser-rabatt",
+   "seed": 4002,
+   "buyers": [
+    4,
+    6
+   ],
+   "places": 1,
+   "capMax": 12,
+   "discount": [
+    10,
+    40
+   ],
+   "rounds": 100
+  },
+  {
+   "id": "klein-3p-grosser-rabatt",
+   "seed": 4004,
+   "buyers": [
+    4,
+    6
+   ],
+   "places": 3,
+   "capMax": 12,
+   "discount": [
+    10,
+    40
+   ],
+   "rounds": 100
+  },
+  {
+   "id": "gross-1p-grosser-rabatt",
+   "seed": 4006,
+   "buyers": [
+    8,
+    12
+   ],
+   "places": 1,
+   "capMax": 12,
+   "discount": [
+    10,
+    40
+   ],
+   "rounds": 100
+  },
+  {
+   "id": "gross-3p-grosser-rabatt",
+   "seed": 4008,
+   "buyers": [
+    8,
+    12
+   ],
+   "places": 3,
+   "capMax": 12,
+   "discount": [
+    10,
+    40
+   ],
+   "rounds": 100
+  }
+ ]
+}

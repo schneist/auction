@@ -256,6 +256,9 @@ def probes_who_pays(rounds, spec):
     if not {"pivot-list", "pivot-fee", "pivot-covered"} & set(spec["rules"]):
         return
     earlier = {r["round"]: r for r in json.loads((HERE / "round43" / "listenpreis.json").read_text())["rounds"]}
+    if spec.get("drawn"):                                         # trial 53: rounds drawn after trial 43, their balance as fehlbetrag_runden.py wrote it
+        for r in json.loads((HERE.parent / spec["drawn"]).read_text())["rounds"]:
+            earlier.setdefault(r["round"], r)
     for rnd in rounds:
         _, _, orders, award = cleared(rnd["bids"], rnd["orders"])
         assert real_cost(rnd, award) == award["total"], ("probe: the real cost of the plan", rnd["id"], real_cost(rnd, award), award["total"])

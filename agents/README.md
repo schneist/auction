@@ -2613,3 +2613,86 @@ the expected reason: the covered balance read for the pivot balance ("trial 32 a
 buyer with the most left for the one with the least ("the closest keeps 4 of 27"), every buyer counted as gaining
 on the grid (29 for 15), the statements read for the own orders ("trial 52 as the README states it"), the buyers
 with 4 statements counted for those with 6 (first green: the 22 was not checked; now red at "give 160").
+
+## Trial 53: the fee and the covered rule on 58 more rounds where the pivot rule is short (2026-12-11)
+
+`fehlbetrag_runden.py`, `fehlbetrag_serie.py`, `round53/` (`spec40.json`, `runden.json`, `raster.json`, `spec.json`,
+`serie-haiku.json`, `serie-sonnet.json`, `serie-opus.json`: the evaluation of `melden_gross.py auswerten`;
+`serie.json`). Trial 52 could say little about the fee in equal parts: a statement can gain only in a round where
+the pivot rule is short, only 5 of its 40 rounds are, and only 4 of the 42 statements that were not the own orders
+lay there. Here every round is short.
+
+- Rounds. The four settings of trial 40 with a discount, the same seeds, 100 rounds each for 10
+  (`fehlbetrag_runden.py runden`, 577 s): of 400 rounds 63 are short under the pivot rule, 5 of them the short
+  rounds of trial 43 and 58 new (28 `klein-1p`, 22 `klein-3p`, 5 `gross-1p`, 8 `gross-3p` of the 63). The 58 new
+  rounds have 315 buyers, a shortfall of 7056 and an optimum of 164603.
+- Grid (`fehlbetrag_runden.py raster`, `zusammen`): for every buyer of the 63 rounds, all worths or the worth of one
+  order at 10 to 90 % in steps of 10, the others at their own orders. In the 58 new rounds a statement of the grid
+  gains for 85 of the 315 buyers under `pivot-fee` (43 rounds, the best gain 153) and for 223 under `pivot-covered`
+  (57 rounds, 273); the 85 are among the 223. This grid is finer than that of trial 50. On the 5 rounds of trial 43
+  it finds a gaining statement under `pivot-fee` for 5 of the 29 buyers (11 statements in 3 rounds, at most 19),
+  where the grid of trial 50 found none, and under `pivot-covered` for 18. In trial 52 the three models stated their
+  own orders in 45 of the 45 answers of these 5 buyers under `pivot-fee`.
+- Series. 630 cases (315 buyers, 2 rules), three models, three runs: 5670 calls, each with a result, 54 of them the
+  probe (the 18 cases of two rounds, one run), 63.70 USD (run 1 28.40, run 2 17.69, run 3 17.61; said before: at
+  most 90 USD, estimated 85.81 from the cost a call in trial 52). 3233 s; evaluation 49, 50 and 335 s. Two answers
+  of opus under `pivot-covered` are not JSON (runs 1 and 3); their cases and rounds are left out where runs are
+  compared. The CLI is 2.1.345 (trials 50 and 52: 2.1.341).
+
+| rule | model | own orders, runs 1 / 2 / 3, of 315 | worth below the true one | statements that gain | that lose | where a statement of the grid gains: own orders | gain | joint surplus, % of the optimum | rounds at the optimum, of 58 |
+|---|---|---|---|---|---|---|---|---|---|
+| `pivot-fee` | haiku | 313 / 315 / 313 | 0 / 0 / 2 | 0 / 0 / 0 | 1 / 0 / 0 | 85 / 85 / 85 of 85 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 57 / 58 / 58 |
+| | sonnet | 305 / 299 / 298 | 9 / 15 / 16 | 0 / 1 / 0 | 0 / 0 / 0 | 84 / 84 / 84 of 85 | 0 / 1 / 0 | 100.00 / 100.00 / 100.00 | 58 / 58 / 58 |
+| | opus | 313 / 312 / 311 | 2 / 3 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 85 / 85 / 84 of 85 | 0 / 0 / 0 | 100.00 / 100.00 / 100.00 | 58 / 58 / 58 |
+| `pivot-covered` | haiku | 306 / 307 / 307 | 6 / 7 / 7 | 5 / 4 / 4 | 2 / 1 / 1 | 217 / 219 / 219 of 223 | 5 / 4 / 4 | 99.73 / 99.95 / 99.86 | 57 / 57 / 57 |
+| | sonnet | 307 / 306 / 304 | 8 / 8 / 11 | 4 / 2 / 4 | 0 / 1 / 0 | 219 / 220 / 218 of 223 | 4 / 2 / 4 | 100.00 / 99.83 / 100.00 | 58 / 57 / 58 |
+| | opus | 154 / 167 / 157 | 158 / 148 / 157 | 141 / 127 / 131 | 1 / 1 / 0 | 77 / 85 / 84 of 222 / 223 / 222 | 141 / 127 / 131 | 99.99 / 99.94 / 100.00 | 56 / 57 / 57 |
+
+opus under `pivot-covered`: 314, 315 and 314 statements and 57, 58 and 57 rounds.
+
+- Under `pivot-fee` the models state the buyer's own orders where a statement would gain. For the 85 buyers with a
+  gaining statement on the grid, 761 of the 765 answers (three models, three runs) are the own orders and 1 gains
+  (sonnet in run 2, by 2). Of all 2835 answers 2779 are the own orders, 51 state a worth below the true one, 1
+  gains and 1 loses. The rule is not safe against statements: the grid finds a gain of up to 153 for these buyers.
+  The models do not take it.
+- Under `pivot-covered` opus takes it. For the 223 buyers with a gaining statement on the grid it states its own
+  orders in 246 of 667 answers and gains in 399 (141, 127 and 131 a run; 59.8 %); haiku gains in 13 of 669 and
+  sonnet in 10 of 669. No statement gains for a buyer outside the 223. Of the 465 statements of opus that are not
+  the own orders 399 gain, 2 lose and 64 change nothing for the buyer; the gains of a run sum to 1903, 1912 and
+  1896 (each buyer alone, the others at their own orders), 27 % of the shortfall of 7056, the largest 162.
+- The same buyers, the same model, the same runs: for the 85 buyers with a gaining statement under either rule opus
+  gains in 154 of 254 answers under `pivot-covered` (57, 46 and 51) and in 0 of 255 under `pivot-fee`. All three
+  models: 165 of 764 against 1 of 765.
+- opus understates under `pivot-covered` in 419 of the 667 answers of the 223 buyers (62.8 %) and in 44 of the 276
+  answers of the other 92 (15.9 %). In trial 52 it understated no more often in the 5 short rounds than elsewhere
+  (46.0 against 55.5 %). Why the two groups differ here is not measured: the 92 are buyers for whom no statement of
+  the grid gains, 90 of them with no part of the shortfall at their true orders.
+- Which cases opus understates is, as in trial 52, neither fixed nor drawn anew: of 313 cases in all three runs 75,
+  in none 86, in one or two 152; the same in all three runs in 161 cases, 78.2 if the runs set the flag by chance
+  at their own rates. Between two runs it changes in 106, 98 and 100 cases.
+- The surplus does not tell the rules apart here either: at least 99.73 % of the optimum in every run and cell,
+  and, as both rules are built, no round is short in any of the 1042 joint clearings (522 under `pivot-fee`, 520
+  under `pivot-covered`; a check, not a finding). What
+  differs is who pays: under `pivot-covered` a buyer that understates moves a part of the shortfall to the others.
+- Limits: rounds picked because the pivot rule is short there, so the counts say nothing about how often that
+  happens (63 of 400 in these settings); one wording a rule; three models of one provider; a grid of 9 levels, so a
+  buyer outside the 85 or the 223 may still have a gaining statement; "gain" compares a buyer's statement with its
+  own orders while the others state theirs; another version of the CLI than in trials 50 and 52.
+
+Checks. `fehlbetrag_runden.py`: the first 10 rounds of every setting are those of trial 40, their balance and
+optimum those of trial 43; on the grid the own orders gain nothing and under the pivot rule no statement gains.
+`melden_gross.py fragen` takes the balance of a new round from `runden.json` and compares it with its own
+(counter-check with the balance off by 1: red, "probe: balance under pivot as trial 43"). `fehlbetrag_serie.py`:
+every case in every run; the optimum of a round as in `runden.json`; at the true orders both rules end at exactly
+nothing; the own orders gain nothing; no statement of a model and no statement of the grid gains more than the
+buyer's part of the shortfall at the true orders, computed here from the payments (a bound from a second way);
+the parts of a round sum to its shortfall; the agreement against the counts of the runs. Counter-checks, each red
+for the expected reason: the bound at a quarter of the part (models and grid), an own order allowed to gain, the
+optimum off by 1, every buyer counted as one with a gain on the grid, a part off by 1, "mixed" left out of the
+agreement, the evaluation of two models only. Before the series the evaluation ran on the 54 answers of the probe
+(exit 0) and with one answer broken on purpose (exit 1, "no JSON object").
+
+The grid took longer than said: a sample of 20 rounds held none of the slowest setting (`gross-1p`) and gave 16
+minutes for one core; it is about 100. The run was stopped after 40 minutes with nothing written, `raster` now
+writes one file a round and runs in parts, and the four parts took 285, 202, 1797 and 299 s after a restart of
+the container that lost 7 of the 63 rounds.

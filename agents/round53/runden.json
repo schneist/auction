@@ -1,0 +1,4084 @@
+{
+ "rounds": [
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 2616,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-0",
+   "served": 4,
+   "suppliers": 440
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 3463,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-1",
+   "served": 3,
+   "suppliers": 990
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 882,
+   "pivotBalance": 59,
+   "round": "klein-1p-grosser-rabatt-2",
+   "served": 3,
+   "suppliers": 1173
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 3072,
+   "pivotBalance": -110,
+   "round": "klein-1p-grosser-rabatt-3",
+   "served": 4,
+   "suppliers": 1775
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 804,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-4",
+   "served": 1,
+   "suppliers": 600
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 3966,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-5",
+   "served": 4,
+   "suppliers": 362
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 1624,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-6",
+   "served": 3,
+   "suppliers": 1252
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 2067,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-7",
+   "served": 4,
+   "suppliers": 1719
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 7611,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-8",
+   "served": 6,
+   "suppliers": 2223
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 3035,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-9",
+   "served": 3,
+   "suppliers": 662
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2595,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-10",
+   "served": 5,
+   "suppliers": 2492
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1800,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-11",
+   "served": 2,
+   "suppliers": 678
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2831,
+   "pivotBalance": -30,
+   "round": "klein-1p-grosser-rabatt-12",
+   "served": 5,
+   "suppliers": 1322
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4693,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-13",
+   "served": 5,
+   "suppliers": 2484
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2360,
+   "pivotBalance": -240,
+   "round": "klein-1p-grosser-rabatt-14",
+   "served": 4,
+   "suppliers": 950
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2515,
+   "pivotBalance": -45,
+   "round": "klein-1p-grosser-rabatt-15",
+   "served": 4,
+   "suppliers": 857
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3528,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-16",
+   "served": 4,
+   "suppliers": 1950
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3094,
+   "pivotBalance": -46,
+   "round": "klein-1p-grosser-rabatt-17",
+   "served": 4,
+   "suppliers": 136
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2373,
+   "pivotBalance": -112,
+   "round": "klein-1p-grosser-rabatt-18",
+   "served": 2,
+   "suppliers": 1162
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1834,
+   "pivotBalance": -244,
+   "round": "klein-1p-grosser-rabatt-19",
+   "served": 4,
+   "suppliers": 2028
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2340,
+   "pivotBalance": -252,
+   "round": "klein-1p-grosser-rabatt-20",
+   "served": 3,
+   "suppliers": 201
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1322,
+   "pivotBalance": -60,
+   "round": "klein-1p-grosser-rabatt-21",
+   "served": 4,
+   "suppliers": 1688
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3323,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-22",
+   "served": 4,
+   "suppliers": 1129
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2459,
+   "pivotBalance": -42,
+   "round": "klein-1p-grosser-rabatt-23",
+   "served": 3,
+   "suppliers": 1605
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3266,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-24",
+   "served": 3,
+   "suppliers": 275
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1476,
+   "pivotBalance": 207,
+   "round": "klein-1p-grosser-rabatt-25",
+   "served": 4,
+   "suppliers": 1983
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 668,
+   "pivotBalance": -288,
+   "round": "klein-1p-grosser-rabatt-26",
+   "served": 4,
+   "suppliers": 848
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4423,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-27",
+   "served": 4,
+   "suppliers": 938
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1768,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-28",
+   "served": 3,
+   "suppliers": 1338
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 360,
+   "pivotBalance": -28,
+   "round": "klein-1p-grosser-rabatt-29",
+   "served": 2,
+   "suppliers": 821
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3751,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-30",
+   "served": 5,
+   "suppliers": 644
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4436,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-31",
+   "served": 5,
+   "suppliers": 1632
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5644,
+   "pivotBalance": 190,
+   "round": "klein-1p-grosser-rabatt-32",
+   "served": 6,
+   "suppliers": 2856
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 335,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-33",
+   "served": 2,
+   "suppliers": 996
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1768,
+   "pivotBalance": -165,
+   "round": "klein-1p-grosser-rabatt-34",
+   "served": 4,
+   "suppliers": 1432
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 904,
+   "pivotBalance": -42,
+   "round": "klein-1p-grosser-rabatt-35",
+   "served": 3,
+   "suppliers": 1376
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1711,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-36",
+   "served": 2,
+   "suppliers": 645
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3429,
+   "pivotBalance": 268,
+   "round": "klein-1p-grosser-rabatt-37",
+   "served": 4,
+   "suppliers": 327
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1891,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-38",
+   "served": 2,
+   "suppliers": 937
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2862,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-39",
+   "served": 3,
+   "suppliers": 1637
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3137,
+   "pivotBalance": 112,
+   "round": "klein-1p-grosser-rabatt-40",
+   "served": 4,
+   "suppliers": 2005
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3245,
+   "pivotBalance": 14,
+   "round": "klein-1p-grosser-rabatt-41",
+   "served": 5,
+   "suppliers": 2008
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1123,
+   "pivotBalance": -27,
+   "round": "klein-1p-grosser-rabatt-42",
+   "served": 3,
+   "suppliers": 1468
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7612,
+   "pivotBalance": 18,
+   "round": "klein-1p-grosser-rabatt-43",
+   "served": 6,
+   "suppliers": 502
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1854,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-44",
+   "served": 3,
+   "suppliers": 588
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2260,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-45",
+   "served": 5,
+   "suppliers": 959
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3408,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-46",
+   "served": 4,
+   "suppliers": 999
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5145,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-47",
+   "served": 5,
+   "suppliers": 291
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5233,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-48",
+   "served": 5,
+   "suppliers": 251
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3632,
+   "pivotBalance": 112,
+   "round": "klein-1p-grosser-rabatt-49",
+   "served": 5,
+   "suppliers": 2130
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3491,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-50",
+   "served": 4,
+   "suppliers": 1041
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1714,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-51",
+   "served": 3,
+   "suppliers": 1245
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2195,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-52",
+   "served": 4,
+   "suppliers": 1632
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5173,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-53",
+   "served": 4,
+   "suppliers": 2716
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4039,
+   "pivotBalance": 126,
+   "round": "klein-1p-grosser-rabatt-54",
+   "served": 6,
+   "suppliers": 1536
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4369,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-55",
+   "served": 4,
+   "suppliers": 1816
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3787,
+   "pivotBalance": -8,
+   "round": "klein-1p-grosser-rabatt-56",
+   "served": 3,
+   "suppliers": 224
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4565,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-57",
+   "served": 6,
+   "suppliers": 1432
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3093,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-58",
+   "served": 4,
+   "suppliers": 789
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1932,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-59",
+   "served": 4,
+   "suppliers": 1986
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4642,
+   "pivotBalance": 37,
+   "round": "klein-1p-grosser-rabatt-60",
+   "served": 6,
+   "suppliers": 2366
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1570,
+   "pivotBalance": -408,
+   "round": "klein-1p-grosser-rabatt-61",
+   "served": 3,
+   "suppliers": 831
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1541,
+   "pivotBalance": -151,
+   "round": "klein-1p-grosser-rabatt-62",
+   "served": 4,
+   "suppliers": 1493
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4949,
+   "pivotBalance": 460,
+   "round": "klein-1p-grosser-rabatt-63",
+   "served": 5,
+   "suppliers": 1035
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3822,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-64",
+   "served": 5,
+   "suppliers": 753
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3655,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-65",
+   "served": 6,
+   "suppliers": 744
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3190,
+   "pivotBalance": -18,
+   "round": "klein-1p-grosser-rabatt-66",
+   "served": 4,
+   "suppliers": 393
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1624,
+   "pivotBalance": -3,
+   "round": "klein-1p-grosser-rabatt-67",
+   "served": 4,
+   "suppliers": 1606
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5211,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-68",
+   "served": 4,
+   "suppliers": 1699
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3847,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-69",
+   "served": 4,
+   "suppliers": 1599
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2655,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-70",
+   "served": 3,
+   "suppliers": 530
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1884,
+   "pivotBalance": -76,
+   "round": "klein-1p-grosser-rabatt-71",
+   "served": 2,
+   "suppliers": 970
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3018,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-72",
+   "served": 3,
+   "suppliers": 558
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2608,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-73",
+   "served": 4,
+   "suppliers": 1395
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2020,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-74",
+   "served": 5,
+   "suppliers": 639
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1082,
+   "pivotBalance": -133,
+   "round": "klein-1p-grosser-rabatt-75",
+   "served": 2,
+   "suppliers": 1650
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3476,
+   "pivotBalance": 33,
+   "round": "klein-1p-grosser-rabatt-76",
+   "served": 5,
+   "suppliers": 771
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3967,
+   "pivotBalance": -168,
+   "round": "klein-1p-grosser-rabatt-77",
+   "served": 4,
+   "suppliers": 444
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3575,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-78",
+   "served": 4,
+   "suppliers": 648
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3696,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-79",
+   "served": 5,
+   "suppliers": 1932
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2411,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-80",
+   "served": 4,
+   "suppliers": 2275
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5180,
+   "pivotBalance": -220,
+   "round": "klein-1p-grosser-rabatt-81",
+   "served": 5,
+   "suppliers": 522
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5379,
+   "pivotBalance": 63,
+   "round": "klein-1p-grosser-rabatt-82",
+   "served": 4,
+   "suppliers": 444
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2196,
+   "pivotBalance": -26,
+   "round": "klein-1p-grosser-rabatt-83",
+   "served": 5,
+   "suppliers": 1519
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2564,
+   "pivotBalance": 150,
+   "round": "klein-1p-grosser-rabatt-84",
+   "served": 4,
+   "suppliers": 1078
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1980,
+   "pivotBalance": -35,
+   "round": "klein-1p-grosser-rabatt-85",
+   "served": 3,
+   "suppliers": 1222
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2954,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-86",
+   "served": 5,
+   "suppliers": 960
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4433,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-87",
+   "served": 5,
+   "suppliers": 829
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 562,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-88",
+   "served": 1,
+   "suppliers": 400
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3355,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-89",
+   "served": 4,
+   "suppliers": 870
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1906,
+   "pivotBalance": 47,
+   "round": "klein-1p-grosser-rabatt-90",
+   "served": 4,
+   "suppliers": 1651
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4847,
+   "pivotBalance": 29,
+   "round": "klein-1p-grosser-rabatt-91",
+   "served": 6,
+   "suppliers": 2396
+  },
+  {
+   "buyers": 6,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5352,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-92",
+   "served": 6,
+   "suppliers": 2628
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1382,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-93",
+   "served": 1,
+   "suppliers": 511
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 133,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-94",
+   "served": 1,
+   "suppliers": 323
+  },
+  {
+   "buyers": 5,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3491,
+   "pivotBalance": 18,
+   "round": "klein-1p-grosser-rabatt-95",
+   "served": 5,
+   "suppliers": 874
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2091,
+   "pivotBalance": -74,
+   "round": "klein-1p-grosser-rabatt-96",
+   "served": 3,
+   "suppliers": 2242
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1697,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-97",
+   "served": 3,
+   "suppliers": 2048
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2938,
+   "pivotBalance": 0,
+   "round": "klein-1p-grosser-rabatt-98",
+   "served": 3,
+   "suppliers": 610
+  },
+  {
+   "buyers": 4,
+   "config": "klein-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1718,
+   "pivotBalance": -100,
+   "round": "klein-1p-grosser-rabatt-99",
+   "served": 3,
+   "suppliers": 1416
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 1812,
+   "pivotBalance": -93,
+   "round": "klein-3p-grosser-rabatt-0",
+   "served": 4,
+   "suppliers": 1652
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 1085,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-1",
+   "served": 2,
+   "suppliers": 1165
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 2137,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-2",
+   "served": 3,
+   "suppliers": 1735
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 2232,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-3",
+   "served": 3,
+   "suppliers": 892
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 4079,
+   "pivotBalance": -133,
+   "round": "klein-3p-grosser-rabatt-4",
+   "served": 4,
+   "suppliers": 2696
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 1579,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-5",
+   "served": 3,
+   "suppliers": 1492
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 2440,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-6",
+   "served": 3,
+   "suppliers": 300
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 3864,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-7",
+   "served": 4,
+   "suppliers": 802
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 1809,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-8",
+   "served": 4,
+   "suppliers": 1882
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 2809,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-9",
+   "served": 3,
+   "suppliers": 830
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1840,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-10",
+   "served": 5,
+   "suppliers": 1992
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1060,
+   "pivotBalance": -4,
+   "round": "klein-3p-grosser-rabatt-11",
+   "served": 2,
+   "suppliers": 656
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 665,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-12",
+   "served": 4,
+   "suppliers": 1050
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2708,
+   "pivotBalance": 51,
+   "round": "klein-3p-grosser-rabatt-13",
+   "served": 5,
+   "suppliers": 2416
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1988,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-14",
+   "served": 5,
+   "suppliers": 3368
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3121,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-15",
+   "served": 4,
+   "suppliers": 1529
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 510,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-16",
+   "served": 2,
+   "suppliers": 486
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1081,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-17",
+   "served": 2,
+   "suppliers": 678
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7711,
+   "pivotBalance": 189,
+   "round": "klein-3p-grosser-rabatt-18",
+   "served": 6,
+   "suppliers": 2405
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2215,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-19",
+   "served": 4,
+   "suppliers": 765
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3507,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-20",
+   "served": 3,
+   "suppliers": 709
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3181,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-21",
+   "served": 4,
+   "suppliers": 1153
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3154,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-22",
+   "served": 3,
+   "suppliers": 949
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4805,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-23",
+   "served": 4,
+   "suppliers": 1188
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 307,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-24",
+   "served": 1,
+   "suppliers": 259
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1851,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-25",
+   "served": 3,
+   "suppliers": 692
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1848,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-26",
+   "served": 4,
+   "suppliers": 700
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3178,
+   "pivotBalance": -864,
+   "round": "klein-3p-grosser-rabatt-27",
+   "served": 4,
+   "suppliers": 544
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3369,
+   "pivotBalance": -98,
+   "round": "klein-3p-grosser-rabatt-28",
+   "served": 4,
+   "suppliers": 1116
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2335,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-29",
+   "served": 3,
+   "suppliers": 579
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2738,
+   "pivotBalance": -108,
+   "round": "klein-3p-grosser-rabatt-30",
+   "served": 3,
+   "suppliers": 2096
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4497,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-31",
+   "served": 4,
+   "suppliers": 1767
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2877,
+   "pivotBalance": -1,
+   "round": "klein-3p-grosser-rabatt-32",
+   "served": 3,
+   "suppliers": 772
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3050,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-33",
+   "served": 4,
+   "suppliers": 1231
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3936,
+   "pivotBalance": -126,
+   "round": "klein-3p-grosser-rabatt-34",
+   "served": 4,
+   "suppliers": 925
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5801,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-35",
+   "served": 4,
+   "suppliers": 479
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2069,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-36",
+   "served": 4,
+   "suppliers": 500
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3872,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-37",
+   "served": 3,
+   "suppliers": 967
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3461,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-38",
+   "served": 4,
+   "suppliers": 960
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3790,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-39",
+   "served": 4,
+   "suppliers": 807
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1782,
+   "pivotBalance": -122,
+   "round": "klein-3p-grosser-rabatt-40",
+   "served": 3,
+   "suppliers": 906
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 877,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-41",
+   "served": 1,
+   "suppliers": 296
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2690,
+   "pivotBalance": -52,
+   "round": "klein-3p-grosser-rabatt-42",
+   "served": 4,
+   "suppliers": 816
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3581,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-43",
+   "served": 5,
+   "suppliers": 1568
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2908,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-44",
+   "served": 4,
+   "suppliers": 1810
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 649,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-45",
+   "served": 2,
+   "suppliers": 652
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5084,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-46",
+   "served": 5,
+   "suppliers": 2110
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2633,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-47",
+   "served": 6,
+   "suppliers": 903
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3187,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-48",
+   "served": 4,
+   "suppliers": 2433
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2788,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-49",
+   "served": 5,
+   "suppliers": 1871
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3072,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-50",
+   "served": 5,
+   "suppliers": 1810
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3063,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-51",
+   "served": 4,
+   "suppliers": 425
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4126,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-52",
+   "served": 4,
+   "suppliers": 744
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3271,
+   "pivotBalance": -136,
+   "round": "klein-3p-grosser-rabatt-53",
+   "served": 3,
+   "suppliers": 610
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2355,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-54",
+   "served": 4,
+   "suppliers": 653
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3714,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-55",
+   "served": 4,
+   "suppliers": 1353
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1981,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-56",
+   "served": 2,
+   "suppliers": 15
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2151,
+   "pivotBalance": -102,
+   "round": "klein-3p-grosser-rabatt-57",
+   "served": 3,
+   "suppliers": 1335
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2387,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-58",
+   "served": 5,
+   "suppliers": 2728
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 832,
+   "pivotBalance": -50,
+   "round": "klein-3p-grosser-rabatt-59",
+   "served": 3,
+   "suppliers": 631
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 606,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-60",
+   "served": 1,
+   "suppliers": 1048
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1382,
+   "pivotBalance": -16,
+   "round": "klein-3p-grosser-rabatt-61",
+   "served": 2,
+   "suppliers": 898
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5815,
+   "pivotBalance": 130,
+   "round": "klein-3p-grosser-rabatt-62",
+   "served": 6,
+   "suppliers": 2491
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2449,
+   "pivotBalance": -138,
+   "round": "klein-3p-grosser-rabatt-63",
+   "served": 4,
+   "suppliers": 1263
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6234,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-64",
+   "served": 5,
+   "suppliers": 916
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5313,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-65",
+   "served": 5,
+   "suppliers": 1655
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5214,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-66",
+   "served": 6,
+   "suppliers": 591
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2438,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-67",
+   "served": 3,
+   "suppliers": 1100
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1465,
+   "pivotBalance": -40,
+   "round": "klein-3p-grosser-rabatt-68",
+   "served": 3,
+   "suppliers": 1284
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2372,
+   "pivotBalance": -465,
+   "round": "klein-3p-grosser-rabatt-69",
+   "served": 4,
+   "suppliers": 1049
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5234,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-70",
+   "served": 5,
+   "suppliers": 833
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5593,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-71",
+   "served": 4,
+   "suppliers": 1598
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2919,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-72",
+   "served": 4,
+   "suppliers": 1870
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3309,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-73",
+   "served": 4,
+   "suppliers": 556
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2473,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-74",
+   "served": 5,
+   "suppliers": 1960
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2191,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-75",
+   "served": 3,
+   "suppliers": 1080
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5306,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-76",
+   "served": 4,
+   "suppliers": 806
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4217,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-77",
+   "served": 5,
+   "suppliers": 1119
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2300,
+   "pivotBalance": -64,
+   "round": "klein-3p-grosser-rabatt-78",
+   "served": 3,
+   "suppliers": 968
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2418,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-79",
+   "served": 5,
+   "suppliers": 3633
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2880,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-80",
+   "served": 5,
+   "suppliers": 900
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 176,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-81",
+   "served": 1,
+   "suppliers": 829
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3361,
+   "pivotBalance": 72,
+   "round": "klein-3p-grosser-rabatt-82",
+   "served": 4,
+   "suppliers": 1153
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2877,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-83",
+   "served": 3,
+   "suppliers": 1458
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3978,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-84",
+   "served": 4,
+   "suppliers": 456
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 672,
+   "pivotBalance": -54,
+   "round": "klein-3p-grosser-rabatt-85",
+   "served": 2,
+   "suppliers": 835
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4202,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-86",
+   "served": 5,
+   "suppliers": 852
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 44,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-87",
+   "served": 1,
+   "suppliers": 296
+  },
+  {
+   "buyers": 6,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1401,
+   "pivotBalance": -372,
+   "round": "klein-3p-grosser-rabatt-88",
+   "served": 4,
+   "suppliers": 678
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2967,
+   "pivotBalance": 57,
+   "round": "klein-3p-grosser-rabatt-89",
+   "served": 4,
+   "suppliers": 546
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1585,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-90",
+   "served": 3,
+   "suppliers": 1149
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2551,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-91",
+   "served": 3,
+   "suppliers": 845
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2500,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-92",
+   "served": 4,
+   "suppliers": 163
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4039,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-93",
+   "served": 5,
+   "suppliers": 1515
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2336,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-94",
+   "served": 3,
+   "suppliers": 317
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2275,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-95",
+   "served": 2,
+   "suppliers": 969
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 1636,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-96",
+   "served": 2,
+   "suppliers": 539
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5375,
+   "pivotBalance": -98,
+   "round": "klein-3p-grosser-rabatt-97",
+   "served": 5,
+   "suppliers": 1085
+  },
+  {
+   "buyers": 4,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2811,
+   "pivotBalance": -66,
+   "round": "klein-3p-grosser-rabatt-98",
+   "served": 2,
+   "suppliers": 808
+  },
+  {
+   "buyers": 5,
+   "config": "klein-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3542,
+   "pivotBalance": 0,
+   "round": "klein-3p-grosser-rabatt-99",
+   "served": 4,
+   "suppliers": 1716
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 5923,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-0",
+   "served": 8,
+   "suppliers": 2930
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 3243,
+   "pivotBalance": 255,
+   "round": "gross-1p-grosser-rabatt-1",
+   "served": 5,
+   "suppliers": 2598
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 8100,
+   "pivotBalance": 300,
+   "round": "gross-1p-grosser-rabatt-2",
+   "served": 9,
+   "suppliers": 1558
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 7969,
+   "pivotBalance": 500,
+   "round": "gross-1p-grosser-rabatt-3",
+   "served": 10,
+   "suppliers": 4306
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 5902,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-4",
+   "served": 6,
+   "suppliers": 236
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 7564,
+   "pivotBalance": 38,
+   "round": "gross-1p-grosser-rabatt-5",
+   "served": 8,
+   "suppliers": 2429
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 12418,
+   "pivotBalance": 1156,
+   "round": "gross-1p-grosser-rabatt-6",
+   "served": 11,
+   "suppliers": 2284
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 4432,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-7",
+   "served": 4,
+   "suppliers": 535
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 7824,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-8",
+   "served": 8,
+   "suppliers": 2444
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 5732,
+   "pivotBalance": 484,
+   "round": "gross-1p-grosser-rabatt-9",
+   "served": 11,
+   "suppliers": 1452
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3424,
+   "pivotBalance": 10,
+   "round": "gross-1p-grosser-rabatt-10",
+   "served": 7,
+   "suppliers": 2513
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6440,
+   "pivotBalance": 1050,
+   "round": "gross-1p-grosser-rabatt-11",
+   "served": 10,
+   "suppliers": 1410
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6846,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-12",
+   "served": 7,
+   "suppliers": 1416
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9862,
+   "pivotBalance": 1816,
+   "round": "gross-1p-grosser-rabatt-13",
+   "served": 10,
+   "suppliers": 2024
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4445,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-14",
+   "served": 7,
+   "suppliers": 2253
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8195,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-15",
+   "served": 8,
+   "suppliers": 3768
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9006,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-16",
+   "served": 9,
+   "suppliers": 1703
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4934,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-17",
+   "served": 6,
+   "suppliers": 3635
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6021,
+   "pivotBalance": 69,
+   "round": "gross-1p-grosser-rabatt-18",
+   "served": 9,
+   "suppliers": 1547
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7710,
+   "pivotBalance": 2057,
+   "round": "gross-1p-grosser-rabatt-19",
+   "served": 9,
+   "suppliers": 2223
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3789,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-20",
+   "served": 6,
+   "suppliers": 1299
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6288,
+   "pivotBalance": 112,
+   "round": "gross-1p-grosser-rabatt-21",
+   "served": 9,
+   "suppliers": 3660
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3171,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-22",
+   "served": 4,
+   "suppliers": 1214
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5633,
+   "pivotBalance": 104,
+   "round": "gross-1p-grosser-rabatt-23",
+   "served": 7,
+   "suppliers": 2315
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9772,
+   "pivotBalance": 783,
+   "round": "gross-1p-grosser-rabatt-24",
+   "served": 9,
+   "suppliers": 3187
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6004,
+   "pivotBalance": 15,
+   "round": "gross-1p-grosser-rabatt-25",
+   "served": 10,
+   "suppliers": 5968
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 13053,
+   "pivotBalance": 329,
+   "round": "gross-1p-grosser-rabatt-26",
+   "served": 11,
+   "suppliers": 4318
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6572,
+   "pivotBalance": 121,
+   "round": "gross-1p-grosser-rabatt-27",
+   "served": 8,
+   "suppliers": 3168
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7175,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-28",
+   "served": 8,
+   "suppliers": 268
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9447,
+   "pivotBalance": 110,
+   "round": "gross-1p-grosser-rabatt-29",
+   "served": 9,
+   "suppliers": 705
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2580,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-30",
+   "served": 5,
+   "suppliers": 1021
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6636,
+   "pivotBalance": 336,
+   "round": "gross-1p-grosser-rabatt-31",
+   "served": 9,
+   "suppliers": 3813
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7620,
+   "pivotBalance": 396,
+   "round": "gross-1p-grosser-rabatt-32",
+   "served": 11,
+   "suppliers": 2009
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 10197,
+   "pivotBalance": 354,
+   "round": "gross-1p-grosser-rabatt-33",
+   "served": 10,
+   "suppliers": 3592
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6779,
+   "pivotBalance": 339,
+   "round": "gross-1p-grosser-rabatt-34",
+   "served": 11,
+   "suppliers": 5433
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 10524,
+   "pivotBalance": 2621,
+   "round": "gross-1p-grosser-rabatt-35",
+   "served": 10,
+   "suppliers": 3772
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5932,
+   "pivotBalance": 100,
+   "round": "gross-1p-grosser-rabatt-36",
+   "served": 7,
+   "suppliers": 3850
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4885,
+   "pivotBalance": 3,
+   "round": "gross-1p-grosser-rabatt-37",
+   "served": 9,
+   "suppliers": 3013
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6852,
+   "pivotBalance": 32,
+   "round": "gross-1p-grosser-rabatt-38",
+   "served": 7,
+   "suppliers": 833
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4257,
+   "pivotBalance": 609,
+   "round": "gross-1p-grosser-rabatt-39",
+   "served": 8,
+   "suppliers": 2484
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6739,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-40",
+   "served": 8,
+   "suppliers": 3232
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8550,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-41",
+   "served": 9,
+   "suppliers": 2901
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5062,
+   "pivotBalance": 72,
+   "round": "gross-1p-grosser-rabatt-42",
+   "served": 8,
+   "suppliers": 4087
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7713,
+   "pivotBalance": 240,
+   "round": "gross-1p-grosser-rabatt-43",
+   "served": 10,
+   "suppliers": 2325
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4071,
+   "pivotBalance": 1032,
+   "round": "gross-1p-grosser-rabatt-44",
+   "served": 9,
+   "suppliers": 3848
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8181,
+   "pivotBalance": 36,
+   "round": "gross-1p-grosser-rabatt-45",
+   "served": 10,
+   "suppliers": 1724
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9590,
+   "pivotBalance": 84,
+   "round": "gross-1p-grosser-rabatt-46",
+   "served": 8,
+   "suppliers": 1472
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 12021,
+   "pivotBalance": 1851,
+   "round": "gross-1p-grosser-rabatt-47",
+   "served": 8,
+   "suppliers": 608
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2488,
+   "pivotBalance": 52,
+   "round": "gross-1p-grosser-rabatt-48",
+   "served": 8,
+   "suppliers": 2892
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6478,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-49",
+   "served": 8,
+   "suppliers": 2088
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4548,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-50",
+   "served": 6,
+   "suppliers": 1340
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5055,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-51",
+   "served": 5,
+   "suppliers": 2042
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7490,
+   "pivotBalance": 145,
+   "round": "gross-1p-grosser-rabatt-52",
+   "served": 9,
+   "suppliers": 1560
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7507,
+   "pivotBalance": 1343,
+   "round": "gross-1p-grosser-rabatt-53",
+   "served": 9,
+   "suppliers": 1363
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6021,
+   "pivotBalance": 440,
+   "round": "gross-1p-grosser-rabatt-54",
+   "served": 11,
+   "suppliers": 2342
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8789,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-55",
+   "served": 9,
+   "suppliers": 1767
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3276,
+   "pivotBalance": 23,
+   "round": "gross-1p-grosser-rabatt-56",
+   "served": 5,
+   "suppliers": 2639
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6372,
+   "pivotBalance": 56,
+   "round": "gross-1p-grosser-rabatt-57",
+   "served": 10,
+   "suppliers": 2212
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6195,
+   "pivotBalance": 258,
+   "round": "gross-1p-grosser-rabatt-58",
+   "served": 8,
+   "suppliers": 1752
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4230,
+   "pivotBalance": -126,
+   "round": "gross-1p-grosser-rabatt-59",
+   "served": 7,
+   "suppliers": 2439
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6312,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-60",
+   "served": 8,
+   "suppliers": 1362
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5563,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-61",
+   "served": 9,
+   "suppliers": 2238
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9752,
+   "pivotBalance": 146,
+   "round": "gross-1p-grosser-rabatt-62",
+   "served": 10,
+   "suppliers": 2518
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6969,
+   "pivotBalance": 24,
+   "round": "gross-1p-grosser-rabatt-63",
+   "served": 9,
+   "suppliers": 5610
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 10487,
+   "pivotBalance": 410,
+   "round": "gross-1p-grosser-rabatt-64",
+   "served": 11,
+   "suppliers": 1420
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3406,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-65",
+   "served": 7,
+   "suppliers": 3662
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5435,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-66",
+   "served": 8,
+   "suppliers": 3661
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4219,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-67",
+   "served": 7,
+   "suppliers": 2929
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5783,
+   "pivotBalance": 1038,
+   "round": "gross-1p-grosser-rabatt-68",
+   "served": 10,
+   "suppliers": 5061
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3596,
+   "pivotBalance": 194,
+   "round": "gross-1p-grosser-rabatt-69",
+   "served": 6,
+   "suppliers": 2661
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7690,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-70",
+   "served": 8,
+   "suppliers": 942
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4173,
+   "pivotBalance": 1,
+   "round": "gross-1p-grosser-rabatt-71",
+   "served": 7,
+   "suppliers": 2946
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5726,
+   "pivotBalance": 12,
+   "round": "gross-1p-grosser-rabatt-72",
+   "served": 9,
+   "suppliers": 1774
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5829,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-73",
+   "served": 7,
+   "suppliers": 3175
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7683,
+   "pivotBalance": 2148,
+   "round": "gross-1p-grosser-rabatt-74",
+   "served": 9,
+   "suppliers": 3942
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9037,
+   "pivotBalance": 1623,
+   "round": "gross-1p-grosser-rabatt-75",
+   "served": 9,
+   "suppliers": 712
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7915,
+   "pivotBalance": 147,
+   "round": "gross-1p-grosser-rabatt-76",
+   "served": 9,
+   "suppliers": 1806
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7075,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-77",
+   "served": 7,
+   "suppliers": 1608
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 12165,
+   "pivotBalance": 2566,
+   "round": "gross-1p-grosser-rabatt-78",
+   "served": 8,
+   "suppliers": 2668
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2608,
+   "pivotBalance": -296,
+   "round": "gross-1p-grosser-rabatt-79",
+   "served": 3,
+   "suppliers": 970
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8163,
+   "pivotBalance": -78,
+   "round": "gross-1p-grosser-rabatt-80",
+   "served": 7,
+   "suppliers": 2146
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8680,
+   "pivotBalance": 1304,
+   "round": "gross-1p-grosser-rabatt-81",
+   "served": 10,
+   "suppliers": 2104
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4570,
+   "pivotBalance": -126,
+   "round": "gross-1p-grosser-rabatt-82",
+   "served": 6,
+   "suppliers": 1667
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5085,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-83",
+   "served": 7,
+   "suppliers": 978
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4749,
+   "pivotBalance": 178,
+   "round": "gross-1p-grosser-rabatt-84",
+   "served": 7,
+   "suppliers": 2138
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3046,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-85",
+   "served": 6,
+   "suppliers": 2473
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7438,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-86",
+   "served": 9,
+   "suppliers": 3882
+  },
+  {
+   "buyers": 11,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6468,
+   "pivotBalance": 2611,
+   "round": "gross-1p-grosser-rabatt-87",
+   "served": 10,
+   "suppliers": 2692
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8715,
+   "pivotBalance": 1550,
+   "round": "gross-1p-grosser-rabatt-88",
+   "served": 10,
+   "suppliers": 3846
+  },
+  {
+   "buyers": 8,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3287,
+   "pivotBalance": 210,
+   "round": "gross-1p-grosser-rabatt-89",
+   "served": 6,
+   "suppliers": 2012
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8527,
+   "pivotBalance": -44,
+   "round": "gross-1p-grosser-rabatt-90",
+   "served": 8,
+   "suppliers": 2974
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4583,
+   "pivotBalance": 26,
+   "round": "gross-1p-grosser-rabatt-91",
+   "served": 7,
+   "suppliers": 3832
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7566,
+   "pivotBalance": 58,
+   "round": "gross-1p-grosser-rabatt-92",
+   "served": 9,
+   "suppliers": 2060
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 10050,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-93",
+   "served": 12,
+   "suppliers": 2214
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7482,
+   "pivotBalance": 84,
+   "round": "gross-1p-grosser-rabatt-94",
+   "served": 7,
+   "suppliers": 3294
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9774,
+   "pivotBalance": 55,
+   "round": "gross-1p-grosser-rabatt-95",
+   "served": 11,
+   "suppliers": 4238
+  },
+  {
+   "buyers": 10,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7826,
+   "pivotBalance": 642,
+   "round": "gross-1p-grosser-rabatt-96",
+   "served": 9,
+   "suppliers": 1821
+  },
+  {
+   "buyers": 9,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4379,
+   "pivotBalance": 0,
+   "round": "gross-1p-grosser-rabatt-97",
+   "served": 6,
+   "suppliers": 4226
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6580,
+   "pivotBalance": 484,
+   "round": "gross-1p-grosser-rabatt-98",
+   "served": 9,
+   "suppliers": 792
+  },
+  {
+   "buyers": 12,
+   "config": "gross-1p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6292,
+   "pivotBalance": 574,
+   "round": "gross-1p-grosser-rabatt-99",
+   "served": 10,
+   "suppliers": 2970
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 6564,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-0",
+   "served": 6,
+   "suppliers": 1490
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 2311,
+   "pivotBalance": -54,
+   "round": "gross-3p-grosser-rabatt-1",
+   "served": 3,
+   "suppliers": 895
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 6591,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-2",
+   "served": 9,
+   "suppliers": 662
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 6091,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-3",
+   "served": 9,
+   "suppliers": 3754
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 3562,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-4",
+   "served": 8,
+   "suppliers": 1282
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 5273,
+   "pivotBalance": 980,
+   "round": "gross-3p-grosser-rabatt-5",
+   "served": 8,
+   "suppliers": 5557
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 6350,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-6",
+   "served": 9,
+   "suppliers": 4324
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 4832,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-7",
+   "served": 6,
+   "suppliers": 1548
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 7400,
+   "pivotBalance": 540,
+   "round": "gross-3p-grosser-rabatt-8",
+   "served": 8,
+   "suppliers": 470
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": true,
+   "optimum": 4863,
+   "pivotBalance": -27,
+   "round": "gross-3p-grosser-rabatt-9",
+   "served": 4,
+   "suppliers": 340
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9217,
+   "pivotBalance": 440,
+   "round": "gross-3p-grosser-rabatt-10",
+   "served": 9,
+   "suppliers": 3062
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5141,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-11",
+   "served": 7,
+   "suppliers": 1485
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9439,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-12",
+   "served": 10,
+   "suppliers": 1538
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9313,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-13",
+   "served": 9,
+   "suppliers": 892
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3328,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-14",
+   "served": 7,
+   "suppliers": 3408
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6049,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-15",
+   "served": 9,
+   "suppliers": 2535
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4680,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-16",
+   "served": 7,
+   "suppliers": 3775
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7201,
+   "pivotBalance": 385,
+   "round": "gross-3p-grosser-rabatt-17",
+   "served": 8,
+   "suppliers": 1444
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7520,
+   "pivotBalance": 470,
+   "round": "gross-3p-grosser-rabatt-18",
+   "served": 11,
+   "suppliers": 741
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3496,
+   "pivotBalance": 350,
+   "round": "gross-3p-grosser-rabatt-19",
+   "served": 6,
+   "suppliers": 1871
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3714,
+   "pivotBalance": -70,
+   "round": "gross-3p-grosser-rabatt-20",
+   "served": 5,
+   "suppliers": 3190
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4664,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-21",
+   "served": 7,
+   "suppliers": 2535
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2334,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-22",
+   "served": 5,
+   "suppliers": 1762
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7845,
+   "pivotBalance": 2418,
+   "round": "gross-3p-grosser-rabatt-23",
+   "served": 11,
+   "suppliers": 1954
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9522,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-24",
+   "served": 10,
+   "suppliers": 3473
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5809,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-25",
+   "served": 8,
+   "suppliers": 3517
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4382,
+   "pivotBalance": -146,
+   "round": "gross-3p-grosser-rabatt-26",
+   "served": 8,
+   "suppliers": 1961
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7679,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-27",
+   "served": 9,
+   "suppliers": 2797
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2954,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-28",
+   "served": 6,
+   "suppliers": 1618
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6676,
+   "pivotBalance": 372,
+   "round": "gross-3p-grosser-rabatt-29",
+   "served": 9,
+   "suppliers": 3606
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8981,
+   "pivotBalance": 589,
+   "round": "gross-3p-grosser-rabatt-30",
+   "served": 8,
+   "suppliers": 2600
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6090,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-31",
+   "served": 10,
+   "suppliers": 2797
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7112,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-32",
+   "served": 7,
+   "suppliers": 1963
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5523,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-33",
+   "served": 7,
+   "suppliers": 1470
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6284,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-34",
+   "served": 7,
+   "suppliers": 600
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4954,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-35",
+   "served": 6,
+   "suppliers": 2318
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6103,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-36",
+   "served": 9,
+   "suppliers": 2296
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9097,
+   "pivotBalance": -42,
+   "round": "gross-3p-grosser-rabatt-37",
+   "served": 9,
+   "suppliers": 453
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6899,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-38",
+   "served": 8,
+   "suppliers": 4412
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6149,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-39",
+   "served": 8,
+   "suppliers": 2142
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2496,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-40",
+   "served": 4,
+   "suppliers": 1751
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8252,
+   "pivotBalance": 229,
+   "round": "gross-3p-grosser-rabatt-41",
+   "served": 9,
+   "suppliers": 2291
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2816,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-42",
+   "served": 6,
+   "suppliers": 2847
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4888,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-43",
+   "served": 7,
+   "suppliers": 1440
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 12480,
+   "pivotBalance": 1644,
+   "round": "gross-3p-grosser-rabatt-44",
+   "served": 9,
+   "suppliers": 1656
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5772,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-45",
+   "served": 7,
+   "suppliers": 1630
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7472,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-46",
+   "served": 9,
+   "suppliers": 2546
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4570,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-47",
+   "served": 7,
+   "suppliers": 2910
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3300,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-48",
+   "served": 5,
+   "suppliers": 1874
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5264,
+   "pivotBalance": 223,
+   "round": "gross-3p-grosser-rabatt-49",
+   "served": 5,
+   "suppliers": 1409
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9837,
+   "pivotBalance": 468,
+   "round": "gross-3p-grosser-rabatt-50",
+   "served": 11,
+   "suppliers": 863
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5864,
+   "pivotBalance": 1447,
+   "round": "gross-3p-grosser-rabatt-51",
+   "served": 9,
+   "suppliers": 1038
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7491,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-52",
+   "served": 8,
+   "suppliers": 1569
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6821,
+   "pivotBalance": 162,
+   "round": "gross-3p-grosser-rabatt-53",
+   "served": 9,
+   "suppliers": 2167
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3885,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-54",
+   "served": 6,
+   "suppliers": 999
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8467,
+   "pivotBalance": 1974,
+   "round": "gross-3p-grosser-rabatt-55",
+   "served": 11,
+   "suppliers": 4157
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4994,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-56",
+   "served": 6,
+   "suppliers": 819
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2998,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-57",
+   "served": 4,
+   "suppliers": 2001
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8264,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-58",
+   "served": 10,
+   "suppliers": 639
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6210,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-59",
+   "served": 9,
+   "suppliers": 2630
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5076,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-60",
+   "served": 7,
+   "suppliers": 2464
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5649,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-61",
+   "served": 6,
+   "suppliers": 274
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4965,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-62",
+   "served": 6,
+   "suppliers": 2340
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6991,
+   "pivotBalance": 90,
+   "round": "gross-3p-grosser-rabatt-63",
+   "served": 7,
+   "suppliers": 1247
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5554,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-64",
+   "served": 7,
+   "suppliers": 1916
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7203,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-65",
+   "served": 9,
+   "suppliers": 2200
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9997,
+   "pivotBalance": 1713,
+   "round": "gross-3p-grosser-rabatt-66",
+   "served": 10,
+   "suppliers": 1244
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5180,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-67",
+   "served": 5,
+   "suppliers": 1456
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5192,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-68",
+   "served": 8,
+   "suppliers": 2867
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6606,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-69",
+   "served": 6,
+   "suppliers": 1358
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3797,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-70",
+   "served": 5,
+   "suppliers": 1541
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5242,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-71",
+   "served": 7,
+   "suppliers": 1225
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7115,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-72",
+   "served": 10,
+   "suppliers": 3014
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7752,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-73",
+   "served": 7,
+   "suppliers": 1786
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 12657,
+   "pivotBalance": 3434,
+   "round": "gross-3p-grosser-rabatt-74",
+   "served": 10,
+   "suppliers": 1538
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5487,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-75",
+   "served": 7,
+   "suppliers": 2955
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8457,
+   "pivotBalance": 600,
+   "round": "gross-3p-grosser-rabatt-76",
+   "served": 10,
+   "suppliers": 4544
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4334,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-77",
+   "served": 5,
+   "suppliers": 1916
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4367,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-78",
+   "served": 6,
+   "suppliers": 1338
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7289,
+   "pivotBalance": 1084,
+   "round": "gross-3p-grosser-rabatt-79",
+   "served": 10,
+   "suppliers": 4084
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6499,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-80",
+   "served": 7,
+   "suppliers": 2507
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2976,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-81",
+   "served": 4,
+   "suppliers": 2028
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4179,
+   "pivotBalance": -41,
+   "round": "gross-3p-grosser-rabatt-82",
+   "served": 7,
+   "suppliers": 2166
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9010,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-83",
+   "served": 9,
+   "suppliers": 1052
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3588,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-84",
+   "served": 4,
+   "suppliers": 1694
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7405,
+   "pivotBalance": 984,
+   "round": "gross-3p-grosser-rabatt-85",
+   "served": 9,
+   "suppliers": 2924
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7327,
+   "pivotBalance": 469,
+   "round": "gross-3p-grosser-rabatt-86",
+   "served": 9,
+   "suppliers": 3000
+  },
+  {
+   "buyers": 11,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6007,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-87",
+   "served": 9,
+   "suppliers": 492
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5604,
+   "pivotBalance": 355,
+   "round": "gross-3p-grosser-rabatt-88",
+   "served": 7,
+   "suppliers": 1941
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5615,
+   "pivotBalance": -66,
+   "round": "gross-3p-grosser-rabatt-89",
+   "served": 7,
+   "suppliers": 978
+  },
+  {
+   "buyers": 12,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7137,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-90",
+   "served": 8,
+   "suppliers": 2415
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 8973,
+   "pivotBalance": 50,
+   "round": "gross-3p-grosser-rabatt-91",
+   "served": 8,
+   "suppliers": 1998
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 2930,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-92",
+   "served": 7,
+   "suppliers": 2774
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5409,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-93",
+   "served": 9,
+   "suppliers": 2538
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 4595,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-94",
+   "served": 7,
+   "suppliers": 314
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 6019,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-95",
+   "served": 8,
+   "suppliers": 1397
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 5779,
+   "pivotBalance": 0,
+   "round": "gross-3p-grosser-rabatt-96",
+   "served": 10,
+   "suppliers": 1532
+  },
+  {
+   "buyers": 8,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 7978,
+   "pivotBalance": 588,
+   "round": "gross-3p-grosser-rabatt-97",
+   "served": 7,
+   "suppliers": 1266
+  },
+  {
+   "buyers": 9,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 3646,
+   "pivotBalance": -4,
+   "round": "gross-3p-grosser-rabatt-98",
+   "served": 8,
+   "suppliers": 4874
+  },
+  {
+   "buyers": 10,
+   "config": "gross-3p-grosser-rabatt",
+   "inTrial40": false,
+   "optimum": 9750,
+   "pivotBalance": 220,
+   "round": "gross-3p-grosser-rabatt-99",
+   "served": 9,
+   "suppliers": 1479
+  }
+ ],
+ "spec40": {
+  "configs": [
+   {
+    "buyers": [
+     4,
+     6
+    ],
+    "capMax": 12,
+    "discount": [
+     10,
+     40
+    ],
+    "id": "klein-1p-grosser-rabatt",
+    "places": 1,
+    "rounds": 100,
+    "seed": 4002
+   },
+   {
+    "buyers": [
+     4,
+     6
+    ],
+    "capMax": 12,
+    "discount": [
+     10,
+     40
+    ],
+    "id": "klein-3p-grosser-rabatt",
+    "places": 3,
+    "rounds": 100,
+    "seed": 4004
+   },
+   {
+    "buyers": [
+     8,
+     12
+    ],
+    "capMax": 12,
+    "discount": [
+     10,
+     40
+    ],
+    "id": "gross-1p-grosser-rabatt",
+    "places": 1,
+    "rounds": 100,
+    "seed": 4006
+   },
+   {
+    "buyers": [
+     8,
+     12
+    ],
+    "capMax": 12,
+    "discount": [
+     10,
+     40
+    ],
+    "id": "gross-3p-grosser-rabatt",
+    "places": 3,
+    "rounds": 100,
+    "seed": 4008
+   }
+  ],
+  "quantity": 24,
+  "samples": 200
+ },
+ "summary": {
+  "buyersInShort": 344,
+  "byConfig": {
+   "gross-1p-grosser-rabatt": 5,
+   "gross-3p-grosser-rabatt": 8,
+   "klein-1p-grosser-rabatt": 28,
+   "klein-3p-grosser-rabatt": 22
+  },
+  "rounds": 400,
+  "servedInShort": 253,
+  "short": 63,
+  "shortNew": 58,
+  "shortfall": 7473
+ }
+}

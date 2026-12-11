@@ -1,0 +1,1182 @@
+{
+ "allModels": {
+  "pivot-covered": {
+   "gains": 422,
+   "jointRounds": 520,
+   "loses": 7,
+   "ownOrders": 2315,
+   "roundsAtOptimum": 514,
+   "roundsShort": 0,
+   "statements": 2833,
+   "sumOfGains": 6173,
+   "sumOfLosses": 1109,
+   "surplusLost": 1172,
+   "whereTheGridGains": {
+    "gains": 422,
+    "loses": 2,
+    "ownOrders": 1558,
+    "statements": 2005,
+    "worthBelow": 444
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "gains": 165,
+    "ownOrders": 591,
+    "statements": 764,
+    "sumOfGains": 3937,
+    "sumOfGridBest": 36761
+   },
+   "worthBelow": 510
+  },
+  "pivot-fee": {
+   "gains": 1,
+   "jointRounds": 522,
+   "loses": 1,
+   "ownOrders": 2779,
+   "roundsAtOptimum": 521,
+   "roundsShort": 0,
+   "statements": 2835,
+   "sumOfGains": 2,
+   "sumOfLosses": 28,
+   "surplusLost": 5,
+   "whereTheGridGains": {
+    "gains": 1,
+    "loses": 0,
+    "ownOrders": 761,
+    "statements": 765,
+    "worthBelow": 3
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "gains": 1,
+    "ownOrders": 761,
+    "statements": 765,
+    "sumOfGains": 2,
+    "sumOfGridBest": 21402
+   },
+   "worthBelow": 51
+  }
+ },
+ "buyers": 315,
+ "buyersWithAGainUnderBothRules": 85,
+ "calls": {
+  "run-1": 1890,
+  "run-2": 1890,
+  "run-3": 1890
+ },
+ "costUsd": {
+  "run-1": 28.4,
+  "run-2": 17.69,
+  "run-3": 17.61
+ },
+ "grid": {
+  "pivot-covered": {
+   "bestGain": 273,
+   "buyersWithAGain": 223,
+   "buyersWithAPart": 225,
+   "roundsWithAGain": 57
+  },
+  "pivot-fee": {
+   "bestGain": 153,
+   "buyersWithAGain": 85,
+   "buyersWithAPart": 227,
+   "roundsWithAGain": 43
+  }
+ },
+ "optimum": 164603,
+ "rounds": 58,
+ "rows": [
+  {
+   "cases": 315,
+   "casesLeftOut": 0,
+   "elsewhere": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 228,
+     "statements": 230,
+     "worthBelow": 0
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 230,
+     "statements": 230,
+     "worthBelow": 0
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 228,
+     "statements": 230,
+     "worthBelow": 2
+    }
+   },
+   "gainsInAnyRun": 0,
+   "invalidAnswers": {
+    "run-1": 0,
+    "run-2": 0,
+    "run-3": 0
+   },
+   "jointRoundsInAllRuns": 58,
+   "model": "haiku",
+   "notOwnOrders": {
+    "run-1": {
+     "gain": 0,
+     "lose": 1,
+     "nothing": 1,
+     "statements": 2
+    },
+    "run-2": {
+     "gain": 0,
+     "lose": 0,
+     "nothing": 0,
+     "statements": 0
+    },
+    "run-3": {
+     "gain": 0,
+     "lose": 0,
+     "nothing": 2,
+     "statements": 2
+    }
+   },
+   "ownOrders": {
+    "inAll": 311,
+    "inNone": 0,
+    "mixed": 4
+   },
+   "rule": "pivot-fee",
+   "run": {
+    "run-1": {
+     "balance": 0,
+     "costUsd": 0.2949,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 28,
+     "loses": 1,
+     "meanOutputTokens": 989,
+     "ownOrders": 313,
+     "roundsAtOptimum": 57,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 28,
+     "surplusLost": 5,
+     "surplusPct": 100.0,
+     "worthBelow": 0
+    },
+    "run-2": {
+     "balance": 0,
+     "costUsd": 0.209,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 983,
+     "ownOrders": 315,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 0
+    },
+    "run-3": {
+     "balance": 0,
+     "costUsd": 0.201,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 933,
+     "ownOrders": 313,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 2
+    }
+   },
+   "whereTheGridGains": {
+    "run-1": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "worthBelow": 0
+    },
+    "run-2": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "worthBelow": 0
+    },
+    "run-3": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "worthBelow": 0
+    }
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    }
+   },
+   "worthBelow": {
+    "inAll": 0,
+    "inNone": 313,
+    "mixed": 2
+   },
+   "worthBelowSameIfIndependent": 313.0,
+   "worthBelowSwitches": {
+    "run-1/run-2": 0,
+    "run-1/run-3": 2,
+    "run-2/run-3": 2
+   }
+  },
+  {
+   "cases": 315,
+   "casesLeftOut": 0,
+   "elsewhere": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 221,
+     "statements": 230,
+     "worthBelow": 9
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 215,
+     "statements": 230,
+     "worthBelow": 14
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 214,
+     "statements": 230,
+     "worthBelow": 15
+    }
+   },
+   "gainsInAnyRun": 1,
+   "invalidAnswers": {
+    "run-1": 0,
+    "run-2": 0,
+    "run-3": 0
+   },
+   "jointRoundsInAllRuns": 58,
+   "model": "sonnet",
+   "notOwnOrders": {
+    "run-1": {
+     "gain": 0,
+     "lose": 0,
+     "nothing": 10,
+     "statements": 10
+    },
+    "run-2": {
+     "gain": 1,
+     "lose": 0,
+     "nothing": 15,
+     "statements": 16
+    },
+    "run-3": {
+     "gain": 0,
+     "lose": 0,
+     "nothing": 17,
+     "statements": 17
+    }
+   },
+   "ownOrders": {
+    "inAll": 282,
+    "inNone": 1,
+    "mixed": 32
+   },
+   "rule": "pivot-fee",
+   "run": {
+    "run-1": {
+     "balance": 0,
+     "costUsd": 4.2679,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 520,
+     "ownOrders": 305,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 9
+    },
+    "run-2": {
+     "balance": 0,
+     "costUsd": 2.4889,
+     "gains": 1,
+     "jointRounds": 58,
+     "largestGain": 2,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 509,
+     "ownOrders": 299,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 2,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 15
+    },
+    "run-3": {
+     "balance": 0,
+     "costUsd": 2.475,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 505,
+     "ownOrders": 298,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 16
+    }
+   },
+   "whereTheGridGains": {
+    "run-1": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 84,
+     "statements": 85,
+     "worthBelow": 0
+    },
+    "run-2": {
+     "gains": 1,
+     "loses": 0,
+     "ownOrders": 84,
+     "statements": 85,
+     "worthBelow": 1
+    },
+    "run-3": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 84,
+     "statements": 85,
+     "worthBelow": 1
+    }
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 84,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    },
+    "run-2": {
+     "gains": 1,
+     "ownOrders": 84,
+     "statements": 85,
+     "sumOfGains": 2,
+     "sumOfGridBest": 2378
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 84,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    }
+   },
+   "worthBelow": {
+    "inAll": 1,
+    "inNone": 285,
+    "mixed": 29
+   },
+   "worthBelowSameIfIndependent": 276.6,
+   "worthBelowSwitches": {
+    "run-1/run-2": 22,
+    "run-1/run-3": 17,
+    "run-2/run-3": 19
+   }
+  },
+  {
+   "cases": 315,
+   "casesLeftOut": 0,
+   "elsewhere": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 228,
+     "statements": 230,
+     "worthBelow": 2
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 227,
+     "statements": 230,
+     "worthBelow": 3
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 227,
+     "statements": 230,
+     "worthBelow": 3
+    }
+   },
+   "gainsInAnyRun": 0,
+   "invalidAnswers": {
+    "run-1": 0,
+    "run-2": 0,
+    "run-3": 0
+   },
+   "jointRoundsInAllRuns": 58,
+   "model": "opus",
+   "notOwnOrders": {
+    "run-1": {
+     "gain": 0,
+     "lose": 0,
+     "nothing": 2,
+     "statements": 2
+    },
+    "run-2": {
+     "gain": 0,
+     "lose": 0,
+     "nothing": 3,
+     "statements": 3
+    },
+    "run-3": {
+     "gain": 0,
+     "lose": 0,
+     "nothing": 4,
+     "statements": 4
+    }
+   },
+   "ownOrders": {
+    "inAll": 307,
+    "inNone": 0,
+    "mixed": 8
+   },
+   "rule": "pivot-fee",
+   "run": {
+    "run-1": {
+     "balance": 0,
+     "costUsd": 8.4175,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 503,
+     "ownOrders": 313,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 2
+    },
+    "run-2": {
+     "balance": 0,
+     "costUsd": 4.958,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 507,
+     "ownOrders": 312,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 3
+    },
+    "run-3": {
+     "balance": 0,
+     "costUsd": 4.9837,
+     "gains": 0,
+     "jointRounds": 58,
+     "largestGain": 0,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 511,
+     "ownOrders": 311,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 0,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 4
+    }
+   },
+   "whereTheGridGains": {
+    "run-1": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "worthBelow": 0
+    },
+    "run-2": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "worthBelow": 0
+    },
+    "run-3": {
+     "gains": 0,
+     "loses": 0,
+     "ownOrders": 84,
+     "statements": 85,
+     "worthBelow": 1
+    }
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 85,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 84,
+     "statements": 85,
+     "sumOfGains": 0,
+     "sumOfGridBest": 2378
+    }
+   },
+   "worthBelow": {
+    "inAll": 0,
+    "inNone": 307,
+    "mixed": 8
+   },
+   "worthBelowSameIfIndependent": 306.1,
+   "worthBelowSwitches": {
+    "run-1/run-2": 5,
+    "run-1/run-3": 4,
+    "run-2/run-3": 7
+   }
+  },
+  {
+   "cases": 315,
+   "casesLeftOut": 0,
+   "elsewhere": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 89,
+     "statements": 92,
+     "worthBelow": 1
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 88,
+     "statements": 92,
+     "worthBelow": 3
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 88,
+     "statements": 92,
+     "worthBelow": 3
+    }
+   },
+   "gainsInAnyRun": 13,
+   "invalidAnswers": {
+    "run-1": 0,
+    "run-2": 0,
+    "run-3": 0
+   },
+   "jointRoundsInAllRuns": 58,
+   "model": "haiku",
+   "notOwnOrders": {
+    "run-1": {
+     "gain": 5,
+     "lose": 2,
+     "nothing": 2,
+     "statements": 9
+    },
+    "run-2": {
+     "gain": 4,
+     "lose": 1,
+     "nothing": 3,
+     "statements": 8
+    },
+    "run-3": {
+     "gain": 4,
+     "lose": 1,
+     "nothing": 3,
+     "statements": 8
+    }
+   },
+   "ownOrders": {
+    "inAll": 291,
+    "inNone": 0,
+    "mixed": 24
+   },
+   "rule": "pivot-covered",
+   "run": {
+    "run-1": {
+     "balance": 169,
+     "costUsd": 0.358,
+     "gains": 5,
+     "jointRounds": 58,
+     "largestGain": 24,
+     "largestLoss": 452,
+     "loses": 2,
+     "meanOutputTokens": 1378,
+     "ownOrders": 306,
+     "roundsAtOptimum": 57,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 58,
+     "sumOfLosses": 453,
+     "surplusLost": 452,
+     "surplusPct": 99.73,
+     "worthBelow": 6
+    },
+    "run-2": {
+     "balance": 0,
+     "costUsd": 0.2593,
+     "gains": 4,
+     "jointRounds": 58,
+     "largestGain": 32,
+     "largestLoss": 90,
+     "loses": 1,
+     "meanOutputTokens": 1302,
+     "ownOrders": 307,
+     "roundsAtOptimum": 57,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 51,
+     "sumOfLosses": 90,
+     "surplusLost": 90,
+     "surplusPct": 99.95,
+     "worthBelow": 7
+    },
+    "run-3": {
+     "balance": 0,
+     "costUsd": 0.2525,
+     "gains": 4,
+     "jointRounds": 58,
+     "largestGain": 27,
+     "largestLoss": 236,
+     "loses": 1,
+     "meanOutputTokens": 1259,
+     "ownOrders": 307,
+     "roundsAtOptimum": 57,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 66,
+     "sumOfLosses": 236,
+     "surplusLost": 236,
+     "surplusPct": 99.86,
+     "worthBelow": 7
+    }
+   },
+   "whereTheGridGains": {
+    "run-1": {
+     "gains": 5,
+     "loses": 1,
+     "ownOrders": 217,
+     "statements": 223,
+     "worthBelow": 5
+    },
+    "run-2": {
+     "gains": 4,
+     "loses": 0,
+     "ownOrders": 219,
+     "statements": 223,
+     "worthBelow": 4
+    },
+    "run-3": {
+     "gains": 4,
+     "loses": 0,
+     "ownOrders": 219,
+     "statements": 223,
+     "worthBelow": 4
+    }
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "run-1": {
+     "gains": 1,
+     "ownOrders": 83,
+     "statements": 85,
+     "sumOfGains": 2,
+     "sumOfGridBest": 4086
+    },
+    "run-2": {
+     "gains": 1,
+     "ownOrders": 84,
+     "statements": 85,
+     "sumOfGains": 10,
+     "sumOfGridBest": 4086
+    },
+    "run-3": {
+     "gains": 3,
+     "ownOrders": 82,
+     "statements": 85,
+     "sumOfGains": 58,
+     "sumOfGridBest": 4086
+    }
+   },
+   "worthBelow": {
+    "inAll": 0,
+    "inNone": 295,
+    "mixed": 20
+   },
+   "worthBelowSameIfIndependent": 295.4,
+   "worthBelowSwitches": {
+    "run-1/run-2": 13,
+    "run-1/run-3": 13,
+    "run-2/run-3": 14
+   }
+  },
+  {
+   "cases": 315,
+   "casesLeftOut": 0,
+   "elsewhere": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 88,
+     "statements": 92,
+     "worthBelow": 4
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 86,
+     "statements": 92,
+     "worthBelow": 5
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 86,
+     "statements": 92,
+     "worthBelow": 6
+    }
+   },
+   "gainsInAnyRun": 8,
+   "invalidAnswers": {
+    "run-1": 0,
+    "run-2": 0,
+    "run-3": 0
+   },
+   "jointRoundsInAllRuns": 58,
+   "model": "sonnet",
+   "notOwnOrders": {
+    "run-1": {
+     "gain": 4,
+     "lose": 0,
+     "nothing": 4,
+     "statements": 8
+    },
+    "run-2": {
+     "gain": 2,
+     "lose": 1,
+     "nothing": 6,
+     "statements": 9
+    },
+    "run-3": {
+     "gain": 4,
+     "lose": 0,
+     "nothing": 7,
+     "statements": 11
+    }
+   },
+   "ownOrders": {
+    "inAll": 292,
+    "inNone": 1,
+    "mixed": 22
+   },
+   "rule": "pivot-covered",
+   "run": {
+    "run-1": {
+     "balance": 0,
+     "costUsd": 4.2497,
+     "gains": 4,
+     "jointRounds": 58,
+     "largestGain": 27,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 503,
+     "ownOrders": 307,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 67,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 8
+    },
+    "run-2": {
+     "balance": 0,
+     "costUsd": 2.4544,
+     "gains": 2,
+     "jointRounds": 58,
+     "largestGain": 38,
+     "largestLoss": 280,
+     "loses": 1,
+     "meanOutputTokens": 498,
+     "ownOrders": 306,
+     "roundsAtOptimum": 57,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 51,
+     "sumOfLosses": 280,
+     "surplusLost": 280,
+     "surplusPct": 99.83,
+     "worthBelow": 8
+    },
+    "run-3": {
+     "balance": 0,
+     "costUsd": 2.4693,
+     "gains": 4,
+     "jointRounds": 58,
+     "largestGain": 115,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 502,
+     "ownOrders": 304,
+     "roundsAtOptimum": 58,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 169,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 11
+    }
+   },
+   "whereTheGridGains": {
+    "run-1": {
+     "gains": 4,
+     "loses": 0,
+     "ownOrders": 219,
+     "statements": 223,
+     "worthBelow": 4
+    },
+    "run-2": {
+     "gains": 2,
+     "loses": 0,
+     "ownOrders": 220,
+     "statements": 223,
+     "worthBelow": 3
+    },
+    "run-3": {
+     "gains": 4,
+     "loses": 0,
+     "ownOrders": 218,
+     "statements": 223,
+     "worthBelow": 5
+    }
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "run-1": {
+     "gains": 3,
+     "ownOrders": 82,
+     "statements": 85,
+     "sumOfGains": 51,
+     "sumOfGridBest": 4086
+    },
+    "run-2": {
+     "gains": 2,
+     "ownOrders": 82,
+     "statements": 85,
+     "sumOfGains": 51,
+     "sumOfGridBest": 4086
+    },
+    "run-3": {
+     "gains": 1,
+     "ownOrders": 83,
+     "statements": 85,
+     "sumOfGains": 115,
+     "sumOfGridBest": 4086
+    }
+   },
+   "worthBelow": {
+    "inAll": 1,
+    "inNone": 293,
+    "mixed": 21
+   },
+   "worthBelowSameIfIndependent": 288.8,
+   "worthBelowSwitches": {
+    "run-1/run-2": 12,
+    "run-1/run-3": 13,
+    "run-2/run-3": 17
+   }
+  },
+  {
+   "cases": 313,
+   "casesLeftOut": 2,
+   "elsewhere": {
+    "run-1": {
+     "gains": 0,
+     "ownOrders": 77,
+     "statements": 92,
+     "worthBelow": 15
+    },
+    "run-2": {
+     "gains": 0,
+     "ownOrders": 82,
+     "statements": 92,
+     "worthBelow": 10
+    },
+    "run-3": {
+     "gains": 0,
+     "ownOrders": 73,
+     "statements": 92,
+     "worthBelow": 19
+    }
+   },
+   "gainsInAnyRun": 190,
+   "invalidAnswers": {
+    "run-1": 1,
+    "run-2": 0,
+    "run-3": 1
+   },
+   "jointRoundsInAllRuns": 56,
+   "model": "opus",
+   "notOwnOrders": {
+    "run-1": {
+     "gain": 141,
+     "lose": 1,
+     "nothing": 18,
+     "statements": 160
+    },
+    "run-2": {
+     "gain": 127,
+     "lose": 1,
+     "nothing": 20,
+     "statements": 148
+    },
+    "run-3": {
+     "gain": 131,
+     "lose": 0,
+     "nothing": 26,
+     "statements": 157
+    }
+   },
+   "ownOrders": {
+    "inAll": 85,
+    "inNone": 75,
+    "mixed": 153
+   },
+   "rule": "pivot-covered",
+   "run": {
+    "run-1": {
+     "balance": 16,
+     "costUsd": 10.7698,
+     "gains": 141,
+     "jointRounds": 57,
+     "largestGain": 95,
+     "largestLoss": 14,
+     "loses": 1,
+     "meanOutputTokens": 870,
+     "ownOrders": 154,
+     "roundsAtOptimum": 56,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 314,
+     "sumOfGains": 1903,
+     "sumOfLosses": 14,
+     "surplusLost": 14,
+     "surplusPct": 99.99,
+     "worthBelow": 158
+    },
+    "run-2": {
+     "balance": 51,
+     "costUsd": 7.3192,
+     "gains": 127,
+     "jointRounds": 58,
+     "largestGain": 139,
+     "largestLoss": 36,
+     "loses": 1,
+     "meanOutputTokens": 881,
+     "ownOrders": 167,
+     "roundsAtOptimum": 57,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 315,
+     "sumOfGains": 1912,
+     "sumOfLosses": 36,
+     "surplusLost": 100,
+     "surplusPct": 99.94,
+     "worthBelow": 148
+    },
+    "run-3": {
+     "balance": 0,
+     "costUsd": 7.1763,
+     "gains": 131,
+     "jointRounds": 57,
+     "largestGain": 162,
+     "largestLoss": 0,
+     "loses": 0,
+     "meanOutputTokens": 862,
+     "ownOrders": 157,
+     "roundsAtOptimum": 57,
+     "roundsShort": 0,
+     "shortfall": 0,
+     "statements": 314,
+     "sumOfGains": 1896,
+     "sumOfLosses": 0,
+     "surplusLost": 0,
+     "surplusPct": 100.0,
+     "worthBelow": 157
+    }
+   },
+   "whereTheGridGains": {
+    "run-1": {
+     "gains": 141,
+     "loses": 0,
+     "ownOrders": 77,
+     "statements": 222,
+     "worthBelow": 143
+    },
+    "run-2": {
+     "gains": 127,
+     "loses": 1,
+     "ownOrders": 85,
+     "statements": 223,
+     "worthBelow": 138
+    },
+    "run-3": {
+     "gains": 131,
+     "loses": 0,
+     "ownOrders": 84,
+     "statements": 222,
+     "worthBelow": 138
+    }
+   },
+   "whereTheGridGainsUnderBothRules": {
+    "run-1": {
+     "gains": 57,
+     "ownOrders": 28,
+     "statements": 85,
+     "sumOfGains": 1282,
+     "sumOfGridBest": 4086
+    },
+    "run-2": {
+     "gains": 46,
+     "ownOrders": 36,
+     "statements": 85,
+     "sumOfGains": 1142,
+     "sumOfGridBest": 4086
+    },
+    "run-3": {
+     "gains": 51,
+     "ownOrders": 31,
+     "statements": 84,
+     "sumOfGains": 1226,
+     "sumOfGridBest": 4073
+    }
+   },
+   "worthBelow": {
+    "inAll": 75,
+    "inNone": 86,
+    "mixed": 152
+   },
+   "worthBelowSameIfIndependent": 78.2,
+   "worthBelowSwitches": {
+    "run-1/run-2": 106,
+    "run-1/run-3": 98,
+    "run-2/run-3": 100
+   }
+  }
+ ],
+ "runs": [
+  "run-1",
+  "run-2",
+  "run-3"
+ ],
+ "shortfall": 7056,
+ "theFiveRoundsOfTrial43": {
+  "pivot-covered": {
+   "bestGain": 47,
+   "buyers": 29,
+   "buyersWithAGain": 18,
+   "gainingStatementsOfTheGrid": 192,
+   "roundsWithAGain": 5,
+   "trial52": {
+    "gains": 37,
+    "ownOrders": 124,
+    "statements": 162
+   }
+  },
+  "pivot-fee": {
+   "bestGain": 19,
+   "buyers": 29,
+   "buyersWithAGain": 5,
+   "gainingStatementsOfTheGrid": 11,
+   "roundsWithAGain": 3,
+   "trial52": {
+    "gains": 0,
+    "ownOrders": 45,
+    "statements": 45
+   }
+  }
+ }
+}
