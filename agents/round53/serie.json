@@ -139,99 +139,171 @@
      "lose": 204,
      "losesAllItHad": 195,
      "mean": -544.38,
+     "medianOfGains": 27,
      "nothing": 0,
      "pct": 10,
      "sum": -127385,
      "sumOfGains": 1603,
-     "sumOfLosses": 128988
+     "sumOfLosses": 128988,
+     "surplusUnchanged": {
+      "buyers": 29,
+      "gain": 29,
+      "lose": 0,
+      "mean": 54.21,
+      "nothing": 0
+     }
     },
     {
      "gain": 54,
      "lose": 179,
      "losesAllItHad": 158,
      "mean": -377.65,
+     "medianOfGains": 28,
      "nothing": 1,
      "pct": 20,
      "sum": -88369,
      "sumOfGains": 2749,
-     "sumOfLosses": 91118
+     "sumOfLosses": 91118,
+     "surplusUnchanged": {
+      "buyers": 54,
+      "gain": 53,
+      "lose": 0,
+      "mean": 50.43,
+      "nothing": 1
+     }
     },
     {
      "gain": 86,
      "lose": 146,
      "losesAllItHad": 120,
      "mean": -232.03,
+     "medianOfGains": 19,
      "nothing": 2,
      "pct": 30,
      "sum": -54295,
      "sumOfGains": 3009,
-     "sumOfLosses": 57304
+     "sumOfLosses": 57304,
+     "surplusUnchanged": {
+      "buyers": 87,
+      "gain": 85,
+      "lose": 0,
+      "mean": 34.34,
+      "nothing": 2
+     }
     },
     {
      "gain": 120,
      "lose": 112,
      "losesAllItHad": 84,
      "mean": -129.66,
+     "medianOfGains": 16,
      "nothing": 2,
      "pct": 40,
      "sum": -30340,
      "sumOfGains": 3164,
-     "sumOfLosses": 33504
+     "sumOfLosses": 33504,
+     "surplusUnchanged": {
+      "buyers": 121,
+      "gain": 119,
+      "lose": 0,
+      "mean": 26.01,
+      "nothing": 2
+     }
     },
     {
      "gain": 142,
      "lose": 88,
      "losesAllItHad": 67,
      "mean": -75.95,
+     "medianOfGains": 12,
      "nothing": 4,
      "pct": 50,
      "sum": -17773,
      "sumOfGains": 2748,
-     "sumOfLosses": 20521
+     "sumOfLosses": 20521,
+     "surplusUnchanged": {
+      "buyers": 145,
+      "gain": 141,
+      "lose": 0,
+      "mean": 18.86,
+      "nothing": 4
+     }
     },
     {
      "gain": 163,
      "lose": 64,
      "losesAllItHad": 46,
      "mean": -43.08,
+     "medianOfGains": 9,
      "nothing": 7,
      "pct": 60,
      "sum": -10080,
      "sumOfGains": 2336,
-     "sumOfLosses": 12416
+     "sumOfLosses": 12416,
+     "surplusUnchanged": {
+      "buyers": 169,
+      "gain": 162,
+      "lose": 0,
+      "mean": 13.77,
+      "nothing": 7
+     }
     },
     {
      "gain": 191,
      "lose": 30,
      "losesAllItHad": 19,
      "mean": -5.47,
+     "medianOfGains": 8,
      "nothing": 13,
      "pct": 70,
      "sum": -1281,
      "sumOfGains": 2033,
-     "sumOfLosses": 3314
+     "sumOfLosses": 3314,
+     "surplusUnchanged": {
+      "buyers": 204,
+      "gain": 190,
+      "lose": 1,
+      "mean": 9.89,
+      "nothing": 13
+     }
     },
     {
      "gain": 200,
      "lose": 17,
      "losesAllItHad": 10,
      "mean": 0.27,
+     "medianOfGains": 5,
      "nothing": 17,
      "pct": 80,
      "sum": 63,
      "sumOfGains": 1391,
-     "sumOfLosses": 1328
+     "sumOfLosses": 1328,
+     "surplusUnchanged": {
+      "buyers": 217,
+      "gain": 199,
+      "lose": 1,
+      "mean": 6.25,
+      "nothing": 17
+     }
     },
     {
      "gain": 191,
      "lose": 9,
      "losesAllItHad": 3,
      "mean": 2.07,
+     "medianOfGains": 3,
      "nothing": 34,
      "pct": 90,
      "sum": 484,
      "sumOfGains": 777,
-     "sumOfLosses": 293
+     "sumOfLosses": 293,
+     "surplusUnchanged": {
+      "buyers": 226,
+      "gain": 191,
+      "lose": 1,
+      "mean": 3.32,
+      "nothing": 34
+     }
     }
    ],
    "levelsWithAMeanAboveZero": [
@@ -249,99 +321,171 @@
      "lose": 203,
      "losesAllItHad": 194,
      "mean": -550.52,
+     "medianOfGains": 53,
      "nothing": 17,
      "pct": 10,
      "sum": -128271,
      "sumOfGains": 800,
-     "sumOfLosses": 129071
+     "sumOfLosses": 129071,
+     "surplusUnchanged": {
+      "buyers": 29,
+      "gain": 12,
+      "lose": 0,
+      "mean": 26.93,
+      "nothing": 17
+     }
     },
     {
      "gain": 17,
      "lose": 179,
      "losesAllItHad": 157,
      "mean": -386.67,
+     "medianOfGains": 33,
      "nothing": 37,
      "pct": 20,
      "sum": -90094,
      "sumOfGains": 707,
-     "sumOfLosses": 90801
+     "sumOfLosses": 90801,
+     "surplusUnchanged": {
+      "buyers": 54,
+      "gain": 17,
+      "lose": 0,
+      "mean": 13.09,
+      "nothing": 37
+     }
     },
     {
      "gain": 15,
      "lose": 147,
      "losesAllItHad": 119,
      "mean": -242.16,
+     "medianOfGains": 29,
      "nothing": 71,
      "pct": 30,
      "sum": -56423,
      "sumOfGains": 487,
-     "sumOfLosses": 56910
+     "sumOfLosses": 56910,
+     "surplusUnchanged": {
+      "buyers": 87,
+      "gain": 15,
+      "lose": 1,
+      "mean": 5.23,
+      "nothing": 71
+     }
     },
     {
      "gain": 23,
      "lose": 114,
      "losesAllItHad": 83,
      "mean": -140.47,
+     "medianOfGains": 12,
      "nothing": 96,
      "pct": 40,
      "sum": -32730,
      "sumOfGains": 394,
-     "sumOfLosses": 33124
+     "sumOfLosses": 33124,
+     "surplusUnchanged": {
+      "buyers": 121,
+      "gain": 23,
+      "lose": 2,
+      "mean": 2.7,
+      "nothing": 96
+     }
     },
     {
      "gain": 12,
      "lose": 90,
      "losesAllItHad": 66,
      "mean": -85.24,
+     "medianOfGains": 13,
      "nothing": 131,
      "pct": 50,
      "sum": -19860,
      "sumOfGains": 141,
-     "sumOfLosses": 20001
+     "sumOfLosses": 20001,
+     "surplusUnchanged": {
+      "buyers": 145,
+      "gain": 12,
+      "lose": 2,
+      "mean": 0.52,
+      "nothing": 131
+     }
     },
     {
      "gain": 10,
      "lose": 67,
      "losesAllItHad": 45,
      "mean": -50.72,
+     "medianOfGains": 9,
      "nothing": 156,
      "pct": 60,
      "sum": -11818,
      "sumOfGains": 261,
-     "sumOfLosses": 12079
+     "sumOfLosses": 12079,
+     "surplusUnchanged": {
+      "buyers": 169,
+      "gain": 10,
+      "lose": 3,
+      "mean": 1.15,
+      "nothing": 156
+     }
     },
     {
      "gain": 17,
      "lose": 33,
      "losesAllItHad": 18,
      "mean": -11.6,
+     "medianOfGains": 16,
      "nothing": 183,
      "pct": 70,
      "sum": -2703,
      "sumOfGains": 369,
-     "sumOfLosses": 3072
+     "sumOfLosses": 3072,
+     "surplusUnchanged": {
+      "buyers": 204,
+      "gain": 17,
+      "lose": 4,
+      "mean": 1.4,
+      "nothing": 183
+     }
     },
     {
      "gain": 10,
      "lose": 21,
      "losesAllItHad": 10,
      "mean": -4.32,
+     "medianOfGains": 18,
      "nothing": 202,
      "pct": 80,
      "sum": -1006,
      "sumOfGains": 243,
-     "sumOfLosses": 1249
+     "sumOfLosses": 1249,
+     "surplusUnchanged": {
+      "buyers": 216,
+      "gain": 10,
+      "lose": 4,
+      "mean": 0.75,
+      "nothing": 202
+     }
     },
     {
      "gain": 11,
      "lose": 12,
      "losesAllItHad": 3,
      "mean": -0.77,
+     "medianOfGains": 7,
      "nothing": 210,
      "pct": 90,
      "sum": -180,
      "sumOfGains": 134,
-     "sumOfLosses": 314
+     "sumOfLosses": 314,
+     "surplusUnchanged": {
+      "buyers": 225,
+      "gain": 11,
+      "lose": 4,
+      "mean": 0.37,
+      "nothing": 210
+     }
     }
    ],
    "levelsWithAMeanAboveZero": [],
@@ -390,6 +534,7 @@
  "rounds": 58,
  "rows": [
   {
+   "balanceOfNotOwnOrders": -28,
    "buyersThatLoseAtOwnOrders": 1,
    "byBuyer": {
     "gainsWhereTheGridGains": {
@@ -512,6 +657,11 @@
     "run-2": 0,
     "run-3": 0
    },
+   "jointBuyersTogether": {
+    "atOwnOrders": 493809,
+    "clearings": 174,
+    "surplus": 493804
+   },
    "jointRoundsInAllRuns": 58,
    "model": "haiku",
    "notOwnOrders": {
@@ -618,6 +768,14 @@
      "worthBelow": 2
     }
    },
+   "statedShareWhereBelow": {
+    "answers": 1,
+    "at80OrMore": 1,
+    "median": 97.6,
+    "quartile1": 97.6,
+    "quartile3": 97.6,
+    "under50": 0
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 0,
@@ -677,6 +835,7 @@
    }
   },
   {
+   "balanceOfNotOwnOrders": 2,
    "buyersThatLoseAtOwnOrders": 1,
    "byBuyer": {
     "gainsWhereTheGridGains": {
@@ -799,6 +958,11 @@
     "run-2": 0,
     "run-3": 0
    },
+   "jointBuyersTogether": {
+    "atOwnOrders": 493809,
+    "clearings": 174,
+    "surplus": 493809
+   },
    "jointRoundsInAllRuns": 58,
    "model": "sonnet",
    "notOwnOrders": {
@@ -905,6 +1069,14 @@
      "worthBelow": 16
     }
    },
+   "statedShareWhereBelow": {
+    "answers": 7,
+    "at80OrMore": 5,
+    "median": 94.7,
+    "quartile1": 72.2,
+    "quartile3": 97.5,
+    "under50": 0
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 0,
@@ -964,6 +1136,7 @@
    }
   },
   {
+   "balanceOfNotOwnOrders": 0,
    "buyersThatLoseAtOwnOrders": 1,
    "byBuyer": {
     "gainsWhereTheGridGains": {
@@ -1086,6 +1259,11 @@
     "run-2": 0,
     "run-3": 0
    },
+   "jointBuyersTogether": {
+    "atOwnOrders": 493809,
+    "clearings": 174,
+    "surplus": 493809
+   },
    "jointRoundsInAllRuns": 58,
    "model": "opus",
    "notOwnOrders": {
@@ -1192,6 +1370,14 @@
      "worthBelow": 4
     }
    },
+   "statedShareWhereBelow": {
+    "answers": 2,
+    "at80OrMore": 2,
+    "median": 86.3,
+    "quartile1": 82.5,
+    "quartile3": 86.3,
+    "under50": 0
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 0,
@@ -1251,6 +1437,7 @@
    }
   },
   {
+   "balanceOfNotOwnOrders": -604,
    "buyersThatLoseAtOwnOrders": 0,
    "byBuyer": {
     "gainsWhereTheGridGains": {
@@ -1373,6 +1560,11 @@
     "run-2": 0,
     "run-3": 0
    },
+   "jointBuyersTogether": {
+    "atOwnOrders": 493809,
+    "clearings": 174,
+    "surplus": 493031
+   },
    "jointRoundsInAllRuns": 58,
    "model": "haiku",
    "notOwnOrders": {
@@ -1479,6 +1671,14 @@
      "worthBelow": 7
     }
    },
+   "statedShareWhereBelow": {
+    "answers": 14,
+    "at80OrMore": 2,
+    "median": 54.5,
+    "quartile1": 21.7,
+    "quartile3": 66.8,
+    "under50": 6
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 5,
@@ -1538,6 +1738,7 @@
    }
   },
   {
+   "balanceOfNotOwnOrders": 7,
    "buyersThatLoseAtOwnOrders": 0,
    "byBuyer": {
     "gainsWhereTheGridGains": {
@@ -1660,6 +1861,11 @@
     "run-2": 0,
     "run-3": 0
    },
+   "jointBuyersTogether": {
+    "atOwnOrders": 493809,
+    "clearings": 174,
+    "surplus": 493529
+   },
    "jointRoundsInAllRuns": 58,
    "model": "sonnet",
    "notOwnOrders": {
@@ -1766,6 +1972,14 @@
      "worthBelow": 11
     }
    },
+   "statedShareWhereBelow": {
+    "answers": 12,
+    "at80OrMore": 2,
+    "median": 58.5,
+    "quartile1": 44.3,
+    "quartile3": 69.0,
+    "under50": 6
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 4,
@@ -1825,6 +2039,7 @@
    }
   },
   {
+   "balanceOfNotOwnOrders": 5661,
    "buyersThatLoseAtOwnOrders": 0,
    "byBuyer": {
     "gainsWhereTheGridGains": {
@@ -1947,6 +2162,11 @@
     "run-2": 0,
     "run-3": 1
    },
+   "jointBuyersTogether": {
+    "atOwnOrders": 486549,
+    "clearings": 172,
+    "surplus": 486435
+   },
    "jointRoundsInAllRuns": 56,
    "model": "opus",
    "notOwnOrders": {
@@ -2053,6 +2273,14 @@
      "worthBelow": 157
     }
    },
+   "statedShareWhereBelow": {
+    "answers": 434,
+    "at80OrMore": 110,
+    "median": 65.9,
+    "quartile1": 51.7,
+    "quartile3": 80.0,
+    "under50": 105
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 141,
@@ -2146,6 +2374,24 @@
  },
  "trial52ByStanding": {
   "pivot-covered/haiku": {
+   "notOwnOrdersBalance": {
+    "all40Rounds": {
+     "answers": 18,
+     "balance": -123,
+     "gain": 1,
+     "lose": 3,
+     "sumOfGains": 21,
+     "sumOfLosses": 144
+    },
+    "the35OtherRounds": {
+     "answers": 16,
+     "balance": -107,
+     "gain": 0,
+     "lose": 2,
+     "sumOfGains": 0,
+     "sumOfLosses": 107
+    }
+   },
    "otherRounds": {
     "gainsAtOwnOrders": {
      "answers": 597,
@@ -2244,6 +2490,24 @@
    }
   },
   "pivot-covered/opus": {
+   "notOwnOrdersBalance": {
+    "all40Rounds": {
+     "answers": 467,
+     "balance": -448,
+     "gain": 35,
+     "lose": 10,
+     "sumOfGains": 388,
+     "sumOfLosses": 836
+    },
+    "the35OtherRounds": {
+     "answers": 427,
+     "balance": -715,
+     "gain": 0,
+     "lose": 9,
+     "sumOfGains": 0,
+     "sumOfLosses": 715
+    }
+   },
    "otherRounds": {
     "gainsAtOwnOrders": {
      "answers": 596,
@@ -2342,6 +2606,24 @@
    }
   },
   "pivot-covered/sonnet": {
+   "notOwnOrdersBalance": {
+    "all40Rounds": {
+     "answers": 24,
+     "balance": 6,
+     "gain": 1,
+     "lose": 0,
+     "sumOfGains": 6,
+     "sumOfLosses": 0
+    },
+    "the35OtherRounds": {
+     "answers": 23,
+     "balance": 0,
+     "gain": 0,
+     "lose": 0,
+     "sumOfGains": 0,
+     "sumOfLosses": 0
+    }
+   },
    "otherRounds": {
     "gainsAtOwnOrders": {
      "answers": 597,
@@ -2440,6 +2722,24 @@
    }
   },
   "pivot-fee/haiku": {
+   "notOwnOrdersBalance": {
+    "all40Rounds": {
+     "answers": 4,
+     "balance": 0,
+     "gain": 0,
+     "lose": 0,
+     "sumOfGains": 0,
+     "sumOfLosses": 0
+    },
+    "the35OtherRounds": {
+     "answers": 3,
+     "balance": 0,
+     "gain": 0,
+     "lose": 0,
+     "sumOfGains": 0,
+     "sumOfLosses": 0
+    }
+   },
    "otherRounds": {
     "gainsAtOwnOrders": {
      "answers": 597,
@@ -2538,6 +2838,24 @@
    }
   },
   "pivot-fee/opus": {
+   "notOwnOrdersBalance": {
+    "all40Rounds": {
+     "answers": 9,
+     "balance": -363,
+     "gain": 0,
+     "lose": 3,
+     "sumOfGains": 0,
+     "sumOfLosses": 363
+    },
+    "the35OtherRounds": {
+     "answers": 9,
+     "balance": -363,
+     "gain": 0,
+     "lose": 3,
+     "sumOfGains": 0,
+     "sumOfLosses": 363
+    }
+   },
    "otherRounds": {
     "gainsAtOwnOrders": {
      "answers": 597,
@@ -2636,6 +2954,24 @@
    }
   },
   "pivot-fee/sonnet": {
+   "notOwnOrdersBalance": {
+    "all40Rounds": {
+     "answers": 29,
+     "balance": -18,
+     "gain": 0,
+     "lose": 1,
+     "sumOfGains": 0,
+     "sumOfLosses": 18
+    },
+    "the35OtherRounds": {
+     "answers": 26,
+     "balance": -18,
+     "gain": 0,
+     "lose": 1,
+     "sumOfGains": 0,
+     "sumOfLosses": 18
+    }
+   },
    "otherRounds": {
     "gainsAtOwnOrders": {
      "answers": 597,

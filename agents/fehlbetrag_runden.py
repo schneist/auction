@@ -152,7 +152,11 @@ def schnitte_zusammen(drawn, out_dir, grid):
         for i, pct in enumerate(PCTS):
             gains = [x[rule]["gain"][i] for x in keeps]
             lost_all = sum(x[rule]["gain"][i] == -x[rule]["atOwnOrders"] for x in keeps)
+            same = [x[rule]["gain"][i] for x in keeps if x[rule]["surplusLost"][i] == 0]    # the cut leaves the clearing's surplus as it was
+            kept = {"buyers": len(same), "gain": sum(v > 0 for v in same), "lose": sum(v < 0 for v in same), "nothing": sum(v == 0 for v in same),
+                    "mean": round(sum(same) / len(same), 2) if same else None}
             levels.append({"pct": pct, "gain": sum(v > 0 for v in gains), "lose": sum(v < 0 for v in gains), "nothing": sum(v == 0 for v in gains),
+                           "surplusUnchanged": kept, "medianOfGains": sorted(v for v in gains if v > 0)[sum(v > 0 for v in gains) // 2] if any(v > 0 for v in gains) else None,
                            "losesAllItHad": lost_all, "sum": sum(gains), "mean": round(sum(gains) / len(gains), 2),
                            "sumOfGains": sum(v for v in gains if v > 0), "sumOfLosses": -sum(v for v in gains if v < 0)})
         summary[rule] = {"buyers": len(rows), "buyersThatGainAtOwnOrders": len(keeps), "sumAtOwnOrders": sum(x[rule]["atOwnOrders"] for x in keeps),

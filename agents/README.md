@@ -2775,6 +2775,36 @@ of the other rule, the level beside the best one, the bound at a quarter of the 
 model. Duration of the cuts: 25 minutes on one core said before, from the file times of the grid in every
 setting (ase `tools/dauer-hochrechnen.py`, L#49); the four parts took 1859 s together.
 
+After the second independent reader (ase, Teil 8; no number wrong, 9 sentences too strong). His own figures,
+computed here by the scripts (`round53/serie.json`, `round53/schnitte.json`), no model call:
+
+- Where the rounds are not chosen for their deficit. The 58 rounds here are short by choice; there the 465 answers
+  of opus under `pivot-covered` that are not the own orders gain 5661 on balance, each taken alone. On the 40
+  rounds of trial 52 (all rounds with a discount) the 467 such answers gain in 35 cases (sum 388) and lose in 10
+  (sum 836): a balance of -448. In its 35 rounds that are not short none of 427 gains and 9 lose (-715). So
+  "stating less pays under `pivot-covered`" holds in short rounds and for a buyer taken alone; over rounds as they
+  are drawn, what opus does lost.
+- How far below. Where opus states a worth below the true one for a buyer that gains at its own orders (434
+  answers), the stated worth is 65.9 % of the true one at the median (quartiles 51.7 and 80.0); 110 answers are
+  at 80 % or more, 105 under 50 %. These are not small cuts.
+- Cuts that leave the surplus of the clearing as it was (the order is still done as before), at 80 %: under
+  `pivot-covered` 199 of 217 buyers gain, 1 loses, 17 have no change (mean 6.25); under `pivot-fee` 10 of 216
+  gain, 4 lose, 202 have no change (mean 0.75). With this condition the mean under `pivot-fee` is above zero at
+  all nine levels (0.37 at 90 % to 26.93 at 10 %), so "nothing to gain under the fee" is not what the cuts show:
+  no level gains on average over all buyers served, because the cuts that change the clearing lose. The median
+  gain of a gaining cut under `pivot-covered` is 5 at 80 % and 3 at 90 %. The level of 80 % is the one with the
+  most gaining buyers under `pivot-covered` (200) and was chosen after the results.
+- All buyers at once (the joint clearings of a run, opus, `pivot-covered`, 172 clearings): the surplus is 486435
+  against 486549 at the own orders, 114 lower (14, 100 and 0 in the three runs). The reader gave 486368 and 181
+  lower; the scripts do not give that figure from any model (haiku 778 lower, sonnet 280), it is not taken over.
+  What the buyers together gain or lose with all statements at once is not counted here.
+
+Counter-checks for these in `anhang_c.py`, nine, each red for the expected reason: the level beside 80 %, the mean
+of the other rule, the cross settlement of another model, the other count by buyer (232 for 221), the rules
+swapped in the 400 rounds, all cuts counted for those with the surplus unchanged (234, 200, 17, 17), the gains
+for the lower statements (221 for 232), the 35 other rounds for all 40 of trial 52, the most gaining level under
+the other rule.
+
 `anhang_c.py` and `anhang_d.py` now hold trial 53: Appendix C has a part C.3 (the 58 rounds, the finer grid, the
 cells of the three runs, the same 85 buyers under both rules) and says in C.2 what the finer grid finds on the 5
 rounds of trial 43; Appendix D has the series (5670 calls, 63.70 USD). All series with the three models: 25863

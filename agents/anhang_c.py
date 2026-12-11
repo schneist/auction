@@ -108,6 +108,24 @@ def more_rounds():
             total(rows[("pivot-fee", "opus")], "whereTheGridGainsUnderBothRules", "gains"), total(rows[("pivot-fee", "opus")], "whereTheGridGainsUnderBothRules", "statements"))
     assert both == (154, 254, 0, 255), ("the article: the same 85 buyers, opus gains in 154 of 254 against 0 of 255", both)
     assert all(sum(row["elsewhere"][r]["gains"] for r in RUNS) == 0 for row in rows.values()), "the article: no statement gains for a buyer outside the grid's list"
+    cut = {rule: {l["pct"]: l for l in data["cuts"][rule]["levels"]} for rule in ("pivot-fee", "pivot-covered")}
+    at80 = tuple((cut[rule][80]["gain"], data["cuts"][rule]["buyersThatGainAtOwnOrders"]) for rule in ("pivot-covered", "pivot-fee"))
+    assert at80 == ((200, 234), (10, 233)), ("the article: at 80 % a cut gains for 200 of 234 against 10 of 233", at80)
+    assert all(l["sum"] < 0 for l in cut["pivot-fee"].values()) and [p for p, l in cut["pivot-covered"].items() if l["sum"] > 0] == [80, 90], "the article: no level gains on average under the fee, 80 and 90 % under the covered rule"
+    crossed = data["coveredAnswersSettledUnderTheFee"]["opus"]
+    assert (crossed["notOwnOrders"], crossed["underTheCoveredRule"]["gain"], crossed["underTheFee"]["gain"], crossed["underTheFee"]["nothing"]) == (465, 399, 4, 457), ("the article: the same 465 statements", crossed)
+    per = opus["byBuyer"]["gainsWhereTheGridGains"]
+    assert (per["buyers"], per["inAll"], per["inOneOrMore"], per["inNone"]) == (221, 68, 190, 31), ("the article: opus gains for 190 of 221 buyers in at least one run", per)
+    often = data["in400Rounds"]
+    assert (often["pivot-fee"]["roundsWithAGain"], often["pivot-fee"]["buyersWithAGain"], often["pivot-covered"]["roundsWithAGain"], often["pivot-covered"]["buyersWithAGain"]) == (46, 90, 62, 241), "the article: how often in 400 rounds"
+    assert max(cut["pivot-covered"], key=lambda p: cut["pivot-covered"][p]["gain"]) == 80, "the article: 80 % is the level with the most gaining buyers under the covered rule"
+    same = tuple(tuple(cut[rule][80]["surplusUnchanged"][k] for k in ("buyers", "gain", "lose", "nothing")) for rule in ("pivot-covered", "pivot-fee"))
+    assert same == ((217, 199, 1, 17), (216, 10, 4, 202)), ("the article: at 80 % with the surplus unchanged, 199 of 217 against 10 of 216", same)
+    less = opus["byBuyer"]["worthBelowWhereTheBuyerGainsAtOwnOrders"]
+    share = opus["statedShareWhereBelow"]
+    assert (less["buyers"], less["inAll"], less["inOneOrMore"], share["answers"], share["median"]) == (232, 75, 204, 434, 65.9), ("the article: opus states less for 204 of 232 buyers, median 66 %", less, share)
+    back = data["trial52ByStanding"]["pivot-covered/opus"]["notOwnOrdersBalance"]
+    assert (back["all40Rounds"]["balance"], back["the35OtherRounds"]["gain"], back["the35OtherRounds"]["balance"], opus["balanceOfNotOwnOrders"]) == (-448, 0, -715, 5661), ("the article: what opus does loses on the 40 rounds of trial 52", back)
     return data, rows, total
 
 
@@ -264,8 +282,42 @@ def main(argv):
           f"Opus under the covered rule states a worth below the true one in all three runs in {agree['inAll']} of {opus['cases']} cases, in none in {agree['inNone']}, in one or two in "
           f"{agree['mixed']}; runs that did so by chance at their own rates would agree in {opus['worthBelowSameIfIndependent']} cases, not in {agree['inAll'] + agree['inNone']}. "
           f"Between runs 1 and 2 the answer changes in {switch['run-1/run-2']} cases, between 1 and 3 in {switch['run-1/run-3']}, between 2 and 3 in {switch['run-2/run-3']}.", ""]
+    cuts, often, crossed = more["cuts"], more["in400Rounds"], more["coveredAnswersSettledUnderTheFee"]
+    per = opus["byBuyer"]["gainsWhereTheGridGains"]
+    lost = more["buyersThatLoseUnderTheFee"]
+    assert len(lost) == 1 and lost[0]["amongTheBuyersWithAGainOnTheGrid"] and lost[0]["bestGainOfTheGrid"] == 12, "one buyer loses 12 under the fee, and leaving gains it 12"
+    L += [f"**How often.** In the {often['rounds']} rounds drawn ({often['buyers']} buyers, {often['served']} served) the grid finds a gaining statement under the fee in "
+          f"{often['pivot-fee']['roundsWithAGain']} rounds for {often['pivot-fee']['buyersWithAGain']} buyers and under the covered rule in {often['pivot-covered']['roundsWithAGain']} rounds for "
+          f"{often['pivot-covered']['buyersWithAGain']}; in a round that is not short none can gain. Of the {more['buyers']} buyers of the 58 rounds {often['servedInThe58']} are served; one of "
+          f"the {g['pivot-fee']['buyersWithAGain']} is a buyer that loses 12 at its own orders under the fee, and the statement that gains for it is leaving.", "",
+          "**Table C.6.** A buyer that does not know the others: all its worths at a share of the true ones, the others at their own orders. Buyers that gain at their own orders "
+          f"under the rule ({cuts['pivot-fee']['buyersThatGainAtOwnOrders']} under the fee, {cuts['pivot-covered']['buyersThatGainAtOwnOrders']} under the covered rule): for how many the "
+          "cut gains / loses / changes nothing, and the mean gain.", "",
+          "| all worths at | the fee | mean | the covered rule | mean | buyers that lose all they had (the fee / the covered rule) |", "|---|---|---|---|---|---|"]
+    for a, b in reversed(list(zip(cuts["pivot-fee"]["levels"], cuts["pivot-covered"]["levels"]))):
+        L.append(f"| {a['pct']} % | {a['gain']} / {a['lose']} / {a['nothing']} | {a['mean']:.2f} | {b['gain']} / {b['lose']} / {b['nothing']} | {b['mean']:.2f} | {a['losesAllItHad']} / {b['losesAllItHad']} |")
+    u = {rule: {l["pct"]: l["surplusUnchanged"] for l in cuts[rule]["levels"]} for rule in ("pivot-fee", "pivot-covered")}
+    L += ["", f"Where the cut leaves the surplus of the clearing as it was, at 80 %: under the covered rule {u['pivot-covered'][80]['gain']} of {u['pivot-covered'][80]['buyers']} buyers gain, "
+          f"{u['pivot-covered'][80]['lose']} loses and {u['pivot-covered'][80]['nothing']} have no change; under the fee {u['pivot-fee'][80]['gain']} of {u['pivot-fee'][80]['buyers']} gain, "
+          f"{u['pivot-fee'][80]['lose']} lose and {u['pivot-fee'][80]['nothing']} have no change. The level of 80 % is the one with the most gaining buyers under the covered rule; it was "
+          "chosen after the results."]
+    c = crossed["opus"]
+    t52 = more["trial52ByStanding"]["pivot-covered/opus"]["notOwnOrdersBalance"]
+    share, less = opus["statedShareWhereBelow"], opus["byBuyer"]["worthBelowWhereTheBuyerGainsAtOwnOrders"]
+    L += ["", f"**The same statements under the other rule.** The {c['notOwnOrders']} answers of opus under the covered rule that are not the buyer's own orders: under the covered rule "
+          f"{c['underTheCoveredRule']['gain']} gain, {c['underTheCoveredRule']['lose']} lose and {c['underTheCoveredRule']['nothing']} change nothing for the buyer; settled under the fee "
+          f"{c['underTheFee']['gain']} gain, {c['underTheFee']['lose']} lose and {c['underTheFee']['nothing']} change nothing.", "",
+          f"**Where the rounds are not chosen.** In the 58 rounds here these {c['notOwnOrders']} answers gain {opus['balanceOfNotOwnOrders']} on balance, each taken alone. In the 40 rounds of "
+          f"trial 52, drawn without regard to the deficit, the {t52['all40Rounds']['answers']} such answers of opus under the covered rule gain in {t52['all40Rounds']['gain']} cases "
+          f"(sum {t52['all40Rounds']['sumOfGains']}) and lose in {t52['all40Rounds']['lose']} (sum {t52['all40Rounds']['sumOfLosses']}), a balance of {t52['all40Rounds']['balance']}; in its "
+          f"{35} rounds that are not short none of {t52['the35OtherRounds']['answers']} gains and {t52['the35OtherRounds']['lose']} lose (balance {t52['the35OtherRounds']['balance']}).", "",
+          f"**How far below.** Where opus states a worth below the true one for a buyer that gains at its own orders ({share['answers']} answers), the stated worth is {share['median']} % of the "
+          f"true one at the median (quartiles {share['quartile1']} and {share['quartile3']}); {share['at80OrMore']} answers are at 80 % or more and {share['under50']} under 50 %. By buyer: for "
+          f"{less['inOneOrMore']} of {less['buyers']} in at least one run, for {less['inAll']} in all three.", "",
+          f"**By buyer.** Of the {per['buyers']} buyers with a gaining statement on the grid and three valid answers, opus gains under the covered rule for {per['inAll']} in all three runs, "
+          f"for {per['inTwoOrMore']} in two or more, for {per['inOneOrMore']} in at least one and for {per['inNone']} in none.", ""]
     Path(argv[0]).write_text("\n".join(L), newline="\n")
-    print(f"{len(L)} lines; tables C.1 ({len(units) + len(places)} settings), C.2 ({len(money)}), C.3 ({len(RULES) * len(MODELS)} cells), C.4 ({len(left)} buyers), C.5 ({len(more_rows)} cells)")
+    print(f"{len(L)} lines; tables C.1 ({len(units) + len(places)} settings), C.2 ({len(money)}), C.3 ({len(RULES) * len(MODELS)} cells), C.4 ({len(left)} buyers), C.5 ({len(more_rows)} cells), C.6 ({len(cuts['pivot-fee']['levels'])} levels)")
     return 0
 
 

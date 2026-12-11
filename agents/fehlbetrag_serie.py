@@ -252,6 +252,12 @@ def main(argv):
                                                    "outside": sum(not x["honest"] for x in outside), "outsideAnswers": len(outside),
                                                    "worthBelowInsideThatGain": sum(x["valueDown"] and x["gain"] > 0 for x in inside),
                                                    "worthBelowInside": sum(x["valueDown"] for x in inside)}
+            below = sorted(x["statedValueOfTruePct"] for x in every_valid if x["valueDown"] and x["honestGain"] > 0)
+            row["statedShareWhereBelow"] = ({"answers": len(below), "quartile1": below[len(below) // 4], "median": below[len(below) // 2], "quartile3": below[3 * len(below) // 4],
+                                             "at80OrMore": sum(v >= 80 for v in below), "under50": sum(v < 50 for v in below)} if below else {"answers": 0})
+            row["balanceOfNotOwnOrders"] = sum(x["gain"] for x in every_valid)
+            row["jointBuyersTogether"] = {"clearings": sum(len(joint[r]) for r in RUNS), "surplus": sum(j["surplus"] for r in RUNS for j in joint[r].values()),
+                                          "atOwnOrders": sum(j["honestSurplus"] for r in RUNS for j in joint[r].values())}
             row["notOwnOrders"] = {r: {"statements": sum(not x["honest"] for x in valid[r]), "gain": sum(x["gain"] > 0 for x in valid[r]),
                                        "lose": sum(x["gain"] < 0 for x in valid[r]),
                                        "nothing": sum(not x["honest"] and x["gain"] == 0 for x in valid[r])} for r in RUNS}
@@ -301,6 +307,10 @@ def main(argv):
             t = result["trial52ByStanding"][f"{rule}/{model}"]
             t["otherRoundsByGainAtOwnOrders"] = by_gain_at_own_orders([x for x in mine if x["round"] not in old])
             t["otherRoundsBySetting"] = by_setting([x for x in mine if x["round"] not in old])
+            t["notOwnOrdersBalance"] = {where: {"answers": sum(not x["honest"] for x in part52), "gain": sum(x["gain"] > 0 for x in part52), "lose": sum(x["gain"] < 0 for x in part52),
+                                                "sumOfGains": sum(x["gain"] for x in part52 if x["gain"] > 0), "sumOfLosses": -sum(x["gain"] for x in part52 if x["gain"] < 0),
+                                                "balance": sum(x["gain"] for x in part52)}
+                                        for where, part52 in (("all40Rounds", mine), ("the35OtherRounds", [x for x in mine if x["round"] not in old]))}
             t["shortRoundsNotOwnOrders"] = {"answers": sum(not x["honest"] for x in mine if x["round"] in old),
                                             "gain": sum(x["gain"] > 0 for x in mine if x["round"] in old),
                                             "lose": sum(x["gain"] < 0 for x in mine if x["round"] in old),
@@ -371,6 +381,12 @@ def main(argv):
     print("covered answers settled under the fee", json.dumps(result["coveredAnswersSettledUnderTheFee"], sort_keys=True))
     for rule in RULES:
         print("cuts", rule, " ".join(f"{l['pct']}%:{l['gain']}+/{l['lose']}-/{l['mean']}" for l in result["cuts"][rule]["levels"]))
+    for row in result["rows"]:
+        if row["model"] == "opus":
+            print("stated share where below", row["rule"], json.dumps(row["statedShareWhereBelow"]), "balance", row["balanceOfNotOwnOrders"], "joint", json.dumps(row["jointBuyersTogether"]))
+    print("trial 52, opus, pivot-covered, balance", json.dumps(result["trial52ByStanding"]["pivot-covered/opus"]["notOwnOrdersBalance"]))
+    for rule in RULES:
+        print("cuts, surplus unchanged", rule, " ".join(f"{l['pct']}%:{l['surplusUnchanged']['gain']}+/{l['surplusUnchanged']['lose']}-/{l['surplusUnchanged']['nothing']}=/{l['surplusUnchanged']['mean']}" for l in result["cuts"][rule]["levels"]))
     print("the 5 rounds of trial 43", json.dumps(result["theFiveRoundsOfTrial43"], sort_keys=True))
     print("calls", result["calls"], "cost", result["costUsd"])
     return 0
