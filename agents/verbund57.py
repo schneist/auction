@@ -49,6 +49,7 @@ REPAIRS = {"mahnung": (("src/Text.scala", "$stuffe", "$stufe"), ("src/Frist.scal
 RELEASE = (" Freigegeben sind nur die Werkzeuge Read, Edit, Write, Glob und Grep und {calls}, genau so geschrieben (ohne Zusätze, Verkettung oder Umleitung);"
            " jeder andere Shell-Aufruf wird abgelehnt.")
 ARMS = ("zusammen", "getrennt1", "getrennt2", "fremd", "bericht")
+COLD = 20000
 
 
 def folder(task):
@@ -172,6 +173,11 @@ def tables(result):
     for b in by:
         v = b["sameRepairZusammenCheaper"]
         lines.append(f"| {b['bidder']} | " + " | ".join(f"{v[a]['cheaper']} of {v[a]['of']}" for a, _ in ROTATION) + f" | {sum(x['cheaper'] for x in v.values())} of {sum(x['of'] for x in v.values())} |")
+    lines += [f"| bidder | sessions that wrote more than {COLD} tokens to the cache (their opening part) | in the runs | most written by any other session | the report after its own repair less the report alone, sum of those runs, USD | sum of the other runs, USD |",
+              "|---|---|---|---|---|---|"]
+    for b in by:
+        w = b["wroteOpeningPart"]
+        lines.append(f"| {b['bidder']} | {w['sessions']} of {b['sessions']} | {', '.join(x[4:] for x in w['runs']) or 'none'} | {w['mostWrittenByTheOthers']} | {w['reportAfterRepairLessAlone']['inThoseRuns']:.4f} | {w['reportAfterRepairLessAlone']['inTheOtherRuns']:.4f} |")
     lines += ["| bidder | turns a session, all started: `zusammen` | `fremd` | repair session | report session after it | `bericht` |", "|---|---|---|---|---|---|"]
     for b in by:
         u = b["turns"]
@@ -193,6 +199,7 @@ def auswerten(runs, tariff_path, out, readme=None):
         secs = {arm: [] for arm in ("zusammen", "getrennt", "fremd", "bericht")}
         turns = {arm: [] for arm in ARMS}
         single = {a: [0, 0] for a, _ in ROTATION}
+        cold, cold_runs, warm_most, g2_less_r = 0, set(), 0, {}
         for run in names:
             s = {arm: {a: load(runs, arm, a, bidder, run, p) for a, _ in ROTATION} for arm in ARMS}
             for arm in ARMS:
@@ -201,6 +208,12 @@ def auswerten(runs, tariff_path, out, readme=None):
                     if x:
                         started[arm] += 1
                         turns[arm].append(x["turns"])
+                        # a session that wrote its opening part to the cache itself: more than COLD tokens written
+                        if x["tokens"]["cacheWrite"] > COLD:
+                            cold += 1
+                            cold_runs.add(run)
+                        else:
+                            warm_most = max(warm_most, x["tokens"]["cacheWrite"])
                         ok[arm] += x["accepted"]
                         refused += x["refused"] > 0
                         mine += 1
@@ -227,13 +240,18 @@ def auswerten(runs, tariff_path, out, readme=None):
                     secs["fremd"].append(s["fremd"][a]["seconds"])
                 if good("bericht", a):
                     secs["bericht"].append(s["bericht"][a]["seconds"])
+            if all(s[arm][a] for arm in ("getrennt2", "bericht") for a, _ in ROTATION):
+                g2_less_r[run] = sum(s["getrennt2"][a]["cli"] - s["bericht"][a]["cli"] for a, _ in ROTATION)
             if all(good(arm, a) for arm in ARMS for a, _ in ROTATION):
                 complete.append({arm: total([s[arm][a] for a, _ in ROTATION]) for arm in ARMS})
         sessions += mine
         cell = {"bidder": bidder, "runs": len(names), "sessions": mine, "started": started, "accepted": ok, "refused": {"sessions": refused}, "writeTokens": write,
                 "seconds": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in secs.items()},
                 "turns": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in turns.items()},
-                "sameRepairZusammenCheaper": {a: {"cheaper": v[0], "of": v[1]} for a, v in single.items()}}
+                "sameRepairZusammenCheaper": {a: {"cheaper": v[0], "of": v[1]} for a, v in single.items()},
+                "wroteOpeningPart": {"sessions": cold, "runs": sorted(cold_runs, key=lambda x: int(x[4:])), "mostWrittenByTheOthers": warm_most,
+                                     "reportAfterRepairLessAlone": {"inThoseRuns": round(sum(v for r, v in g2_less_r.items() if r in cold_runs), 4),
+                                                                    "inTheOtherRuns": round(sum(v for r, v in g2_less_r.items() if r not in cold_runs), 4)}}}
         ratio = lambda sel: round(sum(z["cli"] for run, z, f in every if sel(run)) / sum(f["cli"] for run, z, f in every if sel(run)), 3) if any(sel(run) for run, z, f in every) else "none"
         cell["allStarted"] = {"run1": ratio(lambda x: x == "run-1"), "laterRuns": ratio(lambda x: x != "run-1")}
         if primary:

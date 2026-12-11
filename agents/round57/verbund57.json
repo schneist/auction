@@ -67,6 +67,18 @@
      "of": 10
     }
    },
+   "wroteOpeningPart": {
+    "sessions": 24,
+    "runs": [
+     "run-1",
+     "run-2"
+    ],
+    "mostWrittenByTheOthers": 13538,
+    "reportAfterRepairLessAlone": {
+     "inThoseRuns": -0.0233,
+     "inTheOtherRuns": 0.011
+    }
+   },
    "allStarted": {
     "run1": 0.892,
     "laterRuns": 0.856
@@ -183,6 +195,15 @@
      "of": 10
     }
    },
+   "wroteOpeningPart": {
+    "sessions": 0,
+    "runs": [],
+    "mostWrittenByTheOthers": 12823,
+    "reportAfterRepairLessAlone": {
+     "inThoseRuns": 0,
+     "inTheOtherRuns": -0.0164
+    }
+   },
    "allStarted": {
     "run1": 0.832,
     "laterRuns": 0.823
@@ -297,6 +318,15 @@
     "folge": {
      "cheaper": 10,
      "of": 10
+    }
+   },
+   "wroteOpeningPart": {
+    "sessions": 0,
+    "runs": [],
+    "mostWrittenByTheOthers": 14403,
+    "reportAfterRepairLessAlone": {
+     "inThoseRuns": 0,
+     "inTheOtherRuns": -0.0578
     }
    },
    "allStarted": {

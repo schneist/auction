@@ -3483,8 +3483,17 @@ The saving of `zusammen` over `getrennt`, split over the runs (arithmetic; the t
 - Of what one session saves against two, a session with an unrelated report saves 87.4 %, 67.0 % and 71.2 % as
   well, and 22.9 %, 34.3 % and 30.6 % is `fremd` less `zusammen`, the part tied to the order. The third part is
   small and negative: the report session after its own repair costs a little less than the report on the
-  reference state (-10.3 %, -1.3 % and -1.8 % of the saving). For haiku that part is run 1 above all, where
-  the report session after the repair started later than the others and read a cache they had written.
+  reference state (-10.3 %, -1.3 % and -1.8 % of the saving). For haiku that part comes from runs 1 and 2
+  (the table below): there the 12 sessions that start together each wrote their opening part to the cache, and
+  the report session after the repair, which starts later, read it; in the other 8 runs the part is positive.
+  Sonnet and opus have no such session. In `zusammen` against `fremd` both sessions start together, so the
+  reading does not hang on it; the shares of the split for haiku do.
+
+| bidder | sessions that wrote more than 20000 tokens to the cache (their opening part) | in the runs | most written by any other session | the report after its own repair less the report alone, sum of those runs, USD | sum of the other runs, USD |
+|---|---|---|---|---|---|
+| haiku | 24 of 150 | 1, 2 | 13538 | -0.0233 | 0.0110 |
+| sonnet | 0 of 150 | none | 12823 | 0.0000 | -0.0164 |
+| opus | 0 of 150 | none | 14403 | 0.0000 | -0.0578 |
 
 | bidder | `fremd` less `zusammen` at the price charged, USD a run | output | cache write (one hour) | cache read | input |
 |---|---|---|---|---|---|
@@ -3515,7 +3524,8 @@ The saving of `zusammen` over `getrennt`, split over the runs (arithmetic; the t
 What it does not show. Three small tasks of one kind in one harness. The second project lies in a directory of
 the first, and what the directory itself costs (longer paths, a larger listing, two more sentences in the goal)
 counts against `fremd`; a control with an empty directory was not run. "Unrelated" is another project of the
-same kind, not another kind of work. The sizes are for these tasks: a larger project to report on would move
+same kind, not another kind of work. All but 24 sessions (haiku, runs 1 and 2) found their opening part in the
+provider's cache. The sizes are for these tasks: a larger project to report on would move
 both parts. The discount in the article's rounds is drawn, not fitted to these numbers.
 
 Checks. A second way (`round57/zweiter_weg.py`, which reads only `total_cost_usd` of the raw results and does
