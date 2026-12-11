@@ -2813,3 +2813,33 @@ expected reason: the own orders counted for the gains ("761 of 765 own orders an
 of opus swapped ("trial 53 as the README states it"), the buyers of one rule read for those of both (399 for 154),
 trial 53 without its third run (3780 calls for 5670). The raw answers are `agents/rohdaten/v53.tgz` on the branch
 `rohdaten`.
+
+## Trial 54 (prepared): the two rules of trial 53 in a second wording (2026-12-11)
+
+`melden.py` (`WORDINGS["zweite"]`), `melden_gross.py` (`prompt(..., wording)`, `probes_wording`), `round54/spec.json`.
+Why: in trial 53 rule and sentence are not separated. The sentence of `pivot-covered` names the buyer's stated
+worth as the measure of its share; the sentence of `pivot-fee` names no figure of the buyer. So opus may state less
+because the share falls with the statement, or because it reads "stated worth". The second wording changes only
+the last clause of each rule and states the same payment:
+
+- `pivot-covered`: "... the shortfall is added. It is split by a key: a buyer's key is its own part as counted
+  above less its first payment, and its share of the shortfall is its key divided by the keys of all buyers
+  together." The words "stated worth" are not repeated in the clause.
+- `pivot-fee`: "... the shortfall is added, shared in equal parts among the buyers that have an order done; what
+  the first payment leaves a buyer (stated worth less stated waiting less the first payment) does not change its
+  part." The parenthesis is that of `pivot-covered` in trial 53, word for word, and the clause says it does not
+  count.
+
+The same 58 rounds, 315 buyers and 630 cases as trial 53 (`cases.json`: rounds and cases equal), so every cell
+compares with its cell there. No model has been asked yet.
+
+Checks, no model call: the payment as the words state it, in exact fractions and without `settle.shares`, against
+`payment` for every buyer of every round, at the own orders and with each buyer's worths at 80 % and at 50 %
+(within one unit, and the payments together are the suppliers' pay); each of the 630 questions differs from the
+question of trial 53 in exactly one line, the line of the rule (asserted when written, and by `diff` afterwards:
+0 of 630 otherwise). Counter-checks, each red for the expected reason ("the second wording states the payment"):
+the key without the first payment, the fee among all buyers served or not, the two rules swapped. Duration of the
+questions with their checks: about 8 minutes said (248 s as trial 53 and 232 s from one round of each setting,
+ase `tools/dauer-hochrechnen.py`), 695 s taken; rounds of one setting differ in the number of buyers, one round a
+setting was too few. A first start ended after 172 s: a worth of 1 cut to 50 % is 0, which an order may not have;
+the cut is now at least 1.

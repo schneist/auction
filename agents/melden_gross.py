@@ -41,6 +41,7 @@ settle.py on the first buyer of a round as the other rules of settle.py do.
 
 from __future__ import annotations
 
+from fractions import Fraction
 import json
 import sys
 from pathlib import Path
@@ -64,7 +65,7 @@ AT_LIST = ("what the suppliers ask at their prices without a discount for quanti
            "suppliers are paid their prices, with the discount where one applies; what a discount saves, the exchange keeps.")
 
 
-def prompt(rnd, n, rule, cap=None):
+def prompt(rnd, n, rule, cap=None, wording=None):
     buyer = rnd["orders"][n]
     others = len(rnd["orders"]) - 1
     placed = [d["bidder"] for d in rnd["bids"] if vergleich.places_of(d)]
@@ -88,7 +89,7 @@ def prompt(rnd, n, rule, cap=None):
         "are there at time 0; an order may wait for runs of other orders on a place. An order is done whole or not at all. The "
         f"{AT_LIST[1] if rule == 'pivot-list' else 'suppliers are paid their prices.'}",
         "",
-        "What you pay: " + melden.rule_text(rule),
+        "What you pay: " + melden.rule_text(rule, wording),
         *(["", melden.ceiling_text(cap)] if cap else []),
         "",
         melden.ONCE + " You may state the true figures or any others; the exchange cannot tell. "
@@ -221,6 +222,8 @@ def fragen(spec, out):
     if "list-price" in spec["rules"]:
         probes_list(rounds)
     probes_who_pays(rounds, spec)
+    if spec.get("wording"):
+        probes_wording(rounds, spec)
     cases = []
     (out / "prompts").mkdir(parents=True, exist_ok=True)
     for rnd in rounds:
@@ -228,7 +231,12 @@ def fragen(spec, out):
             for rule in spec["rules"]:
                 case = f"{rnd['id']}-k{n}-{rule}"
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
-                (out / "prompts" / f"{case}.txt").write_text(prompt(rnd, n, rule, spec.get("cap")), newline="\n")  # the same bytes on Windows (trial 44)
+                text = prompt(rnd, n, rule, spec.get("cap"), spec.get("wording"))
+                if spec.get("wording"):                           # trial 54: only the line of the rule differs from the question without a wording
+                    lines, plain = text.split("\n"), prompt(rnd, n, rule, spec.get("cap")).split("\n")
+                    differ = [k for k, (a, b) in enumerate(zip(lines, plain)) if a != b]
+                    assert len(lines) == len(plain) and len(differ) == 1 and plain[differ[0]].startswith("What you pay: "), ("a wording changes only the rule's line", case)
+                (out / "prompts" / f"{case}.txt").write_text(text, newline="\n")  # the same bytes on Windows (trial 44)
     (out / "cases.json").write_text(json.dumps({"spec": spec, "quantity": spec40["quantity"], "rounds": rounds, "cases": cases}, indent=1, sort_keys=True) + "\n", newline="\n")
     return rounds, cases
 
@@ -284,6 +292,37 @@ def probes_who_pays(rounds, spec):
                 parts = [x for x, (e, _) in zip(extra, orders) if e.buyer in served]
                 assert sum(pays) == award["total"] and sum(parts) == short and max(parts) - min(parts) <= 1 and min(parts) >= 0, \
                     ("probe pivot-fee: equal parts that cover the suppliers", rnd["id"], short, extra)
+
+
+def probes_wording(rounds, spec):
+    """Trial 54: the payment as the words of WORDINGS["zweite"] state it, in exact fractions and without settle.shares,
+    against `payment` for every buyer: at the true orders, and with one buyer's worths at 80 % and at 50 % (so that
+    the keys move). "pivot-covered": the first payment and, where the first payments are short of the suppliers'
+    pay, the shortfall times the buyer's key (own stated part less first payment) over all keys. "pivot-fee": the
+    first payment and the shortfall over the number of buyers with an order done. Whole units: the payment is
+    within one unit of the fraction, and the payments together are the suppliers' pay."""
+    assert spec["wording"] == "zweite" and set(spec["rules"]) <= set(melden.WORDINGS["zweite"]), "a rule without a second wording"
+    seen = 0
+    for rnd in rounds:
+        for n in range(len(rnd["orders"]) + 1):                   # n buyers' cut, and once nobody's
+            for pct in ((80, 50) if n < len(rnd["orders"]) else (100,)):
+                data = copy.deepcopy(rnd["orders"])
+                if n < len(rnd["orders"]):
+                    for o in data[n]["orders"]:
+                        o["value"] = max(1, o["value"] * pct // 100)
+                _, _, orders, award = cleared(rnd["bids"], data)
+                first = [pivot_payment(rnd["bids"], orders, award, k) for k in range(len(orders))]
+                short = award["total"] - sum(first)
+                own = [regeln.own_gain(e.buyer, stated, award, 0) for e, stated in orders]
+                served = {r["buyer"] for r in award["orders"] if r["accepted"]}
+                for rule in spec["rules"]:
+                    key = [a - b for a, b in zip(own, first)] if rule == "pivot-covered" else [1 if e.buyer in served else 0 for e, _ in orders]
+                    said = [Fraction(x) + (Fraction(short * k, sum(key)) if short > 0 and sum(key) > 0 else 0) for x, k in zip(first, key)]
+                    pays = [payment(rnd, k, rule, award, orders) for k in range(len(orders))]
+                    assert all(abs(a - b) < 1 for a, b in zip(pays, said)), ("probe: the second wording states the payment", rnd["id"], rule, n, pct, pays, said)
+                    assert short <= 0 or sum(key) <= 0 or sum(pays) == award["total"] == sum(said), ("probe: the payments are the suppliers' pay", rnd["id"], rule, n, pct)
+                    seen += short > 0
+    assert seen >= len(rounds), "probe: the wording is checked where there is a shortfall"
 
 
 def probes_list(rounds):

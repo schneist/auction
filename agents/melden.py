@@ -124,6 +124,22 @@ WORDINGS = {
     },
 }
 WORDINGS["rechnung"]["pivot-zuschlag"] = WORDINGS["rechnung"]["pivot"] + " " + ZUSCHLAG
+# Trial 54: the last clause of the two rules of trial 53 in other words, the same payment (melden_gross.py checks it on every
+# round asked). RULE_TEXT names the buyer's stated worth as the measure of its share under "pivot-covered" and no figure of
+# the buyer under "pivot-fee": here the clause of "pivot-covered" does not repeat those words (it points back to the buyer's
+# own part), and the clause of "pivot-fee" carries them, word for word as in RULE_TEXT["pivot-covered"], and says they do
+# not count. So a model that states less because it reads "stated worth" would do it under this fee, and one that states
+# less because the share falls would do it under this covered rule.
+_FIRST = RULE_TEXT["pivot-fee"][:RULE_TEXT["pivot-fee"].index("Second,")]
+assert RULE_TEXT["pivot-covered"].startswith(_FIRST) and _FIRST.endswith("that are done). "), "the two rules share their first sentence"
+WORDINGS["zweite"] = {
+    "pivot-covered": _FIRST + "Second, if these payments of all buyers together do not cover what the suppliers are paid, the "
+                     "shortfall is added. It is split by a key: a buyer's key is its own part as counted above less its first "
+                     "payment, and its share of the shortfall is its key divided by the keys of all buyers together.",
+    "pivot-fee": _FIRST + "Second, if these payments of all buyers together do not cover what the suppliers are paid, the "
+                 "shortfall is added, shared in equal parts among the buyers that have an order done; what the first payment "
+                 "leaves a buyer (stated worth less stated waiting less the first payment) does not change its part.",
+}
 NAMES = ("presence", "pivot", "clarke", "vcg", "vickrey", "groves", "externalit", "second-price", "second price", "truthful", "dominant")
 
 
