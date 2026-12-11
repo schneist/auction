@@ -1,0 +1,993 @@
+{
+ "trial": 56,
+ "cells": [
+  {
+   "task": "mahnung",
+   "bidder": "haiku",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 9,
+    "reparatur": 10,
+    "getrennt": 10
+   },
+   "pairs": 9,
+   "cost": {
+    "zusammen": 0.0054,
+    "getrennt": 0.0092,
+    "reparatur": 0.0041,
+    "bericht": 0.0051,
+    "zusammenOverGetrennt": 0.588
+   },
+   "seconds": {
+    "zusammen": 17.1,
+    "getrennt": 29.3
+   },
+   "turns": {
+    "zusammen": 13.2,
+    "getrennt": 21.8
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 15,
+     "output": 3837,
+     "cacheWrite": 12379,
+     "cacheRead": 192606
+    },
+    "getrennt": {
+     "input": 29,
+     "output": 6074,
+     "cacheWrite": 20680,
+     "cacheRead": 355406
+    }
+   },
+   "differenceByKind": {
+    "input": 0.0,
+    "output": 0.00112,
+    "cacheWrite": 0.00104,
+    "cacheRead": 0.00163
+   },
+   "pairsZusammenCheaper": 9,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.0073,
+     "getrennt": 0.0107
+    },
+    {
+     "run": "run-2",
+     "zusammen": 0.0055,
+     "getrennt": 0.0087
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.0053,
+     "getrennt": 0.0094
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.0057,
+     "getrennt": 0.0086
+    },
+    {
+     "run": "run-5",
+     "zusammen": 0.0046,
+     "getrennt": 0.009
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.0059,
+     "getrennt": 0.0088
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.005,
+     "getrennt": 0.0095
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.0047,
+     "getrennt": 0.0088
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.0046,
+     "getrennt": 0.0091
+    }
+   ]
+  },
+  {
+   "task": "mahnung",
+   "bidder": "sonnet",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 5
+   },
+   "pairs": 5,
+   "cost": {
+    "zusammen": 0.058,
+    "getrennt": 0.0848,
+    "reparatur": 0.0332,
+    "bericht": 0.0517,
+    "zusammenOverGetrennt": 0.684
+   },
+   "seconds": {
+    "zusammen": 16.1,
+    "getrennt": 21.9
+   },
+   "turns": {
+    "zusammen": 10,
+    "getrennt": 13.6
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 15,
+     "output": 1979,
+     "cacheWrite": 7950,
+     "cacheRead": 183279
+    },
+    "getrennt": {
+     "input": 22,
+     "output": 2467,
+     "cacheWrite": 14017,
+     "cacheRead": 250853
+    }
+   },
+   "differenceByKind": {
+    "input": 1e-05,
+    "output": 0.00487,
+    "cacheWrite": 0.01517,
+    "cacheRead": 0.00676
+   },
+   "pairsZusammenCheaper": 5,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-2",
+     "zusammen": 0.0648,
+     "getrennt": 0.0796
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.0477,
+     "getrennt": 0.0955
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.0643,
+     "getrennt": 0.0765
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.0648,
+     "getrennt": 0.0879
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.0485,
+     "getrennt": 0.0847
+    }
+   ]
+  },
+  {
+   "task": "mahnung",
+   "bidder": "opus",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 9
+   },
+   "pairs": 9,
+   "cost": {
+    "zusammen": 0.1263,
+    "getrennt": 0.2198,
+    "reparatur": 0.1044,
+    "bericht": 0.1154,
+    "zusammenOverGetrennt": 0.575
+   },
+   "seconds": {
+    "zusammen": 23.3,
+    "getrennt": 37.1
+   },
+   "turns": {
+    "zusammen": 7.8,
+    "getrennt": 16.3
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 14,
+     "output": 2431,
+     "cacheWrite": 8599,
+     "cacheRead": 173311
+    },
+    "getrennt": {
+     "input": 28,
+     "output": 3741,
+     "cacheWrite": 15665,
+     "cacheRead": 332729
+    }
+   },
+   "differenceByKind": {
+    "input": 5e-05,
+    "output": 0.0262,
+    "cacheWrite": 0.03533,
+    "cacheRead": 0.03188
+   },
+   "pairsZusammenCheaper": 9,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.1582,
+     "getrennt": 0.2256
+    },
+    {
+     "run": "run-2",
+     "zusammen": 0.1208,
+     "getrennt": 0.2129
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.1215,
+     "getrennt": 0.2343
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.1225,
+     "getrennt": 0.2114
+    },
+    {
+     "run": "run-5",
+     "zusammen": 0.129,
+     "getrennt": 0.2201
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.1183,
+     "getrennt": 0.2194
+    },
+    {
+     "run": "run-7",
+     "zusammen": 0.1191,
+     "getrennt": 0.2151
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.1202,
+     "getrennt": 0.2185
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.1275,
+     "getrennt": 0.221
+    }
+   ]
+  },
+  {
+   "task": "lager",
+   "bidder": "haiku",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 10
+   },
+   "pairs": 10,
+   "cost": {
+    "zusammen": 0.0057,
+    "getrennt": 0.0099,
+    "reparatur": 0.0037,
+    "bericht": 0.0062,
+    "zusammenOverGetrennt": 0.574
+   },
+   "seconds": {
+    "zusammen": 17.6,
+    "getrennt": 32.5
+   },
+   "turns": {
+    "zusammen": 14.3,
+    "getrennt": 26.7
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 17,
+     "output": 3964,
+     "cacheWrite": 12394,
+     "cacheRead": 217365
+    },
+    "getrennt": {
+     "input": 32,
+     "output": 6942,
+     "cacheWrite": 19762,
+     "cacheRead": 400417
+    }
+   },
+   "differenceByKind": {
+    "input": 0.0,
+    "output": 0.00149,
+    "cacheWrite": 0.00092,
+    "cacheRead": 0.00183
+   },
+   "pairsZusammenCheaper": 10,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.0079,
+     "getrennt": 0.0084
+    },
+    {
+     "run": "run-2",
+     "zusammen": 0.0046,
+     "getrennt": 0.0098
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.0056,
+     "getrennt": 0.0101
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.0062,
+     "getrennt": 0.0116
+    },
+    {
+     "run": "run-5",
+     "zusammen": 0.0055,
+     "getrennt": 0.0109
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.0056,
+     "getrennt": 0.0095
+    },
+    {
+     "run": "run-7",
+     "zusammen": 0.006,
+     "getrennt": 0.0079
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.0056,
+     "getrennt": 0.0102
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.0049,
+     "getrennt": 0.0097
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.0053,
+     "getrennt": 0.0114
+    }
+   ]
+  },
+  {
+   "task": "lager",
+   "bidder": "sonnet",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 9
+   },
+   "pairs": 9,
+   "cost": {
+    "zusammen": 0.0623,
+    "getrennt": 0.0977,
+    "reparatur": 0.0417,
+    "bericht": 0.056,
+    "zusammenOverGetrennt": 0.638
+   },
+   "seconds": {
+    "zusammen": 16.8,
+    "getrennt": 26.6
+   },
+   "turns": {
+    "zusammen": 9.7,
+    "getrennt": 15.3
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 17,
+     "output": 2006,
+     "cacheWrite": 8497,
+     "cacheRead": 209730
+    },
+    "getrennt": {
+     "input": 26,
+     "output": 3007,
+     "cacheWrite": 14839,
+     "cacheRead": 304636
+    }
+   },
+   "differenceByKind": {
+    "input": 2e-05,
+    "output": 0.01001,
+    "cacheWrite": 0.01585,
+    "cacheRead": 0.00949
+   },
+   "pairsZusammenCheaper": 9,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.0692,
+     "getrennt": 0.1019
+    },
+    {
+     "run": "run-2",
+     "zusammen": 0.0635,
+     "getrennt": 0.0936
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.0589,
+     "getrennt": 0.101
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.0586,
+     "getrennt": 0.0938
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.0631,
+     "getrennt": 0.0946
+    },
+    {
+     "run": "run-7",
+     "zusammen": 0.0631,
+     "getrennt": 0.094
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.0586,
+     "getrennt": 0.0956
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.0622,
+     "getrennt": 0.0937
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.0636,
+     "getrennt": 0.1109
+    }
+   ]
+  },
+  {
+   "task": "lager",
+   "bidder": "opus",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 10
+   },
+   "pairs": 10,
+   "cost": {
+    "zusammen": 0.143,
+    "getrennt": 0.2237,
+    "reparatur": 0.0981,
+    "bericht": 0.1256,
+    "zusammenOverGetrennt": 0.639
+   },
+   "seconds": {
+    "zusammen": 25.5,
+    "getrennt": 39.2
+   },
+   "turns": {
+    "zusammen": 11,
+    "getrennt": 16.3
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 16,
+     "output": 2881,
+     "cacheWrite": 9187,
+     "cacheRead": 196928
+    },
+    "getrennt": {
+     "input": 29,
+     "output": 3913,
+     "cacheWrite": 15480,
+     "cacheRead": 339467
+    }
+   },
+   "differenceByKind": {
+    "input": 5e-05,
+    "output": 0.02064,
+    "cacheWrite": 0.03146,
+    "cacheRead": 0.02851
+   },
+   "pairsZusammenCheaper": 10,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.1504,
+     "getrennt": 0.2269
+    },
+    {
+     "run": "run-2",
+     "zusammen": 0.1486,
+     "getrennt": 0.2179
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.1313,
+     "getrennt": 0.2201
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.1379,
+     "getrennt": 0.2331
+    },
+    {
+     "run": "run-5",
+     "zusammen": 0.1378,
+     "getrennt": 0.2155
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.1567,
+     "getrennt": 0.2151
+    },
+    {
+     "run": "run-7",
+     "zusammen": 0.1434,
+     "getrennt": 0.2377
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.1369,
+     "getrennt": 0.2331
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.143,
+     "getrennt": 0.2201
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.1442,
+     "getrennt": 0.2173
+    }
+   ]
+  },
+  {
+   "task": "gruss",
+   "bidder": "haiku",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 10
+   },
+   "pairs": 10,
+   "cost": {
+    "zusammen": 0.0046,
+    "getrennt": 0.0072,
+    "reparatur": 0.003,
+    "bericht": 0.0042,
+    "zusammenOverGetrennt": 0.635
+   },
+   "seconds": {
+    "zusammen": 13.6,
+    "getrennt": 20.8
+   },
+   "turns": {
+    "zusammen": 11.6,
+    "getrennt": 18.1
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 15,
+     "output": 2803,
+     "cacheWrite": 10968,
+     "cacheRead": 181472
+    },
+    "getrennt": {
+     "input": 26,
+     "output": 4090,
+     "cacheWrite": 16306,
+     "cacheRead": 314094
+    }
+   },
+   "differenceByKind": {
+    "input": 0.0,
+    "output": 0.00064,
+    "cacheWrite": 0.00067,
+    "cacheRead": 0.00133
+   },
+   "pairsZusammenCheaper": 10,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.0066,
+     "getrennt": 0.0076
+    },
+    {
+     "run": "run-2",
+     "zusammen": 0.0048,
+     "getrennt": 0.0082
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.004,
+     "getrennt": 0.0067
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.0049,
+     "getrennt": 0.0072
+    },
+    {
+     "run": "run-5",
+     "zusammen": 0.0036,
+     "getrennt": 0.0066
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.0049,
+     "getrennt": 0.0068
+    },
+    {
+     "run": "run-7",
+     "zusammen": 0.0046,
+     "getrennt": 0.0074
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.0042,
+     "getrennt": 0.0079
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.0045,
+     "getrennt": 0.0067
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.0038,
+     "getrennt": 0.0071
+    }
+   ]
+  },
+  {
+   "task": "gruss",
+   "bidder": "sonnet",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 5
+   },
+   "pairs": 5,
+   "cost": {
+    "zusammen": 0.0486,
+    "getrennt": 0.0825,
+    "reparatur": 0.0324,
+    "bericht": 0.05,
+    "zusammenOverGetrennt": 0.589
+   },
+   "seconds": {
+    "zusammen": 12.9,
+    "getrennt": 18.8
+   },
+   "turns": {
+    "zusammen": 7,
+    "getrennt": 12.8
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 13,
+     "output": 1422,
+     "cacheWrite": 7696,
+     "cacheRead": 150942
+    },
+    "getrennt": {
+     "input": 22,
+     "output": 2196,
+     "cacheWrite": 14014,
+     "cacheRead": 254198
+    }
+   },
+   "differenceByKind": {
+    "input": 2e-05,
+    "output": 0.00775,
+    "cacheWrite": 0.01579,
+    "cacheRead": 0.01033
+   },
+   "pairsZusammenCheaper": 5,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.0606,
+     "getrennt": 0.0855
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.0543,
+     "getrennt": 0.0776
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.0403,
+     "getrennt": 0.0863
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.0502,
+     "getrennt": 0.0774
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.0374,
+     "getrennt": 0.0855
+    }
+   ]
+  },
+  {
+   "task": "gruss",
+   "bidder": "opus",
+   "started": {
+    "zusammen": 10,
+    "getrennt": 10
+   },
+   "accepted": {
+    "zusammen": 10,
+    "reparatur": 10,
+    "getrennt": 10
+   },
+   "pairs": 10,
+   "cost": {
+    "zusammen": 0.125,
+    "getrennt": 0.1991,
+    "reparatur": 0.0901,
+    "bericht": 0.109,
+    "zusammenOverGetrennt": 0.628
+   },
+   "seconds": {
+    "zusammen": 21.2,
+    "getrennt": 32.1
+   },
+   "turns": {
+    "zusammen": 10.3,
+    "getrennt": 15.6
+   },
+   "tokens": {
+    "zusammen": {
+     "input": 16,
+     "output": 2234,
+     "cacheWrite": 8434,
+     "cacheRead": 190657
+    },
+    "getrennt": {
+     "input": 26,
+     "output": 3165,
+     "cacheWrite": 14817,
+     "cacheRead": 308020
+    }
+   },
+   "differenceByKind": {
+    "input": 4e-05,
+    "output": 0.01863,
+    "cacheWrite": 0.03191,
+    "cacheRead": 0.02347
+   },
+   "pairsZusammenCheaper": 10,
+   "pairsZusammenDearer": 0,
+   "rows": [
+    {
+     "run": "run-1",
+     "zusammen": 0.161,
+     "getrennt": 0.2199
+    },
+    {
+     "run": "run-2",
+     "zusammen": 0.1254,
+     "getrennt": 0.1935
+    },
+    {
+     "run": "run-3",
+     "zusammen": 0.1211,
+     "getrennt": 0.2025
+    },
+    {
+     "run": "run-4",
+     "zusammen": 0.1181,
+     "getrennt": 0.1983
+    },
+    {
+     "run": "run-5",
+     "zusammen": 0.1178,
+     "getrennt": 0.2159
+    },
+    {
+     "run": "run-6",
+     "zusammen": 0.1325,
+     "getrennt": 0.1708
+    },
+    {
+     "run": "run-7",
+     "zusammen": 0.1166,
+     "getrennt": 0.1861
+    },
+    {
+     "run": "run-8",
+     "zusammen": 0.1257,
+     "getrennt": 0.2018
+    },
+    {
+     "run": "run-9",
+     "zusammen": 0.1099,
+     "getrennt": 0.2049
+    },
+    {
+     "run": "run-10",
+     "zusammen": 0.1221,
+     "getrennt": 0.1972
+    }
+   ]
+  }
+ ],
+ "byBidder": [
+  {
+   "bidder": "haiku",
+   "pairs": 29,
+   "zusammenCheaper": 29,
+   "zusammenDearer": 0,
+   "signTestTwoSided": 0.0,
+   "signTestTwoSidedExact": 3.725290298461914e-09,
+   "zusammenOverGetrennt": 0.596,
+   "saving": 0.404,
+   "cost": {
+    "zusammen": 0.0052,
+    "getrennt": 0.0088,
+    "reparatur": 0.0036,
+    "bericht": 0.0052,
+    "difference": 0.0035,
+    "reportAsSecondStage": 0.0016,
+    "reportAsSecondStageOverAlone": 0.317
+   },
+   "differenceShareByKind": {
+    "input": 0.0,
+    "output": 0.305,
+    "cacheWrite": 0.245,
+    "cacheRead": 0.449,
+    "cache": 0.694
+   },
+   "started": {
+    "zusammen": 30,
+    "getrennt": 30
+   },
+   "accepted": {
+    "zusammen": 29,
+    "reparatur": 30,
+    "getrennt": 30
+   },
+   "seconds": {
+    "zusammen": 16.1,
+    "getrennt": 27.5
+   },
+   "reading": "economy of scope"
+  },
+  {
+   "bidder": "sonnet",
+   "pairs": 19,
+   "zusammenCheaper": 19,
+   "zusammenDearer": 0,
+   "signTestTwoSided": 0.0,
+   "signTestTwoSidedExact": 3.814697265625e-06,
+   "zusammenOverGetrennt": 0.638,
+   "saving": 0.362,
+   "cost": {
+    "zusammen": 0.0576,
+    "getrennt": 0.0903,
+    "reparatur": 0.037,
+    "bericht": 0.0533,
+    "difference": 0.0327,
+    "reportAsSecondStage": 0.0205,
+    "reportAsSecondStageOverAlone": 0.386
+   },
+   "differenceShareByKind": {
+    "input": 0.001,
+    "output": 0.246,
+    "cacheWrite": 0.478,
+    "cacheRead": 0.275,
+    "cache": 0.753
+   },
+   "started": {
+    "zusammen": 30,
+    "getrennt": 30
+   },
+   "accepted": {
+    "zusammen": 30,
+    "reparatur": 30,
+    "getrennt": 19
+   },
+   "seconds": {
+    "zusammen": 15.6,
+    "getrennt": 23.3
+   },
+   "reading": "economy of scope"
+  },
+  {
+   "bidder": "opus",
+   "pairs": 29,
+   "zusammenCheaper": 29,
+   "zusammenDearer": 0,
+   "signTestTwoSided": 0.0,
+   "signTestTwoSidedExact": 3.725290298461914e-09,
+   "zusammenOverGetrennt": 0.615,
+   "saving": 0.385,
+   "cost": {
+    "zusammen": 0.1316,
+    "getrennt": 0.214,
+    "reparatur": 0.0973,
+    "bericht": 0.1167,
+    "difference": 0.0824,
+    "reportAsSecondStage": 0.0344,
+    "reportAsSecondStageOverAlone": 0.294
+   },
+   "differenceShareByKind": {
+    "input": 0.001,
+    "output": 0.263,
+    "cacheWrite": 0.399,
+    "cacheRead": 0.338,
+    "cache": 0.736
+   },
+   "started": {
+    "zusammen": 30,
+    "getrennt": 30
+   },
+   "accepted": {
+    "zusammen": 30,
+    "reparatur": 30,
+    "getrennt": 29
+   },
+   "seconds": {
+    "zusammen": 23.3,
+    "getrennt": 36.1
+   },
+   "reading": "economy of scope"
+  }
+ ],
+ "sum": {
+  "sessions": 270,
+  "cli": 18.3424
+ }
+}
