@@ -2845,7 +2845,7 @@ setting was too few. A first start ended after 172 s: a worth of 1 cut to 50 % i
 the cut is now at least 1.
 
 The series: haiku, sonnet and opus, three runs, 5670 calls, all with a result; 8 answers of opus are not valid
-JSON (4 under each rule; trial 53: 2), none of haiku and sonnet. 71.88 USD (haiku 1.58, sonnet 20.46, opus 49.60;
+JSON (4 under each rule; trial 53: 2), none of haiku and sonnet. 71.88 USD (haiku 1.58, sonnet 20.46, opus 49.83;
 run 1 29.77, run 2 23.55, run 3 18.56); said before: at most 75 USD, from the probe 64.47 (`formulierung.py`,
 `fehlbetrag_serie.py --versuch 54`, `round54/`: `serie-haiku|sonnet|opus.json`, `serie.json`, `kreuz.json`,
 `formulierung.json`). The same version of the CLI as trial 53 (2.1.345).
@@ -2931,3 +2931,8 @@ answer overwritten); and run 2 cost 23.55 USD against 17.69 in trial 53, because
 stop were written to the cache again (1139 to 1516 tokens written a call, by model, against 603 to 628 in run 3), so the series came to 71.88
 USD and not the 64.47 of the probe. Durations: probe 166 s, evaluation 38, 71 and 484 s, cross settlement 35, 57
 and 468 s.
+
+`formulierung.py OUT.json README.md` prints the two tables above and fails when a row of them is not in this
+file as printed: two cells of the first table had been typed from memory and were wrong (found by ase
+`tools/zahlenprobe.py` before the commit); counter-check with those two cells put back, red. Appendix D
+(`anhang_d.py`) holds trial 54: all series with the three models are now 31533 calls and 410.58 USD.

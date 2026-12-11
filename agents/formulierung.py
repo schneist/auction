@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Trial 54: the two rules of trial 53 in a second wording, compared buyer by buyer with trial 53.
 
-    python3 agents/formulierung.py OUT.json
+    python3 agents/formulierung.py OUT.json [README.md]
+
+With README.md: the two tables of the README's section on trial 54 are printed here, and every row of them must
+stand in the README as printed (ase L#53: two cells typed from memory were wrong).
 
 Trial 53 left open whether opus states less under "pivot-covered" because its share of the shortfall falls with
 what it states, or because the sentence of that rule names the buyer's stated worth and the sentence of
@@ -52,8 +55,36 @@ def quartiles(values):
     return {"answers": len(v), "quartile1": v[len(v) // 4], "median": v[len(v) // 2], "quartile3": v[3 * len(v) // 4]} if v else {"answers": 0}
 
 
+def tables(summary, result):
+    """The rows of the README's two tables: the cells by run, and the buyers that gain at their own orders."""
+    def by_run(t, rule, key):
+        return " | ".join(" / ".join(str(summary[t][(rule, m)]["run"][r][key]) for r in RUNS) for m in MODELS)
+
+    def gains_and_loses(rule):
+        return " | ".join(" / ".join(str(summary["second"][(rule, m)]["run"][r]["gains"]) for r in RUNS) + " and " +
+                          " / ".join(str(summary["second"][(rule, m)]["run"][r]["loses"]) for r in RUNS) for m in MODELS)
+
+    first = [f"| states its own orders, runs 1 / 2 / 3, of 315 | `pivot-fee`, first wording (trial 53) | {by_run('first', 'pivot-fee', 'ownOrders')} |",
+             f"| | `pivot-fee`, second wording | {by_run('second', 'pivot-fee', 'ownOrders')} |",
+             f"| | `pivot-covered`, first wording (trial 53) | {by_run('first', 'pivot-covered', 'ownOrders')} |",
+             f"| | `pivot-covered`, second wording | {by_run('second', 'pivot-covered', 'ownOrders')} |",
+             f"| states a worth below the true one | `pivot-fee`, second wording | {by_run('second', 'pivot-fee', 'worthBelow')} |",
+             f"| | `pivot-covered`, second wording | {by_run('second', 'pivot-covered', 'worthBelow')} |",
+             f"| gains / loses by it | `pivot-fee`, second wording | {gains_and_loses('pivot-fee')} |",
+             f"| | `pivot-covered`, second wording | {gains_and_loses('pivot-covered')} |"]
+    second = []
+    rows = {(r["rule"], r["model"]): r["byStanding"]["gainsAtOwnOrders"] for r in result["rows"]}
+    for model in reversed(MODELS):
+        for rule in RULES:
+            x = rows[(rule, model)]
+            one, every = x["inOneOrMore"], x["inAll"]
+            second.append(f"| {model}, `{rule}` | {x['buyers']} | {one['first']} | {one['second']} | {one['both']} | {one['firstOnly']} | {one['secondOnly']} | {one['neither']} | "
+                          f"{every['first']} / {every['second']} |")
+    return first + second
+
+
 def main(argv):
-    if len(argv) != 1:
+    if len(argv) not in (1, 2):
         print(__doc__, file=sys.stderr)
         return 2
     rows = {t: {m: json.loads((HERE / d / f"serie-{m}.json").read_text())["rows"] for m in MODELS} for t, d in TRIALS.items()}
@@ -131,6 +162,13 @@ def main(argv):
                 p = part[t]
                 print(f"   {t:6} answers {p['answers']}  own {p['ownOrders']}  below {p['worthBelow']}  share {json.dumps(p['statedShareWhereBelow'])}  not own {json.dumps(p['notOwnOrders'])}")
     print("cost", result["costUsd"], "calls", result["calls"], "invalid", result["invalidAnswers"])
+    lines = tables(summary, result)
+    print("\n".join(lines))
+    if len(argv) == 2:
+        readme = Path(argv[1]).read_text().split("\n")
+        missing = [line for line in lines if line not in readme]
+        assert not missing, ("a row of the tables is not in the README as the script prints it", missing)
+        print(f"{len(lines)} rows of the two tables stand in {argv[1]}")
     return 0
 
 
