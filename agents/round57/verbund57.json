@@ -141,6 +141,142 @@
     "shareControl": 0.874,
     "shareScope": 0.229,
     "shareReport": -0.103
+   },
+   "further": {
+    "all": {
+     "runs": 10,
+     "report": {
+      "own": 0.0022,
+      "other": 0.0049,
+      "alone": 0.0154,
+      "ownOfAlone": 0.142,
+      "otherOfAlone": 0.32,
+      "ownOfOther": 0.444,
+      "outputTokens": {
+       "own": 1309,
+       "other": 1846,
+       "alone": 2813
+      }
+     },
+     "twoParts": {
+      "saving": 0.0132,
+      "ofTwoFreshSessions": 0.436,
+      "controlSaves": 0.0105,
+      "fremdLessZusammen": 0.0027,
+      "shareControl": 0.792,
+      "shareScope": 0.208,
+      "shareScopeARun": {
+       "least": 0.088,
+       "most": 0.336
+      },
+      "pairs": {
+       "cheaper": 30,
+       "of": 30
+      }
+     },
+     "zusammenAgainstFremd": {
+      "saving": 0.139,
+      "difference": 0.0027
+     }
+    },
+    "coldRuns": {
+     "runs": 2,
+     "report": {
+      "own": 0.0034,
+      "other": 0.0058,
+      "alone": 0.0241,
+      "ownOfAlone": 0.139,
+      "otherOfAlone": 0.241,
+      "ownOfOther": 0.577,
+      "outputTokens": {
+       "own": 1623,
+       "other": 2069,
+       "alone": 2832
+      }
+     },
+     "twoParts": {
+      "saving": 0.0207,
+      "ofTwoFreshSessions": 0.439,
+      "controlSaves": 0.0183,
+      "fremdLessZusammen": 0.0025,
+      "shareControl": 0.881,
+      "shareScope": 0.119,
+      "shareScopeARun": {
+       "least": 0.088,
+       "most": 0.147
+      },
+      "pairs": {
+       "cheaper": 6,
+       "of": 6
+      }
+     },
+     "zusammenAgainstFremd": {
+      "saving": 0.085,
+      "difference": 0.0025
+     }
+    },
+    "otherRuns": {
+     "runs": 8,
+     "report": {
+      "own": 0.0019,
+      "other": 0.0047,
+      "alone": 0.0132,
+      "ownOfAlone": 0.143,
+      "otherOfAlone": 0.356,
+      "ownOfOther": 0.402,
+      "outputTokens": {
+       "own": 1230,
+       "other": 1790,
+       "alone": 2808
+      }
+     },
+     "twoParts": {
+      "saving": 0.0113,
+      "ofTwoFreshSessions": 0.435,
+      "controlSaves": 0.0085,
+      "fremdLessZusammen": 0.0028,
+      "shareControl": 0.751,
+      "shareScope": 0.249,
+      "shareScopeARun": {
+       "least": 0.187,
+       "most": 0.336
+      },
+      "pairs": {
+       "cheaper": 24,
+       "of": 24
+      }
+     },
+     "zusammenAgainstFremd": {
+      "saving": 0.161,
+      "difference": 0.0028
+     }
+    },
+    "byRepair": [
+     {
+      "repair": "mahnung",
+      "reportOn": "lager",
+      "filesAndOneCall": 11,
+      "turns": 11,
+      "streams": 2.2,
+      "usd": 0.0018
+     },
+     {
+      "repair": "lager",
+      "reportOn": "folge",
+      "filesAndOneCall": 5,
+      "turns": 2.7,
+      "streams": 1.5,
+      "usd": 0.0001
+     },
+     {
+      "repair": "folge",
+      "reportOn": "mahnung",
+      "filesAndOneCall": 7,
+      "turns": 7.1,
+      "streams": 1,
+      "usd": 0.0009
+     }
+    ]
    }
   },
   {
@@ -266,6 +402,72 @@
     "shareControl": 0.67,
     "shareScope": 0.343,
     "shareReport": -0.013
+   },
+   "further": {
+    "all": {
+     "runs": 10,
+     "report": {
+      "own": 0.0296,
+      "other": 0.072,
+      "alone": 0.1546,
+      "ownOfAlone": 0.192,
+      "otherOfAlone": 0.465,
+      "ownOfOther": 0.412,
+      "outputTokens": {
+       "own": 732,
+       "other": 1269,
+       "alone": 1423
+      }
+     },
+     "twoParts": {
+      "saving": 0.125,
+      "ofTwoFreshSessions": 0.387,
+      "controlSaves": 0.0827,
+      "fremdLessZusammen": 0.0423,
+      "shareControl": 0.661,
+      "shareScope": 0.339,
+      "shareScopeARun": {
+       "least": 0.256,
+       "most": 0.518
+      },
+      "pairs": {
+       "cheaper": 30,
+       "of": 30
+      }
+     },
+     "zusammenAgainstFremd": {
+      "saving": 0.176,
+      "difference": 0.0423
+     }
+    },
+    "coldRuns": null,
+    "otherRuns": null,
+    "byRepair": [
+     {
+      "repair": "mahnung",
+      "reportOn": "lager",
+      "filesAndOneCall": 11,
+      "turns": 10.7,
+      "streams": 1.4,
+      "usd": 0.0217
+     },
+     {
+      "repair": "lager",
+      "reportOn": "folge",
+      "filesAndOneCall": 5,
+      "turns": 1,
+      "streams": 3.2,
+      "usd": 0.0089
+     },
+     {
+      "repair": "folge",
+      "reportOn": "mahnung",
+      "filesAndOneCall": 7,
+      "turns": 6.8,
+      "streams": 0.4,
+      "usd": 0.0117
+     }
+    ]
    }
   },
   {
@@ -391,6 +593,72 @@
     "shareControl": 0.712,
     "shareScope": 0.306,
     "shareReport": -0.018
+   },
+   "further": {
+    "all": {
+     "runs": 10,
+     "report": {
+      "own": 0.0784,
+      "other": 0.1747,
+      "alone": 0.3987,
+      "ownOfAlone": 0.197,
+      "otherOfAlone": 0.438,
+      "ownOfOther": 0.449,
+      "outputTokens": {
+       "own": 1005,
+       "other": 1611,
+       "alone": 2187
+      }
+     },
+     "twoParts": {
+      "saving": 0.3203,
+      "ofTwoFreshSessions": 0.428,
+      "controlSaves": 0.224,
+      "fremdLessZusammen": 0.0963,
+      "shareControl": 0.699,
+      "shareScope": 0.301,
+      "shareScopeARun": {
+       "least": 0.21,
+       "most": 0.392
+      },
+      "pairs": {
+       "cheaper": 30,
+       "of": 30
+      }
+     },
+     "zusammenAgainstFremd": {
+      "saving": 0.184,
+      "difference": 0.0963
+     }
+    },
+    "coldRuns": null,
+    "otherRuns": null,
+    "byRepair": [
+     {
+      "repair": "mahnung",
+      "reportOn": "lager",
+      "filesAndOneCall": 11,
+      "turns": 10.5,
+      "streams": 0.8,
+      "usd": 0.0384
+     },
+     {
+      "repair": "lager",
+      "reportOn": "folge",
+      "filesAndOneCall": 5,
+      "turns": 3.2,
+      "streams": 3.7,
+      "usd": 0.0351
+     },
+     {
+      "repair": "folge",
+      "reportOn": "mahnung",
+      "filesAndOneCall": 7,
+      "turns": 6.3,
+      "streams": 0.6,
+      "usd": 0.0228
+     }
+    ]
    }
   }
  ],
