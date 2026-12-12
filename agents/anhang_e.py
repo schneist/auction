@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Appendix E of the article: what sharing a session saves, across orders (trial 31) and across the stages of an
-order (trials 56 and 57).
+order (trials 56, 57 and 58).
 
     python3 agents/anhang_e.py OUT.md
 
 Nothing is computed anew: the script reads `round31/mehrere.json`, `round56/verbund.json` and
-`round57/verbund57.json`. The tables of trials 56 and 57 are the rows `verbund.py` and `verbund57.py` print and
-check against the README (`verbund.tables`, `verbund57.tables`). Checked before anything is
+`round57/verbund57.json` and `round58/verbund58.json`. The tables of trials 56, 57 and 58 are the rows `verbund.py`,
+`verbund57.py` and `verbund58.py` print and check against the README (`tables` of each). Checked before anything is
 written: the figures the article states (EXPECT, typed from the README of the trials, a second way).
 """
 from __future__ import annotations
@@ -17,6 +17,7 @@ from pathlib import Path
 
 import verbund
 import verbund57
+import verbund58
 
 HERE = Path(__file__).resolve().parent
 # typed from the README: trial 31, cost of a complete session over as many single runs (2 and 4 orders) and the
@@ -25,6 +26,9 @@ EXPECT_31 = {"sonnet": (0.753, 0.655, 43), "opus": (0.767, 0.656, 48)}
 EXPECT_56 = {"haiku": (29, 40.4), "sonnet": (19, 36.2), "opus": (29, 38.5)}
 # trial 57: runs counted, runs with the session on one order cheaper than the control session, saving in per cent
 EXPECT_57 = {"haiku": (10, 10, 13.9), "sonnet": (10, 10, 17.6), "opus": (10, 10, 18.4)}
+# trial 58: units, units with `daneben` dearer than `zusammen` and cheaper, units with `fremd` dearer than `daneben`; by bidder the two parts in USD a run
+EXPECT_58 = (9, 5, 4, 9)
+EXPECT_58_PARTS = {"haiku": (0.0009, 0.0025), "sonnet": (-0.0038, 0.0433), "opus": (-0.0203, 0.0990)}
 
 
 def scale():
@@ -70,6 +74,21 @@ def control():
     return data, tabs
 
 
+def beside():
+    data = json.loads((HERE / "round58/verbund58.json").read_text())
+    a = data["all"]["tests"]
+    assert (data["all"]["units"], a["presence"]["dearer"], a["presence"]["cheaper"], a["report"]["dearer"]) == EXPECT_58, "trial 58 as the README states it"
+    for b in data["byBidder"]:
+        assert (b["split"]["presence"], b["split"]["report"]) == EXPECT_58_PARTS[b["bidder"]], ("trial 58 as the README states it", b["bidder"])
+    rows, tabs = verbund58.tables(data), []
+    for i, line in enumerate(rows):
+        if i + 1 < len(rows) and rows[i + 1].startswith("|---"):
+            tabs.append([])
+        tabs[-1].append(line)
+    assert len(tabs) == 5, len(tabs)
+    return data, tabs
+
+
 def main(argv):
     if len(argv) != 1:
         print(__doc__, file=sys.stderr)
@@ -77,14 +96,15 @@ def main(argv):
     sessions, orders, scale_rows = scale()
     data, tabs = scope()
     data57, t57 = control()
+    data58, t58 = beside()
     pairs = sum(b["pairs"] for b in data["byBidder"])
     started = sum(b["started"]["zusammen"] for b in data["byBidder"])
-    L = ["## Appendix E: what sharing a session saves (trials 31, 56 and 57)", "",
+    L = ["## Appendix E: what sharing a session saves (trials 31, 56, 57 and 58)", "",
          "Both measurements use the models' own agent loop (the provider's command-line tool with the tools to read, edit and write files and to run the tests of the task) on three "
          "small tasks: a failing test in a small code base is repaired, and a report on the repair is written; a check accepts the result or not. Cost is counted by the tariff "
          "(list prices, a write to the cache at the price of the 5-minute cache), as fixed before the series, and where it says so at the price charged (the tool's own count; "
          "every session wrote to the cache for one hour, at twice the input price). \"zusammen\" and \"getrennt\" in the tables are the names of the two arms of trial 56 "
-         "(together, apart); trial 57 adds \"fremd\" (a control session whose report is on another task) and \"bericht\" (a report alone).", "",
+         "(together, apart); trial 57 adds \"fremd\" (a control session whose report is on another task) and \"bericht\" (a report alone), trial 58 \"daneben\" (beside: the session of \"zusammen\" with the second project of \"fremd\" lying in its directory).", "",
          "### E.1 Across orders: several orders in one session (trial 31)", "",
          f"A session does 2 or 4 orders one after another, each a copy of one of the three tasks; sonnet and opus, {sessions} sessions with {orders} orders. The base of a session is "
          "the sum of the mean single runs of its orders, measured before with the same tasks, tools and models (90 single runs). A line through the complete sessions of 2 and of 4 "
@@ -149,8 +169,25 @@ def main(argv):
          "elsewhere: the report asks for exactly the files the repair reads, the files are a few lines long, and each task is paired with one other task only, so the 10 runs repeat "
          "3 pairs of tasks. The size with a cold cache: the percentages are percentages with a warm cache (Table E.23), and for sonnet and opus the cache was warm from sessions "
          "outside the series. Whether the two arms write the same reports: the reports were checked by keyword and number of lines and were not kept. The second project lies in a directory of the first, and what the directory itself costs (longer paths, a larger listing, two more sentences "
-         "in the goal) counts against the control session; a control with an empty directory was not run. The other project is of the same kind, not another kind of work. Three "
-         "small tasks, one harness, the same model in every session, one day.", ""]
+         "in the goal) counts against the control session; trial 58 (E.4) measures it. The other project is of the same kind, not another kind of work. Three "
+         "small tasks, one harness, the same model in every session, one day.", "",
+         "### E.4 The second project being there, or the report being on it (trial 58)", "",
+         "The control session of trial 57 differs from the session on one order in two things: a second project lies in its directory, and its report is on that project. A third "
+         "arm parts them. \"daneben\": one session repairs A and reports on A, while B lies repaired in a directory of A's work directory exactly as in \"fremd\"; its goal is "
+         "the goal of \"zusammen\" with the sentence of \"fremd\" on the second project, and the test calls of both projects are released. So \"daneben\" and \"fremd\" "
+         "differ in the project the report is on, \"daneben\" and \"zusammen\" in the second project being there (the directory, one sentence, one more released call). "
+         f"Haiku, sonnet and opus, 3 runs, the 9 sessions of a model in a run started at the same moment: {data58['sum']['sessions']} sessions, {data58['sum']['setAside']} errors, "
+         "on the day after trial 57. Fixed before the series: the unit is a run of a model, its three sessions of an arm summed at the price charged and counted where all nine "
+         "are accepted; the units of the three models are read together by two exact sign tests (two-sided, p < 0.05, which 9 units reach only at 8 or 9 of 9).", "",
+         "**Table E.25.** The reading: the 9 runs of the three models together.", ""] + t58[0] + ["",
+         "**Table E.26.** By model: the control session less the session on one order, split into what the second project being there adds and what the report being on it adds. "
+         "Arithmetic over 3 runs; the two parts sum to the difference, and a part can be negative or more than the whole.", ""] + t58[1] + ["",
+         "**Table E.27.** Beside the reading: the session on one order against the control session in these runs and in trial 57.", ""] + t58[2] + ["",
+         "**Table E.28.** Acceptance, refused calls, writes to the cache, turns and streams a session.", ""] + t58[3] + ["",
+         "**Table E.29.** Sessions and cost.", ""] + t58[4] + ["",
+         "What trial 58 does not show. That the second project being there costs nothing: with 9 units a cost would have shown only if it pointed one way in 8, and a small one "
+         "is not excluded. The shares of Table E.26 beyond their sign and order of size: 3 runs a model. \"Being there\" is the directory, one sentence in the goal and one more "
+         "released call together. Every session found its opening part in the cache. Otherwise the limits of trial 57 hold.", ""]
     Path(argv[0]).write_text("\n".join(L), newline="\n")
     print("\n".join(L))
     return 0
