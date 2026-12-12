@@ -98,7 +98,8 @@ def split(name, rows):
     assert total == sum(seen(r) for r in rows) + sum(joint(r) for r in rows) + sum(order(r) for r in rows), "the three parts do not sum to the whole"
     out = {"group": name, "rounds": len(rows), "queuePct": round(points(rows, lambda r: r["queue"]), 2), "byWorthPct": round(points(rows, lambda r: r["byWorth"]), 2),
            "listPct": round(points(rows, lambda r: r["list"]), 2)}
-    for key, f in (("whole", whole), ("discountSeen", seen), ("joint", joint), ("order", order)):
+    worth = lambda r: r["list"] - r["queue"]
+    for key, f in (("whole", whole), ("discountSeen", seen), ("joint", joint), ("order", order), ("worth", worth)):
         lo, hi = interval(rows, f, f"{name}-{key}")
         out.update({key: round(points(rows, f), 2), key + "Low": round(lo, 2), key + "High": round(hi, 2), key + "Share": round(float(100 * sum(f(r) for r in rows) / total), 1)})
     out.update({"roundsByWorthAboveQueue": sum(r["byWorth"] > r["queue"] for r in rows), "roundsByWorthAtQueue": sum(r["byWorth"] == r["queue"] for r in rows),
@@ -160,10 +161,11 @@ def tables(result):
         lines.append(f"| {g['group']} | {g['rounds']} | {g['queuePct']:.2f} % | {g['byWorthPct']:.2f} % | {g['listPct']:.2f} % | {g['whole']:.2f} [{g['wholeLow']:.2f}; {g['wholeHigh']:.2f}] | "
                      f"{cell(g, 'order')} | {cell(g, 'joint')} | {cell(g, 'discountSeen')} |")
     lines += ["| rounds | number | rounds with the queue by worth above the queue by arrival (the mean of the drawn orders) | level | below | rounds with the queue by worth below the clearing at "
-              "list prices | level | above | drawn orders of arrival in which the queue reaches the optimum |", "|---|---|---|---|---|---|---|---|---|"]
+              "list prices | level | above | drawn orders of arrival in which the queue reaches the optimum | the two parts that use the worth together (clearing at list prices less "
+              "queue by arrival), points |", "|---|---|---|---|---|---|---|---|---|---|"]
     for g in result["groups"]:
         lines.append(f"| {g['group']} | {g['rounds']} | {g['roundsByWorthAboveQueue']} | {g['roundsByWorthAtQueue']} | {g['roundsByWorthBelowQueue']} | {g['roundsByWorthBelowList']} | "
-                     f"{g['roundsByWorthAtList']} | {g['roundsByWorthAboveList']} | {g['arrivalsAtOptimum']} of {g['arrivals']} |")
+                     f"{g['roundsByWorthAtList']} | {g['roundsByWorthAboveList']} | {g['arrivalsAtOptimum']} of {g['arrivals']} | {cell(g, 'worth')} |")
     return lines
 
 

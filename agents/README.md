@@ -3897,16 +3897,16 @@ whole exactly.
 | 8 to 12 buyers, one place, discount | 10 | 95.35 % | 95.25 % | 99.49 % | 4.65 [1.92; 8.26] | -0.10 (-2.2 %) [-2.36; 1.60] | 4.24 (91.2 %) [0.82; 9.70] | 0.51 (11.0 %) [0.10; 0.99] |
 | all | 80 | 96.24 % | 96.71 % | 99.56 % | 3.76 [2.65; 5.05] | 0.47 (12.5 %) [-0.11; 1.02] | 2.85 (75.7 %) [1.62; 4.33] | 0.44 (11.8 %) [0.17; 0.81] |
 
-| rounds | number | rounds with the queue by worth above the queue by arrival (the mean of the drawn orders) | level | below | rounds with the queue by worth below the clearing at list prices | level | above | drawn orders of arrival in which the queue reaches the optimum |
-|---|---|---|---|---|---|---|---|---|
-| without a discount | 40 | 19 | 12 | 9 | 21 | 19 | 0 | 3458 of 8000 |
-| with a discount | 40 | 14 | 19 | 7 | 16 | 23 | 1 | 3572 of 8000 |
-| 8 to 12 buyers, one place, no discount | 10 | 4 | 3 | 3 | 5 | 5 | 0 | 775 of 2000 |
-| 8 to 12 buyers, one place, discount | 10 | 5 | 2 | 3 | 7 | 3 | 0 | 612 of 2000 |
-| all | 80 | 33 | 31 | 16 | 37 | 42 | 1 | 7030 of 16000 |
+| rounds | number | rounds with the queue by worth above the queue by arrival (the mean of the drawn orders) | level | below | rounds with the queue by worth below the clearing at list prices | level | above | drawn orders of arrival in which the queue reaches the optimum | the two parts that use the worth together (clearing at list prices less queue by arrival), points |
+|---|---|---|---|---|---|---|---|---|---|
+| without a discount | 40 | 19 | 12 | 9 | 21 | 19 | 0 | 3458 of 8000 | 4.21 (100.0 %) [2.54; 6.19] |
+| with a discount | 40 | 14 | 19 | 7 | 16 | 23 | 1 | 3572 of 8000 | 2.35 (71.7 %) [1.10; 3.89] |
+| 8 to 12 buyers, one place, no discount | 10 | 4 | 3 | 3 | 5 | 5 | 0 | 775 of 2000 | 6.02 (100.0 %) [1.78; 10.98] |
+| 8 to 12 buyers, one place, discount | 10 | 5 | 2 | 3 | 7 | 3 | 0 | 612 of 2000 | 4.14 (89.0 %) [1.46; 7.60] |
+| all | 80 | 33 | 31 | 16 | 37 | 42 | 1 | 7030 of 16000 | 3.32 (88.2 %) [2.20; 4.57] |
 
 - Of the 3.76 points, 0.47 (12.5 %) are the order of service, 2.85 (75.7 %) deciding on all orders at once and
-  0.44 (11.8 %) seeing the discount. The interval of the first part holds nothing [-0.11; 1.02]: over the 80
+  0.44 (11.8 %) seeing the discount. The interval of the first part includes zero [-0.11; 1.02]: over the 80
   rounds a queue that serves the highest worth first is not shown to beat the queue by arrival (above in 33
   rounds, level in 31, below in 16). Without a discount it gains 0.89 points [0.15; 1.67].
 - So what knowing the worth buys is not chiefly that the most valuable order comes first. It is that the orders
