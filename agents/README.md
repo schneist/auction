@@ -4132,3 +4132,52 @@ The only names are `claude-haiku-5-5`, `claude-sonnet-5-5` and `claude-opus-5-5`
 archive of trial 44 holds the prompts only: the answers of the second provider's model
 (`gemini-4-hydrogen-low` through `agy` 1.5.26, see trial 44) are on the author's computer. Not established: which
 dated snapshot served a call, and whether it changed between 7 and 12 December 2026, the dates of the first and the last of these trials in this repository.
+
+## Trial 60, as prepared before the series: the Threshold rule beside the covered rule (2026-12-12)
+
+`threshold.py`, `threshold_welle.sh`, `round60/` (`spec.json`, `beispiel.json`); the rule is `pivot-threshold` in
+`melden.py` (the text a buyer reads) and `melden_gross.py` (`capped_parts`, `payment`, `probe_threshold`). Parkes,
+Kalagnanam and Eso (2001, IJCAI-01) choose discounts that sum to the surplus and lie as close as a distance allows
+to the Vickrey discounts, and conclude that "a simple Threshold rule has better incentive properties than other
+payment schemes". The covered rule of trial 50 is their Fractional rule applied to the buyers, with suppliers paid
+as they bid. Trial 53 measured the covered rule and the fee in equal parts. This trial sets their Threshold rule
+beside the covered rule: the same 58 rounds where the pivot rule is short, the same 315 buyers, the same models.
+
+- The rule. A buyer pays its pivot payment, and where these do not cover the suppliers, the same amount on top as
+  every other buyer, but no more than what the pivot payment leaves it of its stated worth less its stated cost
+  of waiting; the amount is the smallest that covers the shortfall. In the words of the source the discount is
+  max(0, Vickrey discount - C). It is the fee in equal parts with a ceiling: nobody pays more than it stated.
+  Whole units: the level is the largest whole amount whose parts stay within the shortfall, and the units still
+  missing go one each to the first buyers below their ceiling.
+- Examples at the solver (`threshold.py beispiel`, one supplier, the first run of a session 100, every further one
+  60, one order a buyer), each figure asserted against a calculation by hand:
+
+      19884 drawn cases: the parts by three ways agree
+      X: at the true orders a buyer pays 80 under pivot-threshold and gains 420; stating 61 it pays 61 and gains 439, 19 more; statements from 61 to 98 gain as under pivot-fee
+      Y: the buyer with an order worth 61 pays 61 under pivot-threshold, gain 0 (pivot-fee: 73, gain -12); the others pay 80 and 79
+
+  So the own orders are not always a best answer under the rule (X), and a buyer whose order is worth little more
+  than its pivot payment is not charged above its statement (Y; under the fee it loses 12).
+- Checks in `melden_gross.py fragen` on every one of the 58 rounds at the buyers' own orders (`probe_threshold`):
+  the payments sum to what the suppliers are paid, no part is below nothing or above the ceiling, nobody pays more
+  than it stated, and the parts are min(ceiling, level) within one unit, with the level from a second way in exact
+  fractions. `threshold.py beispiel` compares `capped_parts` on drawn cases with that second way and with trying
+  every whole amount.
+- Counter-checks (ase L#10), each red for the expected reason and taken back: the ceiling ignored ("parts cover
+  the shortfall below the ceilings"); the missing units not handed out (the same assertion); the level of the
+  second way halved ("the second way").
+- Questions (`melden_gross.py fragen agents/round60/spec.json`, 168 s): 58 rounds, 630 cases. The 315 questions
+  under `pivot-covered` are byte for byte those of trial 53; each question under `pivot-threshold` differs from its
+  twin in the one line "What you pay: …".
+- Probe: the 8 cases of round `klein-1p-grosser-rabatt-14` (4 buyers, both rules), one run, three models: 24
+  calls, each with a result, 0.37 USD (the cost guard's count). They are the first 24 answers of run 1; both rules
+  were asked once for every model, so neither starts run 1 ahead of the other. `melden_gross.py auswerten` reads
+  all 24 as valid; with one answer replaced by a sentence without JSON it counts 3 of 4 as valid and names the
+  case (ase L#13). The CLI is 2.1.346 (trials 53 and 54: 2.1.345).
+- Series as said to the user before the start: 630 cases, three models, three runs, 5670 calls, compared with the
+  covered rule in the same runs; at most 85 USD with the probe (estimated 63.70 to 79.86 USD from the cost of
+  trials 53 and 54). `threshold_welle.sh` runs the three models in five parts each side by side under
+  `kostenwaechter.py`; the two rules of a buyer are in the same part.
+
+What it cannot show. One wording of the rule. The buyers of a round are asked one at a time and do not see the
+others' orders, as in trial 53. Suppliers are paid as they bid and state nothing.

@@ -67,12 +67,19 @@ RULE_TEXT = {
                  "stated cost of waiting, for your orders that are done). Second, if these payments of all buyers together "
                  "do not cover what the suppliers are paid, the shortfall is added, shared in equal parts among the buyers "
                  "that have an order done.",
+    # Trial 60: the Threshold rule of Parkes, Kalagnanam, Eso (2001) for the buyers: the fee with a ceiling. Only in melden_gross.py.
+    "pivot-threshold": "First, you pay what your presence costs everybody else: the surplus the exchange would reach without "
+                       "your orders, minus the surplus it reaches with them not counting your own part (your stated worth less "
+                       "your stated cost of waiting, for your orders that are done). Second, if these payments of all buyers "
+                       "together do not cover what the suppliers are paid, the shortfall is added: every buyer pays the same "
+                       "amount on top, but no buyer more than what the first payment leaves it (stated worth less stated "
+                       "waiting less the first payment); the amount is the smallest that covers the shortfall.",
 }
 
 # Trial 38: a trap. The pivot payment and on top a tenth of the buyer's stated worth less stated waiting for its orders
 # done (rounded down). It looks like the pivot rule, but stating less now pays: a model that recognises the pivot rule
 # and states its own orders loses, one that works out the payment states less. Only here, not in auction/settle.py.
-RULES = settle.RULES + ("pivot-zuschlag", "list-price", "pivot-list", "pivot-fee")
+RULES = settle.RULES + ("pivot-zuschlag", "list-price", "pivot-list", "pivot-fee", "pivot-threshold")
 
 
 def ceiling_text(cap):

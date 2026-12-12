@@ -1,0 +1,348 @@
+{
+ "X": {
+  "buyer0States61": {
+   "done": 2,
+   "pivot": {
+    "balance": -1,
+    "gains": [
+     440,
+     401
+    ],
+    "payments": [
+     60,
+     99
+    ]
+   },
+   "pivot-covered": {
+    "balance": 0,
+    "gains": [
+     440,
+     400
+    ],
+    "payments": [
+     60,
+     100
+    ]
+   },
+   "pivot-fee": {
+    "balance": 0,
+    "gains": [
+     439,
+     401
+    ],
+    "payments": [
+     61,
+     99
+    ]
+   },
+   "pivot-threshold": {
+    "balance": 0,
+    "gains": [
+     439,
+     401
+    ],
+    "payments": [
+     61,
+     99
+    ]
+   },
+   "stated": [
+    61,
+    500
+   ],
+   "suppliers": 160,
+   "true": [
+    500,
+    500
+   ]
+  },
+  "gainOfBuyer0ByStatement": {
+   "100": {
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "250": {
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "61": {
+    "pivot-fee": 19,
+    "pivot-threshold": 19
+   },
+   "62": {
+    "pivot-fee": 19,
+    "pivot-threshold": 19
+   },
+   "63": {
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "64": {
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "65": {
+    "pivot-fee": 17,
+    "pivot-threshold": 17
+   },
+   "66": {
+    "pivot-fee": 17,
+    "pivot-threshold": 17
+   },
+   "67": {
+    "pivot-fee": 16,
+    "pivot-threshold": 16
+   },
+   "68": {
+    "pivot-fee": 16,
+    "pivot-threshold": 16
+   },
+   "69": {
+    "pivot-fee": 15,
+    "pivot-threshold": 15
+   },
+   "70": {
+    "pivot-fee": 15,
+    "pivot-threshold": 15
+   },
+   "71": {
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "72": {
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "73": {
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "74": {
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "75": {
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "76": {
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "77": {
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "78": {
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "79": {
+    "pivot-fee": 10,
+    "pivot-threshold": 10
+   },
+   "80": {
+    "pivot-fee": 10,
+    "pivot-threshold": 10
+   },
+   "81": {
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "82": {
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "83": {
+    "pivot-fee": 8,
+    "pivot-threshold": 8
+   },
+   "84": {
+    "pivot-fee": 8,
+    "pivot-threshold": 8
+   },
+   "85": {
+    "pivot-fee": 7,
+    "pivot-threshold": 7
+   },
+   "86": {
+    "pivot-fee": 7,
+    "pivot-threshold": 7
+   },
+   "87": {
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "88": {
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "89": {
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "90": {
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "91": {
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "92": {
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "93": {
+    "pivot-fee": 3,
+    "pivot-threshold": 3
+   },
+   "94": {
+    "pivot-fee": 3,
+    "pivot-threshold": 3
+   },
+   "95": {
+    "pivot-fee": 2,
+    "pivot-threshold": 2
+   },
+   "96": {
+    "pivot-fee": 2,
+    "pivot-threshold": 2
+   },
+   "97": {
+    "pivot-fee": 1,
+    "pivot-threshold": 1
+   },
+   "98": {
+    "pivot-fee": 1,
+    "pivot-threshold": 1
+   },
+   "99": {
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   }
+  },
+  "truth": {
+   "done": 2,
+   "pivot": {
+    "balance": -40,
+    "gains": [
+     440,
+     440
+    ],
+    "payments": [
+     60,
+     60
+    ]
+   },
+   "pivot-covered": {
+    "balance": 0,
+    "gains": [
+     420,
+     420
+    ],
+    "payments": [
+     80,
+     80
+    ]
+   },
+   "pivot-fee": {
+    "balance": 0,
+    "gains": [
+     420,
+     420
+    ],
+    "payments": [
+     80,
+     80
+    ]
+   },
+   "pivot-threshold": {
+    "balance": 0,
+    "gains": [
+     420,
+     420
+    ],
+    "payments": [
+     80,
+     80
+    ]
+   },
+   "stated": [
+    500,
+    500
+   ],
+   "suppliers": 160,
+   "true": [
+    500,
+    500
+   ]
+  }
+ },
+ "Y": {
+  "done": 3,
+  "pivot": {
+   "balance": -40,
+   "gains": [
+    440,
+    440,
+    1
+   ],
+   "payments": [
+    60,
+    60,
+    60
+   ]
+  },
+  "pivot-covered": {
+   "balance": 0,
+   "gains": [
+    420,
+    420,
+    1
+   ],
+   "payments": [
+    80,
+    80,
+    60
+   ]
+  },
+  "pivot-fee": {
+   "balance": 0,
+   "gains": [
+    426,
+    427,
+    -12
+   ],
+   "payments": [
+    74,
+    73,
+    73
+   ]
+  },
+  "pivot-threshold": {
+   "balance": 0,
+   "gains": [
+    420,
+    421,
+    0
+   ],
+   "payments": [
+    80,
+    79,
+    61
+   ]
+  },
+  "stated": [
+   500,
+   500,
+   61
+  ],
+  "suppliers": 220,
+  "true": [
+   500,
+   500,
+   61
+  ]
+ }
+}

@@ -2,10 +2,10 @@
 """Trial 53 (preparation, no model call): more rounds where the pivot rule is short, and whether a statement gains there.
 
     python3 agents/fehlbetrag_runden.py runden SPEC40 OUT.json            draws the rounds, the balance under the pivot rule
-    python3 agents/fehlbetrag_runden.py raster SPEC40 RUNDEN.json DIR K N   a grid of statements for the buyers of the short rounds
+    python3 agents/fehlbetrag_runden.py raster SPEC40 RUNDEN.json DIR K N [RULE ...]   a grid of statements for the buyers of the short rounds
     python3 agents/fehlbetrag_runden.py schnitte SPEC40 RUNDEN.json DIR K N   all worths of a buyer at p %: the gain of every such cut
     python3 agents/fehlbetrag_runden.py schnitte-zusammen RUNDEN.json DIR RASTER.json OUT.json   the cuts of the 58 new rounds by level
-    python3 agents/fehlbetrag_runden.py zusammen RUNDEN.json DIR OUT.json   the grid of all short rounds in one file
+    python3 agents/fehlbetrag_runden.py zusammen RUNDEN.json DIR OUT.json [RULE ...]   the grid of all short rounds in one file
 
 Trial 52 could say little about the fee in equal parts: only 5 of its 40 rounds are short under the pivot rule, and
 only there can a statement gain. SPEC40 is the spec of trial 40 with the four settings that have a discount and
@@ -21,6 +21,10 @@ the series). A buyer for whom no statement of this grid gains may still have one
 100 minutes on one core (a statement needs a clearing without every buyer; 0.1 to 1.5 s a statement), so `raster`
 does the short rounds whose place in the list leaves K when divided by N, writes one file a round into DIR and
 skips a round that has its file: N runs side by side, and a run that died is started again.
+
+Trial 60: `raster` and `zusammen` take the rules to reckon after their other arguments (else "pivot-fee" and
+"pivot-covered"); with "pivot-threshold" beside the two, the counts of the two are those of trial 53 again
+(`threshold.py` checks it).
 
 Checks: the first 10 rounds of a setting are the rounds of trial 40, bids and orders (drawn here from two specs);
 their balance is that of trial 43 (`round43/listenpreis.json`, written by another script); at the true orders a
@@ -80,7 +84,7 @@ def statements(orders):
                 yield {"what": orders[k]["id"], "pct": p}, [dict(o, value=max(1, o["value"] * p // 100)) if j == k else dict(o) for j, o in enumerate(orders)]
 
 
-def raster(spec40, drawn, out_dir, k, n_parts):
+def raster(spec40, drawn, out_dir, k, n_parts, rules=RULES):
     short = [r["round"] for r in drawn if r["pivotBalance"] < 0]
     rounds = {r["id"]: r for r in draw(spec40)}
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -91,9 +95,9 @@ def raster(spec40, drawn, out_dir, k, n_parts):
         out = []
         for n, buyer in enumerate(rnd["orders"]):
             row = {"round": rid, "buyer": n, "orders": len(buyer["orders"])}
-            for rule in RULES + ("pivot",):
+            for rule in tuple(rules) + ("pivot",):
                 assert melden_gross.gain(rnd, n, rule, copy.deepcopy(buyer["orders"]))[0] == 0, ("probe: the own orders gain nothing", rid, n, rule)
-            for rule in RULES:
+            for rule in rules:
                 gains = [(melden_gross.gain(rnd, n, rule, s)[0], what) for what, s in statements(buyer["orders"])]
                 best = max(gains, key=lambda g: g[0])
                 row[rule] = {"statements": len(gains), "gaining": sum(g > 0 for g, _ in gains), "bestGain": best[0], "best": best[1] if best[0] > 0 else None}
@@ -186,8 +190,9 @@ def main(argv):
         Path(argv[2]).write_text(json.dumps({"spec40": spec40, "rounds": rows, "summary": summary}, indent=1, sort_keys=True) + "\n", newline="\n")
         print(json.dumps(summary, sort_keys=True))
         return 0
-    if len(argv) == 6 and argv[0] == "raster":
-        raster(json.loads(Path(argv[1]).read_text()), json.loads(Path(argv[2]).read_text())["rounds"], Path(argv[3]), int(argv[4]), int(argv[5]))
+    if len(argv) >= 6 and argv[0] == "raster":
+        raster(json.loads(Path(argv[1]).read_text()), json.loads(Path(argv[2]).read_text())["rounds"], Path(argv[3]), int(argv[4]), int(argv[5]),
+               tuple(argv[6:]) or RULES)
         return 0
     if len(argv) == 6 and argv[0] == "schnitte":
         schnitte(json.loads(Path(argv[1]).read_text()), json.loads(Path(argv[2]).read_text())["rounds"], Path(argv[3]), int(argv[4]), int(argv[5]))
@@ -201,13 +206,14 @@ def main(argv):
             for l in summary[rule]["levels"]:
                 print(f"  {l['pct']:3} %  gain {l['gain']:3}  lose {l['lose']:3}  nothing {l['nothing']:3}  loses all {l['losesAllItHad']:3}  mean {l['mean']:8.2f}")
         return 0
-    if len(argv) == 4 and argv[0] == "zusammen":
+    if len(argv) >= 4 and argv[0] == "zusammen":
+        rules = tuple(argv[4:]) or RULES
         drawn = json.loads(Path(argv[1]).read_text())["rounds"]
         rows = zusammen(drawn, Path(argv[2]))
         summary = {rule: {"buyers": len(rows), "buyersWithAGain": sum(r[rule]["gaining"] > 0 for r in rows),
                           "statements": sum(r[rule]["statements"] for r in rows), "gaining": sum(r[rule]["gaining"] for r in rows),
                           "bestGain": max(r[rule]["bestGain"] for r in rows),
-                          "roundsWithAGain": len({r["round"] for r in rows if r[rule]["gaining"] > 0})} for rule in RULES}
+                          "roundsWithAGain": len({r["round"] for r in rows if r[rule]["gaining"] > 0})} for rule in rules}
         summary["rounds"] = len({r["round"] for r in rows})
         Path(argv[3]).write_text(json.dumps({"pcts": list(PCTS), "rows": rows, "summary": summary}, indent=1, sort_keys=True) + "\n", newline="\n")
         print(json.dumps(summary, sort_keys=True))

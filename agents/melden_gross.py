@@ -57,7 +57,7 @@ import regeln  # noqa: E402
 import vergleich  # noqa: E402
 from auction import settle  # noqa: E402
 
-BALANCED = ("pay-as-bid", "list-price", "pivot-list", "pivot-fee", "pivot-covered")   # rules whose balance gemeinsam computes
+BALANCED = ("pay-as-bid", "list-price", "pivot-list", "pivot-fee", "pivot-covered", "pivot-threshold")   # rules whose balance gemeinsam computes
 
 
 # Trial 50, "pivot-list": the exchange decides as if no supplier gave a discount, and says so
@@ -166,6 +166,30 @@ def pivot_payment(bid_data, orders, award, n):
     return without - (award["surplus"] - regeln.own_gain(entry.buyer, stated, award, 0))
 
 
+def capped_parts(shortfall: int, left: list[int]) -> list[int]:
+    """Trial 60, "pivot-threshold": the shortfall in equal parts with a ceiling, whole units. Every buyer pays the same
+    amount C, but none more than `left` (what the pivot payment leaves it); C is the largest whole amount at which the
+    parts do not exceed the shortfall, and the units still missing go, one each, to the first buyers not at their
+    ceiling. As a discount this is the Threshold rule of Parkes, Kalagnanam, Eso (2001): max(0, left - C)."""
+    if shortfall <= 0:
+        return [0] * len(left)
+    assert min(left) >= 0 and sum(left) >= shortfall, ("the buyers' stated gains cover the shortfall", shortfall, left)
+    lo, hi = 0, max(left)                                         # sum(min(left, lo)) <= shortfall <= sum(min(left, hi))
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if sum(min(x, mid) for x in left) <= shortfall:
+            lo = mid
+        else:
+            hi = mid - 1
+    parts = [min(x, lo) for x in left]
+    free = [n for n, x in enumerate(left) if x > lo]
+    missing = shortfall - sum(parts)
+    assert 0 <= missing <= len(free) and (missing == 0 or len(free) > missing), ("less than one more unit each is missing", shortfall, left, lo)
+    for n in free[:missing]:
+        parts[n] += 1
+    return parts
+
+
 def payment(rnd, n, rule, award, orders):
     """Buyer n's payment at a clearing of stated orders: pay-as-bid its stated worth less stated waiting of its orders
     done; pivot the surplus without its orders less the surplus with them not counting its own stated part. Only the
@@ -173,7 +197,8 @@ def payment(rnd, n, rule, award, orders):
     stages, whatever it stated. Trial 50: pivot-list the pivot payment at the clearing at list prices (`award` is that
     clearing); pivot-fee and pivot-covered the pivot payment and a part of what the pivot payments of all buyers
     leave uncovered of the suppliers' pay, in equal parts among the buyers served or in proportion to what the pivot
-    payment leaves each (settle.shares, as settle.py)."""
+    payment leaves each (settle.shares, as settle.py). Trial 60: pivot-threshold the pivot payment and the same
+    amount for every buyer, at most what the pivot payment leaves it (`capped_parts`)."""
     entry, stated = orders[n]
     if rule == "list-price":
         return list_payment(rnd, entry.buyer, award)
@@ -182,10 +207,12 @@ def payment(rnd, n, rule, award, orders):
         return own
     if rule == "pivot-list":
         return pivot_payment(listed(rnd), orders, award, n)
-    if rule in ("pivot-fee", "pivot-covered"):
+    if rule in ("pivot-fee", "pivot-covered", "pivot-threshold"):
         pays = [pivot_payment(rnd["bids"], orders, award, k) for k in range(len(orders))]
-        if rule == "pivot-covered":
+        if rule in ("pivot-covered", "pivot-threshold"):
             left = [regeln.own_gain(e.buyer, s, award, 0) - x for (e, s), x in zip(orders, pays)]
+            if rule == "pivot-threshold":
+                return pays[n] + capped_parts(award["total"] - sum(pays), left)[n]
         else:
             served = {r["buyer"] for r in award["orders"] if r["accepted"]}
             left = [1 if e.buyer in served else 0 for e, _ in orders]
@@ -250,7 +277,7 @@ def probes(rounds, spec):
             grid = list(regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]))
             checked = rnd["id"] in spec.get("pivotGrid", [rnd["id"]])
             if n == 0 and checked:                                # a second way: settle.py on the first buyer of the round
-                for rule in [r for r in spec["rules"] if r not in ("list-price", "pivot-list", "pivot-fee")]:
+                for rule in [r for r in spec["rules"] if r not in ("list-price", "pivot-list", "pivot-fee", "pivot-threshold")]:
                     for other in (buyer["orders"], grid[0]):
                         assert gain(rnd, n, rule, other) == melden.gain(rnd, n, rule, other), ("probe: gain as melden.gain", rnd["id"], rule)
             for rule in [r for r in ("pivot", "pivot-list") if r in spec["rules"] and checked]:
@@ -261,7 +288,7 @@ def probes(rounds, spec):
 
 def probes_who_pays(rounds, spec):
     """Trial 50, at the true orders of every round asked (see the head of the file)."""
-    if not {"pivot-list", "pivot-fee", "pivot-covered"} & set(spec["rules"]):
+    if not {"pivot-list", "pivot-fee", "pivot-covered", "pivot-threshold"} & set(spec["rules"]):
         return
     earlier = {r["round"]: r for r in json.loads((HERE / "round43" / "listenpreis.json").read_text())["rounds"]}
     if spec.get("drawn"):                                         # trial 53: rounds drawn after trial 43, their balance as fehlbetrag_runden.py wrote it
@@ -292,6 +319,37 @@ def probes_who_pays(rounds, spec):
                 parts = [x for x, (e, _) in zip(extra, orders) if e.buyer in served]
                 assert sum(pays) == award["total"] and sum(parts) == short and max(parts) - min(parts) <= 1 and min(parts) >= 0, \
                     ("probe pivot-fee: equal parts that cover the suppliers", rnd["id"], short, extra)
+        if "pivot-threshold" in spec["rules"]:
+            probe_threshold(rnd, orders, award, pivots)
+
+
+def level_second_way(short, left):
+    """The amount C of "pivot-threshold" in exact fractions, by another way than capped_parts: sort the ceilings, let
+    the smallest be reached one after the other, and share what is still missing equally among the rest."""
+    rest, todo = Fraction(short), sorted(left)
+    while todo and todo[0] * len(todo) <= rest:                   # the smallest ceiling is reached by all that remain
+        rest -= todo.pop(0)
+    return rest / len(todo) if todo else None                     # None: every buyer is at its ceiling
+
+
+def probe_threshold(rnd, orders, award, pivots):
+    """Trial 60, at a clearing: without a shortfall the payments are the pivot payments; with one they sum to the
+    suppliers' pay, nobody pays more than it stated, and the parts are min(ceiling, C) to one unit, C from
+    `level_second_way`."""
+    pays = [payment(rnd, n, "pivot-threshold", award, orders) for n in range(len(orders))]
+    short = award["total"] - sum(pivots)
+    if short <= 0:
+        assert pays == pivots, ("probe pivot-threshold: no shortfall, nothing on top", rnd["id"])
+        return 0
+    own = [regeln.own_gain(e.buyer, s, award, 0) for e, s in orders]
+    left = [a - b for a, b in zip(own, pivots)]
+    extra = [x - y for x, y in zip(pays, pivots)]
+    level = level_second_way(short, left)
+    assert sum(pays) == award["total"] and all(0 <= x <= c for x, c in zip(extra, left)) and all(p <= o for p, o in zip(pays, own)), \
+        ("probe pivot-threshold: covers the suppliers, nobody above what it stated", rnd["id"], short, extra, left)
+    assert all(x == c if level is None else abs(x - min(c, level)) < 1 for x, c in zip(extra, left)), \
+        ("probe pivot-threshold: the same amount up to the ceiling, by a second way", rnd["id"], short, extra, left, level)
+    return 1
 
 
 def probes_wording(rounds, spec):
