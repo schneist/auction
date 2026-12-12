@@ -5,481 +5,1681 @@
    "round": "klein-1p-kein-rabatt-0",
    "orders": 7,
    "surplus": 1967,
-   "done": 3
+   "done": 3,
+   "rules": {
+    "byWorth": 1967,
+    "lessList": 1967,
+    "alone": 1967,
+    "perStage": 2172,
+    "alonePerStage": 2172,
+    "short": 2172,
+    "deadlineFirst": 2172,
+    "waiting": 2172,
+    "waitingThenWorth": 2172,
+    "running": 1967,
+    "lowest": 1941
+   },
+   "netByWorth": 1967,
+   "arrivalVariance": "97803939/9950"
   },
   {
    "round": "klein-1p-kein-rabatt-1",
    "orders": 9,
    "surplus": 6909,
-   "done": 8
+   "done": 8,
+   "rules": {
+    "byWorth": 6909,
+    "lessList": 6909,
+    "alone": 6909,
+    "perStage": 6567,
+    "alonePerStage": 6567,
+    "short": 6588,
+    "deadlineFirst": 6567,
+    "waiting": 6914,
+    "waitingThenWorth": 6914,
+    "running": 6909,
+    "lowest": 6588
+   },
+   "netByWorth": 6909,
+   "arrivalVariance": "1427522751/39800"
   },
   {
    "round": "klein-1p-kein-rabatt-2",
    "orders": 9,
    "surplus": 4324,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 4324,
+    "lessList": 4442,
+    "alone": 4442,
+    "perStage": 4442,
+    "alonePerStage": 4442,
+    "short": 4521,
+    "deadlineFirst": 4412,
+    "waiting": 4366,
+    "waitingThenWorth": 4366,
+    "running": 4390,
+    "lowest": 4463
+   },
+   "netByWorth": 4324,
+   "arrivalVariance": "37495752/4975"
   },
   {
    "round": "klein-1p-kein-rabatt-3",
    "orders": 8,
    "surplus": 3354,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 3354,
+    "lessList": 3354,
+    "alone": 3087,
+    "perStage": 3354,
+    "alonePerStage": 3087,
+    "short": 3049,
+    "deadlineFirst": 2988,
+    "waiting": 3354,
+    "waitingThenWorth": 3354,
+    "running": 3354,
+    "lowest": 3049
+   },
+   "netByWorth": 3354,
+   "arrivalVariance": "4149204/199"
   },
   {
    "round": "klein-1p-kein-rabatt-4",
    "orders": 9,
    "surplus": 1974,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 1974,
+    "lessList": 1974,
+    "alone": 1974,
+    "perStage": 1974,
+    "alonePerStage": 1974,
+    "short": 1868,
+    "deadlineFirst": 1974,
+    "waiting": 1974,
+    "waitingThenWorth": 1974,
+    "running": 1974,
+    "lowest": 1868
+   },
+   "netByWorth": 1974,
+   "arrivalVariance": "13994438/4975"
   },
   {
    "round": "klein-1p-kein-rabatt-5",
    "orders": 8,
    "surplus": 4995,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 4995,
+    "lessList": 5303,
+    "alone": 4995,
+    "perStage": 5303,
+    "alonePerStage": 5303,
+    "short": 5079,
+    "deadlineFirst": 4942,
+    "waiting": 5303,
+    "waitingThenWorth": 5303,
+    "running": 5303,
+    "lowest": 4942
+   },
+   "netByWorth": 4995,
+   "arrivalVariance": "692332799/39800"
   },
   {
    "round": "klein-1p-kein-rabatt-6",
    "orders": 10,
    "surplus": 4112,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 4112,
+    "lessList": 4127,
+    "alone": 4127,
+    "perStage": 4127,
+    "alonePerStage": 4127,
+    "short": 3913,
+    "deadlineFirst": 4189,
+    "waiting": 4338,
+    "waitingThenWorth": 4338,
+    "running": 4330,
+    "lowest": 4044
+   },
+   "netByWorth": 4112,
+   "arrivalVariance": "45324967/1592"
   },
   {
    "round": "klein-1p-kein-rabatt-7",
    "orders": 11,
    "surplus": 4748,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 4748,
+    "lessList": 4640,
+    "alone": 4640,
+    "perStage": 4640,
+    "alonePerStage": 4640,
+    "short": 4595,
+    "deadlineFirst": 4688,
+    "waiting": 4688,
+    "waitingThenWorth": 4688,
+    "running": 4759,
+    "lowest": 4595
+   },
+   "netByWorth": 4748,
+   "arrivalVariance": "121567671/39800"
   },
   {
    "round": "klein-1p-kein-rabatt-8",
    "orders": 8,
    "surplus": 5351,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 5351,
+    "lessList": 5351,
+    "alone": 5351,
+    "perStage": 5351,
+    "alonePerStage": 5351,
+    "short": 5333,
+    "deadlineFirst": 5351,
+    "waiting": 5351,
+    "waitingThenWorth": 5351,
+    "running": 5351,
+    "lowest": 5333
+   },
+   "netByWorth": 5351,
+   "arrivalVariance": "803439/9950"
   },
   {
    "round": "klein-1p-kein-rabatt-9",
    "orders": 7,
    "surplus": 4774,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 4774,
+    "lessList": 4774,
+    "alone": 4774,
+    "perStage": 4774,
+    "alonePerStage": 4774,
+    "short": 4774,
+    "deadlineFirst": 4774,
+    "waiting": 4774,
+    "waitingThenWorth": 4774,
+    "running": 4774,
+    "lowest": 4774
+   },
+   "netByWorth": 4774,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-1p-grosser-rabatt-0",
    "orders": 9,
    "surplus": 2616,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 2616,
+    "lessList": 2616,
+    "alone": 2616,
+    "perStage": 2616,
+    "alonePerStage": 2616,
+    "short": 2616,
+    "deadlineFirst": 2616,
+    "waiting": 2616,
+    "waitingThenWorth": 2616,
+    "running": 2616,
+    "lowest": 2616
+   },
+   "netByWorth": 2616,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-1p-grosser-rabatt-1",
    "orders": 7,
    "surplus": 3423,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 3423,
+    "lessList": 3423,
+    "alone": 3423,
+    "perStage": 3423,
+    "alonePerStage": 3423,
+    "short": 3423,
+    "deadlineFirst": 3423,
+    "waiting": 3423,
+    "waitingThenWorth": 3423,
+    "running": 3423,
+    "lowest": 3423
+   },
+   "netByWorth": 3463,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-1p-grosser-rabatt-2",
    "orders": 5,
    "surplus": 882,
-   "done": 3
+   "done": 3,
+   "rules": {
+    "byWorth": 882,
+    "lessList": 882,
+    "alone": 882,
+    "perStage": 882,
+    "alonePerStage": 882,
+    "short": 768,
+    "deadlineFirst": 827,
+    "waiting": 882,
+    "waitingThenWorth": 882,
+    "running": 882,
+    "lowest": 827
+   },
+   "netByWorth": 882,
+   "arrivalVariance": "819999/398"
   },
   {
    "round": "klein-1p-grosser-rabatt-3",
    "orders": 7,
    "surplus": 2962,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 2962,
+    "lessList": 2932,
+    "alone": 2932,
+    "perStage": 2932,
+    "alonePerStage": 2932,
+    "short": 2932,
+    "deadlineFirst": 2932,
+    "waiting": 2962,
+    "waitingThenWorth": 2962,
+    "running": 2962,
+    "lowest": 2932
+   },
+   "netByWorth": 2962,
+   "arrivalVariance": "39375/398"
   },
   {
    "round": "klein-1p-grosser-rabatt-4",
    "orders": 6,
    "surplus": 804,
-   "done": 2
+   "done": 2,
+   "rules": {
+    "byWorth": 804,
+    "lessList": 804,
+    "alone": 804,
+    "perStage": 804,
+    "alonePerStage": 804,
+    "short": 804,
+    "deadlineFirst": 804,
+    "waiting": 804,
+    "waitingThenWorth": 804,
+    "running": 804,
+    "lowest": 804
+   },
+   "netByWorth": 804,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-1p-grosser-rabatt-5",
    "orders": 8,
    "surplus": 3966,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 3966,
+    "lessList": 3966,
+    "alone": 3966,
+    "perStage": 3966,
+    "alonePerStage": 3966,
+    "short": 3966,
+    "deadlineFirst": 3966,
+    "waiting": 3966,
+    "waitingThenWorth": 3966,
+    "running": 3966,
+    "lowest": 3966
+   },
+   "netByWorth": 3966,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-1p-grosser-rabatt-6",
    "orders": 7,
    "surplus": 1614,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 1614,
+    "lessList": 1614,
+    "alone": 1614,
+    "perStage": 1614,
+    "alonePerStage": 1614,
+    "short": 1614,
+    "deadlineFirst": 1624,
+    "waiting": 1624,
+    "waitingThenWorth": 1624,
+    "running": 1624,
+    "lowest": 1597
+   },
+   "netByWorth": 1614,
+   "arrivalVariance": "5071151/39800"
   },
   {
    "round": "klein-1p-grosser-rabatt-7",
    "orders": 8,
    "surplus": 2067,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 2067,
+    "lessList": 2067,
+    "alone": 2067,
+    "perStage": 2067,
+    "alonePerStage": 2067,
+    "short": 2067,
+    "deadlineFirst": 2067,
+    "waiting": 2067,
+    "waitingThenWorth": 2067,
+    "running": 2067,
+    "lowest": 2067
+   },
+   "netByWorth": 2067,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-1p-grosser-rabatt-8",
    "orders": 11,
    "surplus": 7389,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 7389,
+    "lessList": 7389,
+    "alone": 7389,
+    "perStage": 7325,
+    "alonePerStage": 7325,
+    "short": 7387,
+    "deadlineFirst": 7387,
+    "waiting": 7387,
+    "waitingThenWorth": 7387,
+    "running": 7449,
+    "lowest": 7382
+   },
+   "netByWorth": 7470,
+   "arrivalVariance": "42600071/9950"
   },
   {
    "round": "klein-1p-grosser-rabatt-9",
    "orders": 6,
    "surplus": 3000,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 3000,
+    "lessList": 3000,
+    "alone": 3000,
+    "perStage": 3000,
+    "alonePerStage": 3000,
+    "short": 3035,
+    "deadlineFirst": 3035,
+    "waiting": 3000,
+    "waitingThenWorth": 3000,
+    "running": 3000,
+    "lowest": 3035
+   },
+   "netByWorth": 3000,
+   "arrivalVariance": "454279/1592"
   },
   {
    "round": "klein-3p-kein-rabatt-0",
    "orders": 8,
    "surplus": 3560,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 3560,
+    "lessList": 3560,
+    "alone": 3371,
+    "perStage": 3560,
+    "alonePerStage": 3425,
+    "short": 3563,
+    "deadlineFirst": 3717,
+    "waiting": 3563,
+    "waitingThenWorth": 3563,
+    "running": 3563,
+    "lowest": 2910
+   },
+   "netByWorth": 3560,
+   "arrivalVariance": "2748567951/39800"
   },
   {
    "round": "klein-3p-kein-rabatt-1",
    "orders": 8,
    "surplus": 3348,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 3348,
+    "lessList": 3348,
+    "alone": 3348,
+    "perStage": 3348,
+    "alonePerStage": 3348,
+    "short": 3348,
+    "deadlineFirst": 3348,
+    "waiting": 3348,
+    "waitingThenWorth": 3348,
+    "running": 3348,
+    "lowest": 3348
+   },
+   "netByWorth": 3348,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-kein-rabatt-2",
    "orders": 8,
    "surplus": 3476,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 3476,
+    "lessList": 3476,
+    "alone": 3476,
+    "perStage": 3476,
+    "alonePerStage": 3476,
+    "short": 3503,
+    "deadlineFirst": 3503,
+    "waiting": 3503,
+    "waitingThenWorth": 3503,
+    "running": 3503,
+    "lowest": 3503
+   },
+   "netByWorth": 3476,
+   "arrivalVariance": "1524771/9950"
   },
   {
    "round": "klein-3p-kein-rabatt-3",
    "orders": 8,
    "surplus": 3107,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 3107,
+    "lessList": 3107,
+    "alone": 3107,
+    "perStage": 3107,
+    "alonePerStage": 3107,
+    "short": 3107,
+    "deadlineFirst": 3107,
+    "waiting": 3107,
+    "waitingThenWorth": 3107,
+    "running": 3107,
+    "lowest": 3107
+   },
+   "netByWorth": 3107,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-kein-rabatt-4",
    "orders": 9,
    "surplus": 601,
-   "done": 2
+   "done": 2,
+   "rules": {
+    "byWorth": 601,
+    "lessList": 601,
+    "alone": 601,
+    "perStage": 601,
+    "alonePerStage": 601,
+    "short": 601,
+    "deadlineFirst": 601,
+    "waiting": 601,
+    "waitingThenWorth": 601,
+    "running": 601,
+    "lowest": 601
+   },
+   "netByWorth": 601,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-kein-rabatt-5",
    "orders": 8,
    "surplus": 4338,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 4338,
+    "lessList": 4338,
+    "alone": 4385,
+    "perStage": 4526,
+    "alonePerStage": 4385,
+    "short": 4526,
+    "deadlineFirst": 4526,
+    "waiting": 4338,
+    "waitingThenWorth": 4338,
+    "running": 4338,
+    "lowest": 4385
+   },
+   "netByWorth": 4338,
+   "arrivalVariance": "282378679/39800"
   },
   {
    "round": "klein-3p-kein-rabatt-6",
    "orders": 8,
    "surplus": 3706,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 3706,
+    "lessList": 3706,
+    "alone": 3706,
+    "perStage": 3706,
+    "alonePerStage": 3706,
+    "short": 3706,
+    "deadlineFirst": 3706,
+    "waiting": 3706,
+    "waitingThenWorth": 3706,
+    "running": 3706,
+    "lowest": 3706
+   },
+   "netByWorth": 3706,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-kein-rabatt-7",
    "orders": 9,
    "surplus": 4188,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 4188,
+    "lessList": 4188,
+    "alone": 3813,
+    "perStage": 4188,
+    "alonePerStage": 3820,
+    "short": 3695,
+    "deadlineFirst": 3820,
+    "waiting": 4188,
+    "waitingThenWorth": 4188,
+    "running": 4188,
+    "lowest": 3695
+   },
+   "netByWorth": 4188,
+   "arrivalVariance": "1035655439/39800"
   },
   {
    "round": "klein-3p-kein-rabatt-8",
    "orders": 7,
    "surplus": 4009,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 4009,
+    "lessList": 4009,
+    "alone": 4009,
+    "perStage": 4239,
+    "alonePerStage": 4014,
+    "short": 4314,
+    "deadlineFirst": 4239,
+    "waiting": 4309,
+    "waitingThenWorth": 4309,
+    "running": 4309,
+    "lowest": 4314
+   },
+   "netByWorth": 4009,
+   "arrivalVariance": "22631975/1592"
   },
   {
    "round": "klein-3p-kein-rabatt-9",
    "orders": 8,
    "surplus": 4541,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 4541,
+    "lessList": 4541,
+    "alone": 4541,
+    "perStage": 4541,
+    "alonePerStage": 4541,
+    "short": 4541,
+    "deadlineFirst": 4541,
+    "waiting": 4541,
+    "waitingThenWorth": 4541,
+    "running": 4541,
+    "lowest": 4541
+   },
+   "netByWorth": 4541,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-grosser-rabatt-0",
    "orders": 4,
    "surplus": 1746,
-   "done": 3
+   "done": 3,
+   "rules": {
+    "byWorth": 1746,
+    "lessList": 1746,
+    "alone": 1746,
+    "perStage": 1746,
+    "alonePerStage": 1746,
+    "short": 1746,
+    "deadlineFirst": 1746,
+    "waiting": 1746,
+    "waitingThenWorth": 1746,
+    "running": 1746,
+    "lowest": 1746
+   },
+   "netByWorth": 1785,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-grosser-rabatt-1",
    "orders": 6,
    "surplus": 1085,
-   "done": 3
+   "done": 3,
+   "rules": {
+    "byWorth": 1085,
+    "lessList": 1085,
+    "alone": 1085,
+    "perStage": 1085,
+    "alonePerStage": 1085,
+    "short": 1085,
+    "deadlineFirst": 1085,
+    "waiting": 1085,
+    "waitingThenWorth": 1085,
+    "running": 1085,
+    "lowest": 1085
+   },
+   "netByWorth": 1085,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-grosser-rabatt-2",
    "orders": 8,
    "surplus": 2133,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 2133,
+    "lessList": 2133,
+    "alone": 2133,
+    "perStage": 2133,
+    "alonePerStage": 2133,
+    "short": 2133,
+    "deadlineFirst": 2133,
+    "waiting": 2133,
+    "waitingThenWorth": 2133,
+    "running": 2133,
+    "lowest": 2133
+   },
+   "netByWorth": 2137,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-grosser-rabatt-3",
    "orders": 7,
    "surplus": 2232,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 2232,
+    "lessList": 2232,
+    "alone": 2232,
+    "perStage": 2232,
+    "alonePerStage": 2232,
+    "short": 2232,
+    "deadlineFirst": 2232,
+    "waiting": 2232,
+    "waitingThenWorth": 2232,
+    "running": 2232,
+    "lowest": 2232
+   },
+   "netByWorth": 2232,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-grosser-rabatt-4",
    "orders": 9,
    "surplus": 3989,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 3989,
+    "lessList": 3989,
+    "alone": 3989,
+    "perStage": 4072,
+    "alonePerStage": 4072,
+    "short": 4079,
+    "deadlineFirst": 4079,
+    "waiting": 4079,
+    "waitingThenWorth": 4079,
+    "running": 4007,
+    "lowest": 3920
+   },
+   "netByWorth": 3928,
+   "arrivalVariance": "287696471/39800"
   },
   {
    "round": "klein-3p-grosser-rabatt-5",
    "orders": 8,
    "surplus": 1569,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 1569,
+    "lessList": 1569,
+    "alone": 1569,
+    "perStage": 1569,
+    "alonePerStage": 1569,
+    "short": 1569,
+    "deadlineFirst": 1569,
+    "waiting": 1569,
+    "waitingThenWorth": 1569,
+    "running": 1569,
+    "lowest": 1569
+   },
+   "netByWorth": 1579,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-grosser-rabatt-6",
    "orders": 4,
    "surplus": 2061,
-   "done": 3
+   "done": 3,
+   "rules": {
+    "byWorth": 2061,
+    "lessList": 2061,
+    "alone": 2061,
+    "perStage": 2061,
+    "alonePerStage": 2061,
+    "short": 2440,
+    "deadlineFirst": 2440,
+    "waiting": 2440,
+    "waitingThenWorth": 2440,
+    "running": 2061,
+    "lowest": 2077
+   },
+   "netByWorth": 2061,
+   "arrivalVariance": "332844171/9950"
   },
   {
    "round": "klein-3p-grosser-rabatt-7",
    "orders": 7,
    "surplus": 3812,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 3812,
+    "lessList": 3812,
+    "alone": 3812,
+    "perStage": 3812,
+    "alonePerStage": 3812,
+    "short": 3630,
+    "deadlineFirst": 3630,
+    "waiting": 3630,
+    "waitingThenWorth": 3630,
+    "running": 3630,
+    "lowest": 3786
+   },
+   "netByWorth": 3812,
+   "arrivalVariance": "34676528/4975"
   },
   {
    "round": "klein-3p-grosser-rabatt-8",
    "orders": 8,
    "surplus": 1809,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 1809,
+    "lessList": 1809,
+    "alone": 1809,
+    "perStage": 1809,
+    "alonePerStage": 1809,
+    "short": 1809,
+    "deadlineFirst": 1809,
+    "waiting": 1809,
+    "waitingThenWorth": 1809,
+    "running": 1809,
+    "lowest": 1809
+   },
+   "netByWorth": 1809,
+   "arrivalVariance": "0"
   },
   {
    "round": "klein-3p-grosser-rabatt-9",
    "orders": 7,
    "surplus": 2809,
-   "done": 4
+   "done": 4,
+   "rules": {
+    "byWorth": 2809,
+    "lessList": 2809,
+    "alone": 2809,
+    "perStage": 2809,
+    "alonePerStage": 2809,
+    "short": 2809,
+    "deadlineFirst": 2809,
+    "waiting": 2809,
+    "waitingThenWorth": 2809,
+    "running": 2809,
+    "lowest": 2809
+   },
+   "netByWorth": 2809,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-1p-kein-rabatt-0",
    "orders": 17,
    "surplus": 3871,
-   "done": 8
+   "done": 8,
+   "rules": {
+    "byWorth": 3871,
+    "lessList": 3803,
+    "alone": 3858,
+    "perStage": 3844,
+    "alonePerStage": 3884,
+    "short": 3990,
+    "deadlineFirst": 3841,
+    "waiting": 3908,
+    "waitingThenWorth": 3908,
+    "running": 4539,
+    "lowest": 3990
+   },
+   "netByWorth": 3871,
+   "arrivalVariance": "159401498/4975"
   },
   {
    "round": "gross-1p-kein-rabatt-1",
    "orders": 17,
    "surplus": 6314,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 6314,
+    "lessList": 6314,
+    "alone": 6288,
+    "perStage": 6314,
+    "alonePerStage": 6288,
+    "short": 6288,
+    "deadlineFirst": 6568,
+    "waiting": 6314,
+    "waitingThenWorth": 6314,
+    "running": 6314,
+    "lowest": 6568
+   },
+   "netByWorth": 6314,
+   "arrivalVariance": "60085022/4975"
   },
   {
    "round": "gross-1p-kein-rabatt-2",
    "orders": 11,
    "surplus": 3464,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 3464,
+    "lessList": 3464,
+    "alone": 3464,
+    "perStage": 3464,
+    "alonePerStage": 3464,
+    "short": 3464,
+    "deadlineFirst": 3464,
+    "waiting": 3464,
+    "waitingThenWorth": 3464,
+    "running": 3464,
+    "lowest": 3464
+   },
+   "netByWorth": 3464,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-1p-kein-rabatt-3",
    "orders": 16,
    "surplus": 2868,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 2868,
+    "lessList": 2868,
+    "alone": 2868,
+    "perStage": 2868,
+    "alonePerStage": 2868,
+    "short": 2868,
+    "deadlineFirst": 2868,
+    "waiting": 2868,
+    "waitingThenWorth": 2868,
+    "running": 2868,
+    "lowest": 2868
+   },
+   "netByWorth": 2868,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-1p-kein-rabatt-4",
    "orders": 19,
    "surplus": 4648,
-   "done": 9
+   "done": 9,
+   "rules": {
+    "byWorth": 4648,
+    "lessList": 4799,
+    "alone": 4717,
+    "perStage": 4810,
+    "alonePerStage": 4817,
+    "short": 4616,
+    "deadlineFirst": 4320,
+    "waiting": 4136,
+    "waitingThenWorth": 4320,
+    "running": 4794,
+    "lowest": 4390
+   },
+   "netByWorth": 4648,
+   "arrivalVariance": "269975659/9950"
   },
   {
    "round": "gross-1p-kein-rabatt-5",
    "orders": 16,
    "surplus": 4916,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 4916,
+    "lessList": 4916,
+    "alone": 4664,
+    "perStage": 4916,
+    "alonePerStage": 4664,
+    "short": 4916,
+    "deadlineFirst": 4664,
+    "waiting": 4916,
+    "waitingThenWorth": 4916,
+    "running": 4916,
+    "lowest": 4664
+   },
+   "netByWorth": 4916,
+   "arrivalVariance": "1619352/199"
   },
   {
    "round": "gross-1p-kein-rabatt-6",
    "orders": 13,
    "surplus": 4482,
-   "done": 9
+   "done": 9,
+   "rules": {
+    "byWorth": 4482,
+    "lessList": 4482,
+    "alone": 4532,
+    "perStage": 4482,
+    "alonePerStage": 4532,
+    "short": 4513,
+    "deadlineFirst": 4457,
+    "waiting": 4457,
+    "waitingThenWorth": 4457,
+    "running": 4482,
+    "lowest": 4451
+   },
+   "netByWorth": 4482,
+   "arrivalVariance": "141996111/39800"
   },
   {
    "round": "gross-1p-kein-rabatt-7",
    "orders": 13,
    "surplus": 7847,
-   "done": 12
+   "done": 12,
+   "rules": {
+    "byWorth": 7847,
+    "lessList": 7847,
+    "alone": 7847,
+    "perStage": 7847,
+    "alonePerStage": 7847,
+    "short": 7847,
+    "deadlineFirst": 7847,
+    "waiting": 7847,
+    "waitingThenWorth": 7847,
+    "running": 7847,
+    "lowest": 7847
+   },
+   "netByWorth": 7847,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-1p-kein-rabatt-8",
    "orders": 16,
    "surplus": 10010,
-   "done": 12
+   "done": 12,
+   "rules": {
+    "byWorth": 10010,
+    "lessList": 10010,
+    "alone": 9859,
+    "perStage": 10010,
+    "alonePerStage": 9859,
+    "short": 9859,
+    "deadlineFirst": 9859,
+    "waiting": 10010,
+    "waitingThenWorth": 10010,
+    "running": 10010,
+    "lowest": 9859
+   },
+   "netByWorth": 10010,
+   "arrivalVariance": "226163119/39800"
   },
   {
    "round": "gross-1p-kein-rabatt-9",
    "orders": 17,
    "surplus": 8552,
-   "done": 12
+   "done": 12,
+   "rules": {
+    "byWorth": 8552,
+    "lessList": 8552,
+    "alone": 8544,
+    "perStage": 9141,
+    "alonePerStage": 9014,
+    "short": 9416,
+    "deadlineFirst": 8218,
+    "waiting": 9927,
+    "waitingThenWorth": 9927,
+    "running": 9939,
+    "lowest": 8408
+   },
+   "netByWorth": 8552,
+   "arrivalVariance": "917547939/9950"
   },
   {
    "round": "gross-1p-grosser-rabatt-0",
    "orders": 16,
    "surplus": 5849,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 5849,
+    "lessList": 5870,
+    "alone": 5870,
+    "perStage": 5870,
+    "alonePerStage": 5870,
+    "short": 5923,
+    "deadlineFirst": 5849,
+    "waiting": 5849,
+    "waitingThenWorth": 5849,
+    "running": 5849,
+    "lowest": 5923
+   },
+   "netByWorth": 5849,
+   "arrivalVariance": "435459/398"
   },
   {
    "round": "gross-1p-grosser-rabatt-1",
    "orders": 15,
    "surplus": 2773,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 2773,
+    "lessList": 2773,
+    "alone": 2780,
+    "perStage": 2773,
+    "alonePerStage": 2780,
+    "short": 2797,
+    "deadlineFirst": 3243,
+    "waiting": 3243,
+    "waitingThenWorth": 3243,
+    "running": 3243,
+    "lowest": 2795
+   },
+   "netByWorth": 2773,
+   "arrivalVariance": "95489238/4975"
   },
   {
    "round": "gross-1p-grosser-rabatt-2",
    "orders": 11,
    "surplus": 7784,
-   "done": 9
+   "done": 9,
+   "rules": {
+    "byWorth": 7784,
+    "lessList": 7736,
+    "alone": 7694,
+    "perStage": 7652,
+    "alonePerStage": 7694,
+    "short": 7625,
+    "deadlineFirst": 7482,
+    "waiting": 7824,
+    "waitingThenWorth": 7824,
+    "running": 8037,
+    "lowest": 7380
+   },
+   "netByWorth": 7784,
+   "arrivalVariance": "276971319/9950"
   },
   {
    "round": "gross-1p-grosser-rabatt-3",
    "orders": 20,
    "surplus": 6104,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 6104,
+    "lessList": 6895,
+    "alone": 6895,
+    "perStage": 6945,
+    "alonePerStage": 6945,
+    "short": 7117,
+    "deadlineFirst": 7039,
+    "waiting": 7481,
+    "waitingThenWorth": 7481,
+    "running": 7105,
+    "lowest": 6972
+   },
+   "netByWorth": 6513,
+   "arrivalVariance": "3581088239/39800"
   },
   {
    "round": "gross-1p-grosser-rabatt-4",
    "orders": 10,
    "surplus": 5902,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 5902,
+    "lessList": 5902,
+    "alone": 5902,
+    "perStage": 5902,
+    "alonePerStage": 5902,
+    "short": 5902,
+    "deadlineFirst": 5902,
+    "waiting": 5902,
+    "waitingThenWorth": 5902,
+    "running": 5902,
+    "lowest": 5902
+   },
+   "netByWorth": 5902,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-1p-grosser-rabatt-5",
    "orders": 14,
    "surplus": 7329,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 7329,
+    "lessList": 7329,
+    "alone": 7329,
+    "perStage": 7255,
+    "alonePerStage": 7255,
+    "short": 7235,
+    "deadlineFirst": 7349,
+    "waiting": 7416,
+    "waitingThenWorth": 7416,
+    "running": 7399,
+    "lowest": 7245
+   },
+   "netByWorth": 7482,
+   "arrivalVariance": "33831351/9950"
   },
   {
    "round": "gross-1p-grosser-rabatt-6",
    "orders": 19,
    "surplus": 12261,
-   "done": 15
+   "done": 15,
+   "rules": {
+    "byWorth": 12261,
+    "lessList": 12261,
+    "alone": 12261,
+    "perStage": 12177,
+    "alonePerStage": 12046,
+    "short": 12046,
+    "deadlineFirst": 12051,
+    "waiting": 12051,
+    "waitingThenWorth": 12051,
+    "running": 12305,
+    "lowest": 12051
+   },
+   "netByWorth": 12261,
+   "arrivalVariance": "161994439/9950"
   },
   {
    "round": "gross-1p-grosser-rabatt-7",
    "orders": 13,
    "surplus": 4432,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 4432,
+    "lessList": 4432,
+    "alone": 4432,
+    "perStage": 4432,
+    "alonePerStage": 4432,
+    "short": 4432,
+    "deadlineFirst": 4432,
+    "waiting": 4432,
+    "waitingThenWorth": 4432,
+    "running": 4432,
+    "lowest": 4274
+   },
+   "netByWorth": 4432,
+   "arrivalVariance": "1235718/199"
   },
   {
    "round": "gross-1p-grosser-rabatt-8",
    "orders": 12,
    "surplus": 7824,
-   "done": 11
+   "done": 11,
+   "rules": {
+    "byWorth": 7824,
+    "lessList": 7824,
+    "alone": 7824,
+    "perStage": 7824,
+    "alonePerStage": 7824,
+    "short": 7824,
+    "deadlineFirst": 7824,
+    "waiting": 7824,
+    "waitingThenWorth": 7824,
+    "running": 7824,
+    "lowest": 7824
+   },
+   "netByWorth": 7824,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-1p-grosser-rabatt-9",
    "orders": 17,
    "surplus": 5567,
-   "done": 12
+   "done": 12,
+   "rules": {
+    "byWorth": 5567,
+    "lessList": 5567,
+    "alone": 5661,
+    "perStage": 5567,
+    "alonePerStage": 5661,
+    "short": 5275,
+    "deadlineFirst": 5440,
+    "waiting": 5289,
+    "waitingThenWorth": 5440,
+    "running": 5638,
+    "lowest": 5317
+   },
+   "netByWorth": 5567,
+   "arrivalVariance": "149735928/4975"
   },
   {
    "round": "gross-3p-kein-rabatt-0",
    "orders": 15,
    "surplus": 5638,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 5638,
+    "lessList": 5638,
+    "alone": 5638,
+    "perStage": 5534,
+    "alonePerStage": 5534,
+    "short": 5292,
+    "deadlineFirst": 5552,
+    "waiting": 5552,
+    "waitingThenWorth": 5552,
+    "running": 5638,
+    "lowest": 5356
+   },
+   "netByWorth": 5638,
+   "arrivalVariance": "5336419/398"
   },
   {
    "round": "gross-3p-kein-rabatt-1",
    "orders": 12,
    "surplus": 6099,
-   "done": 9
+   "done": 9,
+   "rules": {
+    "byWorth": 6099,
+    "lessList": 6099,
+    "alone": 6099,
+    "perStage": 6099,
+    "alonePerStage": 6099,
+    "short": 6099,
+    "deadlineFirst": 6099,
+    "waiting": 6099,
+    "waitingThenWorth": 6099,
+    "running": 6099,
+    "lowest": 6099
+   },
+   "netByWorth": 6099,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-3p-kein-rabatt-2",
    "orders": 17,
    "surplus": 5818,
-   "done": 11
+   "done": 11,
+   "rules": {
+    "byWorth": 5818,
+    "lessList": 5865,
+    "alone": 5865,
+    "perStage": 5758,
+    "alonePerStage": 5865,
+    "short": 5818,
+    "deadlineFirst": 5714,
+    "waiting": 5584,
+    "waitingThenWorth": 5584,
+    "running": 5925,
+    "lowest": 5868
+   },
+   "netByWorth": 5818,
+   "arrivalVariance": "40765691/9950"
   },
   {
    "round": "gross-3p-kein-rabatt-3",
    "orders": 15,
    "surplus": 3772,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 3772,
+    "lessList": 3772,
+    "alone": 3772,
+    "perStage": 3700,
+    "alonePerStage": 3842,
+    "short": 3648,
+    "deadlineFirst": 3781,
+    "waiting": 3700,
+    "waitingThenWorth": 3700,
+    "running": 3788,
+    "lowest": 3587
+   },
+   "netByWorth": 3772,
+   "arrivalVariance": "391574719/39800"
   },
   {
    "round": "gross-3p-kein-rabatt-4",
    "orders": 11,
    "surplus": 3521,
-   "done": 6
+   "done": 6,
+   "rules": {
+    "byWorth": 3521,
+    "lessList": 3521,
+    "alone": 3521,
+    "perStage": 3521,
+    "alonePerStage": 3521,
+    "short": 3521,
+    "deadlineFirst": 3521,
+    "waiting": 3521,
+    "waitingThenWorth": 3521,
+    "running": 3521,
+    "lowest": 3521
+   },
+   "netByWorth": 3521,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-3p-kein-rabatt-5",
    "orders": 16,
    "surplus": 6295,
-   "done": 9
+   "done": 9,
+   "rules": {
+    "byWorth": 6295,
+    "lessList": 6295,
+    "alone": 6295,
+    "perStage": 6295,
+    "alonePerStage": 6295,
+    "short": 6295,
+    "deadlineFirst": 6295,
+    "waiting": 6295,
+    "waitingThenWorth": 6295,
+    "running": 6295,
+    "lowest": 6295
+   },
+   "netByWorth": 6295,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-3p-kein-rabatt-6",
    "orders": 13,
    "surplus": 3069,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 3069,
+    "lessList": 3069,
+    "alone": 2936,
+    "perStage": 3069,
+    "alonePerStage": 2936,
+    "short": 2957,
+    "deadlineFirst": 3187,
+    "waiting": 3187,
+    "waitingThenWorth": 3187,
+    "running": 3187,
+    "lowest": 2957
+   },
+   "netByWorth": 3069,
+   "arrivalVariance": "85759491/9950"
   },
   {
    "round": "gross-3p-kein-rabatt-7",
    "orders": 14,
    "surplus": 6453,
-   "done": 11
+   "done": 11,
+   "rules": {
+    "byWorth": 6453,
+    "lessList": 6453,
+    "alone": 6453,
+    "perStage": 6453,
+    "alonePerStage": 6453,
+    "short": 6453,
+    "deadlineFirst": 6453,
+    "waiting": 6453,
+    "waitingThenWorth": 6453,
+    "running": 6453,
+    "lowest": 6453
+   },
+   "netByWorth": 6453,
+   "arrivalVariance": "25079131/9950"
   },
   {
    "round": "gross-3p-kein-rabatt-8",
    "orders": 13,
    "surplus": 7808,
-   "done": 11
+   "done": 11,
+   "rules": {
+    "byWorth": 7808,
+    "lessList": 7808,
+    "alone": 7808,
+    "perStage": 7808,
+    "alonePerStage": 7808,
+    "short": 7808,
+    "deadlineFirst": 7608,
+    "waiting": 7568,
+    "waitingThenWorth": 7568,
+    "running": 7718,
+    "lowest": 7619
+   },
+   "netByWorth": 7808,
+   "arrivalVariance": "417921151/39800"
   },
   {
    "round": "gross-3p-kein-rabatt-9",
    "orders": 14,
    "surplus": 2775,
-   "done": 7
+   "done": 7,
+   "rules": {
+    "byWorth": 2775,
+    "lessList": 2775,
+    "alone": 2775,
+    "perStage": 2775,
+    "alonePerStage": 2775,
+    "short": 2775,
+    "deadlineFirst": 2775,
+    "waiting": 2826,
+    "waitingThenWorth": 2826,
+    "running": 2826,
+    "lowest": 2826
+   },
+   "netByWorth": 2775,
+   "arrivalVariance": "161471799/39800"
   },
   {
    "round": "gross-3p-grosser-rabatt-0",
    "orders": 13,
    "surplus": 6390,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 6390,
+    "lessList": 6390,
+    "alone": 6390,
+    "perStage": 6463,
+    "alonePerStage": 6463,
+    "short": 6351,
+    "deadlineFirst": 6463,
+    "waiting": 6390,
+    "waitingThenWorth": 6390,
+    "running": 6491,
+    "lowest": 6348
+   },
+   "netByWorth": 6390,
+   "arrivalVariance": "66405991/9950"
   },
   {
    "round": "gross-3p-grosser-rabatt-1",
    "orders": 11,
    "surplus": 2311,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 2311,
+    "lessList": 2311,
+    "alone": 2311,
+    "perStage": 2311,
+    "alonePerStage": 2311,
+    "short": 2311,
+    "deadlineFirst": 2311,
+    "waiting": 2311,
+    "waitingThenWorth": 2311,
+    "running": 2311,
+    "lowest": 2311
+   },
+   "netByWorth": 2311,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-3p-grosser-rabatt-2",
    "orders": 11,
    "surplus": 6591,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 6591,
+    "lessList": 6591,
+    "alone": 6591,
+    "perStage": 6591,
+    "alonePerStage": 6591,
+    "short": 6591,
+    "deadlineFirst": 6591,
+    "waiting": 6591,
+    "waitingThenWorth": 6591,
+    "running": 6591,
+    "lowest": 6365
+   },
+   "netByWorth": 6591,
+   "arrivalVariance": "43823208/4975"
   },
   {
    "round": "gross-3p-grosser-rabatt-3",
    "orders": 18,
    "surplus": 5269,
-   "done": 9
+   "done": 9,
+   "rules": {
+    "byWorth": 5269,
+    "lessList": 5269,
+    "alone": 5269,
+    "perStage": 5269,
+    "alonePerStage": 5269,
+    "short": 5269,
+    "deadlineFirst": 5434,
+    "waiting": 5293,
+    "waitingThenWorth": 5293,
+    "running": 5269,
+    "lowest": 5399
+   },
+   "netByWorth": 5269,
+   "arrivalVariance": "350765519/39800"
   },
   {
    "round": "gross-3p-grosser-rabatt-4",
    "orders": 14,
    "surplus": 3562,
-   "done": 12
+   "done": 12,
+   "rules": {
+    "byWorth": 3562,
+    "lessList": 3562,
+    "alone": 3562,
+    "perStage": 3562,
+    "alonePerStage": 3562,
+    "short": 3562,
+    "deadlineFirst": 3562,
+    "waiting": 3562,
+    "waitingThenWorth": 3562,
+    "running": 3562,
+    "lowest": 3562
+   },
+   "netByWorth": 3562,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-3p-grosser-rabatt-5",
    "orders": 19,
    "surplus": 5209,
-   "done": 12
+   "done": 12,
+   "rules": {
+    "byWorth": 5209,
+    "lessList": 5209,
+    "alone": 5273,
+    "perStage": 5273,
+    "alonePerStage": 5273,
+    "short": 5258,
+    "deadlineFirst": 5273,
+    "waiting": 5273,
+    "waitingThenWorth": 5273,
+    "running": 5209,
+    "lowest": 5023
+   },
+   "netByWorth": 5209,
+   "arrivalVariance": "11458431/1592"
   },
   {
    "round": "gross-3p-grosser-rabatt-6",
    "orders": 16,
    "surplus": 6333,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 6333,
+    "lessList": 6333,
+    "alone": 6333,
+    "perStage": 6333,
+    "alonePerStage": 6333,
+    "short": 6333,
+    "deadlineFirst": 6333,
+    "waiting": 6333,
+    "waitingThenWorth": 6333,
+    "running": 6333,
+    "lowest": 6333
+   },
+   "netByWorth": 6350,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-3p-grosser-rabatt-7",
    "orders": 12,
    "surplus": 4832,
-   "done": 8
+   "done": 8,
+   "rules": {
+    "byWorth": 4832,
+    "lessList": 4832,
+    "alone": 4832,
+    "perStage": 4832,
+    "alonePerStage": 4832,
+    "short": 4832,
+    "deadlineFirst": 4832,
+    "waiting": 4832,
+    "waitingThenWorth": 4832,
+    "running": 4832,
+    "lowest": 4832
+   },
+   "netByWorth": 4832,
+   "arrivalVariance": "0"
   },
   {
    "round": "gross-3p-grosser-rabatt-8",
    "orders": 11,
    "surplus": 7046,
-   "done": 10
+   "done": 10,
+   "rules": {
+    "byWorth": 7046,
+    "lessList": 7046,
+    "alone": 6816,
+    "perStage": 6844,
+    "alonePerStage": 6636,
+    "short": 6744,
+    "deadlineFirst": 7064,
+    "waiting": 7292,
+    "waitingThenWorth": 7292,
+    "running": 7046,
+    "lowest": 6884
+   },
+   "netByWorth": 7352,
+   "arrivalVariance": "118608102/4975"
   },
   {
    "round": "gross-3p-grosser-rabatt-9",
    "orders": 10,
    "surplus": 4863,
-   "done": 5
+   "done": 5,
+   "rules": {
+    "byWorth": 4863,
+    "lessList": 4863,
+    "alone": 4863,
+    "perStage": 4863,
+    "alonePerStage": 4863,
+    "short": 4863,
+    "deadlineFirst": 4863,
+    "waiting": 4863,
+    "waitingThenWorth": 4863,
+    "running": 4863,
+    "lowest": 4863
+   },
+   "netByWorth": 4863,
+   "arrivalVariance": "0"
   }
  ]
 }

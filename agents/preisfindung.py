@@ -21,8 +21,8 @@ bids really ask, so the four are on one scale. For a group of rounds, in points 
   all orders at once, the queue by worth one order after the other, each for itself;
 - the third part compares two queues that differ in the order of service alone: by worth, or as the orders arrive.
 
-Checks of `rechnen`: the rounds are those of trial 40 (the number of orders of every round; for the first round of
-every setting the queue by arrival, drawn again with the same generator, is the mean trial 40 wrote); by hand one
+Checks of `rechnen`: the rounds are those of trial 40 (the number of orders of every round; for every round the
+queue by arrival, drawn again with the same generator, has the mean, the best and the worst trial 40 wrote); by hand one
 supplier with room for one report at 40, two buyers with a report worth 90 and 50: by worth 50, by arrival
 (50 + 10) / 2 = 30; no round by worth is above its optimum.
 
@@ -34,6 +34,15 @@ and of all rounds is what trial 40 wrote (96.24 % over all), the clearing at lis
 (99.56 % over all, 99.07 % on the rounds with a discount); the optimum of every round is the same in both files;
 without a discount the clearing at list prices is the optimum in every round, so the first part is nothing there;
 the three parts sum to the whole exactly (fractions).
+
+After its reader (Teil 20 of the cross-check in ase, 2026-12-12) `rechnen` also serves the queue by ten further
+rules of thumb (RULES; all tried after the result of the first, by the reader), draws the 200 orders
+of arrival of every round again (mean, best and worst are those trial 40 wrote; their variance gives the standard
+error of the mean) and serves the contract net by worth. Three further tables: the rules of thumb and the best of
+the 200 drawn orders of each round (chosen after the fact: a lower bound on what the best order of the same queue
+reaches); a second path over the contract net; counts. Checks: every rule's share over the 80 rounds is the one
+the reader computed with scripts of their own (RULES, typed from their output: a second way); the three parts of
+the second path sum to the whole; the best drawn order is never below the mean.
 """
 
 from __future__ import annotations
@@ -57,6 +66,20 @@ GROUPS = [("without a discount", lambda c: c.endswith("kein-rabatt")),
 QUEUE_40 = {"klein-1p-kein-rabatt": 95.4, "klein-1p-grosser-rabatt": 98.3, "klein-3p-kein-rabatt": 96.8, "klein-3p-grosser-rabatt": 97.6,
             "gross-1p-kein-rabatt": 94.0, "gross-1p-grosser-rabatt": 95.4, "gross-3p-kein-rabatt": 97.5, "gross-3p-grosser-rabatt": 97.2}
 QUEUE_ALL, LIST_ALL, LIST_DISCOUNT = 96.24, 99.56, 99.07
+# key, the order of service, the share of the optimum over the 80 rounds as the reader of Teil 19 computed it (a second way).
+# The first rule was fixed before its result; the others were tried after it.
+RULES = [("byWorth", "worth, highest first (fixed before the result)", 96.71),
+         ("lessList", "worth less the cheapest list price of its stages, highest first", 97.03),
+         ("alone", "what the order leaves alone in the empty queue at list prices, highest first", 96.56),
+         ("perStage", "worth per stage, highest first", 97.14),
+         ("alonePerStage", "what the order leaves alone, per stage, highest first", 96.69),
+         ("short", "fewest stages first", 96.67),
+         ("deadlineFirst", "orders with a deadline first, the earliest deadline first", 96.71),
+         ("waiting", "cost of waiting per second, highest first (a deadline counts as its late cost over its time)", 97.68),
+         ("waitingThenWorth", "the same, ties by worth", 97.77),
+         ("running", "running cost of waiting per second, highest first (a deadline counts nothing), ties by worth", 98.13),
+         ("lowest", "worth, lowest first (the counter-rule)", 95.73)]
+BEST_ALL, NET_ALL, NET_BY_WORTH_ALL = 99.26, 96.42, 96.98  # the best drawn order and the contract net by worth from the reader, the contract net from trial 40
 
 
 def load():
@@ -74,8 +97,11 @@ def load():
         if q["config"].endswith("kein-rabatt"):
             assert at_list["listSurplus"] == q["exchange"], ("probe: without a discount the clearing at list prices is the optimum", name)
         assert worth[name]["orders"] == q["orders"] and worth[name]["surplus"] <= q["exchange"], ("probe: the queue by worth", name)
-        rows.append({"round": name, "config": q["config"], "optimum": q["exchange"], "list": at_list["listSurplus"], "queue": mean, "byWorth": worth[name]["surplus"],
-                     "atOptimum": q["queue"]["atOptimum"], "arrivals": q["queue"]["orders of arrival"]})
+        mine = worth[name]
+        assert mine["rules"]["byWorth"] == mine["surplus"] and q["queue"]["worst"] <= mean <= q["queue"]["best"] <= q["exchange"], ("probe: the drawn orders", name)
+        rows.append({"round": name, "config": q["config"], "optimum": q["exchange"], "list": at_list["listSurplus"], "queue": mean, "byWorth": mine["surplus"],
+                     "atOptimum": q["queue"]["atOptimum"], "arrivals": q["queue"]["orders of arrival"], "rules": mine["rules"], "best": q["queue"]["best"],
+                     "worst": q["queue"]["worst"], "net": Fraction(q["contract-net"]["mean"]), "netByWorth": mine["netByWorth"], "variance": Fraction(mine["arrivalVariance"])})
     assert len(rows) == 80 and len({r["round"] for r in rows}) == 80, len(rows)
     return rows
 
@@ -110,6 +136,69 @@ def split(name, rows):
     return out
 
 
+def further(rows):
+    """After the reader: the rules of thumb and the best drawn order, a second path over the contract net, counts. All 80 rounds."""
+    from verbund57 import two_sided
+    total, optimum = sum(r["optimum"] - r["queue"] for r in rows), sum(r["optimum"] for r in rows)
+
+    def part(f, seed):
+        lo, hi = interval(rows, f, seed)
+        return {"points": round(points(rows, f), 2), "low": round(lo, 2), "high": round(hi, 2), "share": round(float(100 * sum(f(r) for r in rows) / total), 1)}
+
+    ways = [(key, text, said, (lambda r, key=key: r["rules"][key])) for key, text, said in RULES]
+    ways.append(("best", "the best of the 200 drawn orders of each round (chosen after the fact: a lower bound on the best order)", BEST_ALL, lambda r: r["best"]))
+    rules = []
+    for key, text, said, f in ways:
+        pct = round(points(rows, f), 2)
+        assert pct == said, ("probe: the reader's share", key, pct, said)
+        rules.append({"key": key, "order": text, "pct": pct, "gain": part(lambda r: f(r) - r["queue"], "all-order" if key == "byWorth" else f"rule-{key}-gain"),
+                      "left": part(lambda r: r["list"] - f(r), "all-joint" if key == "byWorth" else f"rule-{key}-left"),
+                      "above": sum(f(r) > r["queue"] for r in rows), "level": sum(f(r) == r["queue"] for r in rows), "below": sum(f(r) < r["queue"] for r in rows),
+                      "atList": sum(f(r) >= r["list"] for r in rows), "atOptimum": sum(f(r) == r["optimum"] for r in rows)})
+    paths = []
+    for name, mine in (("all", rows), ("with a discount", [r for r in rows if r["config"].endswith("grosser-rabatt")])):
+        whole = sum(r["optimum"] - r["queue"] for r in mine)
+        seen, order, joint = (lambda r: r["net"] - r["queue"]), (lambda r: r["netByWorth"] - r["net"]), (lambda r: r["optimum"] - r["netByWorth"])
+        assert whole == sum(seen(r) + order(r) + joint(r) for r in mine), "the three parts of the second path do not sum to the whole"
+        row = {"group": name, "rounds": len(mine), "netPct": round(points(mine, lambda r: r["net"]), 2), "netByWorthPct": round(points(mine, lambda r: r["netByWorth"]), 2)}
+        for key, f in (("seen", seen), ("order", order), ("joint", joint), ("needsWorth", lambda r: r["optimum"] - r["net"])):
+            lo, hi = interval(mine, f, f"path-{name}-{key}")
+            row[key] = {"points": round(points(mine, f), 2), "low": round(lo, 2), "high": round(hi, 2), "share": round(float(100 * sum(f(r) for r in mine) / whole), 1)}
+        paths.append(row)
+    assert (rules[0]["gain"], rules[0]["left"]) == (part(lambda r: r["byWorth"] - r["queue"], "all-order"), part(lambda r: r["list"] - r["byWorth"], "all-joint")), "the first rule is the first table's"
+    assert paths[0]["netPct"] == NET_ALL and paths[0]["netByWorthPct"] == NET_BY_WORTH_ALL, ("probe: the contract net", paths[0])
+    same = [r for r in rows if r["best"] == r["worst"]]
+    moves = [r for r in rows if r["best"] != r["worst"]]
+    above, below = sum(r["byWorth"] > r["queue"] for r in moves), sum(r["byWorth"] < r["queue"] for r in moves)
+    error = 100 * float(sum(r["variance"] / r["arrivals"] for r in rows)) ** 0.5 / float(optimum)
+    counts = {"sameInEveryDrawnOrder": len(same), "ofThemEveryRuleTheSame": sum(all(r["rules"][key] == r["queue"] for key, _, _ in RULES) for r in same),
+              "ofThemAtList": sum(r["queue"] == r["list"] for r in same), "orderMoves": len(moves), "byWorthAbove": above, "byWorthLevel": len(moves) - above - below,
+              "byWorthBelow": below, "signTestTwoSidedExact": two_sided(below, above), "standardErrorOfArrival": round(error, 3)}
+    return {"rules": rules, "paths": paths, "counts": counts}
+
+
+def rate(o):
+    """What waiting costs the order per second; a deadline counts as its late cost over its time."""
+    if o.waiting:
+        return Fraction(o.waiting[1] * 1000, o.waiting[0])
+    if o.deadline:
+        return Fraction(o.deadline[1] * 1000, o.deadline[0])
+    return Fraction(0)
+
+
+def alone(by, stages, o):
+    """What the order leaves alone in the empty queue at list prices, at its best choice of suppliers (may be below nothing)."""
+    import itertools
+    from auction import exchange
+    from auction.order import waiting_cost
+    best = None
+    for who in itertools.product(sorted(by), repeat=len(stages)):
+        millis = sum(exchange.stage_millis(o, by[m].offer(s)) for s, m in zip(stages, who))
+        net = o.value - sum(by[m].offer(s).price for s, m in zip(stages, who)) - waiting_cost(o, millis)
+        best = net if best is None or net > best else best
+    return best
+
+
 def rechnen(spec_path, out):
     """The queue served in the order of the true worth, highest first, on the rounds of trial 40."""
     import regeln
@@ -139,12 +228,27 @@ def rechnen(spec_path, out):
             flat = [o for _, bo in orders for o in bo.orders]
             name, was = f"{config['id']}-{k}", earlier[f"{config['id']}-{k}"]
             assert len(flat) == was["orders"], ("probe: the round of trial 40", name)
-            if k == 0:
-                again = [vergleich.serve(auction, bids, bid_data, draws.sample(flat, len(flat)), "queue")[0] for _ in range(spec["samples"])]
-                assert Fraction(sum(again), len(again)) == Fraction(was["queue"]["mean"]), ("probe: the queue of trial 40 drawn again", name)
+            arrivals = [draws.sample(flat, len(flat)) for _ in range(spec["samples"])]
             surplus, done = vergleich.serve(auction, bids, bid_data, sorted(flat, key=lambda o: -o.value), "queue")
             assert surplus <= was["exchange"], ("probe: not above the optimum", name)
-            rows.append({"round": name, "orders": len(flat), "surplus": surplus, "done": done})
+            again = [vergleich.serve(auction, bids, bid_data, p, "queue")[0] for p in arrivals]
+            mean = Fraction(sum(again), len(again))
+            assert (mean, max(again), min(again)) == (Fraction(was["queue"]["mean"]), was["queue"]["best"], was["queue"]["worst"]), ("probe: the queue of trial 40 drawn again", name)
+            variance = sum((s - mean) ** 2 for s in again) / (len(again) - 1)
+            by = {e.bidder: b for e, b in bids}
+            stages = {id(o): next(w.stages for w in auction.workflows if w.id == o.workflow) for o in flat}
+            cheapest = lambda o: sum(min(by[m].offer(s).price for m in by) for s in stages[id(o)])
+            left = {id(o): alone(by, stages[id(o)], o) for o in flat}
+            keys = {"byWorth": lambda o: -o.value, "lessList": lambda o: -(o.value - cheapest(o)), "alone": lambda o: -left[id(o)],
+                    "perStage": lambda o: -Fraction(o.value, len(stages[id(o)])), "alonePerStage": lambda o: -Fraction(left[id(o)], len(stages[id(o)])),
+                    "short": lambda o: len(stages[id(o)]),
+                    "deadlineFirst": lambda o: (0 if o.deadline else 1, o.deadline[0] if o.deadline else 0, -rate(o), -o.value),
+                    "waiting": lambda o: -rate(o), "waitingThenWorth": lambda o: (-rate(o), -o.value),
+                    "running": lambda o: (-(rate(o) if o.waiting else 0), -o.value), "lowest": lambda o: o.value}
+            rules = {key: vergleich.serve(auction, bids, bid_data, sorted(flat, key=keys[key]), "queue")[0] for key, _, _ in RULES}
+            assert rules["byWorth"] == surplus and all(s <= was["exchange"] for s in rules.values()), ("probe: the rules", name)
+            net = vergleich.serve(auction, bids, bid_data, sorted(flat, key=lambda o: -o.value), "contract-net")[0]
+            rows.append({"round": name, "orders": len(flat), "surplus": surplus, "done": done, "rules": rules, "netByWorth": net, "arrivalVariance": str(variance)})
             print(f"{name}: {len(flat)} orders, by worth {surplus}, by arrival {float(Fraction(was['queue']['mean'])):.1f}, optimum {was['exchange']}", flush=True)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps({"spec": spec_path, "rounds": rows}, indent=1) + "\n")
@@ -166,6 +270,26 @@ def tables(result):
     for g in result["groups"]:
         lines.append(f"| {g['group']} | {g['rounds']} | {g['roundsByWorthAboveQueue']} | {g['roundsByWorthAtQueue']} | {g['roundsByWorthBelowQueue']} | {g['roundsByWorthBelowList']} | "
                      f"{g['roundsByWorthAtList']} | {g['roundsByWorthAboveList']} | {g['arrivalsAtOptimum']} of {g['arrivals']} | {cell(g, 'worth')} |")
+    if "further" not in result:
+        return lines
+    f = result["further"]
+    span = lambda x: f"{x['points']:.2f} ({x['share']:.1f} %) [{x['low']:.2f}; {x['high']:.2f}]"
+    lines += ["| the queue, each order for itself at list prices, served in the order of … | share of the optimum | above the queue by arrival, points (share of the gain) [95 % interval "
+              "over rounds] | left to the clearing at list prices | rounds above the queue by arrival | level | below | rounds at or above the clearing at list prices | at the optimum |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    for r in f["rules"]:
+        lines.append(f"| {r['order']} | {r['pct']:.2f} % | {span(r['gain'])} | {span(r['left'])} | {r['above']} | {r['level']} | {r['below']} | {r['atList']} | {r['atOptimum']} |")
+    lines += ["| rounds | number | contract net by arrival, share of the optimum | contract net by worth | the second path: seeing the discount (contract net less queue, both by arrival) | "
+              "the order of service (contract net by worth less contract net by arrival) | all orders at once (optimum less contract net by worth) | "
+              "what needs the worth (optimum less contract net by arrival) |", "|---|---|---|---|---|---|---|---|"]
+    for r in f["paths"]:
+        lines.append(f"| {r['group']} | {r['rounds']} | {r['netPct']:.2f} % | {r['netByWorthPct']:.2f} % | {span(r['seen'])} | {span(r['order'])} | {span(r['joint'])} | {span(r['needsWorth'])} |")
+    c = f["counts"]
+    lines += ["| rounds in which all 200 drawn orders give the same surplus | of them: every rule of thumb gives it too | of them: it is that of the clearing at list prices | "
+              "rounds in which the order of service moves the surplus | of them: queue by worth above the queue by arrival | level | below | exact sign test, two-sided "
+              "(not planned before) | standard error of the queue by arrival from its 200 drawn orders, points |", "|---|---|---|---|---|---|---|---|---|",
+              f"| {c['sameInEveryDrawnOrder']} | {c['ofThemEveryRuleTheSame']} | {c['ofThemAtList']} | {c['orderMoves']} | {c['byWorthAbove']} | {c['byWorthLevel']} | {c['byWorthBelow']} | "
+              f"p = {c['signTestTwoSidedExact']:.4f} | {c['standardErrorOfArrival']:.3f} |"]
     return lines
 
 
@@ -186,7 +310,7 @@ def main(argv):
     by = {g["group"]: g for g in groups}
     assert by["all"]["queuePct"] == QUEUE_ALL and by["all"]["listPct"] == LIST_ALL and by["with a discount"]["listPct"] == LIST_DISCOUNT, "probe: trials 40 and 43"
     assert by["without a discount"]["discountSeen"] == 0 and by["without a discount"]["listPct"] == 100, "probe: nothing to see without a discount"
-    result = {"trial": 59, "draws": DRAWS, "groups": groups}
+    result = {"trial": 59, "draws": DRAWS, "groups": groups, "further": further(rows)}
     Path(argv[0]).write_text(json.dumps(result, indent=1) + "\n")
     lines = tables(result)
     print("\n".join(lines))

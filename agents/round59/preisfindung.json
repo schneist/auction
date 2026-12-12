@@ -177,5 +177,346 @@
    "arrivalsAtOptimum": 7030,
    "arrivals": 16000
   }
- ]
+ ],
+ "further": {
+  "rules": [
+   {
+    "key": "byWorth",
+    "order": "worth, highest first (fixed before the result)",
+    "pct": 96.71,
+    "gain": {
+     "points": 0.47,
+     "low": -0.11,
+     "high": 1.02,
+     "share": 12.5
+    },
+    "left": {
+     "points": 2.85,
+     "low": 1.62,
+     "high": 4.33,
+     "share": 75.7
+    },
+    "above": 33,
+    "level": 31,
+    "below": 16,
+    "atList": 43,
+    "atOptimum": 36
+   },
+   {
+    "key": "lessList",
+    "order": "worth less the cheapest list price of its stages, highest first",
+    "pct": 97.03,
+    "gain": {
+     "points": 0.8,
+     "low": 0.29,
+     "high": 1.3,
+     "share": 21.2
+    },
+    "left": {
+     "points": 2.52,
+     "low": 1.5,
+     "high": 3.74,
+     "share": 67.0
+    },
+    "above": 34,
+    "level": 31,
+    "below": 15,
+    "atList": 44,
+    "atOptimum": 37
+   },
+   {
+    "key": "alone",
+    "order": "what the order leaves alone in the empty queue at list prices, highest first",
+    "pct": 96.56,
+    "gain": {
+     "points": 0.32,
+     "low": -0.07,
+     "high": 0.73,
+     "share": 8.6
+    },
+    "left": {
+     "points": 3.0,
+     "low": 1.92,
+     "high": 4.23,
+     "share": 79.6
+    },
+    "above": 29,
+    "level": 31,
+    "below": 20,
+    "atList": 41,
+    "atOptimum": 34
+   },
+   {
+    "key": "perStage",
+    "order": "worth per stage, highest first",
+    "pct": 97.14,
+    "gain": {
+     "points": 0.91,
+     "low": 0.33,
+     "high": 1.52,
+     "share": 24.1
+    },
+    "left": {
+     "points": 2.42,
+     "low": 1.49,
+     "high": 3.43,
+     "share": 64.1
+    },
+    "above": 33,
+    "level": 31,
+    "below": 16,
+    "atList": 46,
+    "atOptimum": 39
+   },
+   {
+    "key": "alonePerStage",
+    "order": "what the order leaves alone, per stage, highest first",
+    "pct": 96.69,
+    "gain": {
+     "points": 0.45,
+     "low": -0.09,
+     "high": 1.03,
+     "share": 12.0
+    },
+    "left": {
+     "points": 2.87,
+     "low": 1.9,
+     "high": 3.9,
+     "share": 76.2
+    },
+    "above": 27,
+    "level": 31,
+    "below": 22,
+    "atList": 42,
+    "atOptimum": 35
+   },
+   {
+    "key": "short",
+    "order": "fewest stages first",
+    "pct": 96.67,
+    "gain": {
+     "points": 0.44,
+     "low": -0.15,
+     "high": 1.16,
+     "share": 11.6
+    },
+    "left": {
+     "points": 2.88,
+     "low": 2.0,
+     "high": 3.78,
+     "share": 76.6
+    },
+    "above": 24,
+    "level": 31,
+    "below": 25,
+    "atList": 44,
+    "atOptimum": 38
+   },
+   {
+    "key": "deadlineFirst",
+    "order": "orders with a deadline first, the earliest deadline first",
+    "pct": 96.71,
+    "gain": {
+     "points": 0.47,
+     "low": -0.05,
+     "high": 1.05,
+     "share": 12.6
+    },
+    "left": {
+     "points": 2.85,
+     "low": 1.67,
+     "high": 4.24,
+     "share": 75.6
+    },
+    "above": 32,
+    "level": 31,
+    "below": 17,
+    "atList": 48,
+    "atOptimum": 42
+   },
+   {
+    "key": "waiting",
+    "order": "cost of waiting per second, highest first (a deadline counts as its late cost over its time)",
+    "pct": 97.68,
+    "gain": {
+     "points": 1.45,
+     "low": 0.53,
+     "high": 2.52,
+     "share": 38.4
+    },
+    "left": {
+     "points": 1.88,
+     "low": 1.13,
+     "high": 2.7,
+     "share": 49.8
+    },
+    "above": 35,
+    "level": 31,
+    "below": 14,
+    "atList": 54,
+    "atOptimum": 45
+   },
+   {
+    "key": "waitingThenWorth",
+    "order": "the same, ties by worth",
+    "pct": 97.77,
+    "gain": {
+     "points": 1.54,
+     "low": 0.65,
+     "high": 2.57,
+     "share": 40.8
+    },
+    "left": {
+     "points": 1.78,
+     "low": 1.1,
+     "high": 2.53,
+     "share": 47.4
+    },
+    "above": 36,
+    "level": 31,
+    "below": 13,
+    "atList": 54,
+    "atOptimum": 45
+   },
+   {
+    "key": "running",
+    "order": "running cost of waiting per second, highest first (a deadline counts nothing), ties by worth",
+    "pct": 98.13,
+    "gain": {
+     "points": 1.9,
+     "low": 1.05,
+     "high": 2.9,
+     "share": 50.5
+    },
+    "left": {
+     "points": 1.42,
+     "low": 0.88,
+     "high": 2.05,
+     "share": 37.8
+    },
+    "above": 37,
+    "level": 31,
+    "below": 12,
+    "atList": 51,
+    "atOptimum": 42
+   },
+   {
+    "key": "lowest",
+    "order": "worth, lowest first (the counter-rule)",
+    "pct": 95.73,
+    "gain": {
+     "points": -0.5,
+     "low": -0.89,
+     "high": -0.13,
+     "share": -13.3
+    },
+    "left": {
+     "points": 3.82,
+     "low": 2.59,
+     "high": 5.14,
+     "share": 101.6
+    },
+    "above": 16,
+    "level": 31,
+    "below": 33,
+    "atList": 39,
+    "atOptimum": 33
+   },
+   {
+    "key": "best",
+    "order": "the best of the 200 drawn orders of each round (chosen after the fact: a lower bound on the best order)",
+    "pct": 99.26,
+    "gain": {
+     "points": 3.02,
+     "low": 2.13,
+     "high": 4.0,
+     "share": 80.3
+    },
+    "left": {
+     "points": 0.3,
+     "low": -0.0,
+     "high": 0.65,
+     "share": 7.9
+    },
+    "above": 49,
+    "level": 31,
+    "below": 0,
+    "atList": 68,
+    "atOptimum": 57
+   }
+  ],
+  "paths": [
+   {
+    "group": "all",
+    "rounds": 80,
+    "netPct": 96.42,
+    "netByWorthPct": 96.98,
+    "seen": {
+     "points": 0.18,
+     "low": 0.03,
+     "high": 0.36,
+     "share": 4.8
+    },
+    "order": {
+     "points": 0.56,
+     "low": 0.05,
+     "high": 1.08,
+     "share": 15.0
+    },
+    "joint": {
+     "points": 3.02,
+     "low": 1.87,
+     "high": 4.39,
+     "share": 80.2
+    },
+    "needsWorth": {
+     "points": 3.58,
+     "low": 2.47,
+     "high": 4.86,
+     "share": 95.2
+    }
+   },
+   {
+    "group": "with a discount",
+    "rounds": 40,
+    "netPct": 97.1,
+    "netByWorthPct": 97.31,
+    "seen": {
+     "points": 0.38,
+     "low": 0.07,
+     "high": 0.73,
+     "share": 11.5
+    },
+    "order": {
+     "points": 0.21,
+     "low": -0.48,
+     "high": 0.86,
+     "share": 6.5
+    },
+    "joint": {
+     "points": 2.69,
+     "low": 1.15,
+     "high": 4.64,
+     "share": 82.0
+    },
+    "needsWorth": {
+     "points": 2.9,
+     "low": 1.63,
+     "high": 4.52,
+     "share": 88.5
+    }
+   }
+  ],
+  "counts": {
+   "sameInEveryDrawnOrder": 31,
+   "ofThemEveryRuleTheSame": 31,
+   "ofThemAtList": 31,
+   "orderMoves": 49,
+   "byWorthAbove": 33,
+   "byWorthLevel": 0,
+   "byWorthBelow": 16,
+   "signTestTwoSidedExact": 0.021294114141387155,
+   "standardErrorOfArrival": 0.017
+  }
+ }
 }
