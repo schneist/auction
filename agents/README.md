@@ -4051,6 +4051,16 @@ shows them (the full table goes to its appendix) and checks that they stand in t
 | worth, lowest first (the counter-rule) | 95.73 % | −0.50 [−0.89; −0.13] | 3.82 [2.59; 5.14] | 16 | 31 | 33 |
 | the best of the 200 drawn sequences of each round (chosen after the fact) | 99.26 % | 3.02 [2.13; 4.00] | 0.30 [−0.00; 0.65] | 49 | 31 | 0 |
 
+**The derived figures of the paragraph under the short table** (ase L#69: a difference of two rounded figures,
+3.76 − 1.92 = 1.84, had been written where the rest is 1.848; an independent reader found it). The script now
+computes them from the unrounded sums, asserts that the parts add up, prints
+
+    the best rule 1.92 of 3.76 points; the rest 1.85 = 0.44 by seeing the discount + 1.40 at list prices (unrounded 1.848 = 0.443 + 1.405); the best drawn sequence above the rule 1.108
+
+and under `--artikel` checks that the three phrases of the draft that carry these figures stand in it. Counter-check
+(ase L#10): with "the rest, 1.84 points" in the draft the script stops at "not in …: ['(1.92 of 3.76 points); the
+rest, 1.85 points']".
+
 **What the models state for the cost of time** (`zeitangabe.py`, a count on the stored statements of trials 42,
 44, 45 and 47). If the sequence is what the exchange gains and the cost of waiting is what the best rules sort
 by, does the stated cost of time follow the payment rule as the stated worth does? `melden_gross.py auswerten`

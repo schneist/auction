@@ -4,6 +4,8 @@
     python3 agents/preisfindung.py rechnen agents/round40/spec.json agents/round59/nach-wert.json
     python3 agents/preisfindung.py [--readme README.md] [--artikel ENTWURF.md] OUT.json
 
+(`--artikel` also checks the derived figures of the paragraph under the short table, computed from unrounded sums.)
+
 Reads, for the 80 rounds of trial 40, the queue (`round40/vergleich.json`: first come, first served at list prices,
 the mean of 200 drawn orders of arrival) and the clearing at list prices at the true orders
 (`round43/listenpreis.json`: all orders cleared at once as if no supplier gave a discount). `rechnen` adds a third
@@ -329,6 +331,21 @@ def table_article(result):
     return lines
 
 
+def sentence(rows):
+    """The derived figures of the paragraph under the short table, each from the unrounded sums (a difference of two rounded
+    figures can be off by 0.01: 3.76 - 1.92 = 1.84, the rest is 1.848). Returns the line to print and the phrases of the article."""
+    rule = lambda r: r["rules"]["smithRunning"]
+    gain, whole = points(rows, lambda r: rule(r) - r["queue"]), points(rows, lambda r: r["optimum"] - r["queue"])
+    rest, seen = points(rows, lambda r: r["optimum"] - rule(r)), points(rows, lambda r: r["optimum"] - r["list"])
+    at_list, more = points(rows, lambda r: r["list"] - rule(r)), points(rows, lambda r: r["best"] - rule(r))
+    assert abs(gain + rest - whole) < 1e-9 and abs(seen + at_list - rest) < 1e-9 and more <= at_list, "probe: the parts add up"
+    line = (f"the best rule {gain:.2f} of {whole:.2f} points; the rest {rest:.2f} = {seen:.2f} by seeing the discount + {at_list:.2f} at list prices "
+            f"(unrounded {rest:.3f} = {seen:.3f} + {at_list:.3f}); the best drawn sequence above the rule {more:.3f}")
+    floor = int(more * 10) / 10
+    return line, [f"({gain:.2f} of {whole:.2f} points); the rest, {rest:.2f} points", f"{seen:.2f} by seeing the discount and {at_list:.2f} at list prices",
+                  f"at least {floor:.1f} is sequence"]
+
+
 def main(argv):
     readme = article = None
     if len(argv) == 3 and argv[0] == "rechnen":
@@ -366,6 +383,16 @@ def main(argv):
         missing = [x for x in short if x not in text]
         assert not missing, f"not in {article}: {missing}"
         print(f"the {len(short)} rows of the short table stand in {article}")
+    line, phrases = sentence(rows)
+    print(line)
+    if readme:
+        assert line in Path(readme).read_text(), f"not in {readme}: {line}"
+        print(f"the line of derived figures stands in {readme}")
+    if article:
+        whole_text = Path(article).read_text()
+        missing = [x for x in phrases if x not in whole_text]
+        assert not missing, f"not in {article}: {missing}"
+        print(f"the {len(phrases)} phrases with derived figures stand in {article}")
     return 0
 
 
