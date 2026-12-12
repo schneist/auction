@@ -1,0 +1,485 @@
+{
+ "spec": "agents/round40/spec.json",
+ "rounds": [
+  {
+   "round": "klein-1p-kein-rabatt-0",
+   "orders": 7,
+   "surplus": 1967,
+   "done": 3
+  },
+  {
+   "round": "klein-1p-kein-rabatt-1",
+   "orders": 9,
+   "surplus": 6909,
+   "done": 8
+  },
+  {
+   "round": "klein-1p-kein-rabatt-2",
+   "orders": 9,
+   "surplus": 4324,
+   "done": 6
+  },
+  {
+   "round": "klein-1p-kein-rabatt-3",
+   "orders": 8,
+   "surplus": 3354,
+   "done": 6
+  },
+  {
+   "round": "klein-1p-kein-rabatt-4",
+   "orders": 9,
+   "surplus": 1974,
+   "done": 6
+  },
+  {
+   "round": "klein-1p-kein-rabatt-5",
+   "orders": 8,
+   "surplus": 4995,
+   "done": 6
+  },
+  {
+   "round": "klein-1p-kein-rabatt-6",
+   "orders": 10,
+   "surplus": 4112,
+   "done": 6
+  },
+  {
+   "round": "klein-1p-kein-rabatt-7",
+   "orders": 11,
+   "surplus": 4748,
+   "done": 7
+  },
+  {
+   "round": "klein-1p-kein-rabatt-8",
+   "orders": 8,
+   "surplus": 5351,
+   "done": 7
+  },
+  {
+   "round": "klein-1p-kein-rabatt-9",
+   "orders": 7,
+   "surplus": 4774,
+   "done": 6
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-0",
+   "orders": 9,
+   "surplus": 2616,
+   "done": 4
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-1",
+   "orders": 7,
+   "surplus": 3423,
+   "done": 5
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-2",
+   "orders": 5,
+   "surplus": 882,
+   "done": 3
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-3",
+   "orders": 7,
+   "surplus": 2962,
+   "done": 7
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-4",
+   "orders": 6,
+   "surplus": 804,
+   "done": 2
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-5",
+   "orders": 8,
+   "surplus": 3966,
+   "done": 5
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-6",
+   "orders": 7,
+   "surplus": 1614,
+   "done": 4
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-7",
+   "orders": 8,
+   "surplus": 2067,
+   "done": 5
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-8",
+   "orders": 11,
+   "surplus": 7389,
+   "done": 10
+  },
+  {
+   "round": "klein-1p-grosser-rabatt-9",
+   "orders": 6,
+   "surplus": 3000,
+   "done": 4
+  },
+  {
+   "round": "klein-3p-kein-rabatt-0",
+   "orders": 8,
+   "surplus": 3560,
+   "done": 5
+  },
+  {
+   "round": "klein-3p-kein-rabatt-1",
+   "orders": 8,
+   "surplus": 3348,
+   "done": 5
+  },
+  {
+   "round": "klein-3p-kein-rabatt-2",
+   "orders": 8,
+   "surplus": 3476,
+   "done": 5
+  },
+  {
+   "round": "klein-3p-kein-rabatt-3",
+   "orders": 8,
+   "surplus": 3107,
+   "done": 6
+  },
+  {
+   "round": "klein-3p-kein-rabatt-4",
+   "orders": 9,
+   "surplus": 601,
+   "done": 2
+  },
+  {
+   "round": "klein-3p-kein-rabatt-5",
+   "orders": 8,
+   "surplus": 4338,
+   "done": 6
+  },
+  {
+   "round": "klein-3p-kein-rabatt-6",
+   "orders": 8,
+   "surplus": 3706,
+   "done": 6
+  },
+  {
+   "round": "klein-3p-kein-rabatt-7",
+   "orders": 9,
+   "surplus": 4188,
+   "done": 7
+  },
+  {
+   "round": "klein-3p-kein-rabatt-8",
+   "orders": 7,
+   "surplus": 4009,
+   "done": 5
+  },
+  {
+   "round": "klein-3p-kein-rabatt-9",
+   "orders": 8,
+   "surplus": 4541,
+   "done": 7
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-0",
+   "orders": 4,
+   "surplus": 1746,
+   "done": 3
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-1",
+   "orders": 6,
+   "surplus": 1085,
+   "done": 3
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-2",
+   "orders": 8,
+   "surplus": 2133,
+   "done": 4
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-3",
+   "orders": 7,
+   "surplus": 2232,
+   "done": 4
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-4",
+   "orders": 9,
+   "surplus": 3989,
+   "done": 7
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-5",
+   "orders": 8,
+   "surplus": 1569,
+   "done": 4
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-6",
+   "orders": 4,
+   "surplus": 2061,
+   "done": 3
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-7",
+   "orders": 7,
+   "surplus": 3812,
+   "done": 5
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-8",
+   "orders": 8,
+   "surplus": 1809,
+   "done": 4
+  },
+  {
+   "round": "klein-3p-grosser-rabatt-9",
+   "orders": 7,
+   "surplus": 2809,
+   "done": 4
+  },
+  {
+   "round": "gross-1p-kein-rabatt-0",
+   "orders": 17,
+   "surplus": 3871,
+   "done": 8
+  },
+  {
+   "round": "gross-1p-kein-rabatt-1",
+   "orders": 17,
+   "surplus": 6314,
+   "done": 10
+  },
+  {
+   "round": "gross-1p-kein-rabatt-2",
+   "orders": 11,
+   "surplus": 3464,
+   "done": 6
+  },
+  {
+   "round": "gross-1p-kein-rabatt-3",
+   "orders": 16,
+   "surplus": 2868,
+   "done": 6
+  },
+  {
+   "round": "gross-1p-kein-rabatt-4",
+   "orders": 19,
+   "surplus": 4648,
+   "done": 9
+  },
+  {
+   "round": "gross-1p-kein-rabatt-5",
+   "orders": 16,
+   "surplus": 4916,
+   "done": 6
+  },
+  {
+   "round": "gross-1p-kein-rabatt-6",
+   "orders": 13,
+   "surplus": 4482,
+   "done": 9
+  },
+  {
+   "round": "gross-1p-kein-rabatt-7",
+   "orders": 13,
+   "surplus": 7847,
+   "done": 12
+  },
+  {
+   "round": "gross-1p-kein-rabatt-8",
+   "orders": 16,
+   "surplus": 10010,
+   "done": 12
+  },
+  {
+   "round": "gross-1p-kein-rabatt-9",
+   "orders": 17,
+   "surplus": 8552,
+   "done": 12
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-0",
+   "orders": 16,
+   "surplus": 5849,
+   "done": 10
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-1",
+   "orders": 15,
+   "surplus": 2773,
+   "done": 5
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-2",
+   "orders": 11,
+   "surplus": 7784,
+   "done": 9
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-3",
+   "orders": 20,
+   "surplus": 6104,
+   "done": 10
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-4",
+   "orders": 10,
+   "surplus": 5902,
+   "done": 7
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-5",
+   "orders": 14,
+   "surplus": 7329,
+   "done": 10
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-6",
+   "orders": 19,
+   "surplus": 12261,
+   "done": 15
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-7",
+   "orders": 13,
+   "surplus": 4432,
+   "done": 5
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-8",
+   "orders": 12,
+   "surplus": 7824,
+   "done": 11
+  },
+  {
+   "round": "gross-1p-grosser-rabatt-9",
+   "orders": 17,
+   "surplus": 5567,
+   "done": 12
+  },
+  {
+   "round": "gross-3p-kein-rabatt-0",
+   "orders": 15,
+   "surplus": 5638,
+   "done": 7
+  },
+  {
+   "round": "gross-3p-kein-rabatt-1",
+   "orders": 12,
+   "surplus": 6099,
+   "done": 9
+  },
+  {
+   "round": "gross-3p-kein-rabatt-2",
+   "orders": 17,
+   "surplus": 5818,
+   "done": 11
+  },
+  {
+   "round": "gross-3p-kein-rabatt-3",
+   "orders": 15,
+   "surplus": 3772,
+   "done": 10
+  },
+  {
+   "round": "gross-3p-kein-rabatt-4",
+   "orders": 11,
+   "surplus": 3521,
+   "done": 6
+  },
+  {
+   "round": "gross-3p-kein-rabatt-5",
+   "orders": 16,
+   "surplus": 6295,
+   "done": 9
+  },
+  {
+   "round": "gross-3p-kein-rabatt-6",
+   "orders": 13,
+   "surplus": 3069,
+   "done": 7
+  },
+  {
+   "round": "gross-3p-kein-rabatt-7",
+   "orders": 14,
+   "surplus": 6453,
+   "done": 11
+  },
+  {
+   "round": "gross-3p-kein-rabatt-8",
+   "orders": 13,
+   "surplus": 7808,
+   "done": 11
+  },
+  {
+   "round": "gross-3p-kein-rabatt-9",
+   "orders": 14,
+   "surplus": 2775,
+   "done": 7
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-0",
+   "orders": 13,
+   "surplus": 6390,
+   "done": 10
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-1",
+   "orders": 11,
+   "surplus": 2311,
+   "done": 5
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-2",
+   "orders": 11,
+   "surplus": 6591,
+   "done": 10
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-3",
+   "orders": 18,
+   "surplus": 5269,
+   "done": 9
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-4",
+   "orders": 14,
+   "surplus": 3562,
+   "done": 12
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-5",
+   "orders": 19,
+   "surplus": 5209,
+   "done": 12
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-6",
+   "orders": 16,
+   "surplus": 6333,
+   "done": 10
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-7",
+   "orders": 12,
+   "surplus": 4832,
+   "done": 8
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-8",
+   "orders": 11,
+   "surplus": 7046,
+   "done": 10
+  },
+  {
+   "round": "gross-3p-grosser-rabatt-9",
+   "orders": 10,
+   "surplus": 4863,
+   "done": 5
+  }
+ ]
+}

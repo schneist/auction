@@ -3872,3 +3872,61 @@ Checks. The reader's own scripts are the second way to the three tables of this 
 (781.6, 826.8 and 943.5 tokens; 0.000148, 0.003224 and 0.007359 USD; the 9 runs; 7, 3 and 1 of 9 sessions).
 Counter-check (ase L#10): the gap taken with the wrong sign turns `--readme` red for the expected reason (the
 rows of the third table are not in this file). `verbund58_probe.sh`: 21 checks hold.
+
+## Trial 59: what the exchange gains over a queue, split in three (2026-12-12)
+
+A calculation on the 80 rounds of trial 40, no model call. Asked by the user: is finding out what the work is
+worth (price discovery) an advantage of its own, beside the savings of scale and scope? Trial 40 gave the whole
+gain of the exchange at true statements over a queue at list prices: 3.76 points of the optimum. `preisfindung.py`
+splits it with two ways that lie between the two:
+
+- the **queue by worth**: the same queue, each order for itself at list prices, but served in the order of the
+  true worth of the orders, highest first (computed here, `rechnen`, 0.6 s);
+- the **clearing at list prices** of trial 43: all orders decided at once as if no supplier gave a discount.
+
+Queue by arrival and queue by worth differ in the order of service alone. Queue by worth and clearing at list
+prices both know the worth and both decide at list prices; they differ in deciding one order after the other or
+on all at once. Clearing at list prices and optimum differ in seeing the discount. The three parts sum to the
+whole exactly.
+
+| rounds | number | queue by arrival, share of the optimum | queue by worth | clearing at list prices | optimum less queue by arrival, points [95 % interval over rounds] | of it: the order of service (queue by worth less queue by arrival) | all orders at once (clearing at list prices less queue by worth) | the clearing sees the discount (optimum less clearing at list prices) |
+|---|---|---|---|---|---|---|---|---|
+| without a discount | 40 | 95.79 % | 96.68 % | 100.00 % | 4.21 [2.56; 6.21] | 0.89 (21.0 %) [0.15; 1.67] | 3.32 (79.0 %) [1.76; 5.28] | 0.00 (0.0 %) [0.00; 0.00] |
+| with a discount | 40 | 96.72 % | 96.74 % | 99.07 % | 3.28 [1.89; 4.92] | 0.02 (0.7 %) [-0.90; 0.75] | 2.33 (71.1 %) [0.74; 4.58] | 0.93 (28.3 %) [0.37; 1.65] |
+| 8 to 12 buyers, one place, no discount | 10 | 93.98 % | 94.35 % | 100.00 % | 6.02 [1.82; 10.97] | 0.38 (6.3 %) [-0.69; 1.45] | 5.65 (93.7 %) [1.28; 10.63] | 0.00 (0.0 %) [0.00; 0.00] |
+| 8 to 12 buyers, one place, discount | 10 | 95.35 % | 95.25 % | 99.49 % | 4.65 [1.92; 8.26] | -0.10 (-2.2 %) [-2.36; 1.60] | 4.24 (91.2 %) [0.82; 9.70] | 0.51 (11.0 %) [0.10; 0.99] |
+| all | 80 | 96.24 % | 96.71 % | 99.56 % | 3.76 [2.65; 5.05] | 0.47 (12.5 %) [-0.11; 1.02] | 2.85 (75.7 %) [1.62; 4.33] | 0.44 (11.8 %) [0.17; 0.81] |
+
+| rounds | number | rounds with the queue by worth above the queue by arrival (the mean of the drawn orders) | level | below | rounds with the queue by worth below the clearing at list prices | level | above | drawn orders of arrival in which the queue reaches the optimum |
+|---|---|---|---|---|---|---|---|---|
+| without a discount | 40 | 19 | 12 | 9 | 21 | 19 | 0 | 3458 of 8000 |
+| with a discount | 40 | 14 | 19 | 7 | 16 | 23 | 1 | 3572 of 8000 |
+| 8 to 12 buyers, one place, no discount | 10 | 4 | 3 | 3 | 5 | 5 | 0 | 775 of 2000 |
+| 8 to 12 buyers, one place, discount | 10 | 5 | 2 | 3 | 7 | 3 | 0 | 612 of 2000 |
+| all | 80 | 33 | 31 | 16 | 37 | 42 | 1 | 7030 of 16000 |
+
+- Of the 3.76 points, 0.47 (12.5 %) are the order of service, 2.85 (75.7 %) deciding on all orders at once and
+  0.44 (11.8 %) seeing the discount. The interval of the first part holds nothing [-0.11; 1.02]: over the 80
+  rounds a queue that serves the highest worth first is not shown to beat the queue by arrival (above in 33
+  rounds, level in 31, below in 16). Without a discount it gains 0.89 points [0.15; 1.67].
+- So what knowing the worth buys is not chiefly that the most valuable order comes first. It is that the orders
+  are decided together: which are done, by which supplier, on which place, in which sequence.
+- Both parts that use the worth, 3.32 of the 3.76 points (88.2 %; 4.21 of 4.21 without a discount), are
+  computed at the true worth. What models state when asked is trials 42, 44 and 45.
+
+What it does not show. Other rules of thumb for the order of service (by worth less list price, by cost of
+waiting, by worth a run) were not computed; "by worth, highest first" is one use of the worth, chosen before the
+result was seen. The queue by arrival is the mean of 200 drawn orders of arrival, the queue by worth one order
+a round. The intervals resample the rounds (10 000 draws) and do not hold the variation between orders of
+arrival. Supplier bids are fixed and true. 80 rounds of one generator.
+
+Checks. The rounds are those of trial 40: the number of orders of every round, and for the first round of every
+setting the queue by arrival, drawn again with the same generator, is the mean trial 40 wrote. By hand: one
+supplier with room for one report at 40, two buyers with a report worth 90 and 50: by worth 50, by arrival
+(50 + 10) / 2 = 30. No round by worth is above its optimum. The queue of every setting and of all rounds is what
+trial 40 wrote (96.24 %), the clearing at list prices what trial 43 wrote (99.56 %; 99.07 % with a discount);
+without a discount the clearing at list prices is the optimum in every round. `preisfindung.py --readme` checks
+that the rows of the two tables stand here. Counter-checks (ase L#10), each red for the expected reason: the
+queue served lowest worth first (the probe by hand: 10 in place of 50); the part of the order of service taken
+against the clearing at list prices (the three parts no longer sum to the whole).
+
