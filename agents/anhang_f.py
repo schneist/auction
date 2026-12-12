@@ -40,7 +40,7 @@ def main(argv):
          "A calculation on the 80 large rounds at true statements, supplier bids fixed, no model call. Every surplus is the true worth of the orders done less their waiting less what "
          "the suppliers' bids ask, as a share of the optimum; points are points of the optimum. The queue serves each order for itself at list prices; \"by arrival\" is the mean of 200 "
          "drawn sequences of arrival a round. An interval is the 2.5 % and 97.5 % point of 10 000 draws of the rounds with replacement. In the tables \"order of service\" and \"drawn "
-         "orders\" name the sequence in which the queue serves the orders.", "",
+         "orders\" name the sequence in which the queue serves the orders, and a \"rule of thumb\" is a priority rule of the article.", "",
          "**Table F.1.** The gain in three parts along a first path: the queue by arrival, the queue by worth (highest first), the clearing at list prices, the optimum.", ""] + parts[0] + ["",
          "**Table F.2.** Counts to Table F.1.", ""] + parts[1] + ["",
          "**Table F.3.** The same queue served by thirteen priority rules and in the best of the 200 drawn sequences of each round. The first rule was fixed before its result, the "
