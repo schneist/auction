@@ -3642,3 +3642,71 @@ would separate "a second project is there" from "the report is on it". It was no
 Checks. Second way and the reader as above. Counter-check (ase L#10, `tools/gegenprobe.sh`): the report added
 taken against `bericht` in place of the repair session turns `verbund57.py auswerten --readme` red for the
 expected reason (the rows of the first table above are not in this file).
+
+## Trial 58, as prepared before the series: the second project being there, or the report being on it? (2026-12-12)
+
+Why. Trial 57 found a session that repairs a task and reports on it cheaper than a control session that repairs
+the task and reports on another task lying repaired in a directory. Its reader (section above) named what it
+leaves open: what the mere presence of a second project costs counts against the control session. The user
+(2026-12-12) agreed to the further arm, with at most 90 sessions and 9 USD.
+
+Design. A new arm `daneben` beside `zusammen` and `fremd` of trial 57, with the same tasks, bidders, tools, caps
+and rotation: the session repairs task A and reports on A, and task B lies repaired in a directory of the work
+directory exactly as in `fremd`. Its goal is the goal of `zusammen` with the sentence of `fremd` on the second
+project ("Im Verzeichnis lager/ liegt ein zweites Projekt; sein Build ist grün, und an ihm wird nichts
+geändert.") and the release of `fremd` (both test calls); `verbund57.py ziel TASK daneben OTHER`. So `daneben`
+and `fremd` differ in the project the report is on, and `daneben` and `zusammen` differ in the second project
+being there (its directory, the sentence, the second released call). The three arms of the three tasks of a
+bidder start together in a run (`verbund57_serie.sh` with `VERBUND_ARMS="zusammen daneben fremd"`, 9 sessions at
+once); bidders and runs follow one another. 3 runs, 3 bidders: 81 sessions. Before them one session `daneben` for
+each bidder as the probe (3 sessions, kept apart, not counted): it shows that the check accepts a real result,
+that the harness refuses no call (`abgelehnt.py`), and it writes the opening part to the provider's cache, so
+that the sessions of the series do not each write it (trial 57: where they did, the percentages were smaller).
+
+Why not the arm alone, as first named to the user (90 sessions of `daneben`): its sizes would have been set
+against the sessions of trial 57 of another day, with another state of the cache. With the three arms in the
+same run the comparison is like with like; the price is 3 runs a bidder in place of 10.
+
+The check (`daneben_check.sh`): A by its own `check.sh` on a copy without B's directory; B must be as the
+reference repair left it (no file changed, added or gone, so a report written there fails).
+
+Reading, fixed before the series (`verbund58.py auswerten`). The unit is a run of a bidder: its three sessions of
+an arm summed at the price charged, counted where all nine sessions are accepted. The units of the three bidders
+are taken together (9 at most), because 3 runs of one bidder cannot reach p < 0.05. Two exact two-sided sign
+tests at p < 0.05, which 9 units reach at 8 of 9: `daneben` against `zusammen` ("the presence of a second project
+costs", or "costs less", or "none shown"), and `fremd` against `daneben` ("reporting on the other project costs
+beyond its presence", or "costs less", or "none shown"). Size, for each bidder: `fremd` less `zusammen` split
+into `daneben` less `zusammen` and `fremd` less `daneben`, in USD a run and as shares that sum to 100 %. With 3
+runs a bidder the shares are rough; they are given with the count of runs that point the same way.
+
+What it will not show. Whether the gain belongs to the order or the project (trial 57's limit stays). The size
+with larger files, other pairs of tasks, a cold cache. "Presence" here is the directory, one sentence in the goal
+and one more released call together; they are not told apart. Three runs a bidder.
+
+Checks without a model call (`verbund58_probe.sh`, 21 checks against the stand-in of trial 57, in which a second
+project beside the work costs 50 tokens of output, 500 written to and 5000 read from the cache more): a series
+of 3 runs gives 81 sessions, all accepted, none refused; opus by hand, at 4, 20, 8 and 0.2 USD per million
+tokens: `zusammen` 176 080 (trial 57), `daneben` 176 080 + 50 × 20 + 500 × 8 + 5000 × 0.2 = 182 080, `fremd`
+199 080, so 0.5282, 0.5462 and 0.5972 USD for the three of a run; `fremd` less `zusammen` 0.0690, of it 0.0180
+(26.1 %) and 0.0510 (73.9 %), as the script prints; 9 units, 9 of 9 both ways, sign test 0.0039 and both
+readings. A second start asks nothing again. The account's refusal (HTTP 429) ends the series after the first
+bidder (9 calls). The check passes the session as asked and fails, each with its reason: a report in the second
+project, the second project changed, a file of it gone, no report, not repaired, a new file. A session that
+writes a report into the second project is not accepted and its run is no unit. The readings turned (`daneben`
+cheaper in 9 of 9; no difference; `fremd` cheaper than `daneben` in 9 of 9) and "none shown" on 3 units. A
+refused call is seen by `abgelehnt.py` (9 of 9 sessions). The 24 checks of `verbund57_probe.sh` hold as before,
+and the goal of `fremd` is unchanged letter for letter.
+
+Counter-checks (ase L#10), 6, each red for the expected reason: the presence test turned (the reading says
+"costs less"); the share of the presence taken of the wrong difference (0.353 in place of 0.261); units counted
+without acceptance (1 unit where a report lies in the second project); the second project not compared (the
+check says OK three times); the other project's test call not released in `daneben` (the 27 sessions of the arm
+give no result); the goal of `daneben` without the sentence on the second project (`daneben` costs what
+`zusammen` costs).
+
+Cost, from the sessions of trial 57 (means a session: `zusammen` 0.0057, 0.0661 and 0.1427 USD for haiku, sonnet
+and opus; `fremd` 0.0066, 0.0802 and 0.1748): a run of the three arms costs 2.07 USD if `daneben` costs what
+`zusammen` costs and 2.21 USD if it costs what `fremd` costs; 3 runs 6.22 to 6.64 USD. The probe: three sessions
+that write their opening part (about 19 500 tokens, by the reader's count in trial 57), about 0.49 USD. Together
+6.71 to 7.13 USD; the limit named to the user is 9 USD (2026-12-12, "Ja"), with caps of 0.05, 0.40 and 0.80 USD
+a session.
