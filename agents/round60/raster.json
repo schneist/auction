@@ -1,0 +1,8493 @@
+{
+ "rows": [
+  {
+   "buyer": 0,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "buyer": 1,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "buyer": 2,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "buyer": 3,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "buyer": 4,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "buyer": 0,
+   "part": 64,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 62,
+    "gaining": 20,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 18,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 22,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "buyer": 1,
+   "part": 64,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 47,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "buyer": 2,
+   "part": 48,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 32,
+    "gaining": 2,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "buyer": 3,
+   "part": 64,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 96,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 18,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 24,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "buyer": 0,
+   "part": 12,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "buyer": 1,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "o1"
+    },
+    "bestGain": 7,
+    "gaining": 7,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "buyer": 2,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "buyer": 3,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "buyer": 0,
+   "part": 12,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "buyer": 1,
+   "part": 12,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "buyer": 2,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "buyer": 3,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "buyer": 0,
+   "part": 56,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 37,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 24,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 24,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-18"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-18"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-18"
+  },
+  {
+   "buyer": 3,
+   "part": 56,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 43,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-18"
+  },
+  {
+   "buyer": 0,
+   "part": 61,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "buyer": 1,
+   "part": 61,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "buyer": 2,
+   "part": 61,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 32,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "buyer": 3,
+   "part": 61,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 133,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 31,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "buyer": 0,
+   "part": 84,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 76,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 1,
+   "part": 84,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 53,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 53,
+    "gaining": 3,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 2,
+   "part": 84,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 104,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 4,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "buyer": 1,
+   "part": 15,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 11,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "buyer": 2,
+   "part": 15,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "buyer": 4,
+   "part": 15,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 19,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "buyer": 5,
+   "part": 15,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "buyer": 2,
+   "part": 14,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": -139,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": -128,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": -128,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "buyer": 3,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "buyer": 4,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "buyer": 5,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "buyer": 0,
+   "part": 72,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 123,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 36,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 36,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 1,
+   "part": 72,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 73,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 55,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 55,
+    "gaining": 2,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 2,
+   "part": 72,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 35,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 63,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 63,
+    "gaining": 4,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 4,
+   "part": 72,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 35,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 63,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 63,
+    "gaining": 8,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 0,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-29"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-29"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-29"
+  },
+  {
+   "buyer": 3,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-29"
+  },
+  {
+   "buyer": 0,
+   "part": 42,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 18,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 1,
+   "part": 41,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 32,
+    "gaining": 1,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 32,
+    "gaining": 1,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 3,
+   "part": 41,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 75,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 4,
+   "part": 41,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 0,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 14,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "buyer": 1,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "buyer": 4,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 2,
+   "part": 9,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 9,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 4,
+   "part": 9,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 5,
+   "part": 9,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 0,
+   "part": 3,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 15,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-56"
+  },
+  {
+   "buyer": 1,
+   "part": 3,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-56"
+  },
+  {
+   "buyer": 2,
+   "part": 2,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 17,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-56"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-56"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 3,
+   "part": 136,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 52,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 85,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 103,
+    "gaining": 3,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 4,
+   "part": 136,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 123,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 51,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 52,
+    "gaining": 4,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 5,
+   "part": 136,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 210,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 118,
+    "gaining": 3,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 118,
+    "gaining": 3,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 0,
+   "part": 38,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 34,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "buyer": 1,
+   "part": 38,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "buyer": 2,
+   "part": 38,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 24,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 35,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 35,
+    "gaining": 2,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "buyer": 3,
+   "part": 37,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 61,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "buyer": 4,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "buyer": 0,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "buyer": 1,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "buyer": 2,
+   "part": 4,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "buyer": 3,
+   "part": 4,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "o0"
+    },
+    "bestGain": 4,
+    "gaining": 13,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "buyer": 0,
+   "part": 1,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-67"
+  },
+  {
+   "buyer": 1,
+   "part": 1,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-67"
+  },
+  {
+   "buyer": 2,
+   "part": 1,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-67"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-67"
+  },
+  {
+   "buyer": 0,
+   "part": 38,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-71"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-71"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-71"
+  },
+  {
+   "buyer": 3,
+   "part": 38,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 28,
+    "gaining": 15,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-71"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-75"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-75"
+  },
+  {
+   "buyer": 2,
+   "part": 67,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 49,
+    "gaining": 11,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 22,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 22,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-75"
+  },
+  {
+   "buyer": 3,
+   "part": 66,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 19,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 44,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 44,
+    "gaining": 4,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-75"
+  },
+  {
+   "buyer": 0,
+   "part": 42,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 20,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "buyer": 1,
+   "part": 42,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 71,
+    "gaining": 27,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "buyer": 2,
+   "part": 42,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 26,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "buyer": 3,
+   "part": 42,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 30,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 31,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 31,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "buyer": 0,
+   "part": 44,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 28,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 28,
+    "gaining": 2,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "buyer": 1,
+   "part": 44,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 77,
+    "gaining": 25,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "buyer": 2,
+   "part": 44,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "o0"
+    },
+    "bestGain": 37,
+    "gaining": 17,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "o0"
+    },
+    "bestGain": 25,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "o0"
+    },
+    "bestGain": 25,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "buyer": 3,
+   "part": 44,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 30,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "buyer": 4,
+   "part": 44,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 35,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 30,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 30,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "buyer": 0,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "buyer": 1,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "buyer": 2,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "buyer": 3,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "buyer": 4,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "buyer": 0,
+   "part": 12,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 17,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 2,
+   "part": 12,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "o0"
+    },
+    "bestGain": 5,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 3,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 8,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 0,
+   "part": 25,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "o0"
+    },
+    "bestGain": 26,
+    "gaining": 13,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "o0"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "o0"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-96"
+  },
+  {
+   "buyer": 1,
+   "part": 25,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 14,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 24,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-96"
+  },
+  {
+   "buyer": 2,
+   "part": 24,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 11,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-96"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-96"
+  },
+  {
+   "buyer": 0,
+   "part": 34,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-99"
+  },
+  {
+   "buyer": 1,
+   "part": 33,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 56,
+    "gaining": 10,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-1p-grosser-rabatt-99"
+  },
+  {
+   "buyer": 2,
+   "part": 33,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 23,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-99"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-1p-grosser-rabatt-99"
+  },
+  {
+   "buyer": 0,
+   "part": 2,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-11"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-11"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-11"
+  },
+  {
+   "buyer": 3,
+   "part": 2,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-11"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "buyer": 1,
+   "part": 216,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 219,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 153,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 153,
+    "gaining": 4,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "buyer": 2,
+   "part": 216,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 208,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 76,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 76,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "buyer": 3,
+   "part": 216,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 241,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 61,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 61,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "buyer": 4,
+   "part": 216,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 90,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 126,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 126,
+    "gaining": 5,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "buyer": 0,
+   "part": 25,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "o0"
+    },
+    "bestGain": 42,
+    "gaining": 20,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "o0"
+    },
+    "bestGain": 20,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "o0"
+    },
+    "bestGain": 20,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "buyer": 1,
+   "part": 25,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "o1"
+    },
+    "bestGain": 25,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "o1"
+    },
+    "bestGain": 25,
+    "gaining": 6,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "buyer": 2,
+   "part": 24,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "buyer": 3,
+   "part": 24,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 30,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "buyer": 0,
+   "part": 36,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 31,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-30"
+  },
+  {
+   "buyer": 1,
+   "part": 36,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 26,
+    "gaining": 10,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-30"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-30"
+  },
+  {
+   "buyer": 3,
+   "part": 36,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "o0"
+    },
+    "bestGain": 32,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "o0"
+    },
+    "bestGain": 12,
+    "gaining": 1,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "o0"
+    },
+    "bestGain": 12,
+    "gaining": 1,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-30"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-32"
+  },
+  {
+   "buyer": 1,
+   "part": 1,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-32"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 3,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-32"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-32"
+  },
+  {
+   "buyer": 0,
+   "part": 32,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 25,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 2,
+   "part": 32,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 27,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 3,
+   "part": 31,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 31,
+    "gaining": 22,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 4,
+   "part": 31,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 8,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 8,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "buyer": 2,
+   "part": 41,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 29,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "buyer": 3,
+   "part": 41,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 77,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 31,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 31,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "buyer": 4,
+   "part": 40,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 36,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 36,
+    "gaining": 4,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "buyer": 0,
+   "part": 13,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 11,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 1,
+   "part": 13,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 17,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 2,
+   "part": 13,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 11,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 3,
+   "part": 13,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-53"
+  },
+  {
+   "buyer": 1,
+   "part": 46,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "o1"
+    },
+    "bestGain": 32,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-53"
+  },
+  {
+   "buyer": 2,
+   "part": 45,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 23,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-53"
+  },
+  {
+   "buyer": 3,
+   "part": 45,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 33,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 39,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 39,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-53"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "buyer": 1,
+   "part": 34,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 45,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 11,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 17,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "buyer": 2,
+   "part": 34,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "buyer": 4,
+   "part": 34,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "o0"
+    },
+    "bestGain": 20,
+    "gaining": 10,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "buyer": 0,
+   "part": 17,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 14,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 1,
+   "part": 17,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 27,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 2,
+   "part": 16,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 4,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 1,
+   "part": 8,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 3,
+   "part": 8,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-61"
+  },
+  {
+   "buyer": 0,
+   "part": 35,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 14,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "buyer": 1,
+   "part": 35,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 32,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 19,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "buyer": 2,
+   "part": 34,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 35,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "buyer": 3,
+   "part": 34,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 46,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "buyer": 2,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "buyer": 3,
+   "part": 13,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 10,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "buyer": 4,
+   "part": 13,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "buyer": 0,
+   "part": 117,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 79,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 100,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 100,
+    "gaining": 8,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "buyer": 1,
+   "part": 116,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 53,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 70,
+    "gaining": 10,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 70,
+    "gaining": 10,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "buyer": 2,
+   "part": 116,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 273,
+    "gaining": 25,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 82,
+    "gaining": 7,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 82,
+    "gaining": 7,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "buyer": 3,
+   "part": 116,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 19,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 22,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "buyer": 0,
+   "part": 22,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 18,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-78"
+  },
+  {
+   "buyer": 1,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 26,
+    "gaining": 19,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-78"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-78"
+  },
+  {
+   "buyer": 3,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 19,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-78"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 1,
+   "part": 27,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 33,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 2,
+   "part": 27,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-85"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "buyer": 1,
+   "part": 93,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 26,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 86,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 86,
+    "gaining": 2,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "buyer": 2,
+   "part": 93,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 222,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 47,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 47,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "buyer": 4,
+   "part": 93,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 37,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 37,
+    "gaining": 18,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "buyer": 5,
+   "part": 93,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 73,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 75,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 75,
+    "gaining": 6,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "buyer": 0,
+   "part": 20,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 18,
+    "gaining": 15,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "buyer": 1,
+   "part": 20,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 19,
+    "gaining": 9,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "buyer": 2,
+   "part": 20,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 4,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "buyer": 3,
+   "part": 19,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "o1"
+    },
+    "bestGain": 13,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "buyer": 4,
+   "part": 19,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 26,
+    "gaining": 27,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "buyer": 0,
+   "part": 33,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 33,
+    "gaining": 24,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 3,
+   "part": 33,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "klein-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 0,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 1,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 27,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 2,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 14,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 17,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 17,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 4,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 6,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 7,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 17,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 8,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 9,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "o0"
+    },
+    "bestGain": 31,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 10,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "buyer": 0,
+   "part": 99,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 97,
+    "gaining": 20,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "o1"
+    },
+    "bestGain": 24,
+    "gaining": 3,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "o1"
+    },
+    "bestGain": 24,
+    "gaining": 3,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 1,
+   "part": 99,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 71,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 59,
+    "gaining": 2,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 83,
+    "gaining": 2,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 3,
+   "part": 98,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 84,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 21,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 21,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 4,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 6,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 7,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "buyer": 0,
+   "part": 12,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 8,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 1,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 19,
+    "gaining": 22,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 2,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 13,
+    "gaining": 22,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 3,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 4,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 5,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 6,
+   "part": 11,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 7,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "buyer": 0,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 22,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 2,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 3,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 4,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 28,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 5,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "o1"
+    },
+    "bestGain": 19,
+    "gaining": 11,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 6,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 28,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 7,
+   "part": 21,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 8,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 0,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 1,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 2,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 3,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 19,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 4,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 6,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 7,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 8,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 9,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 10,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 17,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 11,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "o0"
+    },
+    "bestGain": 5,
+    "gaining": 15,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "buyer": 0,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 1,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 2,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 11,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 11,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 3,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 4,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 6,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 16,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 7,
+   "part": 14,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "buyer": 0,
+   "part": 19,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 1,
+   "part": 19,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 19,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 2,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "o1"
+    },
+    "bestGain": 13,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 3,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 37,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 4,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 14,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 3,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 6,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 32,
+    "gaining": 16,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 7,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 70,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 3,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 8,
+   "part": 18,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 90,
+     "what": "all"
+    },
+    "bestGain": 6,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "buyer": 0,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 6,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 2,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 2,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 1,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 26,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 2,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 3,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 4,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 25,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 5,
+   "part": 5,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 6,
+   "part": 4,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 4,
+    "gaining": 14,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 7,
+   "part": 4,
+   "pivot-covered": {
+    "best": {
+     "pct": 10,
+     "what": "all"
+    },
+    "bestGain": 10,
+    "gaining": 24,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 8,
+   "part": 4,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "buyer": 0,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 12,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 1,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 9,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 2,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 8,
+    "gaining": 6,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 3,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 4,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 90,
+     "what": "o1"
+    },
+    "bestGain": 1,
+    "gaining": 1,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 5,
+   "part": 6,
+   "pivot-covered": {
+    "best": {
+     "pct": 60,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 4,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 6,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 7,
+   "part": 5,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 5,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 2,
+    "gaining": 1,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 8,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "buyer": 0,
+   "part": 10,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "o1"
+    },
+    "bestGain": 11,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 1,
+   "part": 10,
+   "pivot-covered": {
+    "best": {
+     "pct": 30,
+     "what": "all"
+    },
+    "bestGain": 12,
+    "gaining": 7,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 2,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 3,
+   "part": 10,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 7,
+    "gaining": 18,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 4,
+   "part": 9,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "o1"
+    },
+    "bestGain": 6,
+    "gaining": 15,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 5,
+   "part": 9,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 15,
+    "gaining": 24,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 6,
+   "part": 9,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 1,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 7,
+   "part": 9,
+   "pivot-covered": {
+    "best": {
+     "pct": 20,
+     "what": "all"
+    },
+    "bestGain": 5,
+    "gaining": 8,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "buyer": 0,
+   "part": 1,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 1,
+   "part": 1,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 2,
+   "part": 1,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 3,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 4,
+   "part": 1,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 10,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 5,
+   "part": 0,
+   "pivot-covered": {
+    "best": {
+     "pct": 40,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 6,
+   "part": 0,
+   "pivot-covered": {
+    "best": {
+     "pct": 50,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 8,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 7,
+   "part": 0,
+   "pivot-covered": {
+    "best": {
+     "pct": 80,
+     "what": "all"
+    },
+    "bestGain": 1,
+    "gaining": 7,
+    "statements": 27
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 27
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  },
+  {
+   "buyer": 8,
+   "part": 0,
+   "pivot-covered": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-fee": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "pivot-threshold": {
+    "best": null,
+    "bestGain": 0,
+    "gaining": 0,
+    "statements": 9
+   },
+   "round": "gross-3p-grosser-rabatt-98"
+  }
+ ],
+ "summary": {
+  "overlap": {
+   "thresholdAndCovered": 95,
+   "thresholdAndFee": 85,
+   "thresholdOnly": 0
+  },
+  "partsAtOwnOrders": {
+   "buyersWithAPart": 227,
+   "shortfall": 7056
+  },
+  "pivot-covered": {
+   "bestGain": 273,
+   "buyers": 315,
+   "buyersWithAGain": 223,
+   "gaining": 2131,
+   "roundsWithAGain": 57,
+   "statements": 5301
+  },
+  "pivot-fee": {
+   "bestGain": 153,
+   "buyers": 315,
+   "buyersWithAGain": 85,
+   "gaining": 208,
+   "roundsWithAGain": 43,
+   "statements": 5301
+  },
+  "pivot-threshold": {
+   "bestGain": 153,
+   "buyers": 315,
+   "buyersWithAGain": 95,
+   "gaining": 213,
+   "roundsWithAGain": 43,
+   "statements": 5301
+  }
+ }
+}

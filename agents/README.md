@@ -4170,7 +4170,7 @@ beside the covered rule: the same 58 rounds where the pivot rule is short, the s
   under `pivot-covered` are byte for byte those of trial 53; each question under `pivot-threshold` differs from its
   twin in the one line "What you pay: …".
 - Probe: the 8 cases of round `klein-1p-grosser-rabatt-14` (4 buyers, both rules), one run, three models: 24
-  calls, each with a result, 0.37 USD (the cost guard's count). They are the first 24 answers of run 1; both rules
+  calls, each with a result, 0.41 USD (the sum of `total_cost_usd` of the 24 results). They are the first 24 answers of run 1; both rules
   were asked once for every model, so neither starts run 1 ahead of the other. `melden_gross.py auswerten` reads
   all 24 as valid; with one answer replaced by a sentence without JSON it counts 3 of 4 as valid and names the
   case (ase L#13). The CLI is 2.1.346 (trials 53 and 54: 2.1.345).
@@ -4178,6 +4178,20 @@ beside the covered rule: the same 58 rounds where the pivot rule is short, the s
   covered rule in the same runs; at most 85 USD with the probe (estimated 63.70 to 79.86 USD from the cost of
   trials 53 and 54). `threshold_welle.sh` runs the three models in five parts each side by side under
   `kostenwaechter.py`; the two rules of a buyer are in the same part.
+
+- Grid (`fehlbetrag_runden.py raster` and `zusammen` with the three rules, 1460 s on four cores; `threshold.py
+  raster`, `round60/raster.json`): for every buyer of the 58 rounds, all worths or the worth of one order at 10 to
+  90 % in steps of 10, the others at their own orders.
+
+      pivot-fee: a statement of the grid gains for 85 of 315 buyers in 43 of 58 rounds; 208 of 5301 statements gain, the best by 153
+      pivot-covered: a statement of the grid gains for 223 of 315 buyers in 57 of 58 rounds; 2131 of 5301 statements gain, the best by 273
+      pivot-threshold: a statement of the grid gains for 95 of 315 buyers in 43 of 58 rounds; 213 of 5301 statements gain, the best by 153
+      of the 95 buyers under pivot-threshold 85 also gain under pivot-fee and 95 under pivot-covered; 227 of 315 buyers bear a part of the shortfall of 7056 at their own orders
+
+  The counts under `pivot-fee` and `pivot-covered` are, buyer for buyer, those trial 53 wrote before the rule was
+  added (asserted). Under `pivot-threshold` no statement of the grid gains more than the buyer's part of the
+  shortfall at its own orders (asserted). On this grid the Threshold rule leaves a gaining statement to fewer
+  buyers than the covered rule (95 against 223) and to 10 more than the fee in equal parts.
 
 What it cannot show. One wording of the rule. The buyers of a round are asked one at a time and do not see the
 others' orders, as in trial 53. Suppliers are paid as they bid and state nothing.
