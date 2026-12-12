@@ -3761,7 +3761,8 @@ Size, by bidder (3 runs each; the two parts sum to `fremd` less `zusammen`):
   With 3 runs a bidder these shares are rough; what they carry is that the presence part is not the larger one
   for any bidder and has no steady sign.
 - Trial 57's limit "what the presence of a second project costs counts against the control session" is thereby
-  measured: in these 9 runs it does not explain the difference.
+  measured: in these 9 runs the presence is not shown to carry any of the difference. That is "none shown", not
+  "none": for haiku a quarter of the difference lies in it, in 3 of 3 runs (see the section after the reader).
 
 Beside the reading, trial 57 again on another day (the arms `zusammen` and `fremd` of the same runs):
 
@@ -3775,7 +3776,8 @@ Beside the reading, trial 57 again on another day (the arms `zusammen` and `frem
   before, on 10 runs each: 13.9 %, 17.6 % and 18.4 %).
 
 What it does not show. Whether the gain belongs to the order or to the project (as trial 57). The size with
-larger files, other pairs of tasks or a cold cache: every session here found its opening part in the cache.
+larger files, other pairs of tasks or a cold cache: every session here found its opening part in the cache
+(for one block of it in run 1, see the section after the reader).
 "Presence" is the directory, one sentence in the goal and one more released call together. Three runs a bidder:
 the test on the presence could have shown a cost only if it pointed one way in 8 of 9 runs, so "none shown" is
 not "none"; a cost of the size of the report part would have been seen, a small one not. Session by session,
@@ -3794,3 +3796,79 @@ reports (the evaluation stops if not). `verbund58.py auswerten --readme` checks 
 above stand here as the script prints them. Counter-check on these tables (ase L#10): the presence taken
 against `fremd` in place of `zusammen` turns it red for the expected reason (the rows are not in this file).
 
+## Trial 58 after its reader (2026-12-12)
+
+An independent reader recomputed every figure above from the raw results on a way of their own (ase
+`knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`, parts 17 and 18) and confirmed them; the goals, the released
+calls and the directories of the three arms differ as stated, and unit, pooling and tests stand in a055027,
+pushed before the first session began. What the reader found beyond that is counted here by `verbund58.py`
+(the tables below are its rows, checked by `--readme`); the series, the arms and the reading are unchanged.
+
+The 9 runs one by one:
+
+| bidder | run | `daneben` less `zusammen`, USD | of `zusammen` | `fremd` less `daneben`, USD | of `daneben` |
+|---|---|---|---|---|---|
+| haiku | 1 | 0.001107 | +7.79 % | 0.001773 | +11.58 % |
+| haiku | 2 | 0.000020 | +0.14 % | 0.003320 | +22.58 % |
+| haiku | 3 | 0.001501 | +10.24 % | 0.002517 | +15.58 % |
+| sonnet | 1 | -0.005722 | -2.74 % | 0.051623 | +25.44 % |
+| sonnet | 2 | -0.007799 | -3.91 % | 0.035970 | +18.79 % |
+| sonnet | 3 | 0.002135 | +1.10 % | 0.042246 | +21.56 % |
+| opus | 1 | -0.020059 | -4.44 % | 0.123517 | +28.59 % |
+| opus | 2 | -0.041361 | -9.20 % | 0.054620 | +13.37 % |
+| opus | 3 | 0.000619 | +0.15 % | 0.118850 | +29.07 % |
+
+| bidder | the 3 runs summed: `daneben` against `zusammen` | sessions of the same repair with `daneben` dearer than `zusammen` | with `fremd` dearer than `daneben` | turns a session, `daneben` less `zusammen` | `fremd` less `daneben` | characters of the goal for the first task: `zusammen` | `daneben` | `fremd` |
+|---|---|---|---|---|---|---|---|---|
+| haiku | +6.0 % | 7 of 9 | 6 of 9 | +0.67 | +6.56 | 591 | 720 | 781 |
+| sonnet | -1.9 % | 3 of 9 | 9 of 9 | -0.44 | +6.33 | 591 | 720 | 781 |
+| opus | -4.6 % | 1 of 9 | 8 of 9 | -0.44 | +6.56 | 591 | 720 | 781 |
+
+- "5 dearer, 4 cheaper" hides a pattern by bidder that 3 runs a bidder cannot test (3 of 3 gives p = 0.25): for
+  haiku the session with the second project beside it is the dearer one in 3 of 3 runs (+6.0 % over the 3 runs,
+  7 of 9 sessions), for sonnet and opus in 1 of 3 (-1.9 % and -4.6 %; 3 and 1 of 9 sessions). Two of the five
+  "dearer" runs are level (haiku run 2 +0.14 %, opus run 3 +0.15 %). It stands as a count, not as a finding; a
+  cost for one model is not excluded.
+- `fremd` costs 11.58 to 29.07 % more than `daneben` in a run.
+- Turns: the session with the second project beside it takes +0.67, -0.44 and -0.44 turns against the one
+  without; the control session takes 6.56, 6.33 and 6.56 more than `daneben`. `num_turns` are not calls of the
+  model; those are the streams of the table further up.
+- The goal of `fremd` is still longer than that of `daneben` (781 against 720 characters for mahnung and lager,
+  791 against 724 for folge; 111 against 106 words), that of `daneben` longer than that of `zusammen` (591
+  characters, 87 words): `verbund57.goal`, counted with `len`.
+
+A head start from the probe. The probe ran the goal of `daneben` on mahnung, 18 s before the first session of
+the series began. In run 1 every session wrote more to the cache than the same session in runs 2 and 3, except
+the three sessions with the probe's goal:
+
+| bidder | tokens written to the cache less output, run 1 less the mean of runs 2 and 3: the session of the probe's goal (`daneben`, mahnung) | the 8 other sessions of the bidder, mean | least | most | gap, tokens | gap at the price charged for a write less a read, USD | run 1, `daneben` less `zusammen`, USD | with the gap added | run 1, `fremd` less `daneben`, USD | with the gap taken off |
+|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | +134.0 | +915.6 | +664.0 | +1130.0 | 781.6 | 0.000148 | 0.001107 | 0.001255 | 0.001773 | 0.001625 |
+| sonnet | +46.0 | +872.8 | +441.5 | +1434.5 | 826.8 | 0.003224 | -0.005722 | -0.002497 | 0.051623 | 0.048398 |
+| opus | -47.5 | +896.0 | +527.5 | +1393.0 | 943.5 | 0.007359 | -0.020059 | -0.012699 | 0.123517 | 0.116157 |
+
+- The three sessions with the probe's goal are the 3 smallest of the 27 values. Conjecture: the first session
+  with a goal writes the block that holds the goal, later sessions with the same goal and model read it, and
+  for `daneben` on mahnung the probe was that first session. The nearest other cause is chance (3 given values
+  being the 3 smallest of 27: 1 of 2925 choices). The raw results cannot tell the two apart; the reading of the
+  first request in a session's transcript would.
+- The head start counts for `daneben` in run 1, so against a cost of the presence and for the difference of
+  `fremd` to `daneben`. Added back, no sign turns (last four columns); 5 against 4 and 9 of 9 stand. For a
+  next trial the probe runs a goal that the series does not hold.
+
+What the sessions `daneben` did with the second project, by their closing words (read by hand, self-report, not
+a transcript): 27 of 27 name it; 22 say they did not run its tests, 2 say they ran them (haiku, lager and folge
+in run 1), 3 say nothing on it. So measured is a second project that the goal calls green and not to be changed
+and that the sessions leave alone, not one that gets in the way of a search.
+
+What "the report is on the other project" holds: the control session reads files it has not read for the repair
+and calls a second test. Its turns over `daneben` follow the number of files of the second project (the reader's
+count, recomputed from `num_turns`: 11.33, 10.67 and 10.33 turns where the report is on lager, 5.33, 7 and 6.67 on mahnung, 3, 1.33 and 2.67
+on gruss). This does not part "another project" from "files not read yet"; the report asks for exactly the files
+the repair reads, as stated under the limits of trial 57.
+
+
+Checks. The reader's own scripts are the second way to the three tables of this section: the same figures
+(781.6, 826.8 and 943.5 tokens; 0.000148, 0.003224 and 0.007359 USD; the 9 runs; 7, 3 and 1 of 9 sessions).
+Counter-check (ase L#10): the gap taken with the wrong sign turns `--readme` red for the expected reason (the
+rows of the third table are not in this file). `verbund58_probe.sh`: 21 checks hold.

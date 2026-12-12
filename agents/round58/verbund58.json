@@ -72,6 +72,54 @@
     "reportDearer": 3,
     "zusammenLessThanFremd": 0.19,
     "fremdDearerThanZusammen": 3
+   },
+   "further": {
+    "byRun": [
+     {
+      "run": 1,
+      "presence": 0.001107,
+      "presenceOf": 7.79,
+      "report": 0.001773,
+      "reportOf": 11.58
+     },
+     {
+      "run": 2,
+      "presence": 2e-05,
+      "presenceOf": 0.14,
+      "report": 0.00332,
+      "reportOf": 22.58
+     },
+     {
+      "run": 3,
+      "presence": 0.001501,
+      "presenceOf": 10.24,
+      "report": 0.002517,
+      "reportOf": 15.58
+     }
+    ],
+    "sumPresenceOf": 6.0,
+    "pairs": 9,
+    "sessionsPresenceDearer": 7,
+    "sessionsReportDearer": 6,
+    "turnsPresence": 0.67,
+    "turnsReport": 6.56,
+    "goal": {
+     "zusammen": 591,
+     "daneben": 720,
+     "fremd": 781
+    }
+   },
+   "headStart": {
+    "probed": 134.0,
+    "others": 915.6,
+    "least": 664.0,
+    "most": 1130.0,
+    "gap": 781.6,
+    "gapUsd": 0.000148,
+    "presence": 0.001107,
+    "presenceCorrected": 0.001255,
+    "report": 0.001773,
+    "reportCorrected": 0.001625
    }
   },
   {
@@ -114,6 +162,54 @@
     "reportDearer": 3,
     "zusammenLessThanFremd": 0.164,
     "fremdDearerThanZusammen": 3
+   },
+   "further": {
+    "byRun": [
+     {
+      "run": 1,
+      "presence": -0.005722,
+      "presenceOf": -2.74,
+      "report": 0.051623,
+      "reportOf": 25.44
+     },
+     {
+      "run": 2,
+      "presence": -0.007799,
+      "presenceOf": -3.91,
+      "report": 0.03597,
+      "reportOf": 18.79
+     },
+     {
+      "run": 3,
+      "presence": 0.002135,
+      "presenceOf": 1.1,
+      "report": 0.042246,
+      "reportOf": 21.56
+     }
+    ],
+    "sumPresenceOf": -1.9,
+    "pairs": 9,
+    "sessionsPresenceDearer": 3,
+    "sessionsReportDearer": 9,
+    "turnsPresence": -0.44,
+    "turnsReport": 6.33,
+    "goal": {
+     "zusammen": 591,
+     "daneben": 720,
+     "fremd": 781
+    }
+   },
+   "headStart": {
+    "probed": 46.0,
+    "others": 872.8,
+    "least": 441.5,
+    "most": 1434.5,
+    "gap": 826.8,
+    "gapUsd": 0.003224,
+    "presence": -0.005722,
+    "presenceCorrected": -0.002497,
+    "report": 0.051623,
+    "reportCorrected": 0.048398
    }
   },
   {
@@ -156,6 +252,54 @@
     "reportDearer": 3,
     "zusammenLessThanFremd": 0.153,
     "fremdDearerThanZusammen": 3
+   },
+   "further": {
+    "byRun": [
+     {
+      "run": 1,
+      "presence": -0.020059,
+      "presenceOf": -4.44,
+      "report": 0.123517,
+      "reportOf": 28.59
+     },
+     {
+      "run": 2,
+      "presence": -0.041361,
+      "presenceOf": -9.2,
+      "report": 0.05462,
+      "reportOf": 13.37
+     },
+     {
+      "run": 3,
+      "presence": 0.000619,
+      "presenceOf": 0.15,
+      "report": 0.11885,
+      "reportOf": 29.07
+     }
+    ],
+    "sumPresenceOf": -4.6,
+    "pairs": 9,
+    "sessionsPresenceDearer": 1,
+    "sessionsReportDearer": 8,
+    "turnsPresence": -0.44,
+    "turnsReport": 6.56,
+    "goal": {
+     "zusammen": 591,
+     "daneben": 720,
+     "fremd": 781
+    }
+   },
+   "headStart": {
+    "probed": -47.5,
+    "others": 896.0,
+    "least": 527.5,
+    "most": 1393.0,
+    "gap": 943.5,
+    "gapUsd": 0.007359,
+    "presence": -0.020059,
+    "presenceCorrected": -0.012699,
+    "report": 0.123517,
+    "reportCorrected": 0.116157
    }
   }
  ],

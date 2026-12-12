@@ -85,7 +85,7 @@ def beside():
         if i + 1 < len(rows) and rows[i + 1].startswith("|---"):
             tabs.append([])
         tabs[-1].append(line)
-    assert len(tabs) == 5, len(tabs)
+    assert len(tabs) == 8, len(tabs)
     return data, tabs
 
 
@@ -184,10 +184,22 @@ def main(argv):
          "Arithmetic over 3 runs; the two parts sum to the difference, and a part can be negative or more than the whole.", ""] + t58[1] + ["",
          "**Table E.27.** Beside the reading: the session on one order against the control session in these runs and in trial 57.", ""] + t58[2] + ["",
          "**Table E.28.** Acceptance, refused calls, writes to the cache, turns and streams a session.", ""] + t58[3] + ["",
-         "**Table E.29.** Sessions and cost.", ""] + t58[4] + ["",
-         "What trial 58 does not show. That the second project being there costs nothing: with 9 units a cost would have shown only if it pointed one way in 8, and a small one "
-         "is not excluded. The shares of Table E.26 beyond their sign and order of size: 3 runs a model. \"Being there\" is the directory, one sentence in the goal and one more "
-         "released call together. Every session found its opening part in the cache. Otherwise the limits of trial 57 hold.", ""]
+         "**Table E.29.** Sessions and cost.", ""] + t58[7] + ["",
+         "Counted after the series, at the request of an independent reader (Tables E.30 to E.32); the series, the arms and the reading are unchanged.", "",
+         "**Table E.30.** The 9 runs one by one.", ""] + t58[4] + ["",
+         "**Table E.31.** By model: the three runs summed, single sessions with the same repair, turns (not calls of the model; those are the streams of Table E.28), and the "
+         "length of the goals.", ""] + t58[5] + ["",
+         "**Table E.32.** A head start from the probe. A probe of one session a model ran the goal of \"daneben\" on mahnung 18 s before the series. In run 1 every session wrote "
+         "more to the cache than the same session in runs 2 and 3, except the three with the probe's goal; we conjecture that they found the block with their goal in the cache. "
+         "The last four columns add the gap back: no sign turns.", ""] + t58[6] + ["",
+         "What trial 58 does not show. That the second project being there costs nothing: with 9 units a cost would have shown only if it pointed one way in 8, and a small one, "
+         "or one for a single model, is not excluded. For haiku the session with the second project beside it is the dearer one in 3 of 3 runs, for sonnet and opus in 1 of 3 "
+         "(Tables E.26, E.30 and E.31); 3 runs a model cannot test that, and it stands as a count, not as a finding. The shares of Table E.26: the part of the report has its "
+         "sign in every run, the part of the second project being there has no steady sign. \"Being there\" is the directory, one sentence in the goal and one more released "
+         "call together, for a project the goal calls green and not to be changed; by their closing words 22 of the 27 sessions did not run its tests, 2 ran them (haiku) and "
+         "3 do not say (read by hand). What \"the report is on the other project\" holds: files the session has not read for the repair and a second call of tests; the trial "
+         "does not part another project from files not read yet. Every session found its opening part in the cache, and in run 1 one session a model found more (Table E.32). "
+         "Otherwise the limits of trial 57 hold.", ""]
     Path(argv[0]).write_text("\n".join(L), newline="\n")
     print("\n".join(L))
     return 0

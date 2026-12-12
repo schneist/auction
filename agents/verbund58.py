@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 from verbund import BIDDERS, pct
-from verbund57 import COLD, ROTATION, load, sign
+from verbund57 import COLD, ROTATION, TASKS, goal, load, sign
 
 ARMS = ("zusammen", "daneben", "fremd")
 
@@ -59,8 +59,59 @@ def tables(result):
         k, n, u, m = b["accepted"], b["started"], b["turns"], b["streams"]
         lines.append(f"| {b['bidder']} | {k['zusammen']} of {n['zusammen']} | {k['daneben']} of {n['daneben']} | {k['fremd']} of {n['fremd']} | {b['refused']} of {b['sessions']} | {b['cold']} of {b['sessions']} | "
                      f"{u['zusammen']:.1f} | {u['daneben']:.1f} | {u['fremd']:.1f} | {m['zusammen']:.2f} | {m['daneben']:.2f} | {m['fremd']:.2f} |")
+    # counted after the series, at the request of an independent reader; the reading is unchanged
+    if any("further" in b for b in result["byBidder"]):
+        lines += ["| bidder | run | `daneben` less `zusammen`, USD | of `zusammen` | `fremd` less `daneben`, USD | of `daneben` |", "|---|---|---|---|---|---|"]
+        for b in result["byBidder"]:
+            for r in b.get("further", {}).get("byRun", []):
+                lines.append(f"| {b['bidder']} | {r['run']} | {r['presence']:.6f} | {r['presenceOf']:+.2f} % | {r['report']:.6f} | {r['reportOf']:+.2f} % |")
+        lines += ["| bidder | the 3 runs summed: `daneben` against `zusammen` | sessions of the same repair with `daneben` dearer than `zusammen` | with `fremd` dearer than `daneben` | "
+                  "turns a session, `daneben` less `zusammen` | `fremd` less `daneben` | characters of the goal for the first task: `zusammen` | `daneben` | `fremd` |", "|---|---|---|---|---|---|---|---|---|"]
+        for b in result["byBidder"]:
+            if "further" in b:
+                f = b["further"]
+                lines.append(f"| {b['bidder']} | {f['sumPresenceOf']:+.1f} % | {f['sessionsPresenceDearer']} of {f['pairs']} | {f['sessionsReportDearer']} of {f['pairs']} | {f['turnsPresence']:+.2f} | {f['turnsReport']:+.2f} | "
+                             f"{f['goal']['zusammen']} | {f['goal']['daneben']} | {f['goal']['fremd']} |")
+    if any("headStart" in b for b in result["byBidder"]):
+        lines += ["| bidder | tokens written to the cache less output, run 1 less the mean of runs 2 and 3: the session of the probe's goal (`daneben`, mahnung) | the 8 other sessions of the bidder, mean | least | most | "
+                  "gap, tokens | gap at the price charged for a write less a read, USD | run 1, `daneben` less `zusammen`, USD | with the gap added | run 1, `fremd` less `daneben`, USD | with the gap taken off |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for b in result["byBidder"]:
+            if "headStart" in b:
+                h = b["headStart"]
+                lines.append(f"| {b['bidder']} | {h['probed']:+.1f} | {h['others']:+.1f} | {h['least']:+.1f} | {h['most']:+.1f} | {h['gap']:.1f} | {h['gapUsd']:.6f} | {h['presence']:.6f} | {h['presenceCorrected']:.6f} | "
+                             f"{h['report']:.6f} | {h['reportCorrected']:.6f} |")
     lines += ["| sessions with a result | errors set aside | USD by the CLI's count |", "|---|---|---|", f"| {result['sum']['sessions']} | {result['sum']['setAside']} | {result['sum']['cli']:.2f} |"]
     return lines
+
+
+def further(whole, rows, p):
+    """Counts an independent reader asked for after the series; the reading is unchanged.
+    whole: (run, sessions by arm and task) of the runs with all 9 sessions accepted; rows: their sums by arm; p: the bidder's prices."""
+    by_run = [{"run": int(run[4:]), "presence": round(r["daneben"] - r["zusammen"], 6), "presenceOf": round(100 * (r["daneben"] / r["zusammen"] - 1), 2),
+               "report": round(r["fremd"] - r["daneben"], 6), "reportOf": round(100 * (r["fremd"] / r["daneben"] - 1), 2)} for (run, _), r in zip(whole, rows)]
+    total = {arm: sum(r[arm] for r in rows) for arm in ARMS}
+    pairs = [(s["zusammen"][a], s["daneben"][a], s["fremd"][a]) for _, s in whole for a, _ in ROTATION]
+    turns = {arm: st.mean(s[arm][a]["turns"] for _, s in whole for a, _ in ROTATION) for arm in ARMS}
+    first_task, first_other = ROTATION[0]
+    here = Path(__file__).resolve().parent
+    lengths = {arm: len(goal(here / TASKS[first_task], arm, None if arm == "zusammen" else here / TASKS[first_other])) for arm in ARMS}
+    out = {"further": {"byRun": by_run, "sumPresenceOf": round(100 * (total["daneben"] / total["zusammen"] - 1), 1), "pairs": len(pairs),
+                       "sessionsPresenceDearer": sum(d["cli"] > z["cli"] for z, d, _ in pairs), "sessionsReportDearer": sum(f["cli"] > d["cli"] for _, d, f in pairs),
+                       "turnsPresence": round(turns["daneben"] - turns["zusammen"], 2), "turnsReport": round(turns["fremd"] - turns["daneben"], 2), "goal": lengths}}
+    # the probe before the series ran the goal of `daneben` on the first task of the rotation: did that session find in run 1 what the others wrote?
+    got = {int(run[4:]): s for run, s in whole}
+    if set(got) == {1, 2, 3}:
+        written = lambda arm, a, run: got[run][arm][a]["tokens"]["cacheWrite"] - got[run][arm][a]["tokens"]["output"]
+        more = {(arm, a): written(arm, a, 1) - (written(arm, a, 2) + written(arm, a, 3)) / 2 for arm in ARMS for a, _ in ROTATION}
+        probed = more.pop(("daneben", first_task))
+        gap = st.mean(more.values()) - probed
+        usd = gap * (2 * p["input"] - p["cacheRead"]) / 1e6
+        r = rows[[run for run, _ in whole].index("run-1")]
+        out["headStart"] = {"probed": round(probed, 1), "others": round(st.mean(more.values()), 1), "least": round(min(more.values()), 1), "most": round(max(more.values()), 1), "gap": round(gap, 1),
+                            "gapUsd": round(usd, 6), "presence": round(r["daneben"] - r["zusammen"], 6), "presenceCorrected": round(r["daneben"] + usd - r["zusammen"], 6),
+                            "report": round(r["fremd"] - r["daneben"], 6), "reportCorrected": round(r["fremd"] - r["daneben"] - usd, 6)}
+    return out
 
 
 def auswerten(runs, tariff_path, out, readme=None):
@@ -73,7 +124,7 @@ def auswerten(runs, tariff_path, out, readme=None):
             continue
         started, ok = {arm: 0 for arm in ARMS}, {arm: 0 for arm in ARMS}
         turns, streams = {arm: [] for arm in ARMS}, {arm: [] for arm in ARMS}
-        refused, cold, mine, rows = 0, 0, 0, []
+        refused, cold, mine, rows, whole = 0, 0, 0, [], []
         for run in names:
             s = {arm: {a: load(runs, arm, a, bidder, run, p) for a, _ in ROTATION} for arm in ARMS}
             for arm in ARMS:
@@ -90,6 +141,7 @@ def auswerten(runs, tariff_path, out, readme=None):
                         total_cli += x["cli"]
             if all(s[arm][a] and s[arm][a]["accepted"] for arm in ARMS for a, _ in ROTATION):
                 rows.append({arm: sum(s[arm][a]["cli"] for a, _ in ROTATION) for arm in ARMS})
+                whole.append((run, s))
         sessions += mine
         cell = {"bidder": bidder, "runs": len(names), "sessions": mine, "started": started, "accepted": ok, "refused": refused, "cold": cold,
                 "turns": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in turns.items()}, "streams": {arm: round(st.mean(v), 2) if v else 0.0 for arm, v in streams.items()}}
@@ -103,6 +155,7 @@ def auswerten(runs, tariff_path, out, readme=None):
                              # beside the reading: trial 57 again on another day
                              "zusammenLessThanFremd": round(1 - z / f, 3), "fremdDearerThanZusammen": sum(r["fremd"] > r["zusammen"] for r in rows)}
             units += rows
+            cell.update(further(whole, rows, p))
         by.append(cell)
     presence = sign(sum(r["daneben"] < r["zusammen"] for r in units), sum(r["daneben"] > r["zusammen"] for r in units))
     report = sign(sum(r["fremd"] < r["daneben"] for r in units), sum(r["fremd"] > r["daneben"] for r in units))
