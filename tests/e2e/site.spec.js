@@ -57,6 +57,24 @@ const shots = process.env.SHOTS || "";
     step("sealed: no console errors", errors.length === 0 || (console.log(errors), false));
     await page.goto(`http://127.0.0.1:${port}/`);
     await page.waitForSelector("#result:not([hidden])");
+    // an award not proven optimal within the time budget: its bound and the gap are shown
+    {
+      const f = path.join(site, "results/lanes-2027-q1/public.json");
+      const orig = fs.readFileSync(f, "utf8");
+      const doc = JSON.parse(orig);
+      doc.award.status = "time-limit";
+      doc.award.bound = doc.award.total - 382;  // 3,82 EUR below 38.200,00 EUR: 0,01 %
+      fs.writeFileSync(f, JSON.stringify(doc));
+      await page.reload();
+      await page.waitForSelector("#result:not([hidden])");
+      const st = await page.textContent("#r-status");
+      step("time limit: not proven optimal, gap and bound shown", st.includes("nicht als optimal bewiesen")
+        && st.includes("höchstens 0,01 % über dem Optimum") && st.includes("38.196,18 EUR"));
+      step("time limit: sums and coverage still recomputed", (await page.locator("#r-consistency li.ok").count()) === 2);
+      fs.writeFileSync(f, orig);
+      await page.reload();
+      await page.waitForSelector("#result:not([hidden])");
+    }
     // tampered after publishing: the page says so
     const f = path.join(site, "results/lanes-2027-q1/public.json");
     const doc = JSON.parse(fs.readFileSync(f, "utf8"));

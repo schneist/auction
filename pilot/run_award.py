@@ -4,8 +4,9 @@ instances of P5-P10, and what it has when stopped.
 
   python3 pilot/run_award.py --out DIR [--items 30,50] [--variants B] [--seeds 1-10] [--cap 1800] [--parallel 4]
 
-Per instance the path of winner.award: Benders for at most winner.BENDERS_SECONDS with verify=True,
-taken only if proven optimal; otherwise the MIP started from Benders' best quantities. award gives
+Per instance the path winner.award took up to P11: Benders for at most winner.AWARD_SECONDS (then
+BENDERS_SECONDS) with verify=True, taken only if proven optimal; otherwise the MIP started from
+Benders' best quantities. Since P11 award stops after Benders instead (status time-limit with a bound). award gives
 the MIP no time limit; here it gets what is left of --cap, with a trace of best solution and bound,
 so that the record says whether award would have ended within the cap and how far it got.
 """
@@ -39,7 +40,7 @@ def _one(job: list) -> dict:
     start, got = None, None
     if why is None:
         binfo: dict = {}
-        got = benders.solve(a, bids, rh, time_limit=winner.BENDERS_SECONDS, info=binfo, verify=True)
+        got = benders.solve(a, bids, rh, time_limit=winner.AWARD_SECONDS, info=binfo, verify=True)
         out.update({"benders": got["status"], "bendersSeconds": round(time.perf_counter() - t0, 2),
                     "bendersTotal": got.get("total"), "bendersVerified": binfo.get("verified"),
                     "bendersBound": binfo.get("bound"), "bendersGap": binfo.get("mipGap")})

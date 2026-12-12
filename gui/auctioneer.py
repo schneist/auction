@@ -57,7 +57,7 @@ def _run_ase(plan_file: Path, approved: str, auction_id: str, summary: Path, job
         r = subprocess.run([ase, "run", "--plan", str(plan_file), "--envelope", "ase/envelope.json",
                             "--config", config, "--workspace", ".", "--approve", approved, "--no-ask",
                             "--record", str(records / f"{auction_id}-round-{stamp}.log"), "--summary", str(summary)],
-                           cwd=s.ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=s.RUN_TIMEOUT)
+                           cwd=s.ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=s.ROUND_TIMEOUT)
     except subprocess.TimeoutExpired:
         raise s.Problem(504, "the round did not finish in time") from None
     job["log"] = r.stdout[-4000:]
@@ -248,7 +248,7 @@ def round_view(auction, d: Path, closed_now: dict) -> dict | None:
             "solver": award.get("solver"), "roundHash": rh, "checked": not problems, "problems": problems,
             "stale": stale, "winners": winners, "coverage": coverage, "rejected": round_data.get("rejected", []),
             "report": report, "published": published.is_file(), "scenarios": _scenarios(d),
-            "ties": award.get("ties"),
+            "ties": award.get("ties"), "bound": str(award["bound"]) if "bound" in award else None,
             "publishedPath": f"public/{d.name}/public.json"}
 
 

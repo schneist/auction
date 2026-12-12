@@ -56,6 +56,18 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(codes(issues), ["WrongTotal"])
 
 
+    def test_an_award_not_proven_optimal_carries_its_bound(self):
+        """Past the time budget (pilot P11) the award states a lower bound of the optimum; it is
+        published with it, so that anyone sees how far above the optimum the total can be at most."""
+        bounded = dict(copy.deepcopy(AWARD), status="time-limit", bound=AWARD["total"] - 100)
+        doc, issues = public.publish(parse_auction(ANN)[0], ANN, ROUND, bounded)
+        self.assertEqual(issues, [])
+        self.assertEqual((doc["award"]["status"], doc["award"]["bound"]), ("time-limit", AWARD["total"] - 100))
+        self.assertNotIn("bound", published()["award"])
+        doc, issues = public.publish(parse_auction(ANN)[0], ANN, ROUND, dict(bounded, bound=AWARD["total"] + 1))
+        self.assertIsNone(doc)
+
+
 class VerifyOwnTest(unittest.TestCase):
     def verify(self, doc, bidder, ann=None):
         return public.verify_own(ann or ANN, doc, BIDS[bidder])

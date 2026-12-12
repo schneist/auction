@@ -286,7 +286,8 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
             failed = _write(args[2], _json(award), out)
             if failed is not None:
                 return failed
-            print(f"ok {award['status']} total {money(award['total'], auction)}, {len(award['winners'])} winners -> {args[2]}", file=out)
+            print(f"ok {award['status']} total {money(award['total'], auction)}, {len(award['winners'])} winners -> {args[2]}"
+                  + (f"; not proven optimal within the time budget: {gap_text(award, auction)}" if "bound" in award else ""), file=out)
             return 0
         award, issues = _read(args[2])
         if issues:
@@ -394,6 +395,12 @@ def _json(data: object) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
 
 
+def gap_text(award: dict, auction) -> str:
+    """For an award with a bound: how far above the optimum it can be at most."""
+    t, b = award["total"], award["bound"]
+    return f"at most {100 * (t - b) / t:.2f} % above the optimum, which is at least {money(b, auction)}"
+
+
 def report(auction, award: dict, rh: str, bids: list | None = None) -> str:
     lines = [
         f"auction   {auction.id} · {auction.title} ({auction.kind}, {auction.currency})",
@@ -410,7 +417,10 @@ def report(auction, award: dict, rh: str, bids: list | None = None) -> str:
         for i, q in sorted(w["quantities"].items()):
             lines.append(f"   {q} {auction.item(i).unit} {auction.item(i).name} [{i}]")
         lines.append(f"   rules applied: {', '.join(w['rules']) if w['rules'] else 'none'}")
-    lines += ["", f"total     {money(award['total'], auction)} (pay-as-bid)", ""]
+    lines += ["", f"total     {money(award['total'], auction)} (pay-as-bid)"]
+    if "bound" in award:
+        lines.append(f"          the best award found within the time budget, not proven optimal: {gap_text(award, auction)}")
+    lines.append("")
     for item in auction.items:
         got = sum(w["quantities"].get(item.id, 0) for w in award["winners"])
         lines.append(f"{item.id:<10}{got} of {item.quantity} {item.unit} needed")

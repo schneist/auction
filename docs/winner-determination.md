@@ -16,7 +16,7 @@ auctions/<auction>/round/report.md           written by report
 | step | command | |
 |---|---|---|
 | close | `close AUCTION BIDS OUT` | takes every `bids/<bidder>/` whose bid is valid, whose `bidder` equals the folder name and whose `confirm.txt` matches the bid's hash; lists the others as rejected with the reason |
-| solve | `solve AUCTION ROUND OUT` | where the round allows it, Benders first (at most 10 min, taken only if proven optimal and its bound confirmed by a second solve); otherwise the mixed-integer program on HiGHS; then the independent check; an award that fails the check is not written |
+| solve | `solve AUCTION ROUND OUT` | within a budget of 10 min: Benders where the round allows it (optimal only if proven and its bound confirmed by a second solve), otherwise the mixed-integer program on HiGHS. Not proven by then: the best award found, status `time-limit`, with `bound`, a proven lower bound of the optimum confirmed by HiGHS without presolve and SCIP; the report and the results page say how far above the optimum it can be at most. Then the independent check; an award that fails the check is not written |
 | check | `check-award AUCTION ROUND AWARD` | again, as a separate fixed step |
 | report | `report AUCTION ROUND AWARD [OUT]` | the result in plain language |
 
@@ -156,7 +156,9 @@ them solvable and 86 not.
   rules of an exclusive group, and the payment equals the bid's price function. Then demand
   coverage and the total.
 - Optimality is the solver's claim (HiGHS with zero gap, one thread, fixed seed, version
-  in the award). The tests compare it with brute-force enumeration over all integer allocations on 160 random
+  in the award). An award with status `time-limit` claims only its `bound`; `check-award` checks
+  everything else as above, that the bound is an amount between 0 and the total, and that it has
+  no tie order (the tie rule needs a proven optimum). The bound is again the solvers' claim. The tests compare it with brute-force enumeration over all integer allocations on 160 random
   rounds (all five rule types fire among them) and on the example.
 - Ties between equally cheap awards: in a sealed round by the rule below; otherwise by the
   solver, reproducibly for the same input and version.
