@@ -4102,3 +4102,33 @@ worth above the true one are the counts of trial 45 above (544, 87, 48 and 22, 2
 rounds and 123 on the 16; a statement that is the buyer's own orders departs in nothing; by hand a cost of
 waiting of 5 stated as 3 is "below" and nothing else. `zeitangabe.py --readme` checks that the rows stand here.
 Counter-check: with 428 typed for 427 the script stops at "probe: Table 1".
+
+## Model names in the raw answers (2026-12-12)
+
+For the article's statement of the model versions. `modellnamen.py` reads one archive of raw answers of the
+branch `rohdaten` and prints, for every model name in it, the number of files that name it (no model call):
+
+    for v in 35 37 38 41 42 44 45 47 50 52 53 54 55 56 57 58; do
+      git show origin/rohdaten:agents/rohdaten/v$v.tgz | python3 agents/modellnamen.py v$v; done
+
+    v35: 9560 files; claude-haiku-5-5 in 669; claude-opus-5-5 in 669; claude-sonnet-5-5 in 2891
+    v37: 2866 files; claude-haiku-5-5 in 444; claude-opus-5-5 in 444; claude-sonnet-5-5 in 444
+    v38: 2891 files; claude-haiku-5-5 in 444; claude-opus-5-5 in 444; claude-sonnet-5-5 in 444
+    v41: 804 files; claude-haiku-5-5 in 87; claude-opus-5-5 in 87; claude-sonnet-5-5 in 87
+    v42: 8659 files; claude-haiku-5-5 in 1222; claude-opus-5-5 in 1222; claude-sonnet-5-5 in 1222
+    v44: 37 files; no model name
+    v45: 4366 files; claude-haiku-5-5 in 611; claude-opus-5-5 in 611; claude-sonnet-5-5 in 611
+    v47: 5977 files; claude-haiku-5-5 in 1107; claude-opus-5-5 in 1107; claude-sonnet-5-5 in 1107
+    v50: 6330 files; claude-haiku-5-5 in 894; claude-opus-5-5 in 894; claude-sonnet-5-5 in 894
+    v52: 10381 files; claude-haiku-5-5 in 1716; claude-opus-5-5 in 1716; claude-sonnet-5-5 in 1716
+    v53: 12067 files; claude-haiku-5-5 in 1890; claude-opus-5-5 in 1890; claude-sonnet-5-5 in 1890
+    v54: 14686 files; claude-haiku-5-5 in 1890; claude-opus-5-5 in 1890; claude-sonnet-5-5 in 1890
+    v55: 3178 files; claude-opus-5-5 in 1260
+    v56: 818 files; claude-haiku-5-5 in 90; claude-opus-5-5 in 90; claude-sonnet-5-5 in 90
+    v57: 1361 files; claude-haiku-5-5 in 150; claude-opus-5-5 in 150; claude-sonnet-5-5 in 150
+    v58: 260 files; claude-haiku-5-5 in 28; claude-opus-5-5 in 28; claude-sonnet-5-5 in 28
+
+The only names are `claude-haiku-5-5`, `claude-sonnet-5-5` and `claude-opus-5-5`; none carries a date. The
+archive of trial 44 holds the prompts only: the answers of the second provider's model
+(`gemini-4-hydrogen-low` through `agy` 1.5.26, see trial 44) are on the author's computer. Not established: which
+dated snapshot served a call, and whether it changed between 7 and 12 December 2026, the dates of the first and the last of these trials in this repository.
