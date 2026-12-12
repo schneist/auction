@@ -3837,8 +3837,8 @@ The 9 runs one by one:
   791 against 724 for folge; 111 against 106 words), that of `daneben` longer than that of `zusammen` (591
   characters, 87 words): `verbund57.goal`, counted with `len`.
 
-A head start from the probe. The probe ran the goal of `daneben` on mahnung, 18 s before the first session of
-the series began. In run 1 every session wrote more to the cache than the same session in runs 2 and 3, except
+A head start from the probe. The probe ran the goal of `daneben` on mahnung; its last session ended 18 s before
+the first session of the series began. In run 1 every session wrote more to the cache than the same session in runs 2 and 3, except
 the three sessions with the probe's goal:
 
 | bidder | tokens written to the cache less output, run 1 less the mean of runs 2 and 3: the session of the probe's goal (`daneben`, mahnung) | the 8 other sessions of the bidder, mean | least | most | gap, tokens | gap at the price charged for a write less a read, USD | run 1, `daneben` less `zusammen`, USD | with the gap added | run 1, `fremd` less `daneben`, USD | with the gap taken off |

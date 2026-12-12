@@ -189,7 +189,7 @@ def main(argv):
          "**Table E.30.** The 9 runs one by one.", ""] + t58[4] + ["",
          "**Table E.31.** By model: the three runs summed, single sessions with the same repair, turns (not calls of the model; those are the streams of Table E.28), and the "
          "length of the goals.", ""] + t58[5] + ["",
-         "**Table E.32.** A head start from the probe. A probe of one session a model ran the goal of \"daneben\" on mahnung 18 s before the series. In run 1 every session wrote "
+         "**Table E.32.** A head start from the probe. A probe of one session a model ran the goal of \"daneben\" on mahnung and ended 18 s before the series began. In run 1 every session wrote "
          "more to the cache than the same session in runs 2 and 3, except the three with the probe's goal; we conjecture that they found the block with their goal in the cache. "
          "The last four columns add the gap back: no sign turns.", ""] + t58[6] + ["",
          "What trial 58 does not show. That the second project being there costs nothing: with 9 units a cost would have shown only if it pointed one way in 8, and a small one, "
