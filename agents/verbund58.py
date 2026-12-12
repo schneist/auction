@@ -47,6 +47,12 @@ def tables(result):
             s = b["split"]
             lines.append(f"| {b['bidder']} | {s['runs']} | {s['zusammen']:.4f} | {s['daneben']:.4f} | {s['fremd']:.4f} | {s['fremdLessZusammen']:.4f} | {s['presence']:.4f} ({pct(s['sharePresence'])}) | "
                          f"{s['report']:.4f} ({pct(s['shareReport'])}) | {s['presenceDearer']} of {s['runs']} | {s['reportDearer']} of {s['runs']} |")
+    before = {b["bidder"]: b["primary"]["priceCharged"] for b in json.loads((Path(__file__).resolve().parent / "round57/verbund57.json").read_text())["byBidder"]}
+    lines += ["| bidder | runs counted | runs with `fremd` dearer than `zusammen` | `zusammen` less than `fremd` | trial 57, the day before: runs | `zusammen` less than `fremd` |", "|---|---|---|---|---|---|"]
+    for b in result["byBidder"]:
+        if "split" in b:
+            s, o = b["split"], before[b["bidder"]]
+            lines.append(f"| {b['bidder']} | {s['runs']} | {s['fremdDearerThanZusammen']} of {s['runs']} | {pct(s['zusammenLessThanFremd'])} | {o['cheaper']} of {o['cheaper'] + o['dearer']} | {pct(o['saving'])} |")
     lines += ["| bidder | accepted: `zusammen` | `daneben` | `fremd` | sessions with a refused call | sessions that wrote more than " + str(COLD) + " tokens to the cache | turns a session: `zusammen` | `daneben` | `fremd` | "
               "streams (main_stream_count): `zusammen` | `daneben` | `fremd` |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for b in result["byBidder"]:
@@ -93,7 +99,9 @@ def auswerten(runs, tariff_path, out, readme=None):
             assert abs((f - z) - (d - z) - (f - d)) < 1e-9, "the two parts do not sum to the difference"
             cell["split"] = {"runs": len(rows), "zusammen": round(z, 4), "daneben": round(d, 4), "fremd": round(f, 4), "fremdLessZusammen": round(f - z, 4), "presence": round(d - z, 4), "report": round(f - d, 4),
                              "sharePresence": round((d - z) / (f - z), 3), "shareReport": round((f - d) / (f - z), 3),
-                             "presenceDearer": sum(r["daneben"] > r["zusammen"] for r in rows), "reportDearer": sum(r["fremd"] > r["daneben"] for r in rows)}
+                             "presenceDearer": sum(r["daneben"] > r["zusammen"] for r in rows), "reportDearer": sum(r["fremd"] > r["daneben"] for r in rows),
+                             # beside the reading: trial 57 again on another day
+                             "zusammenLessThanFremd": round(1 - z / f, 3), "fremdDearerThanZusammen": sum(r["fremd"] > r["zusammen"] for r in rows)}
             units += rows
         by.append(cell)
     presence = sign(sum(r["daneben"] < r["zusammen"] for r in units), sum(r["daneben"] > r["zusammen"] for r in units))

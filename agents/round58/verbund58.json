@@ -1,0 +1,167 @@
+{
+ "trial": 58,
+ "rotation": [
+  [
+   "mahnung",
+   "lager"
+  ],
+  [
+   "lager",
+   "folge"
+  ],
+  [
+   "folge",
+   "mahnung"
+  ]
+ ],
+ "all": {
+  "units": 9,
+  "tests": {
+   "presence": {
+    "cheaper": 4,
+    "dearer": 5,
+    "signTestTwoSidedExact": 1.0
+   },
+   "report": {
+    "cheaper": 0,
+    "dearer": 9,
+    "signTestTwoSidedExact": 0.00390625
+   }
+  },
+  "readingPresence": "none shown",
+  "readingReport": "reporting on the other project costs beyond its presence"
+ },
+ "byBidder": [
+  {
+   "bidder": "haiku",
+   "runs": 3,
+   "sessions": 27,
+   "started": {
+    "zusammen": 9,
+    "daneben": 9,
+    "fremd": 9
+   },
+   "accepted": {
+    "zusammen": 9,
+    "daneben": 9,
+    "fremd": 9
+   },
+   "refused": 0,
+   "cold": 0,
+   "turns": {
+    "zusammen": 14.4,
+    "daneben": 15.1,
+    "fremd": 21.7
+   },
+   "streams": {
+    "zusammen": 6,
+    "daneben": 5.89,
+    "fremd": 7.33
+   },
+   "split": {
+    "runs": 3,
+    "zusammen": 0.0145,
+    "daneben": 0.0154,
+    "fremd": 0.0179,
+    "fremdLessZusammen": 0.0034,
+    "presence": 0.0009,
+    "report": 0.0025,
+    "sharePresence": 0.257,
+    "shareReport": 0.743,
+    "presenceDearer": 3,
+    "reportDearer": 3,
+    "zusammenLessThanFremd": 0.19,
+    "fremdDearerThanZusammen": 3
+   }
+  },
+  {
+   "bidder": "sonnet",
+   "runs": 3,
+   "sessions": 27,
+   "started": {
+    "zusammen": 9,
+    "daneben": 9,
+    "fremd": 9
+   },
+   "accepted": {
+    "zusammen": 9,
+    "daneben": 9,
+    "fremd": 9
+   },
+   "refused": 0,
+   "cold": 0,
+   "turns": {
+    "zusammen": 14.9,
+    "daneben": 14.4,
+    "fremd": 20.8
+   },
+   "streams": {
+    "zusammen": 6.11,
+    "daneben": 6,
+    "fremd": 7.56
+   },
+   "split": {
+    "runs": 3,
+    "zusammen": 0.2006,
+    "daneben": 0.1968,
+    "fremd": 0.2401,
+    "fremdLessZusammen": 0.0395,
+    "presence": -0.0038,
+    "report": 0.0433,
+    "sharePresence": -0.096,
+    "shareReport": 1.096,
+    "presenceDearer": 1,
+    "reportDearer": 3,
+    "zusammenLessThanFremd": 0.164,
+    "fremdDearerThanZusammen": 3
+   }
+  },
+  {
+   "bidder": "opus",
+   "runs": 3,
+   "sessions": 27,
+   "started": {
+    "zusammen": 9,
+    "daneben": 9,
+    "fremd": 9
+   },
+   "accepted": {
+    "zusammen": 9,
+    "daneben": 9,
+    "fremd": 9
+   },
+   "refused": 0,
+   "cold": 0,
+   "turns": {
+    "zusammen": 15.2,
+    "daneben": 14.8,
+    "fremd": 21.3
+   },
+   "streams": {
+    "zusammen": 5.78,
+    "daneben": 5.89,
+    "fremd": 7.67
+   },
+   "split": {
+    "runs": 3,
+    "zusammen": 0.4367,
+    "daneben": 0.4165,
+    "fremd": 0.5154,
+    "fremdLessZusammen": 0.0787,
+    "presence": -0.0203,
+    "report": 0.099,
+    "sharePresence": -0.257,
+    "shareReport": 1.257,
+    "presenceDearer": 1,
+    "reportDearer": 3,
+    "zusammenLessThanFremd": 0.153,
+    "fremdDearerThanZusammen": 3
+   }
+  }
+ ],
+ "sum": {
+  "sessions": 81,
+  "cli": 6.1616,
+  "setAside": 0
+ }
+}
