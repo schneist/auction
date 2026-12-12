@@ -197,10 +197,6 @@ it a bid zip must carry `nonce.txt` and match a commitment, and the inbox shows 
 then uses `ase/round-sealed.flow.json` (close with the log), the award shows the order of the tie
 rule, and publishing adds the commitments.
 
-## Open
-
-- Scenario constraints (§4.2) and price feedback (§4.2.1).
-
 ## Measured attributes
 
 With measurements (`solve ... MEASURED`, [bid-language.md](bid-language.md)) the requirement rows use,
