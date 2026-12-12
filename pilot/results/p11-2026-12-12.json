@@ -1,0 +1,1385 @@
+{
+ "cap": 1800.0,
+ "runs": [
+  {
+   "seed": 1,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 85.87,
+   "bendersTotal": 44883023,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 44883023.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 85.87,
+   "total": 44883023,
+   "checked": true
+  },
+  {
+   "seed": 2,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 601.85,
+   "bendersTotal": 46583742,
+   "bendersVerified": [],
+   "bendersBound": 46190931.41427886,
+   "bendersGap": 0.008432353625029579,
+   "startTotal": 46583742,
+   "mipSeconds": 1198.39,
+   "mipStatus": "time-limit",
+   "mipGap": 0.08088143713315259,
+   "trace": [
+    {
+     "seconds": 296.3048383060001,
+     "primal": 46583742.0,
+     "dual": 42799235.92625063
+    },
+    {
+     "seconds": 596.3048383060001,
+     "primal": 46583742.0,
+     "dual": 42799235.92625063
+    },
+    {
+     "seconds": 1196.304838306,
+     "primal": 46583742.0,
+     "dual": 42799235.92625063
+    },
+    {
+     "seconds": 1796.304838306,
+     "primal": 46583742.0,
+     "dual": 42815982.0
+    },
+    {
+     "seconds": 2996.304838306,
+     "primal": 46583742.0,
+     "dual": 42815982.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1802.09,
+   "total": 46583742
+  },
+  {
+   "seed": 3,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 601.85,
+   "bendersTotal": 46315866,
+   "bendersVerified": [],
+   "bendersBound": 46040168.483958974,
+   "bendersGap": 0.0059525501701949285,
+   "startTotal": 46315866,
+   "mipSeconds": 1198.46,
+   "mipStatus": "time-limit",
+   "mipGap": 0.05509692941939162,
+   "trace": [
+    {
+     "seconds": 296.32797464,
+     "primal": 46315866.0,
+     "dual": 43461784.36255851
+    },
+    {
+     "seconds": 596.32797464,
+     "primal": 46315866.0,
+     "dual": 43552137.18715051
+    },
+    {
+     "seconds": 1196.3279746399999,
+     "primal": 46315866.0,
+     "dual": 43754460.652164534
+    },
+    {
+     "seconds": 1796.3279746399999,
+     "primal": 46315866.0,
+     "dual": 43764004.0
+    },
+    {
+     "seconds": 2996.32797464,
+     "primal": 46315866.0,
+     "dual": 43764004.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1802.13,
+   "total": 46315866
+  },
+  {
+   "seed": 4,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 346.21,
+   "bendersTotal": 54156515,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 54156515.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 346.21,
+   "total": 54156515,
+   "checked": true
+  },
+  {
+   "seed": 5,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 601.61,
+   "bendersTotal": 46175012,
+   "bendersVerified": [],
+   "bendersBound": 45930607.45355413,
+   "bendersGap": 0.0052930045030820765,
+   "startTotal": 46175012,
+   "mipSeconds": 1200.43,
+   "mipStatus": "time-limit",
+   "mipGap": 0.062164531760165,
+   "trace": [
+    {
+     "seconds": 296.842325245,
+     "primal": 46175012.0,
+     "dual": 43124094.555814736
+    },
+    {
+     "seconds": 596.842325245,
+     "primal": 46175012.0,
+     "dual": 43124094.555814736
+    },
+    {
+     "seconds": 1196.842325245,
+     "primal": 46175012.0,
+     "dual": 43304563.93484417
+    },
+    {
+     "seconds": 1796.842325245,
+     "primal": 46175012.0,
+     "dual": 43304564.0
+    },
+    {
+     "seconds": 2996.842325245,
+     "primal": 46175012.0,
+     "dual": 43304564.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1803.59,
+   "total": 46175012
+  },
+  {
+   "seed": 6,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 601.38,
+   "bendersTotal": 43480861,
+   "bendersVerified": [],
+   "bendersBound": 42619714.100932606,
+   "bendersGap": 0.01980519426851723,
+   "startTotal": 43480861,
+   "mipSeconds": 1198.89,
+   "mipStatus": "time-limit",
+   "mipGap": 0.09373942710104108,
+   "trace": [
+    {
+     "seconds": 297.26145001600014,
+     "primal": 43480861.0,
+     "dual": 39155586.2291811
+    },
+    {
+     "seconds": 597.2614500160001,
+     "primal": 43480861.0,
+     "dual": 39269650.2588491
+    },
+    {
+     "seconds": 1197.2614500160003,
+     "primal": 43480861.0,
+     "dual": 39404989.31807886
+    },
+    {
+     "seconds": 1797.2614500160003,
+     "primal": 43480861.0,
+     "dual": 39404990.0
+    },
+    {
+     "seconds": 2997.2614500160003,
+     "primal": 43480861.0,
+     "dual": 39404990.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1801.63,
+   "total": 43480861
+  },
+  {
+   "seed": 7,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 36.13,
+   "bendersTotal": 44513280,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 44513280.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 36.13,
+   "total": 44513280,
+   "checked": true
+  },
+  {
+   "seed": 8,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 98.78,
+   "bendersTotal": 45169800,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 45169800.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 98.78,
+   "total": 45169800,
+   "checked": true
+  },
+  {
+   "seed": 9,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 94.09,
+   "bendersTotal": 38142878,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 38142878.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 94.09,
+   "total": 38142878,
+   "checked": true
+  },
+  {
+   "seed": 10,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 604.44,
+   "bendersTotal": 41653429,
+   "bendersVerified": [],
+   "bendersBound": 41618635.009460516,
+   "bendersGap": 0.0008353211578207337,
+   "startTotal": 41653429,
+   "mipSeconds": 1195.52,
+   "mipStatus": "time-limit",
+   "mipGap": 0.07625036104470535,
+   "trace": [
+    {
+     "seconds": 290.9399275329997,
+     "primal": 41653429.0,
+     "dual": 38260733.53363691
+    },
+    {
+     "seconds": 590.9399275329997,
+     "primal": 41653429.0,
+     "dual": 38305102.89827988
+    },
+    {
+     "seconds": 1190.9399275329997,
+     "primal": 41653429.0,
+     "dual": 38477339.71488155
+    },
+    {
+     "seconds": 1790.9399275329997,
+     "primal": 41653429.0,
+     "dual": 38477340.0
+    },
+    {
+     "seconds": 2990.9399275329997,
+     "primal": 41653429.0,
+     "dual": 38477340.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1804.58,
+   "total": 41653429
+  },
+  {
+   "seed": 1,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 57.62,
+   "bendersTotal": 44470437,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 44470437.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 57.62,
+   "total": 44470437,
+   "checked": true
+  },
+  {
+   "seed": 2,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 604.46,
+   "bendersTotal": 46459137,
+   "bendersVerified": [],
+   "bendersBound": 45991969.25837038,
+   "bendersGap": 0.010055454573545413,
+   "startTotal": 46459137,
+   "mipSeconds": 1195.45,
+   "mipStatus": "time-limit",
+   "mipGap": 0.08344055120955002,
+   "trace": [
+    {
+     "seconds": 291.13468877800005,
+     "primal": 46459137.0,
+     "dual": 42497168.66277778
+    },
+    {
+     "seconds": 591.134688778,
+     "primal": 46459137.0,
+     "dual": 42582560.42060323
+    },
+    {
+     "seconds": 1191.134688778,
+     "primal": 46459137.0,
+     "dual": 42582560.42060323
+    },
+    {
+     "seconds": 1791.134688778,
+     "primal": 46459137.0,
+     "dual": 42582561.0
+    },
+    {
+     "seconds": 2991.134688778,
+     "primal": 46459137.0,
+     "dual": 42582561.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1804.32,
+   "total": 46459137
+  },
+  {
+   "seed": 3,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 517.21,
+   "bendersTotal": 45331005,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 45331005.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 517.21,
+   "total": 45331005,
+   "checked": true
+  },
+  {
+   "seed": 4,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 365.19,
+   "bendersTotal": 53592157,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 53592156.999999985,
+   "bendersGap": 2.7804742387673733e-16,
+   "status": "optimal",
+   "seconds": 365.19,
+   "total": 53592157,
+   "checked": true
+  },
+  {
+   "seed": 5,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 603.94,
+   "bendersTotal": 46203034,
+   "bendersVerified": [],
+   "bendersBound": 45988957.59591429,
+   "bendersGap": 0.004633384121175043,
+   "startTotal": 46203034,
+   "mipSeconds": 1196.59,
+   "mipStatus": "time-limit",
+   "mipGap": 0.06226827008806391,
+   "trace": [
+    {
+     "seconds": 292.20321071100034,
+     "primal": 46203034.0,
+     "dual": 43088936.975581996
+    },
+    {
+     "seconds": 592.2032107110003,
+     "primal": 46203034.0,
+     "dual": 43195408.98076209
+    },
+    {
+     "seconds": 1192.2032107110003,
+     "primal": 46203034.0,
+     "dual": 43326050.39059815
+    },
+    {
+     "seconds": 1792.2032107110003,
+     "primal": 46203034.0,
+     "dual": 43326051.0
+    },
+    {
+     "seconds": 2992.2032107110003,
+     "primal": 46203034.0,
+     "dual": 43326051.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1804.39,
+   "total": 46203034
+  },
+  {
+   "seed": 6,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 605.15,
+   "bendersTotal": 43377127,
+   "bendersVerified": [],
+   "bendersBound": 42509826.115001164,
+   "bendersGap": 0.01999442897633206,
+   "startTotal": 43377127,
+   "mipSeconds": 1195.23,
+   "mipStatus": "time-limit",
+   "mipGap": 0.0929930191088958,
+   "trace": [
+    {
+     "seconds": 289.75327805100005,
+     "primal": 43377127.0,
+     "dual": 39314845.620862864
+    },
+    {
+     "seconds": 589.753278051,
+     "primal": 43377127.0,
+     "dual": 39343356.35201609
+    },
+    {
+     "seconds": 1189.753278051,
+     "primal": 43377127.0,
+     "dual": 39343356.35201609
+    },
+    {
+     "seconds": 1789.753278051,
+     "primal": 43377127.0,
+     "dual": 39343357.0
+    },
+    {
+     "seconds": 2989.753278051,
+     "primal": 43377127.0,
+     "dual": 39343357.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1805.48,
+   "total": 43377127
+  },
+  {
+   "seed": 7,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 72.59,
+   "bendersTotal": 44414815,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 44414814.99999999,
+   "bendersGap": 1.6774989599582545e-16,
+   "status": "optimal",
+   "seconds": 72.59,
+   "total": 44414815,
+   "checked": true
+  },
+  {
+   "seed": 8,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 63.38,
+   "bendersTotal": 44510399,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 44510398.99999999,
+   "bendersGap": 1.6738966094021822e-16,
+   "status": "optimal",
+   "seconds": 63.38,
+   "total": 44510399,
+   "checked": true
+  },
+  {
+   "seed": 9,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 88.18,
+   "bendersTotal": 37925373,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 37925372.99999998,
+   "bendersGap": 5.89361159105053e-16,
+   "status": "optimal",
+   "seconds": 88.18,
+   "total": 37925373,
+   "checked": true
+  },
+  {
+   "seed": 10,
+   "suppliers": 30,
+   "items": 30,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 604.41,
+   "bendersTotal": 41512817,
+   "bendersVerified": [],
+   "bendersBound": 41511969.00106675,
+   "bendersGap": 2.0427400367655654e-05,
+   "startTotal": 41512817,
+   "mipSeconds": 1195.75,
+   "mipStatus": "time-limit",
+   "mipGap": 0.07552412065892807,
+   "trace": [
+    {
+     "seconds": 291.43144673700044,
+     "primal": 41512817.0,
+     "dual": 38117640.66054022
+    },
+    {
+     "seconds": 591.4314467370004,
+     "primal": 41512817.0,
+     "dual": 38241588.34773082
+    },
+    {
+     "seconds": 1191.4314467370004,
+     "primal": 41512817.0,
+     "dual": 38276082.559991665
+    },
+    {
+     "seconds": 1791.4314467370004,
+     "primal": 41512817.0,
+     "dual": 38377598.0
+    },
+    {
+     "seconds": 2991.4314467370004,
+     "primal": 41512817.0,
+     "dual": 38377598.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1804.31,
+   "total": 41512817
+  },
+  {
+   "seed": 1,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 603.08,
+   "bendersTotal": 69806126,
+   "bendersVerified": [],
+   "bendersBound": 69302991.1275943,
+   "bendersGap": 0.007207603418727075,
+   "startTotal": 69806126,
+   "mipSeconds": 1197.32,
+   "mipStatus": "time-limit",
+   "mipGap": 0.09389122954624354,
+   "trace": [
+    {
+     "seconds": 294.0067242190007,
+     "primal": 69806126.0,
+     "dual": 62890215.33930856
+    },
+    {
+     "seconds": 594.0067242190007,
+     "primal": 69806126.0,
+     "dual": 62948291.525960006
+    },
+    {
+     "seconds": 1194.0067242190007,
+     "primal": 69806126.0,
+     "dual": 63251942.26576468
+    },
+    {
+     "seconds": 1794.0067242190007,
+     "primal": 69806126.0,
+     "dual": 63251943.0
+    },
+    {
+     "seconds": 2994.0067242190007,
+     "primal": 69806126.0,
+     "dual": 63251943.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1803.31,
+   "total": 69806126
+  },
+  {
+   "seed": 2,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 603.33,
+   "bendersTotal": 75104287,
+   "bendersVerified": [],
+   "bendersBound": 74970362.84016912,
+   "bendersGap": 0.0017831759701131726,
+   "startTotal": 75104287,
+   "mipSeconds": 1197.06,
+   "mipStatus": "time-limit",
+   "mipGap": 0.06899792551122948,
+   "trace": [
+    {
+     "seconds": 293.5372162680005,
+     "primal": 75104287.0,
+     "dual": 69922246.33937614
+    },
+    {
+     "seconds": 593.5372162680005,
+     "primal": 75104287.0,
+     "dual": 69922246.33937614
+    },
+    {
+     "seconds": 1193.5372162680005,
+     "primal": 75104287.0,
+     "dual": 69922246.33937614
+    },
+    {
+     "seconds": 1793.5372162680005,
+     "primal": 75104287.0,
+     "dual": 69922247.0
+    },
+    {
+     "seconds": 2993.5372162680005,
+     "primal": 75104287.0,
+     "dual": 69922247.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1803.52,
+   "total": 75104287
+  },
+  {
+   "seed": 3,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 607.32,
+   "bendersTotal": 68171345,
+   "bendersVerified": [],
+   "bendersBound": 67091484.71046776,
+   "bendersGap": 0.01584038410174006,
+   "startTotal": 68171345,
+   "mipSeconds": 1192.54,
+   "mipStatus": "time-limit",
+   "mipGap": 0.10559697773309298,
+   "trace": [
+    {
+     "seconds": 285.0952996570004,
+     "primal": 68171345.0,
+     "dual": 60807298.03548296
+    },
+    {
+     "seconds": 585.0952996570004,
+     "primal": 68171345.0,
+     "dual": 60846513.33169388
+    },
+    {
+     "seconds": 1185.0952996570004,
+     "primal": 68171345.0,
+     "dual": 60972656.24010191
+    },
+    {
+     "seconds": 1785.0952996570004,
+     "primal": 68171345.0,
+     "dual": 60972657.0
+    },
+    {
+     "seconds": 2985.0952996570004,
+     "primal": 68171345.0,
+     "dual": 60972657.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1807.44,
+   "total": 68171345
+  },
+  {
+   "seed": 4,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 298.53,
+   "bendersTotal": 71331872,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 71331872.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 298.53,
+   "total": 71331872,
+   "checked": true
+  },
+  {
+   "seed": 5,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 199.99,
+   "bendersTotal": 63319663,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 63319663.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 199.99,
+   "total": 63319663,
+   "checked": true
+  },
+  {
+   "seed": 6,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 229.75,
+   "bendersTotal": 69167265,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 69167264.99999999,
+   "bendersGap": 2.1543661143530333e-16,
+   "status": "optimal",
+   "seconds": 229.75,
+   "total": 69167265,
+   "checked": true
+  },
+  {
+   "seed": 7,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 447.26,
+   "bendersTotal": 69357215,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 69357215.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 447.26,
+   "total": 69357215,
+   "checked": true
+  },
+  {
+   "seed": 8,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 609.56,
+   "bendersTotal": 74081046,
+   "bendersVerified": [],
+   "bendersBound": 73456487.43017651,
+   "bendersGap": 0.008430747182261554,
+   "startTotal": 74081046,
+   "mipSeconds": 1192.49,
+   "mipStatus": "time-limit",
+   "mipGap": 0.09433070100009117,
+   "trace": [
+    {
+     "seconds": 281.4055167100005,
+     "primal": 74081046.0,
+     "dual": 66871529.393584825
+    },
+    {
+     "seconds": 581.4055167100005,
+     "primal": 74081046.0,
+     "dual": 66871529.393584825
+    },
+    {
+     "seconds": 1181.4055167100005,
+     "primal": 74081046.0,
+     "dual": 67024203.68571623
+    },
+    {
+     "seconds": 1781.4055167100005,
+     "primal": 74081046.0,
+     "dual": 67092929.0
+    },
+    {
+     "seconds": 2981.4055167100005,
+     "primal": 74081046.0,
+     "dual": 67092929.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1811.09,
+   "total": 74081046
+  },
+  {
+   "seed": 9,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 486.0,
+   "bendersTotal": 70500601,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 70500601.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 486.0,
+   "total": 70500601,
+   "checked": true
+  },
+  {
+   "seed": 10,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "total",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 603.28,
+   "bendersTotal": 69509652,
+   "bendersVerified": [],
+   "bendersBound": 69466177.580077,
+   "bendersGap": 0.0006254443616404896,
+   "startTotal": 69509652,
+   "mipSeconds": 1197.38,
+   "mipStatus": "time-limit",
+   "mipGap": 0.06141854946993548,
+   "trace": [
+    {
+     "seconds": 294.62787685500007,
+     "primal": 69509652.0,
+     "dual": 64983078.24171125
+    },
+    {
+     "seconds": 594.6278768550001,
+     "primal": 69509652.0,
+     "dual": 64983078.24171125
+    },
+    {
+     "seconds": 1194.627876855,
+     "primal": 69509652.0,
+     "dual": 65240469.03373513
+    },
+    {
+     "seconds": 1794.627876855,
+     "primal": 69509652.0,
+     "dual": 65240470.0
+    },
+    {
+     "seconds": 2994.627876855,
+     "primal": 69509652.0,
+     "dual": 65240470.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1802.75,
+   "total": 69509652
+  },
+  {
+   "seed": 1,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 608.86,
+   "bendersTotal": 69291685,
+   "bendersVerified": [],
+   "bendersBound": 68669266.14540745,
+   "bendersGap": 0.008982590834564737,
+   "startTotal": 69291685,
+   "mipSeconds": 1192.61,
+   "mipStatus": "time-limit",
+   "mipGap": 0.09567702098743883,
+   "trace": [
+    {
+     "seconds": 282.01958335900053,
+     "primal": 69291685.0,
+     "dual": 62499187.011359245
+    },
+    {
+     "seconds": 582.0195833590005,
+     "primal": 69291685.0,
+     "dual": 62508239.10079479
+    },
+    {
+     "seconds": 1182.0195833590005,
+     "primal": 69291685.0,
+     "dual": 62662062.52548048
+    },
+    {
+     "seconds": 1782.0195833590005,
+     "primal": 69291685.0,
+     "dual": 62662063.0
+    },
+    {
+     "seconds": 2982.0195833590005,
+     "primal": 69291685.0,
+     "dual": 62662063.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1810.59,
+   "total": 69291685
+  },
+  {
+   "seed": 2,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 294.19,
+   "bendersTotal": 74055796,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 74055796.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 294.19,
+   "total": 74055796,
+   "checked": true
+  },
+  {
+   "seed": 3,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 609.06,
+   "bendersTotal": 68251074,
+   "bendersVerified": [],
+   "bendersBound": 67203538.57042415,
+   "bendersGap": 0.01534826293833626,
+   "startTotal": 68251074,
+   "mipSeconds": 1189.3,
+   "mipStatus": "time-limit",
+   "mipGap": 0.10104702528197579,
+   "trace": [
+    {
+     "seconds": 280.59996447399953,
+     "primal": 68251074.0,
+     "dual": 61127923.53904426
+    },
+    {
+     "seconds": 580.5999644739995,
+     "primal": 68251074.0,
+     "dual": 61243929.14335661
+    },
+    {
+     "seconds": 1180.5999644739995,
+     "primal": 68251074.0,
+     "dual": 61354505.29613705
+    },
+    {
+     "seconds": 1780.5999644739995,
+     "primal": 68251074.0,
+     "dual": 61354506.0
+    },
+    {
+     "seconds": 2980.5999644739995,
+     "primal": 68251074.0,
+     "dual": 61354506.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1808.7,
+   "total": 68251074
+  },
+  {
+   "seed": 4,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 610.57,
+   "bendersTotal": 71525930,
+   "bendersVerified": [],
+   "bendersBound": 71436705.15445958,
+   "bendersGap": 0.0012474475416176932,
+   "startTotal": 71525930,
+   "mipSeconds": 1191.16,
+   "mipStatus": "time-limit",
+   "mipGap": 0.06792788293699921,
+   "trace": [
+    {
+     "seconds": 278.7618785550003,
+     "primal": 71525930.0,
+     "dual": 66449850.40110285
+    },
+    {
+     "seconds": 578.7618785550003,
+     "primal": 71525930.0,
+     "dual": 66449850.40110285
+    },
+    {
+     "seconds": 1178.7618785550003,
+     "primal": 71525930.0,
+     "dual": 66667324.43944002
+    },
+    {
+     "seconds": 1778.7618785550003,
+     "primal": 71525930.0,
+     "dual": 66667325.0
+    },
+    {
+     "seconds": 2978.7618785550003,
+     "primal": 71525930.0,
+     "dual": 66667325.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1812.4,
+   "total": 71525930
+  },
+  {
+   "seed": 5,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 609.25,
+   "bendersTotal": 64041822,
+   "bendersVerified": [],
+   "bendersBound": 63921097.111744426,
+   "bendersGap": 0.0018850945286280863,
+   "startTotal": 64041822,
+   "mipSeconds": 1191.96,
+   "mipStatus": "time-limit",
+   "mipGap": 0.057234161763854874,
+   "trace": [
+    {
+     "seconds": 282.62963705200127,
+     "primal": 64041822.0,
+     "dual": 60105787.17327771
+    },
+    {
+     "seconds": 582.6296370520013,
+     "primal": 64041822.0,
+     "dual": 60282793.4563903
+    },
+    {
+     "seconds": 1182.6296370520013,
+     "primal": 64041822.0,
+     "dual": 60376441.47158946
+    },
+    {
+     "seconds": 1782.6296370520013,
+     "primal": 64041822.0,
+     "dual": 60376442.0
+    },
+    {
+     "seconds": 2982.6296370520013,
+     "primal": 64041822.0,
+     "dual": 60376442.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1809.33,
+   "total": 64041822
+  },
+  {
+   "seed": 6,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 291.01,
+   "bendersTotal": 68051763,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 68051763.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 291.01,
+   "total": 68051763,
+   "checked": true
+  },
+  {
+   "seed": 7,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 348.63,
+   "bendersTotal": 69180530,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 69180530.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 348.63,
+   "total": 69180530,
+   "checked": true
+  },
+  {
+   "seed": 8,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 606.83,
+   "bendersTotal": 73694576,
+   "bendersVerified": [],
+   "bendersBound": 73077366.11190905,
+   "bendersGap": 0.008375241728657931,
+   "startTotal": 73694576,
+   "mipSeconds": 1193.82,
+   "mipStatus": "time-limit",
+   "mipGap": 0.09572077597678287,
+   "trace": [
+    {
+     "seconds": 286.59607519600104,
+     "primal": 73694576.0,
+     "dual": 66351057.25690611
+    },
+    {
+     "seconds": 586.596075196001,
+     "primal": 73694576.0,
+     "dual": 66458678.746269345
+    },
+    {
+     "seconds": 1186.596075196001,
+     "primal": 73694576.0,
+     "dual": 66640473.622103594
+    },
+    {
+     "seconds": 1786.596075196001,
+     "primal": 73694576.0,
+     "dual": 66640474.0
+    },
+    {
+     "seconds": 2986.596075196001,
+     "primal": 73694576.0,
+     "dual": 66640474.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1807.22,
+   "total": 73694576
+  },
+  {
+   "seed": 9,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "optimal",
+   "bendersSeconds": 501.95,
+   "bendersTotal": 69806578,
+   "bendersVerified": [
+    "HiGHS 1.16.0 without presolve",
+    "SCIP 10.0"
+   ],
+   "bendersBound": 69806578.0,
+   "bendersGap": 0.0,
+   "status": "optimal",
+   "seconds": 501.95,
+   "total": 69806578,
+   "checked": true
+  },
+  {
+   "seed": 10,
+   "suppliers": 30,
+   "items": 50,
+   "policy": "incremental",
+   "variant": "B",
+   "cap": 1800.0,
+   "benders": "time-limit",
+   "bendersSeconds": 608.65,
+   "bendersTotal": 69584180,
+   "bendersVerified": [],
+   "bendersBound": 69345285.28695194,
+   "bendersGap": 0.0034331756592957735,
+   "startTotal": 69584180,
+   "mipSeconds": 1192.17,
+   "mipStatus": "time-limit",
+   "mipGap": 0.06559194920454621,
+   "trace": [
+    {
+     "seconds": 282.87773715799995,
+     "primal": 69584180.0,
+     "dual": 64649789.29203014
+    },
+    {
+     "seconds": 582.877737158,
+     "primal": 69584180.0,
+     "dual": 64876112.33632573
+    },
+    {
+     "seconds": 1182.877737158,
+     "primal": 69584180.0,
+     "dual": 65020017.09977186
+    },
+    {
+     "seconds": 1782.877737158,
+     "primal": 69584180.0,
+     "dual": 65020018.0
+    },
+    {
+     "seconds": 2982.877737158,
+     "primal": 69584180.0,
+     "dual": 65020018.0
+    }
+   ],
+   "status": "time-limit",
+   "seconds": 1809.29,
+   "total": 69584180
+  }
+ ]
+}
