@@ -4193,5 +4193,11 @@ beside the covered rule: the same 58 rounds where the pivot rule is short, the s
   shortfall at its own orders (asserted). On this grid the Threshold rule leaves a gaining statement to fewer
   buyers than the covered rule (95 against 223) and to 10 more than the fee in equal parts.
 
+- State on 2026-12-12, 23:45 UTC: runs 1 and 2 are done, 3780 of 3780 answers (`vollstaendig.py`), none refused,
+  31.43 and 20.03 USD (the sums of `total_cost_usd`), 1321 and 1285 s. Run 3 waits for room in the account's
+  five-hour window (`limit-fenster.py`: 51.46 USD in the window, 18.00 more would be 69.46 against 60.00). The
+  raw answers of both runs are `agents/rohdaten/v60.tgz` on the branch `rohdaten`; the five parts of a wave are
+  `round60/listen/teil0.txt` to `teil4.txt`. The evaluation is `threshold_serie.py`; its tables follow with run 3.
+
 What it cannot show. One wording of the rule. The buyers of a round are asked one at a time and do not see the
 others' orders, as in trial 53. Suppliers are paid as they bid and state nothing.
