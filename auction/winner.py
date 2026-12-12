@@ -655,40 +655,57 @@ def solve(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, time
     return result
 
 
-BENDERS_SECONDS = 600.0  # how long `award` tries Benders before the MIP (P10: far ahead of the MIP at 500 s)
+AWARD_SECONDS = 600.0  # the time budget of `award` (Benders, else the MIP); P11: the MIP after Benders found nothing cheaper
 
 
 def award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str, measured: dict | None = None,
           info: dict | None = None, order: list[str] | None = None) -> dict:
-    """The award of the `solve` command. Where Benders applies (auction/benders.py: item-local rules
-    plus a charge per supplier, no requirements, no measurements) it runs first, for at most
-    BENDERS_SECONDS; its award is taken only if proven optimal and the final master confirmed by
-    benders.verify_master. Otherwise the MIP (solve, no time limit), started from Benders' best
-    allocation if there is one. Either way the award passes check_award before it is written.
+    """The award of the `solve` command, found within AWARD_SECONDS. Where Benders applies
+    (auction/benders.py: item-local rules plus a charge per supplier, no requirements, no
+    measurements) Benders, else the MIP. Optimal only if proven, for Benders also confirmed by
+    benders.verify_master. Not proven within the budget: the best award found, with status
+    "time-limit" and "bound", a lower bound on the optimal total (for Benders confirmed by
+    benders.confirm_bound), so that the award states how far above the optimum it can be at most
+    (pilot P11). Either way the award passes check_award before it is written.
     order: the order of submission of a sealed round (earliest first); ties between equally cheap
-    awards are then broken by it (_break_ties), and the award records it under "ties".
+    awards are then broken by it (_break_ties) if the award is optimal, and recorded under "ties".
     info: {"benders": its status or why it does not apply, "bendersSeconds", "tieChecks"}."""
     import time
     from . import benders
-    start, master = None, None
+    master = None
     why = benders.applicable(auction, bids) if measured is None else "measurements"
-    got = None
     if why is None:
         binfo: dict = {}
         t0 = time.perf_counter()
-        got = benders.solve(auction, bids, round_hash, time_limit=BENDERS_SECONDS, info=binfo, verify=True)
+        got = benders.solve(auction, bids, round_hash, time_limit=AWARD_SECONDS, info=binfo, verify=True)
         if info is not None:
             info.update({"benders": got["status"], "bendersSeconds": round(time.perf_counter() - t0, 2)})
         master = binfo.get("master")
-        if got["status"] != "optimal":
-            start, got = binfo.get("quantities"), None
-    elif info is not None:
-        info["benders"] = f"not applicable: {why}"
-    if got is None:
-        got = solve(auction, bids, round_hash, measured=measured, start_quantities=start)
+        if got["status"] in ("time-limit", "unverified") and got["winners"]:
+            lb = binfo.get("bound", 0.0)
+            bound, names = benders.confirm_bound(master, lb if lb > -1e30 else 0.0)
+            got["status"] = "time-limit"
+            got["bound"] = _bound(bound, got["total"])
+            got["solver"] = dict({k: v for k, v in got["solver"].items() if k != "verified"}, boundBy=names)
+    else:
+        if info is not None:
+            info["benders"] = f"not applicable: {why}"
+        minfo: dict = {}
+        got = solve(auction, bids, round_hash, measured=measured, time_limit=AWARD_SECONDS, info=minfo)
+        if got["status"] == "time-limit" and got["winners"]:
+            got["bound"] = _bound(minfo.get("bound", 0.0), got["total"])
     if order is None or got["status"] != "optimal":
         return got
     return _break_ties(auction, bids, round_hash, got, order, measured, why is None, master, info)
+
+
+def _bound(value: float, total: int) -> int:
+    """A solver's lower bound as an integer amount: prices are integers, so the optimum is at least
+    the bound rounded down (with a small tolerance); never above the total, never below 0."""
+    import math
+    if not math.isfinite(value):
+        return 0
+    return max(0, min(total, math.floor(value + 1e-6)))
 
 
 def _break_ties(auction, bids, round_hash, base: dict, order: list[str], measured, use_benders: bool,
@@ -722,7 +739,7 @@ def _break_ties(auction, bids, round_hash, base: dict, order: list[str], measure
         else:
             if use_benders:
                 binfo: dict = {}
-                r = benders.solve(auction, bids, round_hash, time_limit=BENDERS_SECONDS, verify=True, info=binfo,
+                r = benders.solve(auction, bids, round_hash, time_limit=AWARD_SECONDS, verify=True, info=binfo,
                                   fixed_in=need, fixed_out=frozenset(out), rows=master["rows"] if master else None)
                 if r["status"] == "infeasible" or (r["status"] == "optimal" and r["total"] > T):
                     how = "benders"
@@ -873,8 +890,18 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
     demand covered."""
     issues: list[Issue] = []
     keys = {"auction", "round", "status", "total", "winners", "solver"}
-    if not isinstance(award, dict) or set(award) - {"scenario", "missed", "measured", "over", "ties"} != keys:
-        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed, measured, over, ties)")]
+    if not isinstance(award, dict) or set(award) - {"scenario", "missed", "measured", "over", "ties", "bound"} != keys:
+        return [Issue("InvalidAward", path, f"expected exactly the fields {sorted(keys)} (and scenario, missed, measured, over, ties, bound)")]
+    if ("bound" in award) != (award["status"] == "time-limit"):
+        return [Issue("InvalidAward", f"{path}:$.bound", "an award that is not proven optimal (status time-limit) states its bound, and only it")]
+    if "bound" in award:  # the best award found within the time budget: the optimum is at least bound
+        b = award["bound"]
+        if not isinstance(b, int) or isinstance(b, bool) or not isinstance(award["total"], int) or not 0 <= b <= award["total"]:
+            return [Issue("InvalidAward", f"{path}:$.bound", "expected an integer amount between 0 and the total")]
+        if "ties" in award:
+            return [Issue("InvalidAward", f"{path}:$.ties", "the tie rule applies only to an award proven optimal")]
+        if not award["winners"]:
+            return [Issue("NotSolved", path, "no award was found within the time budget")]
     if "ties" in award:  # the tie rule of a sealed round: its order lists every bidder once
         t = award["ties"]
         if not isinstance(t, dict) or set(t) != {"rule", "order"} or t["rule"] != "earliest submission" \
@@ -899,7 +926,7 @@ def check_award(auction: Auction, bids: list[tuple[Entry, Bid]], round_hash: str
         if award["winners"] or award["total"] != 0:
             issues.append(Issue("InvalidAward", path, "an infeasible round has no winners"))
         return issues
-    if award["status"] != "optimal":
+    if award["status"] not in ("optimal", "time-limit"):
         return issues + [Issue("NotSolved", path, f"status {award['status']!r}")]
 
     by_bidder = {e.bidder: (e, b) for e, b in bids}

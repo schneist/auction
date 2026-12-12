@@ -63,6 +63,7 @@ CURVE_REFINE = 240          # further quantities, at most, to find breaks betwee
 MAX_JOBS = 50               # finished jobs kept for the page to poll
 MAX_VIEWS = 32
 RUN_TIMEOUT = 1800         # seconds for one translation
+ROUND_TIMEOUT = 2100       # seconds for a round: ase stops solve after 1500 s and the run after 1800 s (ase/runner.json)
 RUN_PLAN = "bid.run-plan.json"  # the plan a translation runs, apart from the one shown
 SOURCE = "bid.source.json"      # in auctions/<a>/, outside the agent's reach
 SUPPLIER_FILES = ("request.md", "bidder.txt")

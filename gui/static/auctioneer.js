@@ -25,6 +25,7 @@ const T = {
     scInfeasible: "no award possible", askNeeded: "{b} would have needed a lump-sum discount of {ask} to win {want}. Its bid asks {pay} for that; the total would be {with} instead of {base}.",
     askZero: "{b} already wins exactly {want} in the award: no discount needed.", askImpossible: "No award is possible with {b} winning exactly {want}.",
     badAmount: "amounts: digits with at most {n} decimal places, e.g. 20000 or 20000,50", none: "none", optimal: "optimal", infeasible: "infeasible: the bids cannot cover the demand",
+    timeLimit: "best award within the time budget, not proven optimal", gapAt: "at most {g} % above the optimum (at least {b})",
     checkedOk: "checked independently: ok", checkedBad: "independent check FAILED", total: "Total", solver: "Solver", round: "Round",
     noAuction: "No announcement yet: create one.", removeItem: "remove", confirmRemove: "Move this bid out of the inbox?",
     sealedTitle: "Sealed submission (optional)", commitHelp: "Receive a commitment (commit.json):",
@@ -60,6 +61,7 @@ const T = {
     scInfeasible: "kein Zuschlag möglich", askNeeded: "{b} hätte einen Pauschalrabatt von {ask} gebraucht, um {want} zu gewinnen. Sein Gebot verlangt dafür {pay}; die Summe wäre {with} statt {base}.",
     askZero: "{b} gewinnt im Zuschlag bereits genau {want}: kein Rabatt nötig.", askImpossible: "Mit {b} als Gewinner von genau {want} ist kein Zuschlag möglich.",
     badAmount: "Beträge: Ziffern mit höchstens {n} Nachkommastellen, z. B. 20000 oder 20000,50", none: "keine", optimal: "optimal", infeasible: "unlösbar: Die Gebote decken den Bedarf nicht",
+    timeLimit: "bester Zuschlag im Zeitbudget, nicht als optimal bewiesen", gapAt: "höchstens {g} % über dem Optimum (mindestens {b})",
     checkedOk: "unabhängig geprüft: in Ordnung", checkedBad: "unabhängige Prüfung FEHLGESCHLAGEN", total: "Summe", solver: "Solver", round: "Runde",
     noAuction: "Noch keine Ausschreibung: Legen Sie eine an.", removeItem: "entfernen", confirmRemove: "Dieses Gebot aus dem Eingang nehmen?",
     sealedTitle: "Verdeckte Abgabe (optional)", commitHelp: "Commitment annehmen (commit.json):",
@@ -400,10 +402,16 @@ function showBid(b) {
   $("bid-detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+function gapText(total, bound, a) {
+  const g = Number(BigInt(total) - BigInt(bound)) / Number(total) * 100;
+  return t("gapAt").replace("{g}", g.toLocaleString(lang, { maximumFractionDigits: 2 })).replace("{b}", money(bound, a));
+}
+
 function renderAward(r, a) {
-  const ok = r.status === "optimal";
+  const ok = r.status === "optimal" || r.status === "time-limit";
   $("award-status").textContent = ok
-    ? `${t("optimal")} · ${t("total")} ${money(r.total, a)} · ${r.checked ? t("checkedOk") : t("checkedBad")}`
+    ? `${r.status === "optimal" ? t("optimal") : t("timeLimit")} · ${t("total")} ${money(r.total, a)}`
+      + (r.bound != null ? ` · ${gapText(r.total, r.bound, a)}` : "") + ` · ${r.checked ? t("checkedOk") : t("checkedBad")}`
     : (r.status === "infeasible" ? t("infeasible") : r.status);
   $("award-status").className = r.checked ? "ok" : "warn";
   $("award-stale").hidden = !r.stale;
@@ -426,7 +434,7 @@ function renderAward(r, a) {
   const sv = r.solver || {};
   $("award-meta").textContent = `${t("solver")}: ${sv.name || ""} ${sv.version || ""}, threads ${sv.threads}, seed ${sv.seed} · ${t("round")}: ${r.roundHash}`
     + (r.ties ? ` · ${t("ties")} ${r.ties.order.join(", ")}` : "");
-  $("publish").hidden = !r.checked || r.status !== "optimal";
+  $("publish").hidden = !r.checked || !ok;
   $("published").hidden = !r.published;
   $("published").textContent = r.published ? `${t("publishedAt")} ${r.publishedPath}: ${t("commitHint")}` : "";
   $("download-report").href = `/api/auction/${encodeURIComponent(a.id)}/download/report`;

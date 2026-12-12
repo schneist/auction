@@ -98,14 +98,21 @@ unit" of everything the bid offers), with no capacities, requirements or scenari
 Same optimum as the MIP on 72 small pilot rounds (`tests/test_benders.py`).
 
 **In the award** (`winner.award`, the `solve` command): where `benders.applicable` allows it and no
-measurements are given, Benders runs first for at most `BENDERS_SECONDS` (600 s; at 500 s it was far ahead of the MIP, P10). Its award is taken
+measurements are given, Benders runs for at most `AWARD_SECONDS` (600 s; at 500 s it was far ahead of the MIP, P10). Its award is optimal
 only if it is proven optimal and `benders.verify_master` confirms the bound: the final master
 (every cut, gap 0) is solved again by HiGHS without presolve and, if pyscipopt is installed, by
 SCIP; each must reach the award's total. The award names the confirming solvers
-(`solver.verified`). Otherwise the MIP decides as before, without time limit, started from
-Benders' best allocation. What the second solve does not check: the validity of the cuts themselves,
-which rests on the derivation above and the tests against the MIP. Ties: Benders and the MIP may
-pick different awards of the same total (no tie-breaking rule yet).
+(`solver.verified`). Otherwise (not proven within the budget, or not confirmed) the award is
+Benders' best, with status `time-limit` and `bound`: the smallest of Benders' own bound and the
+dual bounds of HiGHS without presolve and SCIP on the final master, each given at most 60 s
+(`benders.confirm_bound`, solvers in `solver.boundBy`), rounded down to an amount. Until P11 the
+MIP took over here without a time limit; on the 20 of 40 hard 30-supplier instances where that
+happened it found nothing cheaper in 20 more minutes and proved far less (5.5–10.6 % against
+Benders' 0.0–2.0 %, [P11](../pilot/results/p11-2026-12-12.md)). Rounds Benders does not apply to
+get the MIP with the same budget and HiGHS's bound. What the second solve does not check: the
+validity of the cuts themselves, which rests on the derivation above and the tests against the MIP.
+Ties among equally cheap awards: the tie rule of sealed rounds (docs/winner-determination.md), for
+optimal awards only.
 
 ## Solver settings
 

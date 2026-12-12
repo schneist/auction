@@ -217,6 +217,24 @@ class AuctioneerApiTest(unittest.TestCase):
         self.assertEqual(status, 409)  # a different published result is not overwritten
         self.assertIn('"total": 1', target.read_text())
 
+    def test_award_not_proven_optimal_is_shown_and_published_with_its_bound(self):
+        aid = self.announce()
+        self.import_all(aid)
+        self.run_round(aid)
+        p = self.ws / "auctions" / aid / "round" / "award.json"
+        award = json.loads(p.read_text())
+        p.write_text(json.dumps(dict(award, status="time-limit", bound=award["total"] - 382)))
+        _, s = self.call("GET", f"/api/auction/{aid}")
+        r = s["round"]
+        self.assertEqual((r["status"], r["bound"], r["checked"]), ("time-limit", str(award["total"] - 382), True))
+        shutil.rmtree(self.ws / "public", ignore_errors=True)
+        status, s = self.call("POST", f"/api/auction/{aid}/publish", {})
+        self.assertEqual(status, 200, s)
+        doc = json.loads((self.ws / "public" / aid / "public.json").read_text())
+        self.assertEqual((doc["award"]["status"], doc["award"]["bound"]), ("time-limit", award["total"] - 382))
+        self.assertEqual(self.call("POST", f"/api/auction/{aid}/scenario",
+                                   {"scenario": {"maxWinners": 1}})[0], 409)  # what-ifs compare with a proven award only
+
     # --- sealed submission
 
     def sealed_zip(self, bidder, nonce, with_nonce=True):

@@ -64,6 +64,8 @@ def publish(auction: Auction, announcement: dict, round_data: dict, award: dict,
     }
     if log is not None:
         doc["commitments"] = log
+    if "bound" in award:  # not proven optimal within the time budget: the proven lower bound of the optimum
+        doc["award"]["bound"] = award["bound"]
     if "ties" in award:  # the order names every bidder; publish only the places of the winners in it
         order = award["ties"]["order"]
         doc["award"]["ties"] = {"rule": award["ties"]["rule"], "of": len(order),

@@ -1,5 +1,6 @@
 """Benders over the supplier choice (auction/benders.py): the same optimum as the MIP on small pilot
 rounds, a lower bound never above it, checked awards, and refusal where it does not apply."""
+import json
 import random
 import sys
 import unittest
@@ -12,6 +13,12 @@ sys.path.insert(0, str(ROOT / "tests"))
 from auction import benders, winner  # noqa: E402
 from auction.canonical import bid_hash  # noqa: E402
 from test_tight import make_auction, random_bid, HAVE_HIGHS  # noqa: E402
+
+try:
+    import pyscipopt  # noqa: F401
+    HAVE_SCIP = True
+except ImportError:
+    HAVE_SCIP = False
 
 
 @unittest.skipUnless(HAVE_HIGHS, "highspy not installed")
@@ -120,7 +127,7 @@ class AwardTest(unittest.TestCase):
             self.assertTrue(got["solver"]["verified"][0].endswith("without presolve"))
             self.assertEqual(winner.check_award(a, bids, rh, got, "award"), [])
 
-    def test_unverified_falls_back_to_the_mip(self):
+    def test_unverified_gives_a_bounded_award(self):
         from unittest import mock
         from pilot import run_multi
         a, bids, rh, _ = run_multi.instance(1, 5, 3, "total", "B", 5, 5000.0)
@@ -128,9 +135,55 @@ class AwardTest(unittest.TestCase):
         with mock.patch.object(benders, "verify_master", return_value=([], "refused for the test")):
             got = winner.award(a, bids, rh, info=info)
         self.assertEqual(info["benders"], "unverified")
-        self.assertEqual(got["solver"]["name"], "HiGHS")
-        self.assertEqual(got["status"], "optimal")
+        self.assertEqual(got["status"], "time-limit")  # not proven: one check refused
         self.assertEqual(got["total"], winner.solve(a, bids, rh)["total"])
+        self.assertLessEqual(got["bound"], got["total"])
+        self.assertEqual(winner.check_award(a, bids, rh, got, "award"), [])
+
+    def test_time_budget_gives_the_best_award_with_a_bound(self):
+        """Pilot P11: past the budget, the best award found with a lower bound on the optimum that
+        both solvers confirm; the tie rule does not apply. Instance: P10's 30x10, variant B, seed 3,
+        not proven in 500 s; its best known total (P7-P10) is the floor for the bound."""
+        from unittest import mock
+        from pilot import run_multi
+        a, bids, rh, _ = run_multi.instance(3, 30, 10, "total", "B", 5, 5000.0)
+        best = min(r["spend"] for r in json.loads((ROOT / "pilot/results/p10-2026-12-07.json").read_text())["runs"]
+                   if (r.get("seed"), r.get("items"), r.get("policy"), r.get("variant")) == (3, 10, "total", "B"))
+        with mock.patch.object(winner, "AWARD_SECONDS", 2.0):
+            got = winner.award(a, bids, rh, order=[e.bidder for e, _ in bids])
+        self.assertEqual(got["status"], "time-limit")
+        self.assertNotIn("ties", got)
+        self.assertLessEqual(got["bound"], best)  # a lower bound of the optimum, never above it
+        self.assertLess(got["bound"], got["total"])
+        self.assertEqual(len(got["solver"]["boundBy"]), 2 if HAVE_SCIP else 1)
+        self.assertEqual(winner.check_award(a, bids, rh, got, "award"), [])
+
+    def test_time_budget_of_the_mip(self):
+        from unittest import mock
+        from pilot import run_multi
+        a, bids, rh, _ = run_multi.instance(3, 30, 10, "total", "B", 5, 5000.0)
+        info = {}
+        with mock.patch.object(winner, "AWARD_SECONDS", 2.0), \
+                mock.patch.object(benders, "applicable", return_value="refused for the test"):
+            got = winner.award(a, bids, rh, info=info)
+        self.assertEqual((info["benders"], got["solver"]["name"], got["status"]),
+                         ("not applicable: refused for the test", "HiGHS", "time-limit"))
+        self.assertLess(got["bound"], got["total"])
+        self.assertEqual(winner.check_award(a, bids, rh, got, "award"), [])
+
+    def test_check_award_wants_the_bound_exactly_when_not_proven(self):
+        from pilot import run_multi
+        a, bids, rh, _ = run_multi.instance(1, 5, 3, "total", "B", 5, 5000.0)
+        good = winner.award(a, bids, rh)
+        bounded = dict(good, status="time-limit", bound=good["total"] - 1)
+        self.assertEqual(winner.check_award(a, bids, rh, bounded, "award"), [])
+        for bad in (dict(good, status="time-limit"),                              # no bound
+                    dict(good, bound=good["total"]),                              # bound on a proven award
+                    dict(bounded, bound=good["total"] + 1),                       # above the total
+                    dict(bounded, bound=-1), dict(bounded, bound=True), dict(bounded, bound=1.5),
+                    dict(bounded, ties={"rule": "earliest submission", "order": [e.bidder for e, _ in bids]}),
+                    dict(bounded, winners=[], total=0, bound=0)):
+            self.assertNotEqual(winner.check_award(a, bids, rh, bad, "award"), [], bad.get("bound"))
 
     def test_other_rounds_use_the_mip(self):
         rng = random.Random(5)

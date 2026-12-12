@@ -401,6 +401,56 @@ def verify_master(master: dict, total: int) -> tuple[list[str], str | None]:
     return ok, None
 
 
+def confirm_bound(master: dict, lb: float, time_limit: float = 60.0) -> tuple[float, list[str]]:
+    """A lower bound on the optimal total for an award that is not proven optimal: the final master
+    (every cut) solved again by HiGHS without presolve and by SCIP if installed, each for at most
+    time_limit seconds; their dual bounds are valid lower bounds of the master and so of the optimum.
+    Returns the smallest of lb (the run's own bound) and theirs, and the names of the solvers that
+    gave one. Taking the smallest keeps the published bound valid if one solver errs upwards."""
+    import highspy
+    bounds, names = [lb], []
+    h = highspy.Highs()
+    for name, value in (("output_flag", False), ("threads", 1), ("random_seed", winner.SOLVER_SEED),
+                        ("presolve", "off"), ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.0),
+                        ("mip_feasibility_tolerance", 1e-9), ("time_limit", float(time_limit))):
+        h.setOptionValue(name, value)
+    for j, c in enumerate(master["cost"]):
+        h.addVar(master["lb"][j], master["ub"][j])
+        h.changeColCost(j, c)
+        if j < master["integer"]:
+            h.changeColIntegrality(j, highspy.HighsVarType.kInteger)
+    for lo, terms in master["rows"]:
+        h.addRow(lo, INF, len(terms), list(terms), list(terms.values()))
+    h.run()
+    db = h.getInfo().mip_dual_bound
+    if abs(db) < 1e30:
+        bounds.append(db)
+        names.append(f"HiGHS {h.version()} without presolve")
+    else:
+        bounds.append(0.0)
+    try:
+        import pyscipopt
+    except ImportError:
+        return min(bounds), names
+    sm = pyscipopt.Model()
+    sm.hideOutput()
+    sm.setParam("randomization/randomseedshift", winner.SOLVER_SEED)
+    sm.setParam("limits/time", float(time_limit))
+    xs = [sm.addVar(lb=master["lb"][j], ub=None if master["ub"][j] == INF else master["ub"][j],
+                    vtype="B" if j < master["integer"] else "C", obj=c) for j, c in enumerate(master["cost"])]
+    for lo, terms in master["rows"]:
+        sm.addCons(pyscipopt.quicksum(c * xs[k] for k, c in terms.items()) >= lo)
+    sm.setMinimize()
+    sm.optimize()
+    db = sm.getDualbound()
+    if abs(db) < 1e30:
+        bounds.append(db)
+        names.append(f"SCIP {sm.version()}")
+    else:
+        bounds.append(0.0)
+    return min(bounds), names
+
+
 def forced_cover(auction: Auction, bids: list[tuple[winner.Entry, Bid]], S: set[str], need: set[str],
                  total: float, budget: int = 20_000) -> dict[str, dict[str, int]] | None:
     """Quantities over the suppliers S that cost exactly `total` (charges of S plus each item's

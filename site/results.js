@@ -10,7 +10,8 @@ const T = {
     spend: "Spend by supplier", coverage: "Demand covered", considered: "Bids considered", hash: "Bid hash",
     download: "Download public.json", verifyTitle: "Check your own bid",
     verifyHelp: "If you bid in this auction, you can check with your own bid.json that it was considered, and if it won, that the published payment is what your bid asks for the awarded quantities. You need the announcement you bid on (auction.json), this page's public.json and the code of this project:",
-    optimal: "optimal", infeasible: "no award: the bids could not cover the demand", total: "total", checked: "independently checked before publishing",
+    optimal: "optimal", infeasible: "no award: the bids could not cover the demand",
+    timeLimit: "best award within the time budget, not proven optimal", gapAt: "at most {g} % above the optimum (the optimum is at least {b})", total: "total", checked: "independently checked before publishing",
     sumOk: "payments add up to the total", sumBad: "payments do NOT add up to the total", covOk: "the demand of every item is covered",
     covBad: "the demand is NOT covered for", notWon: "did not win", none2: "none", of: "of", rejected: "bids rejected (not confirmed or invalid)",
     solver: "Solver", round: "Round", announcement: "Announcement",
@@ -25,7 +26,8 @@ const T = {
     spend: "Ausgaben je Lieferant", coverage: "Gedeckter Bedarf", considered: "Berücksichtigte Gebote", hash: "Hash des Gebots",
     download: "public.json herunterladen", verifyTitle: "Eigenes Gebot prüfen",
     verifyHelp: "Wenn Sie in dieser Auktion geboten haben, können Sie mit Ihrer eigenen bid.json prüfen, dass Ihr Gebot berücksichtigt wurde und, falls es gewonnen hat, dass die veröffentlichte Zahlung dem entspricht, was Ihr Gebot für die zugeschlagenen Mengen verlangt. Sie brauchen die Ausschreibung, auf die Sie geboten haben (auction.json), die public.json dieser Seite und den Code dieses Projekts:",
-    optimal: "optimal", infeasible: "kein Zuschlag: Die Gebote konnten den Bedarf nicht decken", total: "Summe", checked: "vor der Veröffentlichung unabhängig geprüft",
+    optimal: "optimal", infeasible: "kein Zuschlag: Die Gebote konnten den Bedarf nicht decken",
+    timeLimit: "bester Zuschlag im Zeitbudget, nicht als optimal bewiesen", gapAt: "höchstens {g} % über dem Optimum (das Optimum ist mindestens {b})", total: "Summe", checked: "vor der Veröffentlichung unabhängig geprüft",
     sumOk: "die Zahlungen ergeben die Summe", sumBad: "die Zahlungen ergeben NICHT die Summe", covOk: "der Bedarf jeder Position ist gedeckt",
     covBad: "der Bedarf ist NICHT gedeckt für", notWon: "nicht gewonnen", none2: "keine", of: "von", rejected: "Gebote abgelehnt (nicht bestätigt oder ungültig)",
     solver: "Solver", round: "Runde", announcement: "Ausschreibung",
@@ -63,8 +65,12 @@ function render(id, doc) {
   $("result").hidden = false;
   $("verify").hidden = false;
   $("r-title").textContent = `${a.title} [${a.id}]`;
-  $("r-status").textContent = aw.status === "optimal"
-    ? `${t("optimal")} · ${t("total")} ${money(aw.total, a)} · ${doc.checked ? t("checked") : ""}`
+  const solved = aw.status === "optimal" || aw.status === "time-limit";
+  const gap = aw.bound != null
+    ? ` · ${t("gapAt").replace("{g}", (Number(BigInt(aw.total) - BigInt(aw.bound)) / Number(aw.total) * 100).toLocaleString(lang, { maximumFractionDigits: 2 })).replace("{b}", money(aw.bound, a))}`
+    : "";
+  $("r-status").textContent = solved
+    ? `${aw.status === "optimal" ? t("optimal") : t("timeLimit")} · ${t("total")} ${money(aw.total, a)}${gap} · ${doc.checked ? t("checked") : ""}`
     : t("infeasible");
   $("r-status").className = doc.checked ? "ok" : "warn";
 
@@ -73,7 +79,7 @@ function render(id, doc) {
   const covered = a.items.map((it) => ({ it, got: aw.winners.reduce((s, w) => s + (w.quantities[it.id] || 0), 0) }));
   const short = covered.filter((c) => c.got < c.it.quantity);
   const checks = [];
-  if (aw.status === "optimal") {
+  if (solved) {
     checks.push(el("li", sum === BigInt(aw.total) ? t("sumOk") : t("sumBad"), sum === BigInt(aw.total) ? "ok" : "bad"));
     checks.push(el("li", short.length ? `${t("covBad")} ${short.map((c) => c.it.id).join(", ")}` : t("covOk"), short.length ? "bad" : "ok"));
   }
