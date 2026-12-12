@@ -12,7 +12,7 @@ The second run of trial 52 cost less than the first because more of the question
 Trial 54 was stopped once by the account's usage limit; the questions asked before the stop were written to the
 cache again in run 2, which is why it cost more than trial 53 on the same rounds. Trial 55 asked one model only.
 
-A second table has the series that ran whole sessions of the models' own loop (trials 20, 31 and 56): sessions
+A second table has the series that ran whole sessions of the models' own loop (trials 20, 31, 56 and 57): sessions
 and cost by the tool's count, from the `sum` of their evaluations, checked against the README the same way.
 
 Check before anything is written: calls and cost of every series are those the README states (EXPECT, typed from
@@ -51,6 +51,7 @@ SESSIONS = [
     ("Single runs of repair and report in one session, 3 tasks, 3 models", 20, "round20/eigen.json", 90, 7.05),
     ("Sessions of 2 and 4 orders, sonnet and opus (without 4 probe sessions, 0.78 USD)", 31, "round31/mehrere.json", 20, 4.62),
     ("Repair and report in one session against two, 3 tasks, 3 models, 10 runs", 56, "round56/verbund.json", 270, 18.34),
+    ("The same with a control session (repair of one task, report on another) and a report alone", 57, "round57/verbund57.json", 450, 30.90),
 ]
 EXPECT = {35: (1998, 25.09), 37: (1332, 9.51), 38: (1332, 24.09), 41: (240, 11.46), 42: (3570, 53.12), 45: (1785, 29.24),
           47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70), 54: (5670, 71.88), 55: (1260, 37.63)}

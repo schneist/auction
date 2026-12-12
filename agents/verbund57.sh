@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Trial 57: one run of one arm (the arms and goals: verbund57.py).
-# Usage: verbund57.sh ARM OUT TASK OTHER BIDDER RUN CAP   ARM is zusammen, getrennt, fremd or bericht; OTHER is the
-# task the control session reports on (read by arm fremd only); CAP is the most one session may spend in USD.
+# Usage: verbund57.sh ARM OUT TASK OTHER BIDDER RUN CAP   ARM is zusammen, getrennt, fremd, bericht or daneben; OTHER is the
+# task the control session reports on (read by the arms fremd and daneben only; daneben, trial 58: the session repairs
+# and reports on TASK while OTHER lies beside it, daneben_check.sh); CAP is the most one session may spend in USD.
 # Keeps result.json and check.txt under OUT/<arm>-<task>/<BIDDER>/run-<RUN>: zusammen (check.sh of TASK), getrennt1
 # (repair; check.txt says whether the build is green), getrennt2 (report; check.sh on the whole), fremd
 # (fremd_check.sh), bericht (TASK as verbund57.py referenz leaves it; check.sh). An error is set aside as fehler.json.
@@ -13,14 +14,14 @@ set -u
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh <name> <dir> ..." >&2; exit 2; }
 [ -n "${ASE_KOSTEN:-}" ] || { echo "$0: set ASE_KOSTEN to the cost told to the user before this start" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd); arm=$1; mkdir -p "$2"; out=$(cd "$2" && pwd); task=$(cd "$3" && pwd) || exit 2; other=$(cd "$4" && pwd) || exit 2; b=$5; i=$6; cap=$7
-case "$arm" in zusammen|getrennt|fremd|bericht) ;; *) echo "ARM is zusammen, getrennt, fremd or bericht" >&2; exit 2 ;; esac
+case "$arm" in zusammen|getrennt|fremd|bericht|daneben) ;; *) echo "ARM is zusammen, getrennt, fremd, bericht or daneben" >&2; exit 2 ;; esac
 for t in "$task" "$other"; do [ -d "$t/fixture" ] && [ -f "$t/check.sh" ] && [ -f "$t/ganz.flow.json" ] || { echo "$t incomplete" >&2; exit 2; }; done
 [ -f "$here/configs/$b.json" ] || { echo "no configs/$b.json" >&2; exit 2; }
 model=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model"]["model"])' "$here/configs/$b.json") || exit 2
 name=$(basename "$task"); on=$(python3 "$here/verbund57.py" name "$other") || exit 2
 tmp=$(mktemp -d); work="$tmp/work"; extra=()
 if [ "$arm" = bericht ]; then python3 "$here/verbund57.py" referenz "$task" "$work" || exit 2; else cp -a "$task/fixture" "$work"; fi
-if [ "$arm" = fremd ]; then
+if [ "$arm" = fremd ] || [ "$arm" = daneben ]; then
   [ "$task" != "$other" ] && [ ! -e "$work/$on" ] || { echo "the other task must be another one" >&2; exit 2; }
   python3 "$here/verbund57.py" referenz "$other" "$work/$on" || exit 2; extra=("Bash(./$on/run-tests.sh)")
   (cd "$work" && bash "./$on/run-tests.sh" > /dev/null 2>&1) || { echo "the reference state of $on is not green" >&2; exit 2; }
@@ -33,7 +34,7 @@ sitzung() {
   [ -s "$run/result.json" ] && good "$run/result.json" && { echo "$b $name $arm run $i: $2 is there, not asked again" >&2; return 4; }
   [ -e "$out/budget.stop" ] && return 3
   mkdir -p "$run"
-  if [ "$2" = fremd ]; then goal=$(python3 "$here/verbund57.py" ziel "$task" fremd "$other") || return 1; else goal=$(python3 "$here/verbund57.py" ziel "$task" "$2") || return 1; fi
+  if [ "$2" = fremd ] || [ "$2" = daneben ]; then goal=$(python3 "$here/verbund57.py" ziel "$task" "$2" "$other") || return 1; else goal=$(python3 "$here/verbund57.py" ziel "$task" "$2") || return 1; fi
   (cd "$work" && claude -p "$goal" --model "$model" --output-format json --permission-mode acceptEdits --setting-sources "" \
       --max-budget-usd "$cap" --allowedTools Read Edit Write Glob Grep "Bash(./run-tests.sh)" "${extra[@]}" < /dev/null > "$run/result.json" 2> "$run/stderr.txt")
   good "$run/result.json" || { [ -e "$run/result.json" ] && mv "$run/result.json" "$run/fehler.json"; echo "$b $name $arm run $i: $2 gave no result" >&2; return 1; }
@@ -42,7 +43,8 @@ rc=0
 if [ "$arm" != getrennt ]; then
   run="$out/$arm-$name/$b/run-$i"; sitzung "$run" "$arm"; s=$?
   if [ $s -eq 0 ]; then
-    if [ "$arm" = fremd ]; then bash "$here/fremd_check.sh" "$work" "$task" "$other" > "$run/check.txt" 2>&1; else bash "$task/check.sh" "$work" done > "$run/check.txt" 2>&1; fi
+    if [ "$arm" = fremd ]; then bash "$here/fremd_check.sh" "$work" "$task" "$other" > "$run/check.txt" 2>&1
+    elif [ "$arm" = daneben ]; then bash "$here/daneben_check.sh" "$work" "$task" "$other" > "$run/check.txt" 2>&1; else bash "$task/check.sh" "$work" done > "$run/check.txt" 2>&1; fi
     echo "$b $name $arm run $i: $(tail -1 "$run/check.txt")" >&2
   elif [ $s -ne 4 ]; then rc=$s; fi
 else

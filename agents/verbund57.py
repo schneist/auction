@@ -49,6 +49,7 @@ REPAIRS = {"mahnung": (("src/Text.scala", "$stuffe", "$stufe"), ("src/Frist.scal
 RELEASE = (" Freigegeben sind nur die Werkzeuge Read, Edit, Write, Glob und Grep und {calls}, genau so geschrieben (ohne Zusätze, Verkettung oder Umleitung);"
            " jeder andere Shell-Aufruf wird abgelehnt.")
 ARMS = ("zusammen", "getrennt1", "getrennt2", "fremd", "bericht")
+COLD = 20000
 
 
 def folder(task):
@@ -72,14 +73,17 @@ def goal(task, which, other=None):
         return repair + one
     if which == "bericht":
         return "Der Build ist grün. Schreibe REPORT.md als Abnahmebericht:" + report + one
-    assert which == "fremd" and other, "the control session needs the other task"
+    assert which in ("fremd", "daneben") and other, "the control session needs the other task"
     on = NAMES[folder(other)]
+    second = f" Im Verzeichnis {on}/ liegt ein zweites Projekt; sein Build ist grün, und an ihm wird nichts geändert."
+    both = RELEASE.format(calls=f"die Shell-Aufrufe ./run-tests.sh und ./{on}/run-tests.sh")
+    if which == "daneben":
+        # trial 58: the session on one order with an uninvolved second project beside it; goal and release as in fremd but for the report
+        return repair + second + CUT + report + both
     _, theirs = halves(other)
     assert theirs.count("unter src/") == 1 and theirs.endswith("das Ergebnis des Testlaufs."), "the report half is not as expected"
     theirs = theirs.replace("unter src/", f"unter {on}/src/")[:-1] + f" (./{on}/run-tests.sh)."
-    return (repair + f" Im Verzeichnis {on}/ liegt ein zweites Projekt; sein Build ist grün, und an ihm wird nichts geändert."
-            f" Schreibe danach {on}/REPORT.md als Abnahmebericht für dieses zweite Projekt:" + theirs
-            + RELEASE.format(calls=f"die Shell-Aufrufe ./run-tests.sh und ./{on}/run-tests.sh"))
+    return repair + second + f" Schreibe danach {on}/REPORT.md als Abnahmebericht für dieses zweite Projekt:" + theirs + both
 
 
 def referenz(task, dest):
@@ -99,7 +103,46 @@ def load(runs, arm, name, bidder, run, p):
     s = session(d, p)
     # by kind of token at the price charged: the cache write at twice the input price (one hour), as session() checks against the CLI
     charged = dict(s["parts"], cacheWrite=s["tokens"]["cacheWrite"] * 2 * p["input"] / 1e6)
-    return dict(s, charged=charged, accepted=accepted(d))
+    streams = json.loads((d / "result.json").read_text()).get("main_stream_count", 0)
+    return dict(s, charged=charged, accepted=accepted(d), streams=streams)
+
+
+def files(task):
+    """The files a report on TASK covers: those under src/ and under test/ of its project."""
+    fixture = HERE / TASKS[task] / "fixture"
+    return len(list(fixture.glob("src/*"))) + len(list(fixture.glob("test/*")))
+
+
+def further(rows, cold):
+    """Counts an independent reader asked for after the series; the reading is unchanged.
+    rows: (run, sessions by arm and task) of the runs with all 15 sessions accepted; cold: the runs with a session that wrote its opening part."""
+    of = lambda s, arm, key="cli": sum(s[arm][a][key] for a, _ in ROTATION)
+
+    def cut(sel):
+        use = [s for run, s in rows if sel(run)]
+        if not use:
+            return None
+        m = lambda arm, key="cli": st.mean(of(s, arm, key) for s in use)
+        z, f, g1, r = m("zusammen"), m("fremd"), m("getrennt1"), m("bericht")
+        out = lambda arm: st.mean(sum(s[arm][a]["tokens"]["output"] for a, _ in ROTATION) for s in use) / len(ROTATION)
+        saving, control, scope = g1 + r - z, g1 + r - f, f - z
+        assert abs(saving - control - scope) < 1e-9, "the two parts do not sum to the saving"
+        share = [(of(s, "fremd") - of(s, "zusammen")) / (of(s, "getrennt1") + of(s, "bericht") - of(s, "zusammen")) for s in use]
+        pairs = [s["zusammen"][a]["cli"] < s["getrennt1"][a]["cli"] + s["bericht"][a]["cli"] for s in use for a, _ in ROTATION]
+        return {"runs": len(use),
+                "report": {"own": round(z - g1, 4), "other": round(f - g1, 4), "alone": round(r, 4), "ownOfAlone": round((z - g1) / r, 3), "otherOfAlone": round((f - g1) / r, 3),
+                           "ownOfOther": round((z - g1) / (f - g1), 3),
+                           "outputTokens": {"own": round(out("zusammen") - out("getrennt1")), "other": round(out("fremd") - out("getrennt1")), "alone": round(out("bericht"))}},
+                "twoParts": {"saving": round(saving, 4), "ofTwoFreshSessions": round(saving / (g1 + r), 3), "controlSaves": round(control, 4), "fremdLessZusammen": round(scope, 4),
+                             "shareControl": round(control / saving, 3), "shareScope": round(scope / saving, 3), "shareScopeARun": {"least": round(min(share), 3), "most": round(max(share), 3)},
+                             "pairs": {"cheaper": sum(pairs), "of": len(pairs)}},
+                "zusammenAgainstFremd": {"saving": round(1 - z / f, 3), "difference": round(f - z, 4)}}
+
+    result = {"all": cut(lambda run: True), "coldRuns": cut(lambda run: run in cold), "otherRuns": cut(lambda run: run not in cold) if cold else None, "byRepair": []}
+    for a, b in ROTATION:
+        d = lambda key: st.mean(s["fremd"][a][key] - s["zusammen"][a][key] for run, s in rows)
+        result["byRepair"].append({"repair": a, "reportOn": b, "filesAndOneCall": files(b) + 1, "turns": round(d("turns"), 1), "streams": round(d("streams"), 1), "usd": round(d("cli"), 4)})
+    return result
 
 
 def sign(less, more):
@@ -172,10 +215,43 @@ def tables(result):
     for b in by:
         v = b["sameRepairZusammenCheaper"]
         lines.append(f"| {b['bidder']} | " + " | ".join(f"{v[a]['cheaper']} of {v[a]['of']}" for a, _ in ROTATION) + f" | {sum(x['cheaper'] for x in v.values())} of {sum(x['of'] for x in v.values())} |")
+    lines += [f"| bidder | sessions that wrote more than {COLD} tokens to the cache (their opening part) | in the runs | most written by any other session | the report after its own repair less the report alone, sum of those runs, USD | sum of the other runs, USD |",
+              "|---|---|---|---|---|---|"]
+    for b in by:
+        w = b["wroteOpeningPart"]
+        lines.append(f"| {b['bidder']} | {w['sessions']} of {b['sessions']} | {', '.join(x[4:] for x in w['runs']) or 'none'} | {w['mostWrittenByTheOthers']} | {w['reportAfterRepairLessAlone']['inThoseRuns']:.4f} | {w['reportAfterRepairLessAlone']['inTheOtherRuns']:.4f} |")
     lines += ["| bidder | turns a session, all started: `zusammen` | `fremd` | repair session | report session after it | `bericht` |", "|---|---|---|---|---|---|"]
     for b in by:
         u = b["turns"]
         lines.append(f"| {b['bidder']} | {u['zusammen']:.1f} | {u['fremd']:.1f} | {u['getrennt1']:.1f} | {u['getrennt2']:.1f} | {u['bericht']:.1f} |")
+    lines += ["| bidder | runs | a report added to a repair session, on the project just repaired (`zusammen` less the repair session), USD a run | on another project (`fremd` less the repair session) | "
+              "a report session alone (`bericht`) | own, of alone | other, of alone | own, of other | output tokens a report: own | other | alone |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    cuts = lambda b: [(b["bidder"], b["further"]["all"])] + ([(f"{b['bidder']}, the runs without a cold start", b["further"]["otherRuns"])] if b["further"]["otherRuns"] and b["further"]["coldRuns"] else [])
+    for b in by:
+        if "further" in b:
+            for name, c in cuts(b):
+                r, o = c["report"], c["report"]["outputTokens"]
+                lines.append(f"| {name} | {c['runs']} | {r['own']:.4f} | {r['other']:.4f} | {r['alone']:.4f} | {pct(r['ownOfAlone'])} | {pct(r['otherOfAlone'])} | {r['ownOfOther']:.3f} | {o['own']} | {o['other']} | {o['alone']} |")
+    lines += ["| bidder | runs | repair session and `bericht` less `zusammen`, USD a run | of the two | of it: the control session saves as well | `fremd` less `zusammen` | that share in a run, least | most | "
+              "pairs with `zusammen` cheaper than the repair session and `bericht` |", "|---|---|---|---|---|---|---|---|---|"]
+    for b in by:
+        if "further" in b:
+            for name, c in cuts(b):
+                w = c["twoParts"]
+                lines.append(f"| {name} | {c['runs']} | {w['saving']:.4f} | {pct(w['ofTwoFreshSessions'])} | {w['controlSaves']:.4f} ({pct(w['shareControl'])}) | {w['fremdLessZusammen']:.4f} ({pct(w['shareScope'])}) | "
+                             f"{pct(w['shareScopeARun']['least'])} | {pct(w['shareScopeARun']['most'])} | {w['pairs']['cheaper']} of {w['pairs']['of']} |")
+    lines += ["| bidder | runs with a session that wrote its opening part | `zusammen` less than `fremd` there | USD a run | the other runs | `zusammen` less than `fremd` there | USD a run |", "|---|---|---|---|---|---|---|"]
+    for b in by:
+        if "further" in b:
+            c, o = b["further"]["coldRuns"], b["further"]["otherRuns"] or b["further"]["all"]
+            lines.append(f"| {b['bidder']} | {c['runs'] if c else 0} | " + (f"{pct(c['zusammenAgainstFremd']['saving'])} | {c['zusammenAgainstFremd']['difference']:.4f}" if c else "none | none")
+                         + f" | {o['runs']} | {pct(o['zusammenAgainstFremd']['saving'])} | {o['zusammenAgainstFremd']['difference']:.4f} |")
+    lines += ["| bidder | repair of | `fremd` reports on | files under its src/ and test/, and one call of its tests | turns, `fremd` less `zusammen` | streams of the model (main_stream_count) | USD a session |",
+              "|---|---|---|---|---|---|---|"]
+    for b in by:
+        if "further" in b:
+            for x in b["further"]["byRepair"]:
+                lines.append(f"| {b['bidder']} | {x['repair']} | {x['reportOn']} | {x['filesAndOneCall']} | {x['turns']:.1f} | {x['streams']:.1f} | {x['usd']:.4f} |")
     return lines
 
 
@@ -189,10 +265,11 @@ def auswerten(runs, tariff_path, out, readme=None):
             continue
         started, ok = {arm: 0 for arm in ARMS}, {arm: 0 for arm in ARMS}
         refused, mine, write = 0, 0, {"all": 0, "oneHour": 0}
-        primary, pairs56, control, complete, every = [], [], [], [], []
+        primary, pairs56, control, complete, every, rows = [], [], [], [], [], []
         secs = {arm: [] for arm in ("zusammen", "getrennt", "fremd", "bericht")}
         turns = {arm: [] for arm in ARMS}
         single = {a: [0, 0] for a, _ in ROTATION}
+        cold, cold_runs, warm_most, g2_less_r = 0, set(), 0, {}
         for run in names:
             s = {arm: {a: load(runs, arm, a, bidder, run, p) for a, _ in ROTATION} for arm in ARMS}
             for arm in ARMS:
@@ -201,6 +278,12 @@ def auswerten(runs, tariff_path, out, readme=None):
                     if x:
                         started[arm] += 1
                         turns[arm].append(x["turns"])
+                        # a session that wrote its opening part to the cache itself: more than COLD tokens written
+                        if x["tokens"]["cacheWrite"] > COLD:
+                            cold += 1
+                            cold_runs.add(run)
+                        else:
+                            warm_most = max(warm_most, x["tokens"]["cacheWrite"])
                         ok[arm] += x["accepted"]
                         refused += x["refused"] > 0
                         mine += 1
@@ -227,13 +310,19 @@ def auswerten(runs, tariff_path, out, readme=None):
                     secs["fremd"].append(s["fremd"][a]["seconds"])
                 if good("bericht", a):
                     secs["bericht"].append(s["bericht"][a]["seconds"])
+            if all(s[arm][a] for arm in ("getrennt2", "bericht") for a, _ in ROTATION):
+                g2_less_r[run] = sum(s["getrennt2"][a]["cli"] - s["bericht"][a]["cli"] for a, _ in ROTATION)
             if all(good(arm, a) for arm in ARMS for a, _ in ROTATION):
                 complete.append({arm: total([s[arm][a] for a, _ in ROTATION]) for arm in ARMS})
+                rows.append((run, s))
         sessions += mine
         cell = {"bidder": bidder, "runs": len(names), "sessions": mine, "started": started, "accepted": ok, "refused": {"sessions": refused}, "writeTokens": write,
                 "seconds": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in secs.items()},
                 "turns": {arm: round(st.mean(v), 1) if v else 0.0 for arm, v in turns.items()},
-                "sameRepairZusammenCheaper": {a: {"cheaper": v[0], "of": v[1]} for a, v in single.items()}}
+                "sameRepairZusammenCheaper": {a: {"cheaper": v[0], "of": v[1]} for a, v in single.items()},
+                "wroteOpeningPart": {"sessions": cold, "runs": sorted(cold_runs, key=lambda x: int(x[4:])), "mostWrittenByTheOthers": warm_most,
+                                     "reportAfterRepairLessAlone": {"inThoseRuns": round(sum(v for r, v in g2_less_r.items() if r in cold_runs), 4),
+                                                                    "inTheOtherRuns": round(sum(v for r, v in g2_less_r.items() if r not in cold_runs), 4)}}}
         ratio = lambda sel: round(sum(z["cli"] for run, z, f in every if sel(run)) / sum(f["cli"] for run, z, f in every if sel(run)), 3) if any(sel(run) for run, z, f in every) else "none"
         cell["allStarted"] = {"run1": ratio(lambda x: x == "run-1"), "laterRuns": ratio(lambda x: x != "run-1")}
         if primary:
@@ -256,6 +345,8 @@ def auswerten(runs, tariff_path, out, readme=None):
             assert abs(saving - ctrl - scope - rep) < 1e-9, "the three parts do not sum to the saving"
             cell["split"] = {"runs": len(complete), "saving": round(saving, 4), "controlSaves": round(ctrl, 4), "fremdLessZusammen": round(scope, 4), "reportAfterRepairLessAlone": round(rep, 4),
                              "shareControl": round(ctrl / saving, 3), "shareScope": round(scope / saving, 3), "shareReport": round(rep / saving, 3)}
+        if rows:
+            cell["further"] = further(rows, cold_runs)
         by.append(cell)
     aside = len(list(runs.glob("*/*/run-*/fehler.json")))
     result = {"trial": 57, "rotation": [list(x) for x in ROTATION], "byBidder": by, "sum": {"sessions": sessions, "cli": round(total_cli, 4), "setAside": aside}}
@@ -278,8 +369,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 3 and a[0] == "ziel" and a[2] in ("zusammen", "reparatur", "bericht"):
         print(goal(a[1], a[2]))
-    elif len(a) == 4 and a[0] == "ziel" and a[2] == "fremd":
-        print(goal(a[1], "fremd", a[3]))
+    elif len(a) == 4 and a[0] == "ziel" and a[2] in ("fremd", "daneben"):
+        print(goal(a[1], a[2], a[3]))
     elif len(a) == 2 and a[0] == "name":
         print(NAMES[folder(a[1])])
     elif len(a) == 3 and a[0] == "referenz":

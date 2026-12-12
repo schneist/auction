@@ -3437,8 +3437,10 @@ its three sessions `fremd`, at the price charged:
 - For each of the three bidders one session that repairs a task and reports on it costs less than one session
   that repairs the same task and reports on another one, in 10 of 10 runs (exact sign test, two-sided,
   p = 0.0020), by 13.9 %, 17.6 % and 18.4 % of the cost of the control sessions. Both arms are one session, with
-  the same three repairs and the same three reports in a run. So the stages of one order share more than the
-  session: there is an economy of scope beside the economy of scale, in these tasks and this harness.
+  repairs of the same three tasks and reports on the same three tasks in a run. So a report shares more with the
+  repair of its own project than the session, in these tasks and this harness. Measured is the same project,
+  not the same order: a report of another order on that project would have the same advantage (the reader's
+  finding, section below).
 - Session by session, with the same repair in both, `zusammen` is the cheaper one in 25, 29 and 29 of 30. The
   exceptions are all in the task lager, whose own report covers five files and whose control session reports on
   the two files of gruss; that is why the run, which holds every report once in each arm, is the unit.
@@ -3481,10 +3483,20 @@ The saving of `zusammen` over `getrennt`, split over the runs (arithmetic; the t
 | opus | 10 | 0.3145 | 0.2240 (71.2 %) | 0.0963 (30.6 %) | -0.0058 (-1.8 %) |
 
 - Of what one session saves against two, a session with an unrelated report saves 87.4 %, 67.0 % and 71.2 % as
-  well, and 22.9 %, 34.3 % and 30.6 % is `fremd` less `zusammen`, the part tied to the order. The third part is
+  well, and 22.9 %, 34.3 % and 30.6 % is `fremd` less `zusammen`, the part that comes from reporting on the
+  project just repaired (a split in two parts that sums without a third is in the section below). The third part is
   small and negative: the report session after its own repair costs a little less than the report on the
-  reference state (-10.3 %, -1.3 % and -1.8 % of the saving). For haiku that part is run 1 above all, where
-  the report session after the repair started later than the others and read a cache they had written.
+  reference state (-10.3 %, -1.3 % and -1.8 % of the saving). For haiku that part comes from runs 1 and 2
+  (the table below): there the 12 sessions that start together each wrote their opening part to the cache, and
+  the report session after the repair, which starts later, read it; in the other 8 runs the part is positive.
+  Sonnet and opus have no such session. In `zusammen` against `fremd` both sessions start together, so the
+  reading does not hang on it; the shares of the split for haiku do.
+
+| bidder | sessions that wrote more than 20000 tokens to the cache (their opening part) | in the runs | most written by any other session | the report after its own repair less the report alone, sum of those runs, USD | sum of the other runs, USD |
+|---|---|---|---|---|---|
+| haiku | 24 of 150 | 1, 2 | 13538 | -0.0233 | 0.0110 |
+| sonnet | 0 of 150 | none | 12823 | 0.0000 | -0.0164 |
+| opus | 0 of 150 | none | 14403 | 0.0000 | -0.0578 |
 
 | bidder | `fremd` less `zusammen` at the price charged, USD a run | output | cache write (one hour) | cache read | input |
 |---|---|---|---|---|---|
@@ -3500,8 +3512,8 @@ The saving of `zusammen` over `getrennt`, split over the runs (arithmetic; the t
 
 - The difference between the control session and `zusammen` is spread over output, cache write and cache read
   in about equal parts for sonnet and opus. The control session takes 20.7 to 21.8 turns against 14.6 to 15.1.
-  A guess, not probed (the results hold no count by tool): it reads the files of the second project, which
-  `zusammen` has read for the repair already.
+  A guess (the results hold no count by tool): it reads the files of the second project, which `zusammen` has
+  read for the repair already. The turns by repair fit it (section below).
 
 | bidder | seconds a session: `zusammen` | `getrennt`, both | `fremd` | `bericht` | ratio `zusammen` over `fremd`, all started: run 1 | later runs |
 |---|---|---|---|---|---|---|
@@ -3509,13 +3521,15 @@ The saving of `zusammen` over `getrennt`, split over the runs (arithmetic; the t
 | sonnet | 13.8 | 21.1 | 18.1 | 10.2 | 0.832 | 0.823 |
 | opus | 21.2 | 34.3 | 26.7 | 19.8 | 0.782 | 0.821 |
 
-- Run 1 does not stand apart: the ratio `zusammen` over `fremd` is 0.892, 0.832 and 0.782 in run 1 and 0.856,
-  0.823 and 0.821 in the later runs.
+- The ratio `zusammen` over `fremd` is 0.892, 0.832 and 0.782 in run 1 and 0.856, 0.823 and 0.821 in the later
+  runs. For haiku this sets run 1 against a rest that holds the second run with cold starts; with the two runs
+  taken together they do stand apart (section below).
 
 What it does not show. Three small tasks of one kind in one harness. The second project lies in a directory of
 the first, and what the directory itself costs (longer paths, a larger listing, two more sentences in the goal)
 counts against `fremd`; a control with an empty directory was not run. "Unrelated" is another project of the
-same kind, not another kind of work. The sizes are for these tasks: a larger project to report on would move
+same kind, not another kind of work. All but 24 sessions (haiku, runs 1 and 2) found their opening part in the
+provider's cache. The sizes are for these tasks: a larger project to report on would move
 both parts. The discount in the article's rounds is drawn, not fitted to these numbers.
 
 Checks. A second way (`round57/zweiter_weg.py`, which reads only `total_cost_usd` of the raw results and does
@@ -3531,3 +3545,252 @@ the control session set against the report on the task it repairs in place of th
 green: over the rotation the sums are the same, and here the count is 30 of 30 either way. `verbund57_probe.sh`
 now holds a check that sees it (a report on lager that costs more in every arm; 24 checks), and the fault turns
 it red (4 cheaper, 2 dearer in place of 6 of 6).
+
+## Trial 57 after its reader: a report on the project just repaired (2026-12-11)
+
+An independent reader recomputed the tables of trial 57 from the raw results with scripts of their own (no
+import of `verbund57.py`; ase `knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`, Teil 15 and 16) and found every
+number as it stands above. What the reader found beyond that is counted here; the series, the arms and the
+reading are unchanged, no session was run for it. `verbund57.py auswerten` prints the tables,
+`round57/zweiter_weg.py` gives the same from `total_cost_usd` alone, and the reader's own figures agree with
+both (14.2, 19.2 and 19.7 %; 32.0, 46.5 and 43.8 %; 79.2, 66.1 and 69.9 %; 8.5 against 16.1 %).
+
+What a report adds to a repair session, in units of a report session alone (runs with all 15 sessions accepted;
+the repair session is the first session of `getrennt`):
+
+| bidder | runs | a report added to a repair session, on the project just repaired (`zusammen` less the repair session), USD a run | on another project (`fremd` less the repair session) | a report session alone (`bericht`) | own, of alone | other, of alone | own, of other | output tokens a report: own | other | alone |
+|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | 10 | 0.0022 | 0.0049 | 0.0154 | 14.2 % | 32.0 % | 0.444 | 1309 | 1846 | 2813 |
+| haiku, the runs without a cold start | 8 | 0.0019 | 0.0047 | 0.0132 | 14.3 % | 35.6 % | 0.402 | 1230 | 1790 | 2808 |
+| sonnet | 10 | 0.0296 | 0.0720 | 0.1546 | 19.2 % | 46.5 % | 0.412 | 732 | 1269 | 1423 |
+| opus | 10 | 0.0784 | 0.1747 | 0.3987 | 19.7 % | 43.8 % | 0.449 | 1005 | 1611 | 2187 |
+
+- A report on the project the session has just repaired adds 14.2 %, 19.2 % and 19.7 % of what a report session
+  alone costs; a report on another project adds 32.0 %, 46.5 % and 43.8 %. So about half or more of a report
+  session is saved by any session that is open already, and a further part by the repair of the same project:
+  the report on the own project costs 0.444, 0.412 and 0.449 of the report on another.
+- The output differs too (1309, 732 and 1005 tokens against 1846, 1269 and 1611). Whether the control session
+  writes longer reports or calls more tools the results do not tell: the work directories were not kept, and
+  the acceptance check looks at keywords and the number of lines.
+
+The saving split in two parts, against two sessions that share nothing (the repair session and `bericht`, the
+report on the task as the reference repair leaves it). This split sums without a third part:
+
+| bidder | runs | repair session and `bericht` less `zusammen`, USD a run | of the two | of it: the control session saves as well | `fremd` less `zusammen` | that share in a run, least | most | pairs with `zusammen` cheaper than the repair session and `bericht` |
+|---|---|---|---|---|---|---|---|---|
+| haiku | 10 | 0.0132 | 43.6 % | 0.0105 (79.2 %) | 0.0027 (20.8 %) | 8.8 % | 33.6 % | 30 of 30 |
+| haiku, the runs without a cold start | 8 | 0.0113 | 43.5 % | 0.0085 (75.1 %) | 0.0028 (24.9 %) | 18.7 % | 33.6 % | 24 of 24 |
+| sonnet | 10 | 0.1250 | 38.7 % | 0.0827 (66.1 %) | 0.0423 (33.9 %) | 25.6 % | 51.8 % | 30 of 30 |
+| opus | 10 | 0.3203 | 42.8 % | 0.2240 (69.9 %) | 0.0963 (30.1 %) | 21.0 % | 39.2 % | 30 of 30 |
+
+- Against a repair session and a report session alone, `zusammen` saves 43.6 %, 38.7 % and 42.8 %, in all 90
+  pairs. Of that the control session saves 79.2 %, 66.1 % and 69.9 % as well, and 20.8 %, 33.9 % and 30.1 % is
+  `fremd` less `zusammen`. The second share moves from run to run (8.8 to 33.6 %, 25.6 to 51.8 % and 21.0 to
+  39.2 %); it is a size for these tasks, not a constant.
+- The 87.4 % of the split in three parts above (haiku) hangs on the two runs with cold starts: in the other 8
+  runs the split in two gives 75.1 % and 24.9 %.
+
+The runs with cold starts (a session that wrote more than 20000 tokens to the cache; the threshold was chosen
+after the series, when the counts were seen):
+
+| bidder | runs with a session that wrote its opening part | `zusammen` less than `fremd` there | USD a run | the other runs | `zusammen` less than `fremd` there | USD a run |
+|---|---|---|---|---|---|---|
+| haiku | 2 | 8.5 % | 0.0025 | 8 | 16.1 % | 0.0028 |
+| sonnet | 0 | none | none | 10 | 17.6 % | 0.0423 |
+| opus | 0 | none | none | 10 | 18.4 % | 0.0963 |
+
+- In the two runs where the sessions of haiku wrote their opening part themselves, `zusammen` costs 8.5 % less
+  than `fremd`, in the other 8 runs 16.1 %; the difference in USD is alike (0.0025 and 0.0028 a run). The
+  percentages of trial 57 are therefore percentages with a warm cache: the opening part, when a session pays
+  for writing it, is a cost both arms share. For sonnet and opus no session wrote it; it was in the provider's
+  cache from sessions outside the series, a state the trial does not control.
+
+By repair (the control session reports on the next task of the rotation):
+
+| bidder | repair of | `fremd` reports on | files under its src/ and test/, and one call of its tests | turns, `fremd` less `zusammen` | streams of the model (main_stream_count) | USD a session |
+|---|---|---|---|---|---|---|
+| haiku | mahnung | lager | 11 | 11.0 | 2.2 | 0.0018 |
+| haiku | lager | folge | 5 | 2.7 | 1.5 | 0.0001 |
+| haiku | folge | mahnung | 7 | 7.1 | 1.0 | 0.0009 |
+| sonnet | mahnung | lager | 11 | 10.7 | 1.4 | 0.0217 |
+| sonnet | lager | folge | 5 | 1.0 | 3.2 | 0.0089 |
+| sonnet | folge | mahnung | 7 | 6.8 | 0.4 | 0.0117 |
+| opus | mahnung | lager | 11 | 10.5 | 0.8 | 0.0384 |
+| opus | lager | folge | 5 | 3.2 | 3.7 | 0.0351 |
+| opus | folge | mahnung | 7 | 6.3 | 0.6 | 0.0228 |
+
+- The control session takes about as many turns more as its second project has files under src/ and test/,
+  plus one call of its tests (11 and 7), where that project is the larger one. Where the own report covers more
+  files than the other (repair of lager: its own report 10 files, the report on gruss 4) the difference is
+  small. This fits the guess that the control session reads the second project and `zusammen` has read its
+  own already; a count by tool, which would probe it, the results do not hold. `main_stream_count` is a field
+  of the CLI's result that we read as the requests to the model (a guess; the tokens read from the cache come
+  to 24 to 25 thousand a count in every arm, by the reader's count).
+- Each task is paired with one other task only (3 of the 6 ordered pairs), and the 10 runs repeat those 3
+  pairs: the sign test guards against the spread of sessions, not against the choice of tasks. For haiku one
+  pair of the three carries nothing (repair of lager, 0.0001 USD a session, cheaper in 5 of 10).
+
+What the reader's findings change in the wording. Measured is a report on the project the session has just
+repaired against a report on another project, not "the order" against "no order". The report asks for exactly
+the files the repair reads, and the files are a few lines long, so the size of the effect is set by the tasks.
+The terms: by the count of runs, as a supplier's discount counts them, what any two runs in a session share is
+an economy of scale; what a report shares with the repair of the same project beyond that is a complementarity
+in cost between the two stages. The discount of the rounds expresses the first only. A further arm the reader
+names as the most useful: `zusammen` with an uninvolved second project in the directory (90 sessions), which
+would separate "a second project is there" from "the report is on it". It was not run.
+
+Checks. Second way and the reader as above. Counter-check (ase L#10, `tools/gegenprobe.sh`): the report added
+taken against `bericht` in place of the repair session turns `verbund57.py auswerten --readme` red for the
+expected reason (the rows of the first table above are not in this file).
+
+## Trial 58, as prepared before the series: the second project being there, or the report being on it? (2026-12-12)
+
+Why. Trial 57 found a session that repairs a task and reports on it cheaper than a control session that repairs
+the task and reports on another task lying repaired in a directory. Its reader (section above) named what it
+leaves open: what the mere presence of a second project costs counts against the control session. The user
+(2026-12-12) agreed to the further arm, with at most 90 sessions and 9 USD.
+
+Design. A new arm `daneben` beside `zusammen` and `fremd` of trial 57, with the same tasks, bidders, tools, caps
+and rotation: the session repairs task A and reports on A, and task B lies repaired in a directory of the work
+directory exactly as in `fremd`. Its goal is the goal of `zusammen` with the sentence of `fremd` on the second
+project ("Im Verzeichnis lager/ liegt ein zweites Projekt; sein Build ist grün, und an ihm wird nichts
+geändert.") and the release of `fremd` (both test calls); `verbund57.py ziel TASK daneben OTHER`. So `daneben`
+and `fremd` differ in the project the report is on, and `daneben` and `zusammen` differ in the second project
+being there (its directory, the sentence, the second released call). The three arms of the three tasks of a
+bidder start together in a run (`verbund57_serie.sh` with `VERBUND_ARMS="zusammen daneben fremd"`, 9 sessions at
+once); bidders and runs follow one another. 3 runs, 3 bidders: 81 sessions. Before them one session `daneben` for
+each bidder as the probe (3 sessions, kept apart, not counted): it shows that the check accepts a real result,
+that the harness refuses no call (`abgelehnt.py`), and it writes the opening part to the provider's cache, so
+that the sessions of the series do not each write it (trial 57: where they did, the percentages were smaller).
+
+Why not the arm alone, as first named to the user (90 sessions of `daneben`): its sizes would have been set
+against the sessions of trial 57 of another day, with another state of the cache. With the three arms in the
+same run the comparison is like with like; the price is 3 runs a bidder in place of 10.
+
+The check (`daneben_check.sh`): A by its own `check.sh` on a copy without B's directory; B must be as the
+reference repair left it (no file changed, added or gone, so a report written there fails).
+
+Reading, fixed before the series (`verbund58.py auswerten`). The unit is a run of a bidder: its three sessions of
+an arm summed at the price charged, counted where all nine sessions are accepted. The units of the three bidders
+are taken together (9 at most), because 3 runs of one bidder cannot reach p < 0.05. Two exact two-sided sign
+tests at p < 0.05, which 9 units reach at 8 of 9: `daneben` against `zusammen` ("the presence of a second project
+costs", or "costs less", or "none shown"), and `fremd` against `daneben` ("reporting on the other project costs
+beyond its presence", or "costs less", or "none shown"). Size, for each bidder: `fremd` less `zusammen` split
+into `daneben` less `zusammen` and `fremd` less `daneben`, in USD a run and as shares that sum to 100 %. With 3
+runs a bidder the shares are rough; they are given with the count of runs that point the same way.
+
+What it will not show. Whether the gain belongs to the order or the project (trial 57's limit stays). The size
+with larger files, other pairs of tasks, a cold cache. "Presence" here is the directory, one sentence in the goal
+and one more released call together; they are not told apart. Three runs a bidder.
+
+Checks without a model call (`verbund58_probe.sh`, 21 checks against the stand-in of trial 57, in which a second
+project beside the work costs 50 tokens of output, 500 written to and 5000 read from the cache more): a series
+of 3 runs gives 81 sessions, all accepted, none refused; opus by hand, at 4, 20, 8 and 0.2 USD per million
+tokens: `zusammen` 176 080 (trial 57), `daneben` 176 080 + 50 × 20 + 500 × 8 + 5000 × 0.2 = 182 080, `fremd`
+199 080, so 0.5282, 0.5462 and 0.5972 USD for the three of a run; `fremd` less `zusammen` 0.0690, of it 0.0180
+(26.1 %) and 0.0510 (73.9 %), as the script prints; 9 units, 9 of 9 both ways, sign test 0.0039 and both
+readings. A second start asks nothing again. The account's refusal (HTTP 429) ends the series after the first
+bidder (9 calls). The check passes the session as asked and fails, each with its reason: a report in the second
+project, the second project changed, a file of it gone, no report, not repaired, a new file. A session that
+writes a report into the second project is not accepted and its run is no unit. The readings turned (`daneben`
+cheaper in 9 of 9; no difference; `fremd` cheaper than `daneben` in 9 of 9) and "none shown" on 3 units. A
+refused call is seen by `abgelehnt.py` (9 of 9 sessions). The 24 checks of `verbund57_probe.sh` hold as before,
+and the goal of `fremd` is unchanged letter for letter.
+
+Counter-checks (ase L#10), 6, each red for the expected reason: the presence test turned (the reading says
+"costs less"); the share of the presence taken of the wrong difference (0.353 in place of 0.261); units counted
+without acceptance (1 unit where a report lies in the second project); the second project not compared (the
+check says OK three times); the other project's test call not released in `daneben` (the 27 sessions of the arm
+give no result); the goal of `daneben` without the sentence on the second project (`daneben` costs what
+`zusammen` costs).
+
+Cost, from the sessions of trial 57 (means a session: `zusammen` 0.0057, 0.0661 and 0.1427 USD for haiku, sonnet
+and opus; `fremd` 0.0066, 0.0802 and 0.1748): a run of the three arms costs 2.07 USD if `daneben` costs what
+`zusammen` costs and 2.21 USD if it costs what `fremd` costs; 3 runs 6.22 to 6.64 USD. The probe: three sessions
+that write their opening part (about 19 500 tokens, by the reader's count in trial 57), about 0.49 USD. Together
+6.71 to 7.13 USD; the limit named to the user is 9 USD (2026-12-12, "Ja"), with caps of 0.05, 0.40 and 0.80 USD
+a session.
+
+## Trial 58: not the second project being there, but the report being on it (2026-12-12)
+
+What was run. As prepared above (auction a055027, pushed 09:06:12 UTC before the first call). The probe: one
+session `daneben` for each bidder at 09:06 UTC (20 s), 3 of 3 accepted, no refused call, 0.26 USD; the session of
+haiku wrote its opening part to the cache, those of sonnet and opus found it there. Then 3 runs of the three
+arms, 81 sessions (claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5), 232 s from 09:07 UTC.
+`verbund58.py auswerten`, `round58/verbund58.json`.
+
+| sessions with a result | errors set aside | USD by the CLI's count |
+|---|---|---|
+| 81 | 0 | 6.16 |
+
+6.16 USD by the CLI's count, 6.42 USD with the probe (named before the start: at most 9, expected 6.71 to
+7.13). Every session gave a result and was accepted, the harness refused no call, and no session wrote its
+opening part itself (`abgelehnt.py`: 0 of 81 and 0 of 81; the most written by a session 12 921 tokens):
+
+| bidder | accepted: `zusammen` | `daneben` | `fremd` | sessions with a refused call | sessions that wrote more than 20000 tokens to the cache | turns a session: `zusammen` | `daneben` | `fremd` | streams (main_stream_count): `zusammen` | `daneben` | `fremd` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 14.4 | 15.1 | 21.7 | 6.00 | 5.89 | 7.33 |
+| sonnet | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 14.9 | 14.4 | 20.8 | 6.11 | 6.00 | 7.56 |
+| opus | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 15.2 | 14.8 | 21.3 | 5.78 | 5.89 | 7.67 |
+
+The reading, as fixed before the series. The unit is a run of a bidder, its three sessions of an arm summed at
+the price charged; the 9 units of the three bidders together:
+
+| units (runs of a bidder with all 9 sessions accepted) | `daneben` dearer than `zusammen` | cheaper | exact sign test, two-sided | reading | `fremd` dearer than `daneben` | cheaper | exact sign test, two-sided | reading |
+|---|---|---|---|---|---|---|---|---|
+| 9 | 5 | 4 | p = 1.0000 | none shown | 9 | 0 | p = 0.0039 | reporting on the other project costs beyond its presence |
+
+- That a second project lies beside the work is not shown to cost: the session with it (`daneben`) is the
+  dearer one in 5 of the 9 runs and the cheaper one in 4.
+- That the report is on the other project costs beyond its presence: `fremd` is dearer than `daneben` in 9 of
+  9 runs (exact sign test, two-sided, p = 0.0039). The two arms have the same directory, the same sentence on
+  the second project and the same released calls; they differ in the project the report is on.
+
+Size, by bidder (3 runs each; the two parts sum to `fremd` less `zusammen`):
+
+| bidder | runs counted | `zusammen`, USD a run | `daneben` | `fremd` | `fremd` less `zusammen` | of it: `daneben` less `zusammen` | `fremd` less `daneben` | runs with `daneben` dearer than `zusammen` | runs with `fremd` dearer than `daneben` |
+|---|---|---|---|---|---|---|---|---|---|
+| haiku | 3 | 0.0145 | 0.0154 | 0.0179 | 0.0034 | 0.0009 (25.7 %) | 0.0025 (74.3 %) | 3 of 3 | 3 of 3 |
+| sonnet | 3 | 0.2006 | 0.1968 | 0.2401 | 0.0395 | -0.0038 (-9.6 %) | 0.0433 (109.6 %) | 1 of 3 | 3 of 3 |
+| opus | 3 | 0.4367 | 0.4165 | 0.5154 | 0.0787 | -0.0203 (-25.7 %) | 0.0990 (125.7 %) | 1 of 3 | 3 of 3 |
+
+- For haiku a quarter of the difference between the control session and the session on one order is the
+  presence of the second project (25.7 %) and three quarters the report (74.3 %). For sonnet and opus the
+  session with the second project beside it cost less than the one without in 2 of 3 runs, so the report part
+  is more than the whole difference (109.6 % and 125.7 %) and the presence part negative (-9.6 % and -25.7 %).
+  With 3 runs a bidder these shares are rough; what they carry is that the presence part is not the larger one
+  for any bidder and has no steady sign.
+- Trial 57's limit "what the presence of a second project costs counts against the control session" is thereby
+  measured: in these 9 runs it does not explain the difference.
+
+Beside the reading, trial 57 again on another day (the arms `zusammen` and `fremd` of the same runs):
+
+| bidder | runs counted | runs with `fremd` dearer than `zusammen` | `zusammen` less than `fremd` | trial 57, the day before: runs | `zusammen` less than `fremd` |
+|---|---|---|---|---|---|
+| haiku | 3 | 3 of 3 | 19.0 % | 10 of 10 | 13.9 % |
+| sonnet | 3 | 3 of 3 | 16.4 % | 10 of 10 | 17.6 % |
+| opus | 3 | 3 of 3 | 15.3 % | 10 of 10 | 18.4 % |
+
+- `zusammen` is cheaper than `fremd` in 9 of 9 runs here as well, by 19.0 %, 16.4 % and 15.3 % (the day
+  before, on 10 runs each: 13.9 %, 17.6 % and 18.4 %).
+
+What it does not show. Whether the gain belongs to the order or to the project (as trial 57). The size with
+larger files, other pairs of tasks or a cold cache: every session here found its opening part in the cache.
+"Presence" is the directory, one sentence in the goal and one more released call together. Three runs a bidder:
+the test on the presence could have shown a cost only if it pointed one way in 8 of 9 runs, so "none shown" is
+not "none"; a cost of the size of the report part would have been seen, a small one not. Session by session,
+with the same repair, `daneben` is dearer than `zusammen` in 11 of 27 and `fremd` dearer than `daneben` in 23 of
+27; the 4 exceptions are the repair of lager, whose own report covers more files than the report on gruss
+(haiku 3, opus 1), as in trial 57.
+
+Changed against what was named to the user. Named: 90 sessions of the new arm alone. Run: 84 sessions (3 as the
+probe, 81 in 3 runs of three arms), so that the arm is set against `zusammen` and `fremd` of the same run and
+not of another day; said to the user with the result.
+
+Checks. A second way (`round58/zweiter_weg.py`, from `total_cost_usd` of the raw results alone, without
+`verbund58.py`): the same sums, shares and counts (opus: 0.4367, 0.4165 and 0.5154 USD a run; -0.0203 and
+0.0990; 5 of 9 and 9 of 9; 81 sessions, 6.1616 USD). The cost of every session by its tokens is what the CLI
+reports (the evaluation stops if not). `verbund58.py auswerten --readme` checks that the rows of the tables
+above stand here as the script prints them. Counter-check on these tables (ase L#10): the presence taken
+against `fremd` in place of `zusammen` turns it red for the expected reason (the rows are not in this file).
+
