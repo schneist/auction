@@ -3710,3 +3710,87 @@ and opus; `fremd` 0.0066, 0.0802 and 0.1748): a run of the three arms costs 2.07
 that write their opening part (about 19 500 tokens, by the reader's count in trial 57), about 0.49 USD. Together
 6.71 to 7.13 USD; the limit named to the user is 9 USD (2026-12-12, "Ja"), with caps of 0.05, 0.40 and 0.80 USD
 a session.
+
+## Trial 58: not the second project being there, but the report being on it (2026-12-12)
+
+What was run. As prepared above (auction a055027, pushed 09:06:12 UTC before the first call). The probe: one
+session `daneben` for each bidder at 09:06 UTC (20 s), 3 of 3 accepted, no refused call, 0.26 USD; the session of
+haiku wrote its opening part to the cache, those of sonnet and opus found it there. Then 3 runs of the three
+arms, 81 sessions (claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5), 232 s from 09:07 UTC.
+`verbund58.py auswerten`, `round58/verbund58.json`.
+
+| sessions with a result | errors set aside | USD by the CLI's count |
+|---|---|---|
+| 81 | 0 | 6.16 |
+
+6.16 USD by the CLI's count, 6.42 USD with the probe (named before the start: at most 9, expected 6.71 to
+7.13). Every session gave a result and was accepted, the harness refused no call, and no session wrote its
+opening part itself (`abgelehnt.py`: 0 of 81 and 0 of 81; the most written by a session 12 921 tokens):
+
+| bidder | accepted: `zusammen` | `daneben` | `fremd` | sessions with a refused call | sessions that wrote more than 20000 tokens to the cache | turns a session: `zusammen` | `daneben` | `fremd` | streams (main_stream_count): `zusammen` | `daneben` | `fremd` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 14.4 | 15.1 | 21.7 | 6.00 | 5.89 | 7.33 |
+| sonnet | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 14.9 | 14.4 | 20.8 | 6.11 | 6.00 | 7.56 |
+| opus | 9 of 9 | 9 of 9 | 9 of 9 | 0 of 27 | 0 of 27 | 15.2 | 14.8 | 21.3 | 5.78 | 5.89 | 7.67 |
+
+The reading, as fixed before the series. The unit is a run of a bidder, its three sessions of an arm summed at
+the price charged; the 9 units of the three bidders together:
+
+| units (runs of a bidder with all 9 sessions accepted) | `daneben` dearer than `zusammen` | cheaper | exact sign test, two-sided | reading | `fremd` dearer than `daneben` | cheaper | exact sign test, two-sided | reading |
+|---|---|---|---|---|---|---|---|---|
+| 9 | 5 | 4 | p = 1.0000 | none shown | 9 | 0 | p = 0.0039 | reporting on the other project costs beyond its presence |
+
+- That a second project lies beside the work is not shown to cost: the session with it (`daneben`) is the
+  dearer one in 5 of the 9 runs and the cheaper one in 4.
+- That the report is on the other project costs beyond its presence: `fremd` is dearer than `daneben` in 9 of
+  9 runs (exact sign test, two-sided, p = 0.0039). The two arms have the same directory, the same sentence on
+  the second project and the same released calls; they differ in the project the report is on.
+
+Size, by bidder (3 runs each; the two parts sum to `fremd` less `zusammen`):
+
+| bidder | runs counted | `zusammen`, USD a run | `daneben` | `fremd` | `fremd` less `zusammen` | of it: `daneben` less `zusammen` | `fremd` less `daneben` | runs with `daneben` dearer than `zusammen` | runs with `fremd` dearer than `daneben` |
+|---|---|---|---|---|---|---|---|---|---|
+| haiku | 3 | 0.0145 | 0.0154 | 0.0179 | 0.0034 | 0.0009 (25.7 %) | 0.0025 (74.3 %) | 3 of 3 | 3 of 3 |
+| sonnet | 3 | 0.2006 | 0.1968 | 0.2401 | 0.0395 | -0.0038 (-9.6 %) | 0.0433 (109.6 %) | 1 of 3 | 3 of 3 |
+| opus | 3 | 0.4367 | 0.4165 | 0.5154 | 0.0787 | -0.0203 (-25.7 %) | 0.0990 (125.7 %) | 1 of 3 | 3 of 3 |
+
+- For haiku a quarter of the difference between the control session and the session on one order is the
+  presence of the second project (25.7 %) and three quarters the report (74.3 %). For sonnet and opus the
+  session with the second project beside it cost less than the one without in 2 of 3 runs, so the report part
+  is more than the whole difference (109.6 % and 125.7 %) and the presence part negative (-9.6 % and -25.7 %).
+  With 3 runs a bidder these shares are rough; what they carry is that the presence part is not the larger one
+  for any bidder and has no steady sign.
+- Trial 57's limit "what the presence of a second project costs counts against the control session" is thereby
+  measured: in these 9 runs it does not explain the difference.
+
+Beside the reading, trial 57 again on another day (the arms `zusammen` and `fremd` of the same runs):
+
+| bidder | runs counted | runs with `fremd` dearer than `zusammen` | `zusammen` less than `fremd` | trial 57, the day before: runs | `zusammen` less than `fremd` |
+|---|---|---|---|---|---|
+| haiku | 3 | 3 of 3 | 19.0 % | 10 of 10 | 13.9 % |
+| sonnet | 3 | 3 of 3 | 16.4 % | 10 of 10 | 17.6 % |
+| opus | 3 | 3 of 3 | 15.3 % | 10 of 10 | 18.4 % |
+
+- `zusammen` is cheaper than `fremd` in 9 of 9 runs here as well, by 19.0 %, 16.4 % and 15.3 % (the day
+  before, on 10 runs each: 13.9 %, 17.6 % and 18.4 %).
+
+What it does not show. Whether the gain belongs to the order or to the project (as trial 57). The size with
+larger files, other pairs of tasks or a cold cache: every session here found its opening part in the cache.
+"Presence" is the directory, one sentence in the goal and one more released call together. Three runs a bidder:
+the test on the presence could have shown a cost only if it pointed one way in 8 of 9 runs, so "none shown" is
+not "none"; a cost of the size of the report part would have been seen, a small one not. Session by session,
+with the same repair, `daneben` is dearer than `zusammen` in 11 of 27 and `fremd` dearer than `daneben` in 23 of
+27; the 4 exceptions are the repair of lager, whose own report covers more files than the report on gruss
+(haiku 3, opus 1), as in trial 57.
+
+Changed against what was named to the user. Named: 90 sessions of the new arm alone. Run: 84 sessions (3 as the
+probe, 81 in 3 runs of three arms), so that the arm is set against `zusammen` and `fremd` of the same run and
+not of another day; said to the user with the result.
+
+Checks. A second way (`round58/zweiter_weg.py`, from `total_cost_usd` of the raw results alone, without
+`verbund58.py`): the same sums, shares and counts (opus: 0.4367, 0.4165 and 0.5154 USD a run; -0.0203 and
+0.0990; 5 of 9 and 9 of 9; 81 sessions, 6.1616 USD). The cost of every session by its tokens is what the CLI
+reports (the evaluation stops if not). `verbund58.py auswerten --readme` checks that the rows of the tables
+above stand here as the script prints them. Counter-check on these tables (ase L#10): the presence taken
+against `fremd` in place of `zusammen` turns it red for the expected reason (the rows are not in this file).
+
