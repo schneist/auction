@@ -3,6 +3,7 @@
 # (verbund57.sh: 12 at once, 15 sessions), so that the arms of a run of a bidder see the same minutes; one bidder
 # after the other, one run after the other. The control session of a task reports on the task after it in
 # verbund57.py ROTATION.
+# VERBUND_ARMS names other arms than the four of trial 57 (trial 58: "zusammen daneben fremd", 9 sessions at once).
 # Usage: verbund57_serie.sh OUT N LIMIT CAP_HAIKU CAP_SONNET CAP_OPUS [BIDDER ...]   (bidders default: haiku sonnet opus)
 # LIMIT in USD, by the CLI's own count: no run starts if what is spent under OUT plus 1.5 times the dearest run so
 # far would pass it (the first run always starts; a session cannot pass its CAP).
@@ -38,7 +39,7 @@ for i in $(seq 1 "$n"); do
     pids=()
     for pair in "${rotation[@]}"; do
       read -r task other <<< "$pair"
-      for arm in zusammen getrennt fremd bericht; do bash "$here/verbund57.sh" "$arm" "$out" "$here/$task" "$here/$other" "$b" "$i" "${cap[$b]}" & pids+=($!); done
+      for arm in ${VERBUND_ARMS:-zusammen getrennt fremd bericht}; do bash "$here/verbund57.sh" "$arm" "$out" "$here/$task" "$here/$other" "$b" "$i" "${cap[$b]}" & pids+=($!); done
     done
     for p in "${pids[@]}"; do wait "$p"; s=$?; [ $s -eq 0 ] || { [ $s -eq 3 ] && rc=3 || { [ $rc -eq 3 ] || rc=1; }; }; done
     [ $rc -eq 3 ] && { echo "run $i: stopped by the cost guard" >&2; exit 3; }

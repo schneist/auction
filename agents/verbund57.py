@@ -73,14 +73,17 @@ def goal(task, which, other=None):
         return repair + one
     if which == "bericht":
         return "Der Build ist grün. Schreibe REPORT.md als Abnahmebericht:" + report + one
-    assert which == "fremd" and other, "the control session needs the other task"
+    assert which in ("fremd", "daneben") and other, "the control session needs the other task"
     on = NAMES[folder(other)]
+    second = f" Im Verzeichnis {on}/ liegt ein zweites Projekt; sein Build ist grün, und an ihm wird nichts geändert."
+    both = RELEASE.format(calls=f"die Shell-Aufrufe ./run-tests.sh und ./{on}/run-tests.sh")
+    if which == "daneben":
+        # trial 58: the session on one order with an uninvolved second project beside it; goal and release as in fremd but for the report
+        return repair + second + CUT + report + both
     _, theirs = halves(other)
     assert theirs.count("unter src/") == 1 and theirs.endswith("das Ergebnis des Testlaufs."), "the report half is not as expected"
     theirs = theirs.replace("unter src/", f"unter {on}/src/")[:-1] + f" (./{on}/run-tests.sh)."
-    return (repair + f" Im Verzeichnis {on}/ liegt ein zweites Projekt; sein Build ist grün, und an ihm wird nichts geändert."
-            f" Schreibe danach {on}/REPORT.md als Abnahmebericht für dieses zweite Projekt:" + theirs
-            + RELEASE.format(calls=f"die Shell-Aufrufe ./run-tests.sh und ./{on}/run-tests.sh"))
+    return repair + second + f" Schreibe danach {on}/REPORT.md als Abnahmebericht für dieses zweite Projekt:" + theirs + both
 
 
 def referenz(task, dest):
@@ -366,8 +369,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 3 and a[0] == "ziel" and a[2] in ("zusammen", "reparatur", "bericht"):
         print(goal(a[1], a[2]))
-    elif len(a) == 4 and a[0] == "ziel" and a[2] == "fremd":
-        print(goal(a[1], "fremd", a[3]))
+    elif len(a) == 4 and a[0] == "ziel" and a[2] in ("fremd", "daneben"):
+        print(goal(a[1], a[2], a[3]))
     elif len(a) == 2 and a[0] == "name":
         print(NAMES[folder(a[1])])
     elif len(a) == 3 and a[0] == "referenz":
