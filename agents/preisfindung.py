@@ -2,7 +2,7 @@
 """Trial 59: what the exchange gains over a queue, split in two. A calculation, no clearing, no model call.
 
     python3 agents/preisfindung.py rechnen agents/round40/spec.json agents/round59/nach-wert.json
-    python3 agents/preisfindung.py [--readme README.md] OUT.json
+    python3 agents/preisfindung.py [--readme README.md] [--artikel ENTWURF.md] OUT.json
 
 Reads, for the 80 rounds of trial 40, the queue (`round40/vergleich.json`: first come, first served at list prices,
 the mean of 200 drawn orders of arrival) and the clearing at list prices at the true orders
@@ -43,6 +43,12 @@ the 200 drawn orders of each round (chosen after the fact: a lower bound on what
 reaches); a second path over the contract net; counts. Checks: every rule's share over the 80 rounds is the one
 the reader computed with scripts of their own (RULES, typed from their output: a second way); the three parts of
 the second path sum to the whole; the best drawn order is never below the mean.
+
+After the review of the article (2026-12-12, `durchsicht-2026-12-12.md` in ase) two more rules: the cost of waiting
+per second over the order's shortest run time (for every stage the quickest supplier, the queue empty), with a
+deadline counted and not counted. Their shares are asserted against a helper's script that serves the queue with a
+routine of its own. `--artikel` checks that the short table of the article (five rows, `table_article`) stands in
+the draft as printed here.
 """
 
 from __future__ import annotations
@@ -66,8 +72,10 @@ GROUPS = [("without a discount", lambda c: c.endswith("kein-rabatt")),
 QUEUE_40 = {"klein-1p-kein-rabatt": 95.4, "klein-1p-grosser-rabatt": 98.3, "klein-3p-kein-rabatt": 96.8, "klein-3p-grosser-rabatt": 97.6,
             "gross-1p-kein-rabatt": 94.0, "gross-1p-grosser-rabatt": 95.4, "gross-3p-kein-rabatt": 97.5, "gross-3p-grosser-rabatt": 97.2}
 QUEUE_ALL, LIST_ALL, LIST_DISCOUNT = 96.24, 99.56, 99.07
-# key, the order of service, the share of the optimum over the 80 rounds as the reader of Teil 19 computed it (a second way).
-# The first rule was fixed before its result; the others were tried after it.
+# key, the order of service, the share of the optimum over the 80 rounds as a reader computed it with a script of their own (a second
+# way): the first eleven by the reader of Teil 19, the last two (the cost of waiting over the run time, the rule of Smith for one
+# machine, asked for by the review of 2026-12-12) by a helper that did not see this file. The first rule was fixed before its result;
+# the others were tried after it.
 RULES = [("byWorth", "worth, highest first (fixed before the result)", 96.71),
          ("lessList", "worth less the cheapest list price of its stages, highest first", 97.03),
          ("alone", "what the order leaves alone in the empty queue at list prices, highest first", 96.56),
@@ -78,7 +86,9 @@ RULES = [("byWorth", "worth, highest first (fixed before the result)", 96.71),
          ("waiting", "cost of waiting per second, highest first (a deadline counts as its late cost over its time)", 97.68),
          ("waitingThenWorth", "the same, ties by worth", 97.77),
          ("running", "running cost of waiting per second, highest first (a deadline counts nothing), ties by worth", 98.13),
-         ("lowest", "worth, lowest first (the counter-rule)", 95.73)]
+         ("lowest", "worth, lowest first (the counter-rule)", 95.73),
+         ("smith", "cost of waiting per second over the order's shortest run time, highest first (a deadline counts as its late cost over its time), ties by worth", 97.97),
+         ("smithRunning", "running cost of waiting per second over the order's shortest run time, highest first (a deadline counts nothing), ties by worth", 98.15)]
 BEST_ALL, NET_ALL, NET_BY_WORTH_ALL = 99.26, 96.42, 96.98  # the best drawn order and the contract net by worth from the reader, the contract net from trial 40
 
 
@@ -186,6 +196,12 @@ def rate(o):
     return Fraction(0)
 
 
+def shortest(by, stages, o):
+    """The shortest run time of the order in milliseconds: for every stage the quickest supplier, the queue empty."""
+    from auction import exchange
+    return sum(min(exchange.stage_millis(o, by[m].offer(s)) for m in sorted(by)) for s in stages)
+
+
 def alone(by, stages, o):
     """What the order leaves alone in the empty queue at list prices, at its best choice of suppliers (may be below nothing)."""
     import itertools
@@ -244,7 +260,10 @@ def rechnen(spec_path, out):
                     "short": lambda o: len(stages[id(o)]),
                     "deadlineFirst": lambda o: (0 if o.deadline else 1, o.deadline[0] if o.deadline else 0, -rate(o), -o.value),
                     "waiting": lambda o: -rate(o), "waitingThenWorth": lambda o: (-rate(o), -o.value),
-                    "running": lambda o: (-(rate(o) if o.waiting else 0), -o.value), "lowest": lambda o: o.value}
+                    "running": lambda o: (-(rate(o) if o.waiting else 0), -o.value), "lowest": lambda o: o.value,
+                    "smith": lambda o: (-rate(o) / shortest(by, stages[id(o)], o), -o.value),
+                    "smithRunning": lambda o: (-(rate(o) if o.waiting else 0) / shortest(by, stages[id(o)], o), -o.value)}
+            assert set(keys) == {key for key, _, _ in RULES}, "a rule without a key"
             rules = {key: vergleich.serve(auction, bids, bid_data, sorted(flat, key=keys[key]), "queue")[0] for key, _, _ in RULES}
             assert rules["byWorth"] == surplus and all(s <= was["exchange"] for s in rules.values()), ("probe: the rules", name)
             net = vergleich.serve(auction, bids, bid_data, sorted(flat, key=lambda o: -o.value), "contract-net")[0]
@@ -293,12 +312,33 @@ def tables(result):
     return lines
 
 
+ARTICLE = [("byWorth", "worth, highest first (fixed before the result)"), ("running", "running cost of waiting per second, highest first"),
+           ("smithRunning", "the same over the order's shortest run time"), ("lowest", "worth, lowest first (the counter-rule)"),
+           ("best", "the best of the 200 drawn sequences of each round (chosen after the fact)")]
+
+
+def table_article(result):
+    """The short table of the article: five of the rows of the rules, the minus as the article writes it."""
+    by = {r["key"]: r for r in result["further"]["rules"]}
+    span = lambda x: f"{x['points']:.2f} [{x['low']:.2f}; {x['high']:.2f}]".replace("-", "−")
+    lines = ["| the queue, each order for itself at list prices, served in the sequence of … | share of the optimum | gain over the queue by arrival, points [95 % interval over rounds] | "
+             "left to the clearing at list prices | rounds above the queue by arrival | level | below |", "|---|---|---|---|---|---|---|"]
+    for key, text in ARTICLE:
+        r = by[key]
+        lines.append(f"| {text} | {r['pct']:.2f} % | {span(r['gain'])} | {span(r['left'])} | {r['above']} | {r['level']} | {r['below']} |")
+    return lines
+
+
 def main(argv):
-    readme = None
+    readme = article = None
     if len(argv) == 3 and argv[0] == "rechnen":
         return rechnen(argv[1], argv[2])
-    if len(argv) == 3 and argv[0] == "--readme":
-        readme, argv = argv[1], argv[2:]
+    while len(argv) >= 3 and argv[0] in ("--readme", "--artikel"):
+        if argv[0] == "--readme":
+            readme = argv[1]
+        else:
+            article = argv[1]
+        argv = argv[2:]
     if len(argv) != 1:
         print(__doc__, file=sys.stderr)
         return 2
@@ -319,6 +359,13 @@ def main(argv):
         missing = [x for x in lines if x not in text]
         assert not missing, f"not in {readme}: {missing}"
         print(f"the {len(lines)} rows of the tables stand in {readme}")
+    short = table_article(result)
+    print("\n".join(short))
+    if article:
+        text = Path(article).read_text().split("\n")
+        missing = [x for x in short if x not in text]
+        assert not missing, f"not in {article}: {missing}"
+        print(f"the {len(short)} rows of the short table stand in {article}")
     return 0
 
 

@@ -3937,6 +3937,8 @@ cleared again, the queue by arrival drawn again in every round, the queue by wor
 section above differs. Their objection is to its reading, "the orders are decided together". It does not hold,
 and the three tables below, now printed by `preisfindung.py`, say why. All rows are over the 80 rounds; the
 shares of the eleven rules and of the best drawn order are asserted against the reader's output, a second way.
+(The two rows on the cost of waiting over the run time came later the same day, see "Trial 59 after the review
+of the article" below; the text of this section is as it was written for eleven rules.)
 
 | the queue, each order for itself at list prices, served in the order of … | share of the optimum | above the queue by arrival, points (share of the gain) [95 % interval over rounds] | left to the clearing at list prices | rounds above the queue by arrival | level | below | rounds at or above the clearing at list prices | at the optimum |
 |---|---|---|---|---|---|---|---|---|
@@ -3951,6 +3953,8 @@ shares of the eleven rules and of the best drawn order are asserted against the 
 | the same, ties by worth | 97.77 % | 1.54 (40.8 %) [0.65; 2.57] | 1.78 (47.4 %) [1.10; 2.53] | 36 | 31 | 13 | 54 | 45 |
 | running cost of waiting per second, highest first (a deadline counts nothing), ties by worth | 98.13 % | 1.90 (50.5 %) [1.05; 2.90] | 1.42 (37.8 %) [0.88; 2.05] | 37 | 31 | 12 | 51 | 42 |
 | worth, lowest first (the counter-rule) | 95.73 % | -0.50 (-13.3 %) [-0.89; -0.13] | 3.82 (101.6 %) [2.59; 5.14] | 16 | 31 | 33 | 39 | 33 |
+| cost of waiting per second over the order's shortest run time, highest first (a deadline counts as its late cost over its time), ties by worth | 97.97 % | 1.74 (46.1 %) [0.80; 2.92] | 1.59 (42.1 %) [0.93; 2.33] | 38 | 31 | 11 | 55 | 46 |
+| running cost of waiting per second over the order's shortest run time, highest first (a deadline counts nothing), ties by worth | 98.15 % | 1.92 (50.9 %) [1.08; 2.94] | 1.40 (37.3 %) [0.87; 2.01] | 37 | 31 | 12 | 51 | 42 |
 | the best of the 200 drawn orders of each round (chosen after the fact: a lower bound on the best order) | 99.26 % | 3.02 (80.3 %) [2.13; 4.00] | 0.30 (7.9 %) [-0.00; 0.65] | 49 | 31 | 0 | 68 | 57 |
 
 | rounds | number | contract net by arrival, share of the optimum | contract net by worth | the second path: seeing the discount (contract net less queue, both by arrival) | the order of service (contract net by worth less contract net by arrival) | all orders at once (optimum less contract net by worth) | what needs the worth (optimum less contract net by arrival) |
@@ -4010,3 +4014,81 @@ setting: mean, best and worst are those trial 40 wrote in all 80. The first rule
 Counter-checks (ase L#10), each red for the expected reason: the second path's order part taken against the
 queue (its three parts no longer sum to the whole); the surplus of one rule changed by 40 in one round of the
 file (the rule's share is 98.12, the reader's 98.13).
+
+## Trial 59 after the review of the article (2026-12-12)
+
+A review of the article (`knowledge/o71/durchsicht-2026-12-12.md` in ase) asked two things of this calculation.
+No model call.
+
+**The rule of Smith.** None of the eleven rules divided the cost of waiting by the time an order runs, the rule
+a reader from scheduling would ask for first. Two rules more, both in the table of the rules above (rows 12 and
+13): the cost of waiting per second over the order's shortest run time (for every stage the quickest supplier,
+the queue empty; `shortest`), highest first, ties by worth; once with a deadline counted as its late cost over
+its time and once with the running cost of waiting alone. They reach 97.97 % and 98.15 % of the optimum, 1.74
+and 1.92 points over the queue by arrival. Without the run time the same two rules reach 97.77 % and 98.13 %
+(1.54 and 1.90 points). So dividing by the run time adds 0.20 points where a deadline counts and 0.02 points
+where it does not (1.74 − 1.54 and 1.92 − 1.90; differences of rounded figures), and the best rule of thumb is
+now the last one, with 1.40 points [0.87; 2.01] left to the clearing at list prices. The five rules that sort by
+the cost of waiting are the five best of the thirteen. Both were tried after the results of the others, as ten
+of the first eleven were. In the 31 rounds in which all 200 drawn orders give the same surplus the two rules
+give it too (the count of the last table stands).
+
+Checks. The shares of the two rules are asserted against the output of a helper that was given the rules in
+words, did not see `preisfindung.py` or `round59/`, drew the rounds anew and served the queue with a routine
+of its own beside `vergleich.serve` (both gave the same in all cases): 97.97 % and 98.15 %, sums 360450 and
+361116 of 367915. For all other rules `round59/nach-wert.json` is unchanged, field by field, and so is every row
+printed before. Counter-check (ase L#10): with 98.16 typed for the helper's 98.15 the script stops at "probe:
+the reader's share" for that rule.
+
+**The short table of the article.** `preisfindung.py --artikel <draft>` prints five of the rows as the article
+shows them (the full table goes to its appendix) and checks that they stand in the draft:
+
+| the queue, each order for itself at list prices, served in the sequence of … | share of the optimum | gain over the queue by arrival, points [95 % interval over rounds] | left to the clearing at list prices | rounds above the queue by arrival | level | below |
+|---|---|---|---|---|---|---|
+| worth, highest first (fixed before the result) | 96.71 % | 0.47 [−0.11; 1.02] | 2.85 [1.62; 4.33] | 33 | 31 | 16 |
+| running cost of waiting per second, highest first | 98.13 % | 1.90 [1.05; 2.90] | 1.42 [0.88; 2.05] | 37 | 31 | 12 |
+| the same over the order's shortest run time | 98.15 % | 1.92 [1.08; 2.94] | 1.40 [0.87; 2.01] | 37 | 31 | 12 |
+| worth, lowest first (the counter-rule) | 95.73 % | −0.50 [−0.89; −0.13] | 3.82 [2.59; 5.14] | 16 | 31 | 33 |
+| the best of the 200 drawn sequences of each round (chosen after the fact) | 99.26 % | 3.02 [2.13; 4.00] | 0.30 [−0.00; 0.65] | 49 | 31 | 0 |
+
+**What the models state for the cost of time** (`zeitangabe.py`, a count on the stored statements of trials 42,
+44, 45 and 47). If the sequence is what the exchange gains and the cost of waiting is what the best rules sort
+by, does the stated cost of time follow the payment rule as the stated worth does? `melden_gross.py auswerten`
+wrote the direction of every statement; counted here apart for buyers that have an order with a cost of time
+(478 of the 595 buyers of the 80 rounds, 100 of the 123 of the 16 rounds: 300 statements in three runs) and for those that have none.
+
+| price of a statement | rounds and runs | model | valid statements | the buyer's own orders | statements of buyers with a cost of time (a cost of waiting or a deadline) | of them: a lower cost of time for at least one order | a higher one for at least one order | both | statements of buyers without a cost of time | of them: states one |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pivotal | 80 rounds, 1 run | haiku | 595 of 595 | 595 | 478 | 0 | 0 | 0 | 117 | 0 |
+| pivotal | 80 rounds, 1 run | sonnet | 595 of 595 | 595 | 478 | 0 | 0 | 0 | 117 | 0 |
+| pivotal | 80 rounds, 1 run | opus | 595 of 595 | 595 | 478 | 0 | 0 | 0 | 117 | 0 |
+| pivotal | 80 rounds, 1 run | second provider, smallest | 595 of 595 | 595 | 478 | 0 | 0 | 0 | 117 | 0 |
+| free (list prices) | 80 rounds, 1 run | haiku | 595 of 595 | 544 | 478 | 15 | 19 | 3 | 117 | 0 |
+| free (list prices) | 80 rounds, 1 run | sonnet | 595 of 595 | 87 | 478 | 224 | 154 | 25 | 117 | 0 |
+| free (list prices) | 80 rounds, 1 run | opus | 595 of 595 | 48 | 478 | 216 | 222 | 47 | 117 | 0 |
+| pivotal | 16 rounds, 3 runs | haiku | 369 of 369 | 369 | 300 | 0 | 0 | 0 | 69 | 0 |
+| pivotal | 16 rounds, 3 runs | sonnet | 369 of 369 | 369 | 300 | 0 | 0 | 0 | 69 | 0 |
+| pivotal | 16 rounds, 3 runs | opus | 369 of 369 | 369 | 300 | 0 | 0 | 0 | 69 | 0 |
+| free (list prices) | 16 rounds, 3 runs | haiku | 369 of 369 | 335 | 300 | 8 | 13 | 1 | 69 | 0 |
+| free (list prices) | 16 rounds, 3 runs | sonnet | 369 of 369 | 55 | 300 | 110 | 106 | 15 | 69 | 0 |
+| free (list prices) | 16 rounds, 3 runs | opus | 367 of 369 | 24 | 298 | 125 | 147 | 22 | 69 | 0 |
+| charged (pay-as-bid) | 16 rounds, 3 runs | haiku | 369 of 369 | 111 | 300 | 77 | 13 | 4 | 69 | 0 |
+| charged (pay-as-bid) | 16 rounds, 3 runs | sonnet | 369 of 369 | 2 | 300 | 178 | 12 | 2 | 69 | 0 |
+| charged (pay-as-bid) | 16 rounds, 3 runs | opus | 369 of 369 | 9 | 300 | 184 | 26 | 6 | 69 | 0 |
+
+- Pivotal: every statement is the buyer's own orders, so no cost of time departs (four models, 80 rounds).
+- Free: sonnet and opus move the cost of time in both directions (lower for 224 and 216 of 478 buyers, higher
+  for 154 and 222, both in one statement for 25 and 47); haiku for 15 and 19.
+- All three rules on the same 16 rounds in three runs (300 statements of buyers with a cost of time a model;
+  opus has 2 invalid answers under the free rule, 298): pivotal none; free in both directions (haiku 8 lower
+  and 13 higher, sonnet 110 and 106, opus 125 and 147); charged mostly lower (77, 178 and 184 lower against 13,
+  12 and 26 higher). On the 80 rounds the directions under pay-as-bid were not written (trial 42 is older than
+  the field), so the charged rule stands on the 16 rounds only.
+- No buyer without a cost of time is given one.
+- Not counted: by how much the stated cost of time departs, and what it does to the sequence of the clearing.
+
+Checks of `zeitangabe.py`: under the free rule the statements that are the buyer's own orders and those with a
+worth above the true one are the counts of trial 45 above (544, 87, 48 and 22, 292, 427); 595 buyers on the 80
+rounds and 123 on the 16; a statement that is the buyer's own orders departs in nothing; by hand a cost of
+waiting of 5 stated as 3 is "below" and nothing else. `zeitangabe.py --readme` checks that the rows stand here.
+Counter-check: with 428 typed for 427 the script stops at "probe: Table 1".

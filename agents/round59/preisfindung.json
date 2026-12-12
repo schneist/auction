@@ -423,6 +423,50 @@
     "atOptimum": 33
    },
    {
+    "key": "smith",
+    "order": "cost of waiting per second over the order's shortest run time, highest first (a deadline counts as its late cost over its time), ties by worth",
+    "pct": 97.97,
+    "gain": {
+     "points": 1.74,
+     "low": 0.8,
+     "high": 2.92,
+     "share": 46.1
+    },
+    "left": {
+     "points": 1.59,
+     "low": 0.93,
+     "high": 2.33,
+     "share": 42.1
+    },
+    "above": 38,
+    "level": 31,
+    "below": 11,
+    "atList": 55,
+    "atOptimum": 46
+   },
+   {
+    "key": "smithRunning",
+    "order": "running cost of waiting per second over the order's shortest run time, highest first (a deadline counts nothing), ties by worth",
+    "pct": 98.15,
+    "gain": {
+     "points": 1.92,
+     "low": 1.08,
+     "high": 2.94,
+     "share": 50.9
+    },
+    "left": {
+     "points": 1.4,
+     "low": 0.87,
+     "high": 2.01,
+     "share": 37.3
+    },
+    "above": 37,
+    "level": 31,
+    "below": 12,
+    "atList": 51,
+    "atOptimum": 42
+   },
+   {
     "key": "best",
     "order": "the best of the 200 drawn orders of each round (chosen after the fact: a lower bound on the best order)",
     "pct": 99.26,

@@ -17,7 +17,9 @@
     "waiting": 2172,
     "waitingThenWorth": 2172,
     "running": 1967,
-    "lowest": 1941
+    "lowest": 1941,
+    "smith": 2172,
+    "smithRunning": 1967
    },
    "netByWorth": 1967,
    "arrivalVariance": "97803939/9950"
@@ -38,7 +40,9 @@
     "waiting": 6914,
     "waitingThenWorth": 6914,
     "running": 6909,
-    "lowest": 6588
+    "lowest": 6588,
+    "smith": 6914,
+    "smithRunning": 6909
    },
    "netByWorth": 6909,
    "arrivalVariance": "1427522751/39800"
@@ -59,7 +63,9 @@
     "waiting": 4366,
     "waitingThenWorth": 4366,
     "running": 4390,
-    "lowest": 4463
+    "lowest": 4463,
+    "smith": 4539,
+    "smithRunning": 4390
    },
    "netByWorth": 4324,
    "arrivalVariance": "37495752/4975"
@@ -80,7 +86,9 @@
     "waiting": 3354,
     "waitingThenWorth": 3354,
     "running": 3354,
-    "lowest": 3049
+    "lowest": 3049,
+    "smith": 3354,
+    "smithRunning": 3354
    },
    "netByWorth": 3354,
    "arrivalVariance": "4149204/199"
@@ -101,7 +109,9 @@
     "waiting": 1974,
     "waitingThenWorth": 1974,
     "running": 1974,
-    "lowest": 1868
+    "lowest": 1868,
+    "smith": 1974,
+    "smithRunning": 1974
    },
    "netByWorth": 1974,
    "arrivalVariance": "13994438/4975"
@@ -122,7 +132,9 @@
     "waiting": 5303,
     "waitingThenWorth": 5303,
     "running": 5303,
-    "lowest": 4942
+    "lowest": 4942,
+    "smith": 5303,
+    "smithRunning": 5303
    },
    "netByWorth": 4995,
    "arrivalVariance": "692332799/39800"
@@ -143,7 +155,9 @@
     "waiting": 4338,
     "waitingThenWorth": 4338,
     "running": 4330,
-    "lowest": 4044
+    "lowest": 4044,
+    "smith": 4338,
+    "smithRunning": 4330
    },
    "netByWorth": 4112,
    "arrivalVariance": "45324967/1592"
@@ -164,7 +178,9 @@
     "waiting": 4688,
     "waitingThenWorth": 4688,
     "running": 4759,
-    "lowest": 4595
+    "lowest": 4595,
+    "smith": 4688,
+    "smithRunning": 4759
    },
    "netByWorth": 4748,
    "arrivalVariance": "121567671/39800"
@@ -185,7 +201,9 @@
     "waiting": 5351,
     "waitingThenWorth": 5351,
     "running": 5351,
-    "lowest": 5333
+    "lowest": 5333,
+    "smith": 5351,
+    "smithRunning": 5351
    },
    "netByWorth": 5351,
    "arrivalVariance": "803439/9950"
@@ -206,7 +224,9 @@
     "waiting": 4774,
     "waitingThenWorth": 4774,
     "running": 4774,
-    "lowest": 4774
+    "lowest": 4774,
+    "smith": 4774,
+    "smithRunning": 4774
    },
    "netByWorth": 4774,
    "arrivalVariance": "0"
@@ -227,7 +247,9 @@
     "waiting": 2616,
     "waitingThenWorth": 2616,
     "running": 2616,
-    "lowest": 2616
+    "lowest": 2616,
+    "smith": 2616,
+    "smithRunning": 2616
    },
    "netByWorth": 2616,
    "arrivalVariance": "0"
@@ -248,7 +270,9 @@
     "waiting": 3423,
     "waitingThenWorth": 3423,
     "running": 3423,
-    "lowest": 3423
+    "lowest": 3423,
+    "smith": 3423,
+    "smithRunning": 3423
    },
    "netByWorth": 3463,
    "arrivalVariance": "0"
@@ -269,7 +293,9 @@
     "waiting": 882,
     "waitingThenWorth": 882,
     "running": 882,
-    "lowest": 827
+    "lowest": 827,
+    "smith": 827,
+    "smithRunning": 882
    },
    "netByWorth": 882,
    "arrivalVariance": "819999/398"
@@ -290,7 +316,9 @@
     "waiting": 2962,
     "waitingThenWorth": 2962,
     "running": 2962,
-    "lowest": 2932
+    "lowest": 2932,
+    "smith": 2962,
+    "smithRunning": 2962
    },
    "netByWorth": 2962,
    "arrivalVariance": "39375/398"
@@ -311,7 +339,9 @@
     "waiting": 804,
     "waitingThenWorth": 804,
     "running": 804,
-    "lowest": 804
+    "lowest": 804,
+    "smith": 804,
+    "smithRunning": 804
    },
    "netByWorth": 804,
    "arrivalVariance": "0"
@@ -332,7 +362,9 @@
     "waiting": 3966,
     "waitingThenWorth": 3966,
     "running": 3966,
-    "lowest": 3966
+    "lowest": 3966,
+    "smith": 3966,
+    "smithRunning": 3966
    },
    "netByWorth": 3966,
    "arrivalVariance": "0"
@@ -353,7 +385,9 @@
     "waiting": 1624,
     "waitingThenWorth": 1624,
     "running": 1624,
-    "lowest": 1597
+    "lowest": 1597,
+    "smith": 1624,
+    "smithRunning": 1624
    },
    "netByWorth": 1614,
    "arrivalVariance": "5071151/39800"
@@ -374,7 +408,9 @@
     "waiting": 2067,
     "waitingThenWorth": 2067,
     "running": 2067,
-    "lowest": 2067
+    "lowest": 2067,
+    "smith": 2067,
+    "smithRunning": 2067
    },
    "netByWorth": 2067,
    "arrivalVariance": "0"
@@ -395,7 +431,9 @@
     "waiting": 7387,
     "waitingThenWorth": 7387,
     "running": 7449,
-    "lowest": 7382
+    "lowest": 7382,
+    "smith": 7387,
+    "smithRunning": 7449
    },
    "netByWorth": 7470,
    "arrivalVariance": "42600071/9950"
@@ -416,7 +454,9 @@
     "waiting": 3000,
     "waitingThenWorth": 3000,
     "running": 3000,
-    "lowest": 3035
+    "lowest": 3035,
+    "smith": 3035,
+    "smithRunning": 3000
    },
    "netByWorth": 3000,
    "arrivalVariance": "454279/1592"
@@ -437,7 +477,9 @@
     "waiting": 3563,
     "waitingThenWorth": 3563,
     "running": 3563,
-    "lowest": 2910
+    "lowest": 2910,
+    "smith": 3771,
+    "smithRunning": 3614
    },
    "netByWorth": 3560,
    "arrivalVariance": "2748567951/39800"
@@ -458,7 +500,9 @@
     "waiting": 3348,
     "waitingThenWorth": 3348,
     "running": 3348,
-    "lowest": 3348
+    "lowest": 3348,
+    "smith": 3348,
+    "smithRunning": 3348
    },
    "netByWorth": 3348,
    "arrivalVariance": "0"
@@ -479,7 +523,9 @@
     "waiting": 3503,
     "waitingThenWorth": 3503,
     "running": 3503,
-    "lowest": 3503
+    "lowest": 3503,
+    "smith": 3503,
+    "smithRunning": 3503
    },
    "netByWorth": 3476,
    "arrivalVariance": "1524771/9950"
@@ -500,7 +546,9 @@
     "waiting": 3107,
     "waitingThenWorth": 3107,
     "running": 3107,
-    "lowest": 3107
+    "lowest": 3107,
+    "smith": 3107,
+    "smithRunning": 3107
    },
    "netByWorth": 3107,
    "arrivalVariance": "0"
@@ -521,7 +569,9 @@
     "waiting": 601,
     "waitingThenWorth": 601,
     "running": 601,
-    "lowest": 601
+    "lowest": 601,
+    "smith": 601,
+    "smithRunning": 601
    },
    "netByWorth": 601,
    "arrivalVariance": "0"
@@ -542,7 +592,9 @@
     "waiting": 4338,
     "waitingThenWorth": 4338,
     "running": 4338,
-    "lowest": 4385
+    "lowest": 4385,
+    "smith": 4526,
+    "smithRunning": 4338
    },
    "netByWorth": 4338,
    "arrivalVariance": "282378679/39800"
@@ -563,7 +615,9 @@
     "waiting": 3706,
     "waitingThenWorth": 3706,
     "running": 3706,
-    "lowest": 3706
+    "lowest": 3706,
+    "smith": 3706,
+    "smithRunning": 3706
    },
    "netByWorth": 3706,
    "arrivalVariance": "0"
@@ -584,7 +638,9 @@
     "waiting": 4188,
     "waitingThenWorth": 4188,
     "running": 4188,
-    "lowest": 3695
+    "lowest": 3695,
+    "smith": 4188,
+    "smithRunning": 4188
    },
    "netByWorth": 4188,
    "arrivalVariance": "1035655439/39800"
@@ -605,7 +661,9 @@
     "waiting": 4309,
     "waitingThenWorth": 4309,
     "running": 4309,
-    "lowest": 4314
+    "lowest": 4314,
+    "smith": 4309,
+    "smithRunning": 4309
    },
    "netByWorth": 4009,
    "arrivalVariance": "22631975/1592"
@@ -626,7 +684,9 @@
     "waiting": 4541,
     "waitingThenWorth": 4541,
     "running": 4541,
-    "lowest": 4541
+    "lowest": 4541,
+    "smith": 4541,
+    "smithRunning": 4541
    },
    "netByWorth": 4541,
    "arrivalVariance": "0"
@@ -647,7 +707,9 @@
     "waiting": 1746,
     "waitingThenWorth": 1746,
     "running": 1746,
-    "lowest": 1746
+    "lowest": 1746,
+    "smith": 1746,
+    "smithRunning": 1746
    },
    "netByWorth": 1785,
    "arrivalVariance": "0"
@@ -668,7 +730,9 @@
     "waiting": 1085,
     "waitingThenWorth": 1085,
     "running": 1085,
-    "lowest": 1085
+    "lowest": 1085,
+    "smith": 1085,
+    "smithRunning": 1085
    },
    "netByWorth": 1085,
    "arrivalVariance": "0"
@@ -689,7 +753,9 @@
     "waiting": 2133,
     "waitingThenWorth": 2133,
     "running": 2133,
-    "lowest": 2133
+    "lowest": 2133,
+    "smith": 2133,
+    "smithRunning": 2133
    },
    "netByWorth": 2137,
    "arrivalVariance": "0"
@@ -710,7 +776,9 @@
     "waiting": 2232,
     "waitingThenWorth": 2232,
     "running": 2232,
-    "lowest": 2232
+    "lowest": 2232,
+    "smith": 2232,
+    "smithRunning": 2232
    },
    "netByWorth": 2232,
    "arrivalVariance": "0"
@@ -731,7 +799,9 @@
     "waiting": 4079,
     "waitingThenWorth": 4079,
     "running": 4007,
-    "lowest": 3920
+    "lowest": 3920,
+    "smith": 4079,
+    "smithRunning": 4007
    },
    "netByWorth": 3928,
    "arrivalVariance": "287696471/39800"
@@ -752,7 +822,9 @@
     "waiting": 1569,
     "waitingThenWorth": 1569,
     "running": 1569,
-    "lowest": 1569
+    "lowest": 1569,
+    "smith": 1569,
+    "smithRunning": 1569
    },
    "netByWorth": 1579,
    "arrivalVariance": "0"
@@ -773,7 +845,9 @@
     "waiting": 2440,
     "waitingThenWorth": 2440,
     "running": 2061,
-    "lowest": 2077
+    "lowest": 2077,
+    "smith": 2440,
+    "smithRunning": 2061
    },
    "netByWorth": 2061,
    "arrivalVariance": "332844171/9950"
@@ -794,7 +868,9 @@
     "waiting": 3630,
     "waitingThenWorth": 3630,
     "running": 3630,
-    "lowest": 3786
+    "lowest": 3786,
+    "smith": 3630,
+    "smithRunning": 3630
    },
    "netByWorth": 3812,
    "arrivalVariance": "34676528/4975"
@@ -815,7 +891,9 @@
     "waiting": 1809,
     "waitingThenWorth": 1809,
     "running": 1809,
-    "lowest": 1809
+    "lowest": 1809,
+    "smith": 1809,
+    "smithRunning": 1809
    },
    "netByWorth": 1809,
    "arrivalVariance": "0"
@@ -836,7 +914,9 @@
     "waiting": 2809,
     "waitingThenWorth": 2809,
     "running": 2809,
-    "lowest": 2809
+    "lowest": 2809,
+    "smith": 2809,
+    "smithRunning": 2809
    },
    "netByWorth": 2809,
    "arrivalVariance": "0"
@@ -857,7 +937,9 @@
     "waiting": 3908,
     "waitingThenWorth": 3908,
     "running": 4539,
-    "lowest": 3990
+    "lowest": 3990,
+    "smith": 3922,
+    "smithRunning": 4539
    },
    "netByWorth": 3871,
    "arrivalVariance": "159401498/4975"
@@ -878,7 +960,9 @@
     "waiting": 6314,
     "waitingThenWorth": 6314,
     "running": 6314,
-    "lowest": 6568
+    "lowest": 6568,
+    "smith": 6314,
+    "smithRunning": 6314
    },
    "netByWorth": 6314,
    "arrivalVariance": "60085022/4975"
@@ -899,7 +983,9 @@
     "waiting": 3464,
     "waitingThenWorth": 3464,
     "running": 3464,
-    "lowest": 3464
+    "lowest": 3464,
+    "smith": 3464,
+    "smithRunning": 3464
    },
    "netByWorth": 3464,
    "arrivalVariance": "0"
@@ -920,7 +1006,9 @@
     "waiting": 2868,
     "waitingThenWorth": 2868,
     "running": 2868,
-    "lowest": 2868
+    "lowest": 2868,
+    "smith": 2868,
+    "smithRunning": 2868
    },
    "netByWorth": 2868,
    "arrivalVariance": "0"
@@ -941,7 +1029,9 @@
     "waiting": 4136,
     "waitingThenWorth": 4320,
     "running": 4794,
-    "lowest": 4390
+    "lowest": 4390,
+    "smith": 4320,
+    "smithRunning": 4794
    },
    "netByWorth": 4648,
    "arrivalVariance": "269975659/9950"
@@ -962,7 +1052,9 @@
     "waiting": 4916,
     "waitingThenWorth": 4916,
     "running": 4916,
-    "lowest": 4664
+    "lowest": 4664,
+    "smith": 4916,
+    "smithRunning": 4916
    },
    "netByWorth": 4916,
    "arrivalVariance": "1619352/199"
@@ -983,7 +1075,9 @@
     "waiting": 4457,
     "waitingThenWorth": 4457,
     "running": 4482,
-    "lowest": 4451
+    "lowest": 4451,
+    "smith": 4457,
+    "smithRunning": 4482
    },
    "netByWorth": 4482,
    "arrivalVariance": "141996111/39800"
@@ -1004,7 +1098,9 @@
     "waiting": 7847,
     "waitingThenWorth": 7847,
     "running": 7847,
-    "lowest": 7847
+    "lowest": 7847,
+    "smith": 7847,
+    "smithRunning": 7847
    },
    "netByWorth": 7847,
    "arrivalVariance": "0"
@@ -1025,7 +1121,9 @@
     "waiting": 10010,
     "waitingThenWorth": 10010,
     "running": 10010,
-    "lowest": 9859
+    "lowest": 9859,
+    "smith": 10010,
+    "smithRunning": 10010
    },
    "netByWorth": 10010,
    "arrivalVariance": "226163119/39800"
@@ -1046,7 +1144,9 @@
     "waiting": 9927,
     "waitingThenWorth": 9927,
     "running": 9939,
-    "lowest": 8408
+    "lowest": 8408,
+    "smith": 10055,
+    "smithRunning": 9951
    },
    "netByWorth": 8552,
    "arrivalVariance": "917547939/9950"
@@ -1067,7 +1167,9 @@
     "waiting": 5849,
     "waitingThenWorth": 5849,
     "running": 5849,
-    "lowest": 5923
+    "lowest": 5923,
+    "smith": 5849,
+    "smithRunning": 5849
    },
    "netByWorth": 5849,
    "arrivalVariance": "435459/398"
@@ -1088,7 +1190,9 @@
     "waiting": 3243,
     "waitingThenWorth": 3243,
     "running": 3243,
-    "lowest": 2795
+    "lowest": 2795,
+    "smith": 3243,
+    "smithRunning": 3243
    },
    "netByWorth": 2773,
    "arrivalVariance": "95489238/4975"
@@ -1109,7 +1213,9 @@
     "waiting": 7824,
     "waitingThenWorth": 7824,
     "running": 8037,
-    "lowest": 7380
+    "lowest": 7380,
+    "smith": 7611,
+    "smithRunning": 8037
    },
    "netByWorth": 7784,
    "arrivalVariance": "276971319/9950"
@@ -1130,7 +1236,9 @@
     "waiting": 7481,
     "waitingThenWorth": 7481,
     "running": 7105,
-    "lowest": 6972
+    "lowest": 6972,
+    "smith": 7564,
+    "smithRunning": 7105
    },
    "netByWorth": 6513,
    "arrivalVariance": "3581088239/39800"
@@ -1151,7 +1259,9 @@
     "waiting": 5902,
     "waitingThenWorth": 5902,
     "running": 5902,
-    "lowest": 5902
+    "lowest": 5902,
+    "smith": 5902,
+    "smithRunning": 5902
    },
    "netByWorth": 5902,
    "arrivalVariance": "0"
@@ -1172,7 +1282,9 @@
     "waiting": 7416,
     "waitingThenWorth": 7416,
     "running": 7399,
-    "lowest": 7245
+    "lowest": 7245,
+    "smith": 7416,
+    "smithRunning": 7399
    },
    "netByWorth": 7482,
    "arrivalVariance": "33831351/9950"
@@ -1193,7 +1305,9 @@
     "waiting": 12051,
     "waitingThenWorth": 12051,
     "running": 12305,
-    "lowest": 12051
+    "lowest": 12051,
+    "smith": 12051,
+    "smithRunning": 12305
    },
    "netByWorth": 12261,
    "arrivalVariance": "161994439/9950"
@@ -1214,7 +1328,9 @@
     "waiting": 4432,
     "waitingThenWorth": 4432,
     "running": 4432,
-    "lowest": 4274
+    "lowest": 4274,
+    "smith": 4432,
+    "smithRunning": 4432
    },
    "netByWorth": 4432,
    "arrivalVariance": "1235718/199"
@@ -1235,7 +1351,9 @@
     "waiting": 7824,
     "waitingThenWorth": 7824,
     "running": 7824,
-    "lowest": 7824
+    "lowest": 7824,
+    "smith": 7824,
+    "smithRunning": 7824
    },
    "netByWorth": 7824,
    "arrivalVariance": "0"
@@ -1256,7 +1374,9 @@
     "waiting": 5289,
     "waitingThenWorth": 5440,
     "running": 5638,
-    "lowest": 5317
+    "lowest": 5317,
+    "smith": 5440,
+    "smithRunning": 5638
    },
    "netByWorth": 5567,
    "arrivalVariance": "149735928/4975"
@@ -1277,7 +1397,9 @@
     "waiting": 5552,
     "waitingThenWorth": 5552,
     "running": 5638,
-    "lowest": 5356
+    "lowest": 5356,
+    "smith": 5552,
+    "smithRunning": 5638
    },
    "netByWorth": 5638,
    "arrivalVariance": "5336419/398"
@@ -1298,7 +1420,9 @@
     "waiting": 6099,
     "waitingThenWorth": 6099,
     "running": 6099,
-    "lowest": 6099
+    "lowest": 6099,
+    "smith": 6099,
+    "smithRunning": 6099
    },
    "netByWorth": 6099,
    "arrivalVariance": "0"
@@ -1319,7 +1443,9 @@
     "waiting": 5584,
     "waitingThenWorth": 5584,
     "running": 5925,
-    "lowest": 5868
+    "lowest": 5868,
+    "smith": 5714,
+    "smithRunning": 5925
    },
    "netByWorth": 5818,
    "arrivalVariance": "40765691/9950"
@@ -1340,7 +1466,9 @@
     "waiting": 3700,
     "waitingThenWorth": 3700,
     "running": 3788,
-    "lowest": 3587
+    "lowest": 3587,
+    "smith": 3700,
+    "smithRunning": 3788
    },
    "netByWorth": 3772,
    "arrivalVariance": "391574719/39800"
@@ -1361,7 +1489,9 @@
     "waiting": 3521,
     "waitingThenWorth": 3521,
     "running": 3521,
-    "lowest": 3521
+    "lowest": 3521,
+    "smith": 3521,
+    "smithRunning": 3521
    },
    "netByWorth": 3521,
    "arrivalVariance": "0"
@@ -1382,7 +1512,9 @@
     "waiting": 6295,
     "waitingThenWorth": 6295,
     "running": 6295,
-    "lowest": 6295
+    "lowest": 6295,
+    "smith": 6295,
+    "smithRunning": 6295
    },
    "netByWorth": 6295,
    "arrivalVariance": "0"
@@ -1403,7 +1535,9 @@
     "waiting": 3187,
     "waitingThenWorth": 3187,
     "running": 3187,
-    "lowest": 2957
+    "lowest": 2957,
+    "smith": 3187,
+    "smithRunning": 3187
    },
    "netByWorth": 3069,
    "arrivalVariance": "85759491/9950"
@@ -1424,7 +1558,9 @@
     "waiting": 6453,
     "waitingThenWorth": 6453,
     "running": 6453,
-    "lowest": 6453
+    "lowest": 6453,
+    "smith": 6453,
+    "smithRunning": 6453
    },
    "netByWorth": 6453,
    "arrivalVariance": "25079131/9950"
@@ -1445,7 +1581,9 @@
     "waiting": 7568,
     "waitingThenWorth": 7568,
     "running": 7718,
-    "lowest": 7619
+    "lowest": 7619,
+    "smith": 7608,
+    "smithRunning": 7718
    },
    "netByWorth": 7808,
    "arrivalVariance": "417921151/39800"
@@ -1466,7 +1604,9 @@
     "waiting": 2826,
     "waitingThenWorth": 2826,
     "running": 2826,
-    "lowest": 2826
+    "lowest": 2826,
+    "smith": 2826,
+    "smithRunning": 2826
    },
    "netByWorth": 2775,
    "arrivalVariance": "161471799/39800"
@@ -1487,7 +1627,9 @@
     "waiting": 6390,
     "waitingThenWorth": 6390,
     "running": 6491,
-    "lowest": 6348
+    "lowest": 6348,
+    "smith": 6390,
+    "smithRunning": 6491
    },
    "netByWorth": 6390,
    "arrivalVariance": "66405991/9950"
@@ -1508,7 +1650,9 @@
     "waiting": 2311,
     "waitingThenWorth": 2311,
     "running": 2311,
-    "lowest": 2311
+    "lowest": 2311,
+    "smith": 2311,
+    "smithRunning": 2311
    },
    "netByWorth": 2311,
    "arrivalVariance": "0"
@@ -1529,7 +1673,9 @@
     "waiting": 6591,
     "waitingThenWorth": 6591,
     "running": 6591,
-    "lowest": 6365
+    "lowest": 6365,
+    "smith": 6591,
+    "smithRunning": 6591
    },
    "netByWorth": 6591,
    "arrivalVariance": "43823208/4975"
@@ -1550,7 +1696,9 @@
     "waiting": 5293,
     "waitingThenWorth": 5293,
     "running": 5269,
-    "lowest": 5399
+    "lowest": 5399,
+    "smith": 5293,
+    "smithRunning": 5269
    },
    "netByWorth": 5269,
    "arrivalVariance": "350765519/39800"
@@ -1571,7 +1719,9 @@
     "waiting": 3562,
     "waitingThenWorth": 3562,
     "running": 3562,
-    "lowest": 3562
+    "lowest": 3562,
+    "smith": 3562,
+    "smithRunning": 3562
    },
    "netByWorth": 3562,
    "arrivalVariance": "0"
@@ -1592,7 +1742,9 @@
     "waiting": 5273,
     "waitingThenWorth": 5273,
     "running": 5209,
-    "lowest": 5023
+    "lowest": 5023,
+    "smith": 5273,
+    "smithRunning": 5209
    },
    "netByWorth": 5209,
    "arrivalVariance": "11458431/1592"
@@ -1613,7 +1765,9 @@
     "waiting": 6333,
     "waitingThenWorth": 6333,
     "running": 6333,
-    "lowest": 6333
+    "lowest": 6333,
+    "smith": 6333,
+    "smithRunning": 6333
    },
    "netByWorth": 6350,
    "arrivalVariance": "0"
@@ -1634,7 +1788,9 @@
     "waiting": 4832,
     "waitingThenWorth": 4832,
     "running": 4832,
-    "lowest": 4832
+    "lowest": 4832,
+    "smith": 4832,
+    "smithRunning": 4832
    },
    "netByWorth": 4832,
    "arrivalVariance": "0"
@@ -1655,7 +1811,9 @@
     "waiting": 7292,
     "waitingThenWorth": 7292,
     "running": 7046,
-    "lowest": 6884
+    "lowest": 6884,
+    "smith": 7292,
+    "smithRunning": 7046
    },
    "netByWorth": 7352,
    "arrivalVariance": "118608102/4975"
@@ -1676,7 +1834,9 @@
     "waiting": 4863,
     "waitingThenWorth": 4863,
     "running": 4863,
-    "lowest": 4863
+    "lowest": 4863,
+    "smith": 4863,
+    "smithRunning": 4863
    },
    "netByWorth": 4863,
    "arrivalVariance": "0"
