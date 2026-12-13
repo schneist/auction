@@ -7,6 +7,7 @@
     "pivot-threshold": 5
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -14,6 +15,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 284,
    "round": "klein-1p-grosser-rabatt-12"
   },
   {
@@ -23,6 +25,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -30,6 +33,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 362,
    "round": "klein-1p-grosser-rabatt-12"
   },
   {
@@ -39,6 +43,7 @@
     "pivot-threshold": 5
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -46,6 +51,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 284,
    "round": "klein-1p-grosser-rabatt-12"
   },
   {
@@ -55,6 +61,7 @@
     "pivot-threshold": 6
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -62,6 +69,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 182,
    "round": "klein-1p-grosser-rabatt-12"
   },
   {
@@ -71,6 +79,7 @@
     "pivot-threshold": 5
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -78,6 +87,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 180,
    "round": "klein-1p-grosser-rabatt-12"
   },
   {
@@ -87,6 +97,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -94,6 +105,7 @@
     "pivot-fee": 60,
     "pivot-threshold": 64
    },
+   "pivot": 222,
    "round": "klein-1p-grosser-rabatt-14"
   },
   {
@@ -103,6 +115,7 @@
     "pivot-threshold": 63
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -110,6 +123,7 @@
     "pivot-fee": 60,
     "pivot-threshold": 64
    },
+   "pivot": 266,
    "round": "klein-1p-grosser-rabatt-14"
   },
   {
@@ -119,6 +133,7 @@
     "pivot-threshold": 47
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -126,6 +141,7 @@
     "pivot-fee": 60,
     "pivot-threshold": 48
    },
+   "pivot": 111,
    "round": "klein-1p-grosser-rabatt-14"
   },
   {
@@ -135,6 +151,7 @@
     "pivot-threshold": 63
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -142,6 +159,7 @@
     "pivot-fee": 60,
     "pivot-threshold": 64
    },
+   "pivot": 111,
    "round": "klein-1p-grosser-rabatt-14"
   },
   {
@@ -151,6 +169,7 @@
     "pivot-threshold": 11
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -158,6 +177,7 @@
     "pivot-fee": 12,
     "pivot-threshold": 12
    },
+   "pivot": 37,
    "round": "klein-1p-grosser-rabatt-15"
   },
   {
@@ -167,6 +187,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -174,6 +195,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 29,
    "round": "klein-1p-grosser-rabatt-15"
   },
   {
@@ -183,6 +205,7 @@
     "pivot-threshold": 10
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -190,6 +213,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 373,
    "round": "klein-1p-grosser-rabatt-15"
   },
   {
@@ -199,6 +223,7 @@
     "pivot-threshold": 10
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -206,6 +231,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 373,
    "round": "klein-1p-grosser-rabatt-15"
   },
   {
@@ -215,6 +241,7 @@
     "pivot-threshold": 11
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -222,6 +249,7 @@
     "pivot-fee": 12,
     "pivot-threshold": 12
    },
+   "pivot": 12,
    "round": "klein-1p-grosser-rabatt-17"
   },
   {
@@ -231,6 +259,7 @@
     "pivot-threshold": 12
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -238,6 +267,7 @@
     "pivot-fee": 12,
     "pivot-threshold": 12
    },
+   "pivot": 33,
    "round": "klein-1p-grosser-rabatt-17"
   },
   {
@@ -247,6 +277,7 @@
     "pivot-threshold": 11
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -254,6 +285,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 33,
    "round": "klein-1p-grosser-rabatt-17"
   },
   {
@@ -263,6 +295,7 @@
     "pivot-threshold": 10
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -270,6 +303,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 12,
    "round": "klein-1p-grosser-rabatt-17"
   },
   {
@@ -279,6 +313,7 @@
     "pivot-threshold": 55
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -286,6 +321,7 @@
     "pivot-fee": 56,
     "pivot-threshold": 56
    },
+   "pivot": 479,
    "round": "klein-1p-grosser-rabatt-18"
   },
   {
@@ -295,6 +331,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -302,6 +339,7 @@
     "pivot-fee": 56,
     "pivot-threshold": 56
    },
+   "pivot": 571,
    "round": "klein-1p-grosser-rabatt-18"
   },
   {
@@ -311,6 +349,7 @@
     "pivot-threshold": 60
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -318,6 +357,7 @@
     "pivot-fee": 61,
     "pivot-threshold": 61
    },
+   "pivot": 262,
    "round": "klein-1p-grosser-rabatt-19"
   },
   {
@@ -327,6 +367,7 @@
     "pivot-threshold": 60
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -334,6 +375,7 @@
     "pivot-fee": 61,
     "pivot-threshold": 61
    },
+   "pivot": 526,
    "round": "klein-1p-grosser-rabatt-19"
   },
   {
@@ -343,6 +385,7 @@
     "pivot-threshold": 60
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -350,6 +393,7 @@
     "pivot-fee": 61,
     "pivot-threshold": 61
    },
+   "pivot": 734,
    "round": "klein-1p-grosser-rabatt-19"
   },
   {
@@ -359,6 +403,7 @@
     "pivot-threshold": 60
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -366,6 +411,7 @@
     "pivot-fee": 61,
     "pivot-threshold": 61
    },
+   "pivot": 262,
    "round": "klein-1p-grosser-rabatt-19"
   },
   {
@@ -375,6 +421,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 0,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -382,6 +429,7 @@
     "pivot-fee": 84,
     "pivot-threshold": 84
    },
+   "pivot": -17,
    "round": "klein-1p-grosser-rabatt-20"
   },
   {
@@ -391,6 +439,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 0,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -398,6 +447,7 @@
     "pivot-fee": 84,
     "pivot-threshold": 84
    },
+   "pivot": -17,
    "round": "klein-1p-grosser-rabatt-20"
   },
   {
@@ -407,6 +457,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 0,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -414,6 +465,7 @@
     "pivot-fee": 84,
     "pivot-threshold": 84
    },
+   "pivot": -17,
    "round": "klein-1p-grosser-rabatt-20"
   },
   {
@@ -423,6 +475,7 @@
     "pivot-threshold": 14
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -430,6 +483,7 @@
     "pivot-fee": 15,
     "pivot-threshold": 15
    },
+   "pivot": 492,
    "round": "klein-1p-grosser-rabatt-21"
   },
   {
@@ -439,6 +493,7 @@
     "pivot-threshold": 15
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -446,6 +501,7 @@
     "pivot-fee": 15,
     "pivot-threshold": 15
    },
+   "pivot": 496,
    "round": "klein-1p-grosser-rabatt-21"
   },
   {
@@ -455,6 +511,7 @@
     "pivot-threshold": 14
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -462,6 +519,7 @@
     "pivot-fee": 15,
     "pivot-threshold": 15
    },
+   "pivot": 320,
    "round": "klein-1p-grosser-rabatt-21"
   },
   {
@@ -471,6 +529,7 @@
     "pivot-threshold": 14
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -478,6 +537,7 @@
     "pivot-fee": 15,
     "pivot-threshold": 15
    },
+   "pivot": 320,
    "round": "klein-1p-grosser-rabatt-21"
   },
   {
@@ -487,6 +547,7 @@
     "pivot-threshold": 13
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -494,6 +555,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 401,
    "round": "klein-1p-grosser-rabatt-23"
   },
   {
@@ -503,6 +565,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -510,6 +573,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 444,
    "round": "klein-1p-grosser-rabatt-23"
   },
   {
@@ -519,6 +583,7 @@
     "pivot-threshold": 0
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -526,6 +591,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 718,
    "round": "klein-1p-grosser-rabatt-23"
   },
   {
@@ -535,6 +601,7 @@
     "pivot-threshold": 71
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -542,6 +609,7 @@
     "pivot-fee": 72,
     "pivot-threshold": 72
    },
+   "pivot": 131,
    "round": "klein-1p-grosser-rabatt-26"
   },
   {
@@ -551,6 +619,7 @@
     "pivot-threshold": 71
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -558,6 +627,7 @@
     "pivot-fee": 72,
     "pivot-threshold": 72
    },
+   "pivot": 131,
    "round": "klein-1p-grosser-rabatt-26"
   },
   {
@@ -567,6 +637,7 @@
     "pivot-threshold": 71
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -574,6 +645,7 @@
     "pivot-fee": 72,
     "pivot-threshold": 72
    },
+   "pivot": 149,
    "round": "klein-1p-grosser-rabatt-26"
   },
   {
@@ -583,6 +655,7 @@
     "pivot-threshold": 72
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -590,6 +663,7 @@
     "pivot-fee": 72,
     "pivot-threshold": 72
    },
+   "pivot": 149,
    "round": "klein-1p-grosser-rabatt-26"
   },
   {
@@ -599,6 +673,7 @@
     "pivot-threshold": 13
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -606,6 +681,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 689,
    "round": "klein-1p-grosser-rabatt-29"
   },
   {
@@ -615,6 +691,7 @@
     "pivot-threshold": 14
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -622,6 +699,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 104,
    "round": "klein-1p-grosser-rabatt-29"
   },
   {
@@ -631,6 +709,7 @@
     "pivot-threshold": 41
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -638,6 +717,7 @@
     "pivot-fee": 42,
     "pivot-threshold": 42
    },
+   "pivot": 281,
    "round": "klein-1p-grosser-rabatt-34"
   },
   {
@@ -647,6 +727,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -654,6 +735,7 @@
     "pivot-fee": 41,
     "pivot-threshold": 41
    },
+   "pivot": 424,
    "round": "klein-1p-grosser-rabatt-34"
   },
   {
@@ -663,6 +745,7 @@
     "pivot-threshold": 40
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -670,6 +753,7 @@
     "pivot-fee": 41,
     "pivot-threshold": 41
    },
+   "pivot": 281,
    "round": "klein-1p-grosser-rabatt-34"
   },
   {
@@ -679,6 +763,7 @@
     "pivot-threshold": 40
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -686,6 +771,7 @@
     "pivot-fee": 41,
     "pivot-threshold": 41
    },
+   "pivot": 281,
    "round": "klein-1p-grosser-rabatt-34"
   },
   {
@@ -695,6 +781,7 @@
     "pivot-threshold": 13
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -702,6 +789,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 388,
    "round": "klein-1p-grosser-rabatt-35"
   },
   {
@@ -711,6 +799,7 @@
     "pivot-threshold": 13
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -718,6 +807,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 558,
    "round": "klein-1p-grosser-rabatt-35"
   },
   {
@@ -727,6 +817,7 @@
     "pivot-threshold": 14
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -734,6 +825,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 388,
    "round": "klein-1p-grosser-rabatt-35"
   },
   {
@@ -743,6 +835,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -750,6 +843,7 @@
     "pivot-fee": 9,
     "pivot-threshold": 9
    },
+   "pivot": 707,
    "round": "klein-1p-grosser-rabatt-42"
   },
   {
@@ -759,6 +853,7 @@
     "pivot-threshold": 8
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -766,6 +861,7 @@
     "pivot-fee": 9,
     "pivot-threshold": 9
    },
+   "pivot": 359,
    "round": "klein-1p-grosser-rabatt-42"
   },
   {
@@ -775,6 +871,7 @@
     "pivot-threshold": 8
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -782,6 +879,7 @@
     "pivot-fee": 9,
     "pivot-threshold": 9
    },
+   "pivot": 375,
    "round": "klein-1p-grosser-rabatt-42"
   },
   {
@@ -791,6 +889,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -798,6 +897,7 @@
     "pivot-fee": 3,
     "pivot-threshold": 3
    },
+   "pivot": 14,
    "round": "klein-1p-grosser-rabatt-56"
   },
   {
@@ -807,6 +907,7 @@
     "pivot-threshold": 2
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -814,6 +915,7 @@
     "pivot-fee": 3,
     "pivot-threshold": 3
    },
+   "pivot": 5,
    "round": "klein-1p-grosser-rabatt-56"
   },
   {
@@ -823,6 +925,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -830,6 +933,7 @@
     "pivot-fee": 2,
     "pivot-threshold": 2
    },
+   "pivot": 197,
    "round": "klein-1p-grosser-rabatt-56"
   },
   {
@@ -839,6 +943,7 @@
     "pivot-threshold": 135
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -846,6 +951,7 @@
     "pivot-fee": 136,
     "pivot-threshold": 136
    },
+   "pivot": 170,
    "round": "klein-1p-grosser-rabatt-61"
   },
   {
@@ -855,6 +961,7 @@
     "pivot-threshold": 135
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -862,6 +969,7 @@
     "pivot-fee": 136,
     "pivot-threshold": 136
    },
+   "pivot": 170,
    "round": "klein-1p-grosser-rabatt-61"
   },
   {
@@ -871,6 +979,7 @@
     "pivot-threshold": 0
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -878,6 +987,7 @@
     "pivot-fee": 136,
     "pivot-threshold": 136
    },
+   "pivot": 83,
    "round": "klein-1p-grosser-rabatt-61"
   },
   {
@@ -887,6 +997,7 @@
     "pivot-threshold": 37
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -894,6 +1005,7 @@
     "pivot-fee": 38,
     "pivot-threshold": 38
    },
+   "pivot": 222,
    "round": "klein-1p-grosser-rabatt-62"
   },
   {
@@ -903,6 +1015,7 @@
     "pivot-threshold": 37
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -910,6 +1023,7 @@
     "pivot-fee": 38,
     "pivot-threshold": 38
    },
+   "pivot": 222,
    "round": "klein-1p-grosser-rabatt-62"
   },
   {
@@ -919,6 +1033,7 @@
     "pivot-threshold": 38
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -926,6 +1041,7 @@
     "pivot-fee": 38,
     "pivot-threshold": 38
    },
+   "pivot": 374,
    "round": "klein-1p-grosser-rabatt-62"
   },
   {
@@ -935,6 +1051,7 @@
     "pivot-threshold": 37
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -942,6 +1059,7 @@
     "pivot-fee": 37,
     "pivot-threshold": 37
    },
+   "pivot": 524,
    "round": "klein-1p-grosser-rabatt-62"
   },
   {
@@ -951,6 +1069,7 @@
     "pivot-threshold": 4
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -958,6 +1077,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 60,
    "round": "klein-1p-grosser-rabatt-66"
   },
   {
@@ -967,6 +1087,7 @@
     "pivot-threshold": 4
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -974,6 +1095,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 65,
    "round": "klein-1p-grosser-rabatt-66"
   },
   {
@@ -983,6 +1105,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -990,6 +1113,7 @@
     "pivot-fee": 4,
     "pivot-threshold": 4
    },
+   "pivot": 125,
    "round": "klein-1p-grosser-rabatt-66"
   },
   {
@@ -999,6 +1123,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1006,6 +1131,7 @@
     "pivot-fee": 4,
     "pivot-threshold": 4
    },
+   "pivot": 125,
    "round": "klein-1p-grosser-rabatt-66"
   },
   {
@@ -1015,6 +1141,7 @@
     "pivot-threshold": 37
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1022,6 +1149,7 @@
     "pivot-fee": 38,
     "pivot-threshold": 38
    },
+   "pivot": 351,
    "round": "klein-1p-grosser-rabatt-71"
   },
   {
@@ -1031,6 +1159,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1038,6 +1167,7 @@
     "pivot-fee": 38,
     "pivot-threshold": 38
    },
+   "pivot": 543,
    "round": "klein-1p-grosser-rabatt-71"
   },
   {
@@ -1047,6 +1177,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1054,6 +1185,7 @@
     "pivot-fee": 67,
     "pivot-threshold": 67
    },
+   "pivot": 1054,
    "round": "klein-1p-grosser-rabatt-75"
   },
   {
@@ -1063,6 +1195,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1070,6 +1203,7 @@
     "pivot-fee": 66,
     "pivot-threshold": 66
    },
+   "pivot": 463,
    "round": "klein-1p-grosser-rabatt-75"
   },
   {
@@ -1079,6 +1213,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1086,6 +1221,7 @@
     "pivot-fee": 42,
     "pivot-threshold": 42
    },
+   "pivot": 92,
    "round": "klein-1p-grosser-rabatt-77"
   },
   {
@@ -1095,6 +1231,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1102,6 +1239,7 @@
     "pivot-fee": 42,
     "pivot-threshold": 42
    },
+   "pivot": 16,
    "round": "klein-1p-grosser-rabatt-77"
   },
   {
@@ -1111,6 +1249,7 @@
     "pivot-threshold": 42
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1118,6 +1257,7 @@
     "pivot-fee": 42,
     "pivot-threshold": 42
    },
+   "pivot": 84,
    "round": "klein-1p-grosser-rabatt-77"
   },
   {
@@ -1127,6 +1267,7 @@
     "pivot-threshold": 42
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1134,6 +1275,7 @@
     "pivot-fee": 42,
     "pivot-threshold": 42
    },
+   "pivot": 84,
    "round": "klein-1p-grosser-rabatt-77"
   },
   {
@@ -1143,6 +1285,7 @@
     "pivot-threshold": 43
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1150,6 +1293,7 @@
     "pivot-fee": 44,
     "pivot-threshold": 44
    },
+   "pivot": 122,
    "round": "klein-1p-grosser-rabatt-81"
   },
   {
@@ -1159,6 +1303,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1166,6 +1311,7 @@
     "pivot-fee": 44,
     "pivot-threshold": 44
    },
+   "pivot": 24,
    "round": "klein-1p-grosser-rabatt-81"
   },
   {
@@ -1175,6 +1321,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1182,6 +1329,7 @@
     "pivot-fee": 44,
     "pivot-threshold": 44
    },
+   "pivot": 78,
    "round": "klein-1p-grosser-rabatt-81"
   },
   {
@@ -1191,6 +1339,7 @@
     "pivot-threshold": 43
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1198,6 +1347,7 @@
     "pivot-fee": 44,
     "pivot-threshold": 44
    },
+   "pivot": 12,
    "round": "klein-1p-grosser-rabatt-81"
   },
   {
@@ -1207,6 +1357,7 @@
     "pivot-threshold": 44
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1214,6 +1365,7 @@
     "pivot-fee": 44,
     "pivot-threshold": 44
    },
+   "pivot": 66,
    "round": "klein-1p-grosser-rabatt-81"
   },
   {
@@ -1223,6 +1375,7 @@
     "pivot-threshold": 5
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1230,6 +1383,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 294,
    "round": "klein-1p-grosser-rabatt-83"
   },
   {
@@ -1239,6 +1393,7 @@
     "pivot-threshold": 4
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1246,6 +1401,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 294,
    "round": "klein-1p-grosser-rabatt-83"
   },
   {
@@ -1255,6 +1411,7 @@
     "pivot-threshold": 5
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1262,6 +1419,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 294,
    "round": "klein-1p-grosser-rabatt-83"
   },
   {
@@ -1271,6 +1429,7 @@
     "pivot-threshold": 5
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1278,6 +1437,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 294,
    "round": "klein-1p-grosser-rabatt-83"
   },
   {
@@ -1287,6 +1447,7 @@
     "pivot-threshold": 5
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1294,6 +1455,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 317,
    "round": "klein-1p-grosser-rabatt-83"
   },
   {
@@ -1303,6 +1465,7 @@
     "pivot-threshold": 11
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1310,6 +1473,7 @@
     "pivot-fee": 12,
     "pivot-threshold": 12
    },
+   "pivot": 216,
    "round": "klein-1p-grosser-rabatt-85"
   },
   {
@@ -1319,6 +1483,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1326,6 +1491,7 @@
     "pivot-fee": 12,
     "pivot-threshold": 12
    },
+   "pivot": 658,
    "round": "klein-1p-grosser-rabatt-85"
   },
   {
@@ -1335,6 +1501,7 @@
     "pivot-threshold": 11
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1342,6 +1509,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 313,
    "round": "klein-1p-grosser-rabatt-85"
   },
   {
@@ -1351,6 +1519,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1358,6 +1527,7 @@
     "pivot-fee": 25,
     "pivot-threshold": 25
    },
+   "pivot": 775,
    "round": "klein-1p-grosser-rabatt-96"
   },
   {
@@ -1367,6 +1537,7 @@
     "pivot-threshold": 24
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1374,6 +1545,7 @@
     "pivot-fee": 25,
     "pivot-threshold": 25
    },
+   "pivot": 402,
    "round": "klein-1p-grosser-rabatt-96"
   },
   {
@@ -1383,6 +1555,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1390,6 +1563,7 @@
     "pivot-fee": 24,
     "pivot-threshold": 24
    },
+   "pivot": 991,
    "round": "klein-1p-grosser-rabatt-96"
   },
   {
@@ -1399,6 +1573,7 @@
     "pivot-threshold": 33
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1406,6 +1581,7 @@
     "pivot-fee": 34,
     "pivot-threshold": 34
    },
+   "pivot": 470,
    "round": "klein-1p-grosser-rabatt-99"
   },
   {
@@ -1415,6 +1591,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1422,6 +1599,7 @@
     "pivot-fee": 33,
     "pivot-threshold": 33
    },
+   "pivot": 604,
    "round": "klein-1p-grosser-rabatt-99"
   },
   {
@@ -1431,6 +1609,7 @@
     "pivot-threshold": 32
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1438,6 +1617,7 @@
     "pivot-fee": 33,
     "pivot-threshold": 33
    },
+   "pivot": 242,
    "round": "klein-1p-grosser-rabatt-99"
   },
   {
@@ -1447,6 +1627,7 @@
     "pivot-threshold": 1
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1454,6 +1635,7 @@
     "pivot-fee": 2,
     "pivot-threshold": 2
    },
+   "pivot": 260,
    "round": "klein-3p-grosser-rabatt-11"
   },
   {
@@ -1463,6 +1645,7 @@
     "pivot-threshold": 2
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1470,6 +1653,7 @@
     "pivot-fee": 2,
     "pivot-threshold": 2
    },
+   "pivot": 392,
    "round": "klein-3p-grosser-rabatt-11"
   },
   {
@@ -1479,6 +1663,7 @@
     "pivot-threshold": 215
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1486,6 +1671,7 @@
     "pivot-fee": 216,
     "pivot-threshold": 216
    },
+   "pivot": -80,
    "round": "klein-3p-grosser-rabatt-27"
   },
   {
@@ -1495,6 +1681,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 0,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1502,6 +1689,7 @@
     "pivot-fee": 216,
     "pivot-threshold": 216
    },
+   "pivot": -80,
    "round": "klein-3p-grosser-rabatt-27"
   },
   {
@@ -1511,6 +1699,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 0,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1518,6 +1707,7 @@
     "pivot-fee": 216,
     "pivot-threshold": 216
    },
+   "pivot": -80,
    "round": "klein-3p-grosser-rabatt-27"
   },
   {
@@ -1527,6 +1717,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 0,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1534,6 +1725,7 @@
     "pivot-fee": 216,
     "pivot-threshold": 216
    },
+   "pivot": -80,
    "round": "klein-3p-grosser-rabatt-27"
   },
   {
@@ -1543,6 +1735,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1550,6 +1743,7 @@
     "pivot-fee": 25,
     "pivot-threshold": 25
    },
+   "pivot": 666,
    "round": "klein-3p-grosser-rabatt-28"
   },
   {
@@ -1559,6 +1753,7 @@
     "pivot-threshold": 25
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1566,6 +1761,7 @@
     "pivot-fee": 25,
     "pivot-threshold": 25
    },
+   "pivot": 160,
    "round": "klein-3p-grosser-rabatt-28"
   },
   {
@@ -1575,6 +1771,7 @@
     "pivot-threshold": 23
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1582,6 +1779,7 @@
     "pivot-fee": 24,
     "pivot-threshold": 24
    },
+   "pivot": 96,
    "round": "klein-3p-grosser-rabatt-28"
   },
   {
@@ -1591,6 +1789,7 @@
     "pivot-threshold": 23
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1598,6 +1797,7 @@
     "pivot-fee": 24,
     "pivot-threshold": 24
    },
+   "pivot": 96,
    "round": "klein-3p-grosser-rabatt-28"
   },
   {
@@ -1607,6 +1807,7 @@
     "pivot-threshold": 35
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1614,6 +1815,7 @@
     "pivot-fee": 36,
     "pivot-threshold": 36
    },
+   "pivot": 475,
    "round": "klein-3p-grosser-rabatt-30"
   },
   {
@@ -1623,6 +1825,7 @@
     "pivot-threshold": 35
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1630,6 +1833,7 @@
     "pivot-fee": 36,
     "pivot-threshold": 36
    },
+   "pivot": 612,
    "round": "klein-3p-grosser-rabatt-30"
   },
   {
@@ -1639,6 +1843,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1646,6 +1851,7 @@
     "pivot-fee": 36,
     "pivot-threshold": 36
    },
+   "pivot": 901,
    "round": "klein-3p-grosser-rabatt-30"
   },
   {
@@ -1655,6 +1861,7 @@
     "pivot-threshold": 31
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1662,6 +1869,7 @@
     "pivot-fee": 32,
     "pivot-threshold": 32
    },
+   "pivot": 120,
    "round": "klein-3p-grosser-rabatt-34"
   },
   {
@@ -1671,6 +1879,7 @@
     "pivot-threshold": 31
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1678,6 +1887,7 @@
     "pivot-fee": 32,
     "pivot-threshold": 32
    },
+   "pivot": 345,
    "round": "klein-3p-grosser-rabatt-34"
   },
   {
@@ -1687,6 +1897,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1694,6 +1905,7 @@
     "pivot-fee": 31,
     "pivot-threshold": 31
    },
+   "pivot": 177,
    "round": "klein-3p-grosser-rabatt-34"
   },
   {
@@ -1703,6 +1915,7 @@
     "pivot-threshold": 31
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1710,6 +1923,7 @@
     "pivot-fee": 31,
     "pivot-threshold": 31
    },
+   "pivot": 157,
    "round": "klein-3p-grosser-rabatt-34"
   },
   {
@@ -1719,6 +1933,7 @@
     "pivot-threshold": 40
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1726,6 +1941,7 @@
     "pivot-fee": 41,
     "pivot-threshold": 41
    },
+   "pivot": 255,
    "round": "klein-3p-grosser-rabatt-40"
   },
   {
@@ -1735,6 +1951,7 @@
     "pivot-threshold": 40
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1742,6 +1959,7 @@
     "pivot-fee": 41,
     "pivot-threshold": 41
    },
+   "pivot": 255,
    "round": "klein-3p-grosser-rabatt-40"
   },
   {
@@ -1751,6 +1969,7 @@
     "pivot-threshold": 40
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1758,6 +1977,7 @@
     "pivot-fee": 40,
     "pivot-threshold": 40
    },
+   "pivot": 274,
    "round": "klein-3p-grosser-rabatt-40"
   },
   {
@@ -1767,6 +1987,7 @@
     "pivot-threshold": 12
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1774,6 +1995,7 @@
     "pivot-fee": 13,
     "pivot-threshold": 13
    },
+   "pivot": 58,
    "round": "klein-3p-grosser-rabatt-42"
   },
   {
@@ -1783,6 +2005,7 @@
     "pivot-threshold": 13
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1790,6 +2013,7 @@
     "pivot-fee": 13,
     "pivot-threshold": 13
    },
+   "pivot": 295,
    "round": "klein-3p-grosser-rabatt-42"
   },
   {
@@ -1799,6 +2023,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1806,6 +2031,7 @@
     "pivot-fee": 13,
     "pivot-threshold": 13
    },
+   "pivot": 353,
    "round": "klein-3p-grosser-rabatt-42"
   },
   {
@@ -1815,6 +2041,7 @@
     "pivot-threshold": 12
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1822,6 +2049,7 @@
     "pivot-fee": 13,
     "pivot-threshold": 13
    },
+   "pivot": 58,
    "round": "klein-3p-grosser-rabatt-42"
   },
   {
@@ -1831,6 +2059,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1838,6 +2067,7 @@
     "pivot-fee": 46,
     "pivot-threshold": 46
    },
+   "pivot": 212,
    "round": "klein-3p-grosser-rabatt-53"
   },
   {
@@ -1847,6 +2077,7 @@
     "pivot-threshold": 44
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1854,6 +2085,7 @@
     "pivot-fee": 45,
     "pivot-threshold": 45
    },
+   "pivot": 179,
    "round": "klein-3p-grosser-rabatt-53"
   },
   {
@@ -1863,6 +2095,7 @@
     "pivot-threshold": 45
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1870,6 +2103,7 @@
     "pivot-fee": 45,
     "pivot-threshold": 45
    },
+   "pivot": 83,
    "round": "klein-3p-grosser-rabatt-53"
   },
   {
@@ -1879,6 +2113,7 @@
     "pivot-threshold": 33
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1886,6 +2121,7 @@
     "pivot-fee": 34,
     "pivot-threshold": 34
    },
+   "pivot": 337,
    "round": "klein-3p-grosser-rabatt-57"
   },
   {
@@ -1895,6 +2131,7 @@
     "pivot-threshold": 33
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1902,6 +2139,7 @@
     "pivot-fee": 34,
     "pivot-threshold": 34
    },
+   "pivot": 337,
    "round": "klein-3p-grosser-rabatt-57"
   },
   {
@@ -1911,6 +2149,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1918,6 +2157,7 @@
     "pivot-fee": 34,
     "pivot-threshold": 34
    },
+   "pivot": 559,
    "round": "klein-3p-grosser-rabatt-57"
   },
   {
@@ -1927,6 +2167,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -1934,6 +2175,7 @@
     "pivot-fee": 17,
     "pivot-threshold": 17
    },
+   "pivot": 491,
    "round": "klein-3p-grosser-rabatt-59"
   },
   {
@@ -1943,6 +2185,7 @@
     "pivot-threshold": 16
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1950,6 +2193,7 @@
     "pivot-fee": 17,
     "pivot-threshold": 17
    },
+   "pivot": 45,
    "round": "klein-3p-grosser-rabatt-59"
   },
   {
@@ -1959,6 +2203,7 @@
     "pivot-threshold": 15
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1966,6 +2211,7 @@
     "pivot-fee": 16,
     "pivot-threshold": 16
    },
+   "pivot": 45,
    "round": "klein-3p-grosser-rabatt-59"
   },
   {
@@ -1975,6 +2221,7 @@
     "pivot-threshold": 7
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -1982,6 +2229,7 @@
     "pivot-fee": 8,
     "pivot-threshold": 8
    },
+   "pivot": 441,
    "round": "klein-3p-grosser-rabatt-61"
   },
   {
@@ -1991,6 +2239,7 @@
     "pivot-threshold": 8
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -1998,6 +2247,7 @@
     "pivot-fee": 8,
     "pivot-threshold": 8
    },
+   "pivot": 441,
    "round": "klein-3p-grosser-rabatt-61"
   },
   {
@@ -2007,6 +2257,7 @@
     "pivot-threshold": 34
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2014,6 +2265,7 @@
     "pivot-fee": 35,
     "pivot-threshold": 35
    },
+   "pivot": 243,
    "round": "klein-3p-grosser-rabatt-63"
   },
   {
@@ -2023,6 +2275,7 @@
     "pivot-threshold": 34
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2030,6 +2283,7 @@
     "pivot-fee": 35,
     "pivot-threshold": 35
    },
+   "pivot": 243,
    "round": "klein-3p-grosser-rabatt-63"
   },
   {
@@ -2039,6 +2293,7 @@
     "pivot-threshold": 33
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2046,6 +2301,7 @@
     "pivot-fee": 34,
     "pivot-threshold": 34
    },
+   "pivot": 396,
    "round": "klein-3p-grosser-rabatt-63"
   },
   {
@@ -2055,6 +2311,7 @@
     "pivot-threshold": 33
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2062,6 +2319,7 @@
     "pivot-fee": 34,
     "pivot-threshold": 34
    },
+   "pivot": 243,
    "round": "klein-3p-grosser-rabatt-63"
   },
   {
@@ -2071,6 +2329,7 @@
     "pivot-threshold": 13
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2078,6 +2337,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 175,
    "round": "klein-3p-grosser-rabatt-68"
   },
   {
@@ -2087,6 +2347,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2094,6 +2355,7 @@
     "pivot-fee": 13,
     "pivot-threshold": 13
    },
+   "pivot": 894,
    "round": "klein-3p-grosser-rabatt-68"
   },
   {
@@ -2103,6 +2365,7 @@
     "pivot-threshold": 12
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2110,6 +2373,7 @@
     "pivot-fee": 13,
     "pivot-threshold": 13
    },
+   "pivot": 175,
    "round": "klein-3p-grosser-rabatt-68"
   },
   {
@@ -2119,6 +2383,7 @@
     "pivot-threshold": 116
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2126,6 +2391,7 @@
     "pivot-fee": 117,
     "pivot-threshold": 117
    },
+   "pivot": 85,
    "round": "klein-3p-grosser-rabatt-69"
   },
   {
@@ -2135,6 +2401,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 0,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2142,6 +2409,7 @@
     "pivot-fee": 116,
     "pivot-threshold": 116
    },
+   "pivot": -61,
    "round": "klein-3p-grosser-rabatt-69"
   },
   {
@@ -2151,6 +2419,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2158,6 +2427,7 @@
     "pivot-fee": 116,
     "pivot-threshold": 116
    },
+   "pivot": 253,
    "round": "klein-3p-grosser-rabatt-69"
   },
   {
@@ -2167,6 +2437,7 @@
     "pivot-threshold": 115
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2174,6 +2445,7 @@
     "pivot-fee": 116,
     "pivot-threshold": 116
    },
+   "pivot": 307,
    "round": "klein-3p-grosser-rabatt-69"
   },
   {
@@ -2183,6 +2455,7 @@
     "pivot-threshold": 21
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2190,6 +2463,7 @@
     "pivot-fee": 22,
     "pivot-threshold": 22
    },
+   "pivot": 213,
    "round": "klein-3p-grosser-rabatt-78"
   },
   {
@@ -2199,6 +2473,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2206,6 +2481,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 495,
    "round": "klein-3p-grosser-rabatt-78"
   },
   {
@@ -2215,6 +2491,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2222,6 +2499,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 196,
    "round": "klein-3p-grosser-rabatt-78"
   },
   {
@@ -2231,6 +2509,7 @@
     "pivot-threshold": 26
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2238,6 +2517,7 @@
     "pivot-fee": 27,
     "pivot-threshold": 27
    },
+   "pivot": 225,
    "round": "klein-3p-grosser-rabatt-85"
   },
   {
@@ -2247,6 +2527,7 @@
     "pivot-threshold": 27
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2254,6 +2535,7 @@
     "pivot-fee": 27,
     "pivot-threshold": 27
    },
+   "pivot": 556,
    "round": "klein-3p-grosser-rabatt-85"
   },
   {
@@ -2263,6 +2545,7 @@
     "pivot-threshold": 92
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2270,6 +2553,7 @@
     "pivot-fee": 93,
     "pivot-threshold": 93
    },
+   "pivot": 44,
    "round": "klein-3p-grosser-rabatt-88"
   },
   {
@@ -2279,6 +2563,7 @@
     "pivot-threshold": 92
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2286,6 +2571,7 @@
     "pivot-fee": 93,
     "pivot-threshold": 93
    },
+   "pivot": 217,
    "round": "klein-3p-grosser-rabatt-88"
   },
   {
@@ -2295,6 +2581,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 0,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2302,6 +2589,7 @@
     "pivot-fee": 93,
     "pivot-threshold": 93
    },
+   "pivot": -70,
    "round": "klein-3p-grosser-rabatt-88"
   },
   {
@@ -2311,6 +2599,7 @@
     "pivot-threshold": 93
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2318,6 +2607,7 @@
     "pivot-fee": 93,
     "pivot-threshold": 93
    },
+   "pivot": 115,
    "round": "klein-3p-grosser-rabatt-88"
   },
   {
@@ -2327,6 +2617,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2334,6 +2625,7 @@
     "pivot-fee": 20,
     "pivot-threshold": 20
    },
+   "pivot": 489,
    "round": "klein-3p-grosser-rabatt-97"
   },
   {
@@ -2343,6 +2635,7 @@
     "pivot-threshold": 19
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2350,6 +2643,7 @@
     "pivot-fee": 20,
     "pivot-threshold": 20
    },
+   "pivot": 8,
    "round": "klein-3p-grosser-rabatt-97"
   },
   {
@@ -2359,6 +2653,7 @@
     "pivot-threshold": 19
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2366,6 +2661,7 @@
     "pivot-fee": 20,
     "pivot-threshold": 20
    },
+   "pivot": 269,
    "round": "klein-3p-grosser-rabatt-97"
   },
   {
@@ -2375,6 +2671,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2382,6 +2679,7 @@
     "pivot-fee": 19,
     "pivot-threshold": 19
    },
+   "pivot": 205,
    "round": "klein-3p-grosser-rabatt-97"
   },
   {
@@ -2391,6 +2689,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2398,6 +2697,7 @@
     "pivot-fee": 19,
     "pivot-threshold": 19
    },
+   "pivot": 16,
    "round": "klein-3p-grosser-rabatt-97"
   },
   {
@@ -2407,6 +2707,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2414,6 +2715,7 @@
     "pivot-fee": 33,
     "pivot-threshold": 33
    },
+   "pivot": 270,
    "round": "klein-3p-grosser-rabatt-98"
   },
   {
@@ -2423,6 +2725,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2430,6 +2733,7 @@
     "pivot-fee": 33,
     "pivot-threshold": 33
    },
+   "pivot": 472,
    "round": "klein-3p-grosser-rabatt-98"
   },
   {
@@ -2439,6 +2743,7 @@
     "pivot-threshold": 17
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2446,6 +2751,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 276,
    "round": "gross-1p-grosser-rabatt-59"
   },
   {
@@ -2455,6 +2761,7 @@
     "pivot-threshold": 17
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2462,6 +2769,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 276,
    "round": "gross-1p-grosser-rabatt-59"
   },
   {
@@ -2471,6 +2779,7 @@
     "pivot-threshold": 18
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2478,6 +2787,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 311,
    "round": "gross-1p-grosser-rabatt-59"
   },
   {
@@ -2487,6 +2797,7 @@
     "pivot-threshold": 18
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2494,6 +2805,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 311,
    "round": "gross-1p-grosser-rabatt-59"
   },
   {
@@ -2503,6 +2815,7 @@
     "pivot-threshold": 17
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2510,6 +2823,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 276,
    "round": "gross-1p-grosser-rabatt-59"
   },
   {
@@ -2519,6 +2833,7 @@
     "pivot-threshold": 0
    },
    "buyer": 9,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2526,6 +2841,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 587,
    "round": "gross-1p-grosser-rabatt-59"
   },
   {
@@ -2535,6 +2851,7 @@
     "pivot-threshold": 17
    },
    "buyer": 10,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2542,6 +2859,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 276,
    "round": "gross-1p-grosser-rabatt-59"
   },
   {
@@ -2551,6 +2869,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2558,6 +2877,7 @@
     "pivot-fee": 99,
     "pivot-threshold": 99
    },
+   "pivot": 456,
    "round": "gross-1p-grosser-rabatt-79"
   },
   {
@@ -2567,6 +2887,7 @@
     "pivot-threshold": 98
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2574,6 +2895,7 @@
     "pivot-fee": 99,
     "pivot-threshold": 99
    },
+   "pivot": 109,
    "round": "gross-1p-grosser-rabatt-79"
   },
   {
@@ -2583,6 +2905,7 @@
     "pivot-threshold": 97
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2590,6 +2913,7 @@
     "pivot-fee": 98,
     "pivot-threshold": 98
    },
+   "pivot": 109,
    "round": "gross-1p-grosser-rabatt-79"
   },
   {
@@ -2599,6 +2923,7 @@
     "pivot-threshold": 11
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2606,6 +2931,7 @@
     "pivot-fee": 12,
     "pivot-threshold": 12
    },
+   "pivot": 181,
    "round": "gross-1p-grosser-rabatt-80"
   },
   {
@@ -2615,6 +2941,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2622,6 +2949,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 452,
    "round": "gross-1p-grosser-rabatt-80"
   },
   {
@@ -2631,6 +2959,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2638,6 +2967,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 362,
    "round": "gross-1p-grosser-rabatt-80"
   },
   {
@@ -2647,6 +2977,7 @@
     "pivot-threshold": 10
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2654,6 +2985,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 265,
    "round": "gross-1p-grosser-rabatt-80"
   },
   {
@@ -2663,6 +2995,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2670,6 +3003,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 362,
    "round": "gross-1p-grosser-rabatt-80"
   },
   {
@@ -2679,6 +3013,7 @@
     "pivot-threshold": 10
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2686,6 +3021,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 181,
    "round": "gross-1p-grosser-rabatt-80"
   },
   {
@@ -2695,6 +3031,7 @@
     "pivot-threshold": 10
    },
    "buyer": 6,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2702,6 +3039,7 @@
     "pivot-fee": 11,
     "pivot-threshold": 11
    },
+   "pivot": 265,
    "round": "gross-1p-grosser-rabatt-80"
   },
   {
@@ -2711,6 +3049,7 @@
     "pivot-threshold": 20
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2718,6 +3057,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 253,
    "round": "gross-1p-grosser-rabatt-82"
   },
   {
@@ -2727,6 +3067,7 @@
     "pivot-threshold": 21
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2734,6 +3075,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 253,
    "round": "gross-1p-grosser-rabatt-82"
   },
   {
@@ -2743,6 +3085,7 @@
     "pivot-threshold": 20
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2750,6 +3093,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 207,
    "round": "gross-1p-grosser-rabatt-82"
   },
   {
@@ -2759,6 +3103,7 @@
     "pivot-threshold": 0
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2766,6 +3111,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 414,
    "round": "gross-1p-grosser-rabatt-82"
   },
   {
@@ -2775,6 +3121,7 @@
     "pivot-threshold": 20
    },
    "buyer": 6,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2782,6 +3129,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 207,
    "round": "gross-1p-grosser-rabatt-82"
   },
   {
@@ -2791,6 +3139,7 @@
     "pivot-threshold": 20
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2798,6 +3147,7 @@
     "pivot-fee": 21,
     "pivot-threshold": 21
    },
+   "pivot": 207,
    "round": "gross-1p-grosser-rabatt-82"
   },
   {
@@ -2807,6 +3157,7 @@
     "pivot-threshold": 5
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -2814,6 +3165,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 247,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2823,6 +3175,7 @@
     "pivot-threshold": 5
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2830,6 +3183,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 247,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2839,6 +3193,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2846,6 +3201,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 557,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2855,6 +3211,7 @@
     "pivot-threshold": 6
    },
    "buyer": 6,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2862,6 +3219,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 298,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2871,6 +3229,7 @@
     "pivot-threshold": 4
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2878,6 +3237,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 247,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2887,6 +3247,7 @@
     "pivot-threshold": 4
    },
    "buyer": 9,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2894,6 +3255,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 259,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2903,6 +3265,7 @@
     "pivot-threshold": 0
    },
    "buyer": 10,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2910,6 +3273,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 518,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2919,6 +3283,7 @@
     "pivot-threshold": 0
    },
    "buyer": 11,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2926,6 +3291,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 557,
    "round": "gross-1p-grosser-rabatt-90"
   },
   {
@@ -2935,6 +3301,7 @@
     "pivot-threshold": 13
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -2942,6 +3309,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 353,
    "round": "gross-3p-grosser-rabatt-20"
   },
   {
@@ -2951,6 +3319,7 @@
     "pivot-threshold": 0
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2958,6 +3327,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 852,
    "round": "gross-3p-grosser-rabatt-20"
   },
   {
@@ -2967,6 +3337,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2974,6 +3345,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 706,
    "round": "gross-3p-grosser-rabatt-20"
   },
   {
@@ -2983,6 +3355,7 @@
     "pivot-threshold": 0
    },
    "buyer": 6,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -2990,6 +3363,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 856,
    "round": "gross-3p-grosser-rabatt-20"
   },
   {
@@ -2999,6 +3373,7 @@
     "pivot-threshold": 13
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3006,6 +3381,7 @@
     "pivot-fee": 14,
     "pivot-threshold": 14
    },
+   "pivot": 353,
    "round": "gross-3p-grosser-rabatt-20"
   },
   {
@@ -3015,6 +3391,7 @@
     "pivot-threshold": 18
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3022,6 +3399,7 @@
     "pivot-fee": 19,
     "pivot-threshold": 19
    },
+   "pivot": 195,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3031,6 +3409,7 @@
     "pivot-threshold": 18
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3038,6 +3417,7 @@
     "pivot-fee": 19,
     "pivot-threshold": 19
    },
+   "pivot": 195,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3047,6 +3427,7 @@
     "pivot-threshold": 17
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3054,6 +3435,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 195,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3063,6 +3445,7 @@
     "pivot-threshold": 17
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3070,6 +3453,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 234,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3079,6 +3463,7 @@
     "pivot-threshold": 17
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3086,6 +3471,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 234,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3095,6 +3481,7 @@
     "pivot-threshold": 17
    },
    "buyer": 6,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3102,6 +3489,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 195,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3111,6 +3499,7 @@
     "pivot-threshold": 17
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3118,6 +3507,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 195,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3127,6 +3517,7 @@
     "pivot-threshold": 17
    },
    "buyer": 8,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3134,6 +3525,7 @@
     "pivot-fee": 18,
     "pivot-threshold": 18
    },
+   "pivot": 372,
    "round": "gross-3p-grosser-rabatt-26"
   },
   {
@@ -3143,6 +3535,7 @@
     "pivot-threshold": 4
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3150,6 +3543,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 71,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3159,6 +3553,7 @@
     "pivot-threshold": 0
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3166,6 +3561,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 44,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3175,6 +3571,7 @@
     "pivot-threshold": 4
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3182,6 +3579,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 22,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3191,6 +3589,7 @@
     "pivot-threshold": 4
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3198,6 +3597,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 22,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3207,6 +3607,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3214,6 +3615,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 44,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3223,6 +3625,7 @@
     "pivot-threshold": 4
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3230,6 +3633,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 22,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3239,6 +3643,7 @@
     "pivot-threshold": 4
    },
    "buyer": 6,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3246,6 +3651,7 @@
     "pivot-fee": 4,
     "pivot-threshold": 4
    },
+   "pivot": 71,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3255,6 +3661,7 @@
     "pivot-threshold": 0
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3262,6 +3669,7 @@
     "pivot-fee": 4,
     "pivot-threshold": 4
    },
+   "pivot": 44,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3271,6 +3679,7 @@
     "pivot-threshold": 4
    },
    "buyer": 8,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3278,6 +3687,7 @@
     "pivot-fee": 4,
     "pivot-threshold": 4
    },
+   "pivot": 71,
    "round": "gross-3p-grosser-rabatt-37"
   },
   {
@@ -3287,6 +3697,7 @@
     "pivot-threshold": 5
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 1,
    "parts": {
@@ -3294,6 +3705,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 189,
    "round": "gross-3p-grosser-rabatt-82"
   },
   {
@@ -3303,6 +3715,7 @@
     "pivot-threshold": 5
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3310,6 +3723,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 282,
    "round": "gross-3p-grosser-rabatt-82"
   },
   {
@@ -3319,6 +3733,7 @@
     "pivot-threshold": 5
    },
    "buyer": 2,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3326,6 +3741,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 282,
    "round": "gross-3p-grosser-rabatt-82"
   },
   {
@@ -3335,6 +3751,7 @@
     "pivot-threshold": 5
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3342,6 +3759,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 282,
    "round": "gross-3p-grosser-rabatt-82"
   },
   {
@@ -3351,6 +3769,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3358,6 +3777,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 572,
    "round": "gross-3p-grosser-rabatt-82"
   },
   {
@@ -3367,6 +3787,7 @@
     "pivot-threshold": 5
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3374,6 +3795,7 @@
     "pivot-fee": 6,
     "pivot-threshold": 6
    },
+   "pivot": 189,
    "round": "gross-3p-grosser-rabatt-82"
   },
   {
@@ -3383,6 +3805,7 @@
     "pivot-threshold": 5
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3390,6 +3813,7 @@
     "pivot-fee": 5,
     "pivot-threshold": 5
    },
+   "pivot": 329,
    "round": "gross-3p-grosser-rabatt-82"
   },
   {
@@ -3399,6 +3823,7 @@
     "pivot-threshold": 0
    },
    "buyer": 0,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3406,6 +3831,7 @@
     "pivot-fee": 10,
     "pivot-threshold": 10
    },
+   "pivot": 183,
    "round": "gross-3p-grosser-rabatt-89"
   },
   {
@@ -3415,6 +3841,7 @@
     "pivot-threshold": 9
    },
    "buyer": 1,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3422,6 +3849,7 @@
     "pivot-fee": 10,
     "pivot-threshold": 10
    },
+   "pivot": 63,
    "round": "gross-3p-grosser-rabatt-89"
   },
   {
@@ -3431,6 +3859,7 @@
     "pivot-threshold": 0
    },
    "buyer": 3,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3438,6 +3867,7 @@
     "pivot-fee": 10,
     "pivot-threshold": 10
    },
+   "pivot": 126,
    "round": "gross-3p-grosser-rabatt-89"
   },
   {
@@ -3447,6 +3877,7 @@
     "pivot-threshold": 0
    },
    "buyer": 4,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3454,6 +3885,7 @@
     "pivot-fee": 9,
     "pivot-threshold": 9
    },
+   "pivot": 207,
    "round": "gross-3p-grosser-rabatt-89"
   },
   {
@@ -3463,6 +3895,7 @@
     "pivot-threshold": 0
    },
    "buyer": 5,
+   "formed": 2,
    "orders": 2,
    "ordersDone": 2,
    "parts": {
@@ -3470,6 +3903,7 @@
     "pivot-fee": 9,
     "pivot-threshold": 9
    },
+   "pivot": 207,
    "round": "gross-3p-grosser-rabatt-89"
   },
   {
@@ -3479,6 +3913,7 @@
     "pivot-threshold": 8
    },
    "buyer": 6,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3486,6 +3921,7 @@
     "pivot-fee": 9,
     "pivot-threshold": 9
    },
+   "pivot": 63,
    "round": "gross-3p-grosser-rabatt-89"
   },
   {
@@ -3495,6 +3931,7 @@
     "pivot-threshold": 8
    },
    "buyer": 7,
+   "formed": 2,
    "orders": 1,
    "ordersDone": 1,
    "parts": {
@@ -3502,11 +3939,14 @@
     "pivot-fee": 9,
     "pivot-threshold": 9
    },
+   "pivot": 63,
    "round": "gross-3p-grosser-rabatt-89"
   }
  ],
  "summary": {
   "buyersTried": 219,
+  "formed": 211,
+  "notFormedPivotBelow0": 8,
   "pivot-covered": {
    "both": 148,
    "byTheStatement": 150,

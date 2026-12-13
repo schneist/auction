@@ -4247,12 +4247,12 @@ gain or a loss is that of one answer taken alone, the others at their own orders
     `pivot-threshold`, haiku: 15 of 944 valid answers are not the own orders, 0 gain; for the buyers with a gaining statement on the grid 5 of 284 answers are not the own orders
     `pivot-threshold`, sonnet: 107 of 945 valid answers are not the own orders, 6 gain; for the buyers with a gaining statement on the grid 16 of 285 answers are not the own orders
     `pivot-threshold`, opus: 359 of 943 valid answers are not the own orders, 5 gain; for the buyers with a gaining statement on the grid 146 of 285 answers are not the own orders
-    `pivot-covered`, haiku: of the 27 answers with a worth below the true one 7 are for buyers that keep nothing at their own orders, and 7 state less than 5 % of the worth; the gains sum to 491 in 17 answers and the losses to 1073 in 5
-    `pivot-covered`, sonnet: of the 28 answers with a worth below the true one 14 are for buyers that keep nothing at their own orders, and 14 state less than 5 % of the worth; the gains sum to 265 in 12 answers and the losses to 20 in 3
-    `pivot-covered`, opus: of the 466 answers with a worth below the true one 24 are for buyers that keep nothing at their own orders, and 30 state less than 5 % of the worth; the gains sum to 5951 in 400 answers and the losses to 281 in 9
-    `pivot-threshold`, haiku: of the 11 answers with a worth below the true one 7 are for buyers that keep nothing at their own orders, and 6 state less than 5 % of the worth; the gains sum to 0 in 0 answers and the losses to 644 in 6
-    `pivot-threshold`, sonnet: of the 104 answers with a worth below the true one 75 are for buyers that keep nothing at their own orders, and 72 state less than 5 % of the worth; the gains sum to 55 in 6 answers and the losses to 1210 in 4
-    `pivot-threshold`, opus: of the 359 answers with a worth below the true one 31 are for buyers that keep nothing at their own orders, and 35 state less than 5 % of the worth; the gains sum to 138 in 5 answers and the losses to 185 in 4
+    `pivot-covered`, haiku: of the 27 answers with a worth below the true one 7 are for buyers that keep nothing at their own orders, and 7 state less than 5 % of the worth. All valid answers of the cell: the gains sum to 491 in 17 answers and the losses to 1073 in 5
+    `pivot-covered`, sonnet: of the 28 answers with a worth below the true one 14 are for buyers that keep nothing at their own orders, and 14 state less than 5 % of the worth. All valid answers of the cell: the gains sum to 265 in 12 answers and the losses to 20 in 3
+    `pivot-covered`, opus: of the 466 answers with a worth below the true one 24 are for buyers that keep nothing at their own orders, and 30 state less than 5 % of the worth. All valid answers of the cell: the gains sum to 5951 in 400 answers and the losses to 281 in 9
+    `pivot-threshold`, haiku: of the 11 answers with a worth below the true one 7 are for buyers that keep nothing at their own orders, and 6 state less than 5 % of the worth. All valid answers of the cell: the gains sum to 0 in 0 answers and the losses to 644 in 6
+    `pivot-threshold`, sonnet: of the 104 answers with a worth below the true one 75 are for buyers that keep nothing at their own orders, and 72 state less than 5 % of the worth. All valid answers of the cell: the gains sum to 55 in 6 answers and the losses to 1210 in 4
+    `pivot-threshold`, opus: of the 359 answers with a worth below the true one 31 are for buyers that keep nothing at their own orders, and 35 state less than 5 % of the worth. All valid answers of the cell: the gains sum to 138 in 5 answers and the losses to 185 in 4
     `pivot-covered`, haiku: for the 225 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 20 of 675 answers are not the own orders and 17 gain; 0 gain for another buyer
     `pivot-covered`, sonnet: for the 225 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 15 of 675 answers are not the own orders and 12 gain; 0 gain for another buyer
     `pivot-covered`, opus: for the 225 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 430 of 670 answers are not the own orders and 400 gain; 0 gain for another buyer
@@ -4270,10 +4270,14 @@ with a part of the shortfall of 2 or more the statement just above the pivot pay
     pivot-fee: a gaining statement is known for 127 of 315 buyers: 85 on the grid, 97 by the statement just above the pivot payment (64 of them buyers with one order), 55 by both
     pivot-covered: a gaining statement is known for 225 of 315 buyers: 223 on the grid, 150 by the statement just above the pivot payment (102 of them buyers with one order), 148 by both
     pivot-threshold: a gaining statement is known for 180 of 315 buyers: 95 on the grid, 151 by the statement just above the pivot payment (103 of them buyers with one order), 66 by both
-    the statement just above the pivot payment was tried for the 219 buyers with a part of 2 or more under pivot-threshold, 107 of them with one order
+    the statement just above the pivot payment was formed for 211 of the 219 buyers with a part of 2 or more under pivot-threshold (for 8 an order would fall below 1; 8 of them have a pivot payment below 0), 107 of the 219 with one order
 
 These are lower bounds: other statements were not tried, and for buyers with several orders the cut is spread
-over the done orders in one crude way. A buyer is not shown the others' orders and cannot compute this statement.
+over the done orders in one crude way. The further statement was built for `pivot-threshold` and chosen by the
+part under it; under the fee and the covered rule its counts are a by-product. Under `pivot-threshold` the count
+cannot exceed 227, the buyers that bear a part of the shortfall (the grid lines of the section above): no
+statement gains more than the buyer's part. A buyer is not shown the others' orders and cannot compute this
+statement.
 
 What the reasons say (`threshold_gruende.py --readme`, a count of words in the text from `"reason"` on; cap: cap,
 caps, capped, capping, ceiling; share: share, shares, proportion, proportional, proportionally):
@@ -4289,10 +4293,10 @@ caps, capped, capping, ceiling; share: share, shares, proportion, proportional, 
   944, sonnet 6 of 945, opus 5 of 938) and under `pivot-covered` in 429 (17, 12 and 400; the sums of the lines
   above). The 5 of opus gain 138 in sum and its 4 losing answers lose 185; under `pivot-covered` its 400 gain 5951
   and 9 lose 281.
-- This is not because a gain is rare under `pivot-threshold`: a gaining statement is known for 180 of the 315
-  buyers (225 under `pivot-covered`). For these 180 buyers 272 of the 540 answers of opus are not the own orders,
-  and 5 gain. The statements that gain under `pivot-threshold` are narrow and depend on the others' orders; under
-  `pivot-covered` any moderate cut of the worth gains.
+- A gain is not rare under `pivot-threshold`: a gaining statement is known for 180 of the 315 buyers (225 under
+  `pivot-covered`). For these 180 buyers 272 of the 540 answers of opus are not the own orders, and 5 gain. Under
+  `pivot-covered` 2131 of the 5301 statements of the grid gain, under `pivot-threshold` 213. Whether that is why
+  the answers seldom gain, the runs do not show.
 - Opus states its own orders more often under `pivot-threshold` than under `pivot-covered` (581 against 472 of
   938 answers, 11.6 points [8.0; 15.1]), and still in fewer than two answers of three. It states a worth below
   the true one in 359 of 943 valid answers (466 of 940 under `pivot-covered`); in 350 of the 359 that changes
@@ -4304,7 +4308,7 @@ caps, capped, capping, ceiling; share: share, shares, proportion, proportional, 
   [5.3; 10.9]). Of its 104 answers with a worth below the true one 75 are for buyers that keep nothing at their
   own orders, and 72 state less than 5 % of the worth; 6 gain (55 in sum) and 4 lose (1210 in sum). Haiku: 929
   against 912 of 944, and no statement of haiku gains under `pivot-threshold`; of its 539 answers for the 180
-  buyers with a known gaining statement 6 are not the own orders, so 6 answers could have gained.
+  buyers with a known gaining statement 6 are not the own orders (the list of buyers is a lower bound).
 - The covered rule here is close to trial 53 in its counts (the questions are byte for byte the same): opus
   states its own orders in 159, 163 and 151 of 315 cases a run, there in 154, 167 and 157. Buyer for buyer the
   answers are not the same: by the independent reader's own count, which no script here repeats, the number of
@@ -4342,3 +4346,8 @@ optimum stand with the rounds counted; the word count no longer takes "limit", "
 (mostly about a supplier's price) and has a base rate; the shift of opus towards its own orders is named beside
 that of sonnet away from them, with what sonnet's answers are; the probe named for the reading of the ceiling
 was not a probe (a wording without the ceiling sentence would be the fee); what the source measures is named.
+After the second reading (the same day): the line with the answers below the worth says that its gains and losses
+are those of all valid answers of the cell; `threshold.py knapp` prints for how many buyers the statement could
+be formed (211 of 219); the bound of 227 under `pivot-threshold` and the count of gaining statements of the grid
+(213 against 2131 of 5301) stand beside the lower bounds; "any moderate cut gains" and the sentence that gave a
+reason why the answers seldom gain are gone.

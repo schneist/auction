@@ -192,18 +192,21 @@ def knapp():
         left = regeln.own_gain(orders[n][0].buyer, orders[n][1], award, 0) - pivot
         true = rnd["orders"][n]["orders"]
         done = [r["order"] for r in award["orders"] if r["buyer"] == orders[n][0].buyer and r["accepted"]]
-        best = {rule: 0 for rule in RULES}
+        best, formed = {rule: 0 for rule in RULES}, 0
         for extra in (1, 2):
             stated = near(true, done, left, extra)
             if stated is None:
                 continue
+            formed += 1
             for rule in RULES:
                 gain = melden_gross.gain(rnd, n, rule, stated)[0]
                 assert gain <= parts[rule], ("no statement gains more than the buyer's part of the shortfall", rid, n, rule, gain, parts[rule])
                 best[rule] = max(best[rule], gain)
-        rows.append({"round": rid, "buyer": n, "orders": len(true), "ordersDone": len(done), "parts": parts, "bestGain": best})
+        rows.append({"round": rid, "buyer": n, "orders": len(true), "ordersDone": len(done), "parts": parts, "bestGain": best, "formed": formed, "pivot": pivot})
     tried = {(r["round"], r["buyer"]): r for r in rows}
-    summary, lines = {"buyersTried": len(rows), "withOneOrder": sum(r["orders"] == 1 for r in rows)}, []
+    summary, lines = {"buyersTried": len(rows), "withOneOrder": sum(r["orders"] == 1 for r in rows), "formed": sum(r["formed"] > 0 for r in rows),
+                      "notFormedPivotBelow0": sum(r["formed"] == 0 and r["pivot"] < 0 for r in rows)}, []
+    assert all(r["bestGain"][rule] == 0 for r in rows if not r["formed"] for rule in RULES), "no gain is counted where no statement was formed"
     for rule in RULES:
         on_grid = {(g["round"], g["buyer"]) for g in grid if g[rule]["gaining"] > 0}
         here = {b for b, r in tried.items() if r["bestGain"][rule] > 0}
@@ -212,8 +215,9 @@ def knapp():
         s = summary[rule]
         lines.append(f"{rule}: a gaining statement is known for {s['either']} of 315 buyers: {s['onTheGrid']} on the grid, {s['byTheStatement']} by the statement "
                      f"just above the pivot payment ({s['byTheStatementWithOneOrder']} of them buyers with one order), {s['both']} by both")
-    lines.append(f"the statement just above the pivot payment was tried for the {summary['buyersTried']} buyers with a part of 2 or more under pivot-threshold, "
-                 f"{summary['withOneOrder']} of them with one order")
+    lines.append(f"the statement just above the pivot payment was formed for {summary['formed']} of the {summary['buyersTried']} buyers with a part of 2 or more under "
+                 f"pivot-threshold (for {summary['buyersTried'] - summary['formed']} an order would fall below 1; {summary['notFormedPivotBelow0']} of them have a pivot payment "
+                 f"below 0), {summary['withOneOrder']} of the {summary['buyersTried']} with one order")
     return {"summary": summary, "rows": rows}, lines
 
 

@@ -229,8 +229,8 @@ def main(argv):
         c, w = [row["run"][r] for r in RUNS], row["worthBelowByStanding"]
         assert w["keepsNothingAtOwnOrders"] + w["keepsSomething"] == sum(x["worthBelow"] for x in c), ("the two standings are all answers with a worth below", row["rule"], row["model"])
         lines.append(f"`{row['rule']}`, {row['model']}: of the {sum(x['worthBelow'] for x in c)} answers with a worth below the true one {w['keepsNothingAtOwnOrders']} are for buyers that "
-                     f"keep nothing at their own orders, and {w['statedUnder5PctOfTheWorth']} state less than 5 % of the worth; the gains sum to {sum(x['sumOfGains'] for x in c)} "
-                     f"in {sum(x['gains'] for x in c)} answers and the losses to {sum(x['sumOfLosses'] for x in c)} in {sum(x['loses'] for x in c)}")
+                     f"keep nothing at their own orders, and {w['statedUnder5PctOfTheWorth']} state less than 5 % of the worth. All valid answers of the cell: the gains sum to "
+                     f"{sum(x['sumOfGains'] for x in c)} in {sum(x['gains'] for x in c)} answers and the losses to {sum(x['sumOfLosses'] for x in c)} in {sum(x['loses'] for x in c)}")
     for row in result["rows"]:
         k = row["whereAGainingStatementIsKnown"]
         lines.append(f"`{row['rule']}`, {row['model']}: for the {k['buyers']} buyers with a known gaining statement (the grid or the statement just above the pivot payment) "
