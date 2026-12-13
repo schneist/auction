@@ -200,6 +200,18 @@ def main(argv):
         now = [row for row in result["rows"] if row["rule"] == "pivot-covered" and row["model"] == m][0]
         lines.append(f"{m}, `pivot-covered`, own orders a run: {slash(now['run'][r]['ownOrders'] for r in RUNS)} here, {slash(result['coveredInTrial53'][m]['ownOrders'])} in trial 53; "
                      f"statements that gain: {slash(now['run'][r]['gains'] for r in RUNS)} here, {slash(result['coveredInTrial53'][m]['gains'])} in trial 53")
+    whole = len(RUNS) * result["shortfall"]
+    for p in result["pairs"]:
+        g, n = p["gains"], p["answers"]
+        a, b = g["both"] + g["coveredOnly"], g["both"] + g["thresholdOnly"]
+        lines.append(f"{p['model']}: of {n} answers valid under both rules {a} gain under `pivot-covered` ({100 * a / n:.1f} %) and {b} under `pivot-threshold` ({100 * b / n:.1f} %); "
+                     f"the gains sum to {p['sumOfGains'][RULES[0]]} and {p['sumOfGains'][RULES[1]]}, {100 * p['sumOfGains'][RULES[0]] / whole:.1f} % and "
+                     f"{100 * p['sumOfGains'][RULES[1]] / whole:.1f} % of the shortfall of the 58 rounds in {len(RUNS)} runs ({whole})")
+    for row in result["rows"]:
+        c, g = [row["run"][r] for r in RUNS], [row["whereTheGridGains"][r] for r in RUNS]
+        lines.append(f"`{row['rule']}`, {row['model']}: {sum(x['statements'] - x['ownOrders'] for x in c)} of {sum(x['statements'] for x in c)} valid answers are not the own orders, "
+                     f"{sum(x['gains'] for x in c)} gain; for the buyers with a gaining statement on the grid {sum(x['statements'] - x['ownOrders'] for x in g)} of "
+                     f"{sum(x['statements'] for x in g)} answers are not the own orders")
     invalid = {f"{row['rule']}/{row['model']}": sum(row["invalidAnswers"].values()) for row in result["rows"]}
     lines.append(f"{result['calls']} answers, {sum(invalid.values())} of them not valid ({', '.join(f'{k} {v}' for k, v in invalid.items() if v) or 'none'}); "
                  f"{result['costUsd']:.2f} USD ({', '.join(f'{r} {result['costByRun'][r]:.2f}' for r in RUNS)})")
