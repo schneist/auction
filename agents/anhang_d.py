@@ -11,6 +11,8 @@ The second run of trial 52 cost less than the first because more of the question
 (the same text had been sent minutes before); the answers are new ones. The same holds for runs 2 and 3 of trial 53.
 Trial 54 was stopped once by the account's usage limit; the questions asked before the stop were written to the
 cache again in run 2, which is why it cost more than trial 53 on the same rounds. Trial 55 asked one model only.
+Run 3 of trial 60 waited 4.5 hours for room in the account's usage window and cost as much as run 1 (31.47 and
+31.43 USD; run 2, minutes after run 1, 20.03).
 
 A second table has the series that ran whole sessions of the models' own loop (trials 20, 31, 56, 57 and 58): sessions
 and cost by the tool's count, from the `sum` of their evaluations, checked against the README the same way.
@@ -44,6 +46,8 @@ SERIES = [
      ["round54/serie-haiku.json", "round54/serie-sonnet.json", "round54/serie-opus.json"], None),
     ("The same 58 rounds, the covered rule in both wordings side by side, opus, two runs", 55,
      ["round55/serie-erste.json", "round55/serie-zweite.json"], None),
+    ("The same 58 rounds, the Threshold rule beside the covered rule, three runs", 60,
+     ["round60/serie-haiku.json", "round60/serie-sonnet.json", "round60/serie-opus.json"], None),
 ]
 ONE_MODEL = {55: ("opus",)}
 # sessions of the models' own loop: label, trial, evaluation, sessions (as the README states them), cost by the tool's count
@@ -56,13 +60,15 @@ SESSIONS = [
      "round58/verbund58.json", 81, 6.16),
 ]
 EXPECT = {35: (1998, 25.09), 37: (1332, 9.51), 38: (1332, 24.09), 41: (240, 11.46), 42: (3570, 53.12), 45: (1785, 29.24),
-          47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70), 54: (5670, 71.88), 55: (1260, 37.63)}
+          47: (2214, 28.53), 50: (2574, 36.35), 52: (5148, 57.61), 53: (5670, 63.70), 54: (5670, 71.88), 55: (1260, 37.63),
+          60: (5670, 82.93)}
 # trial -> (runs side by side, shortest s, longest s, waves one after the other) or None
 PARTS = {35: None, 37: None, 38: None, 41: (12, 242, 1323, 1), 42: (15, 1452, 2622, 1), 45: (15, 929, 1109, 1),
          47: (None, 430, 2292, None), 50: (15, 552, 602, 2), 52: "4 waves of 15 side by side, 2363 s in all",
          53: "3 waves (one a run) of 15 side by side, 3233 s in all",
          54: "waves of 15 side by side; stopped once at the account's usage limit, 749 s and 2400 s after it",
-         55: "5 lists of each wording side by side, 1526 s"}
+         55: "5 lists of each wording side by side, 1526 s",
+         60: "3 waves (one a run) of 15 side by side, 3983 s in all; the third 4.5 hours after the second"}
 
 
 def rows_of(files, runs):
