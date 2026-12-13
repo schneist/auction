@@ -1,0 +1,3533 @@
+{
+ "rows": [
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 11,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 6,
+    "pivot-fee": 3,
+    "pivot-threshold": 5
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 6,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 7,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 7,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "klein-1p-grosser-rabatt-12"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 79,
+    "pivot-fee": 60,
+    "pivot-threshold": 64
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 56,
+    "pivot-fee": 37,
+    "pivot-threshold": 63
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 56,
+    "pivot-fee": 60,
+    "pivot-threshold": 64
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 0,
+    "pivot-threshold": 47
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 60,
+    "pivot-threshold": 48
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 101,
+    "pivot-fee": 37,
+    "pivot-threshold": 63
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 101,
+    "pivot-fee": 60,
+    "pivot-threshold": 64
+   },
+   "round": "klein-1p-grosser-rabatt-14"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 16,
+    "pivot-fee": 4,
+    "pivot-threshold": 11
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 16,
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 17,
+    "pivot-fee": 3,
+    "pivot-threshold": 10
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 17,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 4,
+    "pivot-threshold": 10
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "klein-1p-grosser-rabatt-15"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 8,
+    "pivot-fee": 0,
+    "pivot-threshold": 11
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 14,
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 13,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 13,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 11,
+    "pivot-fee": 0,
+    "pivot-threshold": 10
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 11,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "klein-1p-grosser-rabatt-17"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 40,
+    "pivot-fee": 55,
+    "pivot-threshold": 55
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 40,
+    "pivot-fee": 56,
+    "pivot-threshold": 56
+   },
+   "round": "klein-1p-grosser-rabatt-18"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 72,
+    "pivot-fee": 56,
+    "pivot-threshold": 56
+   },
+   "round": "klein-1p-grosser-rabatt-18"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 23,
+    "pivot-fee": 10,
+    "pivot-threshold": 60
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 23,
+    "pivot-fee": 61,
+    "pivot-threshold": 61
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 39,
+    "pivot-fee": 10,
+    "pivot-threshold": 60
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 39,
+    "pivot-fee": 61,
+    "pivot-threshold": 61
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 41,
+    "pivot-fee": 26,
+    "pivot-threshold": 60
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 41,
+    "pivot-fee": 61,
+    "pivot-threshold": 61
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 141,
+    "pivot-fee": 11,
+    "pivot-threshold": 60
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 141,
+    "pivot-fee": 61,
+    "pivot-threshold": 61
+   },
+   "round": "klein-1p-grosser-rabatt-19"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 90,
+    "pivot-fee": 84,
+    "pivot-threshold": 84
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 31,
+    "pivot-fee": 84,
+    "pivot-threshold": 84
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 131,
+    "pivot-fee": 84,
+    "pivot-threshold": 84
+   },
+   "round": "klein-1p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 13,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 13,
+    "pivot-fee": 15,
+    "pivot-threshold": 15
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 9,
+    "pivot-fee": 15,
+    "pivot-threshold": 15
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 15,
+    "pivot-threshold": 15
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 26,
+    "pivot-fee": 0,
+    "pivot-threshold": 14
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 26,
+    "pivot-fee": 15,
+    "pivot-threshold": 15
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 12,
+    "pivot-fee": 4,
+    "pivot-threshold": 14
+   },
+   "buyer": 5,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 12,
+    "pivot-fee": 15,
+    "pivot-threshold": 15
+   },
+   "round": "klein-1p-grosser-rabatt-21"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 17,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 5,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 22,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-23"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 140,
+    "pivot-fee": 71,
+    "pivot-threshold": 71
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 140,
+    "pivot-fee": 72,
+    "pivot-threshold": 72
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 76,
+    "pivot-fee": 71,
+    "pivot-threshold": 71
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 76,
+    "pivot-fee": 72,
+    "pivot-threshold": 72
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 36,
+    "pivot-fee": 71,
+    "pivot-threshold": 71
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 36,
+    "pivot-fee": 72,
+    "pivot-threshold": 72
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 36,
+    "pivot-fee": 72,
+    "pivot-threshold": 72
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 36,
+    "pivot-fee": 72,
+    "pivot-threshold": 72
+   },
+   "round": "klein-1p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 25,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 25,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-29"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-29"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 20,
+    "pivot-fee": 13,
+    "pivot-threshold": 41
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 20,
+    "pivot-fee": 42,
+    "pivot-threshold": 42
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 29,
+    "pivot-fee": 41,
+    "pivot-threshold": 41
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 101,
+    "pivot-fee": 15,
+    "pivot-threshold": 40
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 101,
+    "pivot-fee": 41,
+    "pivot-threshold": 41
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 15,
+    "pivot-fee": 16,
+    "pivot-threshold": 40
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 15,
+    "pivot-fee": 41,
+    "pivot-threshold": 41
+   },
+   "round": "klein-1p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 14,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 16,
+    "pivot-fee": 4,
+    "pivot-threshold": 13
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 16,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 12,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "buyer": 4,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 12,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-1p-grosser-rabatt-35"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 3,
+    "pivot-threshold": 8
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 9,
+    "pivot-fee": 6,
+    "pivot-threshold": 8
+   },
+   "buyer": 5,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "round": "klein-1p-grosser-rabatt-42"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 3,
+    "pivot-threshold": 3
+   },
+   "round": "klein-1p-grosser-rabatt-56"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 2,
+    "pivot-threshold": 2
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 3,
+    "pivot-threshold": 3
+   },
+   "round": "klein-1p-grosser-rabatt-56"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 2,
+    "pivot-threshold": 2
+   },
+   "round": "klein-1p-grosser-rabatt-56"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 55,
+    "pivot-fee": 106,
+    "pivot-threshold": 135
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 55,
+    "pivot-fee": 136,
+    "pivot-threshold": 136
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 140,
+    "pivot-fee": 106,
+    "pivot-threshold": 135
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 140,
+    "pivot-fee": 136,
+    "pivot-threshold": 136
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 5,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 213,
+    "pivot-fee": 136,
+    "pivot-threshold": 136
+   },
+   "round": "klein-1p-grosser-rabatt-61"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 39,
+    "pivot-fee": 0,
+    "pivot-threshold": 37
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 39,
+    "pivot-fee": 38,
+    "pivot-threshold": 38
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 13,
+    "pivot-fee": 0,
+    "pivot-threshold": 37
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 13,
+    "pivot-fee": 38,
+    "pivot-threshold": 38
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 24,
+    "pivot-fee": 38,
+    "pivot-threshold": 38
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 24,
+    "pivot-fee": 38,
+    "pivot-threshold": 38
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 75,
+    "pivot-fee": 37,
+    "pivot-threshold": 37
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 75,
+    "pivot-fee": 37,
+    "pivot-threshold": 37
+   },
+   "round": "klein-1p-grosser-rabatt-62"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 6,
+    "pivot-fee": 0,
+    "pivot-threshold": 4
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 6,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 6,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "round": "klein-1p-grosser-rabatt-66"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 37,
+    "pivot-fee": 37,
+    "pivot-threshold": 37
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 37,
+    "pivot-fee": 38,
+    "pivot-threshold": 38
+   },
+   "round": "klein-1p-grosser-rabatt-71"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 39,
+    "pivot-fee": 38,
+    "pivot-threshold": 38
+   },
+   "round": "klein-1p-grosser-rabatt-71"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 112,
+    "pivot-fee": 67,
+    "pivot-threshold": 67
+   },
+   "round": "klein-1p-grosser-rabatt-75"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 21,
+    "pivot-fee": 66,
+    "pivot-threshold": 66
+   },
+   "round": "klein-1p-grosser-rabatt-75"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 23,
+    "pivot-fee": 42,
+    "pivot-threshold": 42
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 86,
+    "pivot-fee": 42,
+    "pivot-threshold": 42
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 29,
+    "pivot-fee": 42,
+    "pivot-threshold": 42
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 29,
+    "pivot-fee": 42,
+    "pivot-threshold": 42
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 30,
+    "pivot-fee": 42,
+    "pivot-threshold": 42
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 30,
+    "pivot-fee": 42,
+    "pivot-threshold": 42
+   },
+   "round": "klein-1p-grosser-rabatt-77"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 17,
+    "pivot-fee": 43,
+    "pivot-threshold": 43
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 17,
+    "pivot-fee": 44,
+    "pivot-threshold": 44
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 97,
+    "pivot-fee": 44,
+    "pivot-threshold": 44
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 12,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 38,
+    "pivot-fee": 44,
+    "pivot-threshold": 44
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 33,
+    "pivot-fee": 22,
+    "pivot-threshold": 43
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 33,
+    "pivot-fee": 44,
+    "pivot-threshold": 44
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 35,
+    "pivot-fee": 44,
+    "pivot-threshold": 44
+   },
+   "buyer": 4,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 35,
+    "pivot-fee": 44,
+    "pivot-threshold": 44
+   },
+   "round": "klein-1p-grosser-rabatt-81"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 9,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 0,
+    "pivot-threshold": 4
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 8,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "klein-1p-grosser-rabatt-83"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 19,
+    "pivot-fee": 7,
+    "pivot-threshold": 11
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 19,
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "round": "klein-1p-grosser-rabatt-85"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 7,
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "round": "klein-1p-grosser-rabatt-85"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 9,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "klein-1p-grosser-rabatt-85"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 42,
+    "pivot-fee": 25,
+    "pivot-threshold": 25
+   },
+   "round": "klein-1p-grosser-rabatt-96"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 14,
+    "pivot-fee": 5,
+    "pivot-threshold": 24
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 25,
+    "pivot-threshold": 25
+   },
+   "round": "klein-1p-grosser-rabatt-96"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 18,
+    "pivot-fee": 24,
+    "pivot-threshold": 24
+   },
+   "round": "klein-1p-grosser-rabatt-96"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 10,
+    "pivot-fee": 33,
+    "pivot-threshold": 33
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 10,
+    "pivot-fee": 34,
+    "pivot-threshold": 34
+   },
+   "round": "klein-1p-grosser-rabatt-99"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 64,
+    "pivot-fee": 33,
+    "pivot-threshold": 33
+   },
+   "round": "klein-1p-grosser-rabatt-99"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 26,
+    "pivot-fee": 17,
+    "pivot-threshold": 32
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 26,
+    "pivot-fee": 33,
+    "pivot-threshold": 33
+   },
+   "round": "klein-1p-grosser-rabatt-99"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 1,
+    "pivot-threshold": 1
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 0,
+    "pivot-fee": 2,
+    "pivot-threshold": 2
+   },
+   "round": "klein-3p-grosser-rabatt-11"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 2,
+    "pivot-threshold": 2
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 2,
+    "pivot-threshold": 2
+   },
+   "round": "klein-3p-grosser-rabatt-11"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 227,
+    "pivot-fee": 215,
+    "pivot-threshold": 215
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 227,
+    "pivot-fee": 216,
+    "pivot-threshold": 216
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 245,
+    "pivot-fee": 216,
+    "pivot-threshold": 216
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 289,
+    "pivot-fee": 216,
+    "pivot-threshold": 216
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 103,
+    "pivot-fee": 216,
+    "pivot-threshold": 216
+   },
+   "round": "klein-3p-grosser-rabatt-27"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 47,
+    "pivot-fee": 25,
+    "pivot-threshold": 25
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 25,
+    "pivot-threshold": 25
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 25,
+    "pivot-threshold": 25
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 16,
+    "pivot-fee": 0,
+    "pivot-threshold": 23
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 16,
+    "pivot-fee": 24,
+    "pivot-threshold": 24
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 32,
+    "pivot-fee": 0,
+    "pivot-threshold": 23
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 32,
+    "pivot-fee": 24,
+    "pivot-threshold": 24
+   },
+   "round": "klein-3p-grosser-rabatt-28"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 35,
+    "pivot-fee": 35,
+    "pivot-threshold": 35
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 35,
+    "pivot-fee": 36,
+    "pivot-threshold": 36
+   },
+   "round": "klein-3p-grosser-rabatt-30"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 31,
+    "pivot-fee": 0,
+    "pivot-threshold": 35
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 31,
+    "pivot-fee": 36,
+    "pivot-threshold": 36
+   },
+   "round": "klein-3p-grosser-rabatt-30"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 42,
+    "pivot-fee": 36,
+    "pivot-threshold": 36
+   },
+   "round": "klein-3p-grosser-rabatt-30"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 27,
+    "pivot-fee": 10,
+    "pivot-threshold": 31
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 27,
+    "pivot-fee": 32,
+    "pivot-threshold": 32
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 28,
+    "pivot-fee": 0,
+    "pivot-threshold": 31
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 28,
+    "pivot-fee": 32,
+    "pivot-threshold": 32
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 40,
+    "pivot-fee": 31,
+    "pivot-threshold": 31
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 31,
+    "pivot-fee": 31,
+    "pivot-threshold": 31
+   },
+   "buyer": 4,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 31,
+    "pivot-fee": 31,
+    "pivot-threshold": 31
+   },
+   "round": "klein-3p-grosser-rabatt-34"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 35,
+    "pivot-fee": 40,
+    "pivot-threshold": 40
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 35,
+    "pivot-fee": 41,
+    "pivot-threshold": 41
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 78,
+    "pivot-fee": 40,
+    "pivot-threshold": 40
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 78,
+    "pivot-fee": 41,
+    "pivot-threshold": 41
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 9,
+    "pivot-fee": 40,
+    "pivot-threshold": 40
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 40,
+    "pivot-threshold": 40
+   },
+   "round": "klein-3p-grosser-rabatt-40"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 0,
+    "pivot-threshold": 12
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 19,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 19,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 17,
+    "pivot-fee": 0,
+    "pivot-threshold": 12
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 17,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "round": "klein-3p-grosser-rabatt-42"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 76,
+    "pivot-fee": 46,
+    "pivot-threshold": 46
+   },
+   "round": "klein-3p-grosser-rabatt-53"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 27,
+    "pivot-fee": 44,
+    "pivot-threshold": 44
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 27,
+    "pivot-fee": 45,
+    "pivot-threshold": 45
+   },
+   "round": "klein-3p-grosser-rabatt-53"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 33,
+    "pivot-fee": 45,
+    "pivot-threshold": 45
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 33,
+    "pivot-fee": 45,
+    "pivot-threshold": 45
+   },
+   "round": "klein-3p-grosser-rabatt-53"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 46,
+    "pivot-fee": 16,
+    "pivot-threshold": 33
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 46,
+    "pivot-fee": 34,
+    "pivot-threshold": 34
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 17,
+    "pivot-fee": 17,
+    "pivot-threshold": 33
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 17,
+    "pivot-fee": 34,
+    "pivot-threshold": 34
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 39,
+    "pivot-fee": 34,
+    "pivot-threshold": 34
+   },
+   "round": "klein-3p-grosser-rabatt-57"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 16,
+    "pivot-fee": 17,
+    "pivot-threshold": 17
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 28,
+    "pivot-fee": 8,
+    "pivot-threshold": 16
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 28,
+    "pivot-fee": 17,
+    "pivot-threshold": 17
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 6,
+    "pivot-fee": 8,
+    "pivot-threshold": 15
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 6,
+    "pivot-fee": 16,
+    "pivot-threshold": 16
+   },
+   "round": "klein-3p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 7,
+    "pivot-fee": 7,
+    "pivot-threshold": 7
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 7,
+    "pivot-fee": 8,
+    "pivot-threshold": 8
+   },
+   "round": "klein-3p-grosser-rabatt-61"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 9,
+    "pivot-fee": 8,
+    "pivot-threshold": 8
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 8,
+    "pivot-threshold": 8
+   },
+   "round": "klein-3p-grosser-rabatt-61"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 11,
+    "pivot-fee": 10,
+    "pivot-threshold": 34
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 11,
+    "pivot-fee": 35,
+    "pivot-threshold": 35
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 33,
+    "pivot-fee": 10,
+    "pivot-threshold": 34
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 33,
+    "pivot-fee": 35,
+    "pivot-threshold": 35
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 40,
+    "pivot-fee": 33,
+    "pivot-threshold": 33
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 40,
+    "pivot-fee": 34,
+    "pivot-threshold": 34
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 54,
+    "pivot-fee": 15,
+    "pivot-threshold": 33
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 54,
+    "pivot-fee": 34,
+    "pivot-threshold": 34
+   },
+   "round": "klein-3p-grosser-rabatt-63"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 14,
+    "pivot-fee": 0,
+    "pivot-threshold": 13
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 22,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 0,
+    "pivot-threshold": 12
+   },
+   "buyer": 4,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 13,
+    "pivot-threshold": 13
+   },
+   "round": "klein-3p-grosser-rabatt-68"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 80,
+    "pivot-fee": 114,
+    "pivot-threshold": 116
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 80,
+    "pivot-fee": 117,
+    "pivot-threshold": 117
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 60,
+    "pivot-fee": 116,
+    "pivot-threshold": 116
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 290,
+    "pivot-fee": 116,
+    "pivot-threshold": 116
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 35,
+    "pivot-fee": 0,
+    "pivot-threshold": 115
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 35,
+    "pivot-fee": 116,
+    "pivot-threshold": 116
+   },
+   "round": "klein-3p-grosser-rabatt-69"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 0,
+    "pivot-threshold": 21
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 22,
+    "pivot-threshold": 22
+   },
+   "round": "klein-3p-grosser-rabatt-78"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 37,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "klein-3p-grosser-rabatt-78"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 24,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "klein-3p-grosser-rabatt-78"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 35,
+    "pivot-fee": 26,
+    "pivot-threshold": 26
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 35,
+    "pivot-fee": 27,
+    "pivot-threshold": 27
+   },
+   "round": "klein-3p-grosser-rabatt-85"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 19,
+    "pivot-fee": 27,
+    "pivot-threshold": 27
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 19,
+    "pivot-fee": 27,
+    "pivot-threshold": 27
+   },
+   "round": "klein-3p-grosser-rabatt-85"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 26,
+    "pivot-fee": 92,
+    "pivot-threshold": 92
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 26,
+    "pivot-fee": 93,
+    "pivot-threshold": 93
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 246,
+    "pivot-fee": 92,
+    "pivot-threshold": 92
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 246,
+    "pivot-fee": 93,
+    "pivot-threshold": 93
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 26,
+    "pivot-fee": 93,
+    "pivot-threshold": 93
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 74,
+    "pivot-fee": 93,
+    "pivot-threshold": 93
+   },
+   "buyer": 5,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 74,
+    "pivot-fee": 93,
+    "pivot-threshold": 93
+   },
+   "round": "klein-3p-grosser-rabatt-88"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 23,
+    "pivot-fee": 20,
+    "pivot-threshold": 20
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 21,
+    "pivot-fee": 0,
+    "pivot-threshold": 19
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 21,
+    "pivot-fee": 20,
+    "pivot-threshold": 20
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 0,
+    "pivot-threshold": 19
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 20,
+    "pivot-threshold": 20
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 21,
+    "pivot-fee": 19,
+    "pivot-threshold": 19
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 30,
+    "pivot-fee": 19,
+    "pivot-threshold": 19
+   },
+   "round": "klein-3p-grosser-rabatt-97"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 52,
+    "pivot-fee": 33,
+    "pivot-threshold": 33
+   },
+   "round": "klein-3p-grosser-rabatt-98"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 33,
+    "pivot-threshold": 33
+   },
+   "round": "klein-3p-grosser-rabatt-98"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 32,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 32,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 14,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 10,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "buyer": 4,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 10,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 18,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 7,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 18,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 9,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 43,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 6,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 10,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 6,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-1p-grosser-rabatt-59"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 130,
+    "pivot-fee": 99,
+    "pivot-threshold": 99
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 72,
+    "pivot-fee": 69,
+    "pivot-threshold": 98
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 72,
+    "pivot-fee": 99,
+    "pivot-threshold": 99
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 94,
+    "pivot-fee": 68,
+    "pivot-threshold": 97
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 94,
+    "pivot-fee": 98,
+    "pivot-threshold": 98
+   },
+   "round": "gross-1p-grosser-rabatt-79"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 8,
+    "pivot-fee": 0,
+    "pivot-threshold": 11
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 12,
+    "pivot-threshold": 12
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 22,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 15,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 5,
+    "pivot-threshold": 10
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 10,
+    "pivot-fee": 0,
+    "pivot-threshold": 10
+   },
+   "buyer": 5,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 10,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 7,
+    "pivot-fee": 6,
+    "pivot-threshold": 10
+   },
+   "buyer": 6,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 7,
+    "pivot-fee": 11,
+    "pivot-threshold": 11
+   },
+   "round": "gross-1p-grosser-rabatt-80"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 25,
+    "pivot-fee": 20,
+    "pivot-threshold": 20
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 25,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 30,
+    "pivot-fee": 0,
+    "pivot-threshold": 20
+   },
+   "buyer": 4,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 30,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 5,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 26,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 30,
+    "pivot-fee": 0,
+    "pivot-threshold": 20
+   },
+   "buyer": 6,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 30,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 11,
+    "pivot-fee": 0,
+    "pivot-threshold": 20
+   },
+   "buyer": 7,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 11,
+    "pivot-fee": 21,
+    "pivot-threshold": 21
+   },
+   "round": "gross-1p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 5,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 5,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 9,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 3,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "buyer": 6,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 3,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 0,
+    "pivot-threshold": 4
+   },
+   "buyer": 7,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 5,
+    "pivot-fee": 0,
+    "pivot-threshold": 4
+   },
+   "buyer": 9,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 5,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 10,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 11,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-1p-grosser-rabatt-90"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 1,
+    "pivot-fee": 0,
+    "pivot-threshold": 13
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 1,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 16,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 19,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 6,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 22,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 12,
+    "pivot-fee": 0,
+    "pivot-threshold": 13
+   },
+   "buyer": 7,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 12,
+    "pivot-fee": 14,
+    "pivot-threshold": 14
+   },
+   "round": "gross-3p-grosser-rabatt-20"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 8,
+    "pivot-fee": 0,
+    "pivot-threshold": 18
+   },
+   "buyer": 0,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 19,
+    "pivot-threshold": 19
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 21,
+    "pivot-fee": 0,
+    "pivot-threshold": 18
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 21,
+    "pivot-fee": 19,
+    "pivot-threshold": 19
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 14,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 2,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 14,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 39,
+    "pivot-fee": 10,
+    "pivot-threshold": 17
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 39,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 16,
+    "pivot-fee": 10,
+    "pivot-threshold": 17
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 16,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 35,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 6,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 35,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 11,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 7,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 11,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 0,
+    "pivot-threshold": 17
+   },
+   "buyer": 8,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 18,
+    "pivot-threshold": 18
+   },
+   "round": "gross-3p-grosser-rabatt-26"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 1,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 1,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 1,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 6,
+    "pivot-fee": 0,
+    "pivot-threshold": 4
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 6,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 0,
+    "pivot-threshold": 4
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 5,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 4
+   },
+   "buyer": 5,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 0,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 4,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "buyer": 6,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 4,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 7,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 11,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 5,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "buyer": 8,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 5,
+    "pivot-fee": 4,
+    "pivot-threshold": 4
+   },
+   "round": "gross-3p-grosser-rabatt-37"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 7,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 7,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 10,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 10,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 8,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 2,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 7,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 3,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 7,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 2,
+    "pivot-fee": 0,
+    "pivot-threshold": 5
+   },
+   "buyer": 5,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 2,
+    "pivot-fee": 6,
+    "pivot-threshold": 6
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 5,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "buyer": 7,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 5,
+    "pivot-fee": 5,
+    "pivot-threshold": 5
+   },
+   "round": "gross-3p-grosser-rabatt-82"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 0,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 11,
+    "pivot-fee": 10,
+    "pivot-threshold": 10
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 13,
+    "pivot-fee": 0,
+    "pivot-threshold": 9
+   },
+   "buyer": 1,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 13,
+    "pivot-fee": 10,
+    "pivot-threshold": 10
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 3,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 10,
+    "pivot-fee": 10,
+    "pivot-threshold": 10
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 4,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 8,
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 0,
+    "pivot-fee": 0,
+    "pivot-threshold": 0
+   },
+   "buyer": 5,
+   "orders": 2,
+   "ordersDone": 2,
+   "parts": {
+    "pivot-covered": 17,
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 1,
+    "pivot-fee": 0,
+    "pivot-threshold": 8
+   },
+   "buyer": 6,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 1,
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  },
+  {
+   "bestGain": {
+    "pivot-covered": 6,
+    "pivot-fee": 0,
+    "pivot-threshold": 8
+   },
+   "buyer": 7,
+   "orders": 1,
+   "ordersDone": 1,
+   "parts": {
+    "pivot-covered": 6,
+    "pivot-fee": 9,
+    "pivot-threshold": 9
+   },
+   "round": "gross-3p-grosser-rabatt-89"
+  }
+ ],
+ "summary": {
+  "buyersTried": 219,
+  "pivot-covered": {
+   "both": 148,
+   "byTheStatement": 150,
+   "byTheStatementWithOneOrder": 102,
+   "either": 225,
+   "onTheGrid": 223
+  },
+  "pivot-fee": {
+   "both": 55,
+   "byTheStatement": 97,
+   "byTheStatementWithOneOrder": 64,
+   "either": 127,
+   "onTheGrid": 85
+  },
+  "pivot-threshold": {
+   "both": 66,
+   "byTheStatement": 151,
+   "byTheStatementWithOneOrder": 103,
+   "either": 180,
+   "onTheGrid": 95
+  },
+  "withOneOrder": 107
+ }
+}

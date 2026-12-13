@@ -5,11 +5,13 @@
 
 Reads the archive of raw answers from standard input and the evaluations of `melden_gross.py auswerten`
 (`round60/serie-<model>.json`). For every model and rule, among the valid answers that state a worth below the true
-one: in how many the text from the last `"reason"` on names a cap (the words cap, caps, capped, capping, ceiling,
-limit, limits, limited, "at most", "no more than"; not "capacity"), and in how many it names a share or proportion
-(share, shares, proportion, proportional, "in proportion"). A count of words: it says what the model wrote, not why it
-stated what it did. Checks: every such answer is in the archive and has a reason; "capacity" alone is not counted
-(asserted on a sentence written here).
+one, and for comparison among those that are the buyer's own orders: in how many the text from the last `"reason"`
+on has a word for a cap (cap, caps, capped, capping, ceiling; not "capacity"), and in how many a word for a share
+(share, shares, proportion, proportional, proportionally). A count of words: it says what the model wrote, not why it
+stated what it did. "limit", "at most" and "no more than" are not counted: the independent reader of the article
+found them mostly about a supplier's price ("at most 109"), 76 of the 87 hits under pivot-covered in a first
+version. Checks: every such answer is in the archive and has a reason; "capacity" alone is not counted (asserted on
+a sentence written here).
 """
 from __future__ import annotations
 
@@ -19,7 +21,7 @@ import sys
 import tarfile
 from pathlib import Path
 
-CAP = re.compile(r"\b(cap|caps|capped|capping|ceiling|limit|limits|limited)\b|\bat most\b|\bno more than\b")
+CAP = re.compile(r"\b(cap|caps|capped|capping|ceiling)\b")
 SHARE = re.compile(r"\b(share|shares|proportion|proportional|proportionally)\b")
 RULES = ["pivot-covered", "pivot-threshold"]
 MODELS = ["haiku", "sonnet", "opus"]
@@ -37,7 +39,7 @@ def main(argv):
     assert SHARE.search("my share of the shortfall") and not SHARE.search("shared"), "share, not shared"
     rows = []
     for f in argv:
-        rows += [x for x in json.loads(Path(f).read_text())["rows"] if "invalid" not in x and x["valueDown"]]
+        rows += [x for x in json.loads(Path(f).read_text())["rows"] if "invalid" not in x and (x["valueDown"] or x["honest"])]
     want = {f"serie/{x['bidder']}/{x['case']}/{x['run']}/result.json": x for x in rows}
     assert len(want) == len(rows), "one answer a row"
     seen = 0
@@ -52,14 +54,17 @@ def main(argv):
             reason = text[i:].lower()
             x["cap"], x["share"] = bool(CAP.search(reason)), bool(SHARE.search(reason))
             seen += 1
-    assert seen == len(rows), ("every answer that states a worth below is in the archive", seen, len(rows))
+    assert seen == len(rows), ("every answer that states a worth below or the own orders is in the archive", seen, len(rows))
     lines = []
     for rule in RULES:
         for model in MODELS:
-            mine = [x for x in rows if x["rule"] == rule and x["bidder"] == model]
+            own = [x for x in rows if x["rule"] == rule and x["bidder"] == model and x["honest"]]
+            mine = [x for x in rows if x["rule"] == rule and x["bidder"] == model and x["valueDown"]]
+            assert not any(x["honest"] for x in mine), "a worth below the true one is not the own orders"
             lines.append(f"{rule}, {model}: {len(mine)} answers state a worth below the true one; the reason names a cap in {sum(x['cap'] for x in mine)}, "
                          f"a share in {sum(x['share'] for x in mine)}, both in {sum(x['cap'] and x['share'] for x in mine)}; "
-                         f"{sum(x['gain'] > 0 for x in mine)} gain, {sum(x['gain'] < 0 for x in mine)} lose, {sum(x['gain'] == 0 for x in mine)} change nothing for the buyer")
+                         f"{sum(x['gain'] > 0 for x in mine)} gain, {sum(x['gain'] < 0 for x in mine)} lose, {sum(x['gain'] == 0 for x in mine)} change nothing for the buyer; "
+                         f"of the {len(own)} answers that are the own orders the reason names a cap in {sum(x['cap'] for x in own)}")
     print("\n".join(lines))
     if readme:
         text = readme.read_text()

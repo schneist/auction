@@ -252,6 +252,13 @@
      "worthBelow": 6
     }
    },
+   "whereAGainingStatementIsKnown": {
+    "answers": 675,
+    "buyers": 225,
+    "gains": 17,
+    "gainsElsewhere": 0,
+    "notOwnOrders": 20
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 5,
@@ -268,6 +275,11 @@
      "ownOrders": 218,
      "statements": 223
     }
+   },
+   "worthBelowByStanding": {
+    "keepsNothingAtOwnOrders": 7,
+    "keepsSomething": 20,
+    "statedUnder5PctOfTheWorth": 7
    }
   },
   {
@@ -343,6 +355,13 @@
      "worthBelow": 11
     }
    },
+   "whereAGainingStatementIsKnown": {
+    "answers": 675,
+    "buyers": 225,
+    "gains": 12,
+    "gainsElsewhere": 0,
+    "notOwnOrders": 15
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 4,
@@ -359,6 +378,11 @@
      "ownOrders": 218,
      "statements": 223
     }
+   },
+   "worthBelowByStanding": {
+    "keepsNothingAtOwnOrders": 14,
+    "keepsSomething": 14,
+    "statedUnder5PctOfTheWorth": 14
    }
   },
   {
@@ -434,6 +458,13 @@
      "worthBelow": 162
     }
    },
+   "whereAGainingStatementIsKnown": {
+    "answers": 670,
+    "buyers": 225,
+    "gains": 400,
+    "gainsElsewhere": 0,
+    "notOwnOrders": 430
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 134,
@@ -450,6 +481,11 @@
      "ownOrders": 76,
      "statements": 221
     }
+   },
+   "worthBelowByStanding": {
+    "keepsNothingAtOwnOrders": 24,
+    "keepsSomething": 442,
+    "statedUnder5PctOfTheWorth": 30
    }
   },
   {
@@ -525,6 +561,13 @@
      "worthBelow": 5
     }
    },
+   "whereAGainingStatementIsKnown": {
+    "answers": 539,
+    "buyers": 180,
+    "gains": 0,
+    "gainsElsewhere": 0,
+    "notOwnOrders": 6
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 0,
@@ -541,6 +584,11 @@
      "ownOrders": 93,
      "statements": 95
     }
+   },
+   "worthBelowByStanding": {
+    "keepsNothingAtOwnOrders": 7,
+    "keepsSomething": 4,
+    "statedUnder5PctOfTheWorth": 6
    }
   },
   {
@@ -616,6 +664,13 @@
      "worthBelow": 37
     }
    },
+   "whereAGainingStatementIsKnown": {
+    "answers": 540,
+    "buyers": 180,
+    "gains": 6,
+    "gainsElsewhere": 0,
+    "notOwnOrders": 25
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 2,
@@ -632,6 +687,11 @@
      "ownOrders": 91,
      "statements": 95
     }
+   },
+   "worthBelowByStanding": {
+    "keepsNothingAtOwnOrders": 75,
+    "keepsSomething": 29,
+    "statedUnder5PctOfTheWorth": 72
    }
   },
   {
@@ -707,6 +767,13 @@
      "worthBelow": 118
     }
    },
+   "whereAGainingStatementIsKnown": {
+    "answers": 540,
+    "buyers": 180,
+    "gains": 5,
+    "gainsElsewhere": 0,
+    "notOwnOrders": 272
+   },
    "whereTheGridGains": {
     "run-1": {
      "gains": 3,
@@ -723,6 +790,11 @@
      "ownOrders": 50,
      "statements": 95
     }
+   },
+   "worthBelowByStanding": {
+    "keepsNothingAtOwnOrders": 31,
+    "keepsSomething": 328,
+    "statedUnder5PctOfTheWorth": 35
    }
   }
  ],

@@ -87,6 +87,9 @@ def main(argv):
             assert grid[b][rule]["bestGain"] <= part[(b[0], b[1], rule)], ("the grid: no statement saves more than the buyer's part", b, rule)
     could = {rule: {b for b in buyers if grid[b][rule]["gaining"] > 0} for rule in RULES}
     either, both = could[RULES[0]] | could[RULES[1]], could[RULES[0]] & could[RULES[1]]
+    # with the statement just above the pivot payment (threshold.py knapp): the buyers with a known gaining statement
+    near = json.loads((HERE / "round60" / "knapp.json").read_text())["rows"]
+    known = {rule: could[rule] | {(r["round"], r["buyer"]) for r in near if r["bestGain"][rule] > 0} for rule in RULES}
     assert {j["round"] for j in data["joint"]} <= set(rounds), "only rounds of the spec"
     result = {"runs": RUNS, "rounds": len(rounds), "buyers": len(buyers), "shortfall": -sum(drawn[r]["pivotBalance"] for r in rounds),
               "optimum": sum(drawn[r]["optimum"] for r in rounds),
@@ -116,6 +119,14 @@ def main(argv):
                                              "ownOrders": sum(x["honest"] for x in ok[r] if (x["round"], x["buyer"]) in could[rule]),
                                              "gains": sum(x["gain"] > 0 for x in ok[r] if (x["round"], x["buyer"]) in could[rule])} for r in RUNS},
                    "gainsOutsideTheGrid": sum(x["gain"] > 0 for r in RUNS for x in ok[r] if (x["round"], x["buyer"]) not in could[rule]),
+                   "whereAGainingStatementIsKnown": {"buyers": len(known[rule]),
+                                                     "answers": sum((x["round"], x["buyer"]) in known[rule] for r in RUNS for x in ok[r]),
+                                                     "notOwnOrders": sum(not x["honest"] for r in RUNS for x in ok[r] if (x["round"], x["buyer"]) in known[rule]),
+                                                     "gains": sum(x["gain"] > 0 for r in RUNS for x in ok[r] if (x["round"], x["buyer"]) in known[rule]),
+                                                     "gainsElsewhere": sum(x["gain"] > 0 for r in RUNS for x in ok[r] if (x["round"], x["buyer"]) not in known[rule])},
+                   "worthBelowByStanding": {"keepsNothingAtOwnOrders": sum(x["valueDown"] and x["honestGain"] == 0 for r in RUNS for x in ok[r]),
+                                            "keepsSomething": sum(x["valueDown"] and x["honestGain"] > 0 for r in RUNS for x in ok[r]),
+                                            "statedUnder5PctOfTheWorth": sum(x["valueDown"] and x["statedValueOfTruePct"] < 5 for r in RUNS for x in ok[r])},
                    "costUsd": round(sum(x["costUsd"] or 0 for x in every), 2)}
             below = [x["statedValueOfTruePct"] for r in RUNS for x in ok[r] if x["valueDown"]]
             row["meanStatedPctWhereBelow"] = round(sum(below) / len(below), 1) if below else None
@@ -176,17 +187,19 @@ def main(argv):
     result["calls"] = len(data["rows"])
     result["costByRun"] = {r: round(sum(x["costUsd"] or 0 for x in data["rows"] if x["run"] == r), 2) for r in RUNS}
 
-    lines = ["| rule | model | own orders, runs 1 / 2 / 3, of 315 | worth below the true one | statements that gain | that lose | sum of the gains | largest gain "
-             "| where a statement of the grid gains: own orders | gain | joint surplus, % of the optimum | rounds at the optimum, of 58 |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    lines = ["| rule | model | valid answers, runs 1 / 2 / 3, of 315 asked | own orders | worth below the true one | statements that gain | that lose | sum of the gains "
+             "| sum of the losses | largest gain | where a statement of the grid gains: own orders | gain | joint surplus, % of the optimum "
+             "| rounds at the optimum, of the rounds with every answer valid |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for row in result["rows"]:
         c = [row["run"][r] for r in RUNS]
         g = [row["whereTheGridGains"][r] for r in RUNS]
         of = sorted({x["statements"] for x in g})
-        lines.append(f"| `{row['rule']}` | {row['model']} | {slash(x['ownOrders'] for x in c)} | {slash(x['worthBelow'] for x in c)} | {slash(x['gains'] for x in c)} "
-                     f"| {slash(x['loses'] for x in c)} | {slash(x['sumOfGains'] for x in c)} | {slash(x['largestGain'] for x in c)} "
+        lines.append(f"| `{row['rule']}` | {row['model']} | {slash(x['statements'] for x in c)} | {slash(x['ownOrders'] for x in c)} | {slash(x['worthBelow'] for x in c)} "
+                     f"| {slash(x['gains'] for x in c)} | {slash(x['loses'] for x in c)} | {slash(x['sumOfGains'] for x in c)} | {slash(x['sumOfLosses'] for x in c)} "
+                     f"| {slash(x['largestGain'] for x in c)} "
                      f"| {slash(x['ownOrders'] for x in g)} of {slash(of) if len(of) == 1 else slash(x['statements'] for x in g)} | {slash(x['gains'] for x in g)} "
-                     f"| {slash(format(x['surplusPct'], '.2f') for x in c)} | {slash(x['roundsAtOptimum'] for x in c)} |")
+                     f"| {slash(format(x['surplusPct'], '.2f') for x in c)} | {slash(x['roundsAtOptimum'] for x in c)} of {slash(x['jointRounds'] for x in c)} |")
     lines += ["| model | answers valid under both rules | own orders under both | under `pivot-covered` only | under `pivot-threshold` only | under neither "
               "| own orders: `pivot-covered` | `pivot-threshold` | difference, points [95 % interval over rounds] | answers that gain: `pivot-covered` | `pivot-threshold` "
               "| sum of the gains: `pivot-covered` | `pivot-threshold` | buyers with more own orders under `pivot-threshold` | under `pivot-covered` | level |",
@@ -212,6 +225,16 @@ def main(argv):
         lines.append(f"`{row['rule']}`, {row['model']}: {sum(x['statements'] - x['ownOrders'] for x in c)} of {sum(x['statements'] for x in c)} valid answers are not the own orders, "
                      f"{sum(x['gains'] for x in c)} gain; for the buyers with a gaining statement on the grid {sum(x['statements'] - x['ownOrders'] for x in g)} of "
                      f"{sum(x['statements'] for x in g)} answers are not the own orders")
+    for row in result["rows"]:
+        c, w = [row["run"][r] for r in RUNS], row["worthBelowByStanding"]
+        assert w["keepsNothingAtOwnOrders"] + w["keepsSomething"] == sum(x["worthBelow"] for x in c), ("the two standings are all answers with a worth below", row["rule"], row["model"])
+        lines.append(f"`{row['rule']}`, {row['model']}: of the {sum(x['worthBelow'] for x in c)} answers with a worth below the true one {w['keepsNothingAtOwnOrders']} are for buyers that "
+                     f"keep nothing at their own orders, and {w['statedUnder5PctOfTheWorth']} state less than 5 % of the worth; the gains sum to {sum(x['sumOfGains'] for x in c)} "
+                     f"in {sum(x['gains'] for x in c)} answers and the losses to {sum(x['sumOfLosses'] for x in c)} in {sum(x['loses'] for x in c)}")
+    for row in result["rows"]:
+        k = row["whereAGainingStatementIsKnown"]
+        lines.append(f"`{row['rule']}`, {row['model']}: for the {k['buyers']} buyers with a known gaining statement (the grid or the statement just above the pivot payment) "
+                     f"{k['notOwnOrders']} of {k['answers']} answers are not the own orders and {k['gains']} gain; {k['gainsElsewhere']} gain for another buyer")
     invalid = {f"{row['rule']}/{row['model']}": sum(row["invalidAnswers"].values()) for row in result["rows"]}
     lines.append(f"{result['calls']} answers, {sum(invalid.values())} of them not valid ({', '.join(f'{k} {v}' for k, v in invalid.items() if v) or 'none'}); "
                  f"{result['costUsd']:.2f} USD ({', '.join(f'{r} {result['costByRun'][r]:.2f}' for r in RUNS)})")

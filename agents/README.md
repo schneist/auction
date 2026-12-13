@@ -4190,8 +4190,10 @@ beside the covered rule: the same 58 rounds where the pivot rule is short, the s
 
   The counts under `pivot-fee` and `pivot-covered` are, buyer for buyer, those trial 53 wrote before the rule was
   added (asserted). Under `pivot-threshold` no statement of the grid gains more than the buyer's part of the
-  shortfall at its own orders (asserted). On this grid the Threshold rule leaves a gaining statement to fewer
-  buyers than the covered rule (95 against 223) and to 10 more than the fee in equal parts.
+  shortfall at its own orders (asserted). The grid is coarse for the fee and the Threshold rule: the statements
+  that gain there lie just above what keeps the order done, and steps of 10 % can miss them. `threshold.py knapp`
+  in the next section tries that statement as well (a gaining statement is then known for 180, not 95, buyers
+  under `pivot-threshold`).
 
 - State on 2026-12-12, 23:45 UTC: runs 1 and 2 are done, 3780 of 3780 answers (`vollstaendig.py`), none refused,
   31.43 and 20.03 USD (the sums of `total_cost_usd`), 1321 and 1285 s. Run 3 waits for room in the account's
@@ -4204,23 +4206,25 @@ others' orders, as in trial 53. Suppliers are paid as they bid and state nothing
 
 ## Trial 60: the Threshold rule beside the covered rule, three models, three runs (2026-12-13)
 
-`threshold_serie.py`, `threshold_gruende.py`, `round60/` (`serie-haiku.json`, `serie-sonnet.json`, `serie-opus.json`:
-the evaluation of `melden_gross.py auswerten`, 519 s side by side; `serie.json`). The series of the section above:
-the 58 rounds of trial 53 where the pivot rule is short, 315 buyers, each asked under `pivot-covered` and under
-`pivot-threshold`, three models, three runs. 5670 calls, each with a result, none refused; 82.93 USD (the sums of
-`total_cost_usd`: 31.43, 20.03 and 31.47 a run; said before: at most 85 USD, estimated 63.70 to 79.86, so
-above the estimate and below the amount said). Runs 1 and
-2 on 2026-12-12 from 22:50 UTC (1321 and 1285 s), run 3 on 2026-12-13 from 04:11 UTC (1377 s), when the
-account's five-hour window had room again. The raw answers are `agents/rohdaten/v60.tgz` on the branch `rohdaten`.
+`threshold_serie.py`, `threshold_gruende.py`, `threshold.py knapp`, `round60/` (`serie-haiku.json`,
+`serie-sonnet.json`, `serie-opus.json`: the evaluation of `melden_gross.py auswerten`, 519 s side by side;
+`serie.json`, `knapp.json`). The series of the section above: the 58 rounds of trial 53 where the pivot rule is
+short, 315 buyers, each asked under `pivot-covered` and under `pivot-threshold`, three models, three runs. 5670
+calls, each with a result, none refused; 82.93 USD (the sums of `total_cost_usd`: 31.43, 20.03 and 31.47 a run;
+said before: at most 85 USD, estimated 63.70 to 79.86, so above the estimate and below the amount said). The probe
+on 2026-12-12 at 22:50 UTC (79 s), run 1 from 22:57 (1321 s), run 2 from 23:19 (1285 s), run 3 on 2026-12-13 from
+04:11 UTC (1377 s), when the account's five-hour window had room again. Run 3 wrote as much to the provider's
+cache as run 1 (3932698 and 3908259 tokens; run 2, started seconds after run 1, 1157205; the counters of the raw
+answers), which is why it cost as much. The raw answers are `agents/rohdaten/v60.tgz` on the branch `rohdaten`.
 
-| rule | model | own orders, runs 1 / 2 / 3, of 315 | worth below the true one | statements that gain | that lose | sum of the gains | largest gain | where a statement of the grid gains: own orders | gain | joint surplus, % of the optimum | rounds at the optimum, of 58 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `pivot-covered` | haiku | 304 / 301 / 308 | 9 / 12 / 6 | 5 / 7 / 5 | 2 / 2 / 1 | 49 / 285 / 157 | 24 / 74 / 93 | 216 / 215 / 218 of 223 | 5 / 7 / 5 | 99.46 / 99.90 / 99.98 | 56 / 56 / 57 |
-| `pivot-covered` | sonnet | 305 / 306 / 303 | 9 / 8 / 11 | 4 / 5 / 3 | 2 / 0 / 1 | 67 / 152 / 46 | 23 / 116 / 23 | 218 / 218 / 218 of 223 | 4 / 5 / 3 | 99.99 / 100.00 / 100.00 | 57 / 58 / 58 |
-| `pivot-covered` | opus | 159 / 163 / 151 | 153 / 151 / 162 | 134 / 129 / 137 | 3 / 3 / 3 | 1836 / 2067 / 2048 | 143 / 145 / 145 | 78 / 83 / 76 of 221 / 222 / 221 | 134 / 129 / 137 | 99.83 / 99.94 / 99.93 | 54 / 56 / 54 |
-| `pivot-threshold` | haiku | 311 / 309 / 309 | 1 / 5 / 5 | 0 / 0 / 0 | 2 / 2 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 94 / 92 / 93 of 94 / 95 / 95 | 0 / 0 / 0 | 99.96 / 99.97 / 99.72 | 55 / 57 / 56 |
-| `pivot-threshold` | sonnet | 278 / 283 / 277 | 36 / 31 / 37 | 2 / 2 / 2 | 1 / 3 / 0 | 9 / 42 / 4 | 7 / 40 / 2 | 88 / 90 / 91 of 95 | 2 / 2 / 2 | 99.86 / 99.37 / 100.00 | 57 / 56 / 58 |
-| `pivot-threshold` | opus | 186 / 202 / 196 | 129 / 112 / 118 | 3 / 1 / 1 | 2 / 1 / 1 | 59 / 16 / 63 | 29 / 16 / 63 | 45 / 44 / 50 of 95 | 3 / 1 / 1 | 100.00 / 99.94 / 100.00 | 58 / 56 / 57 |
+| rule | model | valid answers, runs 1 / 2 / 3, of 315 asked | own orders | worth below the true one | statements that gain | that lose | sum of the gains | sum of the losses | largest gain | where a statement of the grid gains: own orders | gain | joint surplus, % of the optimum | rounds at the optimum, of the rounds with every answer valid |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `pivot-covered` | haiku | 315 / 315 / 315 | 304 / 301 / 308 | 9 / 12 / 6 | 5 / 7 / 5 | 2 / 2 / 1 | 49 / 285 / 157 | 882 / 159 / 32 | 24 / 74 / 93 | 216 / 215 / 218 of 223 | 5 / 7 / 5 | 99.46 / 99.90 / 99.98 | 56 / 56 / 57 of 58 / 58 / 58 |
+| `pivot-covered` | sonnet | 315 / 315 / 315 | 305 / 306 / 303 | 9 / 8 / 11 | 4 / 5 / 3 | 2 / 0 / 1 | 67 / 152 / 46 | 15 / 0 / 5 | 23 / 116 / 23 | 218 / 218 / 218 of 223 | 4 / 5 / 3 | 99.99 / 100.00 / 100.00 | 57 / 58 / 58 of 58 / 58 / 58 |
+| `pivot-covered` | opus | 313 / 314 / 313 | 159 / 163 / 151 | 153 / 151 / 162 | 134 / 129 / 137 | 3 / 3 / 3 | 1836 / 2067 / 2048 | 132 / 75 / 74 | 143 / 145 / 145 | 78 / 83 / 76 of 221 / 222 / 221 | 134 / 129 / 137 | 99.83 / 99.94 / 99.93 | 54 / 56 / 54 of 56 / 57 / 56 |
+| `pivot-threshold` | haiku | 314 / 315 / 315 | 311 / 309 / 309 | 1 / 5 / 5 | 0 / 0 / 0 | 2 / 2 / 2 | 0 / 0 / 0 | 62 / 206 / 376 | 0 / 0 / 0 | 94 / 92 / 93 of 94 / 95 / 95 | 0 / 0 / 0 | 99.96 / 99.97 / 99.72 | 55 / 57 / 56 of 57 / 58 / 58 |
+| `pivot-threshold` | sonnet | 315 / 315 / 315 | 278 / 283 / 277 | 36 / 31 / 37 | 2 / 2 / 2 | 1 / 3 / 0 | 9 / 42 / 4 | 232 / 978 / 0 | 7 / 40 / 2 | 88 / 90 / 91 of 95 | 2 / 2 / 2 | 99.86 / 99.37 / 100.00 | 57 / 56 / 58 of 58 / 58 / 58 |
+| `pivot-threshold` | opus | 315 / 314 / 314 | 186 / 202 / 196 | 129 / 112 / 118 | 3 / 1 / 1 | 2 / 1 / 1 | 59 / 16 / 63 | 60 / 67 / 58 | 29 / 16 / 63 | 45 / 44 / 50 of 95 | 3 / 1 / 1 | 100.00 / 99.94 / 100.00 | 58 / 56 / 57 of 58 / 57 / 57 |
 
 | model | answers valid under both rules | own orders under both | under `pivot-covered` only | under `pivot-threshold` only | under neither | own orders: `pivot-covered` | `pivot-threshold` | difference, points [95 % interval over rounds] | answers that gain: `pivot-covered` | `pivot-threshold` | sum of the gains: `pivot-covered` | `pivot-threshold` | buyers with more own orders under `pivot-threshold` | under `pivot-covered` | level |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -4228,7 +4232,8 @@ account's five-hour window had room again. The raw answers are `agents/rohdaten/
 | sonnet | 945 | 814 | 100 | 24 | 7 | 914 | 838 | 8.0 [5.3; 10.9] | 12 | 6 | 265 | 55 | 15 | 67 | 233 |
 | opus | 938 | 355 | 117 | 226 | 240 | 472 | 581 | -11.6 [-15.1; -8.0] | 400 | 5 | 5951 | 138 | 125 | 57 | 133 |
 
-The rows and the lines below are printed by `threshold_serie.py --readme`, which checks that they stand here.
+The rows and the lines below are printed by `threshold_serie.py --readme`, which checks that they stand here. A
+gain or a loss is that of one answer taken alone, the others at their own orders.
 
     haiku, `pivot-covered`, own orders a run: 304 / 301 / 308 here, 306 / 307 / 307 in trial 53; statements that gain: 5 / 7 / 5 here, 5 / 4 / 4 in trial 53
     sonnet, `pivot-covered`, own orders a run: 305 / 306 / 303 here, 307 / 306 / 304 in trial 53; statements that gain: 4 / 5 / 3 here, 4 / 2 / 4 in trial 53
@@ -4242,54 +4247,98 @@ The rows and the lines below are printed by `threshold_serie.py --readme`, which
     `pivot-threshold`, haiku: 15 of 944 valid answers are not the own orders, 0 gain; for the buyers with a gaining statement on the grid 5 of 284 answers are not the own orders
     `pivot-threshold`, sonnet: 107 of 945 valid answers are not the own orders, 6 gain; for the buyers with a gaining statement on the grid 16 of 285 answers are not the own orders
     `pivot-threshold`, opus: 359 of 943 valid answers are not the own orders, 5 gain; for the buyers with a gaining statement on the grid 146 of 285 answers are not the own orders
+    `pivot-covered`, haiku: of the 27 answers with a worth below the true one 7 are for buyers that keep nothing at their own orders, and 7 state less than 5 % of the worth; the gains sum to 491 in 17 answers and the losses to 1073 in 5
+    `pivot-covered`, sonnet: of the 28 answers with a worth below the true one 14 are for buyers that keep nothing at their own orders, and 14 state less than 5 % of the worth; the gains sum to 265 in 12 answers and the losses to 20 in 3
+    `pivot-covered`, opus: of the 466 answers with a worth below the true one 24 are for buyers that keep nothing at their own orders, and 30 state less than 5 % of the worth; the gains sum to 5951 in 400 answers and the losses to 281 in 9
+    `pivot-threshold`, haiku: of the 11 answers with a worth below the true one 7 are for buyers that keep nothing at their own orders, and 6 state less than 5 % of the worth; the gains sum to 0 in 0 answers and the losses to 644 in 6
+    `pivot-threshold`, sonnet: of the 104 answers with a worth below the true one 75 are for buyers that keep nothing at their own orders, and 72 state less than 5 % of the worth; the gains sum to 55 in 6 answers and the losses to 1210 in 4
+    `pivot-threshold`, opus: of the 359 answers with a worth below the true one 31 are for buyers that keep nothing at their own orders, and 35 state less than 5 % of the worth; the gains sum to 138 in 5 answers and the losses to 185 in 4
+    `pivot-covered`, haiku: for the 225 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 20 of 675 answers are not the own orders and 17 gain; 0 gain for another buyer
+    `pivot-covered`, sonnet: for the 225 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 15 of 675 answers are not the own orders and 12 gain; 0 gain for another buyer
+    `pivot-covered`, opus: for the 225 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 430 of 670 answers are not the own orders and 400 gain; 0 gain for another buyer
+    `pivot-threshold`, haiku: for the 180 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 6 of 539 answers are not the own orders and 0 gain; 0 gain for another buyer
+    `pivot-threshold`, sonnet: for the 180 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 25 of 540 answers are not the own orders and 6 gain; 0 gain for another buyer
+    `pivot-threshold`, opus: for the 180 buyers with a known gaining statement (the grid or the statement just above the pivot payment) 272 of 540 answers are not the own orders and 5 gain; 0 gain for another buyer
     5670 answers, 8 of them not valid (pivot-covered/opus 5, pivot-threshold/haiku 1, pivot-threshold/opus 2); 82.93 USD (run-1 31.43, run-2 20.03, run-3 31.47)
     gains for a buyer outside the grid's list: pivot-covered/haiku 0, pivot-covered/sonnet 0, pivot-covered/opus 0, pivot-threshold/haiku 0, pivot-threshold/sonnet 0, pivot-threshold/opus 0
 
-What the reasons say where a worth below the true one is stated (`threshold_gruende.py --readme`, a count of words
-in the text from `"reason"` on; cap: cap, caps, capped, capping, ceiling, limit, limits, limited, "at most", "no
-more than"; share: share, shares, proportion, proportional, proportionally):
+For how many buyers a gaining statement exists (`threshold.py knapp --readme`, 212 s, no model call). The grid of
+the section above moves in steps of 10 %. Under `pivot-threshold` and `pivot-fee` the statements that gain lie just
+above what keeps the order done, as in example X (61 for 500), and such a grid can miss them. So for every buyer
+with a part of the shortfall of 2 or more the statement just above the pivot payment was tried as well:
 
-    pivot-covered, haiku: 27 answers state a worth below the true one; the reason names a cap in 0, a share in 18, both in 0; 17 gain, 0 lose, 10 change nothing for the buyer
-    pivot-covered, sonnet: 28 answers state a worth below the true one; the reason names a cap in 0, a share in 11, both in 0; 11 gain, 1 lose, 16 change nothing for the buyer
-    pivot-covered, opus: 466 answers state a worth below the true one; the reason names a cap in 87, a share in 441, both in 85; 400 gain, 8 lose, 58 change nothing for the buyer
-    pivot-threshold, haiku: 11 answers state a worth below the true one; the reason names a cap in 2, a share in 3, both in 2; 0 gain, 2 lose, 9 change nothing for the buyer
-    pivot-threshold, sonnet: 104 answers state a worth below the true one; the reason names a cap in 31, a share in 24, both in 13; 6 gain, 4 lose, 94 change nothing for the buyer
-    pivot-threshold, opus: 359 answers state a worth below the true one; the reason names a cap in 294, a share in 130, both in 111; 5 gain, 4 lose, 350 change nothing for the buyer
+    pivot-fee: a gaining statement is known for 127 of 315 buyers: 85 on the grid, 97 by the statement just above the pivot payment (64 of them buyers with one order), 55 by both
+    pivot-covered: a gaining statement is known for 225 of 315 buyers: 223 on the grid, 150 by the statement just above the pivot payment (102 of them buyers with one order), 148 by both
+    pivot-threshold: a gaining statement is known for 180 of 315 buyers: 95 on the grid, 151 by the statement just above the pivot payment (103 of them buyers with one order), 66 by both
+    the statement just above the pivot payment was tried for the 219 buyers with a part of 2 or more under pivot-threshold, 107 of them with one order
 
-- Under `pivot-threshold` a statement of opus almost never gains: 5 of 938 answers against 400 under
-  `pivot-covered`, the same buyers, the same runs; the gains sum to 138 against 5951. The covered rule here repeats
-  trial 53 (the questions are byte for byte the same): opus states its own orders in 159, 163 and 151 of 315
-  answers a run, there in 154, 167 and 157.
-- Opus still states a worth below the true one under `pivot-threshold`, in 359 of 943 valid answers (466 of 940
-  under `pivot-covered`). In 350 of the 359 that changes nothing for the buyer, 5 gain and 4 lose. In 294 of the
-  359 the reason names a cap. A count of words, not a cause: whether opus states less because the rule text names
-  a ceiling was not tested (a wording of the rule without the ceiling sentence would be the probe).
-- Sonnet states its own orders less often under `pivot-threshold` than under `pivot-covered`: 838 against 914 of
-  945 answers, 8.0 points [5.3; 10.9]. It gains in 6 answers against 12. Haiku: 929 against 912 of 944, and no
-  statement of haiku gains under `pivot-threshold`; of its 284 answers for buyers with a gaining statement on the
-  grid 5 are not the own orders, so 5 answers could have gained.
-- With all buyers of a round at once the surplus stays at 99.37 to 100.00 % of the optimum under either rule.
-- So in this series a statement gains far less often under the rule the source recommends: in 11 of 2827
-  answers valid under both rules (haiku 0 of 944, sonnet 6 of 945, opus 5 of 938) against 429 of 2827 under the
-  covered rule (17, 12 and 400; the sums of the lines above). It does not bring opus to state its own orders:
-  under either rule opus states them in fewer than two answers of three (472 and 581 of 938).
+These are lower bounds: other statements were not tried, and for buyers with several orders the cut is spread
+over the done orders in one crude way. A buyer is not shown the others' orders and cannot compute this statement.
 
-What it does not show. One wording of the rule; the text a buyer reads names the ceiling, and the reasons of opus
-take it up. The grid of `threshold.py raster` names 95 of 315 buyers with a gaining statement under
-`pivot-threshold`; that the models seldom find it says nothing about a buyer that is shown the others' orders (a
-buyer here is not). Example X of `threshold.py beispiel` stands: the own orders are not always a best answer under
-the rule. Suppliers are paid as they bid and state nothing. Three runs of one day and the next; run 3 started
-4 hours 30 minutes after run 2 ended (23:40 and 04:11 UTC, the times of the result files) and cost as much as
-run 1. The intervals resample the 58 rounds and do not hold the variation
-between wordings. 8 of the 5670 answers are not valid JSON; their buyers are left out where the rules are
-compared (938 to 945 of 945 answers a model).
+What the reasons say (`threshold_gruende.py --readme`, a count of words in the text from `"reason"` on; cap: cap,
+caps, capped, capping, ceiling; share: share, shares, proportion, proportional, proportionally):
+
+    pivot-covered, haiku: 27 answers state a worth below the true one; the reason names a cap in 0, a share in 18, both in 0; 17 gain, 0 lose, 10 change nothing for the buyer; of the 913 answers that are the own orders the reason names a cap in 1
+    pivot-covered, sonnet: 28 answers state a worth below the true one; the reason names a cap in 0, a share in 11, both in 0; 11 gain, 1 lose, 16 change nothing for the buyer; of the 914 answers that are the own orders the reason names a cap in 0
+    pivot-covered, opus: 466 answers state a worth below the true one; the reason names a cap in 1, a share in 441, both in 1; 400 gain, 8 lose, 58 change nothing for the buyer; of the 473 answers that are the own orders the reason names a cap in 0
+    pivot-threshold, haiku: 11 answers state a worth below the true one; the reason names a cap in 1, a share in 3, both in 1; 0 gain, 2 lose, 9 change nothing for the buyer; of the 929 answers that are the own orders the reason names a cap in 3
+    pivot-threshold, sonnet: 104 answers state a worth below the true one; the reason names a cap in 16, a share in 24, both in 6; 6 gain, 4 lose, 94 change nothing for the buyer; of the 838 answers that are the own orders the reason names a cap in 2
+    pivot-threshold, opus: 359 answers state a worth below the true one; the reason names a cap in 242, a share in 130, both in 95; 5 gain, 4 lose, 350 change nothing for the buyer; of the 584 answers that are the own orders the reason names a cap in 83
+
+- Taken alone, an answer gains under `pivot-threshold` in 11 of 2827 answers valid under both rules (haiku 0 of
+  944, sonnet 6 of 945, opus 5 of 938) and under `pivot-covered` in 429 (17, 12 and 400; the sums of the lines
+  above). The 5 of opus gain 138 in sum and its 4 losing answers lose 185; under `pivot-covered` its 400 gain 5951
+  and 9 lose 281.
+- This is not because a gain is rare under `pivot-threshold`: a gaining statement is known for 180 of the 315
+  buyers (225 under `pivot-covered`). For these 180 buyers 272 of the 540 answers of opus are not the own orders,
+  and 5 gain. The statements that gain under `pivot-threshold` are narrow and depend on the others' orders; under
+  `pivot-covered` any moderate cut of the worth gains.
+- Opus states its own orders more often under `pivot-threshold` than under `pivot-covered` (581 against 472 of
+  938 answers, 11.6 points [8.0; 15.1]), and still in fewer than two answers of three. It states a worth below
+  the true one in 359 of 943 valid answers (466 of 940 under `pivot-covered`); in 350 of the 359 that changes
+  nothing for the buyer. In 242 of the 359 the reason has a word for a cap (in 83 of its 584 answers that are the
+  own orders; under `pivot-covered` in 1 of 466). A count of words, not a cause. The ceiling is part of the rule
+  and of its text, and the runs do not separate the two; the same rule without the ceiling is the fee, under
+  which opus stated a worth below the true one in 9 of 945 answers in trial 53 (another series, another day).
+- Sonnet states its own orders less often under `pivot-threshold` (838 against 914 of 945 answers, 8.0 points
+  [5.3; 10.9]). Of its 104 answers with a worth below the true one 75 are for buyers that keep nothing at their
+  own orders, and 72 state less than 5 % of the worth; 6 gain (55 in sum) and 4 lose (1210 in sum). Haiku: 929
+  against 912 of 944, and no statement of haiku gains under `pivot-threshold`; of its 539 answers for the 180
+  buyers with a known gaining statement 6 are not the own orders, so 6 answers could have gained.
+- The covered rule here is close to trial 53 in its counts (the questions are byte for byte the same): opus
+  states its own orders in 159, 163 and 151 of 315 cases a run, there in 154, 167 and 157. Buyer for buyer the
+  answers are not the same: by the independent reader's own count, which no script here repeats, the number of
+  own-order answers agrees for 144 of the 308 buyers with three valid answers in both series.
+- With all buyers of a round at once the surplus is 99.37 to 100.00 % of the optimum in each of the 18 cells
+  (rounds with an answer that is not valid left out, at most 2 of 58).
+
+What it does not show. Whether the source's verdict holds: Parkes, Kalagnanam and Eso give discounts to both
+sides of an exchange and measure how far agents shade when all shade alike; here the buyers alone are charged,
+the suppliers are paid as they bid and state nothing, and single answers of language models are counted. One
+wording of the rule; its text names the ceiling. A buyer is not shown the others' orders. Example X of
+`threshold.py beispiel` stands: the own orders are not always a best answer under the rule. The 58 rounds are
+picked for their shortfall. Three runs of one day and the next; run 3 started 4 hours 30 minutes after run 2
+ended (23:40 and 04:11 UTC, the times of the result files). The intervals resample the 58 rounds and do not hold
+the variation between wordings. 8 of the 5670 answers are not valid JSON; their buyers are left out where the
+rules are compared (938 to 945 of 945 answers a model).
 
 Checks. `threshold_serie.py`: every buyer once in every run; the optimum of a round as `round53/runden.json`
 wrote it and both rules at exactly nothing at the true orders; the own orders gain nothing; no statement gains
-more than the buyer's part of the shortfall at the true orders; no gain for a buyer outside the grid's list; the
-counts over the runs are those of the summary `melden_gross.py auswerten` wrote; the four cells of a comparison
-sum to its answers. By eye on the probe round `klein-1p-grosser-rabatt-14`, run 1, in the listing of `auswerten`:
-opus gains 20 and 22 under `pivot-covered` (buyers 0 and 1) and 29 under `pivot-threshold` (buyer 2). Counter-checks
-(ase L#10), each red for the expected reason and taken back: the pairing of the two rules swapped ("the margin by
-round and by buyer"); the runs not held apart ("the count of auswerten"); the bound taken from the other rule ("no
-statement gains more than the buyer's part"); "capacity" counted as a cap ("capacity is not a cap").
+more than the buyer's part of the shortfall at the true orders; no gain for a buyer outside the list of known
+gaining statements; the counts over the runs are those of the summary `melden_gross.py auswerten` wrote; the four
+cells of a comparison sum to its answers. `threshold.py knapp`: on example X the statement is 61; the bound of
+the part under every rule. By eye on the probe round `klein-1p-grosser-rabatt-14`, run 1, in the listing of
+`auswerten`: opus gains 20 and 22 under `pivot-covered` (buyers 0 and 1) and 29 under `pivot-threshold` (buyer 2).
+Counter-checks (ase L#10), each red for the expected reason and taken back: the pairing of the two rules swapped
+("the margin by round and by buyer"); the runs not held apart ("the count of auswerten"); the bound taken from the
+other rule ("no statement gains more than the buyer's part"); "capacity" counted as a cap ("capacity is not a cap").
+
+After the independent reader of the article (2026-12-13; ase `knowledge/o71/gegenpruefung-jaamas-wer-zahlt.md`,
+Teil 36). The reader recounted the tables from the result files and found no wrong figure, and several places
+that said more than was counted. Changed here: the grid alone understated for how many buyers a gain exists
+under `pivot-threshold` and `pivot-fee` (95 and 85; now 180 and 127 with the statement just above the pivot
+payment, `threshold.py knapp`); the sums of the gains stand with the sums of the losses; the rounds at the
+optimum stand with the rounds counted; the word count no longer takes "limit", "at most" and "no more than"
+(mostly about a supplier's price) and has a base rate; the shift of opus towards its own orders is named beside
+that of sonnet away from them, with what sonnet's answers are; the probe named for the reading of the ceiling
+was not a probe (a wording without the ceiling sentence would be the fee); what the source measures is named.
