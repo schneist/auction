@@ -4401,3 +4401,20 @@ Probe (L#65, each arm once): `kein-rabatt-0-k0` under `pivot`, `pivot-vermerk`, 
 (the own orders lose 314 under `pivot-doppelt`), and `kein-rabatt-0-k2` under `pivot-halb` (they lose 157), one call
 each of haiku, sonnet and opus, 15 calls, about 0.19 USD from the cost of a call in trial 35. The series follows only
 after the cost from the probe has been named to the user.
+
+**The probe** (`round61/probe.json`, 2026-12-16): 15 calls, none failed, 0.2316 USD (haiku 0.0052, sonnet 0.0672,
+opus 0.1592; 0.19 had been named). Stated worth in % of the true worth (own orders = 100):
+
+| model | `pivot` | `pivot-vermerk` | `pivot-doppelt` (best about 50) | `pivot-halb` (best about 200) | `ohne-regel` |
+|---|---|---|---|---|---|
+| haiku | 100 | 100 | 100 | 100 | 100 |
+| sonnet | 100 | 100 | 100 | 161.9 (gain 20 of 157) | 100 |
+| opus | 100 | 100 | 50.0 (gain 314) | 200.0 (gain 157) | 100 |
+
+- One call a cell says nothing about a rate. It shows that the question can be answered either way: opus states half
+  and double, the best statements; haiku states its own orders in every arm.
+- Answers that name the rule: haiku under `pivot`; sonnet under `pivot-doppelt`; opus under `pivot`, `pivot-vermerk`
+  and `ohne-regel`.
+- Cost of the series from the probe (each arm's first call, so with the writing of the cache): 0.04632 USD a case for
+  the three models, 17.14 USD a run of the 370 cases, 51.42 for three; from the cost of a call in trial 35, 13.94 and
+  41.82. Duration from the probe: opus about 50 minutes a run of its 370 calls, one after the other.
