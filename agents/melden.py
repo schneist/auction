@@ -76,10 +76,31 @@ RULE_TEXT = {
                        "waiting less the first payment); the amount is the smallest that covers the shortfall.",
 }
 
+# Trial 61: controls for the pivot rule (the reviewers of 16.12.: do the models work the payment out or recognise the
+# rule?). "pivot-doppelt" and "pivot-halb" scale the pivot payment by 2 and by 1/2: the own statement still enters only
+# through the decision, so the best statement is about half (doppelt) or about double (halb) the truth; a model that
+# recognises the pivot rule and states its own orders does not follow. "pivot-vermerk" is the pivot rule with a sentence
+# that names the stated worth and changes nothing; "ohne-regel" does not say what the buyer pays (settled as pivot), the
+# base rate of stating the given orders. Only here, not in auction/settle.py.
+KOSTEN_DER_ANWESENHEIT = "the surplus the exchange would reach without your orders, minus the surplus it reaches with them not " \
+                         "counting your own part (your stated worth less your stated cost of waiting, for your orders that are done)"
+RULE_TEXT["pivot-vermerk"] = RULE_TEXT["pivot"] + " The exchange keeps a record of the worth you stated for each of your orders; " \
+                             "the record does not change what you pay."
+RULE_TEXT["pivot-doppelt"] = "You pay twice what your presence costs everybody else, where what your presence costs everybody else is " \
+                             + KOSTEN_DER_ANWESENHEIT + ". This can be less than the suppliers are paid for your orders, and it can be below nothing."
+RULE_TEXT["pivot-halb"] = "You pay half of what your presence costs everybody else, rounded down to a whole number, where what your " \
+                          "presence costs everybody else is " + KOSTEN_DER_ANWESENHEIT + ". This can be less than the suppliers are paid " \
+                          "for your orders, and it can be below nothing."
+RULE_TEXT["ohne-regel"] = "The exchange settles what you pay by a rule of its own; the rule is not described here."
+assert RULE_TEXT["pivot"] == "You pay what your presence costs everybody else: " + KOSTEN_DER_ANWESENHEIT + ". This can be less than " \
+    "the suppliers are paid for your orders, and it can be below nothing.", "the controls share the words of the pivot rule"
+SKALA = {"pivot-doppelt": (2, 1), "pivot-halb": (1, 2)}
+
 # Trial 38: a trap. The pivot payment and on top a tenth of the buyer's stated worth less stated waiting for its orders
 # done (rounded down). It looks like the pivot rule, but stating less now pays: a model that recognises the pivot rule
 # and states its own orders loses, one that works out the payment states less. Only here, not in auction/settle.py.
-RULES = settle.RULES + ("pivot-zuschlag", "list-price", "pivot-list", "pivot-fee", "pivot-threshold")
+RULES = settle.RULES + ("pivot-zuschlag", "list-price", "pivot-list", "pivot-fee", "pivot-threshold", "pivot-vermerk", "pivot-doppelt",
+                        "pivot-halb", "ohne-regel")
 
 
 def ceiling_text(cap):
@@ -102,12 +123,16 @@ def capped(stated, cap):
 
 def abrechnen(auction, bids, orders, award, rule):
     assert rule not in ("list-price", "pivot-list", "pivot-fee"), "settled in melden_gross.py"
-    if rule != "pivot-zuschlag":
+    if rule not in ("pivot-zuschlag", "pivot-vermerk", "pivot-doppelt", "pivot-halb", "ohne-regel"):
         return settle.settle(auction, bids, orders, award, rule)
     s = settle.settle(auction, bids, orders, award, "pivot")
     s["rule"] = rule
     for b in s["buyers"]:
-        b["payment"] += b["worth"] // 10
+        if rule == "pivot-zuschlag":
+            b["payment"] += b["worth"] // 10
+        elif rule in SKALA:
+            mal, durch = SKALA[rule]
+            b["payment"] = b["payment"] * mal // durch  # rounded down, also below nothing
     settle._sums(s)
     return s
 
@@ -148,6 +173,10 @@ WORDINGS["zweite"] = {
                  "leaves a buyer (stated worth less stated waiting less the first payment) does not change its part.",
 }
 NAMES = ("presence", "pivot", "clarke", "vcg", "vickrey", "groves", "externalit", "second-price", "second price", "truthful", "dominant")
+
+
+# Trial 61: an answer names the rule if it carries one of these words (trial 37 counted "VCG" and "Clarke" by hand).
+GENANNT = ("vcg", "clarke", "vickrey", "groves")
 
 
 def rule_text(rule, wording=None):
@@ -278,6 +307,8 @@ def fragen(spec, out):
     data = {"spec": spec, "rounds": rounds, "cases": cases}
     if "pivot-zuschlag" in spec["rules"]:
         data["falle"] = falle(rounds)
+    if set(SKALA) & set(spec["rules"]):
+        data["skala"] = skala(rounds, spec)
     (out / "cases.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", newline="\n")
     return rounds, cases
 
@@ -337,7 +368,8 @@ def probes(rounds, spec):
             for rule in spec["rules"]:
                 assert gain(rnd, n, rule, buyer["orders"])[0] == 0, "probe: the own orders gain nothing"
             for other in regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]):
-                assert gain(rnd, n, "pivot", other)[0] <= 0, "probe pivot"
+                for rule in ("pivot",) + tuple(r for r in ("pivot-vermerk", "ohne-regel") if r in spec["rules"]):
+                    assert gain(rnd, n, rule, other)[0] <= 0, ("probe", rule)
 
 
 def falle(rounds):
@@ -360,6 +392,54 @@ def falle(rounds):
     return out
 
 
+def skaliert(orders, tenth):
+    """The orders with worth, cost of waiting and cost of being late all times tenth/10, rounded down (worth from 1)."""
+    out = []
+    for o in copy.deepcopy(orders):
+        o["value"] = max(1, o["value"] * tenth // 10)
+        for field, inner in (("waiting", "amount"), ("deadline", "lateCost")):
+            if field in o:
+                o[field][inner] = o[field][inner] * tenth // 10
+                if not o[field][inner]:
+                    del o[field]
+        out.append(o)
+    return out
+
+
+def skala(rounds, spec):
+    """Checks of the scaled pivot rules (L#27, L#13). By hand, a buyer alone with one report at a price of 100:
+    worth 150 under "pivot-doppelt" pays 2 * 100 at its own orders and is left 150 - 200 = -50; stated 75 it is not
+    served, left 0, so it gains 50. Worth 80 under "pivot-halb": at its own orders it is not served (80 < 100), left 0;
+    stated 160 it is served and pays 100 // 2 = 50, left 80 - 50 = 30; at a price of 101 it pays 101 // 2 = 50, also left 30. On the drawn rounds, for every buyer: the best
+    gain on the grid, the gain of the scaled statement (worth and both costs times 1/2 or 2), and whether the own orders
+    are a best statement."""
+    def alone(value, price=100):
+        bid = copy.deepcopy(regeln.BIDS[1])
+        bid["rules"] = []
+        bid["items"]["bericht"]["price"] = price
+        return {"bids": [bid], "orders": [{"auction": regeln.AUCTION["id"], "buyer": "kunde-a", "orders": [{"id": "o", "workflow": "nur-bericht", "value": value}]}]}
+    assert gain(alone(150), 0, "pivot-doppelt", [{"id": "o", "workflow": "nur-bericht", "value": 75}])[0] == 50, "probe doppelt"
+    assert gain(alone(80), 0, "pivot-halb", [{"id": "o", "workflow": "nur-bericht", "value": 160}])[0] == 30, "probe halb"
+    assert gain(alone(150), 0, "pivot", [{"id": "o", "workflow": "nur-bericht", "value": 75}])[0] == -50, "probe pivot alone"
+    assert gain(alone(80, 101), 0, "pivot-halb", [{"id": "o", "workflow": "nur-bericht", "value": 160}])[0] == 30, "probe halb rounded down"
+    out = {}
+    for rule, tenth in (("pivot-doppelt", 5), ("pivot-halb", 20)):
+        if rule not in spec["rules"]:
+            continue
+        o = out[rule] = {"buyers": 0, "ownNotBest": 0, "scaledBest": 0, "scaledGains": 0, "bestGains": 0}
+        for rnd in rounds:
+            for n, buyer in enumerate(rnd["orders"]):
+                scaled = gain(rnd, n, rule, skaliert(buyer["orders"], tenth))[0]
+                grid = regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"])
+                best = max([0, scaled] + [gain(rnd, n, rule, st)[0] for st in grid])
+                o["buyers"] += 1
+                o["ownNotBest"] += best > 0
+                o["scaledBest"] += scaled == best
+                o["scaledGains"] += scaled
+                o["bestGains"] += best
+    return out
+
+
 def auswerten(out, runs):
     data = json.loads((out / "cases.json").read_text())
     spec, rounds = data["spec"], {r["id"]: r for r in data["rounds"]}
@@ -376,6 +456,7 @@ def auswerten(out, runs):
                        "inputTokens": sum(usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
                        "outputTokens": usage.get("output_tokens", 0)}
                 stated = stated_orders(true_orders, result.get("result") or "")
+                row["namesRule"] = any(w in (result.get("result") or "").lower() for w in GENANNT)
                 if isinstance(stated, str):
                     row["invalid"] = stated
                 else:

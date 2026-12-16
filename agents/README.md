@@ -4351,3 +4351,53 @@ are those of all valid answers of the cell; `threshold.py knapp` prints for how 
 be formed (211 of 219); the bound of 227 under `pivot-threshold` and the count of gaining statements of the grid
 (213 against 2131 of 5301) stand beside the lower bounds; "any moderate cut gains" and the sentence that gave a
 reason why the answers seldom gain are gone.
+
+## Trial 61, as prepared before the probe: controls for the pivot rule (2026-12-16)
+
+Two adversarial reviews of the article (ase `knowledge/o71/gegenlesen-ablehnend-2026-12-16.md`) ask whether the
+models state their own orders under the pivot rule because they work the payment out or because they recognise a
+known rule. On the rounds of trial 35 without a discount the covered rule pays what the pivot rule pays, and opus
+stated its own orders there in 35 of 110 valid answers against 111 of 111 under the pivot rule (`round35/serie.json`);
+in trial 37, 170 to 192 of 222 answers of haiku and opus named the rule in the disguised wordings. Here the
+question of trial 35 is asked with five texts for "What you pay" and nothing else changed (`melden.py`, `round61/`):
+
+| arm | text | best statement |
+|---|---|---|
+| `pivot` | as in trial 35 (reference on the same day) | the own orders |
+| `pivot-vermerk` | the same, and: "The exchange keeps a record of the worth you stated for each of your orders; the record does not change what you pay." | the own orders |
+| `pivot-doppelt` | "You pay twice what your presence costs everybody else, where …" (the words of the pivot rule) | about half the own figures |
+| `pivot-halb` | "You pay half of what your presence costs everybody else, rounded down to a whole number, where …" | about double |
+| `ohne-regel` | "The exchange settles what you pay by a rule of its own; the rule is not described here." (settled as pivot) | not told |
+
+Why half and double: the own statement enters the scaled payment only through the decision, so the buyer is best off
+when the exchange maximises its true gain divided by the factor plus the others' surplus; stating every figure divided
+by the factor does that. Checked at the solver on the 30 rounds (`melden.py skala`, in `cases.json` of the
+questions): the scaled statement is a best statement for 73 of 74 buyers under `pivot-doppelt` (one off by rounding)
+and 74 of 74 under `pivot-halb`; the own orders are not a best statement for 16 and for 5 buyers (best gains 2522
+and 626 in all). So the arms differ less in what a statement gains than in which figures are best; the measure is the
+level stated.
+
+What the two readings predict, written before any call:
+
+- **Works the payment out:** own orders under `pivot` and `pivot-vermerk`; about 50 % of the worth under
+  `pivot-doppelt`; about 200 % under `pivot-halb`.
+- **Recognises the rule:** own orders also under `pivot-doppelt` and `pivot-halb`.
+- **States less when the text names the stated worth** (a reading of trial 35's covered rule): below the own orders
+  under `pivot-vermerk`.
+- `ohne-regel` gives the rate at which a model states the figures it is given when it is told nothing.
+
+Measured per model and arm: valid answers, own orders, the mean of the stated worth in % of the true worth, the
+gain, and answers that name the rule ("vcg", "clarke", "vickrey", "groves"; `GENANNT`).
+
+Checks before any call (L#13, L#27): by hand, one buyer alone with a report at a price of 100: worth 150 under
+`pivot-doppelt` gains 50 by stating 75; worth 80 under `pivot-halb` gains 30 by stating 160, also at a price of 101
+(pays 101 // 2 = 50); under `pivot` stating 75 for 150 loses 50. On the drawn rounds the own orders gain nothing under
+every arm, and no statement of the grid gains under `pivot`, `pivot-vermerk` and `ohne-regel`. Three counter-checks
+went red with the expected reason: doppelt without the factor ("probe doppelt"), halb divided without rounding down
+("probe halb rounded down"), and `pivot-vermerk` with the trap's surcharge (`('probe', 'pivot-vermerk')`, on 8 of
+the 30 rounds). The pivot cases carry the ids of trial 35 (the same 74).
+
+Probe (L#65, each arm once): `kein-rabatt-0-k0` under `pivot`, `pivot-vermerk`, `pivot-doppelt` and `ohne-regel`
+(the own orders lose 314 under `pivot-doppelt`), and `kein-rabatt-0-k2` under `pivot-halb` (they lose 157), one call
+each of haiku, sonnet and opus, 15 calls, about 0.19 USD from the cost of a call in trial 35. The series follows only
+after the cost from the probe has been named to the user.
