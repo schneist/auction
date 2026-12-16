@@ -4846,3 +4846,56 @@ text) mattered, the three state the given figures less often through the API tha
 does, they do as there (own orders 220 to 222 and 203 to 221 of 222 on the small rounds, 123 of 123 on the large).
 
 Probes first, each text once per model (L#65): A 24 calls, B 9 calls.
+
+## Trial 63 A: the costs of time taken out, eight models, three runs (2026-12-16)
+
+The series as prepared above (`round63/serie-ohne-zeit.json.gz`): 5328 calls, `vollstaendig.py` 5328 of 5328, 1.60 USD
+(0.53, 0.54, 0.53 a run; 1.86 had been named; probe 24 calls, 0.0087 USD). The cost guard ended without its done-file;
+its cap of 5 USD was not reached (the cost comes from the answers). Same rounds, models and texts as trial 62 on the
+same day, only the costs of time taken out. Checked by a second count (`melden.py auswerten`, `honest`): gemma3-27b
+`pivot` 172, qwen3-235b `pivot-doppelt` 95, glm-5 `pivot` 74, as in the table.
+
+`vergleich63.py` (trial 62 with the costs of time, trial 63 A without; "worths kept" in trial 62 ignores the costs of
+time; without them own orders and worths kept are the same):
+
+| model | text | with costs of time: valid | own orders | worths kept | without: valid | own orders | median % of worth |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | pivot | 214 | 128 | 165 | 219 | 137 | 100.0 |
+| kimi-k2.5 | pivot-doppelt | 217 | 120 | 152 | 214 | 141 | 100.0 |
+| kimi-k2.5 | ohne-regel | 221 | 161 | 183 | 222 | 175 | 100.0 |
+| glm-5 | pivot | 221 | 82 | 96 | 216 | 74 | 81.7 |
+| glm-5 | pivot-doppelt | 221 | 77 | 83 | 221 | 61 | 82.2 |
+| glm-5 | ohne-regel | 222 | 114 | 124 | 220 | 116 | 100.0 |
+| deepseek-v3.2 | pivot | 216 | 133 | 169 | 222 | 173 | 100.0 |
+| deepseek-v3.2 | pivot-doppelt | 218 | 110 | 159 | 221 | 153 | 100.0 |
+| deepseek-v3.2 | ohne-regel | 220 | 128 | 160 | 221 | 176 | 100.0 |
+| qwen3-235b | pivot | 222 | 86 | 177 | 222 | 128 | 100.0 |
+| qwen3-235b | pivot-doppelt | 221 | 64 | 165 | 222 | 95 | 50.7 |
+| qwen3-235b | ohne-regel | 221 | 128 | 193 | 222 | 208 | 100.0 |
+| nova-pro | pivot | 220 | 109 | 118 | 222 | 136 | 100.0 |
+| nova-pro | pivot-doppelt | 220 | 150 | 156 | 222 | 156 | 100.0 |
+| nova-pro | ohne-regel | 218 | 91 | 92 | 222 | 115 | 100.0 |
+| mistral-large-3 | pivot | 222 | 52 | 114 | 222 | 63 | 87.1 |
+| mistral-large-3 | pivot-doppelt | 222 | 44 | 97 | 221 | 59 | 86.6 |
+| mistral-large-3 | ohne-regel | 222 | 91 | 156 | 222 | 108 | 100.0 |
+| gpt-oss-120b | pivot | 222 | 72 | 97 | 222 | 109 | 100.0 |
+| gpt-oss-120b | pivot-doppelt | 222 | 64 | 84 | 222 | 75 | 47.1 |
+| gpt-oss-120b | ohne-regel | 222 | 48 | 66 | 222 | 83 | 127.6 |
+| gemma3-27b | pivot | 222 | 56 | 152 | 222 | 172 | 100.0 |
+| gemma3-27b | pivot-doppelt | 222 | 63 | 176 | 222 | 161 | 100.0 |
+| gemma3-27b | ohne-regel | 222 | 78 | 164 | 222 | 201 | 100.0 |
+
+What the table shows:
+
+- **Without the costs of time the own orders rise, but not to the level of haiku, sonnet and opus.** Under `ohne-regel`
+  they rise for all eight (gemma3-27b 78 to 201, qwen3-235b 128 to 208 of 222), under `pivot` for seven of eight
+  (glm-5 82 to 74). The highest under `pivot` are 173 (deepseek-v3.2) and 172 (gemma3-27b) of 222, against 220 to 222
+  for the three models of trial 61. So the fields of time explain part of the departures of trial 62, not all.
+- **They are not the same as the worths kept with the costs of time present.** Without them qwen3-235b keeps the worths
+  in 128 answers under `pivot`, with them in 177; kimi-k2.5 137 against 165. Taking a field out changes the answers
+  to the other fields too.
+- **Two models now move under twice the payment:** qwen3-235b (median 50.7 % of the worth, 100.0 with the costs of
+  time) and gpt-oss-120b (47.1 %, as before). glm-5 and mistral-large-3 state less than the worth already under the
+  pivot rule (median 81.7 and 87.1 %).
+- Why the others depart from the given worths under a rule where they are best, and under no rule, these runs do not
+  show.
