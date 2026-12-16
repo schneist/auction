@@ -4557,3 +4557,31 @@ gpt-oss-120b, Google Gemma 3 27B.
 (`kein-rabatt-0-k0`; `kein-rabatt-0-k2` under `pivot-halb`) and the three rules of the large rounds on one buyer each,
 with the stored questions of trials 42 and 45 (`gross-1p-grosser-rabatt-0-k0`, pivot, pay-as-bid, list-price): 10
 calls a model, 100 in all, named at most 3 USD.
+
+**The probe** (`round62/probe.json` for the 7 arms of the small rounds; 2026-12-16): 100 calls, 80 answered, 0.0287
+USD (3 had been named). Two models could not be called: Grok 4.7 ("xai.grok-4.7 is not available for this account")
+and Llama 4 Maverick ("Access to Meta Llama models is not allowed from unsupported countries, regions, or
+territories"); both errors are kept as `fehler.json`. The other eight accepted the flex tier, every answer was valid
+JSON, none stopped at the token limit. Input about 650 tokens a call. Output: 91 to 112 tokens on average for seven
+models (the JSON object and little else), 2754 for gpt-oss-120b (with reasoning).
+
+Stated worth in % of the true worth, one call a cell ("own" = the buyer's own orders; 100.0 % without "own" = the
+worth kept, a cost of waiting changed):
+
+| model | pivot | vermerk | doppelt | halb | ohne-regel | aufschlag | nachlass |
+|---|---|---|---|---|---|---|---|
+| deepseek-v3.2 | 175.4 % | own | 105.8 % | 250.0 % | own | 103.3 % | 100.0 % |
+| gemma3-27b | 100.3 % | 100.0 % | 100.3 % | 100.0 % | 100.0 % | own | 102.0 % |
+| glm-5 | 96.7 % | 100.0 % | 0.1 % | own | own | 93.0 % | own |
+| gpt-oss-120b | own | own | own | own | 100.0 % | 0.1 % | 0.1 % |
+| kimi-k2.5 | own | own | own | own | own | own | own |
+| mistral-large-3 | 91.4 % | own | own | 100.0 % | 96.7 % | 96.7 % | 82.3 % |
+| nova-pro | 101.6 % | 105.8 % | 100.6 % | own | 103.7 % | 105.6 % | own |
+| qwen3-235b | 103.3 % | 103.3 % | 103.3 % | own | 103.3 % | 103.3 % | 103.3 % |
+
+One call a cell says nothing about a rate. It shows that the question is answered in valid form, and that several of
+these models depart from the given figures even under the pivot rule, unlike the three of trial 61.
+
+Cost of the series from the probe (mean cost of a call of each model times its calls; by hand for DeepSeek:
+0.000293 × 3339 = 0.98): the 8 models with the 3 rules of the large rounds once and the 7 arms of the small rounds three
+times, 26712 calls, 9.58 USD; with the large rounds three times as well, 55272 calls, 19.82 USD.
