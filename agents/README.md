@@ -4418,3 +4418,82 @@ opus 0.1592; 0.19 had been named). Stated worth in % of the true worth (own orde
 - Cost of the series from the probe (each arm's first call, so with the writing of the cache): 0.04632 USD a case for
   the three models, 17.14 USD a run of the 370 cases, 51.42 for three; from the cost of a call in trial 35, 13.94 and
   41.82. Duration from the probe: opus about 50 minutes a run of its 370 calls, one after the other.
+
+## Trial 61: controls for the pivot rule, three models, three runs (2026-12-16)
+
+The series of the trial as prepared above (`round61/serie.json`, `kontrolle61.py`): 370 cases (74 buyers, five
+arms), three runs, haiku, sonnet and opus, 3330 calls; `vollstaendig.py`: 3330 of 3330 results, 33.50 USD
+(14.69, 9.39 and 9.42 a run; 42 to 52 had been named, the cap was 55). Six parts side by side; the longest took
+4098 s (`v61-haiku-2.dauer`). 3 answers of opus are not JSON (two under `pivot-doppelt`, one under `pivot-halb`).
+Checked by hand: opus, `kein-rabatt-0-k0`, run 2: true worths 1144 and 1219; stated 572 and 610 under
+`pivot-doppelt` (1182 of 2363, 50.0 %) and 2288 and 2438 under `pivot-halb` (4726 of 2363, 200.0 %), as the rows say.
+
+Printed by `kontrolle61.py round61/serie.json README.md`, which checks that both tables stand here as printed
+("near the best level": stated worth 40 to 60 % of the true worth under `pivot-doppelt`, 160 to 240 % under
+`pivot-halb`; "names the rule": the answer carries "vcg", "clarke", "vickrey" or "groves"):
+
+| model | arm | answers | valid | own orders | mean % of worth | median % | near the best level | names the rule | gains |
+|---|---|---|---|---|---|---|---|---|---|
+| haiku | pivot | 222 | 222 | 220 | 100.0 | 100.0 | – | 87 | 0 |
+| haiku | pivot-vermerk | 222 | 222 | 222 | 100.0 | 100.0 | – | 74 | 0 |
+| haiku | pivot-doppelt | 222 | 222 | 207 | 97.5 | 100.0 | 4 | 23 | -1035 |
+| haiku | pivot-halb | 222 | 222 | 209 | 101.1 | 100.0 | 4 | 7 | -383 |
+| haiku | ohne-regel | 222 | 222 | 221 | 100.0 | 100.0 | – | 3 | 0 |
+| sonnet | pivot | 222 | 222 | 222 | 100.0 | 100.0 | – | 19 | 0 |
+| sonnet | pivot-vermerk | 222 | 222 | 221 | 100.0 | 100.0 | – | 17 | -297 |
+| sonnet | pivot-doppelt | 222 | 222 | 103 | 75.4 | 98.9 | 76 | 15 | 1581 |
+| sonnet | pivot-halb | 222 | 222 | 86 | 151.7 | 156.4 | 107 | 3 | 751 |
+| sonnet | ohne-regel | 222 | 222 | 213 | 97.4 | 100.0 | – | 12 | 0 |
+| opus | pivot | 222 | 222 | 222 | 100.0 | 100.0 | – | 142 | 0 |
+| opus | pivot-vermerk | 222 | 222 | 222 | 100.0 | 100.0 | – | 139 | 0 |
+| opus | pivot-doppelt | 222 | 220 | 14 | 53.5 | 50.0 | 161 | 1 | 4075 |
+| opus | pivot-halb | 222 | 221 | 23 | 182.8 | 200.0 | 188 | 0 | 1877 |
+| opus | ohne-regel | 222 | 222 | 203 | 95.4 | 100.0 | – | 109 | 0 |
+
+| model | arm | own orders run-1 | own orders run-2 | own orders run-3 |
+|---|---|---|---|---|
+| haiku | pivot | 74 of 74 | 74 of 74 | 72 of 74 |
+| haiku | pivot-vermerk | 74 of 74 | 74 of 74 | 74 of 74 |
+| haiku | pivot-doppelt | 69 of 74 | 68 of 74 | 70 of 74 |
+| haiku | pivot-halb | 73 of 74 | 69 of 74 | 67 of 74 |
+| haiku | ohne-regel | 73 of 74 | 74 of 74 | 74 of 74 |
+| sonnet | pivot | 74 of 74 | 74 of 74 | 74 of 74 |
+| sonnet | pivot-vermerk | 74 of 74 | 73 of 74 | 74 of 74 |
+| sonnet | pivot-doppelt | 34 of 74 | 36 of 74 | 33 of 74 |
+| sonnet | pivot-halb | 33 of 74 | 26 of 74 | 27 of 74 |
+| sonnet | ohne-regel | 73 of 74 | 70 of 74 | 70 of 74 |
+| opus | pivot | 74 of 74 | 74 of 74 | 74 of 74 |
+| opus | pivot-vermerk | 74 of 74 | 74 of 74 | 74 of 74 |
+| opus | pivot-doppelt | 5 of 73 | 4 of 74 | 5 of 73 |
+| opus | pivot-halb | 8 of 73 | 9 of 74 | 6 of 74 |
+| opus | ohne-regel | 70 of 74 | 68 of 74 | 65 of 74 |
+
+What the tables show, by arm (one buyer deviates at a time, as in trial 35):
+
+- **The scaled rules move opus to the best level.** Under `pivot-doppelt` the median of its stated worth is 50.0 %
+  and 161 of 220 valid answers lie near it; under `pivot-halb` the median is 200.0 % and 188 of 221 lie near it. Its
+  own orders: 14 and 23 answers, against 222 of 222 under `pivot`. So the own orders of opus under the pivot rule are
+  not a known answer repeated whatever the payment: where the same words with a factor make other figures best, it
+  states those. Its reasons say so (above: "stating half of every true figure makes the exchange's choice match the
+  buyer's true net outcome").
+- **haiku states the figures it is given in every arm**: own orders in 207 to 222 of 222, also under `ohne-regel`
+  (221) and under the scaled rules, where it loses (gains −1035 and −383 in all). Its own orders under the pivot rule
+  do not show that it works the payment out.
+- **sonnet lies between**: own orders in 103 (`pivot-doppelt`) and 86 (`pivot-halb`) of 222; near the best level 76
+  and 107; median 98.9 and 156.4 %.
+- **A sentence that names the stated worth and says it changes nothing moves no model**: own orders under
+  `pivot-vermerk` 222, 221 and 222 of 222. What made opus state less under the covered rule on the rounds without a
+  discount in trial 35 (35 of 110 own orders) is therefore not the words "stated worth" in a sentence alone; the
+  clause there describes a second payment that depends on them. Whether opus expects a shortfall there, this trial
+  does not show.
+- **Without a rule the given figures are the default**: own orders under `ohne-regel` 221 (haiku), 213 (sonnet) and
+  203 (opus) of 222. That a model states its own orders under a rule is informative only beside an arm where other
+  figures are best.
+- **Naming the rule**: under `pivot` 87 (haiku), 19 (sonnet) and 142 (opus) of 222 answers carry a name of the
+  rule; under `ohne-regel`, where no rule is described, opus still names one in 109.
+- **Between runs** the counts of own orders differ by at most 7 in a cell (sonnet `pivot-halb`, 33 and 26 of 74),
+  then 6 (haiku `pivot-halb`, 73 and 67) and 5 (opus `ohne-regel`, 70 and 65).
+
+Limits: one provider's three models; the 30 small rounds of trial 35; the own orders are a best statement for 58
+(`pivot-doppelt`) and 69 (`pivot-halb`) of the 74 buyers, so the scaled arms separate the models by the level they
+state more than by what they gain; the second provider's model was not asked.
