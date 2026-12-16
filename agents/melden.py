@@ -297,8 +297,22 @@ def prompt(rnd, n, rule, closing=ONCE, wording=None):
     ]) + "\n"
 
 
+def ohne_zeit(rounds):
+    """Trial 63: the same rounds with every cost of waiting and of being late taken out, so that an order has a worth
+    only. Separates misreading the fields of time from the statement of the worth."""
+    rounds = copy.deepcopy(rounds)
+    for rnd in rounds:
+        for buyer in rnd["orders"]:
+            for o in buyer["orders"]:
+                o.pop("waiting", None)
+                o.pop("deadline", None)
+    return rounds
+
+
 def fragen(spec, out):
     rounds = draw(spec)
+    if spec.get("ohneZeit"):
+        rounds = ohne_zeit(rounds)
     wording = spec.get("wording")
     if wording:
         formeln(rounds)

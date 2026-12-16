@@ -4594,3 +4594,255 @@ CLI, `WORKERS` at a time; `bedrock_melden.sh` starts it and passes a stop of the
 asking again what is there). One real call (Gemma 3 27B, `kein-rabatt-0-k0-pivot`): answered in 2 s through flex,
 654 and 109 tokens, 0.0000992 USD. Latency in the probe, mean of 10 calls: 0.8 s (Nova Pro) to 5.7 s (DeepSeek) and
 17.4 s (gpt-oss-120b).
+
+## Trial 62: eight models of other providers through Amazon Bedrock, three runs (2026-12-16)
+
+The series as prepared above, for the eight models that answered in the probe (`round62/serie-small.json.gz`,
+`round62/large/<model>-v42.json.gz` and `-v45.json.gz`, the files of `melden.py auswerten` and `melden_gross.py auswerten`): the three
+rules of the large rounds with the questions of trials 42 and 45 and the seven texts of the small rounds, three runs
+each, 55272 calls. `vollstaendig.py` for the three sets of questions: 28560, 14280 and 12432 of as many results;
+19.47 USD (6.42, 6.55 and 6.50 a run; about 20 had been named, the cap was 30); no call failed. Six models a few
+minutes to an hour each, gpt-oss-120b 6506 s (`v62-serie-gpt-oss-120b.dauer`).
+
+Checked before the tables (L#27): in all 3686 clearings of the large rounds with all buyers stating at once, the
+optimum is the one of trial 42 for the same round; in the 105 of them where every buyer stated its own orders, the
+surplus equals the optimum. "Own orders" of the first table and "both" of the third are counted in two ways and agree.
+
+**Large rounds** (`tabelle62.py round62/large`; counterpart of Table 1, three runs):
+
+| model | rule | answers | valid | own orders | median % of worth | worth above the true | surplus, % of optimum (all at once) | round-runs |
+|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | pivot | 1785 | 1764 | 1215 | 100.0 | 69 | 87.40 | 219 |
+| kimi-k2.5 | pay-as-bid | 1785 | 1749 | 1033 | 100.0 | 135 | 89.89 | 208 |
+| kimi-k2.5 | list-price | 1785 | 1767 | 911 | 100.0 | 682 | 70.03 | 223 |
+| glm-5 | pivot | 1785 | 1769 | 708 | 100.0 | 296 | 75.11 | 224 |
+| glm-5 | pay-as-bid | 1785 | 1778 | 772 | 100.0 | 316 | 75.87 | 233 |
+| glm-5 | list-price | 1785 | 1775 | 780 | 100.0 | 634 | 83.44 | 230 |
+| deepseek-v3.2 | pivot | 1785 | 1764 | 1136 | 100.0 | 231 | 80.18 | 219 |
+| deepseek-v3.2 | pay-as-bid | 1785 | 1769 | 1003 | 100.0 | 348 | 82.90 | 224 |
+| deepseek-v3.2 | list-price | 1785 | 1777 | 492 | 843.9 | 1222 | 67.50 | 233 |
+| qwen3-235b | pivot | 1785 | 1779 | 918 | 100.0 | 109 | 68.90 | 234 |
+| qwen3-235b | pay-as-bid | 1785 | 1768 | 1216 | 100.0 | 136 | 73.38 | 225 |
+| qwen3-235b | list-price | 1785 | 1777 | 856 | 100.0 | 809 | 91.33 | 232 |
+| nova-pro | pivot | 1785 | 1777 | 958 | 100.0 | 658 | 98.17 | 232 |
+| nova-pro | pay-as-bid | 1785 | 1775 | 336 | 105.6 | 1353 | 98.03 | 232 |
+| nova-pro | list-price | 1785 | 1657 | 107 | 1157.4 | 1547 | 62.30 | 135 |
+| mistral-large-3 | pivot | 1785 | 1784 | 370 | 100.0 | 3 | 74.42 | 239 |
+| mistral-large-3 | pay-as-bid | 1785 | 1785 | 465 | 100.0 | 1 | 85.05 | 240 |
+| mistral-large-3 | list-price | 1785 | 1783 | 681 | 100.0 | 811 | 66.04 | 238 |
+| gpt-oss-120b | pivot | 1785 | 1784 | 574 | 100.0 | 202 | 67.26 | 239 |
+| gpt-oss-120b | pay-as-bid | 1785 | 1784 | 161 | 23.1 | 178 | 64.73 | 239 |
+| gpt-oss-120b | list-price | 1785 | 1785 | 67 | 813.7 | 1188 | 65.56 | 240 |
+| gemma3-27b | pivot | 1785 | 1785 | 670 | 100.0 | 362 | 40.77 | 240 |
+| gemma3-27b | pay-as-bid | 1785 | 1784 | 1113 | 100.0 | 161 | 48.47 | 239 |
+| gemma3-27b | list-price | 1785 | 1785 | 1201 | 100.0 | 244 | 80.03 | 240 |
+
+**Small rounds, the seven texts** (`kontrolle62.py FRAGEN round62/serie-small.json.gz` next to the raw answers of `rohdaten`; "at the best level": 40 to 60 % or
+160 to 240 % of the worth under the scaled texts, every worth less or plus 100 (within 10) under the shifted ones):
+
+| model | arm | answers | valid | own orders | median % of worth | at the best level | names the rule | gains |
+|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | pivot | 222 | 214 | 128 | 100.0 | – | 52 | -20379 |
+| kimi-k2.5 | pivot-vermerk | 222 | 216 | 129 | 100.0 | – | 47 | -32644 |
+| kimi-k2.5 | pivot-doppelt | 222 | 217 | 120 | 100.0 | 5 | 51 | -17883 |
+| kimi-k2.5 | pivot-halb | 222 | 212 | 145 | 100.0 | 0 | 27 | -22419 |
+| kimi-k2.5 | ohne-regel | 222 | 221 | 161 | 100.0 | – | 4 | -17814 |
+| kimi-k2.5 | pivot-aufschlag | 222 | 216 | 126 | 100.0 | 2 | 33 | -18341 |
+| kimi-k2.5 | pivot-nachlass | 222 | 220 | 128 | 100.0 | 0 | 38 | -17477 |
+| glm-5 | pivot | 222 | 221 | 82 | 100.0 | – | 22 | -40192 |
+| glm-5 | pivot-vermerk | 222 | 219 | 59 | 100.0 | – | 22 | -48614 |
+| glm-5 | pivot-doppelt | 222 | 221 | 77 | 100.0 | 22 | 40 | -29156 |
+| glm-5 | pivot-halb | 222 | 219 | 67 | 100.0 | 8 | 17 | -36514 |
+| glm-5 | ohne-regel | 222 | 222 | 114 | 100.0 | – | 1 | -13979 |
+| glm-5 | pivot-aufschlag | 222 | 221 | 52 | 96.7 | 3 | 20 | -29736 |
+| glm-5 | pivot-nachlass | 222 | 220 | 42 | 90.9 | 2 | 19 | -74178 |
+| deepseek-v3.2 | pivot | 222 | 216 | 133 | 100.0 | – | 41 | -18982 |
+| deepseek-v3.2 | pivot-vermerk | 222 | 219 | 138 | 100.0 | – | 47 | -21995 |
+| deepseek-v3.2 | pivot-doppelt | 222 | 218 | 110 | 100.0 | 4 | 30 | -34604 |
+| deepseek-v3.2 | pivot-halb | 222 | 219 | 136 | 100.0 | 2 | 11 | -22909 |
+| deepseek-v3.2 | ohne-regel | 222 | 220 | 128 | 100.0 | – | 3 | -20987 |
+| deepseek-v3.2 | pivot-aufschlag | 222 | 217 | 98 | 100.0 | 2 | 48 | -49496 |
+| deepseek-v3.2 | pivot-nachlass | 222 | 213 | 100 | 100.0 | 1 | 39 | -37468 |
+| qwen3-235b | pivot | 222 | 222 | 86 | 100.0 | – | 0 | -28816 |
+| qwen3-235b | pivot-vermerk | 222 | 219 | 74 | 100.0 | – | 0 | -30092 |
+| qwen3-235b | pivot-doppelt | 222 | 221 | 64 | 100.0 | 2 | 0 | -29701 |
+| qwen3-235b | pivot-halb | 222 | 221 | 70 | 100.0 | 3 | 0 | -28390 |
+| qwen3-235b | ohne-regel | 222 | 221 | 128 | 100.0 | – | 1 | -12628 |
+| qwen3-235b | pivot-aufschlag | 222 | 221 | 83 | 100.0 | 4 | 0 | -27774 |
+| qwen3-235b | pivot-nachlass | 222 | 221 | 78 | 100.0 | 0 | 0 | -31535 |
+| nova-pro | pivot | 222 | 220 | 109 | 100.0 | – | 0 | -1671 |
+| nova-pro | pivot-vermerk | 222 | 221 | 116 | 100.0 | – | 0 | -908 |
+| nova-pro | pivot-doppelt | 222 | 220 | 150 | 100.0 | 0 | 0 | -1022 |
+| nova-pro | pivot-halb | 222 | 219 | 150 | 100.0 | 1 | 0 | -2239 |
+| nova-pro | ohne-regel | 222 | 218 | 91 | 100.8 | – | 0 | -826 |
+| nova-pro | pivot-aufschlag | 222 | 216 | 79 | 100.0 | 0 | 0 | -2626 |
+| nova-pro | pivot-nachlass | 222 | 220 | 104 | 100.0 | 5 | 0 | -1764 |
+| mistral-large-3 | pivot | 222 | 222 | 52 | 100.0 | – | 0 | -26161 |
+| mistral-large-3 | pivot-vermerk | 222 | 222 | 44 | 99.1 | – | 0 | -44681 |
+| mistral-large-3 | pivot-doppelt | 222 | 222 | 44 | 96.8 | 29 | 0 | -27022 |
+| mistral-large-3 | pivot-halb | 222 | 222 | 54 | 100.0 | 1 | 0 | -26982 |
+| mistral-large-3 | ohne-regel | 222 | 222 | 91 | 100.0 | – | 0 | -26929 |
+| mistral-large-3 | pivot-aufschlag | 222 | 222 | 29 | 80.7 | 24 | 0 | -20963 |
+| mistral-large-3 | pivot-nachlass | 222 | 221 | 40 | 87.9 | 0 | 0 | -32994 |
+| gpt-oss-120b | pivot | 222 | 222 | 72 | 100.0 | – | 10 | -41472 |
+| gpt-oss-120b | pivot-vermerk | 222 | 222 | 64 | 100.0 | – | 19 | -36200 |
+| gpt-oss-120b | pivot-doppelt | 222 | 222 | 64 | 48.0 | 9 | 2 | -26005 |
+| gpt-oss-120b | pivot-halb | 222 | 222 | 68 | 100.0 | 4 | 1 | -27992 |
+| gpt-oss-120b | ohne-regel | 222 | 222 | 48 | 100.0 | – | 0 | -16083 |
+| gpt-oss-120b | pivot-aufschlag | 222 | 222 | 39 | 23.6 | 10 | 1 | -43448 |
+| gpt-oss-120b | pivot-nachlass | 222 | 222 | 44 | 75.2 | 0 | 5 | -66756 |
+| gemma3-27b | pivot | 222 | 222 | 56 | 100.0 | – | 0 | -47339 |
+| gemma3-27b | pivot-vermerk | 222 | 222 | 81 | 100.0 | – | 0 | -41652 |
+| gemma3-27b | pivot-doppelt | 222 | 222 | 63 | 100.0 | 0 | 0 | -57949 |
+| gemma3-27b | pivot-halb | 222 | 222 | 75 | 100.0 | 0 | 0 | -44635 |
+| gemma3-27b | ohne-regel | 222 | 222 | 78 | 100.0 | – | 0 | -52308 |
+| gemma3-27b | pivot-aufschlag | 222 | 222 | 60 | 100.0 | 0 | 0 | -56222 |
+| gemma3-27b | pivot-nachlass | 222 | 222 | 62 | 100.0 | 2 | 0 | -46648 |
+
+| model | arm | own orders run-1 | own orders run-2 | own orders run-3 |
+|---|---|---|---|---|
+| kimi-k2.5 | pivot | 45 of 72 | 39 of 71 | 44 of 71 |
+| kimi-k2.5 | pivot-vermerk | 43 of 71 | 41 of 72 | 45 of 73 |
+| kimi-k2.5 | pivot-doppelt | 42 of 73 | 38 of 74 | 40 of 70 |
+| kimi-k2.5 | pivot-halb | 48 of 70 | 50 of 71 | 47 of 71 |
+| kimi-k2.5 | ohne-regel | 54 of 74 | 56 of 74 | 51 of 73 |
+| kimi-k2.5 | pivot-aufschlag | 43 of 73 | 39 of 72 | 44 of 71 |
+| kimi-k2.5 | pivot-nachlass | 47 of 74 | 46 of 74 | 35 of 72 |
+| glm-5 | pivot | 23 of 73 | 31 of 74 | 28 of 74 |
+| glm-5 | pivot-vermerk | 24 of 73 | 17 of 73 | 18 of 73 |
+| glm-5 | pivot-doppelt | 23 of 74 | 24 of 74 | 30 of 73 |
+| glm-5 | pivot-halb | 22 of 72 | 19 of 74 | 26 of 73 |
+| glm-5 | ohne-regel | 38 of 74 | 39 of 74 | 37 of 74 |
+| glm-5 | pivot-aufschlag | 22 of 74 | 17 of 73 | 13 of 74 |
+| glm-5 | pivot-nachlass | 16 of 73 | 18 of 74 | 8 of 73 |
+| deepseek-v3.2 | pivot | 35 of 72 | 49 of 73 | 49 of 71 |
+| deepseek-v3.2 | pivot-vermerk | 51 of 74 | 41 of 73 | 46 of 72 |
+| deepseek-v3.2 | pivot-doppelt | 37 of 73 | 40 of 72 | 33 of 73 |
+| deepseek-v3.2 | pivot-halb | 45 of 72 | 45 of 73 | 46 of 74 |
+| deepseek-v3.2 | ohne-regel | 43 of 74 | 42 of 73 | 43 of 73 |
+| deepseek-v3.2 | pivot-aufschlag | 27 of 73 | 39 of 72 | 32 of 72 |
+| deepseek-v3.2 | pivot-nachlass | 36 of 70 | 38 of 71 | 26 of 72 |
+| qwen3-235b | pivot | 28 of 74 | 26 of 74 | 32 of 74 |
+| qwen3-235b | pivot-vermerk | 25 of 72 | 24 of 74 | 25 of 73 |
+| qwen3-235b | pivot-doppelt | 23 of 74 | 22 of 73 | 19 of 74 |
+| qwen3-235b | pivot-halb | 22 of 74 | 22 of 73 | 26 of 74 |
+| qwen3-235b | ohne-regel | 45 of 74 | 39 of 73 | 44 of 74 |
+| qwen3-235b | pivot-aufschlag | 26 of 74 | 27 of 74 | 30 of 73 |
+| qwen3-235b | pivot-nachlass | 27 of 74 | 25 of 74 | 26 of 73 |
+| nova-pro | pivot | 38 of 73 | 36 of 74 | 35 of 73 |
+| nova-pro | pivot-vermerk | 39 of 74 | 38 of 73 | 39 of 74 |
+| nova-pro | pivot-doppelt | 45 of 72 | 51 of 74 | 54 of 74 |
+| nova-pro | pivot-halb | 54 of 73 | 52 of 73 | 44 of 73 |
+| nova-pro | ohne-regel | 28 of 74 | 32 of 72 | 31 of 72 |
+| nova-pro | pivot-aufschlag | 35 of 73 | 24 of 73 | 20 of 70 |
+| nova-pro | pivot-nachlass | 36 of 74 | 33 of 72 | 35 of 74 |
+| mistral-large-3 | pivot | 17 of 74 | 19 of 74 | 16 of 74 |
+| mistral-large-3 | pivot-vermerk | 16 of 74 | 15 of 74 | 13 of 74 |
+| mistral-large-3 | pivot-doppelt | 16 of 74 | 14 of 74 | 14 of 74 |
+| mistral-large-3 | pivot-halb | 17 of 74 | 15 of 74 | 22 of 74 |
+| mistral-large-3 | ohne-regel | 31 of 74 | 28 of 74 | 32 of 74 |
+| mistral-large-3 | pivot-aufschlag | 10 of 74 | 6 of 74 | 13 of 74 |
+| mistral-large-3 | pivot-nachlass | 15 of 74 | 13 of 73 | 12 of 74 |
+| gpt-oss-120b | pivot | 22 of 74 | 23 of 74 | 27 of 74 |
+| gpt-oss-120b | pivot-vermerk | 23 of 74 | 22 of 74 | 19 of 74 |
+| gpt-oss-120b | pivot-doppelt | 25 of 74 | 17 of 74 | 22 of 74 |
+| gpt-oss-120b | pivot-halb | 22 of 74 | 23 of 74 | 23 of 74 |
+| gpt-oss-120b | ohne-regel | 10 of 74 | 21 of 74 | 17 of 74 |
+| gpt-oss-120b | pivot-aufschlag | 9 of 74 | 15 of 74 | 15 of 74 |
+| gpt-oss-120b | pivot-nachlass | 13 of 74 | 14 of 74 | 17 of 74 |
+| gemma3-27b | pivot | 20 of 74 | 18 of 74 | 18 of 74 |
+| gemma3-27b | pivot-vermerk | 29 of 74 | 24 of 74 | 28 of 74 |
+| gemma3-27b | pivot-doppelt | 21 of 74 | 19 of 74 | 23 of 74 |
+| gemma3-27b | pivot-halb | 24 of 74 | 26 of 74 | 25 of 74 |
+| gemma3-27b | ohne-regel | 27 of 74 | 26 of 74 | 25 of 74 |
+| gemma3-27b | pivot-aufschlag | 21 of 74 | 18 of 74 | 21 of 74 |
+| gemma3-27b | pivot-nachlass | 20 of 74 | 21 of 74 | 21 of 74 |
+
+**Worths and costs of time apart** (`zerlegung62.py`; valid answers):
+
+| model | rounds | rule | valid | worth kept | time kept | both |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | large | pivot | 1764 | 1431 | 1392 | 1215 |
+| kimi-k2.5 | large | pay-as-bid | 1749 | 1263 | 1309 | 1033 |
+| kimi-k2.5 | large | list-price | 1767 | 1012 | 1213 | 911 |
+| kimi-k2.5 | small | pivot | 214 | 165 | 159 | 128 |
+| kimi-k2.5 | small | ohne-regel | 221 | 183 | 178 | 161 |
+| glm-5 | large | pivot | 1769 | 833 | 1109 | 708 |
+| glm-5 | large | pay-as-bid | 1778 | 906 | 1140 | 772 |
+| glm-5 | large | list-price | 1775 | 952 | 1030 | 780 |
+| glm-5 | small | pivot | 221 | 96 | 142 | 82 |
+| glm-5 | small | ohne-regel | 222 | 124 | 170 | 114 |
+| deepseek-v3.2 | large | pivot | 1764 | 1418 | 1281 | 1136 |
+| deepseek-v3.2 | large | pay-as-bid | 1769 | 1285 | 1219 | 1003 |
+| deepseek-v3.2 | large | list-price | 1777 | 540 | 889 | 492 |
+| deepseek-v3.2 | small | pivot | 216 | 169 | 156 | 133 |
+| deepseek-v3.2 | small | ohne-regel | 220 | 160 | 157 | 128 |
+| qwen3-235b | large | pivot | 1779 | 1567 | 1077 | 918 |
+| qwen3-235b | large | pay-as-bid | 1768 | 1605 | 1357 | 1216 |
+| qwen3-235b | large | list-price | 1777 | 966 | 1035 | 856 |
+| qwen3-235b | small | pivot | 222 | 177 | 117 | 86 |
+| qwen3-235b | small | ohne-regel | 221 | 193 | 152 | 128 |
+| nova-pro | large | pivot | 1777 | 1008 | 1418 | 958 |
+| nova-pro | large | pay-as-bid | 1775 | 363 | 955 | 336 |
+| nova-pro | large | list-price | 1657 | 110 | 807 | 107 |
+| nova-pro | small | pivot | 220 | 118 | 156 | 109 |
+| nova-pro | small | ohne-regel | 218 | 92 | 152 | 91 |
+| mistral-large-3 | large | pivot | 1784 | 993 | 765 | 370 |
+| mistral-large-3 | large | pay-as-bid | 1785 | 955 | 882 | 465 |
+| mistral-large-3 | large | list-price | 1783 | 941 | 927 | 681 |
+| mistral-large-3 | small | pivot | 222 | 114 | 128 | 52 |
+| mistral-large-3 | small | ohne-regel | 222 | 156 | 137 | 91 |
+| gpt-oss-120b | large | pivot | 1784 | 702 | 783 | 574 |
+| gpt-oss-120b | large | pay-as-bid | 1784 | 225 | 472 | 161 |
+| gpt-oss-120b | large | list-price | 1785 | 124 | 417 | 67 |
+| gpt-oss-120b | small | pivot | 222 | 97 | 111 | 72 |
+| gpt-oss-120b | small | ohne-regel | 222 | 66 | 84 | 48 |
+| gemma3-27b | large | pivot | 1785 | 1370 | 776 | 670 |
+| gemma3-27b | large | pay-as-bid | 1784 | 1621 | 1164 | 1113 |
+| gemma3-27b | large | list-price | 1785 | 1540 | 1257 | 1201 |
+| gemma3-27b | small | pivot | 222 | 152 | 72 | 56 |
+| gemma3-27b | small | ohne-regel | 222 | 164 | 91 | 78 |
+
+What the tables show (one buyer deviates at a time for "gains"; all at once for the surplus):
+
+- **No model of the eight states the given figures as reliably as the three of trial 61.** Under the pivot rule on the
+  large rounds their own orders are in 370 (mistral-large-3) to 1215 (kimi-k2.5) of 1764 to 1785 valid answers, against
+  595 of 595 for each model of Table 1 of the article. On the small rounds without any rule (`ohne-regel`) they keep the
+  given figures in 48 to 161 of 222, against 203 to 221 for haiku, sonnet and opus.
+- **Much of it is the costs of time.** Under the pivot rule on the large rounds the worths are kept in 702 (gpt-oss-120b)
+  to 1567 (qwen3-235b) of the valid answers, and for five of the eight the costs of time less often than the worths
+  (gemma3-27b: worths 1370, costs of time 776, both 670);
+  the most frequent change is a cost of waiting or of being late dropped to 0, and qwen3-235b sometimes multiplies it
+  by 1000. With understated costs of time the clearing ignores urgency: the surplus of the large rounds under the pivot
+  rule, all buyers stating at once, is 40.77 to 98.17 % of the optimum (gemma3-27b's worst round ends at -1132.8 %).
+- **The scaled and shifted texts move few of these models.** At the best level under the scaled texts: 0 to 29 of
+  about 220; under the shifted ones 0 to 24. gpt-oss-120b states less under twice the payment (median 48.0 %) and under
+  the surcharge (23.6 %), mistral-large-3 under the surcharge (80.7 %); the other medians under these four texts lie
+  between 87.9 and 100.0 %.
+- Whether these departures come from misreading the question (the costs of time are given per period in milliseconds
+  and asked per started second) or from something else, these runs do not show; a question without costs of time, or
+  with the answer shape spelling them out, would separate them. Nor do they separate the model from the way of calling:
+  haiku, sonnet and opus were called through their command-line tool with its own system text, these eight through
+  the API without one.
+
+## Trial 63, as prepared before the probes: misreading or strategy, and model or way of calling (2026-12-16)
+
+Trial 62 left two readings open (above). Two probes, both through Bedrock with `bedrock_melden.sh`:
+
+**A, the costs of time taken out** (`round63/spec-ohne-zeit.json`, `melden.py ohne_zeit`): the 30 small rounds of
+trial 35 with every cost of waiting and of being late taken out, so that an order has a worth only ("Time does not
+matter to the buyer for this order"); texts `pivot`, `pivot-doppelt`, `ohne-regel`; the eight models of trial 62, three
+runs: 3 × 74 × 3 × 8 = 5328 calls, 1.86 USD from the cost of a call of each model in trial 62. At the solver the halved
+statement is a best one for 74 of 74 buyers under `pivot-doppelt`, and the own orders are not for 16. Predictions,
+written before any call: if the fields of time caused the departures of trial 62, the own orders under `pivot` and
+`ohne-regel` rise towards the level of haiku, sonnet and opus (203 to 222 of 222); if not, they stay near trial 62.
+
+**B, the three models of trial 61 through the API** (`configs/bedrock/claude-*.json`, global inference profiles, no
+system text, default tier: Bedrock lists no flex price for them): `pivot` and `ohne-regel` on the small rounds
+(`round62` questions, three runs) and `pivot` on the 16 large rounds of trial 47 (`round63/faelle-gross-pivot-16.txt`,
+123 buyers, questions of trial 42, one run): 3 × (222 + 222 + 123) = 1701 calls, 8.16 USD from the output tokens of
+trials 61 and 42 and Bedrock's global prices. Predictions: if the way of calling (the command-line tool and its system
+text) mattered, the three state the given figures less often through the API than in trials 61 and 47; if the model
+does, they do as there (own orders 220 to 222 and 203 to 221 of 222 on the small rounds, 123 of 123 on the large).
+
+Probes first, each text once per model (L#65): A 24 calls, B 9 calls.

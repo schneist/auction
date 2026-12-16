@@ -1,0 +1,9 @@
+{
+ "modelId": "global.anthropic.claude-sonnet-5-5",
+ "region": "us-east-1",
+ "serviceTier": "default",
+ "maxTokens": 8000,
+ "preisIn": 2.0,
+ "preisOut": 10.0,
+ "preisQuelle": "AWS Price List AmazonBedrockFoundationModels us-east-1, 11./15.12.2026, global standard (kein flex/batch gelistet)"
+}
