@@ -24,7 +24,11 @@ def frage(prompt, msg):
 
 
 def ergebnis(raw, config, result):
-    r, c = json.loads(Path(raw).read_text()), json.loads(Path(config).read_text())
+    return 0 if ergebnis_aus(json.loads(Path(raw).read_text()), json.loads(Path(config).read_text()), result) else 1
+
+
+def ergebnis_aus(r, c, result):
+    """Writes RESULT.json from the Converse response r (a dict) and the config c; True if the answer has text."""
     blocks = ((r.get("output") or {}).get("message") or {}).get("content") or []
     text = "".join(b["text"] for b in blocks if "text" in b)
     reasoning = [b["reasoningContent"] for b in blocks if "reasoningContent" in b]
@@ -36,8 +40,8 @@ def ergebnis(raw, config, result):
            "service_tier": (r.get("serviceTier") or {}).get("type", c.get("serviceTier", "default")),
            "stop_reason": r.get("stopReason"), "bedrock": {"metrics": r.get("metrics"), "reasoning": reasoning,
            "maxTokens": c.get("maxTokens"), "preisQuelle": c.get("preisQuelle")}}
-    Path(result).write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    return 0 if text else 1
+    Path(result).write_text(json.dumps(out, indent=1, ensure_ascii=False, default=str))
+    return bool(text)
 
 
 def fehler(stderr, path):

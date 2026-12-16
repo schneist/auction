@@ -4585,3 +4585,12 @@ these models depart from the given figures even under the pivot rule, unlike the
 Cost of the series from the probe (mean cost of a call of each model times its calls; by hand for DeepSeek:
 0.000293 × 3339 = 0.98): the 8 models with the 3 rules of the large rounds once and the 7 arms of the small rounds three
 times, 26712 calls, 9.58 USD; with the large rounds three times as well, 55272 calls, 19.82 USD.
+
+**Before the series** (2026-12-16): the probe called the aws CLI once a call; for 55272 calls that is about a second of
+processor time each on 4 cores. `bedrock_melden.py` makes the calls in one process through the botocore inside the aws
+CLI, `WORKERS` at a time; `bedrock_melden.sh` starts it and passes a stop of the cost guard on. Same files and
+`result.json`. `bedrock_melden_test.sh` with a fake Bedrock: 10 probes green; counter-checks red with the expected reason
+(no retry: "ThrottlingException" left as no result; cost from the wrong price; reasoning in the answer; a second start
+asking again what is there). One real call (Gemma 3 27B, `kein-rabatt-0-k0-pivot`): answered in 2 s through flex,
+654 and 109 tokens, 0.0000992 USD. Latency in the probe, mean of 10 calls: 0.8 s (Nova Pro) to 5.7 s (DeepSeek) and
+17.4 s (gpt-oss-120b).
