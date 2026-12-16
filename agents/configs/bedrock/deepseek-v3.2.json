@@ -1,0 +1,9 @@
+{
+ "modelId": "deepseek.v3.2",
+ "region": "us-east-1",
+ "serviceTier": "flex",
+ "maxTokens": 8000,
+ "preisIn": 0.31,
+ "preisOut": 0.925,
+ "preisQuelle": "AWS Price List AmazonBedrock/AmazonBedrockFoundationModels us-east-1, 11./15.12.2026, flex"
+}

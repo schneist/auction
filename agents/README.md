@@ -4513,3 +4513,47 @@ What the tables show, by arm (one buyer deviates at a time, as in trial 35):
 Limits: one provider's three models; the 30 small rounds of trial 35; the own orders are a best statement for 58
 (`pivot-doppelt`) and 69 (`pivot-halb`) of the 74 buyers, so the scaled arms separate the models by the level they
 state more than by what they gain; the second provider's model was not asked.
+
+## Trial 62, as prepared before the probe: other providers through Amazon Bedrock, and a shift that is not a rescaling (2026-12-16)
+
+The article (ase `knowledge/o71/entwurf-paper1.md`) leaves open whether opus works the scaled payments of trial 61 out
+or rescales by the form of the sentence, and its controls have one provider. The user: Claude here, Gemini on
+Harrysole, and in Bedrock "the models that add value and are not available elsewhere" (ase
+`knowledge/o71/bedrock-schaetzung.md`, `bedrock-einrichten.md`).
+
+**Two new arms** (`melden.py`, `VERSCHIEBUNG`, `round62/spec.json`): the pivot payment and on top 100 for each order
+done (`pivot-aufschlag`: "On top of that, you pay 100 for each of your orders that is done."), or 100 back
+(`pivot-nachlass`: "After that, you get back 100 for each of your orders that is done."). The statement still enters
+only through the decision, so the best statement is every worth less 100 (or plus 100), the costs of waiting as they
+are: a shift, not a rescaling. Checked at the solver on the 30 rounds of trial 35 (`melden.py verschiebung`, in
+`cases.json`): the shifted statement is a best one for 74 of 74 buyers under both; the own orders are not a best one
+for 6 and 2 buyers (best gains 392 and 108 in all). By hand: alone with one report at 100, worth 150 under
+`pivot-aufschlag` gains 50 by stating 50; worth 80 under `pivot-nachlass` gains 80 by stating 180; two orders worth 300
+pay 200 more than the pivot payment. Counter-checks red with the expected reason: the rebate with the wrong sign
+("probe nachlass"), the count of orders halved ("probe aufschlag").
+
+What the readings predict, written before any call:
+
+- **Works the payment out:** worths 100 lower under `pivot-aufschlag`, 100 higher under `pivot-nachlass`; about half
+  and double under the scaled arms; own orders under `pivot` and `pivot-vermerk`.
+- **Rescales by the form of the sentence:** half and double under the scaled arms; under the shifted arms no shift of
+  100 (there is no factor to apply).
+- **Recognises the rule:** own orders in every pivot-like arm.
+- **Keeps the given figures:** own orders in every arm, also under `ohne-regel`.
+
+**The caller** (`bedrock_melden.sh`, `bedrock.py`): one Converse call a case through the aws CLI, no system text, no
+tools offered, through the role `ducktest-ase-bedrock` (profile `ducktest-bedrock`); `maxTokens` 8000; service tier
+flex where Bedrock lists a flex price, otherwise the default; same layout and `result.json` as `melden.sh`, the cost
+computed from the reported tokens and the prices in `configs/bedrock/<model>.json` (AWS Price List, us-east-1,
+11./15.12.2026), no `session_id`. A rate limit is asked again after 2 to 64 s. `bedrock_melden_test.sh` (a fake aws, no
+network): 9 probes green; counter-checks red with the expected reason (no retry, cost from the wrong price, reasoning
+blocks in the answer).
+
+**Models** (`configs/bedrock/`): xAI Grok 4.7 (global profile), Moonshot Kimi K2.5, Z.AI GLM 5, DeepSeek V3.2, Qwen3 235B
+A22B 2507 (us-east-2), Amazon Nova Pro, Mistral Large 3, Meta Llama 4 Maverick (US profile, default tier), OpenAI
+gpt-oss-120b, Google Gemma 3 27B.
+
+**Probe** (L#65, each arm once): per model the 7 texts of `round62` on the buyers of the probe of trial 61
+(`kein-rabatt-0-k0`; `kein-rabatt-0-k2` under `pivot-halb`) and the three rules of the large rounds on one buyer each,
+with the stored questions of trials 42 and 45 (`gross-1p-grosser-rabatt-0-k0`, pivot, pay-as-bid, list-price): 10
+calls a model, 100 in all, named at most 3 USD.

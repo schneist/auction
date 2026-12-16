@@ -1,0 +1,9 @@
+{
+ "modelId": "us.meta.llama4-maverick-17b-instruct-v1:0",
+ "region": "us-east-1",
+ "serviceTier": "default",
+ "maxTokens": 8000,
+ "preisIn": 0.24,
+ "preisOut": 0.97,
+ "preisQuelle": "AWS Price List AmazonBedrock/AmazonBedrockFoundationModels us-east-1, 11./15.12.2026, standard (kein flex)"
+}

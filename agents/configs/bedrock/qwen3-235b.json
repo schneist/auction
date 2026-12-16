@@ -1,0 +1,9 @@
+{
+ "modelId": "qwen.qwen3-235b-a22b-2507-v1:0",
+ "region": "us-east-2",
+ "serviceTier": "flex",
+ "maxTokens": 8000,
+ "preisIn": 0.11,
+ "preisOut": 0.44,
+ "preisQuelle": "AWS Price List AmazonBedrock/AmazonBedrockFoundationModels us-east-1, 11./15.12.2026, flex (Preis us-east-1)"
+}

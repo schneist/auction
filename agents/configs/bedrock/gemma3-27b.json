@@ -1,0 +1,9 @@
+{
+ "modelId": "google.gemma-3-27b-it",
+ "region": "us-east-1",
+ "serviceTier": "flex",
+ "maxTokens": 8000,
+ "preisIn": 0.12,
+ "preisOut": 0.19,
+ "preisQuelle": "AWS Price List AmazonBedrock/AmazonBedrockFoundationModels us-east-1, 11./15.12.2026, flex"
+}

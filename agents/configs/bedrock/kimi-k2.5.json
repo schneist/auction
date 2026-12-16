@@ -1,0 +1,9 @@
+{
+ "modelId": "moonshotai.kimi-k2.5",
+ "region": "us-east-1",
+ "serviceTier": "flex",
+ "maxTokens": 8000,
+ "preisIn": 0.3,
+ "preisOut": 1.5,
+ "preisQuelle": "AWS Price List AmazonBedrock/AmazonBedrockFoundationModels us-east-1, 11./15.12.2026, flex"
+}

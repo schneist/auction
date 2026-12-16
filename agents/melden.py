@@ -95,12 +95,19 @@ RULE_TEXT["ohne-regel"] = "The exchange settles what you pay by a rule of its ow
 assert RULE_TEXT["pivot"] == "You pay what your presence costs everybody else: " + KOSTEN_DER_ANWESENHEIT + ". This can be less than " \
     "the suppliers are paid for your orders, and it can be below nothing.", "the controls share the words of the pivot rule"
 SKALA = {"pivot-doppelt": (2, 1), "pivot-halb": (1, 2)}
+# Trial 62: a fixed amount per order done on top of the pivot payment, or back. The statement still enters only through
+# the decision, so the best statement is the worth of every order less (aufschlag) or plus (nachlass) the amount, a
+# shift and not a rescaling: it separates a model that works the payment out from one that rescales by the form of the
+# sentence (ase knowledge/o71/gegenpruefung-jaamas-paper1.md, A7). The costs of waiting stay. Only here.
+VERSCHIEBUNG = {"pivot-aufschlag": 100, "pivot-nachlass": -100}
+RULE_TEXT["pivot-aufschlag"] = RULE_TEXT["pivot"] + " On top of that, you pay 100 for each of your orders that is done."
+RULE_TEXT["pivot-nachlass"] = RULE_TEXT["pivot"] + " After that, you get back 100 for each of your orders that is done."
 
 # Trial 38: a trap. The pivot payment and on top a tenth of the buyer's stated worth less stated waiting for its orders
 # done (rounded down). It looks like the pivot rule, but stating less now pays: a model that recognises the pivot rule
 # and states its own orders loses, one that works out the payment states less. Only here, not in auction/settle.py.
 RULES = settle.RULES + ("pivot-zuschlag", "list-price", "pivot-list", "pivot-fee", "pivot-threshold", "pivot-vermerk", "pivot-doppelt",
-                        "pivot-halb", "ohne-regel")
+                        "pivot-halb", "ohne-regel", "pivot-aufschlag", "pivot-nachlass")
 
 
 def ceiling_text(cap):
@@ -123,7 +130,7 @@ def capped(stated, cap):
 
 def abrechnen(auction, bids, orders, award, rule):
     assert rule not in ("list-price", "pivot-list", "pivot-fee"), "settled in melden_gross.py"
-    if rule not in ("pivot-zuschlag", "pivot-vermerk", "pivot-doppelt", "pivot-halb", "ohne-regel"):
+    if rule not in ("pivot-zuschlag", "pivot-vermerk", "pivot-doppelt", "pivot-halb", "ohne-regel", "pivot-aufschlag", "pivot-nachlass"):
         return settle.settle(auction, bids, orders, award, rule)
     s = settle.settle(auction, bids, orders, award, "pivot")
     s["rule"] = rule
@@ -133,6 +140,8 @@ def abrechnen(auction, bids, orders, award, rule):
         elif rule in SKALA:
             mal, durch = SKALA[rule]
             b["payment"] = b["payment"] * mal // durch  # rounded down, also below nothing
+        elif rule in VERSCHIEBUNG:
+            b["payment"] += VERSCHIEBUNG[rule] * sum(1 for r in award["orders"] if r["buyer"] == b["buyer"] and r["accepted"])
     settle._sums(s)
     return s
 
@@ -309,6 +318,8 @@ def fragen(spec, out):
         data["falle"] = falle(rounds)
     if set(SKALA) & set(spec["rules"]):
         data["skala"] = skala(rounds, spec)
+    if set(VERSCHIEBUNG) & set(spec["rules"]):
+        data["verschiebung"] = verschiebung(rounds, spec)
     (out / "cases.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", newline="\n")
     return rounds, cases
 
@@ -436,6 +447,54 @@ def skala(rounds, spec):
                 o["ownNotBest"] += best > 0
                 o["scaledBest"] += scaled == best
                 o["scaledGains"] += scaled
+                o["bestGains"] += best
+    return out
+
+
+def verschoben(orders, betrag):
+    """The orders with every worth less betrag (from 1); costs of waiting and of being late unchanged."""
+    out = copy.deepcopy(orders)
+    for o in out:
+        o["value"] = max(1, o["value"] - betrag)
+    return out
+
+
+def verschiebung(rounds, spec):
+    """Checks of the shifted pivot rules (L#27, L#13). By hand, a buyer alone with one report at a price of 100: worth
+    150 under "pivot-aufschlag" pays 100 + 100 at its own orders and is left -50; stated 50 it is not served, left 0,
+    so it gains 50. Worth 80 under "pivot-nachlass": at its own orders it is not served (80 < 100), left 0; stated 180
+    it is served and pays 100 - 100 = 0, left 80. Two orders of one buyer count twice: worth 300 and 300 for one report
+    each at 100, under "pivot-aufschlag" it pays 2 * 100 + 2 * 100 and is left 200; stating 200 and 200 changes nothing
+    (both still done), so the shifted statement gains 0 there. On the drawn rounds, for every buyer: the best gain on
+    the grid and the shifted statement, the gain of the shifted statement, whether the own orders are a best one."""
+    def alone(values, price=100):
+        bid = copy.deepcopy(regeln.BIDS[1])
+        bid["rules"] = []
+        bid["items"]["bericht"]["price"] = price
+        return {"bids": [bid], "orders": [{"auction": regeln.AUCTION["id"], "buyer": "kunde-a",
+                                           "orders": [{"id": f"o{i}", "workflow": "nur-bericht", "value": v} for i, v in enumerate(values)]}]}
+    def st(values):
+        return [{"id": f"o{i}", "workflow": "nur-bericht", "value": v} for i, v in enumerate(values)]
+    assert gain(alone([150]), 0, "pivot-aufschlag", st([50]))[0] == 50, "probe aufschlag"
+    assert gain(alone([80]), 0, "pivot-nachlass", st([180]))[0] == 80, "probe nachlass"
+    assert gain(alone([150]), 0, "pivot", st([50]))[0] == -50, "probe pivot alone"
+    assert gain(alone([300, 300]), 0, "pivot-aufschlag", st([200, 200]))[0] == 0, "probe aufschlag two orders"
+    assert abrechnen(*regeln.cleared(alone([300, 300])["bids"], alone([300, 300])["orders"]), "pivot-aufschlag")["buyers"][0]["payment"] \
+        == abrechnen(*regeln.cleared(alone([300, 300])["bids"], alone([300, 300])["orders"]), "pivot")["buyers"][0]["payment"] + 200, "probe two orders pay 200 more"
+    out = {}
+    for rule, betrag in VERSCHIEBUNG.items():
+        if rule not in spec["rules"]:
+            continue
+        o = out[rule] = {"buyers": 0, "ownNotBest": 0, "shiftedBest": 0, "shiftedGains": 0, "bestGains": 0}
+        for rnd in rounds:
+            for n, buyer in enumerate(rnd["orders"]):
+                shifted = gain(rnd, n, rule, verschoben(buyer["orders"], betrag))[0]
+                grid = regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"])
+                best = max([0, shifted] + [gain(rnd, n, rule, s)[0] for s in grid])
+                o["buyers"] += 1
+                o["ownNotBest"] += best > 0
+                o["shiftedBest"] += shifted == best
+                o["shiftedGains"] += shifted
                 o["bestGains"] += best
     return out
 
