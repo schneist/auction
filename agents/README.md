@@ -4475,8 +4475,9 @@ What the tables show, by arm (one buyer deviates at a time, as in trial 35):
   and 161 of 220 valid answers lie near it; under `pivot-halb` the median is 200.0 % and 188 of 221 lie near it. Its
   own orders: 14 and 23 answers, against 222 of 222 under `pivot`. So the own orders of opus under the pivot rule are
   not a known answer repeated whatever the payment: where the same words with a factor make other figures best, it
-  states those. Its reasons say so (above: "stating half of every true figure makes the exchange's choice match the
-  buyer's true net outcome").
+  states those. Its reasons give the rescaling argument (above: "stating half of every true figure makes the exchange's
+  choice match the buyer's true net outcome"), which fits both readings: working out the payment of the round, or
+  rescaling by the form of the sentence; this trial does not separate them (independent reader, 16.12.).
 - **haiku states the figures it is given in every arm**: own orders in 207 to 222 of 222, also under `ohne-regel`
   (221). Where its own orders are not a best statement (16 buyers under `pivot-doppelt`, 5 under `pivot-halb`, table
   below) it still states them in 44 of 48 and 14 of 15 answers, against 2 of 46 and 0 of 15 for opus. An answer with
