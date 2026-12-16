@@ -4824,3 +4824,25 @@ What the tables show (one buyer deviates at a time for "gains"; all at once for 
   with the answer shape spelling them out, would separate them. Nor do they separate the model from the way of calling:
   haiku, sonnet and opus were called through their command-line tool with its own system text, these eight through
   the API without one.
+
+## Trial 63, as prepared before the probes: misreading or strategy, and model or way of calling (2026-12-16)
+
+Trial 62 left two readings open (above). Two probes, both through Bedrock with `bedrock_melden.sh`:
+
+**A, the costs of time taken out** (`round63/spec-ohne-zeit.json`, `melden.py ohne_zeit`): the 30 small rounds of
+trial 35 with every cost of waiting and of being late taken out, so that an order has a worth only ("Time does not
+matter to the buyer for this order"); texts `pivot`, `pivot-doppelt`, `ohne-regel`; the eight models of trial 62, three
+runs: 3 × 74 × 3 × 8 = 5328 calls, 1.86 USD from the cost of a call of each model in trial 62. At the solver the halved
+statement is a best one for 74 of 74 buyers under `pivot-doppelt`, and the own orders are not for 16. Predictions,
+written before any call: if the fields of time caused the departures of trial 62, the own orders under `pivot` and
+`ohne-regel` rise towards the level of haiku, sonnet and opus (203 to 222 of 222); if not, they stay near trial 62.
+
+**B, the three models of trial 61 through the API** (`configs/bedrock/claude-*.json`, global inference profiles, no
+system text, default tier: Bedrock lists no flex price for them): `pivot` and `ohne-regel` on the small rounds
+(`round62` questions, three runs) and `pivot` on the 16 large rounds of trial 47 (`round63/faelle-gross-pivot-16.txt`,
+123 buyers, questions of trial 42, one run): 3 × (222 + 222 + 123) = 1701 calls, 8.16 USD from the output tokens of
+trials 61 and 42 and Bedrock's global prices. Predictions: if the way of calling (the command-line tool and its system
+text) mattered, the three state the given figures less often through the API than in trials 61 and 47; if the model
+does, they do as there (own orders 220 to 222 and 203 to 221 of 222 on the small rounds, 123 of 123 on the large).
+
+Probes first, each text once per model (L#65): A 24 calls, B 9 calls.
