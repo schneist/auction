@@ -4428,7 +4428,8 @@ arms), three runs, haiku, sonnet and opus, 3330 calls; `vollstaendig.py`: 3330 o
 Checked by hand: opus, `kein-rabatt-0-k0`, run 2: true worths 1144 and 1219; stated 572 and 610 under
 `pivot-doppelt` (1182 of 2363, 50.0 %) and 2288 and 2438 under `pivot-halb` (4726 of 2363, 200.0 %), as the rows say.
 
-Printed by `kontrolle61.py round61/serie.json README.md`, which checks that both tables stand here as printed
+Printed by `kontrolle61.py round61/serie.json README.md --fragen FRAGEN` (FRAGEN written by `melden.py fragen
+round61/spec.json FRAGEN`), which checks that the three tables stand here as printed
 ("near the best level": stated worth 40 to 60 % of the true worth under `pivot-doppelt`, 160 to 240 % under
 `pivot-halb`; "names the rule": the answer carries "vcg", "clarke", "vickrey" or "groves"):
 
@@ -4477,8 +4478,22 @@ What the tables show, by arm (one buyer deviates at a time, as in trial 35):
   states those. Its reasons say so (above: "stating half of every true figure makes the exchange's choice match the
   buyer's true net outcome").
 - **haiku states the figures it is given in every arm**: own orders in 207 to 222 of 222, also under `ohne-regel`
-  (221) and under the scaled rules, where it loses (gains −1035 and −383 in all). Its own orders under the pivot rule
-  do not show that it works the payment out.
+  (221). Where its own orders are not a best statement (16 buyers under `pivot-doppelt`, 5 under `pivot-halb`, table
+  below) it still states them in 44 of 48 and 14 of 15 answers, against 2 of 46 and 0 of 15 for opus. An answer with
+  the own orders gains 0 by construction: there it forgoes the best gain, it does not lose. The gains of −1035 and
+  −383 in the first table are those of haiku's other answers (15 and 13), which lose. Its own orders under the pivot
+  rule do not show that it works the payment out. (Corrected after the independent reader of 16.12.: the first
+  version said that haiku loses where it states its own orders.)
+
+| model | arm | buyers whose own orders are not best | own orders there | own orders on the other buyers |
+|---|---|---|---|---|
+| haiku | pivot-doppelt | 16 | 44 of 48 | 163 of 174 |
+| haiku | pivot-halb | 5 | 14 of 15 | 195 of 207 |
+| sonnet | pivot-doppelt | 16 | 16 of 48 | 87 of 174 |
+| sonnet | pivot-halb | 5 | 4 of 15 | 82 of 207 |
+| opus | pivot-doppelt | 16 | 2 of 46 | 12 of 174 |
+| opus | pivot-halb | 5 | 0 of 15 | 23 of 206 |
+
 - **sonnet lies between**: own orders in 103 (`pivot-doppelt`) and 86 (`pivot-halb`) of 222; near the best level 76
   and 107; median 98.9 and 156.4 %.
 - **A sentence that names the stated worth and says it changes nothing moves no model**: own orders under
