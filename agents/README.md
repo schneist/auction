@@ -4914,3 +4914,31 @@ pivot and `ohne-regel` on the small rounds with and without the costs of time, t
 without them) and checks that the rows stand in the draft as printed. Its counts are those of `tabelle62.py` and
 `vergleich63.py` above (kimi-k2.5: 1215 of 1764 and 87.40; 128 of 214, 137 of 219, 161 of 221, 175 of 222). Counter-check
 red with the expected reason: own orders counted as all valid answers ("8 lines not there as printed").
+
+## Trial 63 B: Bedrock refuses the Anthropic models; prepared here instead (2026-12-17)
+
+**Bedrock.** The probe (each text once per model, 9 calls, `round63` as prepared above) was refused in every call:
+"anthropic.claude-haiku-5-5 is not available for this account" (the same for sonnet and opus), 0 USD; the role may not
+ask why. In CloudShell the user found `agreementAvailability` NOT_AVAILABLE (authorization, entitlement and region
+AVAILABLE). The user: "dann lass es und hier für samstag einplanen".
+
+**What the CLI's system text is** (ase probe, 4 calls with haiku, 0.0030 USD at list price, on the subscription): with
+its own text the model is given about 4300 tokens before the question ("You are a Claude agent, built on Anthropic's
+Claude Agent SDK …"); with `--system-prompt` (empty or own) about 2000. The text of the CLI goes; the organisation's
+AI guidelines, set by its administrator, stay. haiku thinks there by default (446 thinking tokens in the probe).
+
+**Here instead** (`round63/lokal-b.sh`): haiku, sonnet and opus through the CLI as in trials 61 and 47, with
+`ASE_SYSTEMTEXT=""` (`melden.sh` passes it as `--system-prompt`); thinking and everything else as there, so the arm
+differs from trials 61 and 47 in the CLI's own system text only. `pivot` and `ohne-regel` on the 30 small rounds
+(questions of `round62`, 148 cases, three runs: 1332 calls) and `pivot` on the 123 buyers of
+`round63/faelle-gross-pivot-16.txt` (questions of trial 42, one run: 369 calls); 1701 calls. The questions:
+`melden.py fragen agents/round62/spec.json` (regenerated on 2026-12-17: identical to the folder of trial 62) and
+`v42/fragen` in `rohdaten/v42.tgz`. `melden_systemtext_test.sh` (fake CLI): 3 probes green (unset, empty, text with
+spaces); counter-check red with the expected reason (`:+` drops the empty text: "rot leer").
+
+Cost at list price, from the same cases in trials 61 and 47 with the CLI's own text (an upper bound: the input is
+shorter now): small rounds 0.27 + 3.53 + 6.79 = 10.59 USD (haiku, sonnet, opus; 444 calls each), large rounds a third
+of 0.24 + 3.48 + 6.41 for one run, 3.38; 13.97 USD, on the subscription, counted on the 5-hour limit
+(`tools/limit-fenster.py` before the start). Predictions, written before any call: if the CLI's text mattered, the
+three state the given figures less often than in trials 61 (220 to 222 and 203 to 221 of 222) and 47 (123 of 123);
+if not, as there.
