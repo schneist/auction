@@ -4595,7 +4595,9 @@ asking again what is there). One real call (Gemma 3 27B, `kein-rabatt-0-k0-pivot
 654 and 109 tokens, 0.0000992 USD. Latency in the probe, mean of 10 calls: 0.8 s (Nova Pro) to 5.7 s (DeepSeek) and
 17.4 s (gpt-oss-120b).
 
-## Trial 62: eight models of other providers through Amazon Bedrock, three runs (2026-12-16)
+## Trial 62: eight further models through Amazon Bedrock, three runs (2026-12-16)
+
+(Heading corrected on 2026-12-17: gemma3-27b comes from Google, the provider of gemini-4-hydrogen-low; it was "eight models of other providers".)
 
 The series as prepared above, for the eight models that answered in the probe (`round62/serie-small.json.gz`,
 `round62/large/<model>-v42.json.gz` and `-v45.json.gz`, the files of `melden.py auswerten` and `melden_gross.py auswerten`): the three
@@ -4890,7 +4892,13 @@ What the table shows:
 - **Without the costs of time the own orders rise, but not to the level of haiku, sonnet and opus.** Under `ohne-regel`
   they rise for all eight (gemma3-27b 78 to 201, qwen3-235b 128 to 208 of 222), under `pivot` for seven of eight
   (glm-5 82 to 74). The highest under `pivot` are 173 (deepseek-v3.2) and 172 (gemma3-27b) of 222, against 220 to 222
-  for the three models of trial 61. So the fields of time explain part of the departures of trial 62, not all.
+  for the three models of trial 61. ~~So the fields of time explain part of the departures of trial 62, not all.~~
+  Corrected on 2026-12-17 after an independent reader: that sentence compared unlike measures. With the costs of time
+  "own orders" means three fields kept, without them one. Like with like and as shares of the valid answers, the own
+  orders without the costs of time against the worths kept with them, they are more frequent for 3 of 8 under `pivot`
+  (nova-pro, gpt-oss-120b, gemma3-27b; deepseek-v3.2 0.3 points lower, about the same) and 5 of 8 under `ohne-regel`
+  (`tabelle_anbieter.py`, the lines below its table); for the others less frequent. That the fields of time cause part
+  of the departures fits some of the eight and not others; it is not shown for the eight as a group.
 - **They are not the same as the worths kept with the costs of time present.** Without them qwen3-235b keeps the worths
   in 128 answers under `pivot`, with them in 177; kimi-k2.5 137 against 165. Taking a field out changes the answers
   to the other fields too.
