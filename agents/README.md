@@ -4899,3 +4899,10 @@ What the table shows:
   pivot rule (median 81.7 and 87.1 %).
 - Why the others depart from the given worths under a rule where they are best, and under no rule, these runs do not
   show.
+
+**Table 5 of the article** (ase `knowledge/o71/entwurf-paper1.md`, Section 6.7, 2026-12-17): `tabelle_anbieter.py`
+prints the eight models in the article's shape from the same files (pivot on the large rounds from `round62/large`,
+pivot and `ohne-regel` on the small rounds with and without the costs of time, the median under `pivot-doppelt`
+without them) and checks that the rows stand in the draft as printed. Its counts are those of `tabelle62.py` and
+`vergleich63.py` above (kimi-k2.5: 1215 of 1764 and 87.40; 128 of 214, 137 of 219, 161 of 221, 175 of 222). Counter-check
+red with the expected reason: own orders counted as all valid answers ("8 lines not there as printed").
