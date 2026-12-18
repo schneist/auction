@@ -5046,3 +5046,56 @@ little for gemma3-27b and qwen3-235b.
 **Series:** the eight models, 74 buyers, three runs: 1776 calls, about 0.7 USD (trial 62's cost of the same 1776 cases
 and runs, 0.6846 USD, summed from `total_cost_usd` of the result files; the explaining sentences add a few tokens). **Probe** (L#65, the one arm once per
 model): `grosser-rabatt-0-k2-pivot` (with `lateCost`) and `grosser-rabatt-0-k1-pivot` (with `waiting`), 16 calls.
+
+
+## Trial 64: the costs of time explained, eight models, three runs (2026-12-18)
+
+The series as prepared above: 1776 calls, `vollstaendig.py` 1776 of 1776, 0.60 USD (0.21, 0.20, 0.20 a run; 0.70 had
+been named; probe 16 calls, 0.0063 USD). The worker of the session was restarted during the series; it ended without
+its done-file at 1692 answers and was started again for the rest (`v64-serie2`, 521 s; the cost guard again with the
+1692 answers as its base). `melden.py auswerten` (113 s; exit 1 because 9 answers are not valid JSON, as in trial 62),
+kept as `round64/serie.json.gz`. Raw answers in `rohdaten/v64.tgz`.
+
+**How the costs of time are stated** (`zeitfelder.py`, same columns as the baseline above):
+
+| model | waiting: fields | departing % | stated 0 % | lateCost: fields | departing % | stated 0 % |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 119 | 24.4 | 18.5 | 94 | 28.7 | 25.5 |
+| glm-5 | 120 | 39.2 | 30.8 | 95 | 49.5 | 40.0 |
+| deepseek-v3.2 | 118 | 33.1 | 22.9 | 96 | 41.7 | 39.6 |
+| qwen3-235b | 120 | 45.8 | 45.8 | 96 | 62.5 | 62.5 |
+| nova-pro | 120 | 22.5 | 0.0 | 96 | 9.4 | 1.0 |
+| mistral-large-3 | 120 | 49.2 | 34.2 | 96 | 45.8 | 39.6 |
+| gpt-oss-120b | 120 | 65.0 | 19.2 | 96 | 66.7 | 46.9 |
+| gemma3-27b | 120 | 80.8 | 45.8 | 96 | 24.0 | 22.9 |
+
+Against the baseline (differences in points, computed from the two tables; departing waiting / waiting 0 / departing
+lateCost / lateCost 0): kimi-k2.5 +1.4 / −2.7 / −14.9 / −14.9; glm-5 −6.6 / −4.2 / +13.0 / +9.8; deepseek-v3.2 −10.7 /
+−8.3 / +15.4 / +18.5; qwen3-235b −7.5 / −6.7 / +7.3 / +7.3; nova-pro −15.8 / −1.7 / −21.8 / −2.2; mistral-large-3 −10.0 /
+−17.5 / +4.1 / +1.1; gpt-oss-120b −4.2 / −10.0 / 0.0 / +3.1; gemma3-27b −12.5 / −17.5 / −59.3 / −39.6.
+
+**Own orders and the loss when all state at once** (`vergleich64.py`; trial 62 numbers as in the decomposition above):
+
+| model | own orders, trial 62 | own orders, trial 64 (explained) | loss % of optimum (round-runs), trial 62 | trial 64 |
+|---|---|---|---|---|
+| kimi-k2.5 | 128 of 214 | 148 of 219 | 14.04 (82) | 15.95 (87) |
+| glm-5 | 82 of 221 | 82 of 218 | 27.73 (89) | 19.28 (86) |
+| deepseek-v3.2 | 133 of 216 | 130 of 220 | 12.93 (85) | 18.68 (88) |
+| qwen3-235b | 86 of 222 | 93 of 222 | 19.70 (90) | 20.55 (90) |
+| nova-pro | 109 of 220 | 147 of 222 | 1.18 (88) | 0.31 (90) |
+| mistral-large-3 | 52 of 222 | 53 of 222 | 17.46 (90) | 15.45 (90) |
+| gpt-oss-120b | 72 of 222 | 86 of 222 | 27.98 (90) | 30.86 (90) |
+| gemma3-27b | 56 of 222 | 79 of 222 | 32.22 (90) | 27.18 (90) |
+
+Against the predictions, per model:
+
+- **Wording as the cause** (lateCost stated as 0 below 10 % and both fields departing more than 10 points less): only
+  nova-pro (lateCost 0 at 1.0 %, departures −15.8 and −21.8 points; it rarely stated 0 before either, 3.2 %).
+- **Partly:** gemma3-27b departs from `lateCost` 59.3 points less (83.3 to 24.0 %), but still states it as 0 in 22.9 %;
+  kimi-k2.5 departs from `lateCost` 14.9 points less, from `waiting` not.
+- **Within 10 points in both fields:** qwen3-235b, gpt-oss-120b, and mistral-large-3 (`waiting` exactly −10.0).
+- **The other way:** glm-5 and deepseek-v3.2 depart from `lateCost` more often with the explanation (+13.0 and +15.4).
+- The loss falls for four of the eight (glm-5, nova-pro, mistral-large-3, gemma3-27b) and rises for four; own orders
+  stay far from haiku, sonnet and opus (at most 148 of 219 against 220 to 222 of 222).
+- So the explaining sentences account for the departures of nova-pro and for part of those of gemma3-27b and kimi-k2.5;
+  for the others the departures are not a matter of how lateness was worded. Why they depart, these runs do not show.
