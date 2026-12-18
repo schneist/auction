@@ -5302,3 +5302,20 @@ label of all data):
   in only 20.2 % of the draws even with 74 buyers, and sonnet's "does not move" in 93.2 %. Their answers split into
   some near half and some near the worth, so the median sits on an edge. Measure 2 is a description of the
   distribution, not a label, for such models.
+
+## Trial 63 B on Harrysole: first reading; trial 66 prepared: depth of thinking and one tool for several providers (2026-12-18)
+
+**Trial 63 B, as pushed by the Harrysole session** (auction branch `harrysole-claude-o71-20261218`, `88b4318`,
+`agents/round63/harrysole/serie/`; not yet merged here, Harrysole's report in ase still to come): haiku, sonnet and opus
+in a Claude account without an organisation's guidelines, the CLI's system text replaced by an empty one (about 620
+tokens of environment description stay), thinking on. Recounted here from the raw answers (`vergleich63.zaehlen`, small
+rounds, three runs): own orders under `pivot` 222 of 222 for each of the three; under `ohne-regel` haiku 222, sonnet 218,
+opus 127 of 222 (trial 61 with the CLI's text: 221, 213 and 203). From Harrysole's `melden-gross.json`, not recounted:
+`pivot` on the 16 large rounds 123 of 123 for each. So under the pivot rule the three state the given figures without
+the CLI's system text as with it; where no payment is described opus departs more often without it.
+
+**Trial 66, prepared** (the user: "Ja" to a second request to Harrysole, probes first): `melden.sh` passes `ASE_EFFORT`
+to the CLI as `--effort` (`melden_systemtext_test.sh`: 5 probes green; counter-check red with the expected reason, the
+option left out). Arms: (A) the three models as in trial 63 B with `ASE_EFFORT=low`: does the depth of thinking matter?
+(B) through agy on Harrysole with an agent of its own (about 412 tokens before the question): the Claude, GPT and Gemini
+models there at their low and high levels: the model varies, the tool stays. Request in ase `AGY_O71_20261218.md`.

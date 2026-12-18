@@ -5,6 +5,7 @@
 # Starts only under ase tools/lauf.sh (ASE_LAUF set) and with ASE_KOSTEN, the cost told to the user before.
 # With ASE_SYSTEMTEXT set (also to the empty string), the CLI's own system text is replaced by it (--system-prompt;
 # trial 63 B: the organisation's guidelines stay, the text of the CLI goes). Unset: the CLI's own text, as before.
+# With ASE_EFFORT set (low, medium, high, xhigh, max), the CLI is called with --effort (trial 66: depth of thinking).
 # Exit 0 if every call gave a result, 1 if one did not, 2 usage.
 set -u
 [ $# -ge 5 ] || { echo "usage: $0 N OUT FRAGEN BIDDER CASE..." >&2; exit 2; }
@@ -26,7 +27,7 @@ for c in "$@"; do
     fi
     mkdir -p "$run"; tmp=$(mktemp -d)
     (cd "$tmp" && claude -p "$(cat "$fragen/prompts/$c.txt")" --model "$model" --output-format json --setting-sources "" --tools "" \
-        ${ASE_SYSTEMTEXT+--system-prompt "$ASE_SYSTEMTEXT"} < /dev/null > "$run/result.json" 2> "$run/stderr.txt")
+        ${ASE_SYSTEMTEXT+--system-prompt "$ASE_SYSTEMTEXT"} ${ASE_EFFORT:+--effort "$ASE_EFFORT"} < /dev/null > "$run/result.json" 2> "$run/stderr.txt")
     rm -rf "$tmp"
     # a call that ended in an error (a limit, a refusal) is no result: set aside, so that a second start asks again
     python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); sys.exit(0 if r.get("is_error") is False and r.get("result") else 1)' "$run/result.json" 2> /dev/null \
