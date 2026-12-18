@@ -4821,8 +4821,10 @@ What the tables show (one buyer deviates at a time for "gains"; all at once for 
   about 220; under the shifted ones 0 to 24. gpt-oss-120b states less under twice the payment (median 48.0 %) and under
   the surcharge (23.6 %), mistral-large-3 under the surcharge (80.7 %); the other medians under these four texts lie
   between 87.9 and 100.0 %.
-- Whether these departures come from misreading the question (the costs of time are given per period in milliseconds
-  and asked per started second) or from something else, these runs do not show; a question without costs of time, or
+- Whether these departures come from misreading the question (on the large rounds the costs of time are given per
+  started 1000 or 7000 ms and asked per started 1 or 7 s; corrected on 2026-12-18: it said "per period in milliseconds
+  and asked per started second", but the period is the same and only the unit's name differs; the small rounds use
+  seconds in question and answer) or from something else, these runs do not show; a question without costs of time, or
   with the answer shape spelling them out, would separate them. Nor do they separate the model from the way of calling:
   haiku, sonnet and opus were called through their command-line tool with its own system text, these eight through
   the API without one.
@@ -4978,5 +4980,28 @@ clearing above the optimum. Counter-check red with the expected reason: S comput
 - For scale (from the article draft, Section 6.4, not computed on the same round-runs): a queue that asks nothing reaches
   96.24 % of the optimum on the 80 rounds at true statements. Whether the pivot market of these models falls below the
   queue on the same round-runs is not computed here.
-- Why the costs of time are misstated (a reading of the question, which gives them per period in milliseconds and asks
-  per started second, or something else), this computation does not show; trial 63 A took them out on the small rounds.
+- Why the costs of time are misstated, this computation does not show; trial 63 A took them out on the small rounds.
+  On the large rounds the question names the period in ms (1000 or 7000) and the answer in s (1 or 7), the same period
+  under another name (corrected on 2026-12-18; this line said "per period in milliseconds and asks per started second").
+
+**The small rounds, seconds in question and answer** (2026-12-18, after a review: the objection "the unit of the
+question, not the agents" applies to the large rounds only). `zerlegung_verlust.py rechnen … --klein` on the 30 small
+rounds of trial 62 under the pivot rule (704 round-runs with every answer valid; 22 s); checked against
+`round62/serie-small.json.gz` in all 704.
+
+| model | round-runs | loss, % of optimum | of it: worths | costs of time | both together | sum of the parts |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 82 | 14.04 | 8.48 | 5.68 | -0.11 | 14.04 |
+| glm-5 | 89 | 27.73 | 13.43 | 16.48 | -2.18 | 27.73 |
+| deepseek-v3.2 | 85 | 12.93 | 5.05 | 10.53 | -2.65 | 12.93 |
+| qwen3-235b | 90 | 19.70 | 6.51 | 15.82 | -2.62 | 19.70 |
+| nova-pro | 88 | 1.18 | 0.45 | 0.85 | -0.12 | 1.18 |
+| mistral-large-3 | 90 | 17.46 | 7.15 | 13.41 | -3.10 | 17.46 |
+| gpt-oss-120b | 90 | 27.98 | 24.90 | 14.91 | -11.82 | 27.98 |
+| gemma3-27b | 90 | 32.22 | 1.50 | 30.46 | 0.26 | 32.22 |
+| all | 704 | 19.31 | 8.48 | 13.67 | -2.84 | 19.31 |
+
+- With seconds throughout, the costs of time still cost more than the worths in all (13.67 against 8.48 %) and for six
+  of the eight (not kimi-k2.5, 5.68 against 8.48, and gpt-oss-120b, 14.91 against 24.90). So the share of the costs of
+  time in the loss does not come from the names of the units alone. The small rounds are smaller and have no places,
+  so the two tables are not the same rounds with another unit.
