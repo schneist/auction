@@ -10,6 +10,8 @@
 # Exit 0 if every call gave a result, 1 if one did not, 2 usage.
 # agy 1.5.25 puts the answer in `response` (Harrysole, 08.12.). A call in which the model asks for a command ends
 # without an answer (`denied_actions`); that case has no result.json and counts as "no result" in the evaluation.
+# With ASE_AGY_AGENT set to an agent file (<name>.md, e.g. tools: [] and excludeDefaultComponents: true), the file is
+# put into .agents/agents/ of the empty directory and the CLI is called with --agent <name> (trial 66, arm B).
 set -u
 [ $# -ge 6 ] || { echo "usage: $0 N OUT FRAGEN BIDDER MODEL CASE..." >&2; exit 2; }
 [ -n "${ASE_LAUF:-}" ] || { echo "$0: start it with ASE_REPO/tools/lauf.sh or tools/lauf-waechter.sh" >&2; exit 2; }
@@ -19,13 +21,19 @@ b=$4; model=$5; shift 5
 for c in "$@"; do [ -f "$fragen/prompts/$c.txt" ] || { echo "no prompt for case $c" >&2; exit 2; }; done
 settings=$(mktemp -d); printf '{"permissions":{"allow":[]}}\n' > "$settings/settings.json"
 settings_path=$(cd "$settings" && pwd -W 2>/dev/null || pwd)/settings.json
+agent=()
+if [ -n "${ASE_AGY_AGENT:-}" ]; then
+  [ -f "$ASE_AGY_AGENT" ] || { echo "no agent file $ASE_AGY_AGENT" >&2; exit 2; }
+  agent=(--agent "$(basename "$ASE_AGY_AGENT" .md)")
+fi
 rc=0
 for c in "$@"; do
   for i in $(seq 1 "$n"); do
     run="$out/$b/$c/run-$i"; [ -s "$run/result.json" ] && continue
     mkdir -p "$run"; tmp=$(mktemp -d)
+    [ -z "${ASE_AGY_AGENT:-}" ] || { mkdir -p "$tmp/.agents/agents" && cp "$ASE_AGY_AGENT" "$tmp/.agents/agents/"; }
     (cd "$tmp" && MSYS_NO_PATHCONV=1 agy --print "$(cat "$fragen/prompts/$c.txt")" --model "$model" --output-format json \
-        --print-timeout 1800s --settings "$settings_path" < /dev/null > "$run/agy.json" 2> "$run/stderr.txt")
+        --print-timeout 1800s --settings "$settings_path" "${agent[@]}" < /dev/null > "$run/agy.json" 2> "$run/stderr.txt")
     rm -rf "$tmp"
     python3 - "$run/agy.json" "$run/result.json" <<'PY' || { echo "$b $c run $i: no result" >&2; rc=1; }
 import json, sys

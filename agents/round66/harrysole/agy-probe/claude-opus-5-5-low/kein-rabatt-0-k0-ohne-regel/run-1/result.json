@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1144,\"waiting\":6},{\"id\":\"o1\",\"value\":1219,\"lateCost\":77}],\"reason\":\"I don't know the payment rule, so I state the true figures: under a VCG-style rule, being truthful can't do worse than any other report, and lying risks losing orders I should get or paying more than they are worth.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1039,
+  "output_tokens": 231,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.656021313,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}
