@@ -5099,3 +5099,10 @@ Against the predictions, per model:
   stay far from haiku, sonnet and opus (at most 148 of 219 against 220 to 222 of 222).
 - So the explaining sentences account for the departures of nova-pro and for part of those of gemma3-27b and kimi-k2.5;
   for the others the departures are not a matter of how lateness was worded. Why they depart, these runs do not show.
+
+**The pivot market of the eight against the queue, on the same round-runs** (2026-12-18, `tabelle_anbieter.py`, last
+line below its table): the queue of trial 40 (first come, first served at list prices, mean over 200 orders of arrival,
+no statements) reaches 96.19 to 96.42 % of the optimum on the round-runs each model is counted on; the pivot market
+with the model's statements is below it for seven of the eight (40.77 to 87.40 %), above it for nova-pro (98.17 against
+96.40). Checked: the optimum of trial 40 is the one of trial 62 in every round-run; counter-check red with the expected
+reason (the surplus taken for the optimum).

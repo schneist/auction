@@ -36,6 +36,21 @@ def ueberschuss(m, rule):
     return 100 * sum(j["surplus"] for j in joint) / sum(j["honestSurplus"] for j in joint), len(joint)
 
 
+def warteschlange(m, rule="pivot"):
+    """The queue of trial 40 (first come, first served at list prices, mean over 200 orders of arrival) on the same
+    round-runs as the model's surplus under RULE: its share of the optimum and the model's. Checks that the optimum
+    of trial 40 is the one of trial 62 for every round (a second way)."""
+    from fractions import Fraction
+    q = {f"{r['config']}-{r['round']}": r for r in json.loads((HERE / "round40" / "vergleich.json").read_text())["rounds"]}
+    satz = "v45" if rule == "list-price" else "v42"
+    d = json.loads(gzip.open(HERE / "round62" / "large" / f"{m}-{satz}.json.gz").read())
+    joint = [j for j in d["joint"] if j["bidder"] == m and j["rule"] == rule]
+    for j in joint:
+        assert q[j["round"]]["exchange"] == j["honestSurplus"], ("second way: the optimum of trial 40", j["round"])
+    o = sum(j["honestSurplus"] for j in joint)
+    return float(100 * sum(Fraction(q[j["round"]]["queue"]["mean"]) for j in joint) / o), 100 * sum(j["surplus"] for j in joint) / o
+
+
 def gross(m):
     d = json.loads(gzip.open(HERE / "round62" / "large" / f"{m}-v42.json.gz").read())
     ok = [r for r in d["rows"] if r["bidder"] == m and r["rule"] == "pivot" and "invalid" not in r]
@@ -88,6 +103,10 @@ def main(argv):
         diff = ", ".join(f"{m} {z2[m][0][0]:.2f} ({z2[m][0][1]}) against {z2[m][1][0]:.2f} ({z2[m][1][1]})" for m in MODELS)
         print(f"large rounds, all at once: surplus higher under {rule} than under the pivot rule: {len(ja)} of {len(MODELS)} "
               f"({', '.join(ja)}); pivot (round-runs) against {rule} (round-runs): {diff}")
+    unter = [m for m in MODELS if warteschlange(m)[1] < warteschlange(m)[0]]
+    teile = ", ".join(f"{m} {warteschlange(m)[1]:.2f} against {warteschlange(m)[0]:.2f}" for m in MODELS)
+    print(f"large rounds, pivot, all at once: below the queue on the same round-runs: {len(unter)} of {len(MODELS)} "
+          f"({', '.join(unter)}); market against queue, % of optimum: {teile}")
     if len(argv) == 2:
         missing = [line for line in t if line not in Path(argv[1]).read_text()]
         if missing:
