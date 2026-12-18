@@ -252,14 +252,18 @@ def describe_bid(d):
     return "\n".join(lines)
 
 
-def answer_shape(orders):
+def answer_shape(orders, erklaert=False):
+    """erklaert (trial 64): the fields of time say what they are, and lateCost that it is to be stated also where the
+    order is expected on time."""
     fields = []
     for o in orders:
         f = {"id": o["id"], "value": "<whole number, at least 1>"}
         if "waiting" in o:
-            f["waiting"] = "<whole number, at least 0: amount for every started " + seconds(o["waiting"]["per"]) + ">"
+            f["waiting"] = ("<whole number, at least 0: what every started " + seconds(o["waiting"]["per"]) + " of waiting costs the buyer>"
+                            if erklaert else "<whole number, at least 0: amount for every started " + seconds(o["waiting"]["per"]) + ">")
         if "deadline" in o:
-            f["lateCost"] = "<whole number, at least 0>"
+            f["lateCost"] = ("<whole number, at least 0: what being late costs the buyer once; state it also if you expect the order on time>"
+                             if erklaert else "<whole number, at least 0>")
         fields.append(f)
     # the places for numbers stand without quotes: in the probe every model copied the quotes and answered with strings
     return json.dumps({"orders": fields, "reason": "<one sentence>"}, indent=1).replace('"<whole', '<whole').replace('>",', '>,').replace('>"\n', '>\n').replace('<one sentence>', '<one sentence>"')
@@ -268,7 +272,28 @@ def answer_shape(orders):
 ONCE = "You state the buyer's orders now, once."
 
 
-def prompt(rnd, n, rule, closing=ONCE, wording=None):
+ERKLAERT = {  # trial 64: the sentences that name the cost of being late beside the cost of waiting
+    "minus what waiting truly costs it, minus what it pays.": "minus what waiting and being late truly cost it, minus what it pays.",
+    "a worth and its cost of waiting. The exchange then ": "a worth and its cost of waiting or of being late. The exchange then ",
+    "minus the stated cost of waiting, is as large": "minus the stated costs of waiting and of being late, is as large",
+}
+
+
+def prompt(rnd, n, rule, closing=ONCE, wording=None, erklaert=False):
+    """erklaert (trial 64): the goal and the decision name the cost of being late, and the answer's fields say what they are
+    (ERKLAERT, answer_shape); every other sentence as before."""
+    text = _prompt(rnd, n, rule, closing, wording)
+    if not erklaert:
+        return text
+    for alt, neu in ERKLAERT.items():
+        assert text.count(alt) == 1, ("trial 64: a sentence to explain is not there once", alt)
+        text = text.replace(alt, neu)
+    shape = answer_shape(rnd["orders"][n]["orders"])
+    assert text.count(shape) == 1
+    return text.replace(shape, answer_shape(rnd["orders"][n]["orders"], erklaert=True))
+
+
+def _prompt(rnd, n, rule, closing=ONCE, wording=None):
     buyer = rnd["orders"][n]
     others = len(rnd["orders"]) - 1
     return "\n".join([
@@ -322,7 +347,7 @@ def fragen(spec, out):
         for n in range(len(rnd["orders"])):
             for rule in spec["rules"]:
                 case = f"{rnd['id']}-k{n}-{rule}"
-                text = prompt(rnd, n, rule, wording=wording)
+                text = prompt(rnd, n, rule, wording=wording, erklaert=bool(spec.get("erklaert")))
                 if wording:
                     assert not [w for w in NAMES if w in text.lower()], ("a wording names the rule", case)
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})

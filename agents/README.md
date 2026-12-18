@@ -5005,3 +5005,44 @@ rounds of trial 62 under the pivot rule (704 round-runs with every answer valid;
   of the eight (not kimi-k2.5, 5.68 against 8.48, and gpt-oss-120b, 14.91 against 24.90). So the share of the costs of
   time in the loss does not come from the names of the units alone. The small rounds are smaller and have no places,
   so the two tables are not the same rounds with another unit.
+
+
+## Trial 64, as prepared before the probe: the costs of time explained (2026-12-18)
+
+A review of the line "the eight lose the urgency" (Fable agent, 18.12.) found that the wording of the units is not
+the likely cause (the small rounds use seconds throughout; the cost of being late has no unit and departs as often) and
+named the questions' wording of lateness instead: the goal and the sentence on how the exchange decides name only the
+cost of waiting, and the answer's `lateCost` field says nothing about what it is. The user: "ja" to a probe with an
+explaining question for the eight models through Bedrock.
+
+**The arm** (`round64/spec.json`, `melden.py` with `"erklaert": true`): the 30 small rounds of trial 62 under `pivot`
+only, three sentences changed and nothing else (`ERKLAERT`, `answer_shape(…, erklaert=True)`): the goal "minus what
+waiting and being late truly cost it", the decision "a worth and its cost of waiting or of being late … minus the stated
+costs of waiting and of being late", the field `waiting` "what every started N s of waiting costs the buyer" and the
+field `lateCost` "what being late costs the buyer once; state it also if you expect the order on time". Checked on the
+generated questions: the rounds are the ones of trial 62 (identical), and over the 74 prompts the only lines that differ
+are these (74, 74, 40 and 32 lines); `round62/spec.json` regenerated after the change gives the 518 prompts of trial 62
+unchanged.
+
+**Baseline**, trial 62 under `pivot` on the same buyers, three runs (`zeitfelder.py`):
+
+| model | waiting: fields | departing % | stated 0 % | lateCost: fields | departing % | stated 0 % |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 113 | 23.0 | 21.2 | 94 | 43.6 | 40.4 |
+| glm-5 | 120 | 45.8 | 35.0 | 96 | 36.5 | 30.2 |
+| deepseek-v3.2 | 112 | 43.8 | 31.2 | 95 | 26.3 | 21.1 |
+| qwen3-235b | 120 | 53.3 | 52.5 | 96 | 55.2 | 55.2 |
+| nova-pro | 120 | 38.3 | 1.7 | 93 | 31.2 | 3.2 |
+| mistral-large-3 | 120 | 59.2 | 51.7 | 96 | 41.7 | 38.5 |
+| gpt-oss-120b | 120 | 69.2 | 29.2 | 96 | 66.7 | 43.8 |
+| gemma3-27b | 120 | 93.3 | 63.3 | 96 | 83.3 | 62.5 |
+
+**Predictions, written before any call**, per model against this baseline: if the wording of lateness caused the
+departures, the share of `lateCost` stated as 0 falls below 10 % and the departures of both fields fall by more than 10
+points; if they are a property of the models as called, both stay within 10 points of the baseline. A fall for some
+models and not others is read per model. Expected by the reviewer: a partial fall for mistral-large-3 and kimi-k2.5,
+little for gemma3-27b and qwen3-235b.
+
+**Series:** the eight models, 74 buyers, three runs: 1776 calls, about 0.7 USD (trial 62's cost of the same 1776 cases
+and runs, 0.6846 USD, summed from `total_cost_usd` of the result files; the explaining sentences add a few tokens). **Probe** (L#65, the one arm once per
+model): `grosser-rabatt-0-k2-pivot` (with `lateCost`) and `grosser-rabatt-0-k1-pivot` (with `waiting`), 16 calls.
