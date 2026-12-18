@@ -4942,3 +4942,41 @@ of 0.24 + 3.48 + 6.41 for one run, 3.38; 13.97 USD, on the subscription, counted
 (`tools/limit-fenster.py` before the start). Predictions, written before any call: if the CLI's text mattered, the
 three state the given figures less often than in trials 61 (220 to 222 and 203 to 221 of 222) and 47 (123 of 123);
 if not, as there.
+
+## Trial 62: where the loss under the pivot rule comes from (2026-12-18)
+
+The user asked how much the departures of the eight models cost the market in all, and where it comes from. No model
+calls: `zerlegung_verlust.py` clears every round-run of trial 62 under the pivot rule in which every buyer gave a valid
+answer (1846) three times: with the statements as given (S), with the stated worths and the true costs of waiting and of
+being late (W), and with the true worths and the stated costs of time (T). The loss is the optimum less the true surplus;
+"both together" is S − W − T, so the three parts add up to the loss. Results in `round62/zerlegung/<model>-pivot.jsonl.gz`
+(one line per round-run). Duration measured first on 16 round-runs (2 per setting, 35 s), `tools/dauer-hochrechnen.py`:
+1124 s on one core; the run took 353 s on 4 cores (`v62z-voll.dauer`).
+
+Checks: S equals the surplus of the same round-run in the `melden.json` of trial 62 (`round62/large`) in all 1846; no
+clearing above the optimum. Counter-check red with the expected reason: S computed from W ("second way: melden.json",
+1975 against 1329).
+
+| model | round-runs | loss, % of optimum | of it: worths | costs of time | both together | sum of the parts |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 219 | 12.60 | 5.14 | 9.54 | -2.07 | 12.60 |
+| glm-5 | 224 | 24.89 | 7.73 | 16.70 | 0.47 | 24.89 |
+| deepseek-v3.2 | 219 | 19.82 | 4.41 | 18.53 | -3.12 | 19.82 |
+| qwen3-235b | 234 | 31.10 | 5.86 | 24.45 | 0.80 | 31.10 |
+| nova-pro | 232 | 1.83 | 0.74 | 1.10 | -0.01 | 1.83 |
+| mistral-large-3 | 239 | 25.58 | 4.70 | 26.15 | -5.28 | 25.58 |
+| gpt-oss-120b | 239 | 32.74 | 29.06 | 22.85 | -19.17 | 32.74 |
+| gemma3-27b | 240 | 59.23 | 0.83 | 58.00 | 0.40 | 59.23 |
+| all | 1846 | 26.32 | 7.38 | 22.50 | -3.57 | 26.32 |
+
+- With only the costs of time misstated (T), 22.50 % of the surplus of all eight would be lost; with only the worths
+  misstated (W), 7.38 %. For seven of the eight the costs of time cost more than the worths (nova-pro 1.10 against
+  0.74, little either way); for gpt-oss-120b the worths cost more (29.06 against 22.85). gemma3-27b loses almost all of its 59.23 % through
+  the costs of time (58.00).
+- Both together cost less than the two parts added (−3.57 in all): a misstated worth and a misstated cost of time partly
+  undo each other's effect on the clearing.
+- For scale (from the article draft, Section 6.4, not computed on the same round-runs): a queue that asks nothing reaches
+  96.24 % of the optimum on the 80 rounds at true statements. Whether the pivot market of these models falls below the
+  queue on the same round-runs is not computed here.
+- Why the costs of time are misstated (a reading of the question, which gives them per period in milliseconds and asks
+  per started second, or something else), this computation does not show; trial 63 A took them out on the small rounds.
