@@ -5151,3 +5151,62 @@ thinks and keeps them rises there as well.
 **Series:** 8 models × 148 cases × 3 runs = 3552 calls; cost from the probe (output grows with the reasoning; the 1776
 calls of trial 64 cost 0.60 USD, a lower bound for half of this). **Probe** (L#65, each text once per model):
 `kein-rabatt-0-k0-pivot` and `kein-rabatt-0-k0-ohne-regel`, 16 calls, named at most 0.10 USD.
+
+
+## Trial 65: room to think before the answer, eight models, three runs (2026-12-18)
+
+The series as prepared above: 3552 calls, `vollstaendig.py` 3552 of 3552, 5.24 USD (1.72, 1.76, 1.76 a run; 7.20 had
+been named from the probe; probe 16 calls, 0.0324 USD); 10330 s (`v65-serie.dauer`), qwen3-235b the slowest.
+`melden.py auswerten` (244 s; exit 1: invalid answers, below). Kept as `round65/serie.json.gz`; raw answers in
+`rohdaten/v65.tgz`. **78 answers stopped at the limit of 8000 output tokens** (`stop_reason` max_tokens: qwen3-235b 74,
+kimi-k2.5 3, glm-5 1) and are mostly invalid; qwen3-235b under `pivot` has 162 valid answers of 222 and 39 round-runs
+with every answer valid, so its row is a selection and is not read as a result.
+
+`vergleich65.py` (own orders of the valid answers; median output tokens a call; loss when all buyers state at once,
+round-runs in brackets):
+
+| model | text | own orders, trial 62 | trial 65 (room to think) | output tokens (median), 62 | 65 | loss % of optimum (round-runs), 62 | 65 |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | pivot | 128 of 214 | 101 of 219 | 98 | 2468 | 14.04 (82) | 5.43 (87) |
+| kimi-k2.5 | ohne-regel | 161 of 221 | 103 of 221 | 100 | 1276 | 12.16 (89) | 13.99 (89) |
+| glm-5 | pivot | 82 of 221 | 112 of 220 | 90 | 863 | 27.73 (89) | 11.27 (88) |
+| glm-5 | ohne-regel | 114 of 222 | 133 of 217 | 85 | 548 | 9.32 (90) | 8.52 (85) |
+| deepseek-v3.2 | pivot | 133 of 216 | 81 of 194 | 78 | 2229 | 12.93 (85) | 5.89 (65) |
+| deepseek-v3.2 | ohne-regel | 128 of 220 | 86 of 204 | 79 | 1613 | 14.45 (88) | 5.75 (73) |
+| qwen3-235b | pivot | 86 of 222 | 102 of 162 | 92 | 6717 | 19.70 (90) | 2.99 (39) |
+| qwen3-235b | ohne-regel | 128 of 221 | 117 of 204 | 86 | 3679 | 8.54 (89) | 4.81 (73) |
+| nova-pro | pivot | 109 of 220 | 42 of 216 | 71 | 485 | 1.18 (88) | 8.13 (84) |
+| nova-pro | ohne-regel | 91 of 218 | 71 of 220 | 72 | 452 | 0.68 (86) | 4.47 (88) |
+| mistral-large-3 | pivot | 52 of 222 | 38 of 219 | 79 | 987 | 17.46 (90) | 33.36 (87) |
+| mistral-large-3 | ohne-regel | 91 of 222 | 54 of 219 | 83 | 904 | 18.09 (90) | 26.86 (87) |
+| gpt-oss-120b | pivot | 72 of 222 | 76 of 222 | 2474 | 2599 | 27.98 (90) | 27.53 (90) |
+| gpt-oss-120b | ohne-regel | 48 of 222 | 39 of 222 | 1523 | 1737 | 10.71 (90) | 4.89 (90) |
+| gemma3-27b | pivot | 56 of 222 | 55 of 221 | 91 | 542 | 32.22 (90) | 15.96 (89) |
+| gemma3-27b | ohne-regel | 78 of 222 | 57 of 221 | 90 | 452 | 35.84 (90) | 22.90 (89) |
+
+The costs of time under `pivot` (`zeitfelder.py`; baseline of trial 62 in the section of trial 64):
+
+| model | waiting: fields | departing % | stated 0 % | lateCost: fields | departing % | stated 0 % |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 120 | 65.0 | 39.2 | 94 | 51.1 | 47.9 |
+| glm-5 | 120 | 41.7 | 31.7 | 92 | 26.1 | 23.9 |
+| deepseek-v3.2 | 96 | 49.0 | 18.8 | 90 | 57.8 | 45.6 |
+| qwen3-235b | 77 | 27.3 | 14.3 | 62 | 61.3 | 53.2 |
+| nova-pro | 113 | 54.0 | 2.7 | 95 | 56.8 | 16.8 |
+| mistral-large-3 | 116 | 69.0 | 42.2 | 96 | 62.5 | 47.9 |
+| gpt-oss-120b | 120 | 68.3 | 26.7 | 96 | 59.4 | 42.7 |
+| gemma3-27b | 119 | 68.1 | 7.6 | 95 | 63.2 | 31.6 |
+
+Against the predictions:
+
+- **No model reaches the level of haiku, sonnet and opus** under `pivot` (at least 200 of 222): the most own orders are
+  112 of 220 (glm-5). So the lack of room to think does not explain the departures.
+- **Nor do they stay as they were:** with written reasoning own orders under `pivot` fall by more than 20 for kimi-k2.5
+  (128 to 101), deepseek-v3.2 (133 to 81 of 194 valid) and nova-pro (109 to 42), rise by more than 20 for glm-5 (82 to
+  112), and stay within 20 for mistral-large-3, gpt-oss-120b (which already reasoned) and gemma3-27b (qwen3-235b not read).
+- **The loss when all state at once falls** under `pivot` for kimi-k2.5, glm-5, deepseek-v3.2 and gemma3-27b (to 5.43,
+  11.27, 5.89 and 15.96 %), rises for nova-pro and mistral-large-3 (to 8.13 and 33.36 %), and stays for gpt-oss-120b.
+  Fewer own orders with less loss means the departures change kind: with reasoning, kimi-k2.5 departs from the cost of
+  waiting in 65.0 % of the fields (23.0 before), gemma3-27b states it as 0 in 7.6 % (63.3 before).
+- Thinking written into the answer is not the thinking mode of haiku, sonnet and opus in their tool; whether a model's
+  own thinking mode does more, these runs do not show.
