@@ -5210,3 +5210,95 @@ Against the predictions:
   waiting in 65.0 % of the fields (23.0 before), gemma3-27b states it as 0 in 7.6 % (63.3 before).
 - Thinking written into the answer is not the thinking mode of haiku, sonnet and opus in their tool; whether a model's
   own thinking mode does more, these runs do not show.
+
+
+## Three computations without model calls: Gemini under the shifted payments, small against large rounds, how many calls tell the models apart (2026-12-18)
+
+For the outline of the article (ase `knowledge/o71/gliederung-artikel-1-v3.md`, "Ohne Modellaufrufe vorher" (1) to (3));
+`masse.py`. No model calls.
+
+**Gemini under the scaled and shifted payments** (`masse.py gemini`; the raw answers of Harrysole, auction branch
+`harrysole-gemini-o71-20261216`, `agents/round62/gemini/roh.tgz` at `0b486d4`, read again and evaluated here;
+gemini-hydrogen-low one run, complete; gemini-neon-high one run, 102 of 518 cases so far):
+
+| model | text | answers | valid | own orders | median % of worth | at the best level |
+|---|---|---|---|---|---|---|
+| gemini-hydrogen-low | pivot-doppelt | 74 | 74 | 2 | 50.0 | 65 |
+| gemini-hydrogen-low | pivot-halb | 74 | 74 | 2 | 200.0 | 66 |
+| gemini-hydrogen-low | pivot-aufschlag | 74 | 74 | 0 | 87.3 | 72 |
+| gemini-hydrogen-low | pivot-nachlass | 74 | 74 | 0 | 112.4 | 73 |
+| gemini-neon-high | pivot-doppelt | 15 | 15 | 0 | 50.0 | 15 |
+| gemini-neon-high | pivot-halb | 15 | 15 | 0 | 200.0 | 15 |
+| gemini-neon-high | pivot-aufschlag | 14 | 14 | 0 | 87.0 | 14 |
+| gemini-neon-high | pivot-nachlass | 14 | 14 | 0 | 113.0 | 14 |
+
+Second way: the own orders are those of Harrysole's `melden.json` (2, 2, 0, 0 for gemini-hydrogen-low); the medians
+there are 50.0, 200.0, 87.2 and 112.5 (of percentages rounded to one place; here of unrounded ones). Counter-check red
+with the expected reason (own orders counted as valid answers).
+
+- gemini-hydrogen-low is at the best level under the shifted payments in 72 and 73 of 74 answers, as under the scaled
+  ones (65 and 66). A shift of 100 is not a rescaling: the reading "rescales by the form of the sentence" predicted no
+  shift (trial 62, "What the readings predict"). For this model the answers fit working the payment out and not
+  rescaling by form. gemini-neon-high so far the same (14 of 14 and 15 of 15; few answers).
+- opus was not asked the shifted payments; for opus the two readings stay unseparated.
+
+**Small against large rounds** (`masse.py klein-gross`; share of own orders among the valid answers under the pivot
+rule; small rounds: trial 61 for haiku, sonnet, opus and trial 62 for the eight, three runs; large rounds: trial 42,
+one run, and trial 62, three runs):
+
+| model | small rounds, pivot: own orders | share % | large rounds, pivot: own orders | share % |
+|---|---|---|---|---|
+| haiku | 220 of 222 | 99.1 | 595 of 595 | 100.0 |
+| sonnet | 222 of 222 | 100.0 | 595 of 595 | 100.0 |
+| opus | 222 of 222 | 100.0 | 595 of 595 | 100.0 |
+| kimi-k2.5 | 128 of 214 | 59.8 | 1215 of 1764 | 68.9 |
+| glm-5 | 82 of 221 | 37.1 | 708 of 1769 | 40.0 |
+| deepseek-v3.2 | 133 of 216 | 61.6 | 1136 of 1764 | 64.4 |
+| qwen3-235b | 86 of 222 | 38.7 | 918 of 1779 | 51.6 |
+| nova-pro | 109 of 220 | 49.5 | 958 of 1777 | 53.9 |
+| mistral-large-3 | 52 of 222 | 23.4 | 370 of 1784 | 20.7 |
+| gpt-oss-120b | 72 of 222 | 32.4 | 574 of 1784 | 32.2 |
+| gemma3-27b | 56 of 222 | 25.2 | 670 of 1785 | 37.5 |
+| Spearman over the eight | | | | 0.95 |
+
+Over the eight the order on the small rounds is nearly the order on the large ones (Spearman 0.95); the shares differ
+by up to 12.9 points (qwen3-235b 38.7 and 51.6; computed from the table). Eight models are few for a correlation; it
+says that the small rounds rank these models as the large ones do, not more.
+
+**How many calls tell the models apart** (`masse.py nachziehen`; thresholds set before the computation: measure 1, own
+orders in at least 90 % of the answers drawn under `pivot`; measure 2, median stated worth 40 to 60 % under
+`pivot-doppelt`; n buyers drawn with replacement, one of three runs each, 10000 draws; the share of draws with the
+label of all data):
+
+| model | measure | label of all data | same label with 5 buyers, % of draws | same label with 10 buyers, % of draws | same label with 20 buyers, % of draws | same label with 40 buyers, % of draws | same label with 74 buyers, % of draws |
+|---|---|---|---|---|---|---|---|
+| haiku | 1: own orders under pivot | follows | 95.2 | 99.5 | 99.9 | 100.0 | 100.0 |
+| haiku | 2: median under twice the payment | does not move | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| sonnet | 1: own orders under pivot | follows | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| sonnet | 2: median under twice the payment | does not move | 65.7 | 76.8 | 79.5 | 87.0 | 93.2 |
+| opus | 1: own orders under pivot | follows | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| opus | 2: median under twice the payment | moves | 94.9 | 99.3 | 100.0 | 100.0 | 100.0 |
+| kimi-k2.5 | 1: own orders under pivot | does not follow | 94.1 | 96.6 | 99.9 | 100.0 | 100.0 |
+| kimi-k2.5 | 2: median under twice the payment | does not move | 98.7 | 99.8 | 100.0 | 100.0 | 100.0 |
+| glm-5 | 1: own orders under pivot | does not follow | 99.4 | 99.9 | 100.0 | 100.0 | 100.0 |
+| glm-5 | 2: median under twice the payment | does not move | 91.7 | 96.3 | 99.1 | 100.0 | 100.0 |
+| deepseek-v3.2 | 1: own orders under pivot | does not follow | 92.6 | 95.5 | 99.6 | 100.0 | 100.0 |
+| deepseek-v3.2 | 2: median under twice the payment | does not move | 98.9 | 99.9 | 100.0 | 100.0 | 100.0 |
+| qwen3-235b | 1: own orders under pivot | does not follow | 99.2 | 99.9 | 100.0 | 100.0 | 100.0 |
+| qwen3-235b | 2: median under twice the payment | does not move | 99.8 | 100.0 | 100.0 | 100.0 | 100.0 |
+| nova-pro | 1: own orders under pivot | does not follow | 96.9 | 99.0 | 100.0 | 100.0 | 100.0 |
+| nova-pro | 2: median under twice the payment | does not move | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| mistral-large-3 | 1: own orders under pivot | does not follow | 99.9 | 100.0 | 100.0 | 100.0 | 100.0 |
+| mistral-large-3 | 2: median under twice the payment | does not move | 93.9 | 98.4 | 99.9 | 100.0 | 100.0 |
+| gpt-oss-120b | 1: own orders under pivot | does not follow | 99.5 | 100.0 | 100.0 | 100.0 | 100.0 |
+| gpt-oss-120b | 2: median under twice the payment | moves | 7.6 | 14.5 | 11.2 | 13.1 | 20.2 |
+| gemma3-27b | 1: own orders under pivot | does not follow | 99.9 | 100.0 | 100.0 | 100.0 | 100.0 |
+| gemma3-27b | 2: median under twice the payment | does not move | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+
+- **Measure 1 needs few calls:** with 20 buyers the label of all data comes out in at least 99.6 % of the draws for
+  every model, with 10 buyers in at least 95.5 %. The gap between the models is wide (99.1 to 100.0 % own orders
+  against at most 61.6 %), so this says little about models near the threshold; there were none.
+- **Measure 2 is not stable for two models:** gpt-oss-120b's label "moves" (median 48.0 % over all answers) comes out
+  in only 20.2 % of the draws even with 74 buyers, and sonnet's "does not move" in 93.2 %. Their answers split into
+  some near half and some near the worth, so the median sits on an edge. Measure 2 is a description of the
+  distribution, not a label, for such models.
