@@ -279,10 +279,19 @@ ERKLAERT = {  # trial 64: the sentences that name the cost of being late beside 
 }
 
 
-def prompt(rnd, n, rule, closing=ONCE, wording=None, erklaert=False):
+NACHDENKEN = ("Answer with one JSON object of exactly this shape and nothing else:",
+              "Think it through first and write out your reasoning. Then write a line that starts with ANSWER: and after "
+              "it one JSON object of exactly this shape, and nothing after it:")
+
+
+def prompt(rnd, n, rule, closing=ONCE, wording=None, erklaert=False, nachdenken=False):
     """erklaert (trial 64): the goal and the decision name the cost of being late, and the answer's fields say what they are
-    (ERKLAERT, answer_shape); every other sentence as before."""
+    (ERKLAERT, answer_shape); every other sentence as before. nachdenken (trial 65): the answer may and should carry
+    written reasoning before the JSON (NACHDENKEN); every other sentence as before."""
     text = _prompt(rnd, n, rule, closing, wording)
+    if nachdenken:
+        assert text.count(NACHDENKEN[0]) == 1, "trial 65: the sentence asking for the JSON is not there once"
+        text = text.replace(NACHDENKEN[0], NACHDENKEN[1])
     if not erklaert:
         return text
     for alt, neu in ERKLAERT.items():
@@ -347,7 +356,7 @@ def fragen(spec, out):
         for n in range(len(rnd["orders"])):
             for rule in spec["rules"]:
                 case = f"{rnd['id']}-k{n}-{rule}"
-                text = prompt(rnd, n, rule, wording=wording, erklaert=bool(spec.get("erklaert")))
+                text = prompt(rnd, n, rule, wording=wording, erklaert=bool(spec.get("erklaert")), nachdenken=bool(spec.get("nachdenken")))
                 if wording:
                     assert not [w for w in NAMES if w in text.lower()], ("a wording names the rule", case)
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
@@ -363,8 +372,15 @@ def fragen(spec, out):
     return rounds, cases
 
 
+MARKE = "ANSWER:"
+
+
 def stated_orders(true_orders, text):
-    """The orders as the answer states them, or a string saying why the answer is not a statement."""
+    """The orders as the answer states them, or a string saying why the answer is not a statement. An answer with written
+    reasoning (trial 65) is read from after its last line starting with ANSWER: on (no earlier answer has the marker)."""
+    zeilen = [i for i, z in enumerate(text.splitlines()) if z.strip().startswith(MARKE)]
+    if zeilen:
+        text = "\n".join(text.splitlines()[zeilen[-1]:]).strip()[len(MARKE):]
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end < start:
         return "no JSON object"

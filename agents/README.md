@@ -5106,3 +5106,48 @@ no statements) reaches 96.19 to 96.42 % of the optimum on the round-runs each mo
 with the model's statements is below it for seven of the eight (40.77 to 87.40 %), above it for nova-pro (98.17 against
 96.40). Checked: the optimum of trial 40 is the one of trial 62 in every round-run; counter-check red with the expected
 reason (the surplus taken for the optimum).
+
+
+## Trial 65, as prepared before the probe: room to think before the answer (2026-12-18)
+
+The second reading of the outline (ase `knowledge/o71/gliederung-artikel-1-v3.md`, version 3c) and a review named the
+harness as the strongest remaining objection: haiku, sonnet and opus think before they answer in their command-line
+tool, while seven of the eight answered through Bedrock in 91 to 112 output tokens, and every question ends "Answer
+with one JSON object of exactly this shape and nothing else". The user: "ja" to a probe with room to think.
+
+**The arm** (`round65/spec.json`, `melden.py` with `"nachdenken": true`): the 30 small rounds of trial 62 with the costs
+of time as there, texts `pivot` and `ohne-regel`, one sentence changed (`NACHDENKEN`): "Think it through first and write
+out your reasoning. Then write a line that starts with ANSWER: and after it one JSON object of exactly this shape, and
+nothing after it:". `melden.stated_orders` reads such an answer from its last line starting with `ANSWER:`; no answer
+of trials 61 to 64 contains the marker (searched), so their reading is unchanged. Checked on the generated questions:
+the rounds are those of trial 62, the only line that differs is this one (148 of 148 prompts); `round62/spec.json`
+regenerated gives the 518 prompts of trial 62 unchanged. Same caller as trials 62 to 64 (Bedrock, no system text,
+`maxTokens` 8000, flex).
+
+**Baseline**, trial 62 on the same buyers, three runs: own orders under `pivot` and `ohne-regel` as in the table of
+trial 63 A above (with costs of time: kimi-k2.5 128 of 214 and 161 of 221, glm-5 82 of 221 and 114 of 222, deepseek-v3.2
+133 of 216 and 128 of 220, qwen3-235b 86 of 222 and 128 of 221, nova-pro 109 of 220 and 91 of 218, mistral-large-3 52 of
+222 and 91 of 222, gpt-oss-120b 72 of 222 and 48 of 222, gemma3-27b 56 of 222 and 78 of 222); the costs of time under
+`pivot` in the baseline table of trial 64, and under `ohne-regel` (`zeitfelder.py`):
+
+| model | waiting: fields | departing % | stated 0 % | lateCost: fields | departing % | stated 0 % |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 120 | 31.7 | 21.7 | 96 | 21.9 | 17.7 |
+| glm-5 | 120 | 24.2 | 13.3 | 96 | 33.3 | 22.9 |
+| deepseek-v3.2 | 118 | 44.1 | 27.1 | 94 | 26.6 | 14.9 |
+| qwen3-235b | 120 | 35.0 | 35.0 | 95 | 32.6 | 31.6 |
+| nova-pro | 120 | 36.7 | 0.0 | 92 | 33.7 | 0.0 |
+| mistral-large-3 | 120 | 48.3 | 37.5 | 96 | 37.5 | 34.4 |
+| gpt-oss-120b | 120 | 81.7 | 41.7 | 96 | 83.3 | 64.6 |
+| gemma3-27b | 120 | 94.2 | 68.3 | 96 | 56.2 | 50.0 |
+
+**Predictions, written before any call**, per model: if the lack of room to think caused the departures, own orders
+under `pivot` rise to the level of haiku, sonnet and opus (at least 200 of 222) and the costs of time stated as 0 fall
+below 10 %; if not, own orders stay within 20 of the baseline (the runs of trial 62 spread by up to 14 own orders a run
+for one model, deepseek-v3.2 35 to 49). gpt-oss-120b already reasons (2754 output tokens a call in the probe of trial
+62) and is expected to change least. Under `ohne-regel` the given figures stay the best statement, so a model that
+thinks and keeps them rises there as well.
+
+**Series:** 8 models × 148 cases × 3 runs = 3552 calls; cost from the probe (output grows with the reasoning; the 1776
+calls of trial 64 cost 0.60 USD, a lower bound for half of this). **Probe** (L#65, each text once per model):
+`kein-rabatt-0-k0-pivot` and `kein-rabatt-0-k0-ohne-regel`, 16 calls, named at most 0.10 USD.
