@@ -5345,6 +5345,12 @@ panel b the 80 large rounds with the queue of trial 40 as a line; 95 % intervals
 replacement. Second way: every point equals its share in Tables 2 to 4 of `tabellen_artikel.py` (asserted; counter-check
 red with the expected reason, one answer left out of x: `x against Table 3`).
 
+**A reading of /usage before a series in the Claude account** (2026-12-19, ase L#84): `round63/lokal-b.sh` starts only with
+`ASE_VERBRAUCH='YYYY-MM-DD HH:MM, Sitzung N %, Woche N %'`, at most 60 minutes old, writes it with start and end to
+`OUT/verbrauch.txt` and asks at the end for the reading after. Reason: the series of trial 63 B was read almost a day
+apart, so its use could not be told from the rest of the account. `lokal_b_verbrauch_test.sh`: 6 probes green;
+counter-checks red as expected (age not checked; reading after not asked for; start despite a refused reading).
+
 ## Trials 62 and 66 on Harrysole: Qwen4 locally, and opus and sonnet in a second tool (2026-12-19)
 
 Reports of the Harrysole session (ase `LLAMA_O71_20261217.md`, Antwort zu Nachtrag 1, at `a53b612`; `AGY_O71_20261218.md`,
