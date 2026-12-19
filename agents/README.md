@@ -5338,3 +5338,9 @@ files of the Harrysole session are copied in for it (`round62/gemini/*.json.gz`,
 from the branches `harrysole-gemini-o71-20261216` at `f36f225` and `harrysole-claude-o71-20261218` at `88b4318`); their
 raw answers are still on those branches. `zeitfelder.py` on the large rounds of trial 62 under `pivot`: the cost of
 waiting stated as 0 in 0.2 to 67.4 % of its fields, the cost of being late in 2.4 to 58.8 % (per model in its output).
+
+**A reading of /usage before a series in the Claude account** (2026-12-19, ase L#84): `round63/lokal-b.sh` starts only with
+`ASE_VERBRAUCH='YYYY-MM-DD HH:MM, Sitzung N %, Woche N %'`, at most 60 minutes old, writes it with start and end to
+`OUT/verbrauch.txt` and asks at the end for the reading after. Reason: the series of trial 63 B was read almost a day
+apart, so its use could not be told from the rest of the account. `lokal_b_verbrauch_test.sh`: 6 probes green;
+counter-checks red as expected (age not checked; reading after not asked for; start despite a refused reading).
