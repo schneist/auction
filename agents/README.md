@@ -5329,3 +5329,12 @@ to the CLI as `--effort` (`melden_systemtext_test.sh`: 5 probes green; counter-c
 option left out). Arms: (A) the three models as in trial 63 B with `ASE_EFFORT=low`: does the depth of thinking matter?
 (B) through agy on Harrysole with an agent of its own (about 412 tokens before the question): the Claude, GPT and Gemini
 models there at their low and high levels: the model varies, the tool stays. Request in ase `AGY_O71_20261218.md`.
+
+**Tables of the article after its rewrite** (ase `knowledge/o71/entwurf-paper1.md`, 2026-12-19): `tabellen_artikel.py`
+prints Table 2 (the small rounds, thirteen models as called), Table 3 (the eight under the pivot rule in trials 62, 64
+and 65) and Table 4 (the 80 large rounds, three rules) and checks them against the draft; Table 5 there is the table
+of `zerlegung_verlust.py` above. Second way: Table 4 gives the counts of the earlier Table 1 (asserted). The evaluation
+files of the Harrysole session are copied in for it (`round62/gemini/*.json.gz`, `round63/harrysole/melden-*.json.gz`,
+from the branches `harrysole-gemini-o71-20261216` at `f36f225` and `harrysole-claude-o71-20261218` at `88b4318`); their
+raw answers are still on those branches. `zeitfelder.py` on the large rounds of trial 62 under `pivot`: the cost of
+waiting stated as 0 in 0.2 to 67.4 % of its fields, the cost of being late in 2.4 to 58.8 % (per model in its output).

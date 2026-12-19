@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Tables 2, 3 and 4 of the article (ase knowledge/o71/entwurf-paper1.md, version after outline 3e). No model calls.
+
+    python3 agents/tabellen_artikel.py tab2|tab3|tab4 [ENTWURF]
+
+tab2, the small rounds (30 rounds, 74 buyers): per model as called, own orders of the valid answers under the pivot
+rule and where no payment is described, and the median stated worth in % of the true worth under twice and under half
+the pivot payment. haiku, sonnet, opus with their tool's text: trial 61 (round61/serie.json, three runs); with the text
+replaced: trial 63 B on Harrysole (round63/harrysole/melden-klein.json.gz, three runs); Gemini: round62/gemini (one
+run; neon-high unfinished); the eight: trial 62 (round62/serie-small.json.gz, three runs).
+
+tab4, the 80 large rounds (595 buyers): per model, own orders of the valid answers under the three rules, and the true
+surplus as a share of the optimum when all buyers of a round state at once (round-runs with every answer valid).
+haiku, sonnet, opus: trials 42 and 45, one run; gemini-hydrogen-low: trial 44 and round62/gemini (list prices), one
+run; the eight: trial 62 (round62/large), three runs.
+
+tab3, the eight on the small rounds under the pivot rule: own orders as a share of the valid answers and the loss when
+all state at once, in trial 62 (JSON only), trial 64 (the costs of time explained) and trial 65 (room to write out
+reasoning).
+
+Second way (L#27): tab4 gives the counts of Table 1 of the earlier draft (haiku 198 of 594 under pay-as-bid, sonnet 87
+and opus 48 of 595 under list prices, surplus 92.81 % for haiku under pay-as-bid), asserted here. Rows from lists.
+With ENTWURF, checks that every row stands in the draft as printed (L#39, L#53).
+"""
+import gzip
+import json
+import statistics
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ACHT = ["kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b"]
+CLAUDE = ["haiku", "sonnet", "opus"]
+
+
+def lies(rel):
+    p = HERE / rel
+    return json.loads(gzip.open(p).read() if p.suffix == ".gz" else p.read_text())
+
+
+def eigen(d, m, rule):
+    ok = [r for r in d["rows"] if r["bidder"] == m and r["rule"] == rule and "invalid" not in r]
+    return f"{sum(r['honest'] for r in ok)} of {len(ok)}" if ok else "–"
+
+
+def anteil(d, m, rule):
+    ok = [r for r in d["rows"] if r["bidder"] == m and r["rule"] == rule and "invalid" not in r]
+    return f"{100 * sum(r['honest'] for r in ok) / len(ok):.1f}" if ok else "–"
+
+
+def median(d, m, rule):
+    ok = [r["statedValueOfTruePct"] for r in d["rows"] if r["bidder"] == m and r["rule"] == rule and "invalid" not in r]
+    return f"{statistics.median(ok):.1f}" if ok else "–"
+
+
+def ueberschuss(d, m, rule):
+    j = [x for x in d["joint"] if x["bidder"] == m and x["rule"] == rule]
+    o = sum(x["honestSurplus"] for x in j)
+    return f"{100 * sum(x['surplus'] for x in j) / o:.2f}" if o else "–"
+
+
+def verlust(d, m, rule):
+    j = [x for x in d["joint"] if x["bidder"] == m and x["rule"] == rule]
+    o = sum(x["honestSurplus"] for x in j)
+    return f"{100 - 100 * sum(x['surplus'] for x in j) / o:.2f}" if o else "–"
+
+
+def tab2():
+    k61, k63 = lies("round61/serie.json"), lies("round63/harrysole/melden-klein.json.gz")
+    k62 = lies("round62/serie-small.json.gz")
+    gem = {"gemini-hydrogen-low": lies("round62/gemini/hydrogen-low-fragen.json.gz"),
+           "gemini-neon-high": lies("round62/gemini/neon-high-fragen.json.gz")}
+    t = ["| model | called through | pivot: own orders | no payment described: own orders | twice the pivot payment: median % of worth | half: median % of worth |",
+         "|---|---|---|---|---|---|"]
+    zeilen = [(m, "its tool, with the tool's text", k61, m) for m in CLAUDE]
+    zeilen += [(m, "its tool, text replaced", k63, m) for m in CLAUDE]
+    zeilen += [(m, "second tool", d, m) for m, d in gem.items()]
+    zeilen += [(m, "API", k62, m) for m in ACHT]
+    for name, weg, d, m in zeilen:
+        t.append(f"| {name} | {weg} | {eigen(d, m, 'pivot')} | {eigen(d, m, 'ohne-regel')} | {median(d, m, 'pivot-doppelt')} | {median(d, m, 'pivot-halb')} |")
+    return t
+
+
+def tab4():
+    g42, g45, g44 = lies("round42/serie.json"), lies("round45/serie.json"), lies("round44/serie.json")
+    gl = lies("round62/gemini/hydrogen-low-liste.json.gz")
+    assert eigen(g42, "haiku", "pay-as-bid") == "198 of 594" and eigen(g45, "sonnet", "list-price") == "87 of 595", "second way: Table 1"
+    assert eigen(g45, "opus", "list-price") == "48 of 595" and ueberschuss(g42, "haiku", "pay-as-bid") == "92.81", "second way: Table 1"
+    t = ["| model | runs | pivot: own orders | pay-as-bid: own orders | list prices: own orders | surplus, % of optimum: pivot | pay-as-bid | list prices |",
+         "|---|---|---|---|---|---|---|---|"]
+    for m in CLAUDE:
+        t.append(f"| {m} | 1 | {eigen(g42, m, 'pivot')} | {eigen(g42, m, 'pay-as-bid')} | {eigen(g45, m, 'list-price')} | "
+                 f"{ueberschuss(g42, m, 'pivot')} | {ueberschuss(g42, m, 'pay-as-bid')} | {ueberschuss(g45, m, 'list-price')} |")
+    m = "gemini-hydrogen-low"
+    t.append(f"| {m} | 1 | {eigen(g44, m, 'pivot')} | {eigen(g44, m, 'pay-as-bid')} | {eigen(gl, m, 'list-price')} | "
+             f"{ueberschuss(g44, m, 'pivot')} | {ueberschuss(g44, m, 'pay-as-bid')} | {ueberschuss(gl, m, 'list-price')} |")
+    for m in ACHT:
+        a, b = lies(f"round62/large/{m}-v42.json.gz"), lies(f"round62/large/{m}-v45.json.gz")
+        t.append(f"| {m} | 3 | {eigen(a, m, 'pivot')} | {eigen(a, m, 'pay-as-bid')} | {eigen(b, m, 'list-price')} | "
+                 f"{ueberschuss(a, m, 'pivot')} | {ueberschuss(a, m, 'pay-as-bid')} | {ueberschuss(b, m, 'list-price')} |")
+    return t
+
+
+def tab3():
+    d62, d64, d65 = lies("round62/serie-small.json.gz"), lies("round64/serie.json.gz"), lies("round65/serie.json.gz")
+    t = ["| model | own orders, % of valid answers: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |",
+         "|---|---|---|---|---|---|---|"]
+    for m in ACHT:
+        stern = "\\*" if m == "qwen3-235b" else ""   # trial 65: 60 of its 222 answers invalid, a selection
+        t.append(f"| {m} | {anteil(d62, m, 'pivot')} | {anteil(d64, m, 'pivot')} | {anteil(d65, m, 'pivot')}{stern} | "
+                 f"{verlust(d62, m, 'pivot')} | {verlust(d64, m, 'pivot')} | {verlust(d65, m, 'pivot')}{stern} |")
+    return t
+
+
+def main(argv):
+    if len(argv) not in (1, 2) or argv[0] not in ("tab2", "tab3", "tab4"):
+        print(__doc__, file=sys.stderr)
+        return 2
+    t = {"tab2": tab2, "tab3": tab3, "tab4": tab4}[argv[0]]()
+    print("\n".join(t))
+    if len(argv) == 2:
+        missing = [line for line in t if line not in Path(argv[1]).read_text()]
+        if missing:
+            print(f"draft: {len(missing)} lines not there as printed, first: {missing[0]}", file=sys.stderr)
+            return 1
+        print("draft: the table stands there as printed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
