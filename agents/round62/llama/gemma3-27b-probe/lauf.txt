@@ -1,0 +1,25 @@
+START 2026-12-19T12:45:26+01:00
+RAM vor dem Laden: MemTotal: 29990 MiB  MemFree: 2721 MiB  MemAvailable: 28207 MiB  SwapFree: 8873 MiB  
+RAM nach dem Laden: MemTotal: 29990 MiB  MemFree: 244 MiB  MemAvailable: 15249 MiB  SwapFree: 8785 MiB  
+RAM nach den Fragen: MemTotal: 29990 MiB  MemFree: 473 MiB  MemAvailable: 14755 MiB  SwapFree: 8765 MiB  
+VmHWM:	27791424 kB
+VmRSS:	27370820 kB
+RssAnon:	13886532 kB
+RssFile:	13484288 kB
+kleinstes MemAvailable: 14707 MiB
+Fragen fertig 2026-12-19T13:22:30+01:00, Ergebnisse 7 von 7
+| model                          |       size |     params | backend    | ngl | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------------ | --------------: | -------------------: |
+| gemma3 27B Q4_K - Medium       |  15.40 GiB |    27.01 B | Vulkan     |  -1 | none         |           pp600 |          2.69 ± 0.00 |
+| gemma3 27B Q4_K - Medium       |  15.40 GiB |    27.01 B | Vulkan     |  -1 | none         |            tg32 |          1.75 ± 0.00 |
+
+build: 0c93da0d7 (13435)
+Grafik, -ngl 8
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+Exit 1
+llama_model_load_from_file_impl: failed to load model
+llama_bench: error: failed to load model '~/Modelle/gemma-3-27b-it-Q4_K_M.gguf'
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+ENDE 2026-12-19T13:30:43+01:00 Exit 0

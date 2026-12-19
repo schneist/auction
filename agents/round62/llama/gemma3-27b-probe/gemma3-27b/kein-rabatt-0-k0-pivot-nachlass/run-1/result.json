@@ -1,0 +1,48 @@
+{
+ "is_error": false,
+ "result": "```json\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 1150,\n   \"waiting\": 6\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 1220,\n   \"lateCost\": 77\n  }\n ],\n \"reason\": \"Slightly inflating values and accepting waiting costs incentivizes doing both orders, maximizing potential surplus and minimizing my payment.\"\n}\n```",
+ "total_cost_usd": 0,
+ "model": "google/gemma-3-27b-it Q4_K_M",
+ "usage": {
+  "input_tokens": 673,
+  "output_tokens": 112
+ },
+ "stop_reason": "stop",
+ "llama": {
+  "build": "b13435-0c93da0d7",
+  "datei": "gemma-3-27b-it-Q4_K_M.gguf",
+  "sha256": {
+   "gemma-3-27b-it-Q4_K_M.gguf": "edc9aff4d811a285b9157618130b08688b0768d94ee5355b02dc0cb713012e15"
+  },
+  "server": [
+   "-c",
+   "8192",
+   "-dev",
+   "none",
+   "-t",
+   "4"
+  ],
+  "anfrage": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64,
+   "min_p": 0,
+   "repeat_penalty": 1.0,
+   "max_tokens": 8000
+  },
+  "seed": 1,
+  "seconds": 323.83,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 673,
+   "prompt_ms": 253897.124,
+   "prompt_per_token_ms": 377.2616998514116,
+   "prompt_per_second": 2.6506798871813926,
+   "predicted_n": 112,
+   "predicted_ms": 69919.601,
+   "predicted_per_token_ms": 629.9063153153153,
+   "predicted_per_second": 1.5875376634371814
+  },
+  "reasoning": null
+ }
+}

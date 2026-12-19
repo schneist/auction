@@ -1,0 +1,26 @@
+{
+ "modelId": "google/gemma-3-27b-it Q4_K_M",
+ "datei": "gemma-3-27b-it-Q4_K_M.gguf",
+ "quelle": "https://huggingface.co/ggml-org/gemma-3-27b-it-GGUF",
+ "sha256": {
+  "gemma-3-27b-it-Q4_K_M.gguf": "edc9aff4d811a285b9157618130b08688b0768d94ee5355b02dc0cb713012e15"
+ },
+ "programm": "~/Programme/llama-b13435/llama-b13435/llama-server",
+ "server": [
+  "-c",
+  "8192",
+  "-dev",
+  "none",
+  "-t",
+  "4"
+ ],
+ "anfrage": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "min_p": 0,
+  "repeat_penalty": 1.0,
+  "max_tokens": 8000
+ },
+ "anfrageQuelle": "github.com/google/gemma_pytorch, gemma/gemma3_model.py, defaults of generate (read 2026-12-19); the model page on Hugging Face needs a login"
+}

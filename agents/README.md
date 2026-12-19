@@ -5359,3 +5359,9 @@ results); the same script asked the 13 missing on 19.12. (`vollstaendig.py`: 666
 The median hides the few very high statements, the mean (`melden.json`) is moved by them. 4 answers are invalid (no valid
 JSON or another shape than asked), so `melden.py auswerten` ends with exit 1. The result holds for this quantised file
 (Q4_K_M), not for the model at its provider. Files: `round62/llama/` (`melden.json`, raw answers).
+
+**Probe with gemma3-27b locally** (2026-12-19, request in ase `LLAMA_O71_20261217.md`, Nachtrag 2; no series): the 7
+payment texts for buyer `kein-rabatt-0-k0`, one call each, CPU only, config `configs/llama/gemma3-27b.json`
+(`ggml-org/gemma-3-27b-it-GGUF`, Q4_K_M). One buyer and one run are no measurement; it asks whether a series ends in a
+sensible time. Answers, `melden.json`, the log with memory and `llama-bench`, and the failed attempt with the GPU:
+`round62/llama/gemma3-27b-probe/`. Figures and the projected duration are in the answer there.
