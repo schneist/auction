@@ -7,7 +7,9 @@ tab2, the small rounds (30 rounds, 74 buyers): per model as called, own orders o
 rule and where no payment is described, and the median stated worth in % of the true worth under twice and under half
 the pivot payment. haiku, sonnet, opus with their tool's text: trial 61 (round61/serie.json, three runs); with the text
 replaced: trial 63 B on Harrysole (round63/harrysole/melden-klein.json.gz, three runs); Gemini: round62/gemini (one
-run; neon-high unfinished); the eight: trial 62 (round62/serie-small.json.gz, three runs).
+run; neon-high unfinished); the eight: trial 62 (round62/serie-small.json.gz, three runs); Qwen4-35B-A3B locally
+(round62/llama/qwen4-35b-melden.json.gz, three runs, the texts pivot, ohne-regel, pivot-doppelt); opus and sonnet at
+their low level in a second tool (round66/harrysole/agy-serie-melden.json.gz, one run, the 37 buyers without discount).
 
 tab4, the 80 large rounds (595 buyers): per model, own orders of the valid answers under the three rules, and the true
 surplus as a share of the optimum when all buyers of a round state at once (round-runs with every answer valid).
@@ -76,6 +78,10 @@ def tab2():
     zeilen += [(m, "its tool, text replaced", k63, m) for m in CLAUDE]
     zeilen += [(m, "second tool", d, m) for m, d in gem.items()]
     zeilen += [(m, "API", k62, m) for m in ACHT]
+    zeilen += [("qwen4-35b", "locally, no text, no reasoning", lies("round62/llama/qwen4-35b-melden.json.gz"), "qwen4-35b")]
+    agy = lies("round66/harrysole/agy-serie-melden.json.gz")
+    zeilen += [(m.replace("claude-", "").replace("-5-5-low", "-low"), "second tool, own agent", agy, m)
+               for m in ("claude-opus-5-5-low", "claude-sonnet-5-5-low")]
     for name, weg, d, m in zeilen:
         t.append(f"| {name} | {weg} | {eigen(d, m, 'pivot')} | {eigen(d, m, 'ohne-regel')} | {median(d, m, 'pivot-doppelt')} | {median(d, m, 'pivot-halb')} |")
     return t
