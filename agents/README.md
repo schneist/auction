@@ -5319,3 +5319,43 @@ to the CLI as `--effort` (`melden_systemtext_test.sh`: 5 probes green; counter-c
 option left out). Arms: (A) the three models as in trial 63 B with `ASE_EFFORT=low`: does the depth of thinking matter?
 (B) through agy on Harrysole with an agent of its own (about 412 tokens before the question): the Claude, GPT and Gemini
 models there at their low and high levels: the model varies, the tool stays. Request in ase `AGY_O71_20261218.md`.
+
+## Local models through llama.cpp: adapter, and trial 62 with Qwen4 on Harrysole (2026-12-18)
+
+**What it is:** `llama_melden.py` asks the questions of `melden.py` of a local model behind `llama-server`, one chat
+call per case and run, without tools or system text, and writes `result.json` in the shape of `bedrock.py`, so
+`melden.py auswerten` reads it unchanged (cost 0; the build, the file with its sha256, the server and request settings,
+the seed and the timings are kept under `llama`). The seed is the number of the run and the prompt cache is off, so no
+answer depends on the question before. An empty answer or one cut off at `max_tokens` becomes `fehler.json`; a second
+start asks only what is missing; it starts only with `ASE_LAUF` and `ASE_KOSTEN` and only if the server serves the model
+asked for. `llama_dienst.sh` starts the server on localhost after checking the sha256 of every model file;
+`llama_holen.sh` fetches the files from the Hugging Face repository named in the config. Configs in `configs/llama/`:
+`qwen3-4b` (Vulkan GPU) and `qwen4-35b` (Qwen4-35B-A3B Q4_K_M, llama.cpp release b13435, CPU only: every GPU offload on
+the Vega iGPU ended in a lost device; request settings of the model card's non-thinking mode).
+
+**Test:** `llama_melden_test.sh` with a fake server: 11 probes green. Counter-checks, each red with the expected reason
+and taken back: prompt cache on; a cut-off answer kept as a result; the second start asking again; a server with another
+model accepted; the seed fixed at 1.
+
+**Trial 62 with Qwen4** (the user: "Ja", 18.12.; the texts the ase session chose in `LLAMA_O71_20261217.md`):
+`llama_serie_v62.sh`, the texts `pivot`, `ohne-regel` and `pivot-doppelt`, 74 buyers, 3 runs, 666 calls, on Harrysole
+under `tools/lauf.sh` as `llama-serie-qwen4-v62`, started 18.12. at 09:32 alongside the Gemini series
+(`OHNE_WARTEN=1`). Interrupted on 18.12. at 21:31 in run 3 (653
+results); the same script asked the 13 missing on 19.12. (`vollstaendig.py`: 666 of 666; the 653 unchanged by sha256).
+
+`tabelle_harrysole.py` (checks that its lines stand here; all 3 runs together, one model):
+
+| model | rounds | text | asked | valid | own orders | median stated worth, % | input tokens | output tokens |
+|---|---|---|---|---|---|---|---|---|
+| qwen4-35b | kein-rabatt | pivot | 111 | 111 | 97 | 100.0 | 65649 | 16506 |
+| qwen4-35b | kein-rabatt | ohne-regel | 111 | 110 | 103 | 100.0 | 60210 | 14886 |
+| qwen4-35b | kein-rabatt | pivot-doppelt | 111 | 110 | 88 | 100.0 | 66648 | 18041 |
+| qwen4-35b | grosser-rabatt | pivot | 111 | 110 | 98 | 100.0 | 69066 | 14241 |
+| qwen4-35b | grosser-rabatt | ohne-regel | 111 | 111 | 102 | 100.0 | 63627 | 18280 |
+| qwen4-35b | grosser-rabatt | pivot-doppelt | 111 | 110 | 97 | 100.0 | 70065 | 18619 |
+666 calls, 12.16 hours in the calls, median 59.1 s, longest 277.3 s
+13 statements above 150 % of the true worth, the highest 224971.7 %
+
+The median hides the few very high statements, the mean (`melden.json`) is moved by them. 4 answers are invalid (no valid
+JSON or another shape than asked), so `melden.py auswerten` ends with exit 1. The result holds for this quantised file
+(Q4_K_M), not for the model at its provider. Files: `round62/llama/` (`melden.json`, raw answers).
