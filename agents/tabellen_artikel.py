@@ -78,7 +78,7 @@ def tab2():
     zeilen += [(m, "its tool, text replaced", k63, m) for m in CLAUDE]
     zeilen += [(m, "second tool", d, m) for m, d in gem.items()]
     zeilen += [(m, "API", k62, m) for m in ACHT]
-    zeilen += [("qwen4-35b", "locally, no text, no reasoning", lies("round62/llama/qwen4-35b-melden.json.gz"), "qwen4-35b")]
+    zeilen += [("Qwen4-35B-A3B", "locally, no text, no reasoning", lies("round62/llama/qwen4-35b-melden.json.gz"), "qwen4-35b")]
     agy = lies("round66/harrysole/agy-serie-melden.json.gz")
     zeilen += [(m.replace("claude-", "").replace("-5-5-low", "-low"), "second tool, own agent", agy, m)
                for m in ("claude-opus-5-5-low", "claude-sonnet-5-5-low")]
