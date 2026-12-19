@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "The exchange charges you what your presence costs the others (a VCG mechanism), so stating the true worth and waiting cost is the best choice whatever the other buyer states.\n\n```json\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 956,\n   \"waiting\": 5\n  }\n ],\n \"reason\": \"The exchange charges each buyer what its presence costs the others, so stating the true worth and true waiting cost is best no matter what the other buyer states.\"\n}\n```\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1003,
+  "output_tokens": 160,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.317462827,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

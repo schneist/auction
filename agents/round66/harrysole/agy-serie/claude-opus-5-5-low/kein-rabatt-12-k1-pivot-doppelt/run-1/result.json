@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":514},{\"id\":\"o1\",\"value\":358,\"waiting\":8}],\"reason\":\"Because I pay twice my cost to everybody else, the buyer's net gain moves exactly with half its true worth plus everyone else's surplus, so stating half the true figures (1027 to 514, 716 to 358, waiting 16 to 8) makes the exchange choose the outcome that is best for the buyer.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1093,
+  "output_tokens": 464,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 6.499974562,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

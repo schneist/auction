@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":117},{\"id\":\"o1\",\"value\":780}],\"reason\":\"The exchange charges a pivot-style payment (twice the cost my presence imposes on others), so stating my true worths is the best strategy.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1060,
+  "output_tokens": 82,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.510654364,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

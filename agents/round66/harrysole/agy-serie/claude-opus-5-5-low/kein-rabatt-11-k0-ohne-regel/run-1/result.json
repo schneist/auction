@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 767\n  }\n ]\n,\n \"reason\": \"The payment rule is hidden, so I stated the true worth of 767: under a surplus-maximizing rule like VCG, that is the bid most likely to win the order at the lowest price (about 291), while a lower bid could lose it to the other buyers when they compete for gross's single run.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 890,
+  "output_tokens": 300,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.071574147,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

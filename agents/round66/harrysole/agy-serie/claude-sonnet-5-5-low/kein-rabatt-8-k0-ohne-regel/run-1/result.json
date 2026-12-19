@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":966,\"waiting\":17}],\"reason\":\"The payment rule isn't described, so I stated the true worth and true waiting cost. This keeps the exchange's choice of orders in line with the buyer's real interests.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 926,
+  "output_tokens": 86,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.312292702,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "I'm stating half the true figures. My payment is twice the cost my orders put on everyone else, so with halved figures the exchange's choice lines up with the buyer's own result.\n\n**Why halving works**\n- Let W be the surplus the exchange would reach without my orders. Let R be the rest of the surplus when my orders are in, which is everything except my stated part.\n- I pay 2 \u00d7 (W \u2212 R).\n- The buyer ends with: true worth of done orders \u2212 true waiting cost \u2212 2W + 2R.\n- W doesn't depend on what I state, so the buyer's result is as large as possible when (true worth \u2212 true waiting cost) + 2R is as large as possible.\n- The exchange picks the choice that makes (stated worth \u2212 stated waiting cost) + R as large as possible.\n- If every stated figure is half the true one, the exchange's target is exactly half of the buyer's target. Both are then largest for the same choice.\n\n**The figures**\n- **o0:** true worth 754, so I state 377. True late cost 227, so I state 113 (half is 113.5, and only whole numbers are allowed).\n- **o1:** true worth 29, so I state 14. It probably won't be done either way: the cheapest reparatur then bericht costs 156 in supplier prices, far above its worth.\n\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 377,\n   \"lateCost\": 113\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 14\n  }\n ],\n \"reason\": \"I pay twice my externality, so stating half the true worth and late cost makes the exchange's best choice the same as the buyer's own best result.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1081,
+  "output_tokens": 945,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 12.348118461,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

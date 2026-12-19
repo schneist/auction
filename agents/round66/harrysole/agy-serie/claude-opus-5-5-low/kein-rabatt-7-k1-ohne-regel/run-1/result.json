@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":365,\"lateCost\":362}],\"reason\":\"Every way of doing this order takes at least 94 s (klein's 13 s repair plus 81 s report), so it is always late, and the cheapest version costs 300 plus 362 for waiting against a worth of only 365, so I state the true figures, which keeps the exchange from doing the order and leaves the buyer at 0 instead of -297.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 918,
+  "output_tokens": 371,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 5.8203450530000005,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 332,\n   \"lateCost\": 310\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 1071,\n   \"lateCost\": 322\n  }\n ],\n \"reason\": \"I can't tell how the exchange sets payments, so I stated the true figures, which cost me nothing in value and are the safest choice.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1024,
+  "output_tokens": 131,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.309010689,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

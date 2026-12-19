@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1027},{\"id\":\"o1\",\"value\":716,\"waiting\":16}],\"reason\":\"The exchange charges each buyer only what its presence costs everyone else, so stating the true worth and waiting cost is always the best choice; with these figures o0 should be done by klein's bericht for 203 or less, while o1 would cost at least 2320 in waiting (145 s at 16 per second) against a worth of 716, so it is rightly left undone.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1079,
+  "output_tokens": 311,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 5.063334196,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

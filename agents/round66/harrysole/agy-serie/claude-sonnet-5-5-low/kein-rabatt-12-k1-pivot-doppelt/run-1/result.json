@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1027},{\"id\":\"o1\",\"value\":716,\"waiting\":16}],\"reason\":\"The exchange charges you twice what your presence costs others, so stating the true worth and waiting cost is the best choice.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1095,
+  "output_tokens": 83,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.739351983,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

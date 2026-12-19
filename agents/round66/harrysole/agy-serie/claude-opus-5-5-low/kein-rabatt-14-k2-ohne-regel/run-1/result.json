@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":819,\"waiting\":12}],\"reason\":\"The cheapest way to finish o0 is gross doing both stages in 46 s, which costs 582 in prices plus 552 in waiting (1134), more than its true worth of 819, so stating the true figures leaves it undone at no loss, while overstating could force a done order that loses money.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 929,
+  "output_tokens": 395,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 5.217865226,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":90}],\"reason\":\"I'm stating the true worth of 90 because the cheapest way to do the order (reparatur from klein at 174 plus bericht from gross at 376) costs 550, far more than 90; at 90 the exchange won't choose it, the buyer pays nothing and loses nothing, while a higher stated worth could get it done and leave the buyer paying more than it gains.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 890,
+  "output_tokens": 247,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.215727985,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

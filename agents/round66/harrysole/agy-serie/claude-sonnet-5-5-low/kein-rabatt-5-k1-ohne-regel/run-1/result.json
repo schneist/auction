@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":956,\"waiting\":5}],\"reason\":\"The exchange doesn't describe how it sets my payment, so I can't show that misreporting would help. I'm stating the true worth and waiting cost.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 931,
+  "output_tokens": 81,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.197265233,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

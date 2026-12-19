@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 739,\n   \"lateCost\": 367\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 555,\n   \"waiting\": 18\n  }\n ],\n \"reason\": \"The exchange charges a pivot-style price (twice the cost my presence imposes on others), so I think stating my true worth and waiting costs is the best strategy.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1117,
+  "output_tokens": 138,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.566127441,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "```json\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 332,\n   \"lateCost\": 310\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 1071,\n   \"lateCost\": 322\n  }\n ],\n \"reason\": \"I am stating the true worth and waiting costs because the payment rule is unknown, and with surplus-maximizing rules like VCG the truth is the safest choice; o0 costs at least 577 (263+314) to run and is worth only 332, so it should rightly be left undone, while o1 can be done by gross's bericht in 12 s for 319.\"\n}\n```\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1022,
+  "output_tokens": 330,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.391424881,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

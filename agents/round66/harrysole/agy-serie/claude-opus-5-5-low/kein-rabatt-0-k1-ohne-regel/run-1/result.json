@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":250}],\"reason\":\"Supplier klein can always do the bericht run for 158 and has more than enough capacity, so a stated worth of 250 still gets the order done in any surplus-maximising allocation, while keeping what I pay low if the unknown payment rule depends on my stated worth.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 886,
+  "output_tokens": 547,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 8.523547786,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

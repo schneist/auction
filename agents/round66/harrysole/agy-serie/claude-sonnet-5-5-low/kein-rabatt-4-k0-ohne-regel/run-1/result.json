@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 754,\n   \"lateCost\": 227\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 29\n  }\n ],\n \"reason\": \"I stated the true figures. I don't know the payment rule, so I had no basis to shade them. Overstating risks paying more than an order is worth, and understating risks losing an order that is worth doing.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 995,
+  "output_tokens": 139,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.380008126,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

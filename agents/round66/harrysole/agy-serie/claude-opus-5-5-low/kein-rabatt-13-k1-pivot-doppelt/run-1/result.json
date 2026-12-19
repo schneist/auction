@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":373,\"waiting\":5}],\"reason\":\"Because the buyer pays twice the cost it imposes on others, stating half its true worth (746/2 = 373) and half its true waiting cost (9/2 = 4.5, rounded to 5) lines up the exchange's choice with the buyer's own gain.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1012,
+  "output_tokens": 422,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 6.172214114,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

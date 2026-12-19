@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "```json\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 410,\n   \"waiting\": 6\n  }\n ],\n \"reason\": \"Because I pay twice the cost my presence puts on everyone else, the exchange picks the outcome best for the buyer only if I state about half the true worth (819) and half the true cost of waiting (12); since even the fastest route (46 s at gross, 582 paid, 552 in waiting) costs more than 819, the order should simply not be done.\"\n}\n```\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1017,
+  "output_tokens": 564,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 7.558883632,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":767}],\"reason\":\"The payment rule isn't described, so I'm stating the true worth of 767. The cheapest route (reparatur 202 + bericht 89 from klein = 291 total, or 202 + 411 from gross) costs well under 767, so the order should be done.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 892,
+  "output_tokens": 107,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.3098445229999998,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

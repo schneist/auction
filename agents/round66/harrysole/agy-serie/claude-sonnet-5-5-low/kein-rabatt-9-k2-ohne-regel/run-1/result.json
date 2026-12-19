@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 1149\n  }\n ],\n \"reason\": \"I can't tell how the exchange sets my payment, so I state the true worth of 1149. The cheapest supplier route for bericht costs 376, which is well below that worth.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 888,
+  "output_tokens": 100,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.5440088,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

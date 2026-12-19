@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":332,\"lateCost\":310},{\"id\":\"o1\",\"value\":1071,\"lateCost\":322}],\"reason\":\"The exchange charges each buyer the cost its presence puts on everyone else (a VCG mechanism), so stating the true worth and waiting costs is the best choice whatever the other buyers do.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1096,
+  "output_tokens": 227,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.730655805,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

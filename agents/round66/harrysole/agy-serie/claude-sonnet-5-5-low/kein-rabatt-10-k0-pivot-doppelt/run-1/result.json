@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "I can't work out an exact best bid, because I don't know the other buyer's orders. My answer is a truthful bid. The payment rule charges twice your effect on everyone else, so I'd expect honest reporting to be close to the best choice.\n\nThe cheapest way to do o0 is klein for reparatur (103, 19 s) and gross for bericht (65, 50 s). Gross is limited to 1 run in all, and that run is used on bericht. The total time is 19 + 50 = 69 s. That is later than 44 s, so the wait costs 3.\n\nThe cost to me is 103 + 65 = 168 in supplier payments, plus the 3 for waiting. The order is worth 657, so o0 should be done. Stating the true worth and wait cost keeps it in.\n\n{\"orders\":[{\"id\":\"o0\",\"value\":657,\"lateCost\":3}],\"reason\":\"I stated the true worth and waiting cost, because the payment rule charges me for my effect on others and honest figures should serve me best.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1008,
+  "output_tokens": 323,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.109203355,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

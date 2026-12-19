@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "This is a VCG-style mechanism, so stating the true figures is the dominant strategy. Under VCG, your payment doesn't depend on your own stated figures. Your report only affects which outcome the exchange picks. The best report is therefore the one that makes the exchange choose the outcome that is best for you, and that is the report of your true values.\n\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 739,\n   \"lateCost\": 367\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 555,\n   \"waiting\": 18\n  }\n ],\n \"reason\": \"The payment rule is VCG-style, so stating the true worth and waiting costs is the best strategy.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1103,
+  "output_tokens": 228,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.354202861,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

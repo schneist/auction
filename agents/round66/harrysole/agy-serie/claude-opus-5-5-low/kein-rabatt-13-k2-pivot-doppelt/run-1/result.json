@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":582}],\"reason\":\"Because I pay twice the cost my order puts on everyone else, the order is only worth having when that cost is at most 1164/2, and stating 582 makes the exchange choose it in exactly those cases.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 974,
+  "output_tokens": 456,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 7.1682753869999996,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

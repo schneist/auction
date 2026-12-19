@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 716\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 354,\n   \"waiting\": 5\n  }\n ],\n \"reason\": \"Because I pay twice the cost my orders put on everyone else, stating about half of each true worth and waiting cost makes the exchange choose the outcome that is best for the buyer.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1093,
+  "output_tokens": 603,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 8.617098206,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

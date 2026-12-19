@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1000,\"waiting\":23}],\"reason\":\"The cheapest way to do o0 costs 544 in supplier prices, more than its true worth of 420, so honest figures would leave it undone; I overstate the worth so it gets done, and keep the true waiting cost so the fast supplier is chosen only when it really saves time, because I pay only twice the harm to the other buyer, which is likely small since supplier klein has plenty of capacity.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1017,
+  "output_tokens": 1136,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 15.142724934,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

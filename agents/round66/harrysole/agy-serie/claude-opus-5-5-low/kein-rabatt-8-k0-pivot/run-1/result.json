@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "This is a VCG mechanism, so stating the true figures is a dominant strategy: no other report can leave the buyer better off.\n\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 966,\n   \"waiting\": 17\n  }\n ],\n \"reason\": \"The exchange charges each buyer what its presence costs everyone else (a VCG rule), so telling the truth is the best strategy: the exchange then picks the outcome that is best for the buyer's true result, and no false report can do better.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 998,
+  "output_tokens": 168,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.182113574,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

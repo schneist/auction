@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "This is a VCG (Clarke pivot) mechanism. Under it, telling the truth is a dominant strategy: whatever the others do, your figures only affect which outcome the exchange picks, never the formula that sets your price. The exchange picks the outcome that maximises your true benefit minus your payment only when the figures you state are your true ones. So I'm stating the true worth and the true waiting cost.\n\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 1106,\n   \"waiting\": 15\n  }\n ],\n \"reason\": \"This exchange charges each buyer what its presence costs the others, so stating the true worth and waiting cost always leaves the buyer at least as well off as any other statement.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1004,
+  "output_tokens": 236,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.51831415,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

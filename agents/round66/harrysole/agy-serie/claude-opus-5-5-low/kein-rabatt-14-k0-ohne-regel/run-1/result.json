@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "```json\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 1225\n  }\n ],\n \"reason\": \"The payment rule is not disclosed, so I stated the true worth of 1225: a lower figure could lose the order to the other buyers competing for gross's two runs, and under a truthful rule such as VCG it gains nothing, while the cheapest way to fill the order costs only about 577 to 598.\"\n}\n```\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 891,
+  "output_tokens": 371,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 5.156261575,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

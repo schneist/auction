@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":301,\"waiting\":14}],\"reason\":\"At the true figures the order is a loss: the cheapest bericht run is gross at 316 plus 58 s \u00d7 14 = 812 for waiting, which is far more than its worth of 301, so I state the truth, the exchange leaves the order undone, and the buyer avoids a loss it would face from overstating.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 924,
+  "output_tokens": 309,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 5.074057299,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

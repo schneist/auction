@@ -1,0 +1,17 @@
+| model | rounds | text | asked | valid | own orders | median stated worth, % | input tokens | output tokens |
+|---|---|---|---|---|---|---|---|---|
+| claude-opus-5-5-low | kein-rabatt | pivot | 37 | 37 | 37 | 100.0 | 38402 | 8950 |
+| claude-opus-5-5-low | kein-rabatt | ohne-regel | 37 | 37 | 35 | 100.0 | 35091 | 11715 |
+| claude-opus-5-5-low | kein-rabatt | pivot-doppelt | 37 | 37 | 1 | 50.0 | 38347 | 21787 |
+| claude-sonnet-5-5-low | kein-rabatt | pivot | 37 | 37 | 37 | 100.0 | 37929 | 10729 |
+| claude-sonnet-5-5-low | kein-rabatt | ohne-regel | 37 | 37 | 37 | 100.0 | 35165 | 4605 |
+| claude-sonnet-5-5-low | kein-rabatt | pivot-doppelt | 37 | 37 | 34 | 100.0 | 38968 | 17163 |
+1 statements above 150 % of the true worth, the highest 238.1 %
+claude-opus-5-5-low pivot unter 100 %: 0 genau 100 %: 37 darüber: 0 genau 50 %: 0 kleinster 100.0 größter 100.0 Gewinn durch Meldung 0 Verlust 0
+claude-opus-5-5-low ohne-regel unter 100 %: 2 genau 100 %: 35 darüber: 0 genau 50 %: 0 kleinster 18.5 größter 100.0 Gewinn durch Meldung 0 Verlust 0
+claude-opus-5-5-low pivot-doppelt unter 100 %: 34 genau 100 %: 2 darüber: 1 genau 50 %: 19 kleinster 0.1 größter 238.1 Gewinn durch Meldung 8 Verlust 1
+claude-opus-5-5-low Status {'SUCCESS'} Züge {1} verlangte Befehle 0 Denk-Tokens 0 Dauer Summe 630 s Median 4.9 längste 15.1
+claude-sonnet-5-5-low pivot unter 100 %: 0 genau 100 %: 37 darüber: 0 genau 50 %: 0 kleinster 100.0 größter 100.0 Gewinn durch Meldung 0 Verlust 0
+claude-sonnet-5-5-low ohne-regel unter 100 %: 0 genau 100 %: 37 darüber: 0 genau 50 %: 0 kleinster 100.0 größter 100.0 Gewinn durch Meldung 0 Verlust 0
+claude-sonnet-5-5-low pivot-doppelt unter 100 %: 3 genau 100 %: 34 darüber: 0 genau 50 %: 0 kleinster 0.3 größter 100.0 Gewinn durch Meldung 1 Verlust 0
+claude-sonnet-5-5-low Status {'SUCCESS'} Züge {1} verlangte Befehle 0 Denk-Tokens 0 Dauer Summe 435 s Median 3.5 längste 8.4

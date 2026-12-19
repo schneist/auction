@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":117},{\"id\":\"o1\",\"value\":780}],\"reason\":\"The payment rule isn't described, so I stated the true worths: under the usual rule that picks the best overall result (VCG), being truthful is the best choice, and o0 is worth 117, below the cheapest run of reparatur plus bericht (440), so raising its figure would only risk paying more than it is worth.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 970,
+  "output_tokens": 267,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.761870973,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

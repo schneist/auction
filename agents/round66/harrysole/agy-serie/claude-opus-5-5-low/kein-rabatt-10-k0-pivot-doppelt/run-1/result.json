@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":495,\"lateCost\":0}],\"reason\":\"I stated a value of 495 and a waiting cost of 0, so the order is done only when the charge (twice what it costs the other buyer, which can be at most the order's stated surplus of 495 minus the cheapest route's 168 supplier cost) is no more than 654 (657 minus the 3 waiting cost), meaning the buyer never ends up below nothing on this order.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1006,
+  "output_tokens": 1146,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 14.514693334,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

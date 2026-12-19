@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1092},{\"id\":\"o1\",\"value\":258,\"lateCost\":276}],\"reason\":\"The exchange charges each buyer the cost its presence puts on everyone else, so stating the true figures is always at least as good as any other report, whatever the other buyers state.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1068,
+  "output_tokens": 209,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.659109297,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

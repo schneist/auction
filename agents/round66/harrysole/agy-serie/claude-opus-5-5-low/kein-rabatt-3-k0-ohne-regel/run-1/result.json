@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1378},{\"id\":\"o1\",\"value\":809}],\"reason\":\"The payment rule is not given, so I state the buyer's true worths: under a surplus-maximising rule like VCG, that is the best choice, and stating less risks losing orders the buyer values more than their cost (bericht costs at least 388, and reparatur plus bericht at least 544).\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 966,
+  "output_tokens": 208,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.882152151,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

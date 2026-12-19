@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":483,\"waiting\":8}],\"reason\":\"I stated half the true worth and half the waiting cost (17 halves to 8.5, rounded down to 8), because the buyer pays twice its cost to others; at half scale the exchange runs the order only when the true net gain is more than twice that cost, which is exactly when it pays off for the buyer.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1012,
+  "output_tokens": 411,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 6.512386563,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

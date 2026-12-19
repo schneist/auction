@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1},{\"id\":\"o1\",\"value\":1}],\"reason\":\"Each order costs at least 440 in supplier fees and you pay twice your effect on everyone else, which comes to at least 880, more than even o1's worth of 780, so the safest best result is to have neither order done and pay nothing.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1058,
+  "output_tokens": 613,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 8.163432577,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":461,\"lateCost\":30}],\"reason\":\"The payment rule isn't described, so I stated the true worth and waiting cost. That is the safest choice when I can't predict how the exchange will settle.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 915,
+  "output_tokens": 82,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.372914356,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

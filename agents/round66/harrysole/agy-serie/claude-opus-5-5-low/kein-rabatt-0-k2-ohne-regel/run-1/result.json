@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 480,\n   \"lateCost\": 308\n  }\n ],\n \"reason\": \"The payment rule is unknown and the exchange maximizes stated surplus, so stating the true worth and waiting cost is the safest choice: if the rule is VCG-like, truth is the best strategy, and any shading risks losing the cheap 83 s plan with gross (183 total cost) to the other buyers, who may need gross's limited 2 runs.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 918,
+  "output_tokens": 276,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.309722254,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

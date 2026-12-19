@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":657,\"lateCost\":3}],\"reason\":\"I don't know the exchange's payment rule, and under the usual rules for this kind of exchange (such as VCG), stating the true worth of 657 and waiting cost of 3 is the safest choice, because it gets the order done whenever doing it really pays off, and every possible supplier route takes longer than 44 s anyway (the cheapest, klein reparatur then gross bericht, costs 168 and takes 69 s).\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 918,
+  "output_tokens": 306,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.764475312,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

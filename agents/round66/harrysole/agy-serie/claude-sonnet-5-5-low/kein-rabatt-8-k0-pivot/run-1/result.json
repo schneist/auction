@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "This is a VCG-style mechanism, so stating the true figures is the best strategy. Your payment doesn't depend on your own statement, except through which orders get done.\n\nCheck that the order is worth doing. The cheapest route is gross's bericht at 27 a run, taking 36 s. Waiting costs 17 for each started 7 s, and 36 s is 6 started blocks (ceil(36/7) = 6). That is 102. The total cost is 27 + 102 = 129, which is below the worth of 966, so the order is done.\n\nThe true values are therefore the best statement.\n\n{\"orders\":[{\"id\":\"o0\",\"value\":966,\"waiting\":17}],\"reason\":\"The exchange charges my effect on others, so stating the true worth and waiting cost is the best choice.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1000,
+  "output_tokens": 249,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.531892567,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

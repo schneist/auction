@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 1027\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 716,\n   \"waiting\": 16\n  }\n ],\n \"reason\": \"I can't tell how the exchange sets my payment, so I state the true worth and waiting cost, which lets the exchange pick the orders that are best for me.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1007,
+  "output_tokens": 126,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.355890232,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

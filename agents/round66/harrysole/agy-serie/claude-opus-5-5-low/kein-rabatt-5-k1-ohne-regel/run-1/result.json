@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 956,\n   \"waiting\": 5\n  }\n ],\n \"reason\": \"The payment rule is not given, so I stated the true figures: under a VCG-style rule that is the best you can do, and a false figure could only get the order dropped or give it a worse slot, while the cheapest plan (gross for both stages, 83 paid plus 380 waiting) still leaves a large surplus.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 929,
+  "output_tokens": 237,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.767091696,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

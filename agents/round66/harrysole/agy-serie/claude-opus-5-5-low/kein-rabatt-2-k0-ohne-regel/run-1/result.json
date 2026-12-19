@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":750,\"waiting\":2}],\"reason\":\"I'm stating the true worth and waiting cost: the payment rule is unknown, and with a VCG-style rule telling the truth is the best strategy, while understating risks losing a profitable order (the cheapest route, gross repair then klein report at 47 plus about 56 waiting, is far below 750).\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 929,
+  "output_tokens": 131,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.17130303,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

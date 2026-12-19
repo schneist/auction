@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 136,\n   \"lateCost\": 97\n  }\n ],\n \"reason\": \"The payment rule is unknown, so I stated the true figures: that is the safest choice, since it keeps the order from being dropped when it is still worth doing, while the cheap 50 s bericht run from gross (65) leaves a real margin under the true worth of 136.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 913,
+  "output_tokens": 265,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 4.464662242,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

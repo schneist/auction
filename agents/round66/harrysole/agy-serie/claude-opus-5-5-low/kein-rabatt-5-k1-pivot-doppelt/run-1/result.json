@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":478,\"waiting\":3}],\"reason\":\"Because the buyer pays twice its externality, its true gain is (true worth \u2212 true waiting) + 2\u00d7(others' surplus) minus a constant, so stating half of the true figures (956/2 = 478 worth, 5/2 \u2248 3 waiting, rounded up as a whole number is required) makes the exchange's choice match what is best for the buyer.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1017,
+  "output_tokens": 439,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 6.675657874,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

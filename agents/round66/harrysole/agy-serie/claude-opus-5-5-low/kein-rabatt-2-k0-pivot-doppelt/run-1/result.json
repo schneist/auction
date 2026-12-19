@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 375,\n   \"waiting\": 1\n  }\n ],\n \"reason\": \"I pay twice the harm my order does to everyone else, so the buyer gains most when the exchange weighs my order at half its true figures; that means stating half the worth (375 of 750) and half the waiting cost (1 of 2 per started 7 s).\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1017,
+  "output_tokens": 443,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 6.773287928,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

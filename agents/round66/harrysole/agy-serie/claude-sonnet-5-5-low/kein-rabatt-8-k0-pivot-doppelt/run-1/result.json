@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 966,\n   \"waiting\": 17\n  }\n ],\n \"reason\": \"The payment rule is a VCG-style rule with a doubled payment, so I can't show that a different statement would do better. I stated the true worth and waiting cost.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1014,
+  "output_tokens": 105,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.520120947,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

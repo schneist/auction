@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 1356,\n   \"waiting\": 20\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 1214,\n   \"waiting\": 28\n  }\n ],\n \"reason\": \"I stated the true worth and waiting costs, because I don't know the payment rule and can't see a safe way to gain by misreporting.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1047,
+  "output_tokens": 130,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 2.582372181,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 1079,\n   \"lateCost\": 385\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 1068,\n   \"waiting\": 25\n  }\n ],\n \"reason\": \"Under this exchange's rules (the VCG mechanism), you pay what your presence costs the other buyers, so the price doesn't depend on the figures you state, and stating the true worth and waiting costs is always at least as good as any other choice.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1103,
+  "output_tokens": 230,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.663670396,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

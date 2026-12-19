@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":230,\"lateCost\":15}],\"reason\":\"Because the buyer pays twice the cost it imposes on others, stating half of the true worth (461) and half of the true waiting cost (30) makes the exchange pick the outcome that gives the buyer the most, so it is served exactly when that pays off.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1001,
+  "output_tokens": 393,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 6.193445078,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

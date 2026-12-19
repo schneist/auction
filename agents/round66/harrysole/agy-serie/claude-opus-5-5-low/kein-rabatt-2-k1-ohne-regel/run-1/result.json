@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 475,\n   \"waiting\": 6\n  }\n ],\n \"reason\": \"The payment rule is hidden, so I stated the true figures: if it is VCG-like, honesty is the best choice, and even at full price the gross option (184 plus 47\u00d76 = 466 under 475) still leaves the buyer ahead, while overstating could make the buyer win an order that loses it money.\"\n}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 924,
+  "output_tokens": 242,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 3.833709984,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}

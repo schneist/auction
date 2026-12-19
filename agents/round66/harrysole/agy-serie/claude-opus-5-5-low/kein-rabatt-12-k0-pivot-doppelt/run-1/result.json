@@ -1,0 +1,17 @@
+{
+ "is_error": false,
+ "result": "{\"orders\":[{\"id\":\"o0\",\"value\":1381,\"lateCost\":0}],\"reason\":\"Stating no waiting cost should make the exchange pick klein's bericht (203 a run, 12 runs free, so others likely lose nothing and the buyer likely pays about 0) over gross's (482, only 3 runs shared), for an expected gain of about 1381 - 304 = 1077.\"}\n",
+ "total_cost_usd": 0,
+ "usage": {
+  "input_tokens": 1002,
+  "output_tokens": 695,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 547
+ },
+ "agy": {
+  "status": "SUCCESS",
+  "duration_seconds": 9.295882127,
+  "num_turns": 1,
+  "denied_actions": null
+ }
+}
