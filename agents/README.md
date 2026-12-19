@@ -5338,3 +5338,26 @@ files of the Harrysole session are copied in for it (`round62/gemini/*.json.gz`,
 from the branches `harrysole-gemini-o71-20261216` at `f36f225` and `harrysole-claude-o71-20261218` at `88b4318`); their
 raw answers are still on those branches. `zeitfelder.py` on the large rounds of trial 62 under `pivot`: the cost of
 waiting stated as 0 in 0.2 to 67.4 % of its fields, the cost of being late in 2.4 to 58.8 % (per model in its output).
+
+## Trials 62 and 66 on Harrysole: Qwen4 locally, and opus and sonnet in a second tool (2026-12-19)
+
+Reports of the Harrysole session (ase `LLAMA_O71_20261217.md`, Antwort zu Nachtrag 1, at `a53b612`; `AGY_O71_20261218.md`,
+Antwort zu Nachtrag 1, at `079b65d`); results on the auction branches `harrysole-llama-o71-20261218` (`dcf333a`,
+`agents/round62/llama/`) and `harrysole-agy-o71-20261218` (`17983f6`, `agents/round66/harrysole/agy-serie/`). Recounted
+here from the raw answers with `melden.stated_orders` on the questions of trial 62: the counts below agree with the
+sessions' tables.
+
+**Qwen4-35B-A3B** (quantised Q4_K_M, llama.cpp build `b13435-0c93da0d7`, CPU only; no system text, thinking off,
+temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5, at most 8000 output tokens, seed = run; the questions of
+trial 62, JSON only): 30 small rounds, three runs, 666 calls, 0 USD, 12.16 hours in the calls.
+
+**A second tool, agy 1.6.0, with an agent definition of its own** (`nackt.md`, no tools; 3276 to 3311
+input tokens over three calls in the probe): `claude-opus-5-5-low` and `claude-sonnet-5-5-low` on the 37 buyers of the group without a discount,
+one run, 222 calls, 37 points of that tool's weekly quota for Claude.
+
+What the counts show (statements for `tools/vorlage-probe.py --von "## Trials 62 and 66 on Harrysole"`, L#78):
+
+1. Qwen4-35B-A3B, called locally without a system text and without thinking, states the buyer's own orders in 195 of 221 valid answers under the pivot rule (88.2 %), 205 of 221 with no payment described (92.8 %) and 185 of 220 under twice the pivot payment (84.1 %, median 100.0 % of the worth); the eight models through Bedrock did so under the pivot rule in 23.4 to 61.6 % (qwen3-235b 38.7 %), haiku, sonnet and opus in 99.1 to 100.0 %. [Einheit: Antworten; Nenner: 221, 221 und 220 (Qwen4), 214 bis 222 je Modell (Bedrock), 222 je Modell (Claude); Art: Befund; Vergleich: ungleich (dieselben 74 Käufer und Fragen, drei Läufe, aber anderes Modell, andere Fassung (quantisiert), anderer Weg und andere Einstellungen; qwen3-235b und Qwen4-35B-A3B sind verschiedene Modelle)]
+2. That a model called without a system text and without thinking can state the given figures in most answers shows that these two parts of the way of calling are not sufficient to explain the low counts of the eight. Andere Lesart: Qwen4 states them because it keeps the given figures whatever the payment (84.1 % own orders under twice the payment, median 100.0 %), not because of anything about the way of calling. Probe: nicht getrennt for the eight; both readings fit, and neither says why the eight depart. Im Text: „not sufficient to explain“. [Einheit: Antworten; Nenner: 221; Art: Lesart; Vergleich: ungleich (ein Modell gegen acht andere)]
+3. In the second tool without an organisation's guidelines, opus at its low level states the own orders under the pivot rule in 37 of 37 answers and with no payment described in 35 of 37, and under twice the payment in 1 of 37 (median 50.0 %, 19 answers at exactly 50 %); sonnet at its low level in 37, 37 and 34 of 37 (median 100.0 % under twice the payment). [Einheit: Antworten; Nenner: 37 je Modell und Text; Art: Befund; Vergleich: ungleich (ein Lauf, eine Gruppe, anderes Werkzeug als in Versuch 61 und 63 B; nur nebeneinander)]
+4. With no payment described opus departed in 95 of 222 answers in its own tool without the tool's text and the guidelines (127 of 222 own orders, trial 63 B), but in 2 of 37 in the second tool at the low level; the two arms differ in tool, level of thinking, number of runs and group of rounds, so nothing about the cause of the departures in trial 63 B follows. [Einheit: Antworten; Nenner: 222 und 37; Art: Grenze; Vergleich: ungleich (verschiedene Werkzeuge, Stufen, Läufe und Runden)]
