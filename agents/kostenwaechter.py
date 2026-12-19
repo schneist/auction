@@ -8,7 +8,8 @@ asking on then brings nothing (trial 54: 2516 calls refused in six minutes, and 
 
 Exit 0: SERIE/budget.ende appeared, the limit was never reached; 1: the limit in USD was reached, runs ended;
 3: the account's usage limit was reached, runs ended. Writes SERIE/budget.txt (the last sum) every 15 s and
-SERIE/budget.stop when it ends the runs. Start it with ase tools/lauf.sh before the series."""
+SERIE/budget.stop when it ends the runs. Start it with ase tools/lauf.sh before the series; it makes SERIE if it is
+not there yet (L#79)."""
 import json, os, signal, sys, time
 from pathlib import Path
 
@@ -47,6 +48,7 @@ def limit(serie, seit):
 
 def main(argv):
     serie, basis, grenze = Path(argv[0]).resolve(), float(argv[1]), float(argv[2])
+    serie.mkdir(parents=True, exist_ok=True)   # L#79: started before the series made it, it ended at once (17.12.)
     seit = time.time()
     while True:
         neu = summe(serie) - basis
