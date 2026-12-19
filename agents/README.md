@@ -5218,19 +5218,26 @@ For the outline of the article (ase `knowledge/o71/gliederung-artikel-1-v3.md`, 
 `masse.py`. No model calls.
 
 **Gemini under the scaled and shifted payments** (`masse.py gemini`; the raw answers of Harrysole, auction branch
-`harrysole-gemini-o71-20261216`, `agents/round62/gemini/roh.tgz` at `0b486d4`, read again and evaluated here;
-gemini-hydrogen-low one run, complete; gemini-neon-high one run, 102 of 518 cases so far):
+`harrysole-gemini-o71-20261216`, `agents/round62/gemini/roh.tgz` at `f36f225` (replaced on 2026-12-19; first `0b486d4` with 102 cases of neon-high and
+the four scaled and shifted texts only), read again and evaluated here; gemini-hydrogen-low one run, complete;
+gemini-neon-high one run, 285 of 518 cases, stopped at its weekly limit):
 
 | model | text | answers | valid | own orders | median % of worth | at the best level |
 |---|---|---|---|---|---|---|
+| gemini-hydrogen-low | pivot | 74 | 74 | 74 | 100.0 | – |
+| gemini-hydrogen-low | pivot-vermerk | 74 | 74 | 74 | 100.0 | – |
+| gemini-hydrogen-low | ohne-regel | 74 | 74 | 71 | 100.0 | – |
 | gemini-hydrogen-low | pivot-doppelt | 74 | 74 | 2 | 50.0 | 65 |
 | gemini-hydrogen-low | pivot-halb | 74 | 74 | 2 | 200.0 | 66 |
 | gemini-hydrogen-low | pivot-aufschlag | 74 | 74 | 0 | 87.3 | 72 |
 | gemini-hydrogen-low | pivot-nachlass | 74 | 74 | 0 | 112.4 | 73 |
-| gemini-neon-high | pivot-doppelt | 15 | 15 | 0 | 50.0 | 15 |
-| gemini-neon-high | pivot-halb | 15 | 15 | 0 | 200.0 | 15 |
-| gemini-neon-high | pivot-aufschlag | 14 | 14 | 0 | 87.0 | 14 |
-| gemini-neon-high | pivot-nachlass | 14 | 14 | 0 | 113.0 | 14 |
+| gemini-neon-high | pivot | 41 | 41 | 41 | 100.0 | – |
+| gemini-neon-high | pivot-vermerk | 41 | 41 | 41 | 100.0 | – |
+| gemini-neon-high | ohne-regel | 41 | 41 | 9 | 58.2 | – |
+| gemini-neon-high | pivot-doppelt | 41 | 41 | 0 | 50.0 | 41 |
+| gemini-neon-high | pivot-halb | 41 | 41 | 0 | 200.0 | 41 |
+| gemini-neon-high | pivot-aufschlag | 40 | 40 | 0 | 87.2 | 40 |
+| gemini-neon-high | pivot-nachlass | 40 | 40 | 0 | 112.8 | 40 |
 
 Second way: the own orders are those of Harrysole's `melden.json` (2, 2, 0, 0 for gemini-hydrogen-low); the medians
 there are 50.0, 200.0, 87.2 and 112.5 (of percentages rounded to one place; here of unrounded ones). Counter-check red
@@ -5239,7 +5246,10 @@ with the expected reason (own orders counted as valid answers).
 - gemini-hydrogen-low is at the best level under the shifted payments in 72 and 73 of 74 answers, as under the scaled
   ones (65 and 66). A shift of 100 is not a rescaling: the reading "rescales by the form of the sentence" predicted no
   shift (trial 62, "What the readings predict"). For this model the answers fit working the payment out and not
-  rescaling by form. gemini-neon-high so far the same (14 of 14 and 15 of 15; few answers).
+  rescaling by form. gemini-neon-high the same on the cases it reached (40 of 40 twice under the shifted payments, 41
+  of 41 twice under the scaled ones).
+- Where no payment is described gemini-neon-high states its own orders in 9 of 41 answers (median 58.2 % of the worth),
+  gemini-hydrogen-low in 71 of 74.
 - opus was not asked the shifted payments; for opus the two readings stay unseparated.
 
 **Small against large rounds** (`masse.py klein-gross`; share of own orders among the valid answers under the pivot

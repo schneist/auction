@@ -6,7 +6,8 @@
     python3 agents/masse.py klein-gross [README]
     python3 agents/masse.py nachziehen [README]
 
-gemini: under the scaled and the shifted pivot payments, how many valid answers of the Gemini models are at the best
+gemini: per text of trial 62, own orders and the median stated worth of the Gemini models, and under the scaled and
+the shifted pivot payments how many valid answers are at the best
 level (kontrolle62.am_besten: 40 to 60 % or 160 to 240 % of the worth; every worth less or plus 100, within 10), read
 again from the raw answers and evaluated here (melden.stated_orders), not taken from Harrysole's melden.json. A model
 that works the payment out is at the best level under both kinds; one that rescales by the form of the sentence only
@@ -40,7 +41,7 @@ import melden  # noqa: E402
 ACHT = ["kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b"]
 CLAUDE = ["haiku", "sonnet", "opus"]
 GEMINI = [("gemini-hydrogen-low", "serie-hydrogen-low"), ("gemini-neon-high", "serie-neon-high")]
-ARME = ["pivot-doppelt", "pivot-halb", "pivot-aufschlag", "pivot-nachlass"]
+ARME = ["pivot", "pivot-vermerk", "ohne-regel", "pivot-doppelt", "pivot-halb", "pivot-aufschlag", "pivot-nachlass"]
 DRAWS, NS = 10000, [5, 10, 20, 40, 74]
 
 
@@ -82,7 +83,7 @@ def gemini(fragen, roh, readme):
                     pct.append(p)
                     best += bool(kontrolle62.am_besten(arm, {"statedValueOfTruePct": round(p, 1)}, true, st))
             med = f"{statistics.median(pct):.1f}" if pct else "–"
-            t.append(f"| {m} | {arm} | {n} | {ok} | {own} | {med} | {best} |")
+            t.append(f"| {m} | {arm} | {n} | {ok} | {own} | {med} | {best if arm in kontrolle62.SKALA or arm in kontrolle62.SCHIEB else '–'} |")
     return pruefen(t, readme)
 
 
