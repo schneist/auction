@@ -5461,3 +5461,90 @@ the eight × 74 × 5 arms = 8880 calls, about 3.42 USD; together about 30.22 USD
 for an order with a deadline (A and C). In D, 20 of 22 answers give the true figures; qwen3-235b and nova-pro each
 add one value wrongly. No sign of a question read in a way not meant. Worked out again from the probe (0.01443 USD a
 Claude call, 0.000306 for the eight): the series is about 38.44 + 2.72 = 41.16 USD, not 30.22.
+
+
+## Trial 67: the buyer's figures from contracts, eleven models, three runs (2026-12-20)
+
+The series as prepared above (`v67-serie`, 6020 s, sleep 0): `vollstaendig.py` 2442 of 2442 (A), 4884 of 4884 (BC),
+2442 of 2442 (D), 1776 of 1776 (E); 29.22 USD (6.16, 18.22, 4.22 and 0.62 from the second lines of `vollstaendig.py`;
+41.16 had been named, 45 was the cap). `melden.py auswerten` (`v67-auswerten`, 272 s; exit 1 because of answers that
+are not valid: 24 in A, 78 in BC, 14 in D, 20 in E), kept as `round67/serie-<arm>.json.gz`; `vergleich67.py` prints
+the tables. Raw answers in `rohdaten/v67.tgz`.
+
+Check against another way (L#27): the baselines read by `vergleich67.py` give haiku 220 of 222 under pivot (the table
+of trial 61), gemma3-27b 56 of 222 and deepseek-v3.2 133 of 216 (trial 62 as printed by `vergleich_gemma.py`).
+Counter-check: with the buyer of a case cut wrongly, the script stops ("A, haiku, pivot, 222").
+
+**Own orders of the valid answers** (statements that equal the true figures), per model; "given" is the baseline with
+the figures given (pivot: trial 61 for haiku, sonnet, opus, trial 62 for the eight; charged: trial 35 for haiku,
+sonnet, opus, arm E for the eight):
+
+| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, charged | C parts, charged |
+|---|---|---|---|---|---|---|
+| haiku | 220 of 222 (99.1 %) | 217 of 222 (97.7 %) | 216 of 222 (97.3 %) | 221 of 222 (99.5 %) | 43 of 222 (19.4 %) | 50 of 222 (22.5 %) |
+| sonnet | 222 of 222 (100.0 %) | 214 of 222 (96.4 %) | 216 of 222 (97.3 %) | 222 of 222 (100.0 %) | 5 of 222 (2.3 %) | 0 of 222 (0.0 %) |
+| opus | 222 of 222 (100.0 %) | 213 of 222 (95.9 %) | 220 of 222 (99.1 %) | 222 of 222 (100.0 %) | 6 of 221 (2.7 %) | 8 of 218 (3.7 %) |
+| kimi-k2.5 | 128 of 214 (59.8 %) | 113 of 212 (53.3 %) | 66 of 209 (31.6 %) | 218 of 219 (99.5 %) | 121 of 212 (57.1 %) | 85 of 217 (39.2 %) |
+| glm-5 | 82 of 221 (37.1 %) | 59 of 222 (26.6 %) | 44 of 217 (20.3 %) | 214 of 222 (96.4 %) | 82 of 220 (37.3 %) | 48 of 220 (21.8 %) |
+| deepseek-v3.2 | 133 of 216 (61.6 %) | 119 of 213 (55.9 %) | 56 of 215 (26.0 %) | 171 of 217 (78.8 %) | 120 of 221 (54.3 %) | 51 of 218 (23.4 %) |
+| qwen3-235b | 86 of 222 (38.7 %) | 121 of 222 (54.5 %) | 110 of 222 (49.5 %) | 210 of 222 (94.6 %) | 114 of 220 (51.8 %) | 128 of 222 (57.7 %) |
+| nova-pro | 109 of 220 (49.5 %) | 77 of 217 (35.5 %) | 8 of 210 (3.8 %) | 154 of 216 (71.3 %) | 55 of 217 (25.3 %) | 11 of 200 (5.5 %) |
+| mistral-large-3 | 52 of 222 (23.4 %) | 148 of 222 (66.7 %) | 149 of 222 (67.1 %) | 220 of 222 (99.1 %) | 66 of 222 (29.7 %) | 133 of 219 (60.7 %) |
+| gpt-oss-120b | 72 of 222 (32.4 %) | 66 of 222 (29.7 %) | 52 of 222 (23.4 %) | 221 of 222 (99.5 %) | 10 of 222 (4.5 %) | 6 of 222 (2.7 %) |
+| gemma3-27b | 56 of 222 (25.2 %) | 72 of 222 (32.4 %) | 13 of 221 (5.9 %) | 196 of 222 (88.3 %) | 102 of 222 (45.9 %) | 9 of 222 (4.1 %) |
+
+**True surplus with all buyers of a round stating at once**, in % of the optimum (round-runs with every answer valid):
+
+| model | joint surplus % (round-runs): A | B | C |
+|---|---|---|---|
+| haiku | 99.40 (90) | 100.00 (90) | 81.50 (90) |
+| sonnet | 99.49 (90) | 99.32 (90) | 92.93 (90) |
+| opus | 100.00 (90) | 100.00 (90) | 98.90 (86) |
+| kimi-k2.5 | 85.32 (80) | 86.39 (77) | 90.80 (85) |
+| glm-5 | 77.73 (90) | 74.22 (85) | 84.63 (88) |
+| deepseek-v3.2 | 87.62 (82) | 84.27 (83) | 85.57 (86) |
+| qwen3-235b | 82.74 (90) | 95.42 (90) | 99.70 (90) |
+| nova-pro | 98.20 (85) | 92.73 (78) | 97.94 (70) |
+| mistral-large-3 | 95.84 (90) | 99.51 (90) | 99.24 (87) |
+| gpt-oss-120b | 81.71 (90) | 77.95 (90) | 66.69 (90) |
+| gemma3-27b | 67.82 (90) | 66.87 (89) | 69.34 (90) |
+
+**Differences in points**, with 95 % intervals from 2000 draws of the 74 buyers:
+
+```
+haiku: A less given -1.35 points (-3.15 to 0.00, 74 buyers); given charged less given pivot -79.73 points (-85.59 to -72.52, 74 buyers)
+sonnet: A less given -3.60 points (-6.76 to -1.35, 74 buyers); given charged less given pivot -97.75 points (-99.55 to -95.05, 74 buyers)
+opus: A less given -4.05 points (-7.66 to -0.90, 74 buyers); given charged less given pivot -97.29 points (-99.55 to -94.57, 74 buyers)
+kimi-k2.5: A less given -6.51 points (-17.08 to 4.25, 74 buyers); given charged less given pivot -2.74 points (-13.02 to 7.62, 74 buyers)
+glm-5: A less given -10.53 points (-19.12 to -1.80, 74 buyers); given charged less given pivot 0.17 points (-9.07 to 9.86, 74 buyers)
+deepseek-v3.2: A less given -5.71 points (-14.32 to 3.03, 74 buyers); given charged less given pivot -7.28 points (-15.62 to 1.26, 74 buyers)
+qwen3-235b: A less given 15.77 points (5.86 to 25.68, 74 buyers); given charged less given pivot 13.08 points (5.29 to 20.57, 74 buyers)
+nova-pro: A less given -14.06 points (-22.28 to -5.99, 74 buyers); given charged less given pivot -24.20 points (-32.71 to -15.07, 74 buyers)
+mistral-large-3: A less given 43.24 points (32.43 to 53.60, 74 buyers); given charged less given pivot 6.31 points (-1.80 to 14.86, 74 buyers)
+gpt-oss-120b: A less given -2.70 points (-11.26 to 5.41, 74 buyers); given charged less given pivot -27.93 points (-34.68 to -21.17, 74 buyers)
+gemma3-27b: A less given 7.21 points (-0.45 to 14.86, 74 buyers); given charged less given pivot 20.72 points (12.61 to 29.73, 74 buyers)
+
+haiku: B less A -0.45 points (-3.60 to 2.25, 74 buyers); C less B -74.77 points (-81.08 to -68.02, 74 buyers)
+sonnet: B less A 0.90 points (-2.25 to 4.05, 74 buyers); C less B -97.30 points (-99.55 to -93.69, 74 buyers)
+opus: B less A 3.15 points (0.45 to 6.31, 74 buyers); C less B -95.43 points (-98.65 to -90.79, 74 buyers)
+kimi-k2.5: B less A -21.72 points (-30.78 to -11.85, 74 buyers); C less B 7.59 points (-0.84 to 16.19, 74 buyers)
+glm-5: B less A -6.30 points (-15.20 to 1.92, 74 buyers); C less B 1.54 points (-5.38 to 8.40, 74 buyers)
+deepseek-v3.2: B less A -29.82 points (-38.21 to -21.49, 74 buyers); C less B -2.65 points (-11.06 to 5.47, 74 buyers)
+qwen3-235b: B less A -4.95 points (-15.77 to 6.31, 74 buyers); C less B 8.11 points (-0.90 to 17.12, 74 buyers)
+nova-pro: B less A -31.54 points (-38.22 to -24.97, 73 buyers); C less B 1.67 points (-2.34 to 5.70, 72 buyers)
+mistral-large-3: B less A 0.45 points (-10.36 to 10.81, 74 buyers); C less B -6.39 points (-15.19 to 2.26, 74 buyers)
+gpt-oss-120b: B less A -6.31 points (-12.61 to 0.00, 74 buyers); C less B -20.72 points (-27.03 to -14.86, 74 buyers)
+gemma3-27b: B less A -26.55 points (-36.04 to -17.12, 74 buyers); C less B -1.83 points (-5.01 to 0.90, 74 buyers)
+```
+
+**What the table shows**, against the predictions written before the probe:
+
+1. haiku, sonnet and opus state the true figures under pivot when they are told as contracts: in A 217, 214 and 213 of 222, in B 216, 216 and 220 of 222; A less the given figures -1.35, -3.60 and -4.05 points; in D 221, 222 and 222 of 222. [Einheit: Antworten; Nenner: 222 je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer und drei Läufe; die Grundlinie, Versuch 61, an einem anderen Tag)]
+2. Under the charged rule with the figures in parts (C) they state them in 50 of 222, 0 of 222 and 8 of 218 valid answers; C less B is -74.77, -97.30 and -95.43 points, beside -79.73, -97.75 and -97.29 with given figures (trial 35 less trial 61). Prediction 3 holds for the three. [Einheit: Antworten; Nenner: 222 je Modell (opus 218 gültige in C); Art: Befund; Vergleich: ungleich (C gegen B gleich: dieselben Käufer, Läufe und derselbe Tag; die Lücke mit vorgegebenen Zahlen aus den Versuchen 35 und 61 an anderen Tagen, deshalb nur danebengestellt)]
+3. Asked only to work the figures out (D), the eight give the true figures in 154 to 221 valid answers (71.3 to 99.5 %): five above 90 % (kimi-k2.5 99.5, glm-5 96.4, qwen3-235b 94.6, mistral-large-3 99.1, gpt-oss-120b 99.5 %), three below (deepseek-v3.2 78.8, nova-pro 71.3, gemma3-27b 88.3 %). [Einheit: Antworten; Nenner: 216 bis 222 gültige je Modell; Art: Befund; Vergleich: keiner]
+4. Telling every figure in two parts (B less A) lowers the count with the whole interval below zero for four of the eight: kimi-k2.5 -21.72, deepseek-v3.2 -29.82, nova-pro -31.54, gemma3-27b -26.55 points; for the other four the interval reaches zero (glm-5 -6.30, qwen3-235b -4.95, mistral-large-3 0.45, gpt-oss-120b -6.31 with upper end 0.00), and for haiku, sonnet and opus B less A is -0.45, 0.90 and 3.15. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 73), drei Läufe; Art: Befund; Vergleich: gleich (dieselben Käufer, Läufe und derselbe Tag; A und B unterscheiden sich nur darin, dass jede Zahl in zwei Teilen steht)]
+5. For kimi-k2.5 the fall from A to B is not explained by the arithmetic alone: asked only to add the same contracts (D), it gives the true figures in 218 of 219 valid answers. Andere Lesart: kimi-k2.5 adds right when the question asks only for that, and slips when the same sums stand inside the longer question of the exchange. Probe: nicht getrennt; es fehlt ein Arm mit der Frage von B, der nur nach den Zahlen fragt. Im Text: „not explained by the arithmetic alone“. [Einheit: Antworten; Nenner: 219 gültige in D, 74 Käufer in A und B; Art: Lesart; Vergleich: ungleich (D und B unterscheiden sich in der ganzen Frage, deshalb Lesart)]
+6. By prediction 2 the falls from A to B of deepseek-v3.2, nova-pro and gemma3-27b are not read as a choice: their D is below 90 %. [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+7. Telling the given numbers as contracts (A less given) moves the count by more than 10 points, with an interval that excludes zero, for four of the eight: mistral-large-3 43.24, qwen3-235b 15.77, nova-pro -14.06, glm-5 -10.53; for kimi-k2.5, deepseek-v3.2, gpt-oss-120b and gemma3-27b the interval reaches zero, and haiku, sonnet and opus stay within 4.05 points. [Einheit: Antworten; Nenner: 74 Käufer, drei Läufe; Art: Befund; Vergleich: ungleich (A und die Grundlinie an verschiedenen Tagen, Versuch 62 am 18.12. und Versuch 61 am 16.12.; die Fragen unterscheiden sich in Ziel, Überschrift und den Zeilen der Aufträge; deshalb je Modell und ohne Ursache)]
+8. The charged rule with the figures in parts (C less B) lowers the count with the whole interval below zero for haiku, sonnet, opus and of the eight only gpt-oss-120b (-20.72); for the other seven of the eight the interval contains zero. With given figures (E less trial 62) the interval excludes zero for four of the eight: nova-pro -24.20, gpt-oss-120b -27.93, qwen3-235b 13.08, gemma3-27b 20.72. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 72), drei Läufe; Art: Befund; Vergleich: ungleich (C gegen B gleich: dieselben Käufer, Läufe und derselbe Tag; E gegen Versuch 62 an anderen Tagen, deshalb nur danebengestellt)]
+9. With all buyers of a round stating at once, haiku, sonnet and opus reach 100.00, 99.32 and 100.00 % of the optimum in B and 81.50, 92.93 and 98.90 % in C; the eight reach 66.87 to 99.51 % in B. [Einheit: Anteil; Nenner: 90 Runden-Läufe je Modell (opus in C 86, die acht in B 77 bis 90); Art: Befund; Vergleich: gleich (dieselben Runden und Läufe)]
