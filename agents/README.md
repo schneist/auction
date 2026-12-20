@@ -5455,3 +5455,9 @@ trial 62, those of D shorter).
 
 **Series, if the probe is clean:** three runs; Claude 3 models × 74 buyers × 4 arms = 2664 calls, about 26.80 USD;
 the eight × 74 × 5 arms = 8880 calls, about 3.42 USD; together about 30.22 USD, to be worked out again from the probe.
+
+**Probe** (2026-12-20, `v67-probe`, 388 s): 104 of 104 calls answered, 0.3707 USD (Claude 0.3463, the eight 0.0245;
+0.27 had been named, 0.50 was the cap). Two answers are not valid, both nova-pro: `waiting` in place of `lateCost`
+for an order with a deadline (A and C). In D, 20 of 22 answers give the true figures; qwen3-235b and nova-pro each
+add one value wrongly. No sign of a question read in a way not meant. Worked out again from the probe (0.01443 USD a
+Claude call, 0.000306 for the eight): the series is about 38.44 + 2.72 = 41.16 USD, not 30.22.
