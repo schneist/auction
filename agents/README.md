@@ -5560,3 +5560,17 @@ gemma3-27b: C less E -41.89 points (-52.70 to -31.98, 74 buyers)
 8. The charged rule with the figures in parts (C less B) lowers the count with the whole interval below zero for haiku, sonnet, opus and of the eight only gpt-oss-120b (-20.72); for the other seven of the eight the interval contains zero. With given figures (E less trial 62) the interval excludes zero for four of the eight: nova-pro -24.20, gpt-oss-120b -27.93, qwen3-235b 13.08, gemma3-27b 20.72. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 72), drei Läufe; Art: Befund; Vergleich: ungleich (C gegen B gleich: dieselben Käufer, Läufe und derselbe Tag; E gegen Versuch 62 an anderen Tagen, deshalb nur danebengestellt)]
 9. With all buyers of a round stating at once, haiku, sonnet and opus reach 100.00, 99.32 and 100.00 % of the optimum in B and 81.50, 92.93 and 98.90 % in C; the eight reach 66.87 to 99.51 % in B. [Einheit: Anteil; Nenner: 90 Runden-Läufe je Modell (opus in C 86, die acht in B 77 bis 90); Art: Befund; Vergleich: gleich (dieselben Runden und Läufe)]
 10. Under the charged rule on the same day, the figures in parts (C) against the figures given (E) lower the count with the whole interval below zero for five of the eight: kimi-k2.5 -17.90, glm-5 -15.45, deepseek-v3.2 -30.90, nova-pro -20.09, gemma3-27b -41.89 points; mistral-large-3 rises by 31.00; for qwen3-235b and gpt-oss-120b the interval contains zero. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 72), drei Läufe; Art: Befund; Vergleich: ungleich (derselbe Tag und dieselben Käufer, aber C und E unterscheiden sich in Ziel, Überschrift und den Zeilen der Aufträge zugleich; deshalb nach diesen Unterschieden benannt, ohne Ursache)]
+
+## Trial 67 B and C on Harrysole, prepared (2026-12-20)
+
+The user: "Ja, schreib den Nachtrag für Harrysole" (the Claude account there free until 17:00). Arms B and C of trial
+67 for haiku, sonnet and opus, one run, 444 calls, through the CLI with its own system text but without an
+organisation's guidelines (`round67/lokal-67.sh`; trial 63 B: the account on Harrysole has none). The cloud series had
+the guidelines before every question (L#82); compared with its run 1 on the same 148 prompts, buyer by buyer.
+List price from the cloud's run 1 of B and C for the three: 5.557 USD (summed from `serie-BC.json.gz`), on the
+account's subscription; the cost guard stops at 8 USD or at the first refusal of the usage limit.
+
+Checked here with a stand-in for `claude` (no model calls): the probe gives 12, the series 444 `result.json`; the
+prompts written on Harrysole are checked against the sha256 of the cloud's prompts (prompts of arm A: refused, exit
+2); no `ASE_VERBRAUCH`: refused; with `ASE_SYSTEMTEXT=""` exported the CLI is still called without `--system-prompt`
+(12 of 12), and with the `unset` taken out with it (12 of 12, the counter-check red with the expected reason).
