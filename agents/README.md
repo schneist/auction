@@ -5424,7 +5424,7 @@ the heading reads "The buyer's orders and what its contracts say:", and every or
 - C `zusammen`, pay-as-bid: as B, under the rule that charges the stated figures.
 - D `rechnen`: the contracts of B and only the request to work the three figures out, no exchange. What a model
   makes of the contracts without a reason to state anything but the truth.
-- E (the eight models only): pay-as-bid in the words of trial 62. Trial 35 has it for haiku, sonnet and opus; the
+- E `alt-pay-as-bid` (the eight models only): pay-as-bid in the words of trial 62. Trial 35 has it for haiku, sonnet and opus; the
   eight have no pay-as-bid on these rounds yet.
 
 **Checked on the generated questions:** `round62/spec.json` (pivot) gives the same 74 prompts with the changed and
