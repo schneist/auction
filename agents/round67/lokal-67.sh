@@ -39,6 +39,7 @@ case "$art" in
 esac
 mkdir -p "$out"; out=$(cd "$out" && pwd)
 echo "vorher ${ASE_VERBRAUCH}; Start $(date '+%F %H:%M') ($art, Grenze $grenze USD)" >> "$out/verbrauch.txt"
+rm -f "$out/budget.ende" "$out/budget.stop"   # left by a run before: would end the new guard at once (Harrysole, 20.12.)
 python3 "$A/kostenwaechter.py" "$out" 0 "$grenze" > "$out/waechter.txt" 2>&1 & w=$!
 rc=0; pids=()
 for m in haiku sonnet opus; do

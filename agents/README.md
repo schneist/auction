@@ -5574,3 +5574,45 @@ Checked here with a stand-in for `claude` (no model calls): the probe gives 12, 
 prompts written on Harrysole are checked against the sha256 of the cloud's prompts (prompts of arm A: refused, exit
 2); no `ASE_VERBRAUCH`: refused; with `ASE_SYSTEMTEXT=""` exported the CLI is still called without `--system-prompt`
 (12 of 12), and with the `unset` taken out with it (12 of 12, the counter-check red with the expected reason).
+
+## Trial 67 B and C on Harrysole: the same prompts in a Claude account without an organisation's guidelines (2026-12-20)
+
+Report of the Harrysole session (ase `CLAUDE_O71_20261218.md`, Antwort zu Nachtrag 2, at `9021c98`); results on the
+auction branch `harrysole-claude-o71-20261220` (`c26bae5`, `agents/round67/harrysole/`), the evaluation copied in as
+`round67/serie-harrysole.json.gz`. CLI 2.1.352. Probe 12 of 12 valid, 0.2628 USD. Series 444 of 444
+(`vollstaendig.py` here too), recounted here with `melden.py auswerten` (exit 0, no invalid answer), 9.15 USD at list
+price on the account's subscription, in three parts (572 s, a few seconds, 1056 s): the cost guard stopped at 8.0465
+USD, the user let the rest run under a limit of 10 USD. **The amount told was too low:** 5.557 USD was the mean of
+the cloud's three runs; its run 1, the one compared with, cost 6.9988 USD (runs 2 and 3: 4.8004 and 4.8717), and
+Harrysole's run 9.15 USD. Use of the account (read by the user): 15:58 session 19 %, week 43 %; 16:15 session 74 %,
+week 48 %; that includes the probe and the Harrysole session; no reading after the end.
+
+`python3 agents/round67/vergleich67h.py agents/round67/serie-harrysole.json.gz`, buyer by buyer against run 1 of the cloud:
+
+| model | rule | buyers in both | Harrysole | cloud run 1 | Harrysole less cloud, points (95 %) |
+|---|---|---|---|---|---|
+| haiku | pivot | 74 | 73 of 74 | 70 of 74 | +4.05 (-1.35 to +10.81) |
+| haiku | pay-as-bid | 74 | 14 of 74 | 16 of 74 | -2.70 (-16.22 to +10.81) |
+| sonnet | pivot | 74 | 72 of 74 | 71 of 74 | +1.35 (-4.05 to +8.11) |
+| sonnet | pay-as-bid | 74 | 1 of 74 | 0 of 74 | +1.35 (+0.00 to +4.05) |
+| opus | pivot | 74 | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) |
+| opus | pay-as-bid | 71 | 4 of 71 | 2 of 71 | +2.82 (-2.82 to +8.45) |
+
+C less B, over the buyers valid under both rules: haiku -79.73 (-87.84 to -70.27) here, -72.97 (-83.78 to -62.16) in
+the cloud's run 1; sonnet -95.95 (-100.00 to -90.54) on both; opus -94.59 (-98.65 to -89.19, 74 buyers) here, -97.18
+(-100.00 to -92.96, 71 buyers) in the cloud.
+
+Median input tokens per call, the cloud's run 1 less Harrysole: haiku 475.0 (pivot) and 476.0 (pay-as-bid), sonnet
+-49.0 and -48.0, opus 319.5 and 320.0 (from the `inputTokens` of both evaluations).
+
+What the counts show (statements for `tools/vorlage-probe.py --von "## Trial 67 B and C on Harrysole"`, L#78):
+
+1. Under pivot with the figures in parts (B), the three state the true figures on Harrysole in 73, 72 and 74 of 74 answers (haiku, sonnet, opus) against 70, 71 and 74 in the cloud's run 1; every interval of the difference holds zero. [Einheit: Antworten; Nenner: 74 Käufer je Modell; Art: Befund; Vergleich: ungleich (Weg: Konto, Fassung der CLI und Richtlinien der Organisation; dieselben 74 Fragen)]
+2. Under pay-as-bid (C) they do so in 14, 1 and 4 of 74 answers (opus 4 of the 71 buyers valid in both) against 16, 0 and 2 in the cloud; C less B is -79.73, -95.95 and -94.59 points here and -72.97, -95.95 and -97.18 in the cloud, every interval below zero on both. [Einheit: Antworten (Zählung) und Anteil (C weniger B in Prozentpunkten); Nenner: 74 Käufer je Modell, opus in der Cloud 71; Art: Befund; Vergleich: ungleich (Weg: Konto, Fassung der CLI und Richtlinien der Organisation; dieselben 74 Fragen)]
+3. The two ways differ in more than the guidelines: the median input of a call is higher in the cloud for haiku (475.0 and 476.0 tokens) and opus (319.5 and 320.0) but lower for sonnet (-49.0 and -48.0), and a text added before the question cannot make the input shorter. So the difference of the two ways is named by the way, not by the guidelines (L#62). [Einheit: Aufrufe (Median der Eingabe-Tokens); Nenner: 74 Aufrufe je Modell und Regel; Art: Befund; Vergleich: ungleich (Weg: Konto, Fassung der CLI und Richtlinien der Organisation)]
+4. One run on Harrysole does not show whether the way changes the counts by less than the run-to-run spread: the cloud's three runs of C for haiku are not compared here. [Einheit: Antworten; Nenner: 74 Käufer je Modell; Art: Grenze; Vergleich: keiner]
+
+After the report, `round67/lokal-67.sh` is committed as executable (it was not; Harrysole started it with `bash`)
+and removes a `budget.ende` or `budget.stop` left by an earlier start before it starts the guard (Harrysole: left after
+the halt, it would have ended the new guard at once). Checked with the stand-in: with a `budget.ende` left in OUT the
+probe gives 12 `result.json` again.

@@ -4,7 +4,7 @@ CLI with its own system text; in the cloud with the organisation's guidelines be
 
     python3 agents/round67/vergleich67h.py HARRYSOLE_MELDEN_JSON
 
-HARRYSOLE_MELDEN_JSON: the melden.json of `melden.py auswerten OUT/fragen67 <serie>` on Harrysole's result.json files.
+HARRYSOLE_MELDEN_JSON: the melden.json (or round67/serie-harrysole.json.gz) of `melden.py auswerten OUT/fragen67 <serie>` on Harrysole's result.json files.
 Compared with run 1 of the cloud series (round67/serie-BC.json.gz), buyer by buyer, over the buyers valid in both (a
 series ended early has fewer). Prints per model and rule the counts of statements equal to the true figures, the
 difference Harrysole less cloud in points with a 95 % interval (2000 draws of the buyers, seeded, as vergleich67.py),
@@ -14,6 +14,7 @@ Checks: Harrysole has only run-1 and only cases of the cloud series; every model
 """
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -28,7 +29,7 @@ def main(argv):
     if len(argv) != 1:
         print(__doc__, file=sys.stderr)
         return 2
-    h = json.loads(Path(argv[0]).read_text())
+    h = json.load(gzip.open(argv[0]) if argv[0].endswith(".gz") else open(argv[0]))
     w = lesen("round67/serie-BC.json.gz")
     faelle = {r["case"] for r in w["rows"]}
     assert {r["run"] for r in h["rows"]} == {"run-1"}, "Harrysole: only run-1 expected"
