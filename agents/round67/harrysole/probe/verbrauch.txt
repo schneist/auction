@@ -1,0 +1,2 @@
+vorher 2026-12-20 15:58, Sitzung 19 %, Woche 43 %; Start 2026-12-20 16:00 (probe, Grenze 0.5 USD)
+Ende 2026-12-20 16:01, 12 result.json, Exit 0; nachher: fehlt

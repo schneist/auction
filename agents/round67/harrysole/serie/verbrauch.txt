@@ -1,0 +1,6 @@
+vorher 2026-12-20 15:58, Sitzung 19 %, Woche 43 %; Start 2026-12-20 16:03 (serie, Grenze 8 USD)
+Ende 2026-12-20 16:12, 371 result.json, Exit 1; nachher: 2026-12-20 16:15, Sitzung 74 %, Woche 48 %
+vorher 2026-12-20 15:58, Sitzung 19 %, Woche 43 %; Start 2026-12-20 16:15 (serie, Grenze 10 USD)
+Ende 2026-12-20 16:15, vom Nutzer gestoppt (Versehen), 373 vollständige result.json, 3 unvollständige beiseitegelegt; nachher: nicht eigens abgelesen
+vorher 2026-12-20 16:15, Sitzung 74 %, Woche 48 %; Start 2026-12-20 16:15 (serie, Grenze 10 USD)
+Ende 2026-12-20 16:33, 444 result.json, Exit 0; nachher: nicht abgelesen (Wochenfenster um 17:00 zurückgesetzt)
