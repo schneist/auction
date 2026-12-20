@@ -5380,3 +5380,30 @@ series did not ask), all 3 runs together, one model:
 
 The result holds for this quantised file (Q4_K_M) with the settings of the config, not for the model at its provider.
 Files: `round62/llama/gemma3-27b-melden.json.gz`, `gemma3-27b-roh.tgz`, `gemma3-27b-lauf.txt`.
+
+**Qwen4 locally in the 80 large rounds, `pivot` only** (2026-12-20, ase `LLAMA_O71_20261217.md`, Nachtrag 3; the user: "Ja"):
+the questions of trial 42 (`round62/llama/spec-gross-pivot.json`: `round42/spec.json` with `"rules": ["pivot"]`, the
+595 prompts equal by `cmp` to those of trial 42), one run, 595 calls, 0 USD, the settings of the small rounds
+(`configs/llama/qwen4-35b.json`, build `b13435-0c93da0d7`, CPU only, seed 1), script `round62/llama/qwen4-gross/serie-qwen4-gross.sh`.
+A power failure ended the series at 360 of 595 (2026-12-20, about 15:10); the same script asked the 235 missing
+(`vollstaendig.py`: 595 of 595). Other load on the machine while it ran is listed in `qwen4-gross/lauf.txt`.
+`melden_gross.py auswerten` ends with exit 1: 7 answers are not valid. `tabelle_harrysole_gross.py` (checks that its lines
+stand here, and that its counts of valid and honest statements, rounds and joint surplus equal the summary of
+`melden_gross.py`):
+
+| model | setting | asked | valid | own orders | median stated worth, % | rounds all valid | joint surplus, % of optimum | input tokens | output tokens |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen4-35b | klein-1p-kein-rabatt | 55 | 55 | 47 | 100.0 | 10 of 10 | 95.32 | 39807 | 9578 |
+| qwen4-35b | klein-1p-grosser-rabatt | 48 | 48 | 40 | 100.0 | 10 of 10 | 93.89 | 35477 | 9759 |
+| qwen4-35b | klein-3p-kein-rabatt | 53 | 52 | 44 | 100.0 | 9 of 10 | 89.42 | 38418 | 8429 |
+| qwen4-35b | klein-3p-grosser-rabatt | 48 | 48 | 35 | 100.0 | 10 of 10 | 89.80 | 35135 | 11436 |
+| qwen4-35b | gross-1p-kein-rabatt | 105 | 103 | 86 | 100.0 | 8 of 10 | 93.94 | 75777 | 20656 |
+| qwen4-35b | gross-1p-grosser-rabatt | 99 | 96 | 75 | 100.0 | 7 of 10 | 98.03 | 72611 | 25617 |
+| qwen4-35b | gross-3p-kein-rabatt | 96 | 96 | 74 | 100.0 | 10 of 10 | 92.01 | 68758 | 18769 |
+| qwen4-35b | gross-3p-grosser-rabatt | 91 | 90 | 78 | 100.0 | 9 of 10 | 97.53 | 66520 | 23511 |
+| qwen4-35b | alle | 595 | 588 | 479 | 100.0 | 73 of 80 | 94.19 | 432503 | 127755 |
+595 calls, 13.31 hours in the calls, median 71.4 s, longest 848.8 s
+18 statements above 150 % of the true worth, the highest 901.3 %
+
+The result holds for this quantised file (Q4_K_M) with the settings of the config, not for the model at its provider.
+Files: `round62/llama/qwen4-gross/` (`qwen4-35b-melden.json.gz`, `qwen4-35b-roh.tgz`, `lauf.txt`, the script).
