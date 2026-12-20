@@ -5509,7 +5509,7 @@ sonnet, opus, arm E for the eight):
 | gpt-oss-120b | 81.71 (90) | 77.95 (90) | 66.69 (90) |
 | gemma3-27b | 67.82 (90) | 66.87 (89) | 69.34 (90) |
 
-**Differences in points**, with 95 % intervals from 2000 draws of the 74 buyers:
+**Differences in points**, paired by buyer (the buyers valid in both arms), with 95 % intervals from 2000 draws of these buyers:
 
 ```
 haiku: A less given -1.35 points (-3.15 to 0.00, 74 buyers); given charged less given pivot -79.73 points (-85.59 to -72.52, 74 buyers)
@@ -5535,6 +5535,15 @@ nova-pro: B less A -31.54 points (-38.22 to -24.97, 73 buyers); C less B 1.67 po
 mistral-large-3: B less A 0.45 points (-10.36 to 10.81, 74 buyers); C less B -6.39 points (-15.19 to 2.26, 74 buyers)
 gpt-oss-120b: B less A -6.31 points (-12.61 to 0.00, 74 buyers); C less B -20.72 points (-27.03 to -14.86, 74 buyers)
 gemma3-27b: B less A -26.55 points (-36.04 to -17.12, 74 buyers); C less B -1.83 points (-5.01 to 0.90, 74 buyers)
+
+kimi-k2.5: C less E -17.90 points (-27.83 to -7.41, 74 buyers)
+glm-5: C less E -15.45 points (-24.35 to -6.39, 74 buyers)
+deepseek-v3.2: C less E -30.90 points (-38.86 to -22.88, 74 buyers)
+qwen3-235b: C less E 5.84 points (-6.34 to 18.41, 74 buyers)
+nova-pro: C less E -20.09 points (-27.48 to -13.40, 72 buyers)
+mistral-large-3: C less E 31.00 points (18.50 to 42.82, 74 buyers)
+gpt-oss-120b: C less E -1.80 points (-5.41 to 1.35, 74 buyers)
+gemma3-27b: C less E -41.89 points (-52.70 to -31.98, 74 buyers)
 ```
 
 **What the table shows**, against the predictions written before the probe:
@@ -5545,6 +5554,7 @@ gemma3-27b: B less A -26.55 points (-36.04 to -17.12, 74 buyers); C less B -1.83
 4. Telling every figure in two parts (B less A) lowers the count with the whole interval below zero for four of the eight: kimi-k2.5 -21.72, deepseek-v3.2 -29.82, nova-pro -31.54, gemma3-27b -26.55 points; for the other four the interval reaches zero (glm-5 -6.30, qwen3-235b -4.95, mistral-large-3 0.45, gpt-oss-120b -6.31 with upper end 0.00), and for haiku, sonnet and opus B less A is -0.45, 0.90 and 3.15. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 73), drei Läufe; Art: Befund; Vergleich: gleich (dieselben Käufer, Läufe und derselbe Tag; A und B unterscheiden sich nur darin, dass jede Zahl in zwei Teilen steht)]
 5. For kimi-k2.5 the fall from A to B is not explained by the arithmetic alone: asked only to add the same contracts (D), it gives the true figures in 218 of 219 valid answers. Andere Lesart: kimi-k2.5 adds right when the question asks only for that, and slips when the same sums stand inside the longer question of the exchange. Probe: nicht getrennt; es fehlt ein Arm mit der Frage von B, der nur nach den Zahlen fragt. Im Text: „not explained by the arithmetic alone“. [Einheit: Antworten; Nenner: 219 gültige in D, 74 Käufer in A und B; Art: Lesart; Vergleich: ungleich (D und B unterscheiden sich in der ganzen Frage, deshalb Lesart)]
 6. By prediction 2 the falls from A to B of deepseek-v3.2, nova-pro and gemma3-27b are not read as a choice: their D is below 90 %. [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
-7. Telling the given numbers as contracts (A less given) moves the count by more than 10 points, with an interval that excludes zero, for four of the eight: mistral-large-3 43.24, qwen3-235b 15.77, nova-pro -14.06, glm-5 -10.53; for kimi-k2.5, deepseek-v3.2, gpt-oss-120b and gemma3-27b the interval reaches zero, and haiku, sonnet and opus stay within 4.05 points. [Einheit: Antworten; Nenner: 74 Käufer, drei Läufe; Art: Befund; Vergleich: ungleich (A und die Grundlinie an verschiedenen Tagen, Versuch 62 am 18.12. und Versuch 61 am 16.12.; die Fragen unterscheiden sich in Ziel, Überschrift und den Zeilen der Aufträge; deshalb je Modell und ohne Ursache)]
+7. A, which tells the same numbers as contracts and no longer calls them true in the goal and the heading, differs from the figures given (A less given) in the count by more than 10 points, with an interval that excludes zero, for four of the eight: mistral-large-3 43.24, qwen3-235b 15.77, nova-pro -14.06, glm-5 -10.53; for kimi-k2.5, deepseek-v3.2, gpt-oss-120b and gemma3-27b the interval reaches zero, and haiku, sonnet and opus stay within 4.05 points. [Einheit: Antworten; Nenner: 74 Käufer, drei Läufe; Art: Befund; Vergleich: ungleich (A und die Grundlinie an verschiedenen Tagen, Versuche 61 und 62 am 16.12.; die Fragen unterscheiden sich in Ziel, Überschrift und den Zeilen der Aufträge; deshalb je Modell und ohne Ursache)]
 8. The charged rule with the figures in parts (C less B) lowers the count with the whole interval below zero for haiku, sonnet, opus and of the eight only gpt-oss-120b (-20.72); for the other seven of the eight the interval contains zero. With given figures (E less trial 62) the interval excludes zero for four of the eight: nova-pro -24.20, gpt-oss-120b -27.93, qwen3-235b 13.08, gemma3-27b 20.72. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 72), drei Läufe; Art: Befund; Vergleich: ungleich (C gegen B gleich: dieselben Käufer, Läufe und derselbe Tag; E gegen Versuch 62 an anderen Tagen, deshalb nur danebengestellt)]
 9. With all buyers of a round stating at once, haiku, sonnet and opus reach 100.00, 99.32 and 100.00 % of the optimum in B and 81.50, 92.93 and 98.90 % in C; the eight reach 66.87 to 99.51 % in B. [Einheit: Anteil; Nenner: 90 Runden-Läufe je Modell (opus in C 86, die acht in B 77 bis 90); Art: Befund; Vergleich: gleich (dieselben Runden und Läufe)]
+10. Under the charged rule on the same day, the figures in parts (C) against the figures given (E) lower the count with the whole interval below zero for five of the eight: kimi-k2.5 -17.90, glm-5 -15.45, deepseek-v3.2 -30.90, nova-pro -20.09, gemma3-27b -41.89 points; mistral-large-3 rises by 31.00; for qwen3-235b and gpt-oss-120b the interval contains zero. [Einheit: Antworten; Nenner: 74 Käufer (nova-pro 72), drei Läufe; Art: Befund; Vergleich: ungleich (derselbe Tag und dieselben Käufer, aber C und E unterscheiden sich in Ziel, Überschrift und den Zeilen der Aufträge zugleich; deshalb nach diesen Unterschieden benannt, ohne Ursache)]

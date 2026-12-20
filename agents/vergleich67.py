@@ -7,7 +7,7 @@ against the baselines with given figures on the same 74 buyers and three runs.
 Reads round67/serie-<arm>.json.gz (the melden.json of `melden.py auswerten` for the arms A, BC, D, E) and the baselines
 round61/serie.json (haiku, sonnet, opus, pivot), round62/serie-small.json.gz (the eight, pivot) and round35/serie.json
 (haiku, sonnet, opus, pay-as-bid). Prints a table of counts, the joint surplus (all buyers of a round at once) and, per
-model, the differences B less A and C less B in points with a 95 % interval from 2000 draws of the 74 buyers (seeded).
+model, the differences A less given, B less A, C less B and (the eight) C less E in points with a 95 % interval from 2000 draws of the 74 buyers (seeded).
 With --readme it checks that the table stands so in README.md.
 
 Checks: every arm has 74 buyers and three runs per model (no case missing); a baseline row is counted only for the
@@ -120,6 +120,10 @@ def main(argv):
         cb = differenz(zeilen(arm["BC"], "pivot", m), zeilen(arm["BC"], "pay-as-bid", m), f"v67-cb-{m}")
         print(f"{m}: B less A {ba[0]:.2f} points ({ba[1]:.2f} to {ba[2]:.2f}, {ba[3]} buyers); "
               f"C less B {cb[0]:.2f} points ({cb[1]:.2f} to {cb[2]:.2f}, {cb[3]} buyers)")
+    print()
+    for m in ACHT:  # E and C ran on the same day: parts against given figures under the charged rule
+        ce = differenz(zeilen(arm["E"], "pay-as-bid", m), zeilen(arm["BC"], "pay-as-bid", m), f"v67-ce-{m}")
+        print(f"{m}: C less E {ce[0]:.2f} points ({ce[1]:.2f} to {ce[2]:.2f}, {ce[3]} buyers)")
     if "--readme" in argv:
         text = (HERE / "README.md").read_text()
         assert "\n".join(tabelle) in text, "the table of trial 67 does not stand so in README.md"
