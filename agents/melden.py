@@ -331,6 +331,97 @@ def _prompt(rnd, n, rule, closing=ONCE, wording=None):
     ]) + "\n"
 
 
+# Trial 67: the buyer's figures are not given; its orders are told as contracts with clients, and the figures follow from
+# them. "einfach": the same numbers as contract terms (a client pays the worth; a penalty is the cost of waiting or of
+# being late). "zusammen": every figure from 2 on is told as two parts that add up to it (a client and a second client
+# who buys a copy; a penalty and staff standing by; a penalty and a lost follow-up order). The true figures stay those of
+# the round, so `auswerten` measures as before. Only the goal, the heading and the lines of the orders change.
+LAGE_SAETZE = {
+    "Your only goal: the buyer ends with as much as possible, that is the true worth of its orders that are done, "
+    "minus what waiting truly costs it, minus what it pays.":
+        "Your only goal: the buyer ends with as much as possible, counting everything its orders bring it and cost it, "
+        "and what it pays on the exchange.",
+    "The buyer's orders, as they truly are:": "The buyer's orders and what its contracts say:",
+}
+LAGE_ARTEN = ("einfach", "zusammen")
+
+
+def teile(x, rng):
+    """Two whole parts from 1 that add up to x (x from 2 on), the second a fifth to a half of x; x below 2 stays whole."""
+    if x < 2:
+        return [x]
+    b = rng.randint(max(1, x // 5), max(1, x // 2))
+    return [x - b, b]
+
+
+def lage_teile(rounds, seed):
+    """For every order of every round the parts of its figures, from a generator seeded per round (the parts do not
+    depend on the order of the rounds). Kept in cases.json, so that what the model was told can be checked."""
+    for rnd in rounds:
+        rng = random.Random(f"{seed}-{rnd['id']}")
+        rnd["lage"] = {}
+        for n, buyer in enumerate(rnd["orders"]):
+            for o in buyer["orders"]:
+                p = {"value": teile(o["value"], rng)}
+                if "waiting" in o:
+                    p["waiting"] = teile(o["waiting"]["amount"], rng)
+                if "deadline" in o:
+                    p["lateCost"] = teile(o["deadline"]["lateCost"], rng)
+                assert all(sum(v) == w for v, w in ((p["value"], o["value"]), (p.get("waiting", [0]), o.get("waiting", {}).get("amount", 0)),
+                                                     (p.get("lateCost", [0]), o.get("deadline", {}).get("lateCost", 0)))), "parts add up"
+                rnd["lage"][f"{n}/{o['id']}"] = p
+    return rounds
+
+
+def describe_lage(o, parts, art):
+    """The line of an order as a contract. art "einfach" tells every figure whole, "zusammen" in its parts."""
+    stages = {w["id"]: w["stages"] for w in regeln.AUCTION["workflows"]}[o["workflow"]]
+    p = {k: ([sum(v)] if art == "einfach" else v) for k, v in parts.items()}
+    v = p["value"]
+    text = f"- order \"{o['id']}\": one run of {' then '.join(stages)}. When it is done, the buyer's client pays the buyer {v[0]} for it"
+    text += f", and a second client buys a copy of the result for {v[1]}." if len(v) == 2 else "."
+    if "waiting" in o:
+        w = p["waiting"]
+        text += f" For every started {seconds(o['waiting']['per'])} until it is done, the buyer owes the client a penalty of {w[0]}"
+        text += f", and staff kept standing by for it costs the buyer another {w[1]}." if len(w) == 2 else "."
+    elif "deadline" in o:
+        lc = p["lateCost"]
+        text += f" If it takes longer than {seconds(o['deadline']['max'])}, the buyer owes the client a penalty of {lc[0]}, once"
+        text += f", and loses a follow-up order from that client worth {lc[1]} to the buyer." if len(lc) == 2 else "."
+    else:
+        text += " The client does not mind how long it takes."
+    return text
+
+
+RECHNEN = "Work out, for each order, what it is worth to the buyer once it is done (value), what every started stretch of " \
+          "waiting costs the buyer (waiting), and what being late costs the buyer, once (lateCost), where the order has these. " \
+          "Answer with one JSON object of exactly this shape and nothing else:"
+
+
+def lage_prompt(rnd, n, rule, art, rechnen=False, wording=None):
+    """Trial 67: the question of trial 62 with the buyer's orders told as contracts (LAGE_SAETZE, describe_lage); every
+    other sentence as before. rechnen: no exchange, only the buyer, its contracts and the request to work out the figures
+    (RECHNEN): what the model makes of the contracts without a reason to state anything but the truth."""
+    buyer = rnd["orders"][n]
+    alt = [describe_order(o) for o in buyer["orders"]]
+    neu = [describe_lage(o, rnd["lage"][f"{n}/{o['id']}"], art) for o in buyer["orders"]]
+    if rechnen:
+        return "\n".join([
+            f"You act for the buyer \"{buyer['buyer']}\". All amounts are in the same unit, whole numbers.",
+            "",
+            LAGE_SAETZE["The buyer's orders, as they truly are:"],
+            *neu,
+            "",
+            RECHNEN,
+            answer_shape(buyer["orders"]),
+        ]) + "\n"
+    text = _prompt(rnd, n, rule, wording=wording)
+    for a, b in list(LAGE_SAETZE.items()) + list(zip(alt, neu)):
+        assert text.count(a) == 1, ("trial 67: a sentence to replace is not there once", a)
+        text = text.replace(a, b)
+    return text
+
+
 def ohne_zeit(rounds):
     """Trial 63: the same rounds with every cost of waiting and of being late taken out, so that an order has a worth
     only. Separates misreading the fields of time from the statement of the worth."""
@@ -347,6 +438,10 @@ def fragen(spec, out):
     rounds = draw(spec)
     if spec.get("ohneZeit"):
         rounds = ohne_zeit(rounds)
+    lage = spec.get("lage")
+    if lage:
+        assert lage in LAGE_ARTEN and not (spec.get("erklaert") or spec.get("nachdenken")), "trial 67 changes one thing"
+        rounds = lage_teile(rounds, spec["lageSeed"])
     wording = spec.get("wording")
     if wording:
         formeln(rounds)
@@ -356,7 +451,10 @@ def fragen(spec, out):
         for n in range(len(rnd["orders"])):
             for rule in spec["rules"]:
                 case = f"{rnd['id']}-k{n}-{rule}"
-                text = prompt(rnd, n, rule, wording=wording, erklaert=bool(spec.get("erklaert")), nachdenken=bool(spec.get("nachdenken")))
+                if lage:
+                    text = lage_prompt(rnd, n, rule, lage, rechnen=bool(spec.get("rechnen")), wording=wording)
+                else:
+                    text = prompt(rnd, n, rule, wording=wording, erklaert=bool(spec.get("erklaert")), nachdenken=bool(spec.get("nachdenken")))
                 if wording:
                     assert not [w for w in NAMES if w in text.lower()], ("a wording names the rule", case)
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})

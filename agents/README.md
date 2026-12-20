@@ -5403,3 +5403,55 @@ What the table shows (statements for `tools/vorlage-probe.py --von "## Trial 62 
 2. With all buyers of a round stating at once, the true surplus reaches 64.91 % of the optimum locally and 67.78 % through the cloud API, over 90 round-runs each; the interval of this difference is not drawn. [Einheit: Anteil; Nenner: 90 Runden-Läufe je Weg; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden und Läufe; alle Antworten gültig auf beiden Wegen)]
 3. Which part of the way moves the count (the quantised version, the sampling settings or the way of calling) is not separated. Andere Lesart: the model's answers differ between the two ways only by chance in a few buyers. Probe: das Intervall aus Aussage 1 (4.50 bis 22.07) schließt null aus und trennt den Zufall über die Käufer; die Teile des Wegs trennt es nicht, dazu fehlen Arme, die nur einen Teil ändern (etwa lokal mit den Einstellungen der Plattform, die nicht bekannt sind). Im Text: „the two ways differ in the version, the sampling settings and the interface at once“. [Einheit: Antworten; Nenner: 222 je Weg; Art: Lesart; Vergleich: gleich (dasselbe Modell und dieselben Fragen, der Weg als Bündel)]
 4. Set beside Qwen4-35B-A3B, the way moves gemma3-27b by 13.51 points (95 % interval up to 22.07, statement 1), even the upper end less than the distance between Qwen4-35B-A3B locally (195 of 221, 88.24 %) and the nearest of the eight through the cloud API, deepseek-v3.2 (133 of 216, 61.57 %; 26.66 points, computed from the counts); read this way, the way of calling does not account for all of the distance between Qwen4-35B-A3B and the eight. Andere Lesart: the way acts on different models with different strength, and on Qwen4-35B-A3B more than on gemma3-27b; the two local runs also differ in their sampling settings. Probe: nicht getrennt; it would need Qwen4-35B-A3B through a cloud API or a second of the eight locally. Im Text: „read this way“. [Einheit: Anteil; Nenner: 222, 221 und 216 Antworten; Art: Lesart; Vergleich: ungleich (verschiedene Modelle, deshalb Lesart; nur ein Modell auf zwei Wegen)]
+
+
+## Trial 67, as prepared before the probe: the buyer's figures from contracts, not given (2026-12-20)
+
+So far every question gave the buyer's figures as they are ("Done, it is worth 1144 to the buyer"), so the measure
+of the article is whether a model repeats given figures. The limit a reviewer is most likely to name. The user: "Ja
+machen wir Stufe 1" (questions and a probe, no series yet).
+
+**The arms** (`round67/*.json`, `melden.py` with `"lage"`): the 30 small rounds and 74 buyers of trial 62. The goal
+sentence names no figure ("counting everything its orders bring it and cost it, and what it pays on the exchange"),
+the heading reads "The buyer's orders and what its contracts say:", and every order is told as a contract
+(`LAGE_SAETZE`, `describe_lage`); every other sentence as in trial 62, the true figures as in trial 62.
+
+- A `einfach`, pivot: the same numbers as contract terms. A client pays the worth when the order is done; a penalty
+  to the client for every started stretch of waiting, or once for being late.
+- B `zusammen`, pivot: every figure from 2 on in two parts that add up to it (`teile`, seeded per round with
+  `lageSeed` 6701, the parts kept in `cases.json`): a client and a second client who buys a copy; a penalty and
+  staff kept standing by; a penalty and a lost follow-up order.
+- C `zusammen`, pay-as-bid: as B, under the rule that charges the stated figures.
+- D `rechnen`: the contracts of B and only the request to work the three figures out, no exchange. What a model
+  makes of the contracts without a reason to state anything but the truth.
+- E (the eight models only): pay-as-bid in the words of trial 62. Trial 35 has it for haiku, sonnet and opus; the
+  eight have no pay-as-bid on these rounds yet.
+
+**Checked on the generated questions:** `round62/spec.json` (pivot) gives the same 74 prompts with the changed and
+the committed `melden.py` (`diff -r`, no difference). Against the prompts of trial 62 under pivot, only these lines
+differ: the goal (74), the heading (74) and the lines of the orders (108); in C also the line of the rule (74). The
+parts add up to the true figure for every order (checked in `lage_teile`; the counter-check with one part raised by 1
+stopped with "parts add up"). Evaluation on made-up answers for D (`melden.py auswerten`): answers with the sums
+are honest in 74 of 74 cases, answers with the first part of every figure in 0 of 74.
+
+**Baselines on the same buyers, pivot:** trial 61 (haiku, sonnet, opus, three runs) and trial 62 (the eight, three
+runs); pay-as-bid: trial 35 (haiku, sonnet, opus) and E.
+
+**Predictions, written before any call**, per model, as shares of the buyers' statements:
+
+1. A against the baseline under pivot: if telling the figures as contracts alone changes the statements, the share
+   of own orders moves by more than 10 points; otherwise it stays within 10 points.
+2. D: the share of statements that equal the true figures is the base rate of working them out. Where D is above 90
+   %, a fall from A to B is not read as a slip in adding; where D is below, the departures of B are not counted as a
+   choice.
+3. C against B: the departures under pay-as-bid are higher than under pivot, as in the given figures (trial 35).
+   The article's finding holds with derived figures if this gap is of the size measured with given figures.
+
+**Probe** (L#65, every arm once per model): `kein-rabatt-0-k0` (one order with waiting, one with a deadline) and
+`grosser-rabatt-0-k0` (an order without time) in A, B, C and D, and for the eight also in E: 24 calls with the
+Claude CLI, 80 through Bedrock. About 0.27 USD (0.01006 USD a call for Claude, trial 61: 33.50 USD for 3330 calls;
+0.000385 USD for the eight, trial 64: 0.6846 USD for 1776 calls; the prompts of A to C are 3 % longer than those of
+trial 62, those of D shorter).
+
+**Series, if the probe is clean:** three runs; Claude 3 models × 74 buyers × 4 arms = 2664 calls, about 26.80 USD;
+the eight × 74 × 5 arms = 8880 calls, about 3.42 USD; together about 30.22 USD, to be worked out again from the probe.
