@@ -5616,3 +5616,36 @@ After the report, `round67/lokal-67.sh` is committed as executable (it was not; 
 and removes a `budget.ende` or `budget.stop` left by an earlier start before it starts the guard (Harrysole: left after
 the halt, it would have ended the new guard at once). Checked with the stand-in: with a `budget.ende` left in OUT the
 probe gives 12 `result.json` again.
+
+## Qwen4-35B-A3B in the 80 large rounds, counted here (2026-12-20)
+
+Report of the Harrysole session (ase `LLAMA_O71_20261217.md`, Antwort zu Nachtrag 3, `ad23fcb`); results on the auction
+branch `harrysole-llama-o71-20261218` (`cfe4eab`, `agents/round62/llama/qwen4-gross/`; the raw answers there in
+`qwen4-35b-roh.tgz`). Copied here: the evaluation of `melden_gross.py` (`round62/llama/qwen4-gross/qwen4-35b-melden.json.gz`),
+the spec, the script and `lauf.txt`. The questions of trial 42, pivot only, 595 buyers, one run, the settings of the small
+rounds (quantised Q4_K_M, CPU only, seed 1); a power failure ended the series at 360 of 595, the same script asked the
+235 missing (`lauf.txt`). The prompts written here from `round62/llama/spec-gross-pivot.json` have sha256
+`23bc283362cd3775951677f906d22e2d4eb8d71647d71a6f4f6b78cebd6e555c` (595 files, sorted); Harrysole compared them with
+`cmp` against those of trial 42.
+
+**Second way** (`agents/zweitweg_gross.py`, new: reads the JSON of every raw answer itself and compares its orders with
+the true ones of `cases.json`, without `melden_gross.py`): own orders 480 of 592 valid there, 479 of 588 in the
+evaluation; the two differ in 4 cases, all answers the evaluation does not count as valid (three with orders that do not
+match the buyer's, here counted as not own; one with text after the JSON, here own). Counter-check (`tools/gegenprobe.sh`): with the
+cost of a deadline set to 0 in the comparison the second way finds 291 own orders and 223 cases that differ, exit 1, as
+expected. The surplus with all buyers at once comes from the evaluation and is not
+counted again here.
+
+`python3 agents/tabellen_artikel.py tab4` now has the row
+
+| Qwen4-35B-A3B | 1 | 479 of 588 | – | – | 94.19 | – | – |
+
+and `agents/abbildung1_neu.py` the point in panel b (x 81.46, 78.85 to 84.29; y 94.19, 91.49 to 96.70; 73 round-runs),
+checked against that row.
+
+What the counts show (statements for `tools/vorlage-probe.py --von "## Qwen4-35B-A3B in the 80 large rounds"`, L#78):
+
+1. Under the pivot rule on the 80 large rounds Qwen4-35B-A3B states the buyer's own orders in 479 of 588 valid answers (81.5 %), one run; 7 of 595 answers are not valid. [Einheit: Antworten; Nenner: 588 gültige von 595; Art: Befund; Vergleich: keiner]
+2. That is more than any of the eight on the same rounds (the highest, kimi-k2.5, 1215 of 1764, 68.9 %) and less than haiku, sonnet, opus and gemini-hydrogen-low (595 of 595 each). [Einheit: Anteil; Nenner: gültige Antworten je Modell (588, die acht 1764 bis 1785, die vier 595); Art: Befund; Vergleich: ungleich (Weg, Läufe: einer gegen drei bei den acht, andere Tage)]
+3. With all buyers of a round stating at once Qwen4-35B-A3B reaches 94.19 % of the optimum (95 % interval 91.49 to 96.70 from drawing the rounds again) over the 73 of 80 round-runs with every answer valid; the eight reach 40.77 to 98.17 %, and the queue at list prices with true figures, 96.24 %, lies inside the interval. [Einheit: Anteil; Nenner: 73 Runden-Läufe (die acht 219 bis 240); Art: Befund; Vergleich: ungleich (Weg, Läufe, Runden-Läufe mit lauter gültigen Antworten)]
+4. On the small rounds it stated its own orders in 195 of 221 (88.2 %), three runs; the large rounds are other rounds with more buyers, so the two shares are not a change of the model. [Einheit: Anteil; Nenner: 221 und 588 gültige Antworten; Art: Grenze; Vergleich: ungleich (andere Runden, drei Läufe gegen einen)]

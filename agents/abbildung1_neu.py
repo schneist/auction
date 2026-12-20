@@ -32,7 +32,8 @@ DRAWS = 2000
 # rendered figure
 LAGE = {("a", "nova-pro"): (8, 16, "start"), ("a", "Qwen4-35B-A3B"): (0, 66, "middle"), ("a", "kimi-k2.5"): (8, 14, "start"),
         ("a", "gpt-oss-120b"): (-8, -6, "end"), ("a", "gemma3-27b"): (-8, 16, "end"),
-        ("b", "nova-pro"): (-8, -6, "end"), ("b", "mistral-large-3"): (8, 16, "start"), ("b", "gpt-oss-120b"): (-8, 16, "end")}
+        ("b", "nova-pro"): (-8, -6, "end"), ("b", "mistral-large-3"): (8, 16, "start"), ("b", "gpt-oss-120b"): (-8, 16, "end"),
+        ("b", "Qwen4-35B-A3B"): (6, 30, "start")}
 
 
 def runde_von(row):
@@ -88,6 +89,7 @@ def punkte():
     out.append(punkt("gemini-hydrogen-low", "tool", g44, "gemini-hydrogen-low", "b"))
     for m in ta.ACHT:
         out.append(punkt(m, "api", ta.lies(f"round62/large/{m}-v42.json.gz"), m, "b"))
+    out.append(punkt("Qwen4-35B-A3B", "local", ta.lies("round62/llama/qwen4-gross/qwen4-35b-melden.json.gz"), "qwen4-35b", "b"))
     return out
 
 
@@ -101,10 +103,14 @@ def pruefen(out):
         if p["panel"] == "b" and p["weg"] == "api":
             d = ta.lies(f"round62/large/{p['name']}-v42.json.gz")
             assert f"{p['y']:.2f}" == ta.ueberschuss(d, p["name"], "pivot"), ("y against Table 4", p["name"])
+        if p["panel"] == "b" and p["weg"] == "local":
+            d = ta.lies("round62/llama/qwen4-gross/qwen4-35b-melden.json.gz")
+            assert f"{p['y']:.2f}" == ta.ueberschuss(d, "qwen4-35b", "pivot"), ("y against Table 4", p["name"])
+            assert f"{p['x']:.1f}" == ta.anteil(d, "qwen4-35b", "pivot"), ("x against Table 4", p["name"])
 
 
 def svg(out, queue):
-    W, H, PW, PH, L, T = 940, 470, 380, 330, 70, 50
+    W, H, PW, PH, L, T = 980, 470, 380, 330, 70, 50
     xmin, xmax, ymin, ymax = 0, 102, 10, 102
     def sx(panel, v):
         return L + (0 if panel == "a" else PW + 90) + (v - xmin) / (xmax - xmin) * PW
@@ -125,7 +131,7 @@ def svg(out, queue):
         s.append(f'<text transform="translate({sx(panel, 0) - 42:.1f},{sy(55):.1f}) rotate(-90)" text-anchor="middle" fill="#191919">surplus, all buyers at once (% of optimum)</text>')
     yq = sy(queue)
     s.append(f'<line x1="{sx("b", 0):.1f}" y1="{yq:.1f}" x2="{sx("b", 100):.1f}" y2="{yq:.1f}" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>')
-    s.append(f'<text x="{sx("b", 2):.1f}" y="{yq + 14:.1f}" fill="#666666">queue at list prices, buyers choose by true figures ({queue:.2f})</text>')
+    s.append(f'<text x="{sx("b", 2):.1f}" y="{yq + 14:.1f}" fill="#666666">queue at list prices, true figures ({queue:.2f})</text>')
     for p in out:
         c = FARBE[p["weg"]]
         s.append(f'<line x1="{sx(p["panel"], p["x_lo"]):.1f}" y1="{sy(p["y"]):.1f}" x2="{sx(p["panel"], p["x_hi"]):.1f}" y2="{sy(p["y"]):.1f}" stroke="{c}" stroke-width="1.5" opacity="0.7"/>')

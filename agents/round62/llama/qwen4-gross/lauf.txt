@@ -1,0 +1,18 @@
+== Teil 1 (Stromausfall am 20.12. gegen 15:10; letzter Eintrag im Systemprotokoll 15:10:35)
+START serie 2026-12-20T07:12:58+01:00, Ergebnisse da: 0
+Tokens je Frage mit Vorlage: 621 bis 854 (gross-1p-grosser-rabatt-1-k6-pivot), Median 700, Summe 432503; Kontext 8192
+bleibt für die Antwort bei der längsten Frage: 7338 Tokens (Grenze der Ausgabe 8000)
+== Teil 2
+START serie 2026-12-20T15:49:38+01:00, Ergebnisse da: 360
+Tokens je Frage mit Vorlage: 621 bis 854 (gross-1p-grosser-rabatt-1-k6-pivot), Median 700, Summe 432503; Kontext 8192
+bleibt für die Antwort bei der längsten Frage: 7338 Tokens (Grenze der Ausgabe 8000)
+ENDE 2026-12-20T21:14:18+01:00 Exit 0 in 19363 s, Ergebnisse 595 von 595, Fehler 0
+dauer 19483 s, schlaf 0 s
+== Nebenlast
+pytest-Fenster 2026-12-20T18:56:33+01:00 bis 2026-12-20T19:00:51+01:00
+Claude-Serie v67h (nur Netz, wenig CPU) 2026-12-20 16:03 bis 16:33; Fragen v67h nice 19 15:57 (2 s); Auswertung v67h nice 19 16:35 bis 16:37
+== Probe
+START probe 2026-12-20T07:04:52+01:00, Ergebnisse da: 0
+Tokens je Frage mit Vorlage: 621 bis 854 (gross-1p-grosser-rabatt-1-k6-pivot), Median 700, Summe 432503; Kontext 8192
+bleibt für die Antwort bei der längsten Frage: 7338 Tokens (Grenze der Ausgabe 8000)
+ENDE 2026-12-20T07:12:17+01:00 Exit 0 in 313 s, Ergebnisse 4 von 4, Fehler 0
