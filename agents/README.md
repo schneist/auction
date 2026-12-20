@@ -5373,3 +5373,33 @@ What the counts show (statements for `tools/vorlage-probe.py --von "## Trials 62
 2. That a model called without a system text and without thinking can state the given figures in most answers shows that these two parts of the way of calling are not sufficient to explain the low counts of the eight. Andere Lesart: Qwen4 states them because it keeps the given figures whatever the payment (84.1 % own orders under twice the payment, median 100.0 %), not because of anything about the way of calling. Probe: nicht getrennt for the eight; both readings fit, and neither says why the eight depart. Im Text: „not sufficient to explain“. [Einheit: Antworten; Nenner: 221; Art: Lesart; Vergleich: ungleich (ein Modell gegen acht andere)]
 3. In the second tool without an organisation's guidelines, opus at its low level states the own orders under the pivot rule in 37 of 37 answers and with no payment described in 35 of 37, and under twice the payment in 1 of 37 (median 50.0 %, 19 answers at exactly 50 %); sonnet at its low level in 37, 37 and 34 of 37 (median 100.0 % under twice the payment). [Einheit: Antworten; Nenner: 37 je Modell und Text; Art: Befund; Vergleich: ungleich (ein Lauf, eine Gruppe, anderes Werkzeug als in Versuch 61 und 63 B; nur nebeneinander)]
 4. With no payment described opus departed in 95 of 222 answers in its own tool without the tool's text and the guidelines (127 of 222 own orders, trial 63 B), but in 2 of 37 in the second tool at the low level; the two arms differ in tool, level of thinking, number of runs and group of rounds, so nothing about the cause of the departures in trial 63 B follows. [Einheit: Antworten; Nenner: 222 und 37; Art: Grenze; Vergleich: ungleich (verschiedene Werkzeuge, Stufen, Läufe und Runden)]
+
+## Trial 62 on Harrysole: gemma3-27b locally, the same model in two ways (2026-12-20)
+
+Report of the Harrysole session (ase `LLAMA_O71_20261217.md`, Antwort zu Nachtrag 2, at `96aa2da`); results on the
+auction branch `harrysole-llama-o71-20261218` (`56fc09f`, `agents/round62/llama/`), the evaluation copied in as
+`round62/llama/gemma3-27b-melden.json.gz`. Recounted here from the 222 raw answers (`gemma3-27b-roh.tgz`) with
+`melden.py auswerten` on the questions of trial 62: every case and run gives the same own orders and gain as the
+session's file.
+
+**gemma-3-27b-it** (GGUF `ggml-org/gemma-3-27b-it-GGUF`, Q4_K_M, llama.cpp build `b13435-0c93da0d7`, CPU only; no system
+text, temperature 1.0, top_p 0.95, top_k 64 from Google's own code, the model page needing a login; at most 8000
+output tokens, seed = run; the questions of trial 62 under `pivot`, JSON only): 30 small rounds, three runs, 222
+calls, 0 USD, 17.05 hours in the calls. Through the cloud API (trial 62): the same questions, three runs, the
+platform's default sampling, flex tier.
+
+`vergleich_gemma.py` prints (and checks with `--readme` that it stands so here):
+
+| gemma3-27b, pivot rule | own orders, no discount | own orders, large discount | own orders, all | all at once, % of optimum |
+|---|---|---|---|---|
+| locally (llama.cpp, Q4_K_M) | 34 of 111 | 52 of 111 | 86 of 222 (38.74 %) | 64.91 (90 round-runs) |
+| cloud API | 24 of 111 | 32 of 111 | 56 of 222 (25.23 %) | 67.78 (90 round-runs) |
+
+difference of own orders, locally less cloud API: 13.51 points, 95 % interval 4.50 to 22.07 (2000 draws of the 74 buyers)
+
+What the table shows (statements for `tools/vorlage-probe.py --von "## Trial 62 on Harrysole: gemma3-27b"`, L#78):
+
+1. gemma3-27b states the buyer's own orders under the pivot rule in 86 of 222 valid answers when called locally and in 56 of 222 through the cloud API, a difference of 13.51 points with a 95 % interval of 4.50 to 22.07 from drawing the 74 buyers again; locally more often in both groups of rounds (34 against 24 of 111 without a discount, 52 against 32 with a large one). [Einheit: Antworten; Nenner: 222 je Weg (74 Käufer, drei Läufe); Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, Fragen und Zahl der Läufe; der Weg unterscheidet sich in Quantisierung, Sampling und Aufruf zugleich)]
+2. With all buyers of a round stating at once, the true surplus reaches 64.91 % of the optimum locally and 67.78 % through the cloud API, over 90 round-runs each; the interval of this difference is not drawn. [Einheit: Anteil; Nenner: 90 Runden-Läufe je Weg; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden und Läufe; alle Antworten gültig auf beiden Wegen)]
+3. Which part of the way moves the count (the quantised version, the sampling settings or the way of calling) is not separated. Andere Lesart: the model's answers differ between the two ways only by chance in a few buyers. Probe: das Intervall aus Aussage 1 (4.50 bis 22.07) schließt null aus und trennt den Zufall über die Käufer; die Teile des Wegs trennt es nicht, dazu fehlen Arme, die nur einen Teil ändern (etwa lokal mit den Einstellungen der Plattform, die nicht bekannt sind). Im Text: „the two ways differ in the version, the sampling settings and the interface at once“. [Einheit: Antworten; Nenner: 222 je Weg; Art: Lesart; Vergleich: gleich (dasselbe Modell und dieselben Fragen, der Weg als Bündel)]
+4. Set beside Qwen4-35B-A3B, the way moves gemma3-27b by 13.51 points, while Qwen4-35B-A3B locally (88.24 %, 195 of 221) lies 49.50 points above qwen3-235b through the cloud API (38.74 %, 86 of 222); read this way, the way of calling does not account for all of the distance between Qwen4-35B-A3B and the eight. Andere Lesart: the way acts on different models with different strength, and on Qwen4-35B-A3B more than on gemma3-27b. Probe: nicht getrennt; it would need Qwen4-35B-A3B through a cloud API or one of the eight locally with more than one model. Im Text: „read this way“. [Einheit: Anteil; Nenner: 222 und 221 Antworten; Art: Lesart; Vergleich: ungleich (verschiedene Modelle, deshalb Lesart; nur ein Modell auf zwei Wegen)]
