@@ -5471,6 +5471,8 @@ The series as prepared above (`v67-serie`, 6020 s, sleep 0): `vollstaendig.py` 2
 are not valid: 24 in A, 78 in BC, 14 in D, 20 in E), kept as `round67/serie-<arm>.json.gz`; `vergleich67.py` prints
 the tables. Raw answers in `rohdaten/v67.tgz`.
 
+Text before the question (L#82): haiku, sonnet and opus were called through `melden.sh` without `ASE_SYSTEMTEXT`, so with the tool's own system text and the organisation's guidelines, as in trial 61. Median input tokens in A against trial 61 under pivot: haiku 5104.5 against 5058, sonnet 4282.5 against 4235.5, opus 4352 against 4305.5 (the prompts of A are about 3 % longer).
+
 Check against another way (L#27): the baselines read by `vergleich67.py` give haiku 220 of 222 under pivot (the table
 of trial 61), gemma3-27b 56 of 222 and deepseek-v3.2 133 of 216 (trial 62 as printed by `vergleich_gemma.py`).
 Counter-check: with the buyer of a case cut wrongly, the script stops ("A, haiku, pivot, 222").
