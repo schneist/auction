@@ -5603,7 +5603,7 @@ the cloud's run 1; sonnet -95.95 (-100.00 to -90.54) on both; opus -94.59 (-98.6
 (-100.00 to -92.96, 71 buyers) in the cloud.
 
 Median input tokens per call, the cloud's run 1 less Harrysole: haiku 475.0 (pivot) and 476.0 (pay-as-bid), sonnet
--49.0 and -48.0, opus 319.5 and 320.0 (from the `inputTokens` of both evaluations).
+-49.0 and -48.0, opus 319.5 and 320.0 (printed by `vergleich67h.py` from the `inputTokens` of both evaluations).
 
 What the counts show (statements for `tools/vorlage-probe.py --von "## Trial 67 B and C on Harrysole"`, L#78):
 

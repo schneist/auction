@@ -8,7 +8,7 @@ HARRYSOLE_MELDEN_JSON: the melden.json (or round67/serie-harrysole.json.gz) of `
 Compared with run 1 of the cloud series (round67/serie-BC.json.gz), buyer by buyer, over the buyers valid in both (a
 series ended early has fewer). Prints per model and rule the counts of statements equal to the true figures, the
 difference Harrysole less cloud in points with a 95 % interval (2000 draws of the buyers, seeded, as vergleich67.py),
-and C less B on each side over the buyers Harrysole has under both rules.
+C less B on each side over the buyers Harrysole has under both rules, and the median input tokens of a call.
 
 Checks: Harrysole has only run-1 and only cases of the cloud series; every model has rows.
 """
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import statistics
 import sys
 from pathlib import Path
 
@@ -69,6 +70,15 @@ def main(argv):
                 continue
             d, lo, hi, n = differenz(p, c, 6750 + CLAUDE.index(m))
             teile.append(f"{name} {d:+.2f} ({lo:+.2f} to {hi:+.2f}, {n} buyers)")
+        print(f"  {m}: " + "; ".join(teile))
+    print()
+    print("Median input tokens per call (input, cache creation and cache read, as melden.py counts them), cloud run 1 less Harrysole:")
+    for m in CLAUDE:
+        teile = []
+        for g in REGELN:
+            a = statistics.median(r["inputTokens"] for r in w["rows"] if r["bidder"] == m and r["rule"] == g and r["run"] == "run-1")
+            b = statistics.median(r["inputTokens"] for r in h["rows"] if r["bidder"] == m and r["rule"] == g)
+            teile.append(f"{g} {a} less {b} = {a - b:+.1f}")
         print(f"  {m}: " + "; ".join(teile))
     return 0
 
