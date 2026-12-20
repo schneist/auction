@@ -1,0 +1,5 @@
+START 2026-12-19T13:42:43+01:00, Ergebnisse da: 0
+2026-12-19T19:28:40+01:00 Lauf 1 fertig in 20711 s, Ergebnisse: 74
+2026-12-20T01:09:41+01:00 Lauf 2 fertig in 20461 s, Ergebnisse: 148
+2026-12-20T06:46:12+01:00 Lauf 3 fertig in 20191 s, Ergebnisse: 222
+ENDE 2026-12-20T06:46:12+01:00 Exit 0, Ergebnisse 222 von 222, Fehler 0

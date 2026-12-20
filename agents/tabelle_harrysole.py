@@ -32,6 +32,8 @@ for b in bidders:
     for g in gruppen:
         for t in TEXTE:
             ids = [c for c, (h, r) in cases.items() if h == g and r == t]
+            if not any((runs / b / c).exists() for c in ids):
+                continue  # text not asked in this series
             rows = [r for r in data["rows"] if r["bidder"] == b and r["case"] in set(ids)]
             ok = [r for r in rows if r.get("statedValueOfTruePct") is not None]
             res = [json.loads(f.read_text()) for c in ids for f in (runs / b / c).glob("run-*/result.json")]

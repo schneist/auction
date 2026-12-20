@@ -5365,3 +5365,18 @@ payment texts for buyer `kein-rabatt-0-k0`, one call each, CPU only, config `con
 (`ggml-org/gemma-3-27b-it-GGUF`, Q4_K_M). One buyer and one run are no measurement; it asks whether a series ends in a
 sensible time. Answers, `melden.json`, the log with memory and `llama-bench`, and the failed attempt with the GPU:
 `round62/llama/gemma3-27b-probe/`. Figures and the projected duration are in the answer there.
+
+**Trial 62 with gemma3-27b locally, `pivot` only** (2026-12-19/20, the user: "Ja"; ase `LLAMA_O71_20261217.md`, Antwort zu
+Nachtrag 2): 74 buyers, 3 runs, 222 calls, 0 USD, with the config of the probe (`round62/llama/serie-gemma3.sh`).
+`vollstaendig.py`: 222 of 222. `tabelle_harrysole.py` (checks that its lines stand here; since now it leaves out texts a
+series did not ask), all 3 runs together, one model:
+
+| model | rounds | text | asked | valid | own orders | median stated worth, % | input tokens | output tokens |
+|---|---|---|---|---|---|---|---|---|
+| gemma3-27b | kein-rabatt | pivot | 111 | 111 | 34 | 100.0 | 64428 | 10178 |
+| gemma3-27b | grosser-rabatt | pivot | 111 | 111 | 52 | 100.0 | 67845 | 10547 |
+222 calls, 17.05 hours in the calls, median 264.4 s, longest 327.2 s
+0 statements above 150 % of the true worth
+
+The result holds for this quantised file (Q4_K_M) with the settings of the config, not for the model at its provider.
+Files: `round62/llama/gemma3-27b-melden.json.gz`, `gemma3-27b-roh.tgz`, `gemma3-27b-lauf.txt`.
