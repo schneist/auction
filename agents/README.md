@@ -5692,3 +5692,15 @@ sampled tokens; Harrysole gave word for word the same answer to the same questio
 other differences of the machine; a probe asking one case twice on EC2 would show whether EC2 is deterministic itself.
 Projection (`tools/dauer-hochrechnen.py`, klein 4 in 237.4 s, gross 4 in 191.9 s, 2 servers, longest case 848.8 s from
 Harrysole): 1190 calls (pay-as-bid and list prices) 30866 s on one machine.
+
+## Trial 68, probe: system text and room to reason crossed (2026-12-21)
+
+As written before any call in `round68/vorab.md` (commit `6329295`; one deviation of implementation recorded there).
+The user: "Ja, starte die Probe für Versuch 68". `v68-probe`, 1186 s: the eight through Bedrock 64 of 64 answers, all
+valid, 0.0601 USD (a0 0.0070, a1 0.0062, a2 0.0273, a3 0.0195); the system text's sha256 `d518c260…` in every answer
+of a1 and a3 and in none of a0 and a2. Qwen4-35B-A3B on EC2 (m7a.4xlarge, eu-north-1c, one machine per system text,
+2 servers): 8 of 8 answers, one not valid (a3, `ohne-regel`: order o1 without a worth); seconds per call 23.72 to 32.01
+without room to reason, 47.16 to 91.49 with it; about 20 minutes of machines, about 0.05 USD. No sign of a question read
+in a way not meant. Projection for the series: Bedrock from the probe's cost per call and cell 13.32 USD; Qwen4
+(`tools/dauer-hochrechnen.py`, groups JSON and reasoning, 2 servers, longest case 848.8 s from Harrysole) 20973 s and
+22211 s on two machines, 12.0 h of machines, 1.88 USD at 0.1566 USD an hour.

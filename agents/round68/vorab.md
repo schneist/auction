@@ -53,4 +53,6 @@ calls on one EC2 machine. The series starts only after the user's "ja" to the co
 
 ## Deviations
 
-(none yet)
+- 2026-12-21, before the probe (implementation, not design): on EC2 one machine per system text (without, with); each
+  asks the cases of a0 and a2 (a1 and a3), the prompts of `round65/spec.json` under their ids with the ending `-a2`,
+  so that both fit in one folder; the evaluation maps them back.
