@@ -662,6 +662,10 @@ def auswerten(out, runs):
             rnd, n = rounds[case["round"]], case["buyer"]
             true_orders = rnd["orders"][n]["orders"]
             for run in sorted((runs / bidder / case["id"]).glob("run-*"), key=lambda p: int(p.name[4:])):
+                if not (run / "result.json").exists():  # trial 68: the call gave no answer (fehler.json), as melden_gross.py
+                    rows.append({"bidder": bidder, "case": case["id"], "rule": case["rule"], "run": run.name,
+                                 "costUsd": None, "inputTokens": 0, "outputTokens": 0, "invalid": "no result"})
+                    continue
                 result = json.loads((run / "result.json").read_text())
                 usage = result.get("usage", {})
                 row = {"bidder": bidder, "case": case["id"], "rule": case["rule"], "run": run.name, "costUsd": result.get("total_cost_usd"),
