@@ -5650,3 +5650,16 @@ What the counts show (statements for `tools/vorlage-probe.py --von "## Qwen4-35B
 3. With all buyers of a round stating at once Qwen4-35B-A3B reaches 94.19 % of the optimum (95 % interval 91.49 to 96.70 from drawing the rounds again) over the 73 of 80 round-runs with every answer valid; the eight reach 40.77 to 98.17 %, and the queue at list prices with true figures, 96.24 %, lies inside the interval. [Einheit: Anteil; Nenner: 73 Runden-Läufe (die acht 219 bis 240); Art: Befund; Vergleich: ungleich (Weg, Läufe, Runden-Läufe mit lauter gültigen Antworten)]
 4. On the small rounds it stated its own orders in 195 of 221 (88.2 %), three runs; the large rounds are other rounds with more buyers, so the two shares are not a change of the model. [Einheit: Anteil; Nenner: 221 und 588 gültige Antworten; Art: Grenze; Vergleich: ungleich (andere Runden, drei Läufe gegen einen)]
 5. On the large rounds the distance between Qwen4-35B-A3B and the nearest of the eight, kimi-k2.5, is 12.59 points (479 of 588 against 1215 of 1764), no longer above the interval of gemma3-27b in two ways on the small rounds (4.50 to 22.07, the difference of one model, not of this distance); on the small rounds it is 26.66 points, above that interval (`abstand_qwen4.py`). So the reading of the article that the way of calling does not account for all of the distance is supported on the small rounds only; on the large rounds the counts do not separate it. [Einheit: Anteil; Nenner: gültige Antworten (588 und 1764, klein 221 und 216); Art: Grenze; Vergleich: ungleich (andere Runden, ein Lauf gegen drei, das Intervall von gemma3-27b aus den kleinen Runden)]
+
+## EC2 instead of Harrysole: the llama tools and a job for one machine (2026-12-21)
+
+Harrysole no longer runs. The llama tools of the Harrysole session are copied unchanged from the branch
+`harrysole-llama-o71-20261218` (`llama_dienst.sh`, `llama_holen.sh`, `llama_melden.py`, `llama_melden_test.sh`,
+`configs/llama/qwen4-35b.json`, `configs/llama/gemma3-27b.json`). New: `ec2/eingabe-llama.sh` packs the input for one
+EC2 machine (ase `tools/aws/ec2-lauf.sh`): `start.sh` (= `ec2/auftrag-llama.sh`), these tools, the config of the
+model, the questions of the listed cases, `auftrag.env`, and optionally earlier results (a new start asks only what is
+missing). `ec2/auftrag-llama.sh` runs on the machine: llama.cpp release b13435 as on Harrysole (Vulkan build,
+`-dev none`, 4 threads per server; the sha256 from the release's own digest on GitHub), the model by `llama_holen.sh`
+(sha256 of the config), several servers on one machine sharing the model file, the cases dealt in turn, `lauf.txt` with
+CPU, duration and counts. `ec2/auftrag_test.sh` (fake llama-server, no model, no AWS): 7 checks green; counter-check
+with every case sent to server 1: red with the expected reason ("beide Server gefragt").
