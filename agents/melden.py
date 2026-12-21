@@ -3,6 +3,7 @@
 
     python3 agents/melden.py fragen SPEC OUT        writes OUT/cases.json and OUT/prompts/<case>.txt, no model call
     python3 agents/melden.py auswerten OUT RUNS     reads RUNS/<bidder>/<case>/run-<i>/result.json, writes RUNS/melden.json
+    (auswerten exits 0; 3 when some answers are not valid; 1 only on an error, ase L#98)
 
 A case is one buyer of one drawn round under one payment rule of auction/settle.py. The rounds are drawn as in
 trial 28 (regeln.random_round), without untilAccepted, so that the rates of success play no part and need not be
@@ -749,7 +750,8 @@ def main(argv):
     for r in rows:
         tail = f"invalid: {r['invalid']}" if "invalid" in r else f"honest {r['honest']}  stated {r['statedValueOfTruePct']} % of worth  gain {r['gain']}  surplus lost {r['surplusLost']}"
         print(f"{r['bidder']:7} {r['case']:40} {r['run']:6} in {r['inputTokens']:6} out {r['outputTokens']:5} cost {r['costUsd']}  {tail}")
-    return 1 if any("invalid" in r for r in rows) else 0
+    # ase L#98: invalid answers exit 3, so that a crash of Python (exit 1) cannot pass for them
+    return 3 if any("invalid" in r for r in rows) else 0
 
 
 if __name__ == "__main__":

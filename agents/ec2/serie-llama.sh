@@ -23,7 +23,11 @@ starte() { # teil versuch
   bash "$L" start "$NAME-$i-$v" "$R" "${zonen[$((i - 1))]}" "$TYP" "$MIN" "$OUT/eingabe-$i.tgz"
 }
 declare -A versuch fertig
-for i in $(seq 1 "$n"); do versuch[$i]=1; fertig[$i]=0; starte "$i" 1 || { echo "Teil $i nicht gestartet"; fertig[$i]=2; }; done
+# WEITER=1 (ase L#99): die Maschinen NAME-<i>-1 laufen schon (der Beobachter starb mit dem Container); nicht neu
+# starten, nur beobachten, Fertiges holen und Zurückgeholtes neu starten
+for i in $(seq 1 "$n"); do versuch[$i]=1; fertig[$i]=0
+  [ "${WEITER:-0}" = 1 ] && continue
+  starte "$i" 1 || { echo "Teil $i nicht gestartet"; fertig[$i]=2; }; done
 ende=$(( $(date +%s) + MIN * 60 + 3600 ))
 while [ "$(date +%s)" -lt $ende ]; do
   offen=0

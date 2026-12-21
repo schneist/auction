@@ -4,6 +4,7 @@ runs its stages on 1 or 3 places and orders may count a stage until it is accept
 
     python3 agents/melden_gross.py fragen SPEC OUT      writes OUT/cases.json and OUT/prompts/<case>.txt, no model call
     python3 agents/melden_gross.py auswerten OUT RUNS   reads RUNS/<bidder>/<case>/run-<i>/result.json, writes RUNS/melden.json
+    (auswerten exits 0; 3 when some answers are not valid; 1 only on an error, ase L#98)
     python3 agents/melden_gross.py raster SPEC FILE      trial 50: which statements of the grid gain under each rule, no model call
 
 SPEC names the spec of trial 40 (`round40`), the payment rules, optionally the round ids to ask (`rounds`, else all
@@ -551,7 +552,8 @@ def main(argv):
         print(f"{r['bidder']:7} {r['case']:45} {r['run']:6} out {r['outputTokens']:5} cost {r['costUsd']}  {tail}")
     for s in summary:
         print(s)
-    return 1 if any("invalid" in r for r in rows) else 0
+    # ase L#98: invalid answers exit 3, so that a crash of Python (exit 1) cannot pass for them
+    return 3 if any("invalid" in r for r in rows) else 0
 
 
 if __name__ == "__main__":
