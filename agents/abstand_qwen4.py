@@ -37,8 +37,9 @@ def main():
     klein = abstand("small rounds", zaehlung(ta.lies("round62/llama/qwen4-35b-melden.json.gz"), "qwen4-35b"),
                     {m: zaehlung(k62, m) for m in ta.ACHT})
     assert f"{klein:.2f}" == "26.66", ("second way: the draft", klein)
-    gross = abstand("large rounds", zaehlung(ta.lies("round62/llama/qwen4-gross/qwen4-35b-melden.json.gz"), "qwen4-35b"),
-                    {m: zaehlung(ta.lies(f"round62/large/{m}-v42.json.gz"), m) for m in ta.ACHT})
+    acht_gross = {m: zaehlung(ta.lies(f"round62/large/{m}-v42.json.gz"), m) for m in ta.ACHT}
+    abstand("large rounds, Harrysole", zaehlung(ta.lies("round62/llama/qwen4-gross/qwen4-35b-melden.json.gz"), "qwen4-35b"), acht_gross)
+    gross = abstand("large rounds, EC2", zaehlung(ta.lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz"), "qwen4-35b"), acht_gross)
     print(f"gemma3-27b in two ways (small rounds): 13.51 points, 95 % interval 4.50 to 22.07; "
           f"the large-round distance {'lies inside' if 4.50 <= gross <= 22.07 else 'lies outside'} it")
     return 0

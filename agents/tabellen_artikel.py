@@ -14,8 +14,8 @@ their low level in a second tool (round66/harrysole/agy-serie-melden.json.gz, on
 tab4, the 80 large rounds (595 buyers): per model, own orders of the valid answers under the three rules, and the true
 surplus as a share of the optimum when all buyers of a round state at once (round-runs with every answer valid).
 haiku, sonnet, opus: trials 42 and 45, one run; gemini-hydrogen-low: trial 44 and round62/gemini (list prices), one
-run; the eight: trial 62 (round62/large), three runs; Qwen4-35B-A3B locally on Harrysole, pivot only, one run
-(round62/llama/qwen4-gross/qwen4-35b-melden.json.gz, its own orders counted again by zweitweg_gross.py).
+run; the eight: trial 62 (round62/large), three runs; Qwen4-35B-A3B locally, llama.cpp on an EC2 machine (21.12.), all
+three rules, one run (round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz, -v45.json.gz).
 
 tab3, the eight on the small rounds under the pivot rule: own orders as a share of the valid answers and the loss when
 all state at once, in trial 62 (JSON only), trial 64 (the costs of time explained) and trial 65 (room to write out
@@ -105,8 +105,12 @@ def tab4():
         a, b = lies(f"round62/large/{m}-v42.json.gz"), lies(f"round62/large/{m}-v45.json.gz")
         t.append(f"| {m} | 3 | {eigen(a, m, 'pivot')} | {eigen(a, m, 'pay-as-bid')} | {eigen(b, m, 'list-price')} | "
                  f"{ueberschuss(a, m, 'pivot')} | {ueberschuss(a, m, 'pay-as-bid')} | {ueberschuss(b, m, 'list-price')} |")
-    q = lies("round62/llama/qwen4-gross/qwen4-35b-melden.json.gz")
-    t.append(f"| Qwen4-35B-A3B | 1 | {eigen(q, 'qwen4-35b', 'pivot')} | – | – | {ueberschuss(q, 'qwen4-35b', 'pivot')} | – | – |")
+    # Qwen4-35B-A3B on EC2 (21.12.), all three rules on one kind of machine, one run; the pivot run on Harrysole
+    # (round62/llama/qwen4-gross/qwen4-35b-melden.json.gz) is a repetition named in the text
+    q, ql = lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz"), lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v45.json.gz")
+    m = "qwen4-35b"
+    t.append(f"| Qwen4-35B-A3B | 1 | {eigen(q, m, 'pivot')} | {eigen(q, m, 'pay-as-bid')} | {eigen(ql, m, 'list-price')} | "
+             f"{ueberschuss(q, m, 'pivot')} | {ueberschuss(q, m, 'pay-as-bid')} | {ueberschuss(ql, m, 'list-price')} |")
     return t
 
 

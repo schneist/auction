@@ -89,7 +89,7 @@ def punkte():
     out.append(punkt("gemini-hydrogen-low", "tool", g44, "gemini-hydrogen-low", "b"))
     for m in ta.ACHT:
         out.append(punkt(m, "api", ta.lies(f"round62/large/{m}-v42.json.gz"), m, "b"))
-    out.append(punkt("Qwen4-35B-A3B", "local", ta.lies("round62/llama/qwen4-gross/qwen4-35b-melden.json.gz"), "qwen4-35b", "b"))
+    out.append(punkt("Qwen4-35B-A3B", "local", ta.lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz"), "qwen4-35b", "b"))
     return out
 
 
@@ -104,7 +104,7 @@ def pruefen(out):
             d = ta.lies(f"round62/large/{p['name']}-v42.json.gz")
             assert f"{p['y']:.2f}" == ta.ueberschuss(d, p["name"], "pivot"), ("y against Table 4", p["name"])
         if p["panel"] == "b" and p["weg"] == "local":
-            d = ta.lies("round62/llama/qwen4-gross/qwen4-35b-melden.json.gz")
+            d = ta.lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz")
             assert f"{p['y']:.2f}" == ta.ueberschuss(d, "qwen4-35b", "pivot"), ("y against Table 4", p["name"])
             assert f"{p['x']:.1f}" == ta.anteil(d, "qwen4-35b", "pivot"), ("x against Table 4", p["name"])
 

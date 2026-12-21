@@ -5759,3 +5759,25 @@ What the counts show (statements for `tools/vorlage-probe.py --von "## Trial 68:
 3. The order of the eight does not stay: Spearman against a0 is 0.69 (a1), 0.28 (a2) and 0.48 (a3); the system text alone moves gemma3-27b by +34.23 and mistral-large-3 by -17.12 points, room to reason nova-pro by -36.82 and qwen3-235b by +25.94. [Einheit: Anteil; Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen)]
 4. Qwen4-35B-A3B, which states its own orders in 89.6 % in a0, falls with the system text (-15.79 points), with room to reason (-32.63) and with both (-40.10), every interval below zero. [Einheit: Anteil; Nenner: 74 Käufer; Art: Befund; Vergleich: gleich (eine Maschine je Systemtext, ein Tag, dieselben Fragen)]
 5. Read this way, a neutral system text and written reasoning, the two parts of the way of calling crossed here, do not bring any of the eight near the 90 % of the models of the tools, and lower the count of the one open model that was near it. Andere Lesart: the text of the Claude tool (about 4300 tokens) or built-in reasoning differ from these two and could still carry the gap. Probe: nicht getrennt; es fehlt Claude ohne Werkzeug (API) oder die acht mit dem Text des Werkzeugs. Im Text: „read this way“. [Einheit: Anteil; Nenner: 8 Modelle und Qwen4, je 74 Käufer; Art: Lesart; Vergleich: ungleich (Claude in früheren Versuchen, anderer Weg)]
+
+## Qwen4-35B-A3B in the 80 large rounds on EC2: pivot, pay-as-bid and list prices (2026-12-21)
+
+The user: "Ja, starte die Serie mit pivot" (all three rules, one run, so that the row of Table 4 comes from one kind of
+machine). Two spot machines m7a.4xlarge in eu-north-1 (AMD EPYC 9R14), llama.cpp b13435, CPU, 2 servers each, the
+settings of Harrysole, the questions of trials 42 (pivot, pay-as-bid; 1190, the 595 of pivot equal to Harrysole's by
+`cmp`) and 45 (list prices; 595). 1782 of 1785 answers; three ran to the limit of the context without an answer (counted
+as not valid). Machines 08:28 to 13:16 UTC. Evaluations `round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz` and
+`-v45.json.gz` (`melden_gross.py auswerten`); second way `zweitweg_gross.py`: the own orders agree in every case valid
+in both; the 13 cases that differ are all answers the evaluation counts as not valid. `tabellen_artikel.py tab4` now
+takes the row of Qwen4-35B-A3B from EC2:
+
+| Qwen4-35B-A3B | 1 | 491 of 588 | 440 of 590 | 438 of 588 | 92.92 | 90.82 | 94.90 |
+
+The median stated worth is 100.0 % of the true worth under each rule. `abstand_qwen4.py` now prints the distance to the
+nearest of the eight on the large rounds for both runs: 12.59 points (Harrysole) and 14.63 points (EC2).
+
+What the counts show (statements for `tools/vorlage-probe.py --von "## Qwen4-35B-A3B in the 80 large rounds on EC2"`, L#78):
+
+1. On EC2 Qwen4-35B-A3B states its own orders in 491 of 588 valid answers under pivot (83.5 %), 440 of 590 under pay-as-bid (74.6 %) and 438 of 588 under list prices (74.5 %), with a median stated worth of 100.0 % under each rule. [Einheit: Antworten; Nenner: gültige Antworten je Regel (588, 590, 588); Art: Befund; Vergleich: gleich (eine Maschinenart, ein Lauf, die Fragen der Versuche 42 und 45)]
+2. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 % (pay-as-bid) and 94.90 % (list prices) of the optimum, over the round-runs with every answer valid (73, 75 and 73). [Einheit: Anteil; Nenner: 73, 75 und 73 Runden-Läufe; Art: Befund; Vergleich: gleich (eine Maschinenart, ein Lauf)]
+3. The pivot run on EC2 and the one on Harrysole give 491 and 479 of 588 own orders; the distance to kimi-k2.5 is 14.63 and 12.59 points, both inside the interval of gemma3-27b in two ways (4.50 to 22.07, small rounds). [Einheit: Anteil; Nenner: 588 gültige Antworten je Lauf, kimi-k2.5 1764; Art: Befund; Vergleich: ungleich (andere Maschine, anderer Tag; dieselben Fragen und Einstellungen)]
