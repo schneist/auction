@@ -56,3 +56,9 @@ calls on one EC2 machine. The series starts only after the user's "ja" to the co
 - 2026-12-21, before the probe (implementation, not design): on EC2 one machine per system text (without, with); each
   asks the cases of a0 and a2 (a1 and a3), the prompts of `round65/spec.json` under their ids with the ending `-a2`,
   so that both fit in one folder; the evaluation maps them back.
+- 2026-12-21, during the series (not design): the two EC2 starts checked the quota at the same moment and both
+  started (11:55 UTC), below the reserve for ducktest; the machine with system text was ended after 2 minutes and
+  started again when there was room (about 12:08). At 19:04 AWS took that spot machine back at 852 of 888 answers; the
+  series started a new one with the 852 and asked the 36 missing. Two answers of gpt-oss-120b in a2 stopped at the limit
+  of 8000 output tokens without text and count as not valid (as in trial 65); `melden.py auswerten` now counts a run
+  without result.json so instead of stopping.

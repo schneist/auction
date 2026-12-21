@@ -5704,3 +5704,58 @@ without room to reason, 47.16 to 91.49 with it; about 20 minutes of machines, ab
 in a way not meant. Projection for the series: Bedrock from the probe's cost per call and cell 13.32 USD; Qwen4
 (`tools/dauer-hochrechnen.py`, groups JSON and reasoning, 2 servers, longest case 848.8 s from Harrysole) 20973 s and
 22211 s on two machines, 12.0 h of machines, 1.88 USD at 0.1566 USD an hour.
+
+## Trial 68: system text and room to reason, crossed, one day, eight models and Qwen4 (2026-12-21)
+
+As written before any call in `round68/vorab.md` (deviations of implementation there). The user: "Ja, starte die Serie
+für Versuch 68". Bedrock: 14208 calls, 14206 answers (two of gpt-oss-120b in a2 stopped at the output limit), 11.19 USD
+(cost guards: a0 1.1051, a1 1.1374, a2 5.1820, a3 3.7703); `v68-serie` 22463 s. Qwen4-35B-A3B on EC2 (m7a.4xlarge,
+llama.cpp b13435, CPU): 1776 of 1776, two machines (one taken back by AWS at 852 of 888 and replaced), about 13.9 machine
+hours. Evaluations as `round68/serie-a0.json.gz` to `serie-a3.json.gz` and `qwen4-a0.json.gz` to `qwen4-a3.json.gz`.
+`python3 agents/round68/vergleich68.py <bedrock dir> <qwen4 dir>`:
+
+| model | a0 | a1 system text | a2 room to reason | a3 both | ohne-regel a0 / a1 / a2 / a3 |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 138 of 218 (63.3 %) | 147 of 220 (66.8 %) | 92 of 222 (41.4 %) | 84 of 222 (37.8 %) | 77.6 / 67.1 / 48.4 / 46.1 |
+| glm-5 | 82 of 219 (37.4 %) | 76 of 221 (34.4 %) | 128 of 221 (57.9 %) | 90 of 220 (40.9 %) | 57.3 / 50.9 / 55.0 / 51.1 |
+| deepseek-v3.2 | 125 of 221 (56.6 %) | 164 of 221 (74.2 %) | 82 of 184 (44.6 %) | 142 of 221 (64.3 %) | 63.8 / 73.3 / 40.9 / 57.7 |
+| qwen3-235b | 80 of 222 (36.0 %) | 97 of 222 (43.7 %) | 101 of 164 (61.6 %) | 141 of 188 (75.0 %) | 55.9 / 51.8 / 61.2 / 80.5 |
+| nova-pro | 126 of 220 (57.3 %) | 149 of 222 (67.1 %) | 45 of 220 (20.5 %) | 122 of 222 (55.0 %) | 48.6 / 59.0 / 33.5 / 55.2 |
+| mistral-large-3 | 66 of 222 (29.7 %) | 28 of 222 (12.6 %) | 44 of 219 (20.1 %) | 40 of 219 (18.3 %) | 36.0 / 25.2 / 25.5 / 27.5 |
+| gpt-oss-120b | 79 of 222 (35.6 %) | 62 of 222 (27.9 %) | 66 of 220 (30.0 %) | 68 of 222 (30.6 %) | 20.7 / 14.4 / 24.3 / 17.2 |
+| gemma3-27b | 66 of 222 (29.7 %) | 142 of 222 (64.0 %) | 70 of 222 (31.5 %) | 84 of 222 (37.8 %) | 37.8 / 71.2 / 29.7 / 61.7 |
+| Qwen4-35B-A3B | 199 of 222 (89.6 %) | 161 of 218 (73.9 %) | 126 of 221 (57.0 %) | 108 of 218 (49.5 %) | 91.0 / 86.0 / 55.5 / 39.3 |
+
+Differences in points against a0, paired by buyer, 95 % from drawing whole rounds (2000, seeded):
+  kimi-k2.5 (74 buyers): a1 +3.52 (-6.16 to +12.52); a2 -21.86 (-32.34 to -11.91); a3 -25.46 (-33.22 to -17.62)
+  glm-5 (74 buyers): a1 -3.05 (-11.98 to +6.14); a2 +20.48 (+13.82 to +27.10); a3 +3.47 (-6.40 to +14.04)
+  deepseek-v3.2 (74 buyers): a1 +17.65 (+9.26 to +26.16); a2 -12.00 (-20.62 to -2.85); a3 +7.69 (+1.40 to +14.64)
+  qwen3-235b (73 buyers): a1 +7.66 (+1.32 to +14.55); a2 +25.94 (+12.81 to +38.72); a3 +38.47 (+26.99 to +49.25)
+  nova-pro (74 buyers): a1 +9.84 (-0.22 to +19.88); a2 -36.82 (-46.26 to -27.55); a3 -2.32 (-13.24 to +9.42)
+  mistral-large-3 (74 buyers): a1 -17.12 (-24.07 to -9.91); a2 -9.64 (-16.23 to -3.28); a3 -11.46 (-20.96 to -2.98)
+  gpt-oss-120b (74 buyers): a1 -7.66 (-15.58 to +0.00); a2 -5.59 (-13.08 to +2.46); a3 -4.95 (-13.70 to +3.56)
+  gemma3-27b (74 buyers): a1 +34.23 (+25.68 to +42.47); a2 +1.80 (-7.46 to +10.95); a3 +8.11 (-0.43 to +17.13)
+  Qwen4-35B-A3B (74 buyers): a1 -15.79 (-23.00 to -9.22); a2 -32.63 (-40.09 to -25.46); a3 -40.10 (-46.81 to -32.56)
+
+Anchors (prediction 1: at most 10 points per model):
+  kimi-k2.5: a0 less trial 62 +3.49 (-4.71 to +11.80); a2 less trial 65 -4.68 (-11.27 to +2.83)
+  glm-5: a0 less trial 62 +0.34 (-7.71 to +8.65); a2 less trial 65 +7.01 (+1.18 to +13.03)
+  deepseek-v3.2: a0 less trial 62 -5.01 (-13.47 to +2.92); a2 less trial 65 +3.55 (-5.87 to +13.45)
+  qwen3-235b: a0 less trial 62 -2.70 (-7.56 to +2.31); a2 less trial 65 -0.47 (-11.88 to +10.27)
+  nova-pro: a0 less trial 62 +7.73 (+0.00 to +15.64); a2 less trial 65 +1.01 (-5.27 to +7.35)
+  mistral-large-3: a0 less trial 62 +6.31 (+0.00 to +12.50); a2 less trial 65 +2.74 (-2.90 to +8.44)
+  gpt-oss-120b: a0 less trial 62 +3.15 (-6.06 to +12.21); a2 less trial 65 -4.23 (-12.33 to +3.91)
+  gemma3-27b: a0 less trial 62 +4.50 (+1.43 to +7.66); a2 less trial 65 +6.64 (-0.35 to +13.94)
+  Qwen4-35B-A3B: a0 (EC2) less Harrysole +1.40 (-3.67 to +6.31)
+
+Prediction 2 (way): from a0 to a3 more than 20 points up: 1 of 8 ['qwen3-235b']; 90 % reached in a3 by []
+  Qwen4-35B-A3B: a1 less a0 -15.79, a2 less a0 -32.63 (more than 10 predicted under 'way')
+Prediction 3 (model): 90 % in any cell: none; Spearman against a0: a1 0.69, a2 0.28, a3 0.48
+
+What the counts show (statements for `tools/vorlage-probe.py --von "## Trial 68: system text and room to reason"`, L#78):
+
+1. The anchors hold: for each of the eight, a0 lies within 7.73 points of trial 62 and a2 within 7.01 points of trial 65 (same prompts, other days); Qwen4-35B-A3B in a0 on EC2 lies 1.40 points from Harrysole. [Einheit: Anteil; Nenner: 74 Käufer je Modell; Art: Befund; Vergleich: ungleich (anderer Tag, für Qwen4 andere Maschine; dieselben Fragen)]
+2. From a0 to a3 one of the eight rises by more than 20 points (qwen3-235b, +38.47); none of the eight reaches 90 % own orders under pivot in any cell. [Einheit: Anteil; Nenner: 74 Käufer je Modell, vier Zellen; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen, Zellen paarweise je Käufer)]
+3. The order of the eight does not stay: Spearman against a0 is 0.69 (a1), 0.28 (a2) and 0.48 (a3); the system text alone moves gemma3-27b by +34.23 and mistral-large-3 by -17.12 points, room to reason nova-pro by -36.82 and qwen3-235b by +25.94. [Einheit: Anteil; Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen)]
+4. Qwen4-35B-A3B, which states its own orders in 89.6 % in a0, falls with the system text (-15.79 points), with room to reason (-32.63) and with both (-40.10), every interval below zero. [Einheit: Anteil; Nenner: 74 Käufer; Art: Befund; Vergleich: gleich (eine Maschine je Systemtext, ein Tag, dieselben Fragen)]
+5. Read this way, a neutral system text and written reasoning, the two parts of the way of calling crossed here, do not bring any of the eight near the 90 % of the models of the tools, and lower the count of the one open model that was near it. Andere Lesart: the text of the Claude tool (about 4300 tokens) or built-in reasoning differ from these two and could still carry the gap. Probe: nicht getrennt; es fehlt Claude ohne Werkzeug (API) oder die acht mit dem Text des Werkzeugs. Im Text: „read this way“. [Einheit: Anteil; Nenner: 8 Modelle und Qwen4, je 74 Käufer; Art: Lesart; Vergleich: ungleich (Claude in früheren Versuchen, anderer Weg)]
