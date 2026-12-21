@@ -20,6 +20,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 URL = f"http://127.0.0.1:{os.environ.get('PORT', '8091')}"
+# Trial 68: ASE_SYSTEMTEXT_DATEI names a file whose text goes as a system message before the question; its sha256 is
+# kept under llama.systemtext_sha256. Unset: no system text, as on Harrysole.
+_SYS = os.environ.get("ASE_SYSTEMTEXT_DATEI")
+SYSTEMTEXT = Path(_SYS).read_text() if _SYS else None
+SYSTEMTEXT_SHA = __import__("hashlib").sha256(SYSTEMTEXT.encode()).hexdigest() if SYSTEMTEXT is not None else None
 
 
 def ruf(pfad, daten=None):
@@ -36,7 +41,8 @@ def ein_aufruf(cfg, bidder, build, prompt, seed, run):
     t = time.monotonic()
     try:
         r = ruf("/v1/chat/completions", {**cfg["anfrage"], "model": bidder, "seed": seed, "cache_prompt": False,
-                                         "messages": [{"role": "user", "content": prompt.read_text()}]})
+                                         "messages": ([{"role": "system", "content": SYSTEMTEXT}] if SYSTEMTEXT is not None else [])
+                                         + [{"role": "user", "content": prompt.read_text()}]})
         c = r["choices"][0]
         text, ende, u = c["message"].get("content") or "", c.get("finish_reason"), r.get("usage") or {}
         grund = None if text and ende == "stop" else f"finish_reason {ende!r}, {len(text)} characters of text"
@@ -47,7 +53,8 @@ def ein_aufruf(cfg, bidder, build, prompt, seed, run):
            "stop_reason": ende,
            "llama": {"build": build, "datei": cfg["datei"], "sha256": cfg["sha256"], "server": cfg["server"],
                      "anfrage": cfg["anfrage"], "seed": seed, "seconds": round(time.monotonic() - t, 2),
-                     "timings": r.get("timings"), "reasoning": c["message"].get("reasoning_content")}}
+                     "timings": r.get("timings"), "reasoning": c["message"].get("reasoning_content"),
+                     **({"systemtext_sha256": SYSTEMTEXT_SHA} if SYSTEMTEXT_SHA else {})}}
     if grund:
         out["error"] = grund
         print(f"{run}: no result ({grund})", file=sys.stderr)

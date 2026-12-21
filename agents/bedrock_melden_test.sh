@@ -14,7 +14,7 @@ class Client:
     def __init__(self, cfg): self.cfg = cfg
     def converse(self, **a):
         log = os.environ["FAKE_LOG"]
-        with open(log, "a") as f: f.write(json.dumps({"model": a["modelId"], "tier": a.get("serviceTier"), "text": a["messages"][0]["content"][0]["text"]}) + "\n")
+        with open(log, "a") as f: f.write(json.dumps({"model": a["modelId"], "tier": a.get("serviceTier"), "text": a["messages"][0]["content"][0]["text"], "system": a.get("system")}) + "\n")
         if "Frage B" in a["messages"][0]["content"][0]["text"]:
             raise Fehler("AccessDeniedException", "model access")
         if not os.path.exists(log + ".gedrosselt"):
@@ -45,4 +45,10 @@ ASE_LAUF=1 ASE_KOSTEN=test "$here/bedrock_melden.sh" 1 "$t/out" "$t/fragen" test
 [ "$(grep -c "fake.model" "$t/log")" = 3 ] || { echo "test: ein zweiter Start darf a nicht noch einmal fragen"; exit 1; }
 "$here/bedrock_melden.sh" 1 "$t/out2" "$t/fragen" test-fake a 2> /dev/null; [ $? = 2 ] || { echo "test: ohne ASE_LAUF muss Exit 2 kommen"; exit 1; }
 ASE_LAUF=1 ASE_KOSTEN= "$here/bedrock_melden.sh" 1 "$t/out2" "$t/fragen" test-fake a 2> /dev/null; [ $? = 2 ] || { echo "test: ohne ASE_KOSTEN muss Exit 2 kommen"; exit 1; }
-echo "bedrock_melden: 10 Proben grün"
+grep -q '"system": null' "$t/log" && ! grep -q '"system": \[' "$t/log" || { echo "test: ohne ASE_SYSTEMTEXT_DATEI darf kein Systemtext mitgehen"; exit 1; }
+# Versuch 68: mit ASE_SYSTEMTEXT_DATEI geht der Text als system mit, seine sha256 steht im Ergebnis
+echo "Du bist ein Agent." > "$t/sys.txt"; h=$(sha256sum "$t/sys.txt" | cut -d' ' -f1)
+ASE_SYSTEMTEXT_DATEI="$t/sys.txt" ASE_LAUF=1 ASE_KOSTEN=test "$here/bedrock_melden.sh" 1 "$t/out3" "$t/fragen" test-fake a 2> /dev/null
+tail -1 "$t/log" | grep -q '"system": \[{"text": "Du bist ein Agent.\\n"}\]' || { echo "test: der Systemtext ging nicht mit"; tail -1 "$t/log"; exit 1; }
+grep -q "\"systemtext_sha256\": \"$h\"" "$t/out3/test-fake/a/run-1/result.json" || { echo "test: sha256 des Systemtexts fehlt im Ergebnis"; exit 1; }
+echo "bedrock_melden: 13 Proben grün"

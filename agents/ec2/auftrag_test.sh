@@ -52,6 +52,13 @@ mkdir -p "$t/ein2" && tar -xzf "$t/e2.tgz" -C "$t/ein2"; sleep 1
 HOME=$t/home MODELLE=$t/modelle HOLEN=0 bash "$t/ein2/start.sh" "$t/ein2" "$t/aus2" > /dev/null; rc2=$?
 pruef "zweiter Start: Exit 0, Ergebnisse übernommen, nichts neu" \
   '[ $rc2 = 0 ] && grep -q "Ergebnisse schon da: 3" "$t/aus2/lauf.txt" && [ "$(stat -c %Y "$t"/aus2/serie/test-ec2/f1/run-1/result.json)" -le $((vorher + 1)) ]'
+# Versuch 68: mit SYSTEMTEXT trägt jede Antwort die sha256 des Textes, lauf.txt nennt sie
+echo "Du bist ein Agent." > "$t/sys.txt"; h=$(sha256sum "$t/sys.txt" | cut -d' ' -f1)
+SYSTEMTEXT="$t/sys.txt" ASE_KOSTEN="0 USD Test" bash "$A/ec2/eingabe-llama.sh" "$t/e3.tgz" test-ec2 1 2 "$t/fragen" "$t/faelle.txt" > /dev/null
+mkdir -p "$t/ein3" && tar -xzf "$t/e3.tgz" -C "$t/ein3"
+HOME=$t/home MODELLE=$t/modelle HOLEN=0 bash "$t/ein3/start.sh" "$t/ein3" "$t/aus4" > /dev/null; rc4=$?
+pruef "mit Systemtext: Exit 0, sha256 in jeder Antwort und in lauf.txt" \
+  '[ $rc4 = 0 ] && [ "$(grep -l "\"systemtext_sha256\": \"$h\"" "$t"/aus4/serie/test-ec2/*/run-1/result.json | wc -l)" = 3 ] && grep -q "Systemtext: $h" "$t/aus4/lauf.txt"'
 echo anders > "$t/modelle/test.gguf"
 HOME=$t/home MODELLE=$t/modelle HOLEN=0 bash "$t/ein/start.sh" "$t/ein" "$t/aus3" > /dev/null 2>&1; rc3=$?
 pruef "falsche Modelldatei: Exit 3" '[ $rc3 = 3 ]'

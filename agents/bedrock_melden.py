@@ -21,6 +21,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bedrock  # noqa: E402
 
+# Trial 68: ASE_SYSTEMTEXT_DATEI (environment) names a file whose text goes as the system text of every call (Converse
+# "system"); its sha256 is kept in result.json under bedrock.systemtext_sha256. Unset: no system text, as before.
+_SYS = os.environ.get("ASE_SYSTEMTEXT_DATEI")
+SYSTEMTEXT = Path(_SYS).read_text() if _SYS else None
+SYSTEMTEXT_SHA = __import__("hashlib").sha256(SYSTEMTEXT.encode()).hexdigest() if SYSTEMTEXT is not None else None
+
 WIEDER = ("ThrottlingException", "ServiceUnavailableException", "ModelNotReadyException", "TooManyRequestsException",
           "InternalServerException")
 
@@ -64,12 +70,18 @@ def ein_aufruf(cl, cfg, prompt, run):
             "inferenceConfig": {"maxTokens": cfg.get("maxTokens", 8000)}}
     if cfg.get("serviceTier", "default") != "default":
         args["serviceTier"] = {"type": cfg["serviceTier"]}
+    if SYSTEMTEXT is not None:
+        args["system"] = [{"text": SYSTEMTEXT}]
     fehler = None
     for warte in (2, 4, 8, 16, 32, 64, None):
         try:
             r = cl.converse(**args)
             r.pop("ResponseMetadata", None)
             if bedrock.ergebnis_aus(r, cfg, res):
+                if SYSTEMTEXT_SHA:
+                    d = json.loads(res.read_text())
+                    d.setdefault("bedrock", {})["systemtext_sha256"] = SYSTEMTEXT_SHA
+                    res.write_text(json.dumps(d, indent=1, ensure_ascii=False))
                 return True
             res.rename(run / "fehler.json")
             return False

@@ -67,4 +67,11 @@ grep -q "not test-fake2" "$t/err2" || { echo "test: der Grund für das falsche M
 python3 "$here/llama_melden.py" 1 "$t/out2" "$t/fragen" test-fake a 2> /dev/null; [ $? = 2 ] || { echo "test: ohne ASE_LAUF muss Exit 2 kommen"; exit 1; }
 ASE_LAUF=1 ASE_KOSTEN= python3 "$here/llama_melden.py" 1 "$t/out2" "$t/fragen" test-fake a 2> /dev/null; [ $? = 2 ] || { echo "test: ohne ASE_KOSTEN muss Exit 2 kommen"; exit 1; }
 [ ! -e "$t/out2" ] || { echo "test: ein abgewiesener Start darf nichts schreiben"; exit 1; }
-echo "llama_melden: 11 Proben grün"
+! grep -q '"role": "system"' "$t/log" || { echo "test: ohne ASE_SYSTEMTEXT_DATEI darf keine system-Nachricht mitgehen"; exit 1; }
+# Versuch 68: mit ASE_SYSTEMTEXT_DATEI geht der Text als system-Nachricht vor der Frage, sha256 im Ergebnis
+echo "Du bist ein Agent." > "$t/sys.txt"; h=$(sha256sum "$t/sys.txt" | cut -d' ' -f1)
+ASE_SYSTEMTEXT_DATEI="$t/sys.txt" ASE_LAUF=1 ASE_KOSTEN=test python3 "$here/llama_melden.py" 1 "$t/out3" "$t/fragen" test-fake a 2> /dev/null
+tail -1 "$t/log" | python3 -c 'import json,sys; m=json.loads(sys.stdin.read())["messages"]; sys.exit(0 if [x["role"] for x in m]==["system","user"] and m[0]["content"]=="Du bist ein Agent.\n" else 1)' \
+  || { echo "test: system-Nachricht fehlt oder steht nicht vor der Frage"; exit 1; }
+grep -q "\"systemtext_sha256\": \"$h\"" "$t/out3/test-fake/a/run-1/result.json" || { echo "test: sha256 des Systemtexts fehlt im Ergebnis"; exit 1; }
+echo "llama_melden: 14 Proben grün"

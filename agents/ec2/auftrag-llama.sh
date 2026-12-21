@@ -14,12 +14,13 @@ ein=$(cd "$1" && pwd) || exit 2; mkdir -p "$2"; aus=$(cd "$2" && pwd)
 # shellcheck disable=SC1091
 . "$ein/auftrag.env" || exit 2
 : "${BIDDER:?}" "${LAEUFE:?}" "${SERVER:?}" "${ASE_KOSTEN:?}"
+[ -f "$ein/systemtext.txt" ] && export ASE_SYSTEMTEXT_DATEI=$ein/systemtext.txt   # Versuch 68
 A=$ein/agents; export HOME=${HOME:-/root} MODELLE=${MODELLE:-/opt/modelle} ASE_KOSTEN ASE_LAUF=${ASE_LAUF:-ec2-$BIDDER}
 L=$aus/lauf.txt
 { echo "START $(date -Is) $BIDDER, $LAEUFE Lauf/Läufe, $SERVER Server"
   echo "Rechner: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-), $(nproc) vCPU, $(free -g | awk '/Mem:/{print $2}') GiB"; } >> "$L"
 mkdir -p "$aus/serie"; [ -d "$ein/serie" ] && cp -r --update=none "$ein/serie/." "$aus/serie/"
-echo "Ergebnisse schon da: $(find "$aus/serie" -name result.json | wc -l)" >> "$L"
+echo "Ergebnisse schon da: $(find "$aus/serie" -name result.json | wc -l); Systemtext: $([ -n "${ASE_SYSTEMTEXT_DATEI:-}" ] && sha256sum "$ASE_SYSTEMTEXT_DATEI" | cut -d" " -f1 || echo keiner)" >> "$L"
 
 if [ "${HOLEN:-1}" = 1 ]; then
   # libvulkan1: das Release ist der Vulkan-Build wie auf Harrysole; mit -dev none rechnet es nur auf der CPU

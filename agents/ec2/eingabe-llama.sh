@@ -22,7 +22,9 @@ n=0; while read -r f; do [ -z "$f" ] && continue
   [ -f "$fragen/prompts/$f.txt" ] || { echo "keine Frage für $f" >&2; exit 2; }
   cp "$fragen/prompts/$f.txt" "$t/fragen/prompts/"; echo "$f" >> "$t/faelle.txt"; n=$((n + 1)); done < "$faelle"
 [ "$n" -gt 0 ] || { echo "FAELLE.txt ist leer" >&2; exit 2; }
+# Versuch 68: SYSTEMTEXT (Umgebung) nennt eine Datei, die als system-Nachricht vor jeder Frage geht (llama_melden.py)
+if [ -n "${SYSTEMTEXT:-}" ]; then cp "$SYSTEMTEXT" "$t/systemtext.txt"; fi
 if [ -n "$bisher" ]; then mkdir -p "$t/serie" && cp -r "$bisher/$bidder" "$t/serie/"; fi
 printf 'BIDDER=%q\nLAEUFE=%q\nSERVER=%q\nASE_KOSTEN=%q\n' "$bidder" "$laeufe" "$server" "$ASE_KOSTEN" > "$t/auftrag.env"
 tar -czf "$ziel" -C "$t" .
-echo "$ziel: $bidder, $n Fälle, $laeufe Lauf/Läufe, $server Server, bisher $(find "$t/serie" -name result.json 2> /dev/null | wc -l) Ergebnisse"
+echo "$ziel: $bidder, $n Fälle, $laeufe Lauf/Läufe, $server Server, Systemtext $([ -f "$t/systemtext.txt" ] && sha256sum "$t/systemtext.txt" | cut -c1-12 || echo keiner), bisher $(find "$t/serie" -name result.json 2> /dev/null | wc -l) Ergebnisse"
