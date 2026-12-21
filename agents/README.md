@@ -5765,8 +5765,9 @@ What the counts show (statements for `tools/vorlage-probe.py --von "## Trial 68:
 The user: "Ja, starte die Serie mit pivot" (all three rules, one run, so that the row of Table 4 comes from one kind of
 machine). Two spot machines m7a.4xlarge in eu-north-1 (AMD EPYC 9R14), llama.cpp b13435, CPU, 2 servers each, the
 settings of Harrysole, the questions of trials 42 (pivot, pay-as-bid; 1190, the 595 of pivot equal to Harrysole's by
-`cmp`) and 45 (list prices; 595). 1782 of 1785 answers; three ran to the limit of the context without an answer (counted
-as not valid). Machines 08:28 to 13:16 UTC. Evaluations `round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz` and
+`cmp`) and 45 (list prices; 595). 1782 of 1785 answers; three, all under pivot, ran to the limit of the context without an answer
+(counted as not valid); not valid in all: 7 (pivot), 5 (pay-as-bid), 7 (list prices). Under pay-as-bid and list
+prices the own orders are 8.93 and 9.01 points fewer than under pivot (computed from the counts). Machines 08:28 to 13:16 UTC. Evaluations `round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz` and
 `-v45.json.gz` (`melden_gross.py auswerten`); second way `zweitweg_gross.py`: the own orders agree in every case valid
 in both; the 13 cases that differ are all answers the evaluation counts as not valid. `tabellen_artikel.py tab4` now
 takes the row of Qwen4-35B-A3B from EC2:
