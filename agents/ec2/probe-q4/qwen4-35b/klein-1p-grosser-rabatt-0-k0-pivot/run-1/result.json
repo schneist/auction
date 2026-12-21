@@ -1,0 +1,53 @@
+{
+ "is_error": false,
+ "result": "```json\n{\n \"orders\": [\n  {\n   \"id\": \"o0\",\n   \"value\": 89\n  },\n  {\n   \"id\": \"o1\",\n   \"value\": 67,\n   \"lateCost\": 284\n  }\n ],\n \"reason\": \"Stating true values ensures the exchange correctly evaluates order feasibility and timing penalties, allowing me to pay only the marginal cost of my presence (VCG) rather than risking overpayment or exclusion due to misrepresentation.\"\n}\n```",
+ "total_cost_usd": 0,
+ "model": "Qwen/Qwen4-35B-A3B Q4_K_M",
+ "usage": {
+  "input_tokens": 762,
+  "output_tokens": 120
+ },
+ "stop_reason": "stop",
+ "llama": {
+  "build": "b13435-0c93da0d7",
+  "datei": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "sha256": {
+   "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+   "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+   "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+  },
+  "server": [
+   "-c",
+   "8192",
+   "--reasoning",
+   "off",
+   "-dev",
+   "none",
+   "-t",
+   "4"
+  ],
+  "anfrage": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0,
+   "presence_penalty": 1.5,
+   "repeat_penalty": 1.0,
+   "max_tokens": 8000
+  },
+  "seed": 1,
+  "seconds": 39.99,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 762,
+   "prompt_ms": 22702.343,
+   "prompt_per_token_ms": 29.793101049868767,
+   "prompt_per_second": 33.56481751685278,
+   "predicted_n": 120,
+   "predicted_ms": 17285.925,
+   "predicted_per_token_ms": 145.25987394957983,
+   "predicted_per_second": 6.884213601528411
+  },
+  "reasoning": null
+ }
+}

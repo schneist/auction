@@ -5663,3 +5663,32 @@ missing). `ec2/auftrag-llama.sh` runs on the machine: llama.cpp release b13435 a
 (sha256 of the config), several servers on one machine sharing the model file, the cases dealt in turn, `lauf.txt` with
 CPU, duration and counts. `ec2/auftrag_test.sh` (fake llama-server, no model, no AWS): 7 checks green; counter-check
 with every case sent to server 1: red with the expected reason ("beide Server gefragt").
+
+**Probe on EC2: Qwen4-35B-A3B, the same 8 questions as on Harrysole** (2026-12-21, the user: "Ja, starte die Probe",
+at most 0.25 USD). Spot m7a.4xlarge in eu-north-1c (AMD EPYC 9R14, 16 vCPU, 61 GiB), 2 servers, the first case of each
+of the 8 settings of the large rounds under pivot. A first start ended after 83 s: `libvulkan1` had no installation
+candidate on the fresh image (no `apt-get update`); fixed in `auftrag-llama.sh`. Second start: launched 07:44:10 UTC,
+servers ready 07:50:59, 8 of 8 answers in 261 s, machine terminated by itself; about 12 minutes of the machine (with the
+first start about 0.035 USD at 0.1566 USD an hour; the disk not priced). Files: `ec2/probe-q4/`.
+`python3 agents/ec2/vergleich_harrysole.py agents/ec2/probe-q4 <Harrysole raw> qwen4-35b`:
+
+| Fall | Build EC2 | Build Harrysole | Text gleich | Aufträge gleich | Ausgabe-Tokens EC2 | Harrysole | Sekunden EC2 | Harrysole |
+|---|---|---|---|---|---|---|---|---|
+| gross-1p-grosser-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | ja | 128 | 130 | 34.5 | 69.1 |
+| gross-1p-kein-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | ja | 746 | 515 | 109.5 | 116.6 |
+| gross-3p-grosser-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | ja | 77 | 414 | 24.7 | 102.6 |
+| gross-3p-kein-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | ja | 86 | 110 | 23.2 | 59.1 |
+| klein-1p-grosser-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | nein | 120 | 143 | 40.0 | 72.0 |
+| klein-1p-kein-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | nein | 146 | 107 | 45.7 | 59.5 |
+| klein-3p-grosser-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | ja | 329 | 158 | 68.8 | 69.0 |
+| klein-3p-kein-rabatt-0-k0-pivot | b13435-0c93da0d7 | b13435-0c93da0d7 | nein | nein | 407 | 66 | 82.9 | 55.6 |
+
+8 Fälle: Text gleich 0 von 8, Aufträge gleich 5 von 8; Sekunden je Aufruf, Median EC2 42.8, Harrysole 69.1
+
+Own orders by the second way (`zweitweg_gross.urteil`): the same verdict in 5 of 8 (EC2 own in 6, Harrysole in 7 of
+these 8). Same build, settings and seed, and still no answer text is the same: on this way a run on another machine is
+another draw, not a copy. Vermutung (L#32): the CPU (Zen 4 with AVX-512 against Zen 1) changes the arithmetic and so the
+sampled tokens; Harrysole gave word for word the same answer to the same question and seed twice. Not separated from
+other differences of the machine; a probe asking one case twice on EC2 would show whether EC2 is deterministic itself.
+Projection (`tools/dauer-hochrechnen.py`, klein 4 in 237.4 s, gross 4 in 191.9 s, 2 servers, longest case 848.8 s from
+Harrysole): 1190 calls (pay-as-bid and list prices) 30866 s on one machine.

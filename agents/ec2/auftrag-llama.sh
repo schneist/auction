@@ -23,7 +23,11 @@ echo "Ergebnisse schon da: $(find "$aus/serie" -name result.json | wc -l)" >> "$
 
 if [ "${HOLEN:-1}" = 1 ]; then
   # libvulkan1: das Release ist der Vulkan-Build wie auf Harrysole; mit -dev none rechnet es nur auf der CPU
-  DEBIAN_FRONTEND=noninteractive apt-get install -y -q libvulkan1 > /dev/null || { echo "libvulkan1 fehlt" >> "$L"; exit 3; }
+  # (auf einem frischen Image ist die Paketliste leer: erst update; beim Start hält oft unattended-upgrades die Sperre)
+  if ! ldconfig -p | grep -q 'libvulkan.so.1 '; then
+    { apt-get -o DPkg::Lock::Timeout=600 update -q && DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y -q libvulkan1; } \
+      >> "$aus/apt.log" 2>&1 || { echo "libvulkan1 nicht installiert (apt.log)" >> "$L"; exit 3; }
+  fi
   prog=$(python3 -c 'import json,os,sys; print(os.path.expanduser(json.load(open(sys.argv[1]))["programm"]))' "$A/configs/llama/$BIDDER.json")
   if [ ! -x "$prog" ]; then
     datei=llama-b13435-bin-ubuntu-vulkan-x64.tar.gz; ziel=$HOME/Programme/llama-b13435; mkdir -p "$ziel"

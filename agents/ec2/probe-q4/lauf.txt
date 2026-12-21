@@ -1,0 +1,9 @@
+START 2026-12-21T07:44:58+00:00 qwen4-35b, 1 Lauf/Läufe, 2 Server
+Rechner:  AMD EPYC 9R14, 16 vCPU, 61 GiB
+Ergebnisse schon da: 0
+Programm: llama-b13435-bin-ubuntu-vulkan-x64.tar.gz, sha256 ee501b9984abf969c13f98bf05b71046f8d15020fcf7049af11bc17769afc2e4
+2026-12-21T07:46:06+00:00 Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf ok
+2026-12-21T07:49:13+00:00 Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf ok
+2026-12-21T07:49:47+00:00 Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf ok
+Server bereit 2026-12-21T07:50:59+00:00
+ENDE 2026-12-21T07:55:20+00:00 Exit 0 in 261 s, Ergebnisse 8 von 8, Fehler 0
