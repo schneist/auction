@@ -5868,6 +5868,7 @@ ase at `e49dc0c`, 130 s. Output of `python3 agents/gebotsflow_modell.py auswerte
 
 USD direct 0.0049, flow 0.0818, together 0.0867; flow 16.55 times direct
 valid answers: direct 15 of 16, flow 0 of 16
+flow runs without an order: 16, of these with an answer of the right form already written: 0
 first call of the flow alone, no cache used (0 tokens from a cache): USD 0.0250 against 0.0049 direct, 5.1 times; dearer in 15 of 16 pairs
 input tokens, median: first call of the flow 5384, direct 618, more by 4750
 fault: the folder of the answer does not exist: 11 (glm-5, gpt-oss-120b, kimi-k2.5, nova-pro)
@@ -5892,4 +5893,55 @@ Changed since: the question lies in the folder of the answer, the goal names the
 a good answer, a wrong form corrected, a short path, the question read again, a wrong form for good (Exit 3, nothing
 submitted). All five end as expected, and a series now starts with this run and stops if one does not. Counter-checks red with the expected reason: question in another folder, so that the
 folder of the answer is missing; the stated value not taken over; the agent step allowed to write in the whole auction;
-an issue that names the true figures. Whether models get through the changed flow is not measured.
+an issue that names the true figures. Whether models get
+through the changed flow is the question of the second probe.
+
+## Bid flow, stage 2: second probe with the corrected flow (2026-12-22)
+
+The user: "Ja, starte die zweite Probe" (at most 0.10 USD, AWS). Only the flow was asked, the same 16 cases as in the
+probe above, auction at `dfb6300`; the direct answers are those of the first probe, half an hour earlier. 91 s with the
+run without a model before it. Output of `python3 agents/gebotsflow_modell.py auswerten OUT/lauf`, raw data on branch
+`rohdaten`, `agents/rohdaten/gebotsflow-probe2.tgz`:
+
+```
+| model | arm | answers | valid | true figures | calls | input tokens | output tokens | seconds | USD |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | direct | 2 | 2 | 0 | 2 | 616 | 100 | 6.4 | 0.0007 |
+| kimi-k2.5 | flow | 2 | 1 | 1 | 6 | 17189 | 790 | 14.3 | 0.0127 |
+| glm-5 | direct | 2 | 2 | 1 | 2 | 592 | 87 | 1.2 | 0.0009 |
+| glm-5 | flow | 2 | 1 | 1 | 4 | 10795 | 747 | 26.1 | 0.0132 |
+| deepseek-v3.2 | direct | 2 | 2 | 0 | 2 | 590 | 74 | 3.5 | 0.0005 |
+| deepseek-v3.2 | flow | 2 | 2 | 1 | 2 | 5679 | 187 | 5.9 | 0.0039 |
+| qwen3-235b | direct | 2 | 2 | 1 | 2 | 615 | 81 | 1.6 | 0.0002 |
+| qwen3-235b | flow | 2 | 2 | 0 | 2 | 5435 | 154 | 5.5 | 0.0013 |
+| nova-pro | direct | 2 | 1 | 0 | 2 | 614 | 76 | 1.5 | 0.0007 |
+| nova-pro | flow | 2 | 2 | 1 | 2 | 5322 | 146 | 4.3 | 0.0047 |
+| mistral-large-3 | direct | 2 | 2 | 2 | 2 | 613 | 92 | 2.8 | 0.0004 |
+| mistral-large-3 | flow | 2 | 2 | 1 | 2 | 5525 | 199 | 4.6 | 0.0031 |
+| gpt-oss-120b | direct | 2 | 2 | 1 | 2 | 645 | 2046 | 14.1 | 0.0013 |
+| gpt-oss-120b | flow | 2 | 2 | 1 | 2 | 5243 | 845 | 9.8 | 0.0013 |
+| gemma3-27b | direct | 2 | 2 | 0 | 2 | 639 | 100 | 2.2 | 0.0002 |
+| gemma3-27b | flow | 2 | 0 | 0 | 8 | 21958 | 681 | 17.7 | 0.0055 |
+
+USD direct 0.0049, flow 0.0457, together 0.0506; flow 9.24 times direct
+valid answers: direct 15 of 16, flow 12 of 16
+flow runs without an order: 4, of these with an answer of the right form already written: 3
+first call of the flow alone, no cache used (0 tokens from a cache): USD 0.0258 against 0.0049 direct, 5.2 times; dearer in 15 of 16 pairs
+input tokens, median: first call of the flow 5424, direct 618, more by 4788
+fault: the folder of the answer does not exist: 0 (none)
+fault: reads the question again, outside its folder: 0 (none)
+fault: answer.json without its folder: 0 (none)
+fault: another term that is not allowed or not readable: 6 (gemma3-27b, glm-5, kimi-k2.5)
+fault: ends without a valid answer: 0 (none)
+missing results: 0
+```
+
+What the second probe shows:
+
+1. Through the flow 12 of 16 answers are valid, 15 of 16 directly. The four lost ones are both of gemma3-27b, one of glm-5 and one of kimi-k2.5; the direct one is of nova-pro. [Einheit: Antworten; Nenner: 16 Paare aus Modell und Käufer; Art: Probe; Vergleich: gleich (dieselben 16 Fragen, direkter Aufruf)]
+2. In 3 of the 4 lost runs an answer of the right form was already written with the first call; the model had left out the closing Done, ase asked again, and the attempts ran out. In the fourth glm-5 wrote prose instead of a term three times. [Einheit: Läufe; Nenner: 4 Läufe ohne Gebot von 16; Art: Probe; Vergleich: keiner]
+3. The flow costs 0.0457 USD against 0.0049 directly; its first call alone 0.0258, dearer in 15 of 16 pairs, no cache used. [Einheit: Betrag (USD); Nenner: 16 Paare aus Modell und Käufer; Art: Probe; Vergleich: gleich (dieselben 16 Fragen, direkter Aufruf; beide Wege ohne Cache)]
+
+Changed since: `roundsPerHole` is 1, so an answer without a closing Done goes to the check at once; the run without a
+model has it as a sixth case (counter-check: without the setting it needs 2 calls and is red). Not asked again with
+models. With two buyers a model the counts of true figures say nothing about whether the way changes what is stated.

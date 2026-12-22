@@ -32,6 +32,7 @@ import bedrock_melden  # noqa: E402
 import gebotsflow  # noqa: E402
 import melden  # noqa: E402
 
+# roundsPerHole 1: an answer written without a closing Done goes to the check at once, not into another round (second probe)
 CALLS, NESTING, WORKERS = 4, 2, 3   # model calls of one flow at most; levels ase allows (its schema grows with them); jobs at a time
 KEYS = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN")
 
@@ -130,7 +131,7 @@ def start(out, which, models):
         ws = out / "ws" / m   # a workspace a model: the folders of the orders are named after the buyer
         if not ws.exists():
             shutil.copytree(ws0, ws)
-        gebotsflow.dump(ws / f"ase/runner-{m}.json", {**base, "nestingLimit": NESTING, "limits": {**base["limits"], "maxModelCalls": CALLS},
+        gebotsflow.dump(ws / f"ase/runner-{m}.json", {**base, "nestingLimit": NESTING, "limits": {**base["limits"], "maxModelCalls": CALLS, "roundsPerHole": 1},
                         "model": {"provider": "bedrock", "model": cfg["modelId"], "endpoint": f"https://bedrock-runtime.{cfg['region']}.amazonaws.com",
                                   "maxTokens": cfg["maxTokens"], "serviceTier": cfg["serviceTier"]}})
     clients = {m: bedrock_melden.client(cfg) for m, cfg in cfgs.items()}
@@ -180,7 +181,7 @@ def dry(out):
     fix = {"type": "Seq", "steps": [{"type": "EditFile", "path": folder + "answer.json", "expectedOld": bad, "replacement": good}, {"type": "Done", "summary": "fixed"}]}
     read = {"type": "ReadFile", "path": folder + "question.txt"}
     cases = {"good": ([write(good)], 0, 1), "wrong form, then corrected": ([write(bad), fix], 0, 2), "short path, then the full one": ([write(good, "answer.json"), write(good)], 0, 2),
-             "question read again": ([read, write(good)], 0, 2), "wrong form for good": ([write(bad), {"type": "Done", "summary": "no"}, {"type": "Done", "summary": "no"}], 3, 3)}
+             "written, but no Done": ([write(good)["steps"][0]], 0, 1), "question read again": ([read, write(good)], 0, 2), "wrong form for good": ([write(bad), {"type": "Done", "summary": "no"}, {"type": "Done", "summary": "no"}], 3, 3)}
     base, wrong = json.loads((ROOT / "ase/runner.json").read_text()), 0
     for i, (name, (terms, exit_, calls)) in enumerate(cases.items()):
         left = list(terms)
@@ -201,7 +202,7 @@ def dry(out):
         gebotsflow.prepare(out / str(i))
         ws, rec = out / str(i) / "ws", out / str(i) / "record"
         write_question(ws, rnd, buyer, "a question")
-        gebotsflow.dump(ws / "ase/runner-dry.json", {**base, "nestingLimit": NESTING, "limits": {**base["limits"], "maxModelCalls": CALLS},
+        gebotsflow.dump(ws / "ase/runner-dry.json", {**base, "nestingLimit": NESTING, "limits": {**base["limits"], "maxModelCalls": CALLS, "roundsPerHole": 1},
                         "model": {"provider": "ollama", "model": "stand-in", "endpoint": f"http://127.0.0.1:{server.server_port}"}})
         rec.mkdir(parents=True, exist_ok=True)
         through_flow(ws, rec, "dry", {"preisIn": 0, "preisOut": 0}, rnd, buyer, {}, out / f"{i}.json")
@@ -244,6 +245,7 @@ def evaluate(out):
     print(f"\nUSD direct {total['direct']:.4f}, flow {total['flow']:.4f}, together {sum(total.values()):.4f}" +
           (f"; flow {total['flow'] / total['direct']:.2f} times direct" if total["direct"] else ""))
     print(f"valid answers: direct {through['direct'][0]} of {through['direct'][1]}, flow {through['flow'][0]} of {through['flow'][1]}")
+    left_behind(out, spec, buyers)
     first_calls(out, spec, buyers)
     print(f"missing results: {missing}")
     return 3 if missing else 0
@@ -252,6 +254,20 @@ def evaluate(out):
 FAULTS = (("the folder of the answer does not exist", r"write .*Fehler: Das Verzeichnis für"), ("reads the question again, outside its folder", r"rejected .*question"),
           ("answer.json without its folder", r"rejected .*Pfad „answer\.json“"), ("another term that is not allowed or not readable", r"rejected "),
           ("ends without a valid answer", r"verify nicht bestanden"))
+
+
+def left_behind(out, spec, buyers):
+    """Runs without an order whose folder nevertheless holds an answer of the right form."""
+    lost = have = 0
+    for m in spec["models"]:
+        for k in spec["buyers"]:
+            rnd, b = buyers[k]
+            p, a = out / "results" / f"{m}.{rnd}.{b['buyer']}.flow.json", out / "ws" / m / "auctions" / rnd
+            if p.exists() and json.loads(p.read_text())["stated"] is None:
+                lost += 1
+                have += subprocess.run([sys.executable, ROOT / "bin/auction.py", "check-answer", a / "auction.json", a / "contracts" / f"{b['buyer']}.json",
+                                        a / "answers" / b["buyer"] / "answer.json"], capture_output=True).returncode == 0
+    print(f"flow runs without an order: {lost}, of these with an answer of the right form already written: {have}")
 
 
 def first_calls(out, spec, buyers):
