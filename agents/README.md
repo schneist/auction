@@ -6397,3 +6397,34 @@ a rounded zero.
 8. List prices reach more than pay-as-bid for 2 of the eight (qwen3-235b, gemma3-27b), less for 4 (kimi-k2.5, deepseek-v3.2, nova-pro, mistral-large-3), and 2 are not separated (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
 9. A cost of time is understated less often under list prices than under the pivot rule by 6 of the eight: the 4 models of statement 1, and deepseek-v3.2 (16.0 against 24.3 %) and nova-pro (8.0 against 9.3), for which list prices reach less (`agents/intervalle.py`). [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
 10. A worth is understated under pay-as-bid within 5.5 points of the pivot rule by 7 of the eight, and by gpt-oss-120b 27.9 points more often (`agents/intervalle.py`). [Einheit: Antworten; Nenner: 1749 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
+
+## The control payments without a grid, who states less than the worth, and tables for the supplementary material (2026-12-22)
+
+After an independent reading of Appendix A and Section 6.2 of the article. No model calls. The reader counted the control
+payments with a script of their own; `kontrollen_genau.py` is written anew here and gives the same counts, and the same as the
+grid of `melden.py` (73, 74, 74 and 74 best; 16 and 5 not). `kontrollen_genau.py agents/README.md` (14 s) checks these lines:
+
+invented order: one order worth 500 pays 100; with a second one stated at 1 the same buyer pays 80
+worth below the surcharge: b's order worth 10, stated at 1, is done under 100 more and leaves b -70; staying away leaves 0
+pivot-doppelt: grosser-rabatt-11 buyer 0 keeps 385 with the statement of the corollary, 391 at best, 391 with the true figures
+| payment | statement of the corollary is a best one | true figures are not |
+|---|---|---|
+| pivot-doppelt | 73 of 74 | 16 of 74 |
+| pivot-halb | 74 of 74 | 5 of 74 |
+| pivot-aufschlag | 74 of 74 | 6 of 74 |
+| pivot-nachlass | 74 of 74 | 2 of 74 |
+buyers with an order worth 100 or less (below 101 the surcharge cannot be taken off exactly): 7 of 74
+| model, no payment described | valid | not own orders | worth understated |
+|---|---|---|---|
+| haiku, tool's text | 222 | 1 | 0 |
+| sonnet, tool's text | 222 | 9 | 8 |
+| opus, tool's text | 222 | 19 | 19 |
+| haiku, text replaced | 222 | 0 | 0 |
+| sonnet, text replaced | 222 | 4 | 2 |
+| opus, text replaced | 222 | 95 | 95 |
+| gemini-hydrogen-low, second tool | 74 | 3 | 3 |
+| gemini-neon-high, second tool | 41 | 32 | 32 |
+
+`zusatz_tabellen.py` prints Tables S1 and S2 of the supplementary material from the tables of trials 62, 63 A and 64 above.
+Counter-checks: with the shifted statement in place of the halved one, and with one table entry changed, both scripts turn red
+for the expected reason.
