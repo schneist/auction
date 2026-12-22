@@ -34,6 +34,7 @@ folder of a cloud session.
 | `v44.tgz` | 44 | `fragen-probe`: the 32 questions of the probe as written in the cloud; the answers of Gemini are on the user's own computer, not here |
 | `gebotsflow-probe.tgz` | bid flow, stage 2, probe | `results` tokens, seconds and stated orders of both ways, `direct` answers of the direct calls, `record` plans, logs and output of ase |
 | `gebotsflow-probe2.tgz` | bid flow, stage 2, second probe | the same; the direct answers are those of the first probe |
+| `bieten-probe.tgz` | one command for a bid, probe | a folder a model: `run` questions, answers and record of ase, `ws/auctions` the answer and the order submitted |
 
 - `SHA256SUMS`: the hashes of the archives. Unpacked the first six are 177 MB in 24 817 files (`v45.tgz` was added later the same day); each archive was unpacked once
   and compared with its folder (`diff -r`, no difference).
