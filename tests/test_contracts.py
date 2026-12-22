@@ -170,6 +170,13 @@ class FlowTest(unittest.TestCase):
                 self.assertEqual(main([c[1], *args], out, io.StringIO()), 0, out.getvalue())
             self.assertEqual(json.loads((t / "auctions/x/orders/kunde-a/order.json").read_text())["orders"][0]["value"], 900)
 
+    def test_the_flow_for_a_given_answer_has_no_agent_step(self):
+        flow = json.loads((ROOT / "ase" / "order-answer.flow.json").read_text())
+        self.assertNotIn('"Hole"', json.dumps(flow))
+        self.assertEqual((flow["envelope"]["allowedOps"], flow["envelope"]["maxDepth"]), (["ReadFile", "Shell"], 0))
+        shell = [s["args"][1] for x in flow["term"]["steps"] for s in (x["thenT"], x["elseT"]) if s["type"] == "Shell"]
+        self.assertEqual(shell, ["validate", "check-answer", "state-order", "explain-order", "confirm-order", "check-confirm-order"])
+
 
 if __name__ == "__main__":
     unittest.main()

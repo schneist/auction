@@ -57,13 +57,13 @@ def dump(path, data):
     path.write_text(json.dumps(data, indent=1) + "\n")
 
 
-def flow(ws, rec, rnd, buyer):
+def flow(ws, rec, rnd, buyer, name="order"):
     """One buyer through ase; seconds of the run, model calls, or an error."""
     tag = f"{rnd}-{buyer}"
     plan = rec / f"{tag}.plan.json"
     common = ["--envelope", "ase/envelope.json", "--config", "ase/runner.json", "--workspace", "."]
     begin = time.monotonic()
-    p = subprocess.run([ASE, "plan", "--flow", "ase/order.flow.json", f"auction={rnd}", f"buyer={buyer}", *common, "--out", plan],
+    p = subprocess.run([ASE, "plan", "--flow", f"ase/{name}.flow.json", f"auction={rnd}", f"buyer={buyer}", *common, "--out", plan],
                        cwd=ws, env=ENV, capture_output=True, text=True)
     (rec / f"{tag}.plan.txt").write_text(p.stdout + p.stderr)
     found = re.search(r"^hash +([0-9a-f]{64})$", p.stdout, re.M)

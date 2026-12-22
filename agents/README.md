@@ -5945,3 +5945,30 @@ What the second probe shows:
 Changed since: `roundsPerHole` is 1, so an answer without a closing Done goes to the check at once; the run without a
 model has it as a sixth case (counter-check: without the setting it needs 2 calls and is red). Not asked again with
 models. With two buyers a model the counts of true figures say nothing about whether the way changes what is stated.
+
+## Bid flow, stage 2 without an agent step: direct answers through ase (2026-12-22)
+
+The user: "Ja, bau den Flow ohne Agentenschritt". `ase/order-answer.flow.json`: a model is asked directly, outside ase, and
+its answer lies in `answers/<buyer>/answer.json`; the flow checks the form (`check-answer`), builds the order
+(`state-order`), explains, confirms and submits it. No agent step, so ase calls no model. `gebotsflow_antworten.py` sends the
+16 direct answers of the first probe through it and six faults put into an answer; no costs. Output of
+`ASE=<path>/bin/ase python3 agents/gebotsflow_antworten.py OUT RUN`, Exit 0:
+
+```
+valid directly 15 of 16; submitted by the flow with the same figures: 15 of 15; the others stopped without an order: 1 of 1
+model calls in ase: 0; median seconds: plan 2.65, run 4.15
+stopped: no answer
+stopped: an amount of 0
+stopped: an amount as text
+stopped: prose
+stopped: another order
+stopped: a field nobody asked for
+close-orders: exit 0, ok closed 1 buyers, 0 rejected, orders sha256:ee6937675dc2ce5d967c909d73e3eb10c22cdf224c5f34c0e2460853b634a44a -> closed.json
+```
+
+A check of the way, not a trial: the answers are those already counted as the direct arm above, and the flow neither
+improves nor repeats them. An answer of the wrong form stops the flow; asking again is up to the program that asks.
+
+Counter-check: with a
+`state-order` that keeps the larger of the true and the stated value and lets 0 through, 5 of the 15 orders differ and the
+amount of 0 is submitted, Exit 1.
