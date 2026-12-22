@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tables 2, 3 and 4 of the article (ase knowledge/o71/entwurf-paper1.md, version after outline 3e). No model calls.
+"""Tables 2, 3, 3b and 4 of the article (ase knowledge/o71/entwurf-paper1.md, version after outline 3e). No model calls.
 
-    python3 agents/tabellen_artikel.py tab2|tab3|tab4 [ENTWURF]
+    python3 agents/tabellen_artikel.py tab2|tab3|tab3b|tab4 [ENTWURF]
 
 tab2, the small rounds (30 rounds, 74 buyers): per model as called, own orders of the valid answers under the pivot
 rule and where no payment is described, and the median stated worth in % of the true worth under twice and under half
@@ -20,6 +20,10 @@ three rules, one run (round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz, -v45.
 tab3, the eight on the small rounds under the pivot rule: own orders as a share of the valid answers and the loss when
 all state at once, in trial 62 (JSON only), trial 64 (the costs of time explained) and trial 65 (room to write out
 reasoning).
+
+tab3b, trial 68 on one day: the eight through the cloud API and Qwen4-35B-A3B on EC2, the small rounds under the pivot
+rule, three runs, in four cells (no system text or a neutral one of 139 words, crossed with JSON only or room to write
+out reasoning): own orders as a share of the valid answers, and the valid answers a0 / a1 / a2 / a3 (of 222).
 
 Second way (L#27): tab4 gives the counts of Table 1 of the earlier draft (haiku 198 of 594 under pay-as-bid, sonnet 87
 and opus 48 of 595 under list prices, surplus 92.81 % for haiku under pay-as-bid), asserted here. Rows from lists.
@@ -125,11 +129,27 @@ def tab3():
     return t
 
 
+def tab3b():
+    # trial 68 (round68/vorab.md): one day, the eight through the cloud API and Qwen4-35B-A3B on EC2, three runs each
+    z = ["a0", "a1", "a2", "a3"]
+    s = {c: lies(f"round68/serie-{c}.json.gz") for c in z}
+    q = {c: lies(f"round68/qwen4-{c}.json.gz") for c in z}
+    # second way (L#27): the counts of the README table of trial 68, printed there by round68/vergleich68.py
+    assert eigen(s["a0"], "kimi-k2.5", "pivot") == "138 of 218" and eigen(s["a2"], "qwen3-235b", "pivot") == "101 of 164", "second way: trial 68"
+    assert eigen(q["a0"], "qwen4-35b", "pivot") == "199 of 222" and eigen(q["a3"], "qwen4-35b", "pivot") == "108 of 218", "second way: trial 68"
+    t = ["| model | own orders, % of valid answers: no system text, JSON only | system text | room to reason | both | valid answers |",
+         "|---|---|---|---|---|---|"]
+    for name, D, m in [(m, s, m) for m in ACHT] + [("Qwen4-35B-A3B", q, "qwen4-35b")]:
+        gueltig = " / ".join(eigen(D[c], m, "pivot").split(" of ")[1] for c in z)
+        t.append(f"| {name} | " + " | ".join(anteil(D[c], m, "pivot") for c in z) + f" | {gueltig} |")
+    return t
+
+
 def main(argv):
-    if len(argv) not in (1, 2) or argv[0] not in ("tab2", "tab3", "tab4"):
+    if len(argv) not in (1, 2) or argv[0] not in ("tab2", "tab3", "tab3b", "tab4"):
         print(__doc__, file=sys.stderr)
         return 2
-    t = {"tab2": tab2, "tab3": tab3, "tab4": tab4}[argv[0]]()
+    t = {"tab2": tab2, "tab3": tab3, "tab3b": tab3b, "tab4": tab4}[argv[0]]()
     print("\n".join(t))
     if len(argv) == 2:
         missing = [line for line in t if line not in Path(argv[1]).read_text()]
