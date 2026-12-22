@@ -129,6 +129,7 @@ sentences in `answers/<buyer>/question.txt` and states the figures (`answer.json
 [ase/order-answer.flow.json](../ase/order-answer.flow.json) has no agent step: the model is asked directly, outside ase,
 its answer goes into `answers/<buyer>/answer.json`, and the flow checks the form, builds, confirms and submits the order.
 The model costs what the direct call costs, without the text of ase before the question.
+`agents/bieten.py` does both for a model in Bedrock: it asks, asks once more if the form is wrong, and starts the flow.
 
 In an announcement with workflows every offer on a stage states `millis` (milliseconds per attempt)
 and `success-ppm` (the rate at which an attempt is accepted); `requirements` and `workflows` do not

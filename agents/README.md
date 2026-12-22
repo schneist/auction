@@ -5969,6 +5969,19 @@ close-orders: exit 0, ok closed 1 buyers, 0 rejected, orders sha256:ee6937675dc2
 A check of the way, not a trial: the answers are those already counted as the direct arm above, and the flow neither
 improves nor repeats them. An answer of the wrong form stops the flow; asking again is up to the program that asks.
 
-Counter-check: with a
-`state-order` that keeps the larger of the true and the stated value and lets 0 through, 5 of the 15 orders differ and the
+Counter-check: with a `state-order` that keeps the larger of the true and the stated value and lets 0 through, 5 of the 15 orders differ and the
 amount of 0 is submitted, Exit 1.
+
+## One command for a bid: asked directly, submitted by ase (2026-12-22)
+
+The user: "Ja, bau den gemeinsamen Befehl". `agents/bieten.py MODEL AUCTION BUYER OUT [WORKSPACE]` asks a model in Bedrock once
+with the text of `answers/<buyer>/question.txt`, checks the form of the answer and submits it through
+`ase/order-answer.flow.json`. A wrong form is asked again once, with the answer and what the check said. Before the call it
+checks what would stop the order anyway (an order already there, announcement or contracts not valid) and that two calls
+cannot cost more than `ASE_KOSTEN`. An `answer.json` already there is submitted without a call, so a run that broke off
+does not pay twice. The script that asks is outside ase; every step that writes the order is a step of the flow.
+
+Tests: `tests/test_bieten.py`, six, with a stand-in for Bedrock; with `ASE=<path>/bin/ase` in the environment the orders go
+through ase itself (green both ways). Counter-checks, each red: no limit on the costs, three tries, contracts not checked
+first, a kept answer asked again, an order already there not noticed, a figure of the contracts in the second question.
+Not run with a model yet.
