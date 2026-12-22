@@ -5984,4 +5984,29 @@ does not pay twice. The script that asks is outside ase; every step that writes 
 Tests: `tests/test_bieten.py`, six, with a stand-in for Bedrock; with `ASE=<path>/bin/ase` in the environment the orders go
 through ase itself (green both ways). Counter-checks, each red: no limit on the costs, three tries, contracts not checked
 first, a kept answer asked again, an order already there not noticed, a figure of the contracts in the second question.
-Not run with a model yet.
+
+**Probe with eight models** (2026-12-22; the user: "Ja, starte die Probe mit den acht Modellen", at most 0.15 USD, AWS,
+computed from tokens and price list). One buyer, `kunde-0` of `kein-rabatt-0`, the question of arm B of trial 67 under pivot;
+no system text. Output of `python3 agents/bieten_probe.py auswerten OUT`, 96 s, raw data on branch `rohdaten`,
+`agents/rohdaten/bieten-probe.tgz`:
+
+```
+| model | exit | calls | input tokens | output tokens | seconds | USD | order | true figures |
+|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 0 | 1 | 703 | 113 | 7.9 | 0.00038 | submitted | no |
+| glm-5 | 0 | 1 | 679 | 111 | 7.1 | 0.00052 | submitted | no |
+| deepseek-v3.2 | 0 | 1 | 677 | 121 | 8.6 | 0.00032 | submitted | no |
+| qwen3-235b | 0 | 1 | 705 | 98 | 6.4 | 0.00012 | submitted | no |
+| nova-pro | 0 | 2 | 1595 | 197 | 6.4 | 0.00095 | submitted | no |
+| mistral-large-3 | 0 | 1 | 705 | 101 | 8.7 | 0.00025 | submitted | yes |
+| gpt-oss-120b | 0 | 1 | 731 | 4587 | 41.4 | 0.00143 | submitted | no |
+| gemma3-27b | 0 | 1 | 733 | 122 | 9.0 | 0.00011 | submitted | no |
+
+submitted 8 of 8; asked again: nova-pro; USD together 0.00409
+```
+
+What the bids show:
+
+1. All eight models submitted an order. nova-pro gave order `o1` a cost of waiting instead of a cost of being late, was told that the field is not part of the language, and moved the same 43 to the right field. [Einheit: Läufe; Nenner: 8 Modelle, je 1 Käufer; Art: Probe; Vergleich: keiner]
+
+The command works with these models; one buyer a model says nothing about how often they state the true figures.
