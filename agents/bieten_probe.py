@@ -20,14 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "agents")]
 import gebotsflow  # noqa: E402
 import melden  # noqa: E402
+from bieten import spent  # noqa: E402
 from gebotsflow_modell import write_question  # noqa: E402
-
-
-def spent(folder):
-    """USD and tokens of the calls kept in one OUT of bieten.py."""
-    kept = [json.loads(p.read_text()) for d in sorted(folder.glob("call-*")) for p in (d / "result.json", d / "fehler.json") if p.exists()]
-    use = [k.get("usage", {}) for k in kept]
-    return sum(k.get("total_cost_usd", 0.0) for k in kept), len(list(folder.glob("call-*"))), sum(u.get("input_tokens", 0) for u in use), sum(u.get("output_tokens", 0) for u in use)
 
 
 def evaluate(out):
@@ -44,7 +38,7 @@ def evaluate(out):
         stated = json.loads((order / "order.json").read_text())["orders"] if (order / "confirm.txt").exists() else None
         total, submitted = total + usd, submitted + (stated is not None)
         print(f"| {m} | {e['exit']} | {calls} | {tin} | {tout} | {e['seconds']:.1f} | {usd:.5f} | {'submitted' if stated else 'none'} | {'yes' if stated == spec['true'] else 'no' if stated else '-'} |")
-    again = [m for m in spec["models"] if len(list((out / m / "run").glob("call-*"))) > 1]
+    again = [m for m in spec["models"] if spent(out / m / "run")[1] > 1]
     print(f"\nsubmitted {submitted} of {len(spec['models'])}; asked again: {', '.join(again) or 'none'}; USD together {total:.5f}")
     return 0 if submitted == len(spec["models"]) else 1
 

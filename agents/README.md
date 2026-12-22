@@ -6010,3 +6010,19 @@ What the bids show:
 1. All eight models submitted an order. nova-pro gave order `o1` a cost of waiting instead of a cost of being late, was told that the field is not part of the language, and moved the same 43 to the right field. [Einheit: Läufe; Nenner: 8 Modelle, je 1 Käufer; Art: Probe; Vergleich: keiner]
 
 The command works with these models; one buyer a model says nothing about how often they state the true figures.
+
+**Several buyers at once** (2026-12-22; the user: "Ja, bau bieten.py für mehrere Käufer gleichzeitig"). BUYERS is one buyer,
+several with commas between them, or `@all` for every buyer with contracts in the round. Each buyer is asked for itself, with
+its own question; up to 8 are asked at a time (`WORKERS`), up to 3 orders go through ase at a time. Before the first call the
+command checks that two calls for each buyer to be asked cannot cost more than `ASE_KOSTEN` together. What goes wrong for one
+buyer stops no other, the last line names the buyers without a new order, and the same command with a new OUT asks only those
+again: orders and answers that are there stay. The answers and records of a buyer are in `OUT/<buyer>/`, no longer in `OUT/`.
+
+Tests: `tests/test_bieten.py`, now eleven, green with the commands of the flow and with `ASE=<path>/bin/ase`. Counter-checks,
+each red with the reason named before: buyers asked one after the other, the limit counted for one buyer only, an error of one
+buyer stopping the others, no limit on the runs of ase, a buyer named twice, the question of another buyer.
+
+One real round from the command line, without a model (round `kein-rabatt-0` of trial 67, three buyers; in place of Bedrock a
+stand-in that answers after 2 s with the true figures; from a script not kept here, one run each): 3 of 3 submitted, each
+order equal to the true one, the round closed, cleared and settled with its checks; 6.5 s at once, 14.1 s with `WORKERS=1`.
+No paid call was made with several buyers.
