@@ -6438,3 +6438,10 @@ models with numbers it does not check (17; intervals, token counts, the medians 
 be found by hand when gemini-neon-high went from 285 to 387 cases. All 42 stood right when it first ran; one sentence was
 ambiguous and is reworded in the article. `saetze_artikel_test.sh <ase clone>`: 6 probes green; counter-checks red for the
 expected reason (check switched off; a count fixed instead of computed).
+
+**Calls and cost of every series of the article** (2026-12-22): `kosten_artikel.py [--check SUPPLEMENT] [--raw DIR]` prints Table S4
+of the supplementary material: 23 series, 16374 calls of haiku, sonnet and opus (204.0 USD at list price), 89016 of the eight
+(41.3 USD at the platform's price per token) and 3561 on rented machines (about 3.7 USD: machine hours of this file times
+0.1566 USD). `--check` finds every line in the supplement; `--raw` counts and sums the `result.json` of the archives on `rohdaten`
+again: 13 of 13 series equal (two calls of trial 68 ended without an answer). Counter-check: one changed sum in the supplement
+turns `--check` red and names the line. Probes before a series are not counted.
