@@ -60,10 +60,17 @@ def beispiele():
     assert (eins, zwei) == (400, 421)
     assert (500 - eins, 501 - zwei) == (100, 80)  # alone: pays v - W*
     print("invented order: one order worth 500 pays 100; with a second one stated at 1 the same buyer pays 80")
-    rnd = {"bids": [bid], "orders": [kaeufer("kunde-a", 500), kaeufer("kunde-b", 10)]}
-    gewinn, _, ehrlich = melden.gain(rnd, 1, "pivot-aufschlag", [{"id": "o0", "workflow": "nur-bericht", "value": 1}])
-    assert gewinn + ehrlich == -70, (gewinn, ehrlich)
-    print("worth below the surcharge: b's order worth 10, stated at 1, is done under 100 more and leaves b -70; staying away leaves 0")
+    # b's order: worth 10, waiting costs 1 for the one started period (30 s) a report takes. Done, b pays -20 + 100:
+    # 10 - 1 - 80 = -71. Stated at 1 with waiting 22 it lowers the surplus (500 - 80 - 21 = 399 against 400): undone, 0.
+    def b(wert, warten):
+        return [{"id": "o0", "workflow": "nur-bericht", "value": wert, "waiting": {"per": 30000, "amount": warten}}]
+    rnd = {"bids": [bid], "orders": [kaeufer("kunde-a", 500), dict(kaeufer("kunde-b", 10), orders=b(10, 1))]}
+
+    def bleibt(orders):
+        gewinn, _, ehrlich = melden.gain(rnd, 1, "pivot-aufschlag", orders)
+        return gewinn + ehrlich
+    assert (bleibt(b(1, 1)), bleibt(b(1, 22)), bleibt(b(1, 20))) == (-71, 0, -71)
+    print("worth below the surcharge: b's order worth 10, waiting 1; stated at 1 and 1 it is done under 100 more and leaves b -71; stated at 1 and 22 it is not done and leaves 0")
 
 
 def zahlungen(rounds):

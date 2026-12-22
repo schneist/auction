@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Tables S1 and S2 of the supplementary material of Paper 1 (ase knowledge/o71/zusatz-paper1.md).
+"""Tables S1 to S3 of the supplementary material of Paper 1 (ase knowledge/o71/zusatz-paper1.md).
 
     python3 agents/zusatz_tabellen.py [ZUSATZ]
 
 Reads the tables that `zeitfelder.py` (trials 62 and 64) and `vergleich63.py` (trial 63 A) printed into agents/README.md
 and puts them side by side; no counting of its own except shares and differences. S1: departures from the two fields of
 time without and with the costs of time explained. S2: worths kept with the costs of time in the question against own
-orders without them, as shares of the valid answers. Checked against the differences the README names (L#27). With
+orders without them, as shares of the valid answers. S3: the differences of the crossed arm (`round68/vergleich68.py`). Checked against the differences the README names (L#27). With
 ZUSATZ, checks that the tables stand there as printed (L#53).
 """
+import re
 import sys
 from pathlib import Path
 
@@ -48,13 +49,26 @@ def main(argv):
             t2.append(f"| {z[0]} | {z[4]} of {z[2]} ({100 * a:.1f} %) | {z[6]} of {z[5]} ({100 * b:.1f} %) | {diff[z[0]]:+.1f} |")
     assert list(diff) == MODELS
     fuss.append(f"more often: {sum(x > 2 for x in diff.values())}, within 2 points: {sum(abs(x) <= 2 for x in diff.values())}, less often: {sum(x < -2 for x in diff.values())}")
-    print("\n".join(t + [""] + t2 + [""] + fuss))
+    t3 = ["| model | buyers | system text | room to reason | both |", "|---|---|---|---|---|"]
+    richtung = [[0, 0, 0] for _ in range(3)]  # up, down, zero inside; the eight only
+    ab = README.index("Differences in points against a0, paired by buyer")
+    for z in README[ab:README.index("\n\n", ab)].splitlines()[1:]:
+        m, n, rest = re.fullmatch(r"  (\S+) \((\d+) buyers\): (.*)", z).groups()
+        zellen = [x.split(" ", 1)[1] for x in rest.split("; ")]
+        t3.append(f"| {m} | {n} | " + " | ".join(zellen) + " |")
+        for k, x in enumerate(zellen):
+            lo, hi = map(float, re.search(r"\((\S+) to (\S+)\)", x).groups())
+            if m in MODELS:
+                richtung[k][0 if lo > 0 else 1 if hi < 0 else 2] += 1
+    assert len(t3) == 11
+    fuss.append("crossed arm, the eight, up / down / zero inside: " + "; ".join(f"{name} {' / '.join(map(str, x))}" for name, x in zip(("system text", "room to reason", "both"), richtung)))
+    print("\n".join(t + [""] + t2 + [""] + t3 + [""] + fuss))
     if argv:
         text = Path(argv[0]).read_text()
-        fehlt = [z for z in t + t2 if z not in text]
+        fehlt = [z for z in t + t2 + t3 if z not in text]
         if fehlt:
             sys.exit(f"ZUSATZ: {len(fehlt)} lines not there as printed, first: {fehlt[0]}")
-        print("ZUSATZ: both tables stand there as printed")
+        print("ZUSATZ: the three tables stand there as printed")
 
 
 main(sys.argv[1:])

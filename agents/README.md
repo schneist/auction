@@ -6405,7 +6405,7 @@ payments with a script of their own; `kontrollen_genau.py` is written anew here 
 grid of `melden.py` (73, 74, 74 and 74 best; 16 and 5 not). `kontrollen_genau.py agents/README.md` (14 s) checks these lines:
 
 invented order: one order worth 500 pays 100; with a second one stated at 1 the same buyer pays 80
-worth below the surcharge: b's order worth 10, stated at 1, is done under 100 more and leaves b -70; staying away leaves 0
+worth below the surcharge: b's order worth 10, waiting 1; stated at 1 and 1 it is done under 100 more and leaves b -71; stated at 1 and 22 it is not done and leaves 0
 pivot-doppelt: grosser-rabatt-11 buyer 0 keeps 385 with the statement of the corollary, 391 at best, 391 with the true figures
 | payment | statement of the corollary is a best one | true figures are not |
 |---|---|---|
@@ -6425,6 +6425,8 @@ buyers with an order worth 100 or less (below 101 the surcharge cannot be taken 
 | gemini-hydrogen-low, second tool | 74 | 3 | 3 |
 | gemini-neon-high, second tool | 41 | 32 | 32 |
 
-`zusatz_tabellen.py` prints Tables S1 and S2 of the supplementary material from the tables of trials 62, 63 A and 64 above.
+`zusatz_tabellen.py` prints Tables S1 to S3 of the supplementary material from the tables of trials 62, 63 A, 64 and 68 above.
+The example of a worth below the surcharge was changed after the second reading: with a worth alone, no statement of b leaves its
+order undone, so stating 1 is a best one there.
 Counter-checks: with the shifted statement in place of the halved one, and with one table entry changed, both scripts turn red
 for the expected reason.
