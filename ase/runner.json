@@ -103,6 +103,54 @@
         "bin/auction.py",
         "auction"
       ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "derive-order"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "explain-order"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "confirm-order"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "check-confirm-order"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
     }
   ],
   "explainDenials": [

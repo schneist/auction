@@ -1,0 +1,16 @@
+{
+  "auction": "agenten-2026-12",
+  "buyer": "kunde-a",
+  "orders": [
+    { "id": "a", "workflow": "reparatur-bericht",
+      "income": [ { "from": "client, for the repair", "amount": 1900 },
+                  { "from": "second client, for a copy of the report", "amount": 600 } ],
+      "waiting": { "per": 1000, "costs": [ { "for": "penalty to the client", "amount": 1 },
+                                           { "for": "staff standing by", "amount": 1 } ] },
+      "minSuccess": 950000, "untilAccepted": true },
+    { "id": "b", "workflow": "nur-bericht",
+      "income": [ { "from": "client", "amount": 400 } ],
+      "deadline": { "max": 60000, "costs": [ { "for": "penalty to the client", "amount": 110 },
+                                             { "for": "lost follow-up order", "amount": 40 } ] } }
+  ]
+}

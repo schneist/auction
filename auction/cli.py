@@ -32,6 +32,8 @@
   explain-order  AUCTION ORDER [OUT]    plain-language rendering of a valid order
   confirm-order  AUCTION ORDER OUT      write the confirmation (auction, buyer, hash)
   check-confirm-order AUCTION ORDER CONFIRM  the confirmation matches this valid order
+  derive-order   AUCTION CONTRACTS OUT  work the order out from the contracts of a buyer (sums, no model); OUT is
+                                        <buyer>/order.json, the folder close-orders reads
   close-orders   AUCTION ORDERS OUT     collect confirmed orders from ORDERS/<buyer>/ into OUT
   clear          AUCTION ROUND ORDERSROUND OUT    clear the exchange: which orders are done, which supplier does which stage
   check-clearing AUCTION ROUND ORDERSROUND AWARD  the clearing is feasible and adds up (independent of the solver)
@@ -140,6 +142,27 @@ def _order_command(cmd: str, args: list[str], out) -> int:
     if text != expected:
         return _fail([Issue("ConfirmationMismatch", args[2], "the confirmation is not that of this order (auction, buyer and hash, three lines)")], out)
     print(f"ok sealed {digest}", file=out)
+    return 0
+
+
+def _derive_order(auction_path: str, contracts_path: str, out_path: str, out) -> int:
+    from .contracts import derive_order
+    auction, _, _, issues = _load(auction_path, None)
+    if issues:
+        return _fail(issues, out)
+    data, issues = _read(contracts_path)
+    if issues:
+        return _fail(issues, out)
+    order, issues = derive_order(data, auction)
+    if issues:
+        return _fail([Issue(i.code, f"{contracts_path}:{i.path}", i.message) for i in issues], out)
+    target = Path(out_path)
+    if target.name != "order.json" or target.parent.name != order["buyer"]:  # close-orders would reject it later
+        return _fail([Issue("WrongFolder", out_path, f"the order of {order['buyer']!r} belongs into {order['buyer']}/order.json")], out)
+    failed = _write(out_path, _json(order), out)
+    if failed is not None:
+        return failed
+    print(f"ok derived {len(order['orders'])} orders {bid_hash(order)} -> {out_path}", file=out)
     return 0
 
 
@@ -258,6 +281,8 @@ def main(argv: list[str], out=sys.stdout, err=sys.stderr) -> int:
     cmd, args = (argv[0], argv[1:]) if argv else ("", [])
     if (cmd, len(args)) in (("validate-order", 2), ("explain-order", 2), ("explain-order", 3), ("confirm-order", 3), ("check-confirm-order", 3)):
         return _order_command(cmd, args, out)
+    if cmd == "derive-order" and len(args) == 3:
+        return _derive_order(*args, out)
     if (cmd, len(args)) in (("close-orders", 3), ("clear", 4), ("check-clearing", 4), ("settle", 5), ("check-settlement", 5)) or (
             cmd == "settle" and len(args) == 6 and args[5] in ("pivot", "pay-as-bid", "pivot-covered")):
         return _exchange_command(cmd, args, out)

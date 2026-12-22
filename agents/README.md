@@ -5814,3 +5814,24 @@ What the counts show (statements for `tools/vorlage-probe.py --von "## Qwen4-35B
 1. On EC2 Qwen4-35B-A3B states its own orders in 491 of 588 valid answers under pivot (83.5 %), 440 of 590 under pay-as-bid (74.6 %) and 438 of 588 under list prices (74.5 %), with a median stated worth of 100.0 % under each rule. [Einheit: Antworten; Nenner: gültige Antworten je Regel (588, 590, 588); Art: Befund; Vergleich: gleich (eine Maschinenart, ein Lauf, die Fragen der Versuche 42 und 45)]
 2. With all buyers stating at once the market reaches 92.92 % (pivot), 90.82 % (pay-as-bid) and 94.90 % (list prices) of the optimum, over the round-runs with every answer valid (73, 75 and 73). [Einheit: Anteil; Nenner: 73, 75 und 73 Runden-Läufe; Art: Befund; Vergleich: gleich (eine Maschinenart, ein Lauf)]
 3. The pivot run on EC2 and the one on Harrysole give 491 and 479 of 588 own orders; the distance to kimi-k2.5 is 14.63 and 12.59 points, both inside the interval of gemma3-27b in two ways (4.50 to 22.07, small rounds). [Einheit: Anteil; Nenner: 588 gültige Antworten je Lauf, kimi-k2.5 1764; Art: Befund; Vergleich: ungleich (andere Maschine, anderer Tag; dieselben Fragen und Einstellungen)]
+
+## Bid flow, stage 1: orders from contracts through ase, no model (2026-12-22)
+
+The user: "Ja, bau Stufe 1 vom Gebots-Flow". `ase/order.flow.json` works the order of a buyer out from its contracts
+(`derive-order`: sums), confirms it and submits it; no agent step. `gebotsflow.py` sends the 74 buyers of the 30 small
+rounds through it, with the contracts of trial 67 ("in parts") as files; the true orders come from the generator of the
+rounds and are only compared at the end. ase at `b99e87c`, sandbox on, a cloud container with 4 cores. Output of
+`ASE=<path>/bin/ase python3 agents/gebotsflow.py OUT`, Exit 0:
+
+```
+buyers through the flow: 74 of 74; submitted orders equal to the true ones: 74 of 74
+model calls 0, tokens 0
+median seconds a buyer: plan 2.30, run 3.56; all 145 s, 3 at a time
+rounds closed with exactly the true orders, none rejected: 30 of 30; cleared and settled with their checks: 30 of 30
+```
+
+This is a check of the way, not a trial: a program that adds is right by construction, and the contracts come as data
+here, while a model reads them as sentences (trial 67). The seconds are those of ase itself (two starts of Java and five
+commands in the sandbox, three buyers at once). At the flow itself four faults end in Exit 3 without a new submission: a
+second run for the same buyer, an amount of 0, contracts that name another buyer, no contracts. Counter-checks (red with the expected
+reason): only the last part counted instead of the sum, the check of the folder left out, an empty list of incomes let through.

@@ -1,0 +1,231 @@
+{
+  "description": "Buyer side: work the order of a buyer out from its contracts, check it, show it in plain language, confirm its hash and put it where close-orders collects it. No agent step: no model is asked. The flow confirms by itself, because every amount is a sum from the contracts; approve it only for contracts you have read, and for a round settled by the pivot payment.",
+  "params": {
+    "auction": "^[a-z0-9][a-z0-9-]{0,39}$",
+    "buyer": "^[a-z0-9][a-z0-9-]{0,39}$"
+  },
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "Shell"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 20,
+    "maxDepth": 0,
+    "shellAllowlist": [
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "bin/auction.py"
+        ]
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "And",
+            "p": {
+              "type": "Not",
+              "p": {
+                "type": "FileExists",
+                "path": "auctions/${auction}/orders/${buyer}/order.json"
+              }
+            },
+            "q": {
+              "type": "Not",
+              "p": {
+                "type": "FileExists",
+                "path": "auctions/${auction}/orders/${buyer}/confirm.txt"
+              }
+            }
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "An order is already in auctions/${auction}/orders/${buyer}/. Move it away and run again.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "validate",
+          "auctions/${auction}/auction.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The announcement auctions/${auction}/auction.json is not valid; see the check above.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "derive-order",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/contracts/${buyer}.json",
+          "auctions/${auction}/orders/${buyer}/order.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The contracts auctions/${auction}/contracts/${buyer}.json give no valid order; see the check above. Nothing was submitted.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "explain-order",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/orders/${buyer}/order.json"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The order does not pass its check; it was not confirmed.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "confirm-order",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/orders/${buyer}/order.json",
+          "auctions/${auction}/orders/${buyer}/confirm.txt"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The order was not confirmed; without confirm.txt close-orders does not take it.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Shell",
+        "cmd": "python3",
+        "args": [
+          "bin/auction.py",
+          "check-confirm-order",
+          "auctions/${auction}/auction.json",
+          "auctions/${auction}/orders/${buyer}/order.json",
+          "auctions/${auction}/orders/${buyer}/confirm.txt"
+        ],
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "Not",
+          "p": {
+            "type": "LastExitCode",
+            "code": 0
+          }
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "The confirmation does not match the order.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Seq",
+          "steps": [],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "Done",
+        "summary": "Submitted: auctions/${auction}/orders/${buyer}/ holds order.json and confirm.txt; close-orders collects them at the deadline.",
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

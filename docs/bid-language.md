@@ -93,6 +93,35 @@ orders; a buyer may not order more of a stage than the auction announces of it.
 `validate`, `explain`, `confirm` and `check-confirm` do for a bid; the confirmation reads
 `auction <id>`, `buyer <id>`, `hash sha256:<hex>`. Example: `examples/agents/`.
 
+### Contracts of a buyer (`contracts/<buyer>.json`)
+
+```json
+{ "auction": "agenten-2026-12", "buyer": "kunde-a",
+  "orders": [ { "id": "b", "workflow": "nur-bericht",
+                "income": [ { "from": "client", "amount": 400 } ],
+                "deadline": { "max": 60000, "costs": [ { "for": "penalty to the client", "amount": 110 },
+                                                       { "for": "lost follow-up order", "amount": 40 } ] } } ] }
+```
+
+`derive-order AUCTION CONTRACTS OUT` works the order out from them, without a model: `value` is the sum of
+`income`, the `amount` of `waiting` and the `lateCost` of `deadline` the sums of their `costs` (1 to 32 parts
+each, every amount at least 1); all other fields are taken over. The result passes the checks of an order or
+nothing is written, and OUT has to be `<buyer>/order.json`, the folder `close-orders` reads. A worth stated
+beside the contracts is refused. The result is the buyer's true statement: with fixed prices of the suppliers
+and the pivot payment (`settle`) no other statement leaves the buyer better off; under pay-as-bid this does
+not hold. Example: `examples/agents/contracts/`.
+
+The flow [ase/order.flow.json](../ase/order.flow.json) does this and submits, with no agent step: it stops if an
+order is already there, checks the announcement, derives, explains and confirms the order and checks the
+confirmation, in `auctions/<auction>/orders/<buyer>/`. Unlike the bid flow it confirms by itself, since no
+model translated anything; read the contracts before you approve its hash (the hash covers the steps and the
+two names, not what is in the contracts).
+
+```
+ase plan --flow ase/order.flow.json auction=A buyer=B --envelope ase/envelope.json --config ase/runner.json --workspace . --out P
+ase run --plan P --envelope ase/envelope.json --config ase/runner.json --workspace . --record R
+```
+
 In an announcement with workflows every offer on a stage states `millis` (milliseconds per attempt)
 and `success-ppm` (the rate at which an attempt is accepted); `requirements` and `workflows` do not
 go together, the conditions come with the orders.
