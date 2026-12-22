@@ -6117,3 +6117,70 @@ archives of branch `rohdaten` with answers to a question for figures (`v35` to `
 
 The answers of trial 68 (its folder in the cloud session, not yet on that branch; some may be the answers of trial 65 again,
 not checked): 85 of 246 answers without JSON hold one, among 19534.
+
+## The trials read a second time (2026-12-22)
+
+The user: "Ja, rechne die Versuche mit der neuen Leseweise nach". `melden.stated_orders` reads an answer from the first brace
+to the last; a formula or a draft in braces before the answer makes it no JSON, and it counts as invalid. `MELDEN_LESEN=letzte`
+reads the last whole JSON object with `orders`, as `bieten.py` does (one function, `melden.last_answer`). The default is
+unchanged, and so are the stored series and the article. `agents/nachlesen.py STORED CASES RUNS OUT` reads a stored series
+again: only answers that were no JSON can change; for every other answer it checks that both ways give the same orders. A
+round-run whose buyers are now all valid is cleared with all statements at once. What changes is in
+`agents/nachlesen/delta.json.gz`; `python3 agents/nachlesen_tabelle.py [README]` puts it into a copy of `agents/` and runs the
+scripts of Tables 2 to 6 and of trial 68 in both. No model was called.
+
+Answers per model, over the series in which something changes:
+
+| model | answers in these series | invalid as stored | of them valid by the last whole object | of these with the buyer's own orders |
+|---|---|---|---|---|
+| kimi-k2.5 | 11127 | 185 | 158 | 59 |
+| deepseek-v3.2 | 11127 | 215 | 151 | 56 |
+| qwen4-35b | 4378 | 43 | 20 | 11 |
+| opus | 12351 | 36 | 19 | 2 |
+| glm-5 | 11127 | 85 | 16 | 4 |
+| nova-pro | 5772 | 97 | 10 | 1 |
+| mistral-large-3 | 5772 | 23 | 8 | 1 |
+| qwen3-235b | 5772 | 200 | 7 | 1 |
+| gemma3-27b | 5772 | 3 | 1 | 1 |
+| all | 73198 | 887 | 390 | 136 |
+
+The tables of the article (all numbers in them, intervals included):
+
+| table | numbers | changed | largest change of a share or value, points | order of the eight changes in |
+|---|---|---|---|---|
+| Table 2 | 117 | 7 | 0.56 (deepseek-v3.2, column 3) | none |
+| Table 3 | 57 | 20 | 0.80 (qwen3-235b, column 4) | column 6 |
+| Table 3b | 84 | 20 | 2.40 (deepseek-v3.2, column 4) | none |
+| Table 4 | 142 | 32 | 0.94 (kimi-k2.5, column 8) | none |
+| Table 5 | 63 | 24 | 1.15 (kimi-k2.5, column 5) | none |
+| Table 6 | 517 | 94 | 1.87 (kimi-k2.5, column 6) | none |
+
+The main statements of the article:
+
+| statement | reading of the draft | last whole object |
+|---|---|---|
+| own orders of the eight under the pivot rule, large rounds, % of valid answers | 20.7 to 68.9 | 20.7 to 68.5 |
+| the same on the small rounds | 23.4 to 61.6 | 23.4 to 61.0 |
+| surplus of the eight under the pivot rule, large rounds, % of the optimum | 40.77 to 98.17 | 40.77 to 98.17 |
+| the eight below the queue at list prices (96.24 %), large rounds | 7 of 8 | 7 of 8 |
+| the eight with less surplus under the pivot rule than under pay-as-bid | 6 of 8 | 6 of 8 |
+| the eight with own orders more often under pay-as-bid than under the pivot rule | 4 of 8 | 4 of 8 |
+| the eight whose misstated costs of time cost more than their misstated worths | 7 of 8 | 7 of 8 |
+| trial 68, system text against neither: more own orders / fewer / interval with zero | 3 / 1 / 4 | 3 / 1 / 4 |
+| trial 68, room to reason against neither: more own orders / fewer / interval with zero | 2 / 4 / 2 | 2 / 3 / 3 |
+| trial 68, both against neither: more own orders / fewer / interval with zero | 2 / 2 / 4 | 2 / 2 / 4 |
+| trial 68: highest share of the eight in any cell, % | 75.0 (qwen3-235b) | 74.6 (qwen3-235b) |
+
+Second way (L#27): trial 65 evaluated anew as a whole with `MELDEN_LESEN=letzte python3 agents/melden.py auswerten` (3552
+answers, 266 s) gives the same rows and the same 1362 round-runs as the stored series with the change put in (1303 before).
+Tests: `tests/test_nachlesen.py`, four; counter-checks, each red for the reason named before: the first object instead of the
+last, the new reading as the default, no way back to the slice of the draft, a change to an answer that had been read.
+The other series behind the tables hold no answer that was no JSON (gemini, the runs on the author's computer, the second tool).
+Not read again: `round53/kreuz.json` (2 such answers), `round54/kreuz.json` (4), `round60/serie-haiku.json` (1), and Figure 1.
+
+### What the second reading shows
+
+1. In 390 of 73198 answers of these 35 series the last whole object is a valid statement that the article counts as invalid; kimi-k2.5 has 158 of them and deepseek-v3.2 151. [Einheit: Antworten; Nenner: 73198 Antworten der 35 Serien mit einer Änderung; Art: Befund; Vergleich: keiner]
+2. The order of the eight models changes in one column of the 6 tables: the loss with the costs of time explained in Table 3 (kimi-k2.5 15.41 instead of 15.95 %, mistral-large-3 15.45 %). [Einheit: Anteil am Optimum, je Modell; Nenner: 6 Tabellen, 8 Modelle; Art: Befund; Vergleich: gleich (dieselben Modelle, Runden und Antworten, zwei Leseweisen)]
+3. In trial 68 the fall of deepseek-v3.2 with room to reason no longer has an interval below zero (-9.56 points, -18.72 to 0.00, before -12.00, -20.62 to -2.85), so 3 instead of 4 of the eight fall. [Einheit: Anteil der Antworten mit den eigenen Aufträgen, je Modell; Nenner: 8 Modelle; Art: Befund; Vergleich: gleich (dieselben Käufer und Antworten, zwei Leseweisen)]
+4. The counts behind the other main statements stay: 7 of 8 below the queue, 6 of 8 with less surplus under the pivot rule than under pay-as-bid, 7 of 8 with misstated costs of time dearer than misstated worths. [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, große Runden; Art: Befund; Vergleich: gleich (dieselben Runden und Antworten, zwei Leseweisen)]

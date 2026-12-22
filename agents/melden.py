@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -472,6 +473,22 @@ def fragen(spec, out):
 
 
 MARKE = "ANSWER:"
+LESEN = os.environ.get("MELDEN_LESEN", "klammern")  # "letzte": the last whole JSON object with "orders" (nachlesen.py)
+
+
+def last_answer(text):
+    """The last whole JSON object with "orders" in the text: a model may reason first, with braces in formulas or a draft.
+    Without one, the text from the first brace to the last."""
+    found, start = None, text.find("{")
+    while start >= 0:
+        try:
+            data, end = json.JSONDecoder().raw_decode(text, start)
+            if isinstance(data, dict) and "orders" in data:
+                found = text[start:end]
+        except ValueError:
+            end = start + 1
+        start = text.find("{", end)
+    return found or text[text.find("{"):text.rfind("}") + 1]
 
 
 def stated_orders(true_orders, text):
@@ -480,6 +497,8 @@ def stated_orders(true_orders, text):
     zeilen = [i for i, z in enumerate(text.splitlines()) if z.strip().startswith(MARKE)]
     if zeilen:
         text = "\n".join(text.splitlines()[zeilen[-1]:]).strip()[len(MARKE):]
+    if LESEN == "letzte":
+        text = last_answer(text)
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end < start:
         return "no JSON object"
