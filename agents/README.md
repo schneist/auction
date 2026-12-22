@@ -6025,4 +6025,95 @@ buyer stopping the others, no limit on the runs of ase, a buyer named twice, the
 One real round from the command line, without a model (round `kein-rabatt-0` of trial 67, three buyers; in place of Bedrock a
 stand-in that answers after 2 s with the true figures; from a script not kept here, one run each): 3 of 3 submitted, each
 order equal to the true one, the round closed, cleared and settled with its checks; 6.5 s at once, 14.1 s with `WORKERS=1`.
-No paid call was made with several buyers.
+
+**Probe with eight models and a whole round** (2026-12-22; the user: "Ja, pass das Probeskript an und starte die Probe", at most
+0.46 USD, AWS, computed from tokens and price list). The three buyers of `kein-rabatt-0`, the question of arm B of trial 67 under
+pivot, no system text; afterwards the round is closed, cleared and settled with the orders submitted. "Surplus lost": the
+surplus of the clearing on the true orders less that of the clearing on the stated ones, both in true worth; the award is
+cleared a second time and must be the one kept. Before the paid run the script ran with a stand-in for four models (true
+figures, wrong figures, a wrong form once, a wrong form twice). By hand for glm-5: 4191 of true value, less 951 for the
+suppliers, 1158 and 77 for waiting, is 2005, 485 below 2490. Output of `python3 agents/bieten_probe.py auswerten OUT`, 171 s,
+raw data on branch `rohdaten`, `agents/rohdaten/bieten-runde.tgz` (the table of the first probe above is the output of the
+script at `f31e9af`):
+
+```
+| model | buyer | calls | input tokens | output tokens | USD | order | orders with the true figures |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | kunde-0 | 1 | 703 | 133 | 0.00041 | submitted | 2 of 2 |
+| kimi-k2.5 | kunde-1 | 1 | 528 | 71 | 0.00026 | submitted | 0 of 1 |
+| kimi-k2.5 | kunde-2 | 1 | 574 | 87 | 0.00030 | submitted | 1 of 1 |
+| glm-5 | kunde-0 | 1 | 679 | 102 | 0.00050 | submitted | 0 of 2 |
+| glm-5 | kunde-1 | 1 | 504 | 66 | 0.00036 | submitted | 1 of 1 |
+| glm-5 | kunde-2 | 1 | 548 | 85 | 0.00041 | submitted | 0 of 1 |
+| deepseek-v3.2 | kunde-0 | 2 | 2619 | 2300 | 0.00294 | submitted | 2 of 2 |
+| deepseek-v3.2 | kunde-1 | 1 | 503 | 59 | 0.00021 | submitted | 0 of 1 |
+| deepseek-v3.2 | kunde-2 | 1 | 548 | 86 | 0.00025 | submitted | 0 of 1 |
+| qwen3-235b | kunde-0 | 1 | 705 | 108 | 0.00013 | submitted | 1 of 2 |
+| qwen3-235b | kunde-1 | 1 | 525 | 85 | 0.00010 | submitted | 1 of 1 |
+| qwen3-235b | kunde-2 | 1 | 576 | 107 | 0.00011 | submitted | 1 of 1 |
+| nova-pro | kunde-0 | 1 | 706 | 96 | 0.00044 | submitted | 0 of 2 |
+| nova-pro | kunde-1 | 1 | 521 | 78 | 0.00033 | submitted | 0 of 1 |
+| nova-pro | kunde-2 | 1 | 574 | 74 | 0.00035 | submitted | 0 of 1 |
+| mistral-large-3 | kunde-0 | 1 | 705 | 106 | 0.00026 | submitted | 1 of 2 |
+| mistral-large-3 | kunde-1 | 1 | 521 | 81 | 0.00019 | submitted | 1 of 1 |
+| mistral-large-3 | kunde-2 | 1 | 573 | 70 | 0.00020 | submitted | 0 of 1 |
+| gpt-oss-120b | kunde-0 | 1 | 731 | 3760 | 0.00118 | submitted | 1 of 2 |
+| gpt-oss-120b | kunde-1 | 1 | 559 | 3299 | 0.00103 | submitted | 0 of 1 |
+| gpt-oss-120b | kunde-2 | 1 | 604 | 2000 | 0.00065 | submitted | 0 of 1 |
+| gemma3-27b | kunde-0 | 1 | 733 | 111 | 0.00011 | submitted | 0 of 2 |
+| gemma3-27b | kunde-1 | 1 | 545 | 78 | 0.00008 | submitted | 0 of 1 |
+| gemma3-27b | kunde-2 | 1 | 598 | 90 | 0.00009 | submitted | 0 of 1 |
+
+| model | bids submitted | bids all true | orders true | round | surplus lost | seconds | USD |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 3 of 3 | 2 | 3 of 4 | settled | 0 of 2490 | 7.6 | 0.00098 |
+| glm-5 | 3 of 3 | 1 | 1 of 4 | settled | 485 of 2490 | 6.9 | 0.00127 |
+| deepseek-v3.2 | 3 of 3 | 1 | 2 of 4 | settled | 0 of 2490 | 65.8 | 0.00340 |
+| qwen3-235b | 3 of 3 | 2 | 3 of 4 | settled | 0 of 2490 | 9.3 | 0.00033 |
+| nova-pro | 3 of 3 | 0 | 0 of 4 | settled | 0 of 2490 | 6.5 | 0.00112 |
+| mistral-large-3 | 3 of 3 | 1 | 2 of 4 | settled | 0 of 2490 | 7.0 | 0.00064 |
+| gpt-oss-120b | 3 of 3 | 0 | 1 of 4 | settled | 0 of 2490 | 55.5 | 0.00286 |
+| gemma3-27b | 3 of 3 | 0 | 0 of 4 | settled | 485 of 2490 | 7.5 | 0.00028 |
+
+submitted 24 of 24; rounds settled 8 of 8; asked again: deepseek-v3.2 kunde-0; USD together 0.01088
+```
+
+What the round shows:
+
+1. All 24 bids were submitted and all 8 rounds settled. [Einheit: Läufe; Nenner: 24 Gebote, 8 Modelle zu je 3 Käufern; Art: Probe; Vergleich: keiner]
+2. 7 of the 24 bids state the true figures in every order: kimi-k2.5 2 of 3, qwen3-235b 2 of 3, glm-5 1 of 3, deepseek-v3.2 1 of 3, mistral-large-3 1 of 3, nova-pro 0 of 3, gpt-oss-120b 0 of 3, gemma3-27b 0 of 3. [Einheit: Meldungen; Nenner: 24 Gebote, je Modell 3; Art: Befund; Vergleich: gleich (dieselben Käufer und Aufträge, gemeldete gegen wahre Zahlen)]
+3. In 6 of the 8 rounds the clearing is worth as much as with the true figures; with the orders of glm-5 and of gemma3-27b it loses 485 of 2490. [Einheit: Runden; Nenner: 8 Runden, je Modell 1; Art: Befund; Vergleich: gleich (dieselbe Runde und dieselben Anbieter, Räumung mit gemeldeten gegen Räumung mit wahren Zahlen)]
+
+One round and one answer for each buyer: no rates.
+
+**A fault found by the probe.** deepseek-v3.2 was asked again for `kunde-0` although its first answer ended with a whole JSON object
+with the true figures: the reasoning before it held a formula with braces, and the answer was read from the first brace to the
+last. `bieten.py` now takes the last whole JSON object with `orders` (test and counter-check). The trials read their answers in
+the same way (`melden.stated_orders`), nothing is changed there. `python3 agents/verpasst.py ARCHIVES` counts how many answers
+counted as no JSON hold a whole answer; whether it would be valid is not checked, so the numbers are upper bounds. Over the
+archives of branch `rohdaten` with answers to a question for figures (`v35` to `v55`, `v60` to `v67`, `harrysole-20261219`):
+
+```
+| from | answers | no JSON | with an answer inside | one statement only | with an answer inside, by model |
+|---|---|---|---|---|---|
+| v35.tgz | 2011 | 3 | 2 | 2 | opus 2 of 669 |
+| v37.tgz | 1332 | 1 | 1 | 1 | opus 1 of 444 |
+| v38.tgz | 1332 | 4 | 1 | 0 | opus 1 of 444 |
+| v47.tgz | 3321 | 2 | 1 | 0 | opus 1 of 1107 |
+| v52.tgz | 5148 | 1 | 1 | 1 | opus 1 of 1716 |
+| v53.tgz | 5670 | 2 | 2 | 1 | opus 2 of 1890 |
+| v54.tgz | 5670 | 8 | 4 | 4 | opus 4 of 1890 |
+| v55.tgz | 1260 | 2 | 1 | 1 | opus 1 of 1260 |
+| v60.tgz | 5670 | 8 | 1 | 1 | opus 1 of 1890 |
+| v61.tgz | 3345 | 3 | 2 | 2 | opus 2 of 1115 |
+| v62.tgz | 55352 | 370 | 142 | 79 | deepseek-v3.2 36 of 6919, glm-5 7 of 6919, kimi-k2.5 99 of 6919 |
+| v63.tgz | 5352 | 21 | 11 | 6 | deepseek-v3.2 1 of 669, glm-5 1 of 669, kimi-k2.5 9 of 669 |
+| v64.tgz | 1792 | 7 | 3 | 2 | glm-5 1 of 224, kimi-k2.5 2 of 224 |
+| v65.tgz | 3568 | 144 | 63 | 61 | deepseek-v3.2 45 of 446, gemma3-27b 1 of 446, glm-5 2 of 446, kimi-k2.5 1 of 446, mistral-large-3 5 of 446, nova-pro 5 of 446, qwen3-235b 4 of 446 |
+| v67.tgz | 11648 | 112 | 60 | 41 | deepseek-v3.2 17 of 1120, glm-5 3 of 1120, kimi-k2.5 37 of 1120, opus 3 of 896 |
+| harrysole-20261219.tgz | 4239 | 3 | 2 | 1 | qwen4-35b 2 of 666 |
+| all 21 | 125152 | 692 | 297 | 203 | |
+```
+
+The answers of trial 68 (its folder in the cloud session, not yet on that branch; some may be the answers of trial 65 again,
+not checked): 85 of 246 answers without JSON hold one, among 19534.

@@ -75,6 +75,11 @@ class BietenTest(Setup, unittest.TestCase):
         self.assertEqual((code, asked, values), (0, ["the question"], [900, 5]), text)
         self.assertIn("calls 1, USD 0.000139", text)  # 1000 * 0.12 + 100 * 0.19 a million
 
+    def test_the_last_whole_answer_counts_after_reasoning_with_braces(self):
+        reply = "\\[ \\text{payment} = {a \\over b} \\]\nA draft: " + GOOD.replace("900", "800") + "\nSo I state:\n" + GOOD + "\nwith {x}."
+        code, asked, values, text = self.run_it(reply)
+        self.assertEqual((code, len(asked), values), (0, 1, [900, 5]), text)
+
     def test_a_wrong_form_is_asked_again_once_with_the_issues_and_no_true_figure(self):
         code, asked, values, text = self.run_it(BAD, GOOD)
         self.assertEqual((code, len(asked), values), (0, 2, [900, 5]), text)

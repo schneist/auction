@@ -55,6 +55,21 @@ def command(*args):
     return r.returncode, r.stdout.strip()
 
 
+def stated(reply):
+    """The last whole JSON object with "orders" in the reply: a model may reason first, with braces in formulas or a draft.
+    Without one, the text from the first brace to the last, for the check to say what is wrong with it."""
+    found, start = None, reply.find("{")
+    while start >= 0:
+        try:
+            data, end = json.JSONDecoder().raw_decode(reply, start)
+            if isinstance(data, dict) and "orders" in data:
+                found = reply[start:end]
+        except ValueError:
+            end = start + 1
+        start = reply.find("{", end)
+    return found or reply[reply.find("{"):reply.rfind("}") + 1] or reply
+
+
 def again(question, answer, issues):
     return (f"{question.rstrip()}\n\nYou have answered this question before:\n\n{answer.strip()[:4000]}\n\n"
             f"A program could not take that answer over. It checks only the form, not whether your figures are good:\n\n{issues[:2000]}\n\n"
@@ -80,7 +95,7 @@ def ask(client, cfg, question, check, out):
             return None, [*wrong, f"call {n}: no answer, see {folder / 'fehler.json'}"], True
         reply = json.loads((folder / "result.json").read_text())["result"]
         answer = folder / "answer.json"
-        answer.write_text(reply[reply.find("{"):reply.rfind("}") + 1] or reply)
+        answer.write_text(stated(reply))
         code, issues = check(answer)
         if code == 0:
             return answer.read_text(), wrong, False
