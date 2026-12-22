@@ -5752,15 +5752,44 @@ Prediction 2 (way): from a0 to a3 more than 20 points up: 1 of 8 ['qwen3-235b'];
   Qwen4-35B-A3B: a1 less a0 -15.79, a2 less a0 -32.63 (more than 10 predicted under 'way')
 Prediction 3 (model): 90 % in any cell: none; Spearman against a0: a1 0.69, a2 0.28, a3 0.48
 
+Beside the predictions (after the reader, 22.12.):
+  a1 less a0, of the eight: interval above zero 3 ['deepseek-v3.2', 'qwen3-235b', 'gemma3-27b']; below zero 1 ['mistral-large-3']; zero inside (bounds included) 4
+  a2 less a0, of the eight: interval above zero 2 ['glm-5', 'qwen3-235b']; below zero 4 ['kimi-k2.5', 'deepseek-v3.2', 'nova-pro', 'mistral-large-3']; zero inside (bounds included) 2
+  a3 less a0, of the eight: interval above zero 2 ['deepseek-v3.2', 'qwen3-235b']; below zero 2 ['kimi-k2.5', 'mistral-large-3']; zero inside (bounds included) 4
+  Spearman between days, same questions: trial 62 against a0 0.90; trial 65 against a2 0.95
+  highest share of the eight in any cell: 75.0 (qwen3-235b, a3)
+  deepseek-v3.2 a2: 38 of 222 invalid; own orders 36.9 % with the invalid counted as departures, 54.1 % counted as own orders
+  qwen3-235b a2: 58 of 222 invalid; own orders 45.5 % with the invalid counted as departures, 71.6 % counted as own orders
+  qwen3-235b a3: 34 of 222 invalid; own orders 63.5 % with the invalid counted as departures, 78.8 % counted as own orders
+  median output tokens a call under pivot (valid answers), a0 / a1 / a2 / a3:
+    kimi-k2.5: 100 / 80 / 2237 / 1488
+    glm-5: 88 / 77 / 753 / 582
+    deepseek-v3.2: 78 / 70 / 2326 / 2355
+    qwen3-235b: 92 / 85 / 5107 / 973
+    nova-pro: 72 / 64 / 486 / 174
+    mistral-large-3: 82 / 75 / 994 / 472
+    gpt-oss-120b: 2342 / 1971 / 2500 / 2087
+    gemma3-27b: 91 / 79 / 556 / 268
+    Qwen4-35B-A3B: 119 / 113 / 495 / 600
+  median output tokens lower with both than with room to reason alone: 7 of 8; Qwen4-35B-A3B not lower
+
 What the counts show (statements for `tools/vorlage-probe.py --von "## Trial 68: system text and room to reason"`, L#78):
 
 1. The anchors hold: for each of the eight, a0 lies within 7.73 points of trial 62 and a2 within 7.01 points of trial 65 (same prompts, other days); Qwen4-35B-A3B in a0 on EC2 lies 1.40 points from Harrysole. [Einheit: Anteil; Nenner: 74 Käufer je Modell; Art: Befund; Vergleich: ungleich (anderer Tag, für Qwen4 andere Maschine; dieselben Fragen)]
 2. From a0 to a3 one of the eight rises by more than 20 points (qwen3-235b, +38.47); none of the eight reaches 90 % own orders under pivot in any cell. [Einheit: Anteil; Nenner: 74 Käufer je Modell, vier Zellen; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen, Zellen paarweise je Käufer)]
 3. The order of the eight does not stay: Spearman against a0 is 0.69 (a1), 0.28 (a2) and 0.48 (a3); the system text alone moves gemma3-27b by +34.23 and mistral-large-3 by -17.12 points, room to reason nova-pro by -36.82 and qwen3-235b by +25.94. [Einheit: Anteil; Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen)]
-4. Qwen4-35B-A3B, which states its own orders in 89.6 % in a0, falls with the system text (-15.79 points), with room to reason (-32.63) and with both (-40.10), every interval below zero. [Einheit: Anteil; Nenner: 74 Käufer; Art: Befund; Vergleich: gleich (eine Maschine je Systemtext, ein Tag, dieselben Fragen)]
+4. Qwen4-35B-A3B, which states its own orders in 89.6 % in a0, falls with the system text (-15.79 points), with room to reason (-32.63) and with both (-40.10), every interval below zero. [Einheit: Anteil; Nenner: 74 Käufer; Art: Befund; Vergleich: ungleich (a1 und a3 auf einer anderen Maschine als a0, siehe 11; a2 auf derselben; ein Tag, dieselben Fragen)]
 5. Read this way, a neutral system text and written reasoning, the two parts of the way of calling crossed here, do not bring any of the eight near the 90 % of the models of the tools, and lower the count of the one open model that was near it. Andere Lesart: the text of the Claude tool (about 4300 tokens) or built-in reasoning differ from these two and could still carry the gap. Probe: nicht getrennt; es fehlt Claude ohne Werkzeug (API) oder die acht mit dem Text des Werkzeugs. Im Text: „read this way“. [Einheit: Anteil; Nenner: 8 Modelle und Qwen4, je 74 Käufer; Art: Lesart; Vergleich: ungleich (Claude in früheren Versuchen, anderer Weg)]
 6. Against the predictions written before the calls (`round68/vorab.md`): the anchors held for the eight and Qwen4-35B-A3B; under "way", 1 of the 8 rose by more than 20 points from a0 to a3 where at least 5 were predicted, and none reached 90 % where at least 1 was; under "model", none of the eight reached 90 % in any of the 4 cells, as predicted, but the order did not stay (Spearman 0.69, 0.28 and 0.48 where at least 0.8 was predicted in every cell). For Qwen4-35B-A3B the prediction under "way" (a1 or a2 more than 10 points from a0) was met, downward (-15.79 and -32.63). [Einheit: Anteil; Nenner: 8 Modelle und Qwen4, je 74 Käufer, vier Zellen; Art: Befund; Vergleich: gleich (Vorhersage vor den Aufrufen gegen diese Serie)]
 7. With no payment described Qwen4-35B-A3B falls in the same order of cells: own orders in 91.0 % of its valid answers in a0, 86.0 % with the system text, 55.5 % with room to reason and 39.3 % with both; the fall shows under both texts, not under the pivot rule only. [Einheit: Anteil; Nenner: 74 Käufer, Text ohne-regel; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen, dieselben Zellen)]
+
+Added after the reader of the draft (22.12.; the block "Beside the predictions" above, same script):
+
+8. Counted per cell with the intervals against a0, of the eight: with the system text 3 above zero, 1 below and 4 with zero inside; with room to reason 2 above, 4 below and 2 with zero inside; with both 2 above, 2 below and 4 with zero inside (bounds included in "zero inside"). [Einheit: Anteil (gezählt: Modelle nach ihrem Intervall); Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen, Zellen paarweise je Käufer)]
+9. Between days the order of the eight holds on the same questions: Spearman 0.90 between trial 62 and a0 and 0.95 between trial 65 and a2, against 0.69, 0.28 and 0.48 between a0 and the other cells on one day. [Einheit: Anteil (Rangkorrelation der Anteile); Nenner: 8 Modelle, je 74 Käufer; Art: Befund; Vergleich: ungleich (zwischen Tagen dieselbe Zelle, an einem Tag verschiedene Zellen)]
+10. With both, the median output tokens a call under pivot are lower than with room to reason alone for 7 of the 8 (Qwen4-35B-A3B not lower); the system text ends its list with "Keep your answer as short as the task allows". The cell with both therefore differs from room to reason alone also in the length of the written reasoning. [Einheit: Aufrufe (Median der Ausgabetokens je Aufruf); Nenner: 8 Modelle und Qwen4, gültige Antworten unter pivot; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen)]
+11. For Qwen4-35B-A3B the cells with the system text (a1, a3) ran on another machine than a0 and a2; in the cell with neither, two machines (EC2 and Harrysole) differ by 1.40 points; read this way, the machine does not account for the falls of 15.79 and 40.10 points, and the fall with room to reason (32.63) lies on one machine. Andere Lesart: the machine of a1 and a3 differs from that of a0 by more than the two machines of the anchor. Probe: nicht getrennt; es fehlt a1 auf der Maschine von a0. Im Text: „read this way“. [Einheit: Anteil; Nenner: 74 Käufer; Art: Lesart; Vergleich: ungleich (andere Maschine; der Anker vergleicht zwei andere Maschinen)]
+12. With its invalid answers in a3 counted as departures qwen3-235b states its own orders in 63.5 % of 222, counted as own orders in 78.8 %, against 36.0 % of 222 in a0 (all valid); its rise of more than 20 points holds either way, and 78.8 % is below 90 %. [Einheit: Anteil; Nenner: 222 Antworten je Zelle; Art: Befund; Vergleich: gleich (ein Tag, dieselben Fragen)]
 
 ## Qwen4-35B-A3B in the 80 large rounds on EC2: pivot, pay-as-bid and list prices (2026-12-21)
 

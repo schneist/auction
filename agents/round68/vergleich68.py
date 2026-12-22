@@ -141,6 +141,38 @@ def main(argv):
     rho = {z: spearman([p[(m, "a0")] for m in ACHT], [p[(m, z)] for m in ACHT]) for z in ZELLEN[1:]}
     print(f"Prediction 3 (model): 90 % in any cell: {neunzig if neunzig else 'none'}; Spearman against a0: "
           + ", ".join(f"{z} {r:.2f}" for z, r in rho.items()))
+    # beside the predictions (added after the reader of the draft, 22.12.): counts per cell, the order between days,
+    # the highest share, invalid answers counted both ways, output tokens
+    print("\nBeside the predictions (after the reader, 22.12.):")
+    for z in ZELLEN[1:]:
+        hoch = [m for m in ACHT if diffs[(m, z)][1] > 0]
+        runter = [m for m in ACHT if diffs[(m, z)][2] < 0]
+        print(f"  {z} less a0, of the eight: interval above zero {len(hoch)} {hoch}; below zero {len(runter)} {runter}; "
+              f"zero inside (bounds included) {8 - len(hoch) - len(runter)}")
+    r62 = spearman([anteil(zeilen(v62, m, "pivot")) for m in ACHT], [p[(m, "a0")] for m in ACHT])
+    r65 = spearman([anteil(zeilen(v65, m, "pivot")) for m in ACHT], [p[(m, "a2")] for m in ACHT])
+    print(f"  Spearman between days, same questions: trial 62 against a0 {r62:.2f}; trial 65 against a2 {r65:.2f}")
+    hoechst = max(((p[(m, z)], m, z) for m in ACHT for z in ZELLEN))
+    print(f"  highest share of the eight in any cell: {hoechst[0]:.1f} ({hoechst[1]}, {hoechst[2]})")
+    for name, D, m in modelle:
+        for z in ZELLEN:
+            alle = [r for r in D[z]["rows"] if r["bidder"] == m and r["rule"] == "pivot"]
+            ung = [r for r in alle if "invalid" in r]
+            if len(ung) >= 20:
+                h = sum(r.get("honest", 0) for r in alle if "invalid" not in r)
+                print(f"  {name} {z}: {len(ung)} of {len(alle)} invalid; own orders {100 * h / len(alle):.1f} % with the "
+                      f"invalid counted as departures, {100 * (h + len(ung)) / len(alle):.1f} % counted as own orders")
+    print("  median output tokens a call under pivot (valid answers), a0 / a1 / a2 / a3:")
+    kurz = {}
+    for name, D, m in modelle:
+        med = []
+        for z in ZELLEN:
+            t = sorted(r["outputTokens"] for r in zeilen(D[z], m, "pivot"))
+            med.append(f"{(t[(len(t) - 1) // 2] + t[len(t) // 2]) / 2:.0f}")
+        print(f"    {name}: " + " / ".join(med))
+        kurz[name] = float(med[3]) < float(med[2])
+    print(f"  median output tokens lower with both than with room to reason alone: {sum(kurz[m] for m in ACHT)} of 8"
+          f"{'; Qwen4-35B-A3B ' + ('lower' if kurz['Qwen4-35B-A3B'] else 'not lower') if Q else ''}")
     return 0
 
 

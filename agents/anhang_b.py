@@ -57,6 +57,9 @@ def quote(text):
     return "\n".join("> " + line if line else ">" for line in text.rstrip("\n").split("\n"))
 
 
+SYSTEMTEXT_68 = "d518c260a44ad5633bb89a8c247d7b814de755aab46a0f15168dc2f7562b6db2"
+
+
 def main(argv):
     if len(argv) != 1:
         print(__doc__, file=sys.stderr)
@@ -71,7 +74,8 @@ def main(argv):
     assert sha(central) == SENT_CENTRAL, "the question to the central model as it was sent"
     small = melden.prompt(rnd, BUYER, "pivot")
     lines = ["## Appendix B: the wording of the questions", "",
-             f"Every question is one text, sent once, with no system text of ours and no tool. The texts below are written by "
+             f"Every question is one text, sent once, with no tool and, except in the crossed arm of Section 6.2 (B.5), with no "
+             f"system text of ours. The texts below are written by "
              f"`agents/anhang_b.py` from the functions that made the prompts of the series; for the buyer shown, the script checks "
              f"that they are, byte for byte, the questions that were sent. The buyer is `kunde-{BUYER}` of the round `{ROUND}`.", "",
              "### B.1 A buyer on a large round, pivot", "", quote(made["pivot"]), ""]
@@ -92,6 +96,14 @@ def main(argv):
               quote("What you pay: " + melden.rule_text("pivot", "rechnung")), "",
               quote("What you pay: " + melden.rule_text("pivot", "rabatt")), ""]
     lines += ["### B.4 The central model", "", "One question for a whole round, here the round of B.1:", "", quote(central), ""]
+    # B.5: the system text of trial 68 (round68/vorab.md), as the callers read it; its sha256 stands in every result.json
+    st = (HERE / "round68" / "systemtext.txt").read_bytes()
+    assert hashlib.sha256(st).hexdigest() == SYSTEMTEXT_68, "the system text of trial 68 as it was sent"
+    lines += ["### B.5 The system text of the crossed arm", "",
+              "In the cells with a system text (Section 6.2) this text was sent as the system text (the platform's `system` "
+              "field, or a system message on the rented machines); the questions were those of the cells without it (B.3, "
+              "or B.3 with room to write out reasoning before the answer):", "",
+              quote(st.decode("utf-8").rstrip("\n")), ""]
     Path(argv[0]).write_text("\n".join(lines), newline="\n")
     print(f"{len(lines)} lines, {sum(len(x) for x in lines)} characters; {len(SENT) + 1} questions compared with those sent")
     return 0
