@@ -122,6 +122,10 @@ ase plan --flow ase/order.flow.json auction=A buyer=B --envelope ase/envelope.js
 ase run --plan P --envelope ase/envelope.json --config ase/runner.json --workspace . --record R
 ```
 
+[ase/order-model.flow.json](../ase/order-model.flow.json) is the same with one agent step: a model reads the contracts as
+sentences in `answers/<buyer>/question.txt` and states the figures (`answer.json`), `check-answer` checks their form and
+`state-order` builds the order. It is for asking what a model states; to submit the true figures use the flow above.
+
 In an announcement with workflows every offer on a stage states `millis` (milliseconds per attempt)
 and `success-ppm` (the rate at which an attempt is accepted); `requirements` and `workflows` do not
 go together, the conditions come with the orders.

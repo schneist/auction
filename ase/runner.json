@@ -151,6 +151,30 @@
         "bin/auction.py",
         "auction"
       ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "check-answer"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
+    },
+    {
+      "binary": "python3",
+      "args": [
+        "bin/auction.py",
+        "state-order"
+      ],
+      "positional": "Paths",
+      "runsCode": [
+        "bin/auction.py",
+        "auction"
+      ]
     }
   ],
   "explainDenials": [

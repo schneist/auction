@@ -54,3 +54,39 @@ def derive_order(data: object, auction: Auction) -> tuple[dict | None, list[Issu
     result = {"auction": obj["auction"], "buyer": obj["buyer"], "orders": orders}
     _, issues = parse_order(result, auction)  # ids, workflow, times and quantities: the checks of the order itself
     return (None, issues) if issues else (result, [])
+
+
+ANSWERED = {"waiting": ("waiting", "amount"), "lateCost": ("deadline", "lateCost")}  # field of the answer: where it goes in the order
+
+
+def state_order(contracts: object, answer: object, auction: Auction) -> tuple[dict | None, list[Issue]]:
+    """The order with the figures an agent states for these contracts (ase/order-model.flow.json): the answer gives value,
+    waiting and lateCost of every order, everything else comes from the contracts. A cost of time stated as 0 is left out,
+    as the order knows none. What the contracts add up to is neither compared nor named: the issues speak of the form only."""
+    true, issues = derive_order(contracts, auction)
+    if issues:
+        return None, issues
+    obj = _fields(answer, "$", ("orders",), issues, ("reason",))
+    if obj is None:
+        return None, issues
+    want = [o["id"] for o in true["orders"]]
+    given = _list(obj, "orders", "$", issues, 1, MAX_ORDERS) or []
+    if not issues and [g.get("id") if isinstance(g, dict) else None for g in given] != want:
+        issues.append(Issue("OtherOrders", "$.orders", f"state exactly the orders {', '.join(want)}, in this sequence"))
+    if issues:
+        return None, issues
+    for i, (order, raw) in enumerate(zip(true["orders"], given)):
+        p = f"$.orders[{i}]"
+        asked = [k for k, (field, _) in ANSWERED.items() if field in order]
+        g = _fields(raw, p, ("id", "value", *asked), issues)
+        if g is None:
+            continue
+        order["value"] = _int(g, "value", p, issues, 1)
+        for key in asked:
+            field, name = ANSWERED[key]
+            stated = _int(g, key, p, issues, 0)
+            if stated == 0:
+                del order[field]
+            else:
+                order[field][name] = stated
+    return (None, issues) if issues else (true, [])

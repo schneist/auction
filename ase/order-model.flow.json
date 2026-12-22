@@ -1,0 +1,237 @@
+{
+  "description": "Buyer side, with a model: one agent step reads the buyer's contracts and the rules of the exchange as sentences and states the figures of the order; programs check the form of the answer, build the order, confirm and submit it. What the contracts add up to is not compared with the answer: this flow is for asking what a model states (agents/gebotsflow_modell.py). To submit the true figures use order.flow.json.",
+  "params": {
+    "auction": "^[a-z0-9][a-z0-9-]{0,39}$",
+    "buyer": "^[a-z0-9][a-z0-9-]{0,39}$"
+  },
+  "envelope": {
+    "allowedOps": [
+      "ReadFile",
+      "WriteFile",
+      "EditFile",
+      "Shell",
+      "Hole"
+    ],
+    "pathPrefix": ".",
+    "maxSteps": 40,
+    "maxDepth": 1,
+    "shellAllowlist": [
+      {
+        "binary": "python3",
+        "requiredPrefixArgs": [
+          "bin/auction.py"
+        ]
+      }
+    ]
+  },
+  "term": {
+    "type": "Seq",
+    "steps": [
+      {
+        "type": "If",
+        "pred": {
+          "type": "FileExists",
+          "path": "auctions/${auction}/orders/${buyer}/order.json"
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "An order is already in auctions/${auction}/orders/${buyer}/. Move it away and run again.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Shell",
+          "cmd": "python3",
+          "args": [
+            "bin/auction.py",
+            "validate",
+            "auctions/${auction}/auction.json"
+          ],
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "ReadFile",
+          "path": "auctions/${auction}/answers/${buyer}/question.txt",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "The announcement auctions/${auction}/auction.json is not valid; see the check above.",
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "FileExists",
+          "path": "auctions/${auction}/answers/${buyer}/answer.json"
+        },
+        "thenT": {
+          "type": "Abort",
+          "reason": "An answer is already in auctions/${auction}/answers/${buyer}/. Move it away and run again.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Hole",
+          "goal": "Above you see the text of auctions/${auction}/answers/${buyer}/question.txt: a question to you. Do not read it again. Decide your answer, the one JSON object the question asks for, and submit the two steps WriteFile and Done. WriteFile has the path auctions/${auction}/answers/${buyer}/answer.json (this full path) and as content the JSON object as one string. If a check reports issues, correct that file with EditFile.",
+          "envelope": {
+            "allowedOps": [
+              "ReadFile",
+              "WriteFile",
+              "EditFile"
+            ],
+            "pathPrefix": "auctions/${auction}/answers/${buyer}/",
+            "scopePrefix": "auctions/${auction}/",
+            "maxSteps": 4,
+            "maxDepth": 0,
+            "shellAllowlist": []
+          },
+          "verify": {
+            "cmd": "python3",
+            "args": [
+              "bin/auction.py",
+              "check-answer",
+              "auctions/${auction}/auction.json",
+              "auctions/${auction}/contracts/${buyer}.json",
+              "auctions/${auction}/answers/${buyer}/answer.json"
+            ],
+            "until": {
+              "type": "LastExitCode",
+              "code": 0
+            },
+            "max": 3
+          },
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "Shell",
+          "cmd": "python3",
+          "args": [
+            "bin/auction.py",
+            "state-order",
+            "auctions/${auction}/auction.json",
+            "auctions/${auction}/contracts/${buyer}.json",
+            "auctions/${auction}/answers/${buyer}/answer.json",
+            "auctions/${auction}/orders/${buyer}/order.json"
+          ],
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "No answer of the right form after three attempts; nothing was submitted.",
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "Shell",
+          "cmd": "python3",
+          "args": [
+            "bin/auction.py",
+            "explain-order",
+            "auctions/${auction}/auction.json",
+            "auctions/${auction}/orders/${buyer}/order.json"
+          ],
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "The answer gives no valid order; see the check above. Nothing was submitted.",
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "Shell",
+          "cmd": "python3",
+          "args": [
+            "bin/auction.py",
+            "confirm-order",
+            "auctions/${auction}/auction.json",
+            "auctions/${auction}/orders/${buyer}/order.json",
+            "auctions/${auction}/orders/${buyer}/confirm.txt"
+          ],
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "The order does not pass its check; it was not confirmed.",
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "Shell",
+          "cmd": "python3",
+          "args": [
+            "bin/auction.py",
+            "check-confirm-order",
+            "auctions/${auction}/auction.json",
+            "auctions/${auction}/orders/${buyer}/order.json",
+            "auctions/${auction}/orders/${buyer}/confirm.txt"
+          ],
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "The order was not confirmed; without confirm.txt close-orders does not take it.",
+          "origin": "Human"
+        },
+        "origin": "Human"
+      },
+      {
+        "type": "If",
+        "pred": {
+          "type": "LastExitCode",
+          "code": 0
+        },
+        "thenT": {
+          "type": "Done",
+          "summary": "Submitted: auctions/${auction}/orders/${buyer}/ holds order.json and confirm.txt; close-orders collects them at the deadline.",
+          "origin": "Human"
+        },
+        "elseT": {
+          "type": "Abort",
+          "reason": "The confirmation does not match the order.",
+          "origin": "Human"
+        },
+        "origin": "Human"
+      }
+    ],
+    "origin": "Human"
+  }
+}

@@ -96,11 +96,9 @@ def exchange(ws, rnd):
     return None
 
 
-def main(argv):
-    if len(argv) not in (1, 2):
-        print(__doc__, file=sys.stderr)
-        return 2
-    out, first = Path(argv[0]).resolve(), int(argv[1]) if len(argv) == 2 else None
+def prepare(out):
+    """The workspace of the flow with every round: announcement, confirmed bids, contracts. Returns it with the folder of
+    the records, the rounds of trial 67 "in parts" and the buyers as (round, true orders)."""
     ws, rec = out / "ws", out / "record"
     rec.mkdir(parents=True)
     for d in ("bin", "auction", "ase"):
@@ -117,6 +115,15 @@ def main(argv):
         for n, b in enumerate(rnd["orders"]):
             dump(d / "contracts" / f"{b['buyer']}.json", contracts(b, {o["id"]: rnd["lage"][f"{n}/{o['id']}"] for o in b["orders"]}))
             buyers.append((rnd["id"], b))
+    return ws, rec, rounds, buyers
+
+
+def main(argv):
+    if len(argv) not in (1, 2):
+        print(__doc__, file=sys.stderr)
+        return 2
+    out, first = Path(argv[0]).resolve(), int(argv[1]) if len(argv) == 2 else None
+    ws, rec, rounds, buyers = prepare(out)
     asked = buyers[:first]
     begin = time.monotonic()
     with ThreadPoolExecutor(3) as pool:

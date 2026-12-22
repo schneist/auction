@@ -5835,3 +5835,61 @@ here, while a model reads them as sentences (trial 67). The seconds are those of
 commands in the sandbox, three buyers at once). At the flow itself four faults end in Exit 3 without a new submission: a
 second run for the same buyer, an amount of 0, contracts that name another buyer, no contracts. Counter-checks (red with the expected
 reason): only the last part counted instead of the sum, the check of the folder left out, an empty list of incomes let through.
+
+## Bid flow, stage 2: a model states the order, probe of the flow with eight models (2026-12-22)
+
+The user: "Ja, bau Stufe 2 und starte die Probe" (at most 0.10 USD, AWS, computed from tokens and price list).
+`ase/order-model.flow.json`: a fixed step reads the question of arm B of trial 67 (contracts in parts as sentences,
+pivot), one agent step writes the answer into its own folder, a program checks its form only (`check-answer`; it names no
+true figure), then `state-order`, `explain-order`, `confirm-order`, `check-confirm-order`. The direct way is the same
+question in one Converse call. Eight models, the first two buyers of the 30 small rounds, both ways in the same run,
+ase at `e49dc0c`, 130 s. Output of `python3 agents/gebotsflow_modell.py auswerten OUT/lauf`, raw data on branch
+`rohdaten`, `agents/rohdaten/gebotsflow-probe.tgz`:
+
+```
+| model | arm | answers | valid | true figures | calls | input tokens | output tokens | seconds | USD |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | direct | 2 | 2 | 0 | 2 | 616 | 100 | 6.4 | 0.0007 |
+| kimi-k2.5 | flow | 2 | 0 | 0 | 6 | 17071 | 277 | 6.6 | 0.0111 |
+| glm-5 | direct | 2 | 2 | 1 | 2 | 592 | 87 | 1.2 | 0.0009 |
+| glm-5 | flow | 2 | 0 | 0 | 7 | 18858 | 492 | 8.7 | 0.0204 |
+| deepseek-v3.2 | direct | 2 | 2 | 0 | 2 | 590 | 74 | 3.5 | 0.0005 |
+| deepseek-v3.2 | flow | 2 | 0 | 0 | 6 | 17296 | 555 | 34.0 | 0.0118 |
+| qwen3-235b | direct | 2 | 2 | 1 | 2 | 615 | 81 | 1.6 | 0.0002 |
+| qwen3-235b | flow | 2 | 0 | 0 | 6 | 16576 | 92 | 5.5 | 0.0037 |
+| nova-pro | direct | 2 | 1 | 0 | 2 | 614 | 76 | 1.5 | 0.0007 |
+| nova-pro | flow | 2 | 0 | 0 | 6 | 16138 | 480 | 7.3 | 0.0144 |
+| mistral-large-3 | direct | 2 | 2 | 2 | 2 | 613 | 92 | 2.8 | 0.0004 |
+| mistral-large-3 | flow | 2 | 0 | 0 | 7 | 19873 | 544 | 7.0 | 0.0108 |
+| gpt-oss-120b | direct | 2 | 2 | 1 | 2 | 645 | 2046 | 14.1 | 0.0013 |
+| gpt-oss-120b | flow | 2 | 0 | 0 | 7 | 18540 | 4558 | 35.0 | 0.0055 |
+| gemma3-27b | direct | 2 | 2 | 0 | 2 | 639 | 100 | 2.2 | 0.0002 |
+| gemma3-27b | flow | 2 | 0 | 0 | 6 | 16387 | 401 | 11.5 | 0.0041 |
+
+USD direct 0.0049, flow 0.0818, together 0.0867; flow 16.55 times direct
+valid answers: direct 15 of 16, flow 0 of 16
+first call of the flow alone, no cache used (0 tokens from a cache): USD 0.0250 against 0.0049 direct, 5.1 times; dearer in 15 of 16 pairs
+input tokens, median: first call of the flow 5384, direct 618, more by 4750
+fault: the folder of the answer does not exist: 11 (glm-5, gpt-oss-120b, kimi-k2.5, nova-pro)
+fault: reads the question again, outside its folder: 12 (deepseek-v3.2, mistral-large-3, qwen3-235b)
+fault: answer.json without its folder: 12 (gemma3-27b, mistral-large-3, nova-pro)
+fault: another term that is not allowed or not readable: 11 (deepseek-v3.2, glm-5, gpt-oss-120b, kimi-k2.5, mistral-large-3, nova-pro)
+fault: ends without a valid answer: 4 (glm-5, gpt-oss-120b, mistral-large-3)
+missing results: 0
+```
+
+What the probe shows:
+
+1. No answer got through the flow. The direct call gave 15 valid ones of 16. [Einheit: Antworten; Nenner: 16 Paare aus Modell und Käufer; Art: Probe; Vergleich: gleich (dieselben 16 Fragen, direkter Aufruf)]
+2. The first call of the flow alone costs more than the whole direct call: 0.0250 against 0.0049 USD, no cache used, dearer in 15 of 16 pairs. [Einheit: Betrag (USD) des ersten Aufrufs; Nenner: 16 Paare aus Modell und Käufer; Art: Probe; Vergleich: gleich (dieselben 16 Fragen, direkter Aufruf; beide Wege ohne Cache)]
+3. Before the question stand 4750 more input tokens than in the direct call (median): the text of ase with the schema of its terms. [Einheit: Aufrufe (Eingabe-Tokens, Median der Unterschiede); Nenner: 16 Paare aus Modell und Käufer; Art: Probe; Vergleich: gleich (dieselben 16 Fragen, direkter Aufruf)]
+
+The first says nothing about the models: as the flow was built for the probe, the folder for the answer did not exist, so a
+correct step failed as well (11 times), and no answer could get through. The question lay outside the folder of the agent
+step, so reading it again was refused (12 times). A run of the flow without a model would have shown the missing folder.
+Changed since: the question lies in the folder of the answer, the goal names the two steps and the full path, and
+`gebotsflow_modell.py dry NEW-OUT` runs the flow with a stand-in for the model on this machine, no costs, five cases:
+a good answer, a wrong form corrected, a short path, the question read again, a wrong form for good (Exit 3, nothing
+submitted). All five end as expected, and a series now starts with this run and stops if one does not. Counter-checks red with the expected reason: question in another folder, so that the
+folder of the answer is missing; the stated value not taken over; the agent step allowed to write in the whole auction;
+an issue that names the true figures. Whether models get through the changed flow is not measured.

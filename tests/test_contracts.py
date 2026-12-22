@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from auction.cli import main  # noqa: E402
-from auction.contracts import derive_order  # noqa: E402
+from auction.contracts import derive_order, state_order  # noqa: E402
 from auction.model import parse_auction  # noqa: E402
 
 EX = ROOT / "examples" / "agents"
@@ -65,6 +65,40 @@ class DeriveTest(unittest.TestCase):
             self.assertIn(expected, codes(change))
 
 
+ANSWER = {"orders": [{"id": "a", "value": 900, "waiting": 7}, {"id": "b", "value": 1, "lateCost": 0}], "reason": "x"}
+
+
+class StateTest(unittest.TestCase):
+    """The figures an agent states: they go into the order as stated, also when the contracts add up to others."""
+
+    def state(self, change=lambda d: None):
+        answer = copy.deepcopy(ANSWER)
+        change(answer)
+        a, _ = parse_auction(AUCTION)
+        return state_order(CONTRACTS, answer, a)
+
+    def test_stated_figures_replace_the_sums_and_nothing_else(self):
+        expected = copy.deepcopy(ORDER)
+        expected["orders"][0].update(value=900, waiting={"per": 1000, "amount": 7})
+        expected["orders"][1]["value"] = 1
+        del expected["orders"][1]["deadline"]  # a cost of being late of 0
+        self.assertEqual(self.state(), (expected, []))
+
+    def test_faults_of_form_are_named_without_the_true_figures(self):
+        def first(key, value):
+            return lambda d: d["orders"][0].__setitem__(key, value)
+        for change, code in (
+            (first("value", 0), "OutOfRange"), (first("value", "900"), "WrongType"), (first("waiting", -1), "OutOfRange"),
+            (first("lateCost", 3), "UnknownField"), (lambda d: d["orders"][0].pop("waiting"), "MissingField"),
+            (lambda d: d["orders"].reverse(), "OtherOrders"), (lambda d: d["orders"].pop(), "OtherOrders"),
+            (lambda d: d.__setitem__("orders", {}), "WrongType"), (lambda d: d.__setitem__("answer", 1), "UnknownField"),
+        ):
+            order, issues = self.state(change)
+            self.assertEqual((order, [i.code for i in issues]), (None, [code]))
+            text = " ".join(i.render() for i in issues)
+            self.assertFalse([n for n in ("2500", "1900", "600", "400", "150") if n in text], text)
+
+
 class CommandTest(unittest.TestCase):
     def cli(self, *args):
         out = io.StringIO()
@@ -108,6 +142,33 @@ class FlowTest(unittest.TestCase):
                 out = io.StringIO()
                 self.assertEqual(main([s[1], *args], out, io.StringIO()), 0, out.getvalue())
             self.assertEqual(sorted(p.name for p in (t / "auctions/x/orders/kunde-a").iterdir()), ["confirm.txt", "order.json"])
+
+    def test_the_agent_step_sees_the_question_and_writes_only_its_answer(self):
+        flow = json.loads((ROOT / "ase" / "order-model.flow.json").read_text())
+        allowed = [p["args"] for p in json.loads((ROOT / "ase" / "runner.json").read_text())["programs"]]
+        steps = [branch for s in flow["term"]["steps"] for branch in (s["thenT"], s["elseT"])]  # every step is a branch of a check
+        self.assertEqual([s["type"] for s in steps].count("Abort"), len(flow["term"]["steps"]))
+        holes = [s for s in steps if s["type"] == "Hole"]
+        self.assertEqual(len(holes), 1)
+        self.assertEqual(json.dumps(flow).count('"Hole"'), 2)  # the step and the permission for it
+        self.assertEqual(holes[0]["envelope"]["pathPrefix"], "auctions/${auction}/answers/${buyer}/")
+        self.assertEqual(holes[0]["envelope"]["shellAllowlist"], [])
+        self.assertEqual([s["path"] for s in steps if s["type"] == "ReadFile"], ["auctions/${auction}/answers/${buyer}/question.txt"])
+        commands = [s["args"] for s in steps if s["type"] == "Shell"] + [holes[0]["verify"]["args"]]
+        self.assertEqual([c for c in commands if c[:2] not in allowed], [])
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            answer = t / "auctions/x/answers/kunde-a/answer.json"
+            answer.parent.mkdir(parents=True)
+            answer.write_text(json.dumps(ANSWER))
+            (t / "auctions/x/contracts").mkdir()
+            shutil.copy(EX / "auction.json", t / "auctions/x/auction.json")
+            shutil.copy(EX / "contracts/kunde-a.json", t / "auctions/x/contracts/kunde-a.json")
+            for c in [commands[-1], *commands[:-1]]:
+                args = [str(t / a.replace("${auction}", "x").replace("${buyer}", "kunde-a")) for a in c[2:]]
+                out = io.StringIO()
+                self.assertEqual(main([c[1], *args], out, io.StringIO()), 0, out.getvalue())
+            self.assertEqual(json.loads((t / "auctions/x/orders/kunde-a/order.json").read_text())["orders"][0]["value"], 900)
 
 
 if __name__ == "__main__":

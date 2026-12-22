@@ -47,6 +47,8 @@ Commands take only positional paths, no flags and no shell, so ase can allow the
 | `explain-order AUCTION ORDER [OUT]` | plain-language rendering of a valid order | same |
 | `confirm-order AUCTION ORDER OUT`, `check-confirm-order AUCTION ORDER CONFIRM` | confirmation of an order and its check | same |
 | `derive-order AUCTION CONTRACTS OUT` | works the order of a buyer out from its contracts, sums only, no model; OUT is `<buyer>/order.json` | same |
+| `check-answer AUCTION CONTRACTS ANSWER` | the figures an agent states for these contracts (`{"orders": [{"id", "value", "waiting", "lateCost"}]}`) have the right form; what the contracts add up to is not named | same |
+| `state-order AUCTION CONTRACTS ANSWER OUT` | the order with these figures; everything else from the contracts | same |
 | `close-orders AUCTION ORDERS OUT` | collects confirmed orders into a file | same |
 | `clear AUCTION ROUND ORDERSROUND OUT` | clears the exchange: which orders are done, which supplier does which stage; checked before it is written | same |
 | `check-clearing AUCTION ROUND ORDERSROUND AWARD` | checks a clearing without the solver | same |
