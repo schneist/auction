@@ -96,13 +96,18 @@ def main(argv):
               quote("What you pay: " + melden.rule_text("pivot", "rechnung")), "",
               quote("What you pay: " + melden.rule_text("pivot", "rabatt")), ""]
     lines += ["### B.4 The central model", "", "One question for a whole round, here the round of B.1:", "", quote(central), ""]
+    # B.3 with room to reason (trials 65 and 68): the one line that differs from the question of B.3
+    denk = changed(small, melden.prompt(rnd, BUYER, "pivot", nachdenken=True))
+    assert len(denk) == 1, "room to reason changes exactly one line"
+    lines += ["### B.3a Room to write out reasoning", "",
+              "In the arms with room to write out reasoning (Section 6.2) the question differs from B.3 in this one line:", "", quote(denk[0]), ""]
     # B.5: the system text of trial 68 (round68/vorab.md), as the callers read it; its sha256 stands in every result.json
     st = (HERE / "round68" / "systemtext.txt").read_bytes()
     assert hashlib.sha256(st).hexdigest() == SYSTEMTEXT_68, "the system text of trial 68 as it was sent"
     lines += ["### B.5 The system text of the crossed arm", "",
               "In the cells with a system text (Section 6.2) this text was sent as the system text (the platform's `system` "
               "field, or a system message on the rented machines); the questions were those of the cells without it (B.3, "
-              "or B.3 with room to write out reasoning before the answer):", "",
+              "or B.3a):", "",
               quote(st.decode("utf-8").rstrip("\n")), ""]
     Path(argv[0]).write_text("\n".join(lines), newline="\n")
     print(f"{len(lines)} lines, {sum(len(x) for x in lines)} characters; {len(SENT) + 1} questions compared with those sent")
