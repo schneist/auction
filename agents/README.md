@@ -6430,3 +6430,11 @@ The example of a worth below the surcharge was changed after the second reading:
 order undone, so stating 1 is a best one there.
 Counter-checks: with the shifted statement in place of the halved one, and with one table entry changed, both scripts turn red
 for the expected reason.
+
+**The numbers inside the sentences** (2026-12-22, ase L#111): `saetze_artikel.py ENTWURF INFOBLATT [--offen]` builds 38 phrases of the
+article and 4 of its information sheet about haiku, sonnet, opus and the two Gemini models with the numbers of the stored
+evaluations and checks that each stands so in the text; exit 1 names those that do not. `--offen` lists the sentences on these
+models with numbers it does not check (17; intervals, token counts, the medians of the eight). Reason: 10 places in sentences had to
+be found by hand when gemini-neon-high went from 285 to 387 cases. All 42 stood right when it first ran; one sentence was
+ambiguous and is reworded in the article. `saetze_artikel_test.sh <ase clone>`: 6 probes green; counter-checks red for the
+expected reason (check switched off; a count fixed instead of computed).
