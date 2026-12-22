@@ -5218,9 +5218,9 @@ For the outline of the article (ase `knowledge/o71/gliederung-artikel-1-v3.md`, 
 `masse.py`. No model calls.
 
 **Gemini under the scaled and shifted payments** (`masse.py gemini`; the raw answers of Harrysole, auction branch
-`harrysole-gemini-o71-20261216`, `agents/round62/gemini/roh.tgz` at `f36f225` (replaced on 2026-12-19; first `0b486d4` with 102 cases of neon-high and
-the four scaled and shifted texts only), read again and evaluated here; gemini-hydrogen-low one run, complete;
-gemini-neon-high one run, 285 of 518 cases, stopped at its weekly limit):
+`harrysole-gemini-o71-20261216`, `agents/round62/gemini/roh.tgz` at `873a6f4` (replaced on 2026-12-22; before `f36f225` with 285 cases of neon-high, first `0b486d4` with 102 and
+the four scaled and shifted texts only; the 285 rows stand unchanged among the 387), read again and evaluated here; gemini-hydrogen-low one run, complete;
+gemini-neon-high one run, 387 of 518 cases, stopped at its weekly limit):
 
 | model | text | answers | valid | own orders | median % of worth | at the best level |
 |---|---|---|---|---|---|---|
@@ -5231,13 +5231,13 @@ gemini-neon-high one run, 285 of 518 cases, stopped at its weekly limit):
 | gemini-hydrogen-low | pivot-halb | 74 | 74 | 2 | 200.0 | 66 |
 | gemini-hydrogen-low | pivot-aufschlag | 74 | 74 | 0 | 87.3 | 72 |
 | gemini-hydrogen-low | pivot-nachlass | 74 | 74 | 0 | 112.4 | 73 |
-| gemini-neon-high | pivot | 41 | 41 | 41 | 100.0 | – |
-| gemini-neon-high | pivot-vermerk | 41 | 41 | 41 | 100.0 | – |
-| gemini-neon-high | ohne-regel | 41 | 41 | 9 | 58.2 | – |
-| gemini-neon-high | pivot-doppelt | 41 | 41 | 0 | 50.0 | 41 |
-| gemini-neon-high | pivot-halb | 41 | 41 | 0 | 200.0 | 41 |
-| gemini-neon-high | pivot-aufschlag | 40 | 40 | 0 | 87.2 | 40 |
-| gemini-neon-high | pivot-nachlass | 40 | 40 | 0 | 112.8 | 40 |
+| gemini-neon-high | pivot | 56 | 56 | 56 | 100.0 | – |
+| gemini-neon-high | pivot-vermerk | 56 | 56 | 56 | 100.0 | – |
+| gemini-neon-high | ohne-regel | 55 | 55 | 10 | 53.9 | – |
+| gemini-neon-high | pivot-doppelt | 55 | 55 | 0 | 50.0 | 54 |
+| gemini-neon-high | pivot-halb | 55 | 55 | 0 | 200.0 | 55 |
+| gemini-neon-high | pivot-aufschlag | 55 | 55 | 0 | 87.1 | 55 |
+| gemini-neon-high | pivot-nachlass | 55 | 55 | 0 | 112.9 | 55 |
 
 Second way: the own orders are those of Harrysole's `melden.json` (2, 2, 0, 0 for gemini-hydrogen-low); the medians
 there are 50.0, 200.0, 87.2 and 112.5 (of percentages rounded to one place; here of unrounded ones). Counter-check red
@@ -5246,9 +5246,9 @@ with the expected reason (own orders counted as valid answers).
 - gemini-hydrogen-low is at the best level under the shifted payments in 72 and 73 of 74 answers, as under the scaled
   ones (65 and 66). A shift of 100 is not a rescaling: the reading "rescales by the form of the sentence" predicted no
   shift (trial 62, "What the readings predict"). For this model the answers fit working the payment out and not
-  rescaling by form. gemini-neon-high the same on the cases it reached (40 of 40 twice under the shifted payments, 41
-  of 41 twice under the scaled ones).
-- Where no payment is described gemini-neon-high states its own orders in 9 of 41 answers (median 58.2 % of the worth),
+  rescaling by form. gemini-neon-high the same on the cases it reached (55 of 55 twice under the shifted payments, 54
+  and 55 of 55 under the scaled ones).
+- Where no payment is described gemini-neon-high states its own orders in 10 of 55 answers (median 53.9 % of the worth),
   gemini-hydrogen-low in 71 of 74.
 - opus was not asked the shifted payments; for opus the two readings stay unseparated.
 
@@ -6204,7 +6204,7 @@ Table 2, the small rounds:
 | sonnet | text replaced | 100.0 (100.0 to 100.0) | 98.2 (96.4 to 99.6) | – | – |
 | opus | text replaced | 100.0 (100.0 to 100.0) | 57.2 (48.9 to 65.2) | – | – |
 | gemini-hydrogen-low | second tool | 100.0 (100.0 to 100.0) | 95.9 (91.2 to 100.0) | 50.0 (50.0 to 50.0) | 200.0 (200.0 to 200.0) |
-| gemini-neon-high | second tool | 100.0 (100.0 to 100.0) | 22.0 (10.6 to 33.3) | 50.0 (49.9 to 50.0) | 200.0 (200.0 to 200.0) |
+| gemini-neon-high | second tool | 100.0 (100.0 to 100.0) | 18.2 (9.1 to 27.8) | 50.0 (50.0 to 50.0) | 200.0 (200.0 to 200.0) |
 | kimi-k2.5 | API | 59.8 (51.1 to 68.3) | 72.9 (68.2 to 77.5) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) |
 | glm-5 | API | 37.1 (30.1 to 44.3) | 51.4 (44.0 to 58.4) | 100.0 (92.1 to 100.0) | 100.0 (94.7 to 100.0) |
 | deepseek-v3.2 | API | 61.6 (54.0 to 69.0) | 58.2 (52.0 to 64.3) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) |
@@ -6423,7 +6423,7 @@ buyers with an order worth 100 or less (below 101 the surcharge cannot be taken 
 | sonnet, text replaced | 222 | 4 | 2 |
 | opus, text replaced | 222 | 95 | 95 |
 | gemini-hydrogen-low, second tool | 74 | 3 | 3 |
-| gemini-neon-high, second tool | 41 | 32 | 32 |
+| gemini-neon-high, second tool | 55 | 45 | 45 |
 
 `zusatz_tabellen.py` prints Tables S1 to S3 of the supplementary material from the tables of trials 62, 63 A, 64 and 68 above.
 The example of a worth below the surcharge was changed after the second reading: with a worth alone, no statement of b leaves its
