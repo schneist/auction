@@ -34,6 +34,15 @@ class Intervals(unittest.TestCase):
     def test_the_tables_agree_with_those_of_the_article(self):
         out = i.tables()   # asserts the second ways of the docstring
         self.assertEqual(8, len(out["strict"]) - 2)
+        # the points a reader of the article computed from the stored results with a script of their own (2026-12-22)
+        row = lambda t, m: next(x for x in out[t] if x.startswith(f"| {m} |"))  # noqa: E731
+        for m, queue, runs in (("qwen3-235b", "| -4.88 (", "| +21.19 | +26.45 | +22.71 | +17.69 ("), ("gemma3-27b", "| -16.21 (", "| +32.99 | +44.93 | +39.87 | +31.20 ("),
+                               ("mistral-large-3", "| -11.18 (", "| +7.49 | +12.51 | +11.97 |"), ("glm-5", "| -13.51 (", "| +5.43 | +9.61 | +3.72 | +6.39 (")):
+            self.assertIn(queue, row("queue", m), "the better simpler rule against the queue")
+            self.assertIn(runs, row("runs", m), "each run alone")
+
+    def test_a_rounded_zero_has_no_minus(self):
+        self.assertEqual("-0.06 (-0.15 to 0.00)", i.pm((-0.06, -0.15, -0.0003)))
 
 
 if __name__ == "__main__":

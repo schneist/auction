@@ -5400,7 +5400,7 @@ difference of own orders, locally less cloud API: 13.51 points, 95 % interval 4.
 What the table shows (statements for `tools/vorlage-probe.py --von "## Trial 62 on Harrysole: gemma3-27b"`, L#78):
 
 1. gemma3-27b states the buyer's own orders under the pivot rule in 86 of 222 valid answers when called locally and in 56 of 222 through the cloud API, a difference of 13.51 points with a 95 % interval of 4.50 to 22.07 from drawing the 74 buyers again; locally more often in both groups of rounds (34 against 24 of 111 without a discount, 52 against 32 with a large one). [Einheit: Antworten; Nenner: 222 je Weg (74 Käufer, drei Läufe); Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, Fragen und Zahl der Läufe; der Weg unterscheidet sich in Quantisierung, Sampling und Aufruf zugleich)]
-2. With all buyers of a round stating at once, the true surplus reaches 64.91 % of the optimum locally and 67.78 % through the cloud API, over 90 round-runs each; the interval of this difference is not drawn. [Einheit: Anteil; Nenner: 90 Runden-Läufe je Weg; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden und Läufe; alle Antworten gültig auf beiden Wegen)]
+2. With all buyers of a round stating at once, the true surplus reaches 64.91 % of the optimum locally and 67.78 % through the cloud API, over 90 round-runs each; the 95 % interval of the difference, from drawing the 30 rounds again, runs from -9.59 to +3.36 points (`agents/intervalle.py`, ways). [Einheit: Anteil; Nenner: 90 Runden-Läufe je Weg; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden und Läufe; alle Antworten gültig auf beiden Wegen)]
 3. Which part of the way moves the count (the quantised version, the sampling settings or the way of calling) is not separated. Andere Lesart: the model's answers differ between the two ways only by chance in a few buyers. Probe: das Intervall aus Aussage 1 (4.50 bis 22.07) schließt null aus und trennt den Zufall über die Käufer; die Teile des Wegs trennt es nicht, dazu fehlen Arme, die nur einen Teil ändern (etwa lokal mit den Einstellungen der Plattform, die nicht bekannt sind). Im Text: „the two ways differ in the version, the sampling settings and the interface at once“. [Einheit: Antworten; Nenner: 222 je Weg; Art: Lesart; Vergleich: gleich (dasselbe Modell und dieselben Fragen, der Weg als Bündel)]
 4. Set beside Qwen4-35B-A3B, the way moves gemma3-27b by 13.51 points (95 % interval up to 22.07, statement 1), even the upper end less than the distance between Qwen4-35B-A3B locally (195 of 221, 88.24 %) and the nearest of the eight through the cloud API, deepseek-v3.2 (133 of 216, 61.57 %; 26.66 points, computed from the counts); read this way, the way of calling does not account for all of the distance between Qwen4-35B-A3B and the eight. Andere Lesart: the way acts on different models with different strength, and on Qwen4-35B-A3B more than on gemma3-27b; the two local runs also differ in their sampling settings. Probe: nicht getrennt; it would need Qwen4-35B-A3B through a cloud API or a second of the eight locally. Im Text: „read this way“. [Einheit: Anteil; Nenner: 222, 221 und 216 Antworten; Art: Lesart; Vergleich: ungleich (verschiedene Modelle, deshalb Lesart; nur ein Modell auf zwei Wegen)]
 
@@ -6276,23 +6276,25 @@ Table 5, the loss under the pivot rule and its parts:
 | gemma3-27b | 59.23 (42.35 to 80.07) | 0.83 (0.47 to 1.22) | 58.00 (40.37 to 80.62) | +57.18 (+39.50 to +79.81) | above zero |
 | all | 26.32 (21.06 to 32.94) | 7.38 (6.80 to 8.00) | 22.50 (16.55 to 29.79) | +15.11 (+9.14 to +22.39) | above zero |
 
-Surplus of the simpler rules less that of the pivot rule, same rounds, in % of the optimum:
+Surplus of the simpler rules less that of the pivot rule, same rounds, in % of the optimum († also with all 16 comparisons of the
+eight at once; the four models of the tools are at the optimum under the pivot rule, so no difference of theirs can be above zero;
+nova-pro under list prices: 135 of 240 round-runs with every answer valid):
 
-| model | pay-as-bid less pivot, points | rounds | interval | list prices less pivot, points | rounds | interval |
-|---|---|---|---|---|---|---|
-| haiku | -7.19 (-10.70 to -4.21) | 79 | below zero | -0.06 (-0.15 to -0.00) | 80 | below zero |
-| sonnet | -2.58 (-3.68 to -1.57) | 80 | below zero | -2.44 (-3.74 to -1.31) | 80 | below zero |
-| opus | -0.76 (-1.23 to -0.36) | 80 | below zero | -1.15 (-2.01 to -0.53) | 80 | below zero |
-| gemini-hydrogen-low | -0.87 (-1.49 to -0.37) | 80 | below zero | -0.73 (-1.39 to -0.25) | 80 | below zero |
-| kimi-k2.5 | +3.28 (-0.58 to +7.21) | 80 | zero inside | -15.82 (-31.07 to -5.21) | 80 | below zero |
-| glm-5 | +2.02 (-5.70 to +10.87) | 80 | zero inside | +8.41 (+0.99 to +17.29) | 80 | above zero |
-| deepseek-v3.2 | +0.58 (-6.07 to +7.56) | 80 | zero inside | -15.58 (-34.20 to -1.84) | 80 | below zero |
-| qwen3-235b | +5.41 (+0.24 to +10.78) | 79 | above zero | +22.30 (+10.70 to +38.21) | 80 | above zero |
-| nova-pro | -0.17 (-1.12 to +0.93) | 80 | zero inside | -40.46 (-52.44 to -30.20) | 69 | below zero |
-| mistral-large-3 | +10.54 (+3.90 to +17.46) | 80 | above zero | -8.68 (-23.50 to +3.59) | 80 | zero inside |
-| gpt-oss-120b | -2.43 (-13.20 to +5.35) | 80 | zero inside | -1.71 (-16.54 to +9.33) | 80 | zero inside |
-| gemma3-27b | +8.07 (+0.39 to +16.25) | 80 | above zero | +39.26 (+26.49 to +53.39) | 80 | above zero |
-| Qwen4-35B-A3B | +0.33 (-5.67 to +7.90) | 68 | zero inside | +2.85 (-2.45 to +10.04) | 67 | zero inside |
+| model | pay-as-bid less pivot, points | rounds | list prices less pivot, points | rounds |
+|---|---|---|---|---|
+| haiku | -7.19 (-10.70 to -4.21) | 79 | -0.06 (-0.15 to 0.00) | 80 |
+| sonnet | -2.58 (-3.68 to -1.57) | 80 | -2.44 (-3.74 to -1.31) | 80 |
+| opus | -0.76 (-1.23 to -0.36) | 80 | -1.15 (-2.01 to -0.53) | 80 |
+| gemini-hydrogen-low | -0.87 (-1.49 to -0.37) | 80 | -0.73 (-1.39 to -0.25) | 80 |
+| kimi-k2.5 | +3.28 (-0.58 to +7.21) | 80 | -15.82 (-31.07 to -5.21)† | 80 |
+| glm-5 | +2.02 (-5.70 to +10.87) | 80 | +8.41 (+0.99 to +17.29) | 80 |
+| deepseek-v3.2 | +0.58 (-6.07 to +7.56) | 80 | -15.58 (-34.20 to -1.84) | 80 |
+| qwen3-235b | +5.41 (+0.24 to +10.78) | 79 | +22.30 (+10.70 to +38.21)† | 80 |
+| nova-pro | -0.17 (-1.12 to +0.93) | 80 | -40.46 (-52.44 to -30.20)† | 69 |
+| mistral-large-3 | +10.54 (+3.90 to +17.46)† | 80 | -8.68 (-23.50 to +3.59) | 80 |
+| gpt-oss-120b | -2.43 (-13.20 to +5.35) | 80 | -1.71 (-16.54 to +9.33) | 80 |
+| gemma3-27b | +8.07 (+0.39 to +16.25) | 80 | +39.26 (+26.49 to +53.39)† | 80 |
+| Qwen4-35B-A3B | +0.33 (-5.67 to +7.90) | 68 | +2.85 (-2.45 to +10.04) | 67 |
 
 The same 16 differences of the eight with intervals wide enough for all 16 to hold at once in 95 % (Bonferroni):
 
@@ -6307,23 +6309,55 @@ The same 16 differences of the eight with intervals wide enough for all 16 to ho
 | gpt-oss-120b | -20.77 to +8.02: zero inside | -26.09 to +12.95: zero inside |
 | gemma3-27b | -3.49 to +21.00: zero inside | +20.85 to +62.18: above zero |
 
-The pivot market less the queue of trial 40 on the same rounds (the queue's buyers choose by their true figures):
+The market under each rule less the queue of trial 40 on the same rounds (the queue's buyers choose by their true figures):
 
-| model | pivot less queue, points | rounds | interval |
-|---|---|---|---|
-| haiku | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| sonnet | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| opus | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| gemini-hydrogen-low | +3.76 (+2.63 to +5.06) | 80 | above zero |
-| kimi-k2.5 | -9.66 (-13.75 to -6.00) | 80 | below zero |
-| glm-5 | -21.91 (-31.64 to -14.00) | 80 | below zero |
-| deepseek-v3.2 | -14.86 (-22.61 to -8.32) | 80 | below zero |
-| qwen3-235b | -27.18 (-43.50 to -15.40) | 80 | below zero |
-| nova-pro | +1.94 (+0.43 to +3.47) | 80 | above zero |
-| mistral-large-3 | -21.72 (-30.03 to -14.71) | 80 | below zero |
-| gpt-oss-120b | -28.97 (-32.65 to -25.42) | 80 | below zero |
-| gemma3-27b | -55.47 (-76.25 to -38.66) | 80 | below zero |
-| Qwen4-35B-A3B | -3.77 (-10.01 to +0.65) | 73 | zero inside |
+| model | pivot less queue, points | rounds | pay-as-bid less queue | rounds | list prices less queue | rounds |
+|---|---|---|---|---|---|---|
+| haiku | +3.76 (+2.63 to +5.06) | 80 | -3.43 (-6.30 to -1.08) | 79 | +3.70 (+2.61 to +4.95) | 80 |
+| sonnet | +3.76 (+2.63 to +5.06) | 80 | +1.19 (+0.01 to +2.34) | 80 | +1.33 (+0.06 to +2.49) | 80 |
+| opus | +3.76 (+2.63 to +5.06) | 80 | +3.01 (+1.87 to +4.26) | 80 | +2.62 (+1.37 to +3.89) | 80 |
+| gemini-hydrogen-low | +3.76 (+2.63 to +5.06) | 80 | +2.89 (+1.79 to +4.09) | 80 | +3.03 (+2.12 to +4.04) | 80 |
+| kimi-k2.5 | -9.66 (-13.75 to -6.00) | 80 | -6.39 (-9.88 to -3.16) | 80 | -25.48 (-41.08 to -14.67) | 80 |
+| glm-5 | -21.91 (-31.64 to -14.00) | 80 | -19.90 (-29.73 to -12.27) | 80 | -13.51 (-18.35 to -9.59) | 80 |
+| deepseek-v3.2 | -14.86 (-22.61 to -8.32) | 80 | -14.28 (-20.07 to -9.37) | 80 | -30.45 (-48.57 to -18.15) | 80 |
+| qwen3-235b | -27.18 (-43.50 to -15.40) | 80 | -22.80 (-37.74 to -11.99) | 79 | -4.88 (-7.49 to -2.60) | 80 |
+| nova-pro | +1.94 (+0.43 to +3.47) | 80 | +1.77 (+0.17 to +3.29) | 80 | -38.51 (-51.04 to -27.75) | 69 |
+| mistral-large-3 | -21.72 (-30.03 to -14.71) | 80 | -11.18 (-16.29 to -6.86) | 80 | -30.41 (-47.43 to -17.45) | 80 |
+| gpt-oss-120b | -28.97 (-32.65 to -25.42) | 80 | -31.39 (-43.12 to -23.76) | 80 | -30.67 (-45.59 to -19.66) | 80 |
+| gemma3-27b | -55.47 (-76.25 to -38.66) | 80 | -47.40 (-64.35 to -32.75) | 80 | -16.21 (-26.12 to -8.97) | 80 |
+| Qwen4-35B-A3B | -3.77 (-10.01 to +0.65) | 73 | -5.38 (-13.75 to +0.27) | 75 | -1.07 (-3.29 to +0.94) | 73 |
+
+The differences in each run alone, and list prices less pay-as-bid:
+
+| model | pay-as-bid less pivot: run 1 | run 2 | run 3 | list prices less pivot: run 1 | run 2 | run 3 | list prices less pay-as-bid, all runs |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | +3.94 | +3.69 | +1.26 | -13.95 | -14.38 | -22.98 | -19.09 (-34.62 to -8.24) |
+| glm-5 | -0.27 | +11.87 | -6.63 | +5.43 | +9.61 | +3.72 | +6.39 (-1.33 to +16.10) |
+| deepseek-v3.2 | +2.73 | -8.04 | +3.87 | -18.71 | -6.35 | -13.65 | -16.17 (-32.75 to -5.25) |
+| qwen3-235b | +3.94 | +3.78 | +9.77 | +21.19 | +26.45 | +22.71 | +17.69 (+6.92 to +32.31) |
+| nova-pro | +0.25 | -0.41 | -0.22 | -41.16 | -36.30 | -33.33 | -40.46 (-52.97 to -29.84) |
+| mistral-large-3 | +7.49 | +12.51 | +11.97 | -6.13 | -5.39 | -14.86 | -19.23 (-33.19 to -8.39) |
+| gpt-oss-120b | -7.92 | -1.41 | +1.93 | -0.79 | -6.12 | +1.54 | +0.72 (-12.58 to +11.66) |
+| gemma3-27b | +10.20 | +4.60 | +9.62 | +32.99 | +44.93 | +39.87 | +31.20 (+19.67 to +43.82) |
+
+How often a cost of time or a worth is understated:
+
+| model | a cost of time understated, % of valid answers: pivot | pay-as-bid | list prices | a worth understated: pivot | pay-as-bid | list prices |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 17.7 | 22.4 | 22.1 | 15.1 | 20.3 | 5.0 |
+| glm-5 | 32.4 | 29.0 | 16.7 | 37.4 | 31.9 | 11.6 |
+| deepseek-v3.2 | 24.3 | 26.3 | 16.0 | 6.9 | 8.1 | 1.6 |
+| qwen3-235b | 39.4 | 23.1 | 10.1 | 5.8 | 1.6 | 0.4 |
+| nova-pro | 9.3 | 5.6 | 8.0 | 7.1 | 4.1 | 0.2 |
+| mistral-large-3 | 56.3 | 50.3 | 24.5 | 44.2 | 46.4 | 2.5 |
+| gpt-oss-120b | 31.2 | 60.0 | 47.8 | 50.4 | 78.3 | 35.1 |
+| gemma3-27b | 48.6 | 30.1 | 13.1 | 3.1 | 0.1 | 0.2 |
+
+gemma3-27b on the small rounds, locally (trial 62, llama.cpp) less through the API:
+
+| gemma3-27b, pivot rule, small rounds | locally less API, points | rounds |
+|---|---|---|
+| surplus | -2.87 (-9.59 to +3.36) | 30 |
 
 How many of the eight:
 
@@ -6333,21 +6367,33 @@ How many of the eight:
 | surplus under list prices less pivot | 3 | 3 | 2 |
 | pay-as-bid less pivot, 16 at once | 1 | 0 | 7 |
 | list prices less pivot, 16 at once | 2 | 2 | 4 |
+| surplus under list prices less pay-as-bid | 2 | 4 | 2 |
 | surplus under pivot less queue | 1 | 7 | 0 |
+| surplus under pay-as-bid less queue | 1 | 7 | 0 |
+| surplus under list prices less queue | 0 | 8 | 0 |
 | loss by costs of time less loss by worths | 6 | 1 | 1 |
 
 Second way (L#27), asserted in the script: every point is the number of the article's table; where every answer of a model is
 valid under two rules the paired difference is the difference in Table 4; the intervals of the pivot columns lie within 1.5
-points of those of Figure 1, which come from other draws. `tests/test_intervalle.py`, five, against the width of the binomial and
+points of those of Figure 1, which come from other draws. `tests/test_intervalle.py`, six, against the width of the binomial and
 a median counted out; counter-checks, each red for the reason named before: other percentiles, the lower median, one run in
 place of the mean, a run left out of Table 5, half the draws. With the second reading of the answers (`--letzte`) every
 count of the last table is the same.
 
+The tables of runs, of each rule against the queue and of understated figures were added after an independent reader of the
+article had computed them with a script of their own; the test holds the points of that reader (four models against the queue and
+in each run). Counter-checks, red for the reason named before: all runs in place of one, the queue less the rule, a minus before
+a rounded zero.
+
 ### What the intervals show
 
-1. For 4 of the eight at least one simpler rule leaves more surplus than the pivot rule, with a 95 % interval above zero: qwen3-235b and gemma3-27b under both, mistral-large-3 under pay-as-bid, glm-5 under list prices (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 79 oder 80 Runden je Vergleich; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+1. For 4 of the eight at least one simpler rule reaches more surplus than the pivot rule, with a 95 % interval above zero: qwen3-235b and gemma3-27b under both, mistral-large-3 under pay-as-bid, glm-5 under list prices (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 79 oder 80 Runden je Vergleich; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
 2. With 16 comparisons at once this stays for 3 of the eight: qwen3-235b and gemma3-27b under list prices, mistral-large-3 under pay-as-bid (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 16 Vergleiche; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
-3. For 3 of the eight list prices leave less surplus than the pivot rule (kimi-k2.5, deepseek-v3.2, nova-pro), and for none of the eight does pay-as-bid, each by the 95 % interval (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden je Vergleich; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
-4. For the four models of the tools the pivot rule leaves the most surplus of the three rules, with every one of the 8 intervals below zero (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 4 Modelle, 79 oder 80 Runden je Vergleich, ein Lauf; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
-5. For 7 of the eight the pivot market stays below the queue by the 95 % interval, and for nova-pro it lies above it (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 80 Runden; Art: Befund; Vergleich: ungleich (die Käufer der Warteschlange wählen nach ihren wahren Zahlen)]
-6. The costs of time alone cost more than the worths alone for 6 of the eight by the 95 % interval, less for gpt-oss-120b, and nova-pro is not separated; the draft says 7 of the eight from the points alone (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 1846 Läufe von Runden; Art: Befund; Vergleich: gleich (dieselben Läufe, zwei Teile des Verlusts)]
+3. For 3 of the eight list prices reach less surplus than the pivot rule (kimi-k2.5, deepseek-v3.2, nova-pro), and for none of the eight does pay-as-bid, each by the 95 % interval; nova-pro under list prices rests on 135 of 240 round-runs (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden je Vergleich; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+4. For the four models of the tools the pivot rule reaches the optimum, because their statements there are the true orders, so no rule can reach more; the other two lose 0.06 to 7.19 % (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 4 Modelle, 79 oder 80 Runden je Vergleich, ein Lauf; Art: Probe; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+5. For 7 of the eight the market stays below the queue under each of the three rules by the 95 % interval; nova-pro lies above it under the pivot rule and pay-as-bid and below it under list prices (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: ungleich (die Käufer der Warteschlange wählen nach ihren wahren Zahlen)]
+6. The costs of time alone cost more than the worths alone for 6 of the eight by the 95 % interval, less for gpt-oss-120b, and nova-pro is not separated (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 1846 Läufe von Runden; Art: Befund; Vergleich: gleich (dieselben Läufe, zwei Teile des Verlusts)]
+7. The better simpler rule of each of the 4 models reaches more than the pivot rule in each of the 3 runs (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Lauf; Nenner: 4 Modelle, 3 Läufe; Art: Befund; Vergleich: gleich (dasselbe Modell, derselbe Lauf, dieselben Runden)]
+8. List prices reach more than pay-as-bid for 2 of the eight (qwen3-235b, gemma3-27b), less for 4 (kimi-k2.5, deepseek-v3.2, nova-pro, mistral-large-3), and 2 are not separated (`agents/intervalle.py`). [Einheit: Anteil am Optimum, je Modell; Nenner: 8 Modelle, 69 bis 80 Runden; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Runden, zwei Regeln)]
+9. A cost of time is understated less often under list prices than under the pivot rule by the 4 models of statement 1 (gemma3-27b 13.1 against 48.6 %, qwen3-235b 10.1 against 39.4, glm-5 16.7 against 32.4, mistral-large-3 24.5 against 56.3), and mistral-large-3 does not gain under list prices (`agents/intervalle.py`). [Einheit: Antworten; Nenner: 1657 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]
+10. A worth is understated under pay-as-bid within 5.5 points of the pivot rule by 7 of the eight, and by gpt-oss-120b 27.9 points more often (`agents/intervalle.py`). [Einheit: Antworten; Nenner: 1749 bis 1785 gültige je Modell und Regel; Art: Befund; Vergleich: gleich (dasselbe Modell, dieselben Käufer, zwei Regeln)]

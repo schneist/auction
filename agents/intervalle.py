@@ -10,9 +10,11 @@ and the 97.5 % point. It holds the answers fixed: how much a further run of the 
 tab2, tab3, tab3b (30 small rounds), tab4, tab5 (80 large rounds): the numbers of the article's tables with their intervals.
 rules: per model the surplus of pay-as-bid and of list prices less that of the pivot rule, in % of the optimum, only over
 rounds with a round-run with every answer valid under both rules; a round counts once, with the mean over its valid runs.
+A dagger marks an interval without zero that keeps that at the level of strict.
 strict: the same 16 differences of the eight with intervals of 1 - 0.05/16 (Bonferroni: all 16 hold at once in 95 %).
-queue: the surplus under the pivot rule less that of the queue of trial 40 on the same rounds (its buyers choose by their
-true figures). parts: Table 5, the loss by the costs of time alone less the loss by the worths alone.
+queue: the surplus under each rule less that of the queue of trial 40 on the same rounds (its buyers choose by their
+true figures). runs: the differences of rules in each run alone, and list prices less pay-as-bid. down: how often a cost of
+time or a worth is understated under each rule. ways: gemma3-27b on the small rounds, run locally less through the API. parts: Table 5, the loss by the costs of time alone less the loss by the worths alone.
 
 Second way (L#27), asserted: every point of tab3, tab4 and tab5 is the number tabellen_artikel.py or zerlegung_verlust.py
 gives; where every answer of a model is valid under two rules, the paired difference is the difference in Table 4; the
@@ -88,11 +90,11 @@ def median(d, m, rule, rounds, w):
     return statistics.median(v), *interval((v[low] + v[high]) / 2)
 
 
-def markt(d, m, rule):
+def markt(d, m, rule, run=None):
     """{round: [(surplus, optimum) of each round-run with every answer valid]}"""
     out = {}
     for j in d["joint"]:
-        if j["bidder"] == m and j["rule"] == rule:
+        if j["bidder"] == m and j["rule"] == rule and run in (None, j["run"]):
             out.setdefault(j["round"], []).append((j["surplus"], j["honestSurplus"]))
     return out
 
@@ -103,6 +105,19 @@ def anteil(d, m, rule, rounds, w, loss=False):
         return None
     s, o = [sum(x[0] for x in j.get(k, [])) for k in rounds], [sum(x[1] for x in j.get(k, [])) for k in rounds]
     return ratio([b - a for a, b in zip(s, o)] if loss else s, o, w)
+
+
+def pm(v):
+    """A difference with its interval, no minus before a rounded zero."""
+    a, b, c = (f"{x:+.2f}".replace("+0.00", "0.00").replace("-0.00", "0.00") for x in v)
+    return f"{a} ({b} to {c})"
+
+
+def paar(a, b, opt, rounds, w, alpha=0.05):
+    """100 * (a - b) / opt over the rounds in both, {round: value} each, with its interval; and the number of rounds."""
+    both = [k for k in rounds if k in a and k in b]
+    v = ratio([a[k] - b[k] if k in both else 0 for k in rounds], [opt[k] if k in both else 0 for k in rounds], w, alpha)
+    return v, len(both)
 
 
 def show(v, n=1):
@@ -151,14 +166,21 @@ def tables(check=True):
     for name, f, m in [(m, "serie", m) for m in ta.ACHT] + [("Qwen4-35B-A3B", "qwen4", "qwen4-35b")]:
         out["tab3b"].append(f"| {name} | " + " | ".join(show(eigen(ta.lies(f"round68/{f}-{c}.json.gz"), m, "pivot", small, w)) for c in ("a0", "a1", "a2", "a3")) + " |")
 
+    a, b = (markt(d, "gemma3-27b", "pivot") for d in (ta.lies("round62/llama/gemma3-27b-melden.json.gz"), k62))
+    mean = lambda x: sum(s for s, _ in x) / len(x)  # noqa: E731
+    v, n = paar({k: mean(x) for k, x in a.items()}, {k: mean(x) for k, x in b.items()}, {k: x[0][1] for k, x in b.items()}, small, w)
+    out["ways"] = ["| gemma3-27b, pivot rule, small rounds | locally less API, points | rounds |", "|---|---|---|", f"| surplus | {pm(v)} | {n} |"]
+
     vgl = {f"{r['config']}-{r['round']}": r for r in json.loads((HERE / "round40/vergleich.json").read_text())["rounds"]}
     large = sorted(vgl)
     w = draws(len(large))
     assert len(large) == 80
     out["tab4"] = ["| model | pivot: own orders, % | pay-as-bid: own orders, % | list prices: own orders, % | surplus, % of optimum: pivot | pay-as-bid | list prices |", "|---|---|---|---|---|---|---|"]
-    out["rules"] = ["| model | pay-as-bid less pivot, points | rounds | interval | list prices less pivot, points | rounds | interval |", "|---|---|---|---|---|---|---|"]
+    out["rules"] = ["| model | pay-as-bid less pivot, points | rounds | list prices less pivot, points | rounds |", "|---|---|---|---|---|"]
     out["strict"] = ["| model | pay-as-bid less pivot, 16 at once | list prices less pivot, 16 at once |", "|---|---|---|"]
-    out["queue"] = ["| model | pivot less queue, points | rounds | interval |", "|---|---|---|---|"]
+    out["queue"] = ["| model | pivot less queue, points | rounds | pay-as-bid less queue | rounds | list prices less queue | rounds |", "|---|---|---|---|---|---|---|"]
+    out["runs"] = ["| model | pay-as-bid less pivot: run 1 | run 2 | run 3 | list prices less pivot: run 1 | run 2 | run 3 | list prices less pay-as-bid, all runs |", "|---|---|---|---|---|---|---|---|"]
+    out["down"] = ["| model | a cost of time understated, % of valid answers: pivot | pay-as-bid | list prices | a worth understated: pivot | pay-as-bid | list prices |", "|---|---|---|---|---|---|---|"]
     counts = {}
     for name, m in [(m, m) for m in TOOL4 + ta.ACHT] + [("Qwen4-35B-A3B", "qwen4-35b")]:
         d = gross(m)
@@ -169,30 +191,39 @@ def tables(check=True):
             for v, a in ((own[0], "x"), (sur[0], "y")):
                 assert max(abs(v[1] - fig[a + "_lo"]), abs(v[2] - fig[a + "_hi"])) < 1.5, ("second way: Figure 1", m, v, fig)
         out["tab4"].append(f"| {name} | " + " | ".join([show(v) for v in own] + [show(v, 2) for v in sur]) + " |")
-        j = {r: markt(d[r], m, r) for r in RULES}
-        mean = lambda x: sum(s for s, _ in x) / len(x)  # noqa: E731
-        opt = {k: next(iter({o for r in RULES for _, o in j[r].get(k, [])}), None) for k in large}
+        full = {r: markt(d[r], m, r) for r in RULES}
+        opt = {k: next(iter({o for r in RULES for _, o in full[r].get(k, [])}), None) for k in large}
+        for k in large:
+            assert opt[k] == vgl[k]["exchange"], ("the optimum of trial 40", k)
+        j = {r: {k: mean(x) for k, x in full[r].items()} for r in RULES}
+        j["queue"] = {k: float(Fraction(vgl[k]["queue"]["mean"])) for k in large}
         cell, strict = [], []
         for r in RULES[1:]:
-            both = [k for k in large if k in j["pivot"] and k in j[r]]
-            pair = [mean(j[r][k]) - mean(j["pivot"][k]) if k in both else 0 for k in large], [opt[k] if k in both else 0 for k in large]
-            v, u = ratio(*pair, w), ratio(*pair, w, 0.05 / 16)
+            v, n = paar(j[r], j["pivot"], opt, large, w)
+            u, _ = paar(j[r], j["pivot"], opt, large, w, 0.05 / 16)
             strict.append(f"{u[1]:+.2f} to {u[2]:+.2f}: {verdict(u)}")
             counts.setdefault(("strict " + r, m in ta.ACHT), []).append(verdict(u))
-            if all(len(j[x].get(k, [])) == len(j["pivot"][large[0]]) for x in ("pivot", r) for k in large):
+            if all(len(full[x].get(k, [])) == len(full["pivot"][large[0]]) for x in ("pivot", r) for k in large):
                 assert abs(v[0] - (sur[RULES.index(r)][0] - sur[0][0])) < 1e-9, ("second way: Table 4, paired", m, r)
                 counts["checked"] = counts.get("checked", 0) + 1
-            cell += [f"{v[0]:+.2f} ({v[1]:+.2f} to {v[2]:+.2f})", str(len(both)), verdict(v)]
+            cell += [pm(v) + ("†" if m in ta.ACHT and verdict(u) != "zero inside" else ""), str(n)]
             counts.setdefault((r, m in ta.ACHT), []).append(verdict(v))
         out["rules"].append(f"| {name} | " + " | ".join(cell) + " |")
+        cell = []
+        for r in RULES:
+            v, n = paar(j[r], j["queue"], opt, large, w)
+            cell += [pm(v), str(n)]
+            counts.setdefault(("queue " + r, m in ta.ACHT), []).append(verdict(v))
+        out["queue"].append(f"| {name} | " + " | ".join(cell) + " |")
         if m in ta.ACHT:
             out["strict"].append(f"| {name} | " + " | ".join(strict) + " |")
-        both = [k for k in large if k in j["pivot"]]
-        for k in both:
-            assert opt[k] == vgl[k]["exchange"], ("the optimum of trial 40", k)
-        v = ratio([mean(j["pivot"][k]) - float(Fraction(vgl[k]["queue"]["mean"])) if k in both else 0 for k in large], [opt[k] if k in both else 0 for k in large], w)
-        out["queue"].append(f"| {name} | {v[0]:+.2f} ({v[1]:+.2f} to {v[2]:+.2f}) | {len(both)} | {verdict(v)} |")
-        counts.setdefault(("queue", m in ta.ACHT), []).append(verdict(v))
+            one = {(r, n): {k: mean(x) for k, x in markt(d[r], m, r, f"run-{n}").items()} for r in RULES for n in (1, 2, 3)}
+            cell = [f"{paar(one[r, n], one['pivot', n], opt, large, w)[0][0]:+.2f}" for r in RULES[1:] for n in (1, 2, 3)]
+            v, _ = paar(j["list-price"], j["pay-as-bid"], opt, large, w)
+            counts.setdefault(("list less paid", True), []).append(verdict(v))
+            out["runs"].append(f"| {name} | " + " | ".join(cell + [pm(v)]) + " |")
+            ok = {r: [x for x in d[r]["rows"] if x["bidder"] == m and x["rule"] == r and "invalid" not in x] for r in RULES}
+            out["down"].append(f"| {name} | " + " | ".join(f"{100 * sum(x[f] for x in ok[r]) / len(ok[r]):.1f}" for f in ("timeDown", "valueDown") for r in RULES) + " |")
     if check:
         assert counts["checked"], "no model with every answer valid under two rules: the paired difference is not checked"
 
@@ -211,11 +242,13 @@ def tables(check=True):
         if m != "all":
             assert f"{100 - S[0]:.2f}" == ta.ueberschuss(gross(m)["pivot"], m, "pivot"), ("second way: Table 4 against Table 5", m)
             counts.setdefault(("parts", True), []).append(verdict(D))
-        out["tab5"].append(f"| {m} | {show(S, 2)} | {show(W, 2)} | {show(T, 2)} | {D[0]:+.2f} ({D[1]:+.2f} to {D[2]:+.2f}) | {verdict(D)} |")
+        out["tab5"].append(f"| {m} | {show(S, 2)} | {show(W, 2)} | {show(T, 2)} | {pm(D)} | {verdict(D)} |")
     t = ["| of the eight | interval above zero | below zero | zero inside |", "|---|---|---|---|"]
     for key, label in (("pay-as-bid", "surplus under pay-as-bid less pivot"), ("list-price", "surplus under list prices less pivot"),
                        ("strict pay-as-bid", "pay-as-bid less pivot, 16 at once"), ("strict list-price", "list prices less pivot, 16 at once"),
-                       ("queue", "surplus under pivot less queue"), ("parts", "loss by costs of time less loss by worths")):
+                       ("list less paid", "surplus under list prices less pay-as-bid"),
+                       ("queue pivot", "surplus under pivot less queue"), ("queue pay-as-bid", "surplus under pay-as-bid less queue"),
+                       ("queue list-price", "surplus under list prices less queue"), ("parts", "loss by costs of time less loss by worths")):
         c = counts[key, True]
         assert len(c) == 8
         t.append(f"| {label} | " + " | ".join(str(c.count(x)) for x in ("above zero", "below zero", "zero inside")) + " |")
