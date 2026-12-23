@@ -6696,3 +6696,28 @@ round klein-1p-grosser-rabatt-9 (number 20), buyer kunde-2: [{'id': 'o0', 'workf
 average amounts, true worths stated: pays 160, ends with -628; worth 1 stated: ends with 0
 true costs of time in the clearing: ends with 0; worth 1 stated: 0
 ```
+
+## Trial 71 (2026-12-23): choosing with room to reason
+
+Arm R is the question of arm C of trial 70, word for word up to the sentence on the answer, which is the one of trial 65 ("Think it through
+first and write out your reasoning. Then write a line that starts with ANSWER: ..."). Wording and predictions, written before the first
+call: ase `knowledge/o71/versuch-wahl-statt-meldung.md` (`d383500`). `wahl_oder_meldung.py laufen OUT 1 probe:R ...`; the last whole object with
+"choice" counts, as in arm C (counter-check: with the first object instead, `pruefen` stops at "readable").
+
+**The probe** (round 0 of each of the 8 settings, 89 orders, the eight, one run; amount named 1.50 USD): 712 of 712 calls answered,
+0.2799 USD at the platform's price per token, 143 s. It tests the procedure and the cost; 8 rounds and one run, so R is not compared
+with C or S here. Printed by `wahl_oder_meldung.py auswerten` (raw answers: `v71-probe.tgz` on `rohdaten`):
+
+| model | arm | round-runs | calls | readable | best way | first way told | none | input tokens, mean | output tokens, mean | USD | series, USD (mean) | series, USD (dearest round) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek-v3.2 | R | 8 | 89 | 89 | 88 | 17 | 37 | 323 | 267 | 0.0309 | 0.92 | 1.04 |
+| gemma3-27b | R | 8 | 89 | 89 | 60 | 26 | 13 | 355 | 278 | 0.0085 | 0.25 | 0.29 |
+| glm-5 | R | 8 | 89 | 89 | 89 | 18 | 37 | 330 | 377 | 0.0684 | 2.04 | 2.24 |
+| gpt-oss-120b | R | 8 | 89 | 89 | 89 | 18 | 37 | 386 | 453 | 0.0147 | 0.44 | 0.49 |
+| kimi-k2.5 | R | 8 | 89 | 89 | 89 | 18 | 37 | 348 | 283 | 0.0471 | 1.41 | 1.52 |
+| mistral-large-3 | R | 8 | 89 | 89 | 87 | 17 | 36 | 346 | 358 | 0.0316 | 0.94 | 1.07 |
+| nova-pro | R | 8 | 89 | 89 | 77 | 19 | 32 | 345 | 340 | 0.0606 | 1.81 | 2.03 |
+| qwen3-235b | R | 8 | 89 | 89 | 89 | 18 | 37 | 350 | 375 | 0.0181 | 0.54 | 2.39 |
+
+All 712 answers can be read. The series (80 rounds, three runs, 21264 calls) comes to 8.36 USD at the mean cost of a call and 11.06 USD at
+the dearest round of each model.
