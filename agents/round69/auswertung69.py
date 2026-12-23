@@ -16,7 +16,7 @@ guidelines: 61 (small, 3 runs), 42 and 45 (large, run 1, the 123 buyers of 16 ro
 1 here). Different are the texts, the account, the day and the version of the tool, together. Differences in points with
 95 % intervals from drawing the rounds again (2000 draws, seeded); the prediction was at most 10 points either way.
 
-Second way (L#27): the earlier counts over all their buyers and runs are those of Tables 2, 9 and 10 (tabellen_artikel.py,
+Second way (L#27): the earlier counts over all their buyers and runs are those of Tables 2, 8 and 9 (tabellen_artikel.py,
 vergleich67.py); the counts here equal the summary that melden.py wrote.
 """
 import gzip
@@ -132,7 +132,7 @@ def main(files):
     g63 = ta.lies("round63/harrysole/melden-gross.json.gz")
     v67 = {a: ta.lies(f"round67/serie-{a}.json.gz") for a in ("A", "BC", "D")}
     assert ta.eigen(k61, "opus", "ohne-regel") == "203 of 222" and ta.eigen(g42, "haiku", "pay-as-bid") == "198 of 594" and ta.eigen(g45, "opus", "list-price") == "48 of 595", "second way: Tables 2 and 9"
-    assert zahl([r for r in v67["A"]["rows"] if r["bidder"] == "sonnet"]) == "214 of 222", "second way: Table 10"
+    assert zahl([r for r in v67["A"]["rows"] if r["bidder"] == "sonnet"]) == "214 of 222", "second way: Table 9"
     for part, d in parts.items():
         for m in CLAUDE:
             for rule in sorted({r["rule"] for r in d["rows"]}):

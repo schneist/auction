@@ -62,9 +62,9 @@ def tables(agents, tmp, flags):
     (tmp / "z").mkdir()
     for f in (agents / "round62/zerlegung").glob("*-pivot.jsonl.gz"):
         (tmp / "z" / f.stem).write_text(gzip.open(f, "rt").read())
-    return {"Table 9": run("tabellen_artikel.py", "tab2"), "Table 7": run("tabellen_artikel.py", "tab3"),
-            "Table 8": run("tabellen_artikel.py", "tab3b"), "Table 2": run("tabellen_artikel.py", "tab4"),
-            "Table 3": run("zerlegung_verlust.py", "tabelle", tmp / "z", "pivot"), "Table 10": run("vergleich67.py"),
+    return {"Table 8": run("tabellen_artikel.py", "tab2"), "Table 7": run("tabellen_artikel.py", "tab3"),
+            "Table S3a": run("tabellen_artikel.py", "tab3b"), "Table 2": run("tabellen_artikel.py", "tab4"),
+            "Table 3": run("zerlegung_verlust.py", "tabelle", tmp / "z", "pivot"), "Table 9": run("vergleich67.py"),
             "trial 68": run("round68/vergleich68.py", tmp / "serie", tmp / "qwen4")}
 
 
@@ -93,7 +93,7 @@ def order(g, h):
 
 def compare(old, new):
     lines = ["| table | numbers | changed | largest change of a share or value, points | order of the eight changes in |", "|---|---|---|---|---|"]
-    for name in ("Table 9", "Table 7", "Table 8", "Table 2", "Table 3", "Table 10"):
+    for name in ("Table 8", "Table 7", "Table S3a", "Table 2", "Table 3", "Table 9"):
         a, b = NUM.findall(old[name]), NUM.findall(new[name])
         assert len(a) == len(b), name
         x, y = grid(old[name]), grid(new[name])
@@ -108,7 +108,7 @@ def compare(old, new):
 
 def statements(old, new):
     def row(t):
-        g2, g3, g4, g5 = grid(t["Table 9"]), grid(t["Table 7"]), grid(t["Table 2"]), grid(t["Table 3"])
+        g2, g3, g4, g5 = grid(t["Table 8"]), grid(t["Table 7"]), grid(t["Table 2"]), grid(t["Table 3"])
         v = [g4[m, 2] for m in EIGHT]
         small = [g2[m, 2] if (m, 2) in g2 else g3[m, 1] for m in EIGHT]
         s = [g4[m, 5] for m in EIGHT]

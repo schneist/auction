@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""95 % intervals for Tables 2, 3, 4, 7, 8 and 9 of the article, and the surplus of the payment rules on the same rounds. No model calls.
+"""95 % intervals for Tables 2, 3, 4, 7 and 8 of the article and S3a of its supplement, and the surplus of the payment rules on the same rounds. No model calls.
 
     python3 agents/intervalle.py [README] [--letzte]
 

@@ -9,12 +9,12 @@ from the branch harrysole-llama-o71-20261218 at 56fc09f).
 
 Own orders: answers that state exactly the buyer's own orders, over the valid answers; by group of rounds and in all.
 All at once: the true surplus when every buyer of a round states at once, as a share of the optimum, over the
-round-runs in which every answer is valid (as in Table 9 of the article). The difference of the two shares of own
+round-runs in which every answer is valid (as in Table 8 of the article). The difference of the two shares of own
 orders with a 95 % interval from 2000 draws of the 74 buyers with replacement (each buyer with its three runs in both
 ways; one generator, seeded with "gemma-diff").
 
 Second ways (asserted): the counts per run of the local series equal the report of the Harrysole session (30, 27 and
-29 of 74); the count through the API equals Table 9 of tabellen_artikel.py (56 of 222); the share all at once through
+29 of 74); the count through the API equals Table 8 of tabellen_artikel.py (56 of 222); the share all at once through
 the API equals the point of Figure 1 (abbildung1_neu.py, 67.78).
 """
 import gzip
@@ -80,7 +80,7 @@ def main(argv):
     # second ways
     je_lauf = [sum(r["honest"] for r in ld["rows"] if r["run"] == f"run-{i}" and "invalid" not in r) for i in (1, 2, 3)]
     assert je_lauf == [30, 27, 29], ("probe: the report of Harrysole", je_lauf)
-    assert (ah, an) == (56, 222), ("probe: Table 9", ah, an)
+    assert (ah, an) == (56, 222), ("probe: Table 8", ah, an)
     assert f"{as_:.2f}" == "67.78", ("probe: Figure 1", as_)
     ks = sorted(lby)
     assert ks == sorted(aby) and len(ks) == 74, len(ks)

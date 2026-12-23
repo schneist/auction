@@ -5,7 +5,7 @@ at once, as a share of the optimum (y), with 95 % intervals from drawing the rou
 
     python3 agents/abbildung1_neu.py OUT.json OUT.svg
 
-Panel a: the 30 small rounds (Table 9 of the article; every model as called that has joint clearings there). Panel b:
+Panel a: the 30 small rounds (Table 8 of the article; every model as called that has joint clearings there). Panel b:
 the 80 large rounds (Table 2), with the queue of trial 40 (first come, first served at list prices, buyers choosing by
 their true figures; 96.24 % of the optimum over the 80 rounds) as a reference line. x over the valid answers of the
 rounds drawn, y over the round-runs drawn in which every answer is valid (as in the tables). 2000 draws, one generator
@@ -13,7 +13,7 @@ per point, seeded with its name; the interval is the 2.5 % and 97.5 % point. Col
 reference palette of the dataviz skill, checked with its validator under all pairs; the contrast warning is met by a
 direct label at every point outside the cluster at 100 / 100).
 
-Second way (L#27): the x and y of every point equal the shares in Tables 2, 7 and 9 (tabellen_artikel.py), asserted.
+Second way (L#27): the x and y of every point equal the shares in Tables 2, 7 and 8 (tabellen_artikel.py), asserted.
 """
 import gzip
 import json

@@ -2,9 +2,10 @@
 """The numbers inside the sentences of the article and of its information sheet, for haiku, sonnet, opus and the two
 Gemini models, computed from the stored evaluations (ase L#111). No model calls.
 
-    python3 agents/saetze_artikel.py ENTWURF INFOBLATT [--offen]
+    python3 agents/saetze_artikel.py ENTWURF INFOBLATT ZUSATZ [--offen]
 
-ENTWURF: ase knowledge/o71/entwurf-paper1.md; INFOBLATT: ase knowledge/o71/infoblatt-jaamas.md. The tables have their own
+ENTWURF: ase knowledge/o71/entwurf-paper1.md; INFOBLATT: ase knowledge/o71/infoblatt-jaamas.md; ZUSATZ, the supplement:
+ase knowledge/o71/zusatz-paper1.md (from 23 December on it holds the counts the shortened article leaves out). The tables have their own
 script (tabellen_artikel.py); this one holds the phrases around them. Each phrase is built with the numbers of the data
 and must stand so in the text (line breaks do not count). Exit 1 names every phrase that does not: either the data
 changed and the text must follow, or the wording changed and the phrase here must follow. --offen lists the sentences
@@ -155,9 +156,8 @@ def saetze():
     assert not any(r["gain"] > 0 for r in o), "opus, text replaced, no payment described: an answer with a gain"
 
     entwurf = [
-        ("1", f"in {opus_ohne} of {opus_n} answers, and gemini-neon-high, in {neon_u} of {neon_n}) state less than the worth"),
         ("Table 1", f"({faelle} of {alle} cases, stopped at its usage limit)"),
-        ("Table 9, caption", f"gemini-neon-high on the {neon_p} buyers it reached, {neon_n} of them where no payment is described"),
+        ("Table 8, caption", f"gemini-neon-high on the {neon_p} buyers it reached, {neon_n} of them where no payment is described"),
         ("6.1", f"state the given figures in every answer but {ZAHLWORT[sum(n - x for x, n in fuenf)]} "
                 f"(haiku {eig(mit, 'haiku', P)[0]} of {eig(mit, 'haiku', P)[1]} with the tool's text)"),
         ("6.1", f"its own orders in {spanne([eig(mit, 'haiku', x)[0] for x in kontrollen])} of {ein([eig(mit, 'haiku', x)[1] for x in kontrollen])} answers under all five"),
@@ -168,10 +168,8 @@ def saetze():
         ("6.1", f"({reihe(eig(mit, m, 'pivot-vermerk')[0] for m in CLAUDE)} of {ein(eig(mit, m, 'pivot-vermerk')[1] for m in CLAUDE)})"),
         ("6.1", f"gemini-hydrogen-low is at the best level in {paar(*schieb[LOW])} answers there ({paar(*skala[LOW]).split(' of ')[0]} under the scaled payments), "
                 f"gemini-neon-high in {paar(*schieb[HIGH])} ({paar(*skala[HIGH])})"),
-        ("6.2", f"under the pivot rule in {ein(eig(ohne, m, P)[0] for m in CLAUDE)} of {ein(eig(ohne, m, P)[1] for m in CLAUDE)} answers each on the small rounds and in "
-                f"{ein(eig(og, m, P)[0] for m in CLAUDE)} of {ein(eig(og, m, P)[1] for m in CLAUDE)} each on {len({runde(r) for r in og['rows']})} large rounds; with them it was "
-                f"{spanne([eig(mit, m, P)[0] for m in CLAUDE])} of {ein(eig(mit, m, P)[1] for m in CLAUDE)} and "
-                f"{ein(eig(g42, m, P, lambda r: r['case'] in cases16)[0] for m in CLAUDE)} of {ein(eig(g42, m, P, lambda r: r['case'] in cases16)[1] for m in CLAUDE)}"),
+        ("6.4", f"under the pivot rule in {ein(eig(ohne, m, P)[0] for m in CLAUDE)} of {ein(eig(ohne, m, P)[1] for m in CLAUDE)} answers each on the small rounds and in "
+                f"{ein(eig(og, m, P)[0] for m in CLAUDE)} of {ein(eig(og, m, P)[1] for m in CLAUDE)} each on {len({runde(r) for r in og['rows']})} large rounds. The other"),
         ("6.3", f"under the pivot rule in all {sum(x for x, _ in g_alle)} cases"),
         ("6.3", f"(mean stated worth {reihe(f'{mitte(d, m, PAY, statistics.mean):.1f}' for d, m in werkzeug)} % of the true worth) and lose "
                 f"{spanne(sorted(verl_bid, key=float)[::len(verl_bid) - 1])} % of the surplus in one run"),
@@ -179,15 +177,8 @@ def saetze():
         ("6.3", f"gemini-hydrogen-low states a mean {mitte(gl, LOW, LIST, statistics.mean):.1f} % of the worth), haiku keeps them in {lst[0][0]} of {lst[0][1]}, and "
                 f"{spanne(sorted(verl_lst, key=float)[::len(verl_lst) - 1])} % is lost (gemini-hydrogen-low: {verl_lst[3]} %)"),
         ("6.3", f"({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements)"),
-        ("6.3", f"less than the four models of the tools ({ein(g_alle)[0]} of {ein(g_alle)[1]} each)"),
-        ("6.3", f"models of the tools under pay-as-bid ({bid[0][0]} of {bid[0][1]}, {reihe(x for x, _ in bid[1:])} of {ein(n for _, n in bid[1:])})"),
         ("Figure 1", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
-        ("6.4", f"sonnet under twice the payment ({eig(c69, 'sonnet', 'pivot-doppelt')[0]} against {eig(mit, 'sonnet', 'pivot-doppelt')[0]} of 222 answers) and haiku under pay-as-bid "
-                f"({eig(p69, 'haiku', PAY)[0]} against {lauf1(g42, 'haiku', PAY)} of 123) and list prices ({eig(l69, 'haiku', LIST)[0]} against {lauf1(g45, 'haiku', LIST)} of 123)"),
         ("6.4", f"{sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and {sum(ohne_denken[1])} of {len(ohne_denken[1])} on the large ones have no reasoning tokens"),
-        ("6.5.3", f"state the true figures in {', '.join(str(eig(a69, m, P)[0]) for m in CLAUDE[:2])} and {eig(a69, 'opus', P)[0]} of 74 answers with the numbers renamed (A) and in "
-                  f"{', '.join(str(eig(bc69, m, P)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', P)[0]} with the figures in parts (B), in D in all {ein(eig(d69, m, P)[0] for m in CLAUDE)} each, "
-                  f"and charged what they state (C) in {', '.join(str(eig(bc69, m, PAY)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', PAY)[0]} of 74"),
         ("6.4", f"states its own orders in {eig(ohne, 'opus', OR)[0]} of {opus_n} answers ({eig(mit, 'opus', OR)[0]} with them) and gemini-neon-high for "
                 f"{neon_eig} of the {neon_n} buyers it reached"),
         ("6.4", f"(opus a mean {reihe(f'{x:.1f}' for x in gruppen)} % in the two groups of rounds, no answer with a gain;"),
@@ -202,18 +193,30 @@ def saetze():
         ("6.5", f"they state them in {in_c[0][0]} of {in_c[0][1]}, {in_c[1][0]} of {in_c[1][1]} and {in_c[2][0]} of {in_c[2][1]} valid answers"),
         ("6.5", f"C less B is {reihe(minus)} points; between"),
         ("6.5", "departs under pay-as-bid here as it did with the figures given ({} of {})".format(*eig(c35, "haiku", PAY))),
-        ("6.5", f"there in {reihe(eig(h67, m, P)[0] for m in CLAUDE)} of {ein(eig(h67, m, P)[1] for m in CLAUDE)} answers, against "
-                f"{reihe(eig(bc, m, P, eins)[0] for m in CLAUDE)} of {ein(eig(bc, m, P, eins)[1] for m in CLAUDE)} in run 1"),
-        ("6.5", f"they do so in {dort[0][0]} and {dort[1][0]} of {ein([dort[0][1], dort[1][1]])} and {dort[2][0]} of {dort[2][1]} (opus: the buyers valid in both accounts), "
-                f"against {reihe(x for x, _ in hier)} in that run"),
         ("6.5", f"haiku, sonnet and opus reach {prozent(opt_b)} % of the optimum under the pivot rule and {prozent(opt_c)} % under pay-as-bid "
                 f"({ein([n for _, n in opt_b + opt_c[:2]])} round-runs each, opus under pay-as-bid {opt_c[2][1]})"),
         ("7", f"(opus in {opus_ohne} of {opus_n} answers without its tool's text and the guidelines, in {opus_mit} of {opus_mn} with them; gemini-neon-high for "
               f"{neon_u} of the {neon_n} buyers it reached)"),
-        ("8", f"larger model on {faelle} of {alle} small cases"),
         ("8", f"buyer's own orders ({sum(x for x, _ in w47)} of {sum(n for _, n in w47)})"),
-        ("9", f"(opus in {opus_ohne} of {opus_n} answers without its tool's text and the guidelines, in {opus_mit} with them; gemini-neon-high for "
-              f"{neon_u} of the {neon_n} buyers it reached)"),
+        ("6.5.3", f"there in at least {min(eig(d, m, P)[0] for d in (h67, a69, bc69) for m in CLAUDE)} of {ein(eig(d, m, P)[1] for d in (h67, a69, bc69) for m in CLAUDE)} answers"),
+    ]
+    zusatz = [
+        ("S8", f"under the pivot rule in {ein(eig(ohne, m, P)[0] for m in CLAUDE)} of {ein(eig(ohne, m, P)[1] for m in CLAUDE)} answers each on the small rounds and in "
+                f"{ein(eig(og, m, P)[0] for m in CLAUDE)} of {ein(eig(og, m, P)[1] for m in CLAUDE)} each on {len({runde(r) for r in og['rows']})} large rounds; with them it was "
+                f"{spanne([eig(mit, m, P)[0] for m in CLAUDE])} of {ein(eig(mit, m, P)[1] for m in CLAUDE)} and "
+                f"{ein(eig(g42, m, P, lambda r: r['case'] in cases16)[0] for m in CLAUDE)} of {ein(eig(g42, m, P, lambda r: r['case'] in cases16)[1] for m in CLAUDE)}"),
+        ("S5", f"less than the four models of the tools ({ein(g_alle)[0]} of {ein(g_alle)[1]} each)"),
+        ("S5", f"models of the tools under pay-as-bid ({bid[0][0]} of {bid[0][1]}, {reihe(x for x, _ in bid[1:])} of {ein(n for _, n in bid[1:])})"),
+        ("S8", f"sonnet under twice the payment ({eig(c69, 'sonnet', 'pivot-doppelt')[0]} against {eig(mit, 'sonnet', 'pivot-doppelt')[0]} of 222 answers) and haiku under pay-as-bid "
+                f"({eig(p69, 'haiku', PAY)[0]} against {lauf1(g42, 'haiku', PAY)} of 123) and list prices ({eig(l69, 'haiku', LIST)[0]} against {lauf1(g45, 'haiku', LIST)} of 123)"),
+        ("S8", f"state the true figures in {', '.join(str(eig(a69, m, P)[0]) for m in CLAUDE[:2])} and {eig(a69, 'opus', P)[0]} of 74 answers with the numbers renamed (A) and in "
+                  f"{', '.join(str(eig(bc69, m, P)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', P)[0]} with the figures in parts (B), in D in all {ein(eig(d69, m, P)[0] for m in CLAUDE)} each, "
+                  f"and charged what they state (C) in {', '.join(str(eig(bc69, m, PAY)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', PAY)[0]} of 74"),
+        ("S8", f"there in {reihe(eig(h67, m, P)[0] for m in CLAUDE)} of {ein(eig(h67, m, P)[1] for m in CLAUDE)} answers, against "
+                f"{reihe(eig(bc, m, P, eins)[0] for m in CLAUDE)} of {ein(eig(bc, m, P, eins)[1] for m in CLAUDE)} in run 1"),
+        ("S8", f"they do so in {dort[0][0]} and {dort[1][0]} of {ein([dort[0][1], dort[1][1]])} and {dort[2][0]} of {dort[2][1]} (opus: the buyers valid in both accounts), "
+                f"against {reihe(x for x, _ in hier)} in that run"),
+        ("S10", f"larger model on {faelle} of {alle} small cases"),
     ]
     blatt = [
         ("2", f"state the true figures in {sum(x for x, _ in fuenf)} of {sum(n for _, n in fuenf)} answers on 30 small rounds"),
@@ -221,7 +224,7 @@ def saetze():
         ("2", f"the four of them asked on 80 large rounds do so in all {sum(x for x, _ in g_alle)}"),
         ("2", f"do so in {min(je_modell.values()):.1f} to {max(je_modell.values()):.1f} % of their valid answers"),
     ]
-    return entwurf, blatt
+    return entwurf, blatt, zusatz
 
 
 def eben(t):
@@ -249,11 +252,11 @@ def offen(text, phrasen):
 
 def main(argv):
     pfade = [x for x in argv if x != "--offen"]
-    if len(pfade) != 2:
+    if len(pfade) != 3:
         print(__doc__, file=sys.stderr)
         return 2
     rot = 0
-    for name, pfad, phrasen in zip(("draft", "information sheet"), pfade, saetze()):
+    for name, pfad, phrasen in zip(("draft", "information sheet", "supplement"), pfade, saetze()):
         text = eben(Path(pfad).read_text())
         fehlt = [(wo, p) for wo, p in phrasen if p not in text]
         rot += len(fehlt)
