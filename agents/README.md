@@ -7205,3 +7205,39 @@ valid answers a model and rule: pivot 1764 to 1785, list prices 1657 to 1785
 reported for each of the seven, 10415 of 10415 for gpt-oss-120b.
 
 - A107. Also in trials 63, 70, 71 and 72 seven of the eight report reasoning of their own in 0 of 10415 answers each, gpt-oss-120b in 10415 of 10415 (`nachdenken_acht.py`). [Einheit: Antworten; Nenner: 10415 je Modell; Art: Befund; Vergleich: gleich (dieselben Versuche)]
+
+**Two more counts, found by the second reading of 2026-12-23** (`zaehlweise.py`; the same calculation on the large rounds gives
+the rows of Table C.2, asserted; the counts of zeros are those of `zeitfelder.py`, asserted). Small rounds under the pivot rule,
+the loss by the costs of time alone and by the worths alone (`round62/zerlegung/*-pivot-klein.jsonl.gz`):
+
+| model | small rounds: costs of time alone, % of the optimum | worths alone | difference, points, 95 % interval |
+|---|---|---|---|
+| kimi-k2.5 | 5.68 | 8.48 | -2.81 (-9.34 to +4.79): zero inside |
+| glm-5 | 16.48 | 13.43 | +3.05 (-9.58 to +17.16): zero inside |
+| deepseek-v3.2 | 10.53 | 5.05 | +5.48 (-2.63 to +15.41): zero inside |
+| qwen3-235b | 15.82 | 6.51 | +9.31 (-2.31 to +26.65): zero inside |
+| nova-pro | 0.85 | 0.45 | +0.39 (-0.79 to +1.76): zero inside |
+| mistral-large-3 | 13.41 | 7.15 | +6.26 (-1.24 to +16.11): zero inside |
+| gpt-oss-120b | 14.91 | 24.90 | -9.98 (-21.93 to +2.41): zero inside |
+| gemma3-27b | 30.46 | 1.50 | +28.96 (+9.75 to +55.04): above zero |
+| all eight | 13.67 | 8.48 | +5.19 (-1.44 to +13.29): zero inside |
+| without gemma3-27b | 11.21 | 9.50 | +1.70 (-3.57 to +8.10): zero inside |
+
+Stated costs of waiting that depart from the true one, large rounds, pivot rule (per round in `round62/wartekosten-null.json`,
+counted from the answers with SCRATCH):
+
+| model | departing costs of waiting, large rounds | of them stated as 0 | share, 95 % interval |
+|---|---|---|---|
+| kimi-k2.5 | 194 | 112 | 57.7 % (50.2 to 65.8) |
+| glm-5 | 390 | 225 | 57.7 % (52.2 to 63.1) |
+| deepseek-v3.2 | 260 | 189 | 72.7 % (65.4 to 79.7) |
+| qwen3-235b | 294 | 290 | 98.6 % (96.8 to 100.0) |
+| nova-pro | 185 | 2 | 1.1 % (0.0 to 2.9) |
+| mistral-large-3 | 568 | 299 | 52.6 % (47.2 to 58.1) |
+| gpt-oss-120b | 665 | 205 | 30.8 % (27.4 to 34.3) |
+| gemma3-27b | 788 | 643 | 81.6 % (77.5 to 85.4) |
+
+**What the two counts show**
+
+- A108. On the small rounds the costs of time alone cost more than the worths alone with the whole interval above zero for one of the eight (gemma3-27b); for the other seven and over all eight (+5.19) the interval holds zero, so the draft's sentence that the finding does not rest on the names of the units was too strong. [Einheit: Verlust in % des Optimums; Nenner: Optimum der 30 kleinen Runden; Art: Befund; Vergleich: gleich (dieselben Runden, dieselben Meldungen)]
+- A109. Of the stated costs of waiting that depart from the true one, more than half are 0 for six of the eight by the points, for five with the whole interval above one half (not mistral-large-3, 47.2 to 58.1 %). [Einheit: Felder; Nenner: 185 bis 788 abweichende Wartekosten je Modell; Art: Befund; Vergleich: keiner]
