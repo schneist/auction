@@ -26,7 +26,7 @@ import tabellen_artikel as ta  # noqa: E402
 import wahl_oder_meldung as w70  # noqa: E402
 import warteschlange_gemeldet as wg  # noqa: E402
 
-KEYS = {"C": "choice", "R": "choice", "S": "value"}
+KEYS = {"C": "choice", "R": "choice", "S": "value", "T": "value"}
 
 
 def packen(out, target):
@@ -58,7 +58,7 @@ def one(args):
         s, seen = w70.play(rnd, c["run"], c["arm"], lambda i, _: json.dumps(given[i]) if given[i] else "")
         assert (s, [x["bad"] is None for x in seen]) == (c["surplus"], [x["bad"] is None for x in c["orders"]]), ("played again", rnd.rid, c["model"], c["arm"], c["run"])
         row = {k: c[k] for k in ("model", "round", "arm", "run", "surplus", "true")} | {"seen": seen, "ok": all(x["bad"] is None for x in seen)}
-        if c["arm"] == "S":
+        if c["arm"] in ("S", "T"):
             said = {}
             for i, a in given.items():
                 o = rnd.orders[i][1]
