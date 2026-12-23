@@ -4,7 +4,7 @@
     python3 agents/round70/fehlwahl.py [SUPPLEMENT]    table from serie.json.gz; exit 1 if a row is not in SUPPLEMENT
 
 Readable answers of arm C, each decision by the true figures: how often "none" was answered where no way leaves the buyer
-more than nothing; the part of the loss from ways taken that leave it nothing or less; and, where the fastest open way is not
+more than nothing, how often in all, and how often it was the best answer; the part of the loss from ways taken that leave it nothing or less; and, where the fastest open way is not
 among the cheapest, how often the fastest and the cheapest was taken. No model calls.
 Checks: every round-run played again gives the surplus kept; the best ways counted are those of auswertung70.py.
 """
@@ -41,6 +41,7 @@ def one(args):
             n["n"] += 1
             n["best"] += got == best
             n["lost"] += best - got
+            n["none"] += j is None
             if best == 0:
                 n["nothing worth it"] += 1
                 n["refused"] += j is None
@@ -67,10 +68,10 @@ def main(supplement=None):
             for m, n in x.items():
                 total.setdefault(m, Counter()).update(n)
     p = lambda a, b: f"{a} of {b} ({100 * a / b:.1f} %)"
-    lines = ["| model | \"none\" where no way was worth its price | loss from ways taken that leave nothing or less | fastest way taken, where it was not the cheapest | cheapest way taken there |", "|---" * 5 + "|"]
+    lines = ["| model | \"none\" where no way was worth its price | \"none\" in all | no way worth its price | loss from ways taken that leave nothing or less | fastest way taken, where it was not the cheapest | cheapest way taken there |", "|---" * 7 + "|"]
     for m in ta.ACHT:
         n = total[m]
-        lines.append(f"| {m} | {p(n['refused'], n['nothing worth it'])} | {100 * n['lost at a loss'] / n['lost']:.1f} % | {p(n['fast'], n['fast or cheap'])} | {p(n['cheap'], n['fast or cheap'])} |")
+        lines.append(f"| {m} | {p(n['refused'], n['nothing worth it'])} | {p(n['none'], n['n'])} | {p(n['nothing worth it'], n['n'])} | {100 * n['lost at a loss'] / n['lost']:.1f} % | {p(n['fast'], n['fast or cheap'])} | {p(n['cheap'], n['fast or cheap'])} |")
     print("\n".join(lines))
     print("\nbest ways, as in auswertung70.py: " + ", ".join(f"{m} {total[m]['best']} of {total[m]['n']}" for m in ta.ACHT))
     missing = [x for x in lines if x not in supplement.read_text()] if supplement else []

@@ -6618,7 +6618,7 @@ C helps for 1 of 8: gpt-oss-120b
 - A73. S ends below the same queue with the true figures for each of the eight, by 0.60 to 41.60 points, with the whole interval below zero. [Einheit: Anteil; Nenner: 73 bis 80 Runden je Modell; Art: Befund; Vergleich: gleich (dieselben Runden und Ankunftsfolgen)]
 - A74. S ends above the pivot market with the figures these models stated there for 4 of the eight (glm-5, qwen3-235b, mistral-large-3, gemma3-27b), below it for 3 (kimi-k2.5, deepseek-v3.2, nova-pro), and for gpt-oss-120b the interval holds zero. [Einheit: Anteil; Nenner: 73 bis 80 Runden je Modell; Art: Befund; Vergleich: ungleich (Frage, Tag, Zahlungsregel, Zahl der Aufträge je Frage und Verfahren verschieden; der Text nennt es)]
 - A75. The six that choose badly in arm C may do so because the answer leaves them no room to calculate; gpt-oss-120b, the one that reports reasoning before it answers, almost always takes the best way. Andere Lesart: they lean towards having the order done, and done fast (A76). Probe: nicht getrennt; es fehlt Arm C mit Platz zum Rechnen vor der Antwort. Im Text: „one reading is“. [Einheit: Antworten; Nenner: lesbare Antworten in Arm C, 2630 bis 2658 je Modell; Art: Lesart; Vergleich: gleich (dieselben Fragen)]
-- A76. Where no way was worth its price, the six (glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gemma3-27b) answered "none" in 14.1 to 58.4 % of the decisions, kimi-k2.5 in 60.2 % and gpt-oss-120b in 99.5 %; where the fastest way was not among the cheapest, nova-pro, mistral-large-3 and gemma3-27b took the fastest in 74.0 to 82.9 %. [Einheit: Antworten; Nenner: 909 bis 938 Entscheidungen je Modell ohne lohnenden Weg, 879 bis 1626 mit einem genommenen Weg, bei denen der schnellste nicht der billigste war; Art: Befund; Vergleich: gleich (dieselben Fragen, soweit frühere Wahlen dieselben Wege offen lassen; nach den Ergebnissen beschlossen)]
+- A76. Where no way was worth its price, the six (glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gemma3-27b) answered "none" in 14.1 to 58.4 % of the decisions, kimi-k2.5 in 60.2 % and gpt-oss-120b in 99.5 %; deepseek-v3.2 answered "none" in 48.7 % of all decisions, where it was the best answer in 34.3 %; where the fastest way was not among the cheapest, nova-pro, mistral-large-3 and gemma3-27b took the fastest in 74.0 to 82.9 %. [Einheit: Antworten; Nenner: 909 bis 938 Entscheidungen je Modell ohne lohnenden Weg, 879 bis 1626 mit einem genommenen Weg, bei denen der schnellste nicht der billigste war; Art: Befund; Vergleich: gleich (dieselben Fragen, soweit frühere Wahlen dieselben Wege offen lassen; nach den Ergebnissen beschlossen)]
 
 Against the predictions: row 5 holds (C at least 5 points below S with the interval below zero, also for 8 at once, for at least 5 of the
 eight: 6). Rows 1 to 4 do not.
@@ -6675,16 +6675,16 @@ Table 5 of the article, `tabelle_warteschlangen.py`:
 `round70/fehlwahl.py`: how arm C chooses (A76, Table S9). The reader's own replay gives the same figures. Counter-check: with `return 0` in place of
 the way chosen the script stops with "played again". Printed:
 
-| model | "none" where no way was worth its price | loss from ways taken that leave nothing or less | fastest way taken, where it was not the cheapest | cheapest way taken there |
-|---|---|---|---|---|
-| kimi-k2.5 | 561 of 932 (60.2 %) | 84.4 % | 528 of 1382 (38.2 %) | 789 of 1382 (57.1 %) |
-| glm-5 | 261 of 919 (28.4 %) | 86.6 % | 907 of 1532 (59.2 %) | 544 of 1532 (35.5 %) |
-| deepseek-v3.2 | 531 of 909 (58.4 %) | 42.4 % | 468 of 879 (53.2 %) | 333 of 879 (37.9 %) |
-| qwen3-235b | 356 of 929 (38.3 %) | 83.4 % | 753 of 1418 (53.1 %) | 562 of 1418 (39.6 %) |
-| nova-pro | 397 of 918 (43.2 %) | 57.7 % | 951 of 1147 (82.9 %) | 124 of 1147 (10.8 %) |
-| mistral-large-3 | 132 of 938 (14.1 %) | 86.0 % | 1203 of 1626 (74.0 %) | 370 of 1626 (22.8 %) |
-| gpt-oss-120b | 921 of 926 (99.5 %) | 45.6 % | 225 of 1142 (19.7 %) | 882 of 1142 (77.2 %) |
-| gemma3-27b | 149 of 935 (15.9 %) | 82.9 % | 1191 of 1517 (78.5 %) | 220 of 1517 (14.5 %) |
+| model | "none" where no way was worth its price | "none" in all | no way worth its price | loss from ways taken that leave nothing or less | fastest way taken, where it was not the cheapest | cheapest way taken there |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 561 of 932 (60.2 %) | 590 of 2655 (22.2 %) | 932 of 2655 (35.1 %) | 84.4 % | 528 of 1382 (38.2 %) | 789 of 1382 (57.1 %) |
+| glm-5 | 261 of 919 (28.4 %) | 353 of 2630 (13.4 %) | 919 of 2630 (34.9 %) | 86.6 % | 907 of 1532 (59.2 %) | 544 of 1532 (35.5 %) |
+| deepseek-v3.2 | 531 of 909 (58.4 %) | 1292 of 2654 (48.7 %) | 909 of 2654 (34.3 %) | 42.4 % | 468 of 879 (53.2 %) | 333 of 879 (37.9 %) |
+| qwen3-235b | 356 of 929 (38.3 %) | 532 of 2656 (20.0 %) | 929 of 2656 (35.0 %) | 83.4 % | 753 of 1418 (53.1 %) | 562 of 1418 (39.6 %) |
+| nova-pro | 397 of 918 (43.2 %) | 936 of 2658 (35.2 %) | 918 of 2658 (34.5 %) | 57.7 % | 951 of 1147 (82.9 %) | 124 of 1147 (10.8 %) |
+| mistral-large-3 | 132 of 938 (14.1 %) | 203 of 2658 (7.6 %) | 938 of 2658 (35.3 %) | 86.0 % | 1203 of 1626 (74.0 %) | 370 of 1626 (22.8 %) |
+| gpt-oss-120b | 921 of 926 (99.5 %) | 940 of 2658 (35.4 %) | 926 of 2658 (34.8 %) | 45.6 % | 225 of 1142 (19.7 %) | 882 of 1142 (77.2 %) |
+| gemma3-27b | 149 of 935 (15.9 %) | 295 of 2658 (11.1 %) | 935 of 2658 (35.2 %) | 82.9 % | 1191 of 1517 (78.5 %) | 220 of 1517 (14.5 %) |
 
 best ways, as in auswertung70.py: kimi-k2.5 2043 of 2655, glm-5 1357 of 2630, deepseek-v3.2 1206 of 2654, qwen3-235b 1525 of 2656, nova-pro 1019 of 2658, mistral-large-3 1112 of 2658, gpt-oss-120b 2633 of 2658, gemma3-27b 1035 of 2658
 
