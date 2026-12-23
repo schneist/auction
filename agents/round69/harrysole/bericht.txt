@@ -1,0 +1,72 @@
+== probe
+teil modell soll ergebnisse unlesbar is_error fehler.json usd median_s
+kontrollen haiku 3 3 0 0 0 0.0030 6.9
+kontrollen sonnet 3 3 0 0 0 0.0441 10.8
+kontrollen opus 3 3 0 0 0 0.0688 7.8
+kontrollen alle usd 0.1159
+gross haiku 2 2 0 0 0 0.0037 15.4
+gross sonnet 2 2 0 0 0 0.0277 8.8
+gross opus 2 2 0 0 0 0.0536 8.5
+gross alle usd 0.0850
+vertraege-A haiku 1 1 0 0 0 0.0006 3.9
+vertraege-A sonnet 1 1 0 0 0 0.0089 3.1
+vertraege-A opus 1 1 0 0 0 0.0165 3.1
+vertraege-A alle usd 0.0260
+vertraege-BC haiku 2 2 0 0 0 0.0049 21.4
+vertraege-BC sonnet 2 2 0 0 0 0.0351 11.3
+vertraege-BC opus 2 2 0 0 0 0.0741 14.2
+vertraege-BC alle usd 0.1141
+vertraege-D haiku 1 1 0 0 0 0.0004 2.6
+vertraege-D sonnet 1 1 0 0 0 0.0056 2.0
+vertraege-D opus 1 1 0 0 0 0.0120 2.9
+vertraege-D alle usd 0.0180
+probe zusammen usd 0.3591
+== serie
+teil modell soll ergebnisse unlesbar is_error fehler.json usd median_s
+kontrollen haiku 666 666 0 0 0 0.5356 3.8
+kontrollen sonnet 666 666 0 0 1 6.6525 7.7
+   fehler.json neben result.json (neu gefragt): serie/kontrollen/sonnet/grosser-rabatt-8-k1-pivot-doppelt/run-2/fehler.json
+kontrollen opus 666 666 0 0 2 11.6572 8.0
+   fehler.json neben result.json (neu gefragt): serie/kontrollen/opus/grosser-rabatt-7-k0-pivot-doppelt/run-3/fehler.json
+   fehler.json neben result.json (neu gefragt): serie/kontrollen/opus/grosser-rabatt-7-k0-pivot-halb/run-1/fehler.json
+kontrollen alle usd 18.8453
+kontrollen vollstaendig.py Exit 0: cost a run, USD: 7.97, 5.48, 5.40; 18.85 in all (the sums of total_cost_usd of the results)
+gross haiku 246 246 0 0 0 0.3780 11.4
+gross sonnet 246 246 0 0 0 3.4622 8.3
+gross opus 246 246 0 0 0 7.2353 10.4
+gross alle usd 11.0754
+gross vollstaendig.py Exit 0: cost a run, USD: 11.08; 11.08 in all (the sums of total_cost_usd of the results)
+vertraege-A haiku 74 74 0 0 0 0.0561 3.9
+vertraege-A sonnet 74 74 0 0 0 0.6459 3.5
+vertraege-A opus 74 74 0 0 0 1.2253 3.8
+vertraege-A alle usd 1.9272
+vertraege-A vollstaendig.py Exit 0: cost a run, USD: 1.93; 1.93 in all (the sums of total_cost_usd of the results)
+vertraege-BC haiku 148 148 0 0 0 0.2369 8.6
+vertraege-BC sonnet 148 148 0 0 0 1.8777 7.0
+vertraege-BC opus 148 148 0 0 0 3.6079 6.9
+vertraege-BC alle usd 5.7226
+vertraege-BC vollstaendig.py Exit 0: cost a run, USD: 5.72; 5.72 in all (the sums of total_cost_usd of the results)
+vertraege-D haiku 74 74 0 0 0 0.0309 2.7
+vertraege-D sonnet 74 74 0 0 0 0.3961 1.9
+vertraege-D opus 74 74 0 0 0 0.7527 2.7
+vertraege-D alle usd 1.1797
+vertraege-D vollstaendig.py Exit 0: cost a run, USD: 1.18; 1.18 in all (the sums of total_cost_usd of the results)
+serie zusammen usd 38.7502
+== Läufe (.dauer / .schlaf / .fertig)
+o71-ohne-probe dauer 151 s, schlaf 0, exit 0
+o71-ohne-serie dauer 4537 s, schlaf 0, exit 1
+o71-ohne-serie2 dauer 7755 s, schlaf 0, exit 0
+== Verbrauch
+verbrauch-probe.txt:
+vorher 2026-12-22 15:18, Sitzung 14 %, Woche 4 %; Start 2026-12-22 15:19 (probe)
+Ende 2026-12-22 15:21, Exit 0; nachher: fehlt
+verbrauch-serie.txt:
+vorher 2026-12-22 15:18, Sitzung 14 %, Woche 4 %; Start 2026-12-22 15:22 (serie)
+Ende 2026-12-22 16:38, Exit 1; nachher: fehlt
+nachher 2026-12-22 20:15, Sitzung 7 %, Woche 10 % (nach Rücksetzung des 5-h-Fensters um 19:50; Sitzung gilt fürs neue Fenster)
+vorher 2026-12-22 20:15, Sitzung 7 %, Woche 10 %; Start 2026-12-22 20:16 (serie)
+zwischen 2026-12-22 20:55, Sitzung 39 %, Woche 13 % (Ablesung des Nutzers während o71-ohne-serie2)
+Ende 2026-12-22 22:25, Exit 0; nachher: fehlt
+nachher 2026-12-22 22:29, Sitzung 99 %, Woche 18 % (Ablesung des Nutzers, im Chat als „Usage 99 18“)
+Ablesung 2026-12-23 09:40: Sitzung 0 %, Woche 18 % (Bericht des Nutzers von 08:39Z, nach dem Ausschalten)
+Prüfung: 7376 Dateien ohne Fund; Archiv ~/Projekte/claude-o71-ohne/ohne-texte-harrysole.tgz mit 7376 Dateien, 3651 result.json
