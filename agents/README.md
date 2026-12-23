@@ -6823,3 +6823,87 @@ the counts are the same. Printed:
 | all eight | 7657 of 14206 | 4844 (63.3 %) | 60.6 to 65.8 | 310 |
 
 - A82. Of the valid answers of the eight on the large rounds under the pivot rule that are not the buyer's own orders, 63.3 % cost the buyer nothing when the others state the truth, 51.4 % (gpt-oss-120b) to 89.0 % (nova-pro) by model, and none gains; where one costs the buyer something, it loses what the round loses. [Einheit: Antworten; Nenner: 7657 abweichende von 14206 gültigen; Art: Rechnung; Vergleich: keiner]
+
+*The same with the figures the other buyers stated* (`fehler_kosten_gemeinsam.py`, from the review session, `b9a97f7`, computed again here with the same table; round-runs with every
+answer valid). Printed:
+
+| model | departing answers in complete round-runs | cost nothing, others true | cost nothing, others as stated | free alone, costly together | costly alone, free together | median cost, others as stated | share together less alone, points (95 %, rounds drawn again) |
+|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 501 | 308 (61.5 %) | 310 (61.9 %) | 3 | 5 | 343 | +0.4 (-0.7 to +1.6) |
+| glm-5 | 996 | 650 (65.3 %) | 646 (64.9 %) | 17 | 13 | 306 | -0.4 (-1.5 to +0.7) |
+| deepseek-v3.2 | 572 | 340 (59.4 %) | 344 (60.1 %) | 7 | 11 | 307.5 | +0.7 (-0.6 to +2.1) |
+| qwen3-235b | 846 | 484 (57.2 %) | 493 (58.3 %) | 16 | 25 | 292 | +1.1 (-0.8 to +3.2) |
+| nova-pro | 793 | 705 (88.9 %) | 708 (89.3 %) | 3 | 6 | 85 | +0.4 (-0.1 to +1.1) |
+| mistral-large-3 | 1407 | 987 (70.1 %) | 982 (69.8 %) | 26 | 21 | 226 | -0.4 (-1.3 to +0.6) |
+| gpt-oss-120b | 1206 | 621 (51.5 %) | 620 (51.4 %) | 19 | 18 | 464 | -0.1 (-1.0 to +0.9) |
+| gemma3-27b | 1115 | 599 (53.7 %) | 611 (54.8 %) | 33 | 45 | 364 | +1.1 (-2.0 to +4.2) |
+| all eight | 7436 | 4694 (63.1 %) | 4714 (63.4 %) | 124 | 144 | 318 | +0.3 (-0.6 to +1.1) |
+
+- A83. At the figures the others stated, 63.4 % of the departing answers of the eight cost their buyer nothing, 51.4 % (gpt-oss-120b) to 89.3 % (nova-pro) by model, and none gains. [Einheit: Antworten; Nenner: 7436 abweichende in Runden-Läufen, in denen jede Antwort gültig ist; Art: Rechnung; Vergleich: keiner]
+
+## Mixed markets (2026-12-23)
+
+`gemischte_maerkte.py`, no model call, decided on after the results of trial 62. The question and a first calculation come from the review session (ase
+`knowledge/o71/gemischte-maerkte.md`, `fb3be38`). Computed again here with the same draws under all three rules, pivot included; its tables for
+pay-as-bid and list prices come out the same. With its own draws for the pivot rule it had 100.36 % (99.55 to 101.13) where the table here has 100.49. 578 s on 4 cores. Four checks run with
+a fault built in turned red for the expected reason. Printed:
+
+rounds: 80 of 80; 3 mixed draws a round, the same under each rule
+
+| rule | mixed market, % of optimum | mean of the markets of one model | mixed less that mean, points | mixed less mixed under pivot, points | rounds with all eight |
+|---|---|---|---|---|---|
+| pivot | 75.02 (66.52 to 81.46) | 73.76 (66.70 to 79.32) | 1.26 (-4.29 to 7.35) | – | 80 |
+| pay-as-bid | 75.89 (67.43 to 82.37) | 76.43 (69.44 to 82.20) | -0.53 (-5.77 to 4.96) | 0.88 (-6.90 to 7.76) | 79 |
+| list-price | 69.57 (54.27 to 80.76) | 72.23 (62.67 to 79.50) | -2.66 (-11.09 to 3.78) | -5.44 (-20.11 to 5.49) | 69 |
+
+| rule | truthful buyer among the eight: worth of its orders done, % of that among truthful buyers | what it keeps, % | better off / as before / worse off | below nothing |
+|---|---|---|---|---|
+| pivot | 100.16 (100.01 to 100.32) | 100.49 (99.80 to 101.25) | 194 / 1501 / 90 | 0 of 1785 (among truthful buyers 0) |
+| pay-as-bid | 100.26 (100.02 to 100.51) | nothing, by the rule | 0 / 1785 / 0 | 0 of 1785 (among truthful buyers 0) |
+| list-price | 99.16 (98.59 to 99.61) | 98.91 (98.28 to 99.46) | 60 / 1618 / 107 | 4 of 1785 (among truthful buyers 3) |
+
+what it keeps, % of that among truthful buyers, pivot less list-price, points: +1.59 (+0.88 to +2.34)
+
+pivot:
+
+| model | no truthful buyer | about 1/4 truthful | about 1/2 | about 3/4 | rounds |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 84.44 | 90.46 | 94.05 | 96.17 | 80 |
+| glm-5 | 73.40 | 82.26 | 87.21 | 91.42 | 80 |
+| deepseek-v3.2 | 83.60 | 87.55 | 90.37 | 94.12 | 80 |
+| qwen3-235b | 69.70 | 83.08 | 86.44 | 94.10 | 80 |
+| nova-pro | 97.35 | 97.61 | 97.73 | 98.17 | 80 |
+| mistral-large-3 | 70.09 | 78.30 | 82.19 | 88.76 | 80 |
+| gpt-oss-120b | 69.21 | 78.71 | 85.63 | 94.11 | 80 |
+| gemma3-27b | 42.30 | 51.53 | 55.81 | 76.52 | 80 |
+
+pay-as-bid:
+
+| model | no truthful buyer | about 1/4 truthful | about 1/2 | about 3/4 | rounds |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 89.79 | 94.15 | 96.39 | 98.10 | 80 |
+| glm-5 | 75.31 | 79.97 | 86.08 | 89.53 | 80 |
+| deepseek-v3.2 | 84.57 | 87.62 | 93.36 | 96.20 | 80 |
+| qwen3-235b | 72.35 | 82.05 | 86.05 | 90.48 | 79 |
+| nova-pro | 97.51 | 98.02 | 98.56 | 99.48 | 80 |
+| mistral-large-3 | 77.59 | 85.05 | 89.38 | 97.68 | 80 |
+| gpt-oss-120b | 61.54 | 72.82 | 77.97 | 86.51 | 80 |
+| gemma3-27b | 52.28 | 70.49 | 76.25 | 90.77 | 80 |
+
+list-price:
+
+| model | no truthful buyer | about 1/4 truthful | about 1/2 | about 3/4 | rounds |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 73.37 | 78.97 | 90.24 | 93.28 | 80 |
+| glm-5 | 83.94 | 87.23 | 89.26 | 96.50 | 80 |
+| deepseek-v3.2 | 65.15 | 75.86 | 84.00 | 93.79 | 80 |
+| qwen3-235b | 90.31 | 92.65 | 95.68 | 97.27 | 80 |
+| nova-pro | 56.38 | 66.46 | 78.83 | 90.07 | 69 |
+| mistral-large-3 | 64.65 | 70.99 | 76.66 | 91.10 | 80 |
+| gpt-oss-120b | 68.81 | 74.97 | 84.80 | 88.47 | 80 |
+| gemma3-27b | 75.29 | 82.06 | 84.38 | 93.59 | 80 |
+
+- A84. Under none of the three rules is a difference shown between a market whose buyers have models drawn from the eight and the mean of the markets of one model: 1.26 points under pivot (-4.29 to 7.35), -0.53 under pay-as-bid (-5.77 to 4.96), -2.66 under list prices (-11.09 to 3.78). [Einheit: Anteil; Nenner: 80 Runden, 3 Ziehungen je Runde; Art: Rechnung; Vergleich: gleich (dieselben Runden und dieselbe Regel)]
+- A85. A buyer that states its true orders among buyers of the eight keeps, of what it keeps among truthful buyers, 100.49 % under pivot (99.80 to 101.25) and 98.91 % under list prices (98.28 to 99.46); the first is higher by 1.59 points (0.88 to 2.34). [Einheit: Käufer; Nenner: 1785 Fälle je Regel, 595 Käufer in 3 Ziehungen; Art: Rechnung; Vergleich: gleich (dieselben Käufer, Runden und Ziehungen)]
+- A86. For each of the eight and under each of the three rules the surplus is higher at each step from no truthful buyer over about a quarter, half and three quarters. [Einheit: Anteil; Nenner: 24 Paare aus Modell und Regel, 69 bis 80 Runden, eine Ziehung je Runde; Art: Rechnung; Vergleich: gleich (dieselben Runden; die übrigen Käufer mit denselben Antworten)]
+- A87. Under pay-as-bid a buyer that states its true orders keeps nothing, whatever the others state, and under pivot it never ends below nothing. [Einheit: Käufer; Nenner: 1785 Fälle je Regel; Art: Probe; Vergleich: keiner]
