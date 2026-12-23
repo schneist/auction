@@ -6782,3 +6782,44 @@ Decided on after the results: R against the pivot market with the figures the sa
 program calculate stays better") does not fit: these 4 end above stating, a case the rows did not foresee. The other reading of trial 70, a lean towards having the order
 done, is not needed for seven of the eight once they have room; the sentence also asks them to think, so room and the request to use it are not separated.
 
+## Trial 72 (2026-12-23): stating with room to reason
+
+Arm T is the question of arm S of trial 70, word for word up to the sentence on the answer, which is that of arm R (trial 71). Wording and
+predictions, written before the first call: ase `knowledge/o71/versuch-wahl-statt-meldung.md` (`0d3c2f4`).
+
+**The probe** (round 0 of each of the 8 settings, 89 orders, the eight, one run; amount named 0.60 USD): stopped at the amount (Exit 3) after 682 of 712
+calls, 0.5970 USD at the platform's price per token, 621 s. It tests the procedure and the cost; T is not compared with S or R here. Printed
+by `wahl_oder_meldung.py auswerten` for the 53 of 64 round-runs that ended (raw answers: `v72-probe.tgz` on `rohdaten`):
+
+| model | arm | round-runs | calls | readable | best way | first way told | none | input tokens, mean | output tokens, mean | USD | series, USD (mean) | series, USD (dearest round) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek-v3.2 | T | 4 | 28 | 27 | 26 | 10 | 10 | 412 | 1101 | 0.0321 | 3.05 | 3.29 |
+| gemma3-27b | T | 8 | 89 | 89 | 78 | 16 | 35 | 447 | 383 | 0.0112 | 0.34 | 0.40 |
+| glm-5 | T | 4 | 28 | 28 | 26 | 9 | 10 | 419 | 536 | 0.0299 | 2.83 | 3.06 |
+| gpt-oss-120b | T | 8 | 89 | 89 | 83 | 19 | 34 | 473 | 1083 | 0.0321 | 0.96 | 1.03 |
+| kimi-k2.5 | T | 8 | 89 | 89 | 89 | 18 | 37 | 436 | 1025 | 0.1485 | 4.43 | 4.74 |
+| mistral-large-3 | T | 8 | 89 | 86 | 76 | 19 | 28 | 437 | 746 | 0.0595 | 1.78 | 2.36 |
+| nova-pro | T | 8 | 89 | 89 | 84 | 16 | 40 | 436 | 388 | 0.0708 | 2.11 | 2.54 |
+| qwen3-235b | T | 5 | 44 | 44 | 44 | 11 | 18 | 436 | 2637 | 0.0532 | 3.21 | 4.80 |
+
+4 of these answers cannot be read: they state a worth of 0, which the market does not take. Stating with room costs more than choosing with room, because the models write longer.
+Over all 682 answers: 682 answers, 0.5970 USD; mean per model times 886 orders: one run 6.29, two 12.57, three 18.86 USD.
+
+## What a departing statement costs its own buyer (2026-12-23)
+
+`fehler_kosten.py`, no model call. The question, and a first calculation, come from the review session (ase `knowledge/o71/kosten-eigener-fehler.py`, `b9a97f7`);
+the counts are the same. Printed:
+
+| model | departing of valid answers | of these, cost the buyer nothing | 95 %, rounds drawn again | median cost of the others |
+|---|---|---|---|---|
+| kimi-k2.5 | 549 of 1764 | 340 (61.9 %) | 57.7 to 65.9 | 331 |
+| glm-5 | 1061 of 1769 | 698 (65.8 %) | 62.3 to 69.3 | 260 |
+| deepseek-v3.2 | 628 of 1764 | 376 (59.9 %) | 54.9 to 64.8 | 301 |
+| qwen3-235b | 861 of 1779 | 488 (56.7 %) | 51.0 to 62.3 | 309 |
+| nova-pro | 819 of 1777 | 729 (89.0 %) | 85.9 to 91.9 | 76 |
+| mistral-large-3 | 1414 of 1784 | 992 (70.2 %) | 66.8 to 73.4 | 224 |
+| gpt-oss-120b | 1210 of 1784 | 622 (51.4 %) | 47.6 to 55.2 | 459 |
+| gemma3-27b | 1115 of 1785 | 599 (53.7 %) | 48.4 to 59.0 | 358 |
+| all eight | 7657 of 14206 | 4844 (63.3 %) | 60.6 to 65.8 | 310 |
+
+- A82. Of the valid answers of the eight on the large rounds under the pivot rule that are not the buyer's own orders, 63.3 % cost the buyer nothing when the others state the truth, 51.4 % (gpt-oss-120b) to 89.0 % (nova-pro) by model, and none gains; where one costs the buyer something, it loses what the round loses. [Einheit: Antworten; Nenner: 7657 abweichende von 14206 gültigen; Art: Rechnung; Vergleich: keiner]
