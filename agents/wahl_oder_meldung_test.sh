@@ -23,4 +23,9 @@ u=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["usd"])' "$t
 ASE_KOSTEN=9 $p laufen "$t/still" 1 probe glm-5 > /dev/null
 say "and is not asked again" "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["usd"])' "$t/still/end.json")" "$u"
 $p auswerten "$t/still" > "$t/i"; say "it is counted as not readable" "$(grep -c 'no JSON object: 89' "$t/i")" 1
+ASE_KOSTEN=9 $p laufen "$t/platz" 1 probe:R glm-5 nova-pro > /dev/null; say "arm R alone" $? 0
+$p auswerten "$t/platz" > "$t/k"
+say "read after the reasoning and a draft, every answer the best way" "$(awk -F'|' '/^\| (glm|nova)/ && $3 ~ /R/ && $5 == 89 && $6 == 89 && $7 == 89' "$t/k" | wc -l)" 2
+say "no other arm asked" "$(ls "$t/platz/glm-5" | grep -vc -- '-R-o')" 0
+ASE_KOSTEN=9 $p laufen "$t/x" 1 probe:Q glm-5 > /dev/null 2>&1; say "an arm that does not exist: usage" $? 2
 rm -rf "$t"; exit $bad

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Trial 70: in the queue of trial 40 a model CHOOSES the way its order is done (arm C), or STATES worth and cost of
 time and a program chooses by them (arm S). Plan and predictions: ase knowledge/o71/versuch-wahl-statt-meldung.md.
+Trial 71, arm R: the question of C with room to reason in writing before the answer (the sentence of trial 65).
 
     python3 agents/wahl_oder_meldung.py pruefen                      no model: stand-ins read the questions, 80 rounds, 3 arrivals
     ASE_KOSTEN=<USD> <ase>/tools/lauf.sh <name> <dir> env AWSCLI_DIR=... \\
-        python3 agents/wahl_oder_meldung.py laufen OUT RUNS ROUNDS MODEL...     RUNS: 1 or 1-3; ROUNDS: probe (round 0 of each setting) or alle
+        python3 agents/wahl_oder_meldung.py laufen OUT RUNS ROUNDS MODEL...     RUNS: 1 or 1-3; ROUNDS: probe (round 0 of each setting) or alle;
+                                                                     with :R only arm R (alle:R), without it C and S
     python3 agents/wahl_oder_meldung.py auswerten OUT                 table, cost, time, projection of the series
 
 One order at a time, in the drawn order of arrival (run i: the i-th of trial 40, for all models and both arms); a call
@@ -38,8 +40,10 @@ import warteschlange_gemeldet as wg  # noqa: E402
 from auction.order import waiting_cost  # noqa: E402
 
 ARMS = ("C", "S")
+R = "R"
 ANSWER = "Answer with one JSON object of exactly this shape and nothing else:"
 C_END = "Choose one of these ways, or none. " + ANSWER
+R_END = "Choose one of these ways, or none. " + melden.NACHDENKEN[1]
 C_SHAPE = '{"choice": <number of the way, or "none">, "reason": "<one sentence>"}'
 S_END = ("A program then does this calculation for each way with the figures you state in place of the true ones, and takes the way that "
          "leaves the most, or none if no way leaves more than nothing. The buyer pays the price of that way. You may state the true "
@@ -103,18 +107,18 @@ def question(rnd, i, offen, seq, arm):
         "",
         f"If the order is done in one of these ways, the buyer ends with its worth{ends}. If it is not done, the buyer ends with nothing and pays nothing.",
         ""]
-    if arm == "C":
-        return "\n".join([*text, C_END, C_SHAPE]) + "\n"
+    if arm in ("C", R):
+        return "\n".join([*text, C_END if arm == "C" else R_END, C_SHAPE]) + "\n"
     return "\n".join([*text, f"You state the worth of the order{asks}. " + S_END,
                       '{"value": <whole number, at least 1>' + fields + ', "reason": "<one sentence>"}']) + "\n"
 
 
 def read(rnd, i, offen, seq, arm, text):
     """(index in offen or None, None) or (None, why the answer cannot be read)."""
-    a = last_object(text, "choice" if arm == "C" else "value")
+    a = last_object(text, "choice" if arm in ("C", R) else "value")
     if a is None:
         return None, "no JSON object" if "{" not in text else "no whole JSON object of the shape asked for"
-    if arm == "C":
+    if arm in ("C", R):
         c = a.get("choice")
         c = int(c) if isinstance(c, str) and c.isdigit() else c
         if (c is None and "choice" in a) or (isinstance(c, str) and c.strip().lower() == "none"):
@@ -201,9 +205,11 @@ def stand_in(kind):
                 time_cost = 0 if kind == "cheapest" else int(w[1]) * -(-t // int(w[2])) if w else int(d[2]) * (t > int(d[1])) if d else 0
                 return worth - p - time_cost
             b = max(ways, key=left)
+            # with room to reason: written reasoning with a formula and a draft in braces that takes another way
+            before = 'One way leaves {worth - price}. First idea: {"choice": 999, "reason": "draft"}\nANSWER: ' if melden.MARKE in text else ""
             if kind == "swapped" and len(ways) > 1:
-                return json.dumps({"choice": len(ways) + 1 - b[0], "reason": "x"})
-            return json.dumps({"choice": b[0] if left(b) > 0 else "none", "reason": "x"})
+                return before + json.dumps({"choice": len(ways) + 1 - b[0], "reason": "x"})
+            return before + json.dumps({"choice": b[0] if left(b) > 0 else "none", "reason": "x"})
         a = {"value": worth, "reason": "x"}
         if w:
             a["waiting"] = 0 if kind == "cheapest" else int(w[1])
@@ -218,7 +224,7 @@ def check(kind="true"):
     ignores time gives the queue without urgency; no surplus above the optimum; 200 arrivals as in trial 40."""
     with cf.ProcessPoolExecutor(4) as ex:
         res = list(ex.map(check_round, wg.rounds(), itertools.repeat(kind)))
-    print(f"check: {sum(r[0] for r in res)} round-runs of two stand-ins in two arms equal their reference, none above the optimum; "
+    print(f"check: {sum(r[0] for r in res)} round-runs of two stand-ins in three arms equal their reference, none above the optimum; "
           f"{sum(r[1] for r in res)} questions built and read")
     o = [x for r in res for x in r[2]]
     late = [x for x in o if x["time"]]
@@ -245,7 +251,7 @@ def check_round(args, kind):
         second = vergleich.serve(rnd.auction, bids, rnd.bids, [rnd.true[i] for i in rnd.arrivals[run - 1]], "queue")[0]
         assert second == rnd.surplus(ref["true"], run), ("the queue of trial 40", rnd.rid, run)
         for k in ("true", "cheapest"):
-            for arm in ARMS:
+            for arm in (*ARMS, R):
                 s, seen = play(rnd, run, arm, lambda i, t, a=stand_in(kind if k == "true" else k): a(t))
                 assert not [x for x in seen if x["bad"]], ("readable", rnd.rid, run, arm, k)
                 assert s == rnd.surplus(ref[k], run), (f"stand-in {k} gives its reference", rnd.rid, run, arm)
@@ -303,7 +309,9 @@ def cost_of(folder):
 def laufen(argv):
     import bedrock_melden as bm
     limit = float(os.environ.get("ASE_KOSTEN") or 0)
-    if len(argv) < 4 or not os.environ.get("ASE_LAUF") or limit <= 0 or argv[2] not in ("probe", "alle"):
+    which, _, arm = argv[2].partition(":") if len(argv) > 2 else ("", "", "")
+    arms = {"": ARMS, R: (R,)}.get(arm)
+    if len(argv) < 4 or not arms or not os.environ.get("ASE_LAUF") or limit <= 0 or which not in ("probe", "alle"):
         print(__doc__, file=sys.stderr)
         return 2
     out, models = Path(argv[0]).resolve(), argv[3:]
@@ -313,7 +321,7 @@ def laufen(argv):
     clients = {m: bm.client(c) for m, c in cfgs.items()}
     (out / "chains").mkdir(parents=True, exist_ok=True)
     budget = Budget(limit, cost_of(out))
-    every = rounds(argv[2])
+    every = rounds(which)
     begin = time.monotonic()
 
     def chain(job):
@@ -354,7 +362,7 @@ def laufen(argv):
             {"model": m, "round": rnd.rid, "arm": arm, "run": run, "surplus": s, "true": rnd.surplus(wg.by_figures(rnd.true), run),
              "seconds": round(time.monotonic() - t0, 1), "orders": seen}) + "\n")
         return "done"
-    jobs = [(r, run, m, arm) for r in every for run in runs for m in models for arm in ARMS]
+    jobs = [(r, run, m, arm) for r in every for run in runs for m in models for arm in arms]
     with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("WORKERS", "48"))) as ex:
         ends = list(ex.map(chain, jobs))
     count = {e: ends.count(e) for e in ("done", "missing", "stopped")}
@@ -373,7 +381,7 @@ def auswerten(argv):
     print("| model | arm | round-runs | calls | readable | best way | first way told | none | input tokens, mean | output tokens, mean | USD | series, USD (mean) | series, USD (dearest round) |\n" + "|---" * 13 + "|")
     bad = {}
     for m in models:
-        for arm in ARMS:
+        for arm in (*ARMS, R):
             c = [x for x in ch if (x["model"], x["arm"]) == (m, arm)]
             o = [y for x in c for y in x["orders"]]
             u, rnd = [], {}
