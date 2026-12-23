@@ -7148,7 +7148,7 @@ figures of the 74 buyers: 180; equal to 1, which cannot be split: 2; of 2 or mor
 ### The eight and reasoning of their own
 
 The article says that seven of the eight report no reasoning. `nachdenken_acht.py` on the raw answers of trials 62, 64, 65, 67 and 68 (not
-of 63 and 70 to 72); the reader of the draft had counted the same with a script of its own:
+of 63 and 70 to 72, counted later: A107); the reader of the draft had counted the same with a script of its own:
 
 | model | answers | with reasoning reported |
 |---|---|---|
@@ -7162,3 +7162,46 @@ of 63 and 70 to 72); the reader of the draft had counted the same with a script 
 | gemma3-27b | 10461 | 0 |
 
 - A102. Seven of the eight report reasoning of their own in 0 of 10461 answers each, gpt-oss-120b in 10459 of 10459 (`nachdenken_acht.py`). [Einheit: Antworten; Nenner: 10461 je Modell, gpt-oss-120b 10459; Art: Befund; Vergleich: gleich (dieselben Versuche)]
+
+## Counts of models by the points or by the interval (2026-12-23, L#124)
+
+Four statements of the draft counted models ("six of the eight ...") by the points alone. `zaehlweise.py [SCRATCH]` gives each
+difference its 95 % interval (rounds drawn again, the same draws for both shares; no model calls). Checked a second way: the shares
+are those of Table C.5 (`intervalle.py`) and of Table S2 (`vergleich63.py`). "time" and "worth": list prices less the pivot rule, share
+of valid answers that understate a cost of time or a worth, large rounds; "kept": costs of time kept less worths kept, pivot rule,
+large rounds. The second table is Table S2 of the supplement.
+
+| model | time: list less pivot | worth: list less pivot | kept: costs of time less worths |
+|---|---|---|---|
+| kimi-k2.5 | +4.38 (+2.32 to +6.51): above zero | -10.10 (-12.00 to -8.15): below zero | -2.21 (-4.76 to +0.29): zero inside |
+| glm-5 | -15.72 (-18.25 to -13.22): below zero | -25.76 (-28.38 to -23.14): below zero | +15.60 (+12.64 to +18.65): above zero |
+| deepseek-v3.2 | -8.34 (-10.90 to -5.75): below zero | -5.34 (-6.63 to -4.05): below zero | -7.77 (-9.90 to -5.61): below zero |
+| qwen3-235b | -29.27 (-33.20 to -25.35): below zero | -5.40 (-6.91 to -4.02): below zero | -27.54 (-31.59 to -23.39): below zero |
+| nova-pro | -1.26 (-3.51 to +1.01): zero inside | -6.91 (-8.29 to -5.60): below zero | +23.07 (+20.64 to +25.63): above zero |
+| mistral-large-3 | -31.82 (-35.07 to -28.48): below zero | -41.76 (-44.11 to -39.40): below zero | -12.78 (-16.70 to -8.80): below zero |
+| gpt-oss-120b | +16.62 (+13.14 to +20.10): above zero | -15.27 (-18.49 to -12.09): below zero | +4.54 (+1.92 to +7.15): above zero |
+| gemma3-27b | -35.57 (-39.04 to -32.12): below zero | -2.97 (-3.95 to -2.00): below zero | -33.28 (-36.94 to -29.62): below zero |
+valid answers a model and rule: pivot 1764 to 1785, list prices 1657 to 1785
+
+| model | worths kept with the costs of time in the question | own orders without them | difference, points, 95 % interval |
+|---|---|---|---|
+| kimi-k2.5 | 165 of 214 (77.1 %) | 137 of 219 (62.6 %) | -14.5 (-23.5 to -5.5) |
+| glm-5 | 96 of 221 (43.4 %) | 74 of 216 (34.3 %) | -9.2 (-16.8 to -1.4) |
+| deepseek-v3.2 | 169 of 216 (78.2 %) | 173 of 222 (77.9 %) | -0.3 (-6.8 to +5.9) |
+| qwen3-235b | 177 of 222 (79.7 %) | 128 of 222 (57.7 %) | -22.1 (-30.0 to -13.9) |
+| nova-pro | 118 of 220 (53.6 %) | 136 of 222 (61.3 %) | +7.6 (-0.1 to +15.5) |
+| mistral-large-3 | 114 of 222 (51.4 %) | 63 of 222 (28.4 %) | -23.0 (-31.5 to -14.9) |
+| gpt-oss-120b | 97 of 222 (43.7 %) | 109 of 222 (49.1 %) | +5.4 (-4.5 to +15.2) |
+| gemma3-27b | 152 of 222 (68.5 %) | 172 of 222 (77.5 %) | +9.0 (+0.0 to +17.6) |
+
+**What the counts show**
+
+- A103. Under list prices five of the eight understate a cost of time less often than under the pivot rule with the whole interval below zero (glm-5, deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b); the draft said six, nova-pro (-1.26) holds zero. [Einheit: Anteil der Antworten; Nenner: 1657 bis 1785 gültige Antworten je Modell und Regel; Art: Befund; Vergleich: gleich (dieselben 80 Runden, dasselbe Modell)]
+- A104. All eight understate a worth less often under list prices than under the pivot rule, each with the whole interval below zero; 8 of 8 models counted. [Einheit: Anteil der Antworten; Nenner: 1657 bis 1785 gültige Antworten je Modell und Regel; Art: Befund; Vergleich: gleich (dieselben 80 Runden, dasselbe Modell)]
+- A105. Under the pivot rule four of the eight keep the costs of time less often than the worths with the whole interval below zero (deepseek-v3.2, qwen3-235b, mistral-large-3, gemma3-27b); the draft said five, kimi-k2.5 (-2.21) holds zero. [Einheit: Anteil der Antworten; Nenner: 1764 bis 1785 gültige Antworten je Modell; Art: Befund; Vergleich: gleich (dieselben Antworten)]
+- A106. Without the costs of time in the question four of the eight keep the worths less often with the whole interval below zero; the three that keep them more often by the points (nova-pro, gpt-oss-120b, gemma3-27b) hold zero, so the sentence of trial 63 A "more frequent for 3 of 8" is a count by the points. [Einheit: Anteil der Antworten; Nenner: 214 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben 30 Runden, am selben Tag gefragt)]
+
+`nachdenken_acht.py` on the trials left out before (63, 70, 71 and 72, probes of 63 included): 0 of 10415 answers with reasoning
+reported for each of the seven, 10415 of 10415 for gpt-oss-120b.
+
+- A107. Also in trials 63, 70, 71 and 72 seven of the eight report reasoning of their own in 0 of 10415 answers each, gpt-oss-120b in 10415 of 10415 (`nachdenken_acht.py`). [Einheit: Antworten; Nenner: 10415 je Modell; Art: Befund; Vergleich: gleich (dieselben Versuche)]
