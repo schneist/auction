@@ -6461,3 +6461,89 @@ the open ways or none, in S it states worth and cost of time and a program choos
 no model): stand-ins that know only the text of the question give the queue with true figures, or without urgency, in 960
 round-runs; `wahl_oder_meldung_test.sh`: 15 probes of the whole way with a stand-in for the platform, among them the numbers of the
 ways swapped (red for the expected reason), the stop at the amount and a second start.
+
+**The probe** (2026-12-23, round 0 of each of the 8 settings, 89 orders, the eight, both arms, one run; amount named 0.50 USD):
+1424 of 1424 calls answered, 0.2818 USD at the platform's price per token, 236 s. It tests the procedure and the cost; 8 rounds and
+one run, so C is not compared with S here. Printed by `wahl_oder_meldung.py auswerten` (raw answers: `v70-probe.tgz` on `rohdaten`):
+
+| model | arm | round-runs | calls | readable | best way | first way told | none | input tokens, mean | output tokens, mean | USD | series, USD (mean) | series, USD (dearest round) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek-v3.2 | C | 8 | 89 | 89 | 42 | 12 | 41 | 301 | 53 | 0.0127 | 0.38 | 0.45 |
+| deepseek-v3.2 | S | 8 | 89 | 88 | 73 | 18 | 42 | 389 | 86 | 0.0178 | 0.53 | 0.81 |
+| gemma3-27b | C | 8 | 89 | 89 | 32 | 19 | 12 | 333 | 59 | 0.0046 | 0.14 | 0.14 |
+| gemma3-27b | S | 8 | 89 | 89 | 89 | 18 | 37 | 425 | 48 | 0.0054 | 0.16 | 0.17 |
+| glm-5 | C | 8 | 89 | 86 | 42 | 29 | 13 | 307 | 135 | 0.0328 | 0.98 | 1.69 |
+| glm-5 | S | 8 | 89 | 86 | 84 | 20 | 35 | 395 | 51 | 0.0248 | 0.74 | 0.80 |
+| gpt-oss-120b | C | 8 | 89 | 89 | 88 | 18 | 38 | 363 | 280 | 0.0099 | 0.30 | 0.32 |
+| gpt-oss-120b | S | 8 | 89 | 89 | 70 | 26 | 23 | 449 | 777 | 0.0237 | 0.71 | 0.80 |
+| kimi-k2.5 | C | 8 | 89 | 80 | 54 | 16 | 19 | 324 | 154 | 0.0292 | 0.87 | 1.28 |
+| kimi-k2.5 | S | 8 | 89 | 84 | 79 | 20 | 32 | 412 | 211 | 0.0391 | 1.17 | 1.77 |
+| mistral-large-3 | C | 8 | 89 | 88 | 37 | 22 | 5 | 322 | 140 | 0.0165 | 0.49 | 1.30 |
+| mistral-large-3 | S | 8 | 89 | 89 | 81 | 17 | 42 | 413 | 48 | 0.0124 | 0.37 | 0.38 |
+| nova-pro | C | 8 | 89 | 89 | 36 | 12 | 36 | 321 | 55 | 0.0193 | 0.58 | 0.67 |
+| nova-pro | S | 8 | 89 | 89 | 87 | 19 | 36 | 413 | 53 | 0.0223 | 0.67 | 0.74 |
+| qwen3-235b | C | 8 | 89 | 89 | 50 | 19 | 22 | 326 | 55 | 0.0053 | 0.16 | 0.17 |
+| qwen3-235b | S | 8 | 89 | 89 | 86 | 19 | 34 | 418 | 48 | 0.0060 | 0.18 | 0.18 |
+
+"best way": of the readable answers, those that led to the way that leaves the most by the true figures. The series (80 rounds,
+three runs, 42528 calls) comes to 8.42 USD at the mean cost of a call and 11.66 USD at the dearest round of each model and arm.
+
+*Reading.* Read from the first brace to the last, 22 of the 1424 answers could not be read: kimi-k2.5, glm-5 and deepseek-v3.2
+write a first object, think, and write another. From here on the last whole object of the shape asked for counts, fixed after the probe
+and before the series; 5 of the 1424 stay unreadable. The table above keeps the first reading, with which the rounds were played.
+
+## Urgency not known at all, and what other questions do to the surplus (2026-12-23)
+
+`ohne_dringlichkeit.py` (13 s, no model call): the 80 large rounds when every buyer's worth is known and nobody's urgency. Answers
+the reader of 23 December, who found that the 2.86 % of `warteschlange_gemeldet.py` rests on an arbitrary choice among schedules
+that are equally good when nobody is in a hurry: with the buyers in the reverse order it is 10.72 %.
+
+| way | surplus, % of optimum | rounds below nothing, of 80 | median round, % |
+|---|---|---|---|
+| market, silent | 2.86 | 24 | 52.7 |
+| market, silent, reverse order | 10.72 | 21 | 46.6 |
+| queue, true | 96.24 | 0 | 98.1 |
+| queue, assumed 0 | -6.96 | 29 | 40.4 |
+| queue, assumed 1 | 53.74 | 15 | 72.2 |
+| queue, assumed 2 | 65.19 | 9 | 72.0 |
+| queue, assumed 3 | 66.64 | 6 | 69.8 |
+| queue, assumed 4 | 67.58 | 3 | 71.5 |
+| queue, assumed 5 | 64.28 | 3 | 66.5 |
+| queue, assumed 6 | 63.72 | 5 | 68.8 |
+| queue, assumed 7 | 59.01 | 4 | 62.2 |
+| queue, assumed 8 | 55.13 | 2 | 54.9 |
+| queue, assumed 9 | 51.04 | 3 | 50.9 |
+| queue, assumed 10 | 48.17 | 0 | 47.7 |
+best assumed cost, chosen after the fact: queue, assumed 4, 67.58 %; lost against the optimum 32.42, against the queue with true figures 28.66 points
+mean cost of a second over all orders as drawn: 2.95
+
+| model | pivot market less queue with assumed cost 3, points of the optimum | adjusted for 8 comparisons | rounds |
+|---|---|---|---|
+| kimi-k2.5 | +19.93 (+13.69 to +26.33) | +19.93 (+11.27 to +28.84) | 80 |
+| glm-5 | +7.69 (-1.11 to +15.76) | +7.69 (-4.95 to +18.72) | 80 |
+| deepseek-v3.2 | +14.74 (+7.04 to +22.27) | +14.74 (+3.74 to +25.22) | 80 |
+| qwen3-235b | +2.42 (-12.64 to +14.33) | +2.42 (-19.85 to +18.04) | 80 |
+| nova-pro | +31.54 (+25.81 to +37.59) | +31.54 (+23.62 to +40.09) | 80 |
+| mistral-large-3 | +7.88 (-0.34 to +15.45) | +7.88 (-4.28 to +18.14) | 80 |
+| gpt-oss-120b | +0.63 (-5.89 to +7.35) | +0.63 (-8.32 to +10.06) | 80 |
+| gemma3-27b | -25.87 (-43.87 to -11.35) | -25.87 (-52.87 to -7.22) | 80 |
+each at 95 %: above zero 3 (kimi-k2.5, deepseek-v3.2, nova-pro); zero inside 4 (glm-5, qwen3-235b, mistral-large-3, gpt-oss-120b); below zero 1 (gemma3-27b)
+all 8 at once: above zero 3 (kimi-k2.5, deepseek-v3.2, nova-pro); zero inside 4 (glm-5, qwen3-235b, mistral-large-3, gpt-oss-120b); below zero 1 (gemma3-27b)
+
+`frage_ueberschuss.py` (1 s, no model call): the arms of Section 6.2 by the surplus instead of the count of own orders.
+
+| model | costs of time explained | rounds | room to reason | rounds | system text, one day | rounds | room to reason, one day | rounds | both, one day | rounds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | -1.51 (-10.33 to +7.69) | 30 | +8.91 (+2.44 to +16.20) | 30 | +3.71 (-7.10 to +15.60) | 30 | +14.09 (+4.77 to +24.77) | 30 | +9.00 (-1.10 to +20.61) | 30 |
+| glm-5 | +8.58 (-6.51 to +25.14) | 30 | +16.07 (+4.31 to +29.78) | 30 | +0.15 (-10.04 to +9.68) | 30 | +8.84 (-0.14 to +18.34) | 30 | -3.57 (-20.96 to +12.77) | 30 |
+| deepseek-v3.2 | -4.80 (-15.00 to +4.85) | 30 | +9.71 (+1.96 to +19.17) | 29 | +2.34 (-8.57 to +13.18) | 30 | +6.61 (-3.57 to +17.96) | 29 | +13.43 (+5.83 to +22.73) | 30 |
+| qwen3-235b | -0.85 (-9.06 to +8.95) | 30 | +16.51 (-0.26 to +40.91) | 23 | +2.79 (-6.00 to +10.04) | 30 | +7.91 (+1.54 to +15.25) | 23 | +15.11 (+0.18 to +34.97) | 27 |
+| nova-pro | +0.83 (+0.05 to +2.19) | 30 | -7.77 (-14.64 to -2.34) | 30 | -0.71 (-2.07 to +0.07) | 30 | -6.07 (-10.48 to -2.05) | 30 | -2.87 (-5.92 to -0.63) | 30 |
+| mistral-large-3 | +2.00 (-5.29 to +9.42) | 30 | -15.72 (-32.98 to -1.95) | 30 | -18.55 (-41.97 to -3.55) | 30 | -15.97 (-34.27 to -0.92) | 30 | -11.26 (-20.80 to -2.10) | 30 |
+| gpt-oss-120b | -2.88 (-12.16 to +8.00) | 30 | +0.46 (-8.26 to +8.77) | 30 | -0.72 (-11.17 to +9.60) | 30 | -6.03 (-17.16 to +4.86) | 30 | -4.36 (-13.60 to +5.88) | 30 |
+| gemma3-27b | +5.04 (+1.72 to +9.82) | 30 | +16.49 (-4.17 to +43.96) | 30 | +16.53 (+6.84 to +30.68) | 30 | +18.52 (+5.23 to +35.80) | 30 | +7.58 (-12.11 to +31.48) | 30 |
+costs of time explained: above zero 2 (nova-pro, gemma3-27b); below zero 0 (); zero inside 6 (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, mistral-large-3, gpt-oss-120b)
+room to reason: above zero 3 (kimi-k2.5, glm-5, deepseek-v3.2); below zero 2 (nova-pro, mistral-large-3); zero inside 3 (qwen3-235b, gpt-oss-120b, gemma3-27b)
+system text, one day: above zero 1 (gemma3-27b); below zero 1 (mistral-large-3); zero inside 6 (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b)
+room to reason, one day: above zero 3 (kimi-k2.5, qwen3-235b, gemma3-27b); below zero 2 (nova-pro, mistral-large-3); zero inside 3 (glm-5, deepseek-v3.2, gpt-oss-120b)
+both, one day: above zero 2 (deepseek-v3.2, qwen3-235b); below zero 2 (nova-pro, mistral-large-3); zero inside 4 (kimi-k2.5, glm-5, gpt-oss-120b, gemma3-27b)

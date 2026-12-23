@@ -111,13 +111,9 @@ def question(rnd, i, offen, seq, arm):
 
 def read(rnd, i, offen, seq, arm, text):
     """(index in offen or None, None) or (None, why the answer cannot be read)."""
-    start, stop = text.find("{"), text.rfind("}")
-    try:
-        a = json.loads(text[start:stop + 1]) if 0 <= start < stop else None
-    except ValueError as e:
-        return None, f"not JSON: {e}"
-    if not isinstance(a, dict):
-        return None, "no JSON object"
+    a = last_object(text, "choice" if arm == "C" else "value")
+    if a is None:
+        return None, "no JSON object" if "{" not in text else "no whole JSON object of the shape asked for"
     if arm == "C":
         c = a.get("choice")
         c = int(c) if isinstance(c, str) and c.isdigit() else c
@@ -132,6 +128,22 @@ def read(rnd, i, offen, seq, arm, text):
         return None, said
     order = wg.flat(rnd.bids, [{**rnd.order_data[0], "orders": said}])[2][0]
     return by_net(order, offen, seq), None
+
+
+def last_object(text, key):
+    """The last whole JSON object in the text that has the key: some models write a first answer, think, and answer again.
+    Fixed after the probe (kimi-k2.5, glm-5 and deepseek-v3.2 did so) and before the series."""
+    found, at, decoder = None, text.find("{"), json.JSONDecoder()
+    while at >= 0:
+        try:
+            a, end = decoder.raw_decode(text, at)
+        except ValueError:
+            at = text.find("{", at + 1)
+            continue
+        if isinstance(a, dict) and key in a:
+            found = a
+        at = text.find("{", end)
+    return found
 
 
 def net(order, way):
@@ -383,7 +395,7 @@ def auswerten(argv):
     calls = sum(len(x["orders"]) for x in ch)
     sec = sorted(x["seconds"] for x in ch)
     print(f"\ncalls {calls}; USD {cost_of(out):.4f}; one series of {per} orders a model and arm, {len(models)} models: {total[0]:.2f} USD at the mean, {total[1]:.2f} USD at the dearest round of each")
-    print(f"seconds a round-run: median {sec[len(sec) // 2]}, longest {sec[-1]}; end: {(out / 'end.json').read_text().strip()}")
+    print(f"seconds a round-run: median {sec[len(sec) // 2]}, longest {sec[-1]}; end: {(out / 'end.json').read_text().strip() if (out / 'end.json').exists() else 'still running'}")
     print("not readable: " + ("; ".join(f"{m} {a} {w}: {len(v)} ({', '.join(v[:3])})" for (m, a, w), v in bad.items()) or "none"))
     assert all(x["surplus"] <= vgl[x["round"]] for x in ch), "above the optimum"
     return 0
