@@ -184,7 +184,7 @@ def saetze():
         ("Figure 1", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
         ("6.4", f"sonnet under twice the payment ({eig(c69, 'sonnet', 'pivot-doppelt')[0]} against {eig(mit, 'sonnet', 'pivot-doppelt')[0]} of 222 answers) and haiku under pay-as-bid "
                 f"({eig(p69, 'haiku', PAY)[0]} against {lauf1(g42, 'haiku', PAY)} of 123) and list prices ({eig(l69, 'haiku', LIST)[0]} against {lauf1(g45, 'haiku', LIST)} of 123)"),
-        ("6.4", f"before {sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and before {sum(ohne_denken[1])} of {len(ohne_denken[1])} on the large ones"),
+        ("6.4", f"{sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and {sum(ohne_denken[1])} of {len(ohne_denken[1])} on the large ones have no reasoning tokens"),
         ("6.5.3", f"state the true figures in {', '.join(str(eig(a69, m, P)[0]) for m in CLAUDE[:2])} and {eig(a69, 'opus', P)[0]} of 74 answers with the numbers renamed (A) and in "
                   f"{', '.join(str(eig(bc69, m, P)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', P)[0]} with the figures in parts (B), in D in all {ein(eig(d69, m, P)[0] for m in CLAUDE)} each, "
                   f"and charged what they state (C) in {', '.join(str(eig(bc69, m, PAY)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', PAY)[0]} of 74"),

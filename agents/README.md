@@ -7015,6 +7015,7 @@ agents/round69/auswertung69.py` from `round69/*.json.gz` (`melden.py` and `melde
 | contracts, work out the figures (D) | opus | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
 
 prediction, at most 10 points either way: 24 of 27 cells of trial 69; beyond: small: twice the pivot payment, sonnet -15.77; large, 16 rounds: pay-as-bid, haiku -10.57; large, 16 rounds: list prices, haiku -14.63
+with the two questions of trial 63 B: 4 of 33 beyond 10 points; of the 24, 19 have both shares at 90 % or more or both at 10 % or less
 interval without zero: 4 of 27 (each alone, not at once)
 answers not valid: 2 of 3624: opus grosser-rabatt-5-k0-pivot-doppelt run-2: not JSON: Expecting ',' delimiter: line 1 column 48 (char 47); opus grosser-rabatt-9-k0-pivot-halb run-1: not JSON: Extra data: line 3 column 1 (char 262)
 

@@ -156,7 +156,7 @@ def main(files):
             ("contracts, parts, charged as stated (C)", "pay-as-bid", lambda m, r: pick(v67["BC"], m, r, one), lambda m, r: pick(parts["vertraege-BC"], m, r)),
             ("contracts, work out the figures (D)", "pivot", lambda m, r: pick(v67["D"], m, r, one), lambda m, r: pick(parts["vertraege-D"], m, r))]
     t1 = ["| question | model | own orders, with the texts | without | without less with, points (95 %) | median worth stated, %: with | without |", "|---|---|---|---|---|---|---|"]
-    within = clear = cells = 0
+    within = clear = cells = all_beyond = edge = 0
     beyond = []
     for i, (name, rule, old, new) in enumerate(arms):
         for m in CLAUDE:
@@ -164,7 +164,10 @@ def main(files):
             assert o and n, (name, m)
             d, lo, hi, _ = differenz(n, o, f"v69-{i}-{m}")
             t1.append(f"| {name} | {m} | {zahl(o)} | {zahl(n)} | {pm(d)} ({pm(lo)} to {pm(hi)}) | {median(o)} | {median(n)} |")
+            all_beyond += abs(d) > 10
             if i >= 2:
+                share = [100 * sum(x["honest"] for x in ok(z)) / len(ok(z)) for z in (o, n)]
+                edge += abs(d) <= 10 and (min(share) >= 90 or max(share) <= 10)
                 cells += 1
                 within += abs(d) <= 10
                 clear += lo > 0 or hi < 0
@@ -172,6 +175,7 @@ def main(files):
                     beyond.append(f"{name}, {m} {pm(d)}")
     print("\n".join(t1))
     print(f"\nprediction, at most 10 points either way: {within} of {cells} cells of trial 69; beyond: {'; '.join(beyond) or 'none'}")
+    print(f"with the two questions of trial 63 B: {all_beyond} of {3 * len(arms)} beyond 10 points; of the {within}, {edge} have both shares at 90 % or more or both at 10 % or less")
     print(f"interval without zero: {clear} of {cells} (each alone, not at once)")
     bad = [r for d in parts.values() for r in d["rows"] if "invalid" in r]
     print(f"answers not valid: {len(bad)} of {sum(len(d['rows']) for d in parts.values())}: " + "; ".join(f"{r['bidder']} {r['case']} {r['run']}: {r['invalid']}" for r in bad))
