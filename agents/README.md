@@ -6439,9 +6439,25 @@ be found by hand when gemini-neon-high went from 285 to 387 cases. All 42 stood 
 ambiguous and is reworded in the article. `saetze_artikel_test.sh <ase clone>`: 6 probes green; counter-checks red for the
 expected reason (check switched off; a count fixed instead of computed).
 
+**The queue with stated figures** (2026-12-23): `warteschlange_gemeldet.py SERIE APPENDIX` (SERIE: folder `serie` of `v62.tgz` on
+`rohdaten`; APPENDIX: `anhang-c-paper1.md` of ase; about 25 s, no model call). On the 80 large rounds the market reaches 2.86 %
+of the optimum when every buyer states its true worths and no cost of time, the queue -6.96 %. With the figures each of the
+eight stated under the pivot rule in both, the market reaches 1.86 to 15.94 points more than the queue; above zero for 4 of the
+8, zero inside for the other 4, below zero for none. Checks: with true figures the queue of every round is that of trial 40;
+the queue program of trial 40 makes the same choices on the stated orders; the first column of Table C.7 comes out again.
+
 **Calls and cost of every series of the article** (2026-12-22): `kosten_artikel.py [--check SUPPLEMENT] [--raw DIR]` prints Table S4
 of the supplementary material: 23 series, 16374 calls of haiku, sonnet and opus (204.0 USD at list price), 89016 of the eight
 (41.3 USD at the platform's price per token) and 3561 on rented machines (about 3.7 USD: machine hours of this file times
 0.1566 USD). `--check` finds every line in the supplement; `--raw` counts and sums the `result.json` of the archives on `rohdaten`
 again: 13 of 13 series equal (two calls of trial 68 ended without an answer). Counter-check: one changed sum in the supplement
 turns `--check` red and names the line. Probes before a series are not counted.
+
+## Trial 70 (2026-12-23): choosing a way instead of stating figures, in the queue
+
+Question, arms, wording and predictions, written before the first call: ase `knowledge/o71/versuch-wahl-statt-meldung.md` with
+its addendum of 23 December. `wahl_oder_meldung.py`: the queue of trial 40, one order at a time; in C the model chooses one of
+the open ways or none, in S it states worth and cost of time and a program chooses by them. `wahl_oder_meldung.py pruefen` (7 s,
+no model): stand-ins that know only the text of the question give the queue with true figures, or without urgency, in 960
+round-runs; `wahl_oder_meldung_test.sh`: 15 probes of the whole way with a stand-in for the platform, among them the numbers of the
+ways swapped (red for the expected reason), the stop at the amount and a second start.
