@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables 2, 3, 3b and 4 of the article (ase knowledge/o71/entwurf-paper1.md, version after outline 3e). No model calls.
+"""Tables 8 (tab2), 6 (tab3), 7 (tab3b) and 2 (tab4) of the article (ase knowledge/o71/entwurf-paper1.md, numbers after outline v4, 23 December). No model calls.
 
     python3 agents/tabellen_artikel.py tab2|tab3|tab3b|tab4 [ENTWURF]
 

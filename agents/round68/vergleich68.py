@@ -97,9 +97,9 @@ def main(argv):
     v62, v65 = lies(HERE / "round62/serie-small.json.gz"), lies(HERE / "round65/serie.json.gz")
     sys.path.insert(0, str(HERE))
     import tabellen_artikel as ta
-    for m in ACHT:   # second way (L#27): the counting here gives the shares of Table 3 for trials 62 and 65
-        assert f"{anteil(zeilen(v62, m, 'pivot')):.1f}" == ta.anteil(v62, m, "pivot"), ("Table 3, trial 62", m)
-        assert f"{anteil(zeilen(v65, m, 'pivot')):.1f}" == ta.anteil(v65, m, "pivot"), ("Table 3, trial 65", m)
+    for m in ACHT:   # second way (L#27): the counting here gives the shares of Table 6 for trials 62 and 65
+        assert f"{anteil(zeilen(v62, m, 'pivot')):.1f}" == ta.anteil(v62, m, "pivot"), ("Table 6, trial 62", m)
+        assert f"{anteil(zeilen(v65, m, 'pivot')):.1f}" == ta.anteil(v65, m, "pivot"), ("Table 6, trial 65", m)
     modelle = [(m, B, m) for m in ACHT] + ([("Qwen4-35B-A3B", Q, "qwen4-35b")] if Q else [])
     print("| model | a0 | a1 system text | a2 room to reason | a3 both | ohne-regel a0 / a1 / a2 / a3 |")
     print("|---|---|---|---|---|---|")

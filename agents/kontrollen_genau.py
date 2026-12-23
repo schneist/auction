@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Paper 1, Section 4 and Appendix A.3: are the statements of the corollary best at the solver? No grid of statements:
-the bound is the clearing itself. Also: who states less than the worth when no payment is described (Sections 6.4, 7, 9).
+"""Paper 1, Section 5 and Appendix A.3: are the statements of the corollary best at the solver? No grid of statements:
+the bound is the clearing itself. Also: who states less than the worth when no payment is described (Sections 6.5.2, 7, 9).
 
     python3 agents/kontrollen_genau.py [README]
 

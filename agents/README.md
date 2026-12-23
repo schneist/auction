@@ -6547,3 +6547,15 @@ room to reason: above zero 3 (kimi-k2.5, glm-5, deepseek-v3.2); below zero 2 (no
 system text, one day: above zero 1 (gemma3-27b); below zero 1 (mistral-large-3); zero inside 6 (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b)
 room to reason, one day: above zero 3 (kimi-k2.5, qwen3-235b, gemma3-27b); below zero 2 (nova-pro, mistral-large-3); zero inside 3 (glm-5, deepseek-v3.2, gpt-oss-120b)
 both, one day: above zero 2 (deepseek-v3.2, qwen3-235b); below zero 2 (nova-pro, mistral-large-3); zero inside 4 (kimi-k2.5, glm-5, gpt-oss-120b, gemma3-27b)
+
+## Tables of the article renumbered (2026-12-23)
+
+The article was put in a new order (ase `knowledge/o71/gliederung-artikel-1-v4.md`). The scripts name the new numbers; the sections above
+keep the old ones. Tables: 2 is now 8, 3 is 6, 3b is 7, 4 is 2, 4b is 4, 5 is 3, 6 is 9; the new Table 5 is printed by
+`tabelle_warteschlangen.py`. Sections: 4 is now 5, 5 is 4, 6.1 is 6.5.1, 6.2 is 6.4, 6.3 is 6.1 to 6.3, 6.4 is 6.5.2, 6.5 is 6.5.3.
+Appendix C: C.4 is now C.1, C.5 is C.2, C.6 is C.3, C.8 is C.4, C.9 is C.5, C.7 is C.6, C.2 is C.7, C.3 is C.8, C.1 is C.9.
+
+`tabelle_warteschlangen.py GEMELDET ANGENOMMEN` puts three calculations side by side: the pivot market with the figures the
+eight state, less a queue with the true figures, with the same stated figures, and with the true worths and one assumed urgency
+(a dagger: without zero also with all 8 comparisons of the column at once). `warteschlange_gemeldet.py` now prints its difference
+also for 8 at once: above zero for 3 then (kimi-k2.5, nova-pro, gpt-oss-120b), as the reader of 23 December had computed.

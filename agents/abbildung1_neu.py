@@ -5,15 +5,15 @@ at once, as a share of the optimum (y), with 95 % intervals from drawing the rou
 
     python3 agents/abbildung1_neu.py OUT.json OUT.svg
 
-Panel a: the 30 small rounds (Table 2 of the article; every model as called that has joint clearings there). Panel b:
-the 80 large rounds (Table 4), with the queue of trial 40 (first come, first served at list prices, buyers choosing by
+Panel a: the 30 small rounds (Table 8 of the article; every model as called that has joint clearings there). Panel b:
+the 80 large rounds (Table 2), with the queue of trial 40 (first come, first served at list prices, buyers choosing by
 their true figures; 96.24 % of the optimum over the 80 rounds) as a reference line. x over the valid answers of the
 rounds drawn, y over the round-runs drawn in which every answer is valid (as in the tables). 2000 draws, one generator
 per point, seeded with its name; the interval is the 2.5 % and 97.5 % point. Colour = way of calling (three slots of the
 reference palette of the dataviz skill, checked with its validator under all pairs; the contrast warning is met by a
 direct label at every point outside the cluster at 100 / 100).
 
-Second way (L#27): the x and y of every point equal the shares in Tables 2 to 4 (tabellen_artikel.py), asserted.
+Second way (L#27): the x and y of every point equal the shares in Tables 2, 6 and 8 (tabellen_artikel.py), asserted.
 """
 import gzip
 import json
@@ -98,15 +98,15 @@ def pruefen(out):
     k62 = ta.lies("round62/serie-small.json.gz")
     for p in out:
         if p["panel"] == "a" and p["weg"] == "api":
-            assert f"{p['x']:.1f}" == ta.anteil(k62, p["name"], "pivot"), ("x against Table 3", p["name"])
-            assert f"{100 - p['y']:.2f}" == ta.verlust(k62, p["name"], "pivot"), ("y against Table 3", p["name"])
+            assert f"{p['x']:.1f}" == ta.anteil(k62, p["name"], "pivot"), ("x against Table 6", p["name"])
+            assert f"{100 - p['y']:.2f}" == ta.verlust(k62, p["name"], "pivot"), ("y against Table 6", p["name"])
         if p["panel"] == "b" and p["weg"] == "api":
             d = ta.lies(f"round62/large/{p['name']}-v42.json.gz")
-            assert f"{p['y']:.2f}" == ta.ueberschuss(d, p["name"], "pivot"), ("y against Table 4", p["name"])
+            assert f"{p['y']:.2f}" == ta.ueberschuss(d, p["name"], "pivot"), ("y against Table 2", p["name"])
         if p["panel"] == "b" and p["weg"] == "local":
             d = ta.lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz")
-            assert f"{p['y']:.2f}" == ta.ueberschuss(d, "qwen4-35b", "pivot"), ("y against Table 4", p["name"])
-            assert f"{p['x']:.1f}" == ta.anteil(d, "qwen4-35b", "pivot"), ("x against Table 4", p["name"])
+            assert f"{p['y']:.2f}" == ta.ueberschuss(d, "qwen4-35b", "pivot"), ("y against Table 2", p["name"])
+            assert f"{p['x']:.1f}" == ta.anteil(d, "qwen4-35b", "pivot"), ("x against Table 2", p["name"])
 
 
 def svg(out, queue):

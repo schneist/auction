@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Does another question raise the surplus? The arms of Section 6.2 of the draft on the small rounds, pivot rule, all
+"""Does another question raise the surplus? The arms of Section 6.4 of the draft on the small rounds, pivot rule, all
 buyers of a round stating at once: surplus of the arm less that of the plain question, in points of the optimum, paired
 by round, each round once, 95 % intervals from 2000 draws of the rounds. No model calls.
 
     python3 agents/frage_ueberschuss.py
 
 Check: with one round-run of the plain question against itself every difference is 0; the mean loss of each arm over
-its round-runs is that of tabelle62/Table 3 (printed beside it for the reader to compare).
+its round-runs is that of tabelle62/Table 6 (printed beside it for the reader to compare).
 """
 import sys
 from pathlib import Path

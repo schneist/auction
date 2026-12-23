@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""95 % intervals for Tables 2 to 5 of the article, and the surplus of the payment rules on the same rounds. No model calls.
+"""95 % intervals for Tables 2, 3, 4, 6, 7 and 8 of the article, and the surplus of the payment rules on the same rounds. No model calls.
 
     python3 agents/intervalle.py [README] [--letzte]
 
@@ -14,10 +14,10 @@ A dagger marks an interval without zero that keeps that at the level of strict.
 strict: the same 16 differences of the eight with intervals of 1 - 0.05/16 (Bonferroni: all 16 hold at once in 95 %).
 queue: the surplus under each rule less that of the queue of trial 40 on the same rounds (its buyers choose by their
 true figures). runs: the differences of rules in each run alone, and list prices less pay-as-bid. down: how often a cost of
-time or a worth is understated under each rule. ways: gemma3-27b on the small rounds, run locally less through the API. parts: Table 5, the loss by the costs of time alone less the loss by the worths alone.
+time or a worth is understated under each rule. ways: gemma3-27b on the small rounds, run locally less through the API. parts: Table 3, the loss by the costs of time alone less the loss by the worths alone.
 
 Second way (L#27), asserted: every point of tab3, tab4 and tab5 is the number tabellen_artikel.py or zerlegung_verlust.py
-gives; where every answer of a model is valid under two rules, the paired difference is the difference in Table 4; the
+gives; where every answer of a model is valid under two rules, the paired difference is the difference in Table 2; the
 intervals of the pivot columns lie within 1.5 points of those of Figure 1 (abbildung1_neu.py, other draws).
 --letzte: the same with the second reading of the answers (nachlesen.py), in a copy of agents/; nothing else is checked
 there but the tables. With README, checks that every printed table line stands there (L#53). Exit 1 if not.
@@ -160,7 +160,7 @@ def tables(check=True):
     out["tab3"] = ["| model | own orders, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |", "|---|---|---|---|---|---|---|"]
     for m in ta.ACHT:
         own, loss = [eigen(d, m, "pivot", small, w) for d in three], [anteil(d, m, "pivot", small, w, True) for d in three]
-        assert [f"{v[0]:.1f}" for v in own] == [ta.anteil(d, m, "pivot") for d in three] and [f"{v[0]:.2f}" for v in loss] == [ta.verlust(d, m, "pivot") for d in three], ("second way: Table 3", m)
+        assert [f"{v[0]:.1f}" for v in own] == [ta.anteil(d, m, "pivot") for d in three] and [f"{v[0]:.2f}" for v in loss] == [ta.verlust(d, m, "pivot") for d in three], ("second way: Table 6", m)
         out["tab3"].append(f"| {m} | " + " | ".join([show(v) for v in own] + [show(v, 2) for v in loss]) + " |")
     out["tab3b"] = ["| model | own orders, %: neither | system text | room to reason | both |", "|---|---|---|---|---|"]
     for name, f, m in [(m, "serie", m) for m in ta.ACHT] + [("Qwen4-35B-A3B", "qwen4", "qwen4-35b")]:
@@ -185,7 +185,7 @@ def tables(check=True):
     for name, m in [(m, m) for m in TOOL4 + ta.ACHT] + [("Qwen4-35B-A3B", "qwen4-35b")]:
         d = gross(m)
         own, sur = [eigen(d[r], m, r, large, w) for r in RULES], [anteil(d[r], m, r, large, w) for r in RULES]
-        assert [f"{v[0]:.2f}" for v in sur] == [ta.ueberschuss(d[r], m, r) for r in RULES], ("second way: Table 4", m)
+        assert [f"{v[0]:.2f}" for v in sur] == [ta.ueberschuss(d[r], m, r) for r in RULES], ("second way: Table 2", m)
         if check:
             fig = abbildung1_neu.punkt(name, None, d["pivot"], m, "b")
             for v, a in ((own[0], "x"), (sur[0], "y")):
@@ -204,7 +204,7 @@ def tables(check=True):
             strict.append(f"{u[1]:+.2f} to {u[2]:+.2f}: {verdict(u)}")
             counts.setdefault(("strict " + r, m in ta.ACHT), []).append(verdict(u))
             if all(len(full[x].get(k, [])) == len(full["pivot"][large[0]]) for x in ("pivot", r) for k in large):
-                assert abs(v[0] - (sur[RULES.index(r)][0] - sur[0][0])) < 1e-9, ("second way: Table 4, paired", m, r)
+                assert abs(v[0] - (sur[RULES.index(r)][0] - sur[0][0])) < 1e-9, ("second way: Table 2, paired", m, r)
                 counts["checked"] = counts.get("checked", 0) + 1
             cell += [pm(v) + ("†" if m in ta.ACHT and verdict(u) != "zero inside" else ""), str(n)]
             counts.setdefault((r, m in ta.ACHT), []).append(verdict(v))
@@ -240,7 +240,7 @@ def tables(check=True):
         S, W, T = (ratio(col[x], col["optimum"], w) for x in "SWT")
         D = ratio([t - v for t, v in zip(col["T"], col["W"])], col["optimum"], w)
         if m != "all":
-            assert f"{100 - S[0]:.2f}" == ta.ueberschuss(gross(m)["pivot"], m, "pivot"), ("second way: Table 4 against Table 5", m)
+            assert f"{100 - S[0]:.2f}" == ta.ueberschuss(gross(m)["pivot"], m, "pivot"), ("second way: Table 2 against Table 3", m)
             counts.setdefault(("parts", True), []).append(verdict(D))
         out["tab5"].append(f"| {m} | {show(S, 2)} | {show(W, 2)} | {show(T, 2)} | {pm(D)} | {verdict(D)} |")
     t = ["| of the eight | interval above zero | below zero | zero inside |", "|---|---|---|---|"]

@@ -2,7 +2,7 @@
 """The queue of trial 40 when its buyers choose by the figures the models STATED under the pivot rule. No model calls.
 
     python3 agents/warteschlange_gemeldet.py SERIE APPENDIX     SERIE: the folder serie of v62.tgz (branch rohdaten);
-                                                                APPENDIX: anhang-c-paper1.md of ase (Table C.7)
+                                                                APPENDIX: anhang-c-paper1.md of ase (Table C.6)
 
 The article compares the pivot market, cleared at the stated figures, with a queue whose buyers choose by their true
 figures. Here both use the same stated figures: in every round-run with every answer valid under the pivot rule, the
@@ -14,7 +14,7 @@ References on the same arrivals: "true" (trial 40), "no urgency" (true worths, e
 open choices or none, each equally likely), "cheapest" (true worth, the choice with the least price, taken if the price is below the worth).
 
 Checks: with the true figures the mean of every round is that of trial 40, exactly; no round is above the optimum; the
-surplus of the pivot market and its distance to the true queue are those of Table C.7 (first column). Exit 1 if not.
+surplus of the pivot market and its distance to the true queue are those of Table C.6 (first column). Exit 1 if not.
 """
 import json
 import random
@@ -200,10 +200,10 @@ def main():
           + f"; the best choice is not the cheapest one in {sum(s[1] for s in seen)} ({100 * sum(s[1] for s in seen) / len(seen):.1f} %)")
     probe = [k for k in keys if k.endswith("-0")]
     print(f"probe, round 0 of each of the {len(probe)} settings: {sum(res[k][2][0] for k in probe)} orders, one run, 8 models, two arms: {sum(res[k][2][0] for k in probe) * 16} calls, {sum(res[k][2][0] for k in probe) * 16 * je:.2f} USD")
-    print("\n| model | round-runs | market, stated figures, % | queue, same stated figures, % | queue, true figures, % | market less queue, same stated figures, points | market less queue with true figures, points |")
-    print("|---|---|---|---|---|---|---|")
+    print("\n| model | round-runs | market, stated figures, % | queue, same stated figures, % | queue, true figures, % | market less queue, same stated figures, points | for 8 at once | market less queue with true figures, points |")
+    print("|---|---|---|---|---|---|---|---|")
     c7 = Path(sys.argv[2]).read_text()
-    urteil = []
+    urteil, acht = [], []
     for m in ta.ACHT:
         d = iv.gross(m)["pivot"]
         j = [x for x in d["joint"] if x["bidder"] == m and x["rule"] == "pivot"]
@@ -217,13 +217,16 @@ def main():
         mk, qs = ({k: sum(v) / len(v) for k, v in y.items()} for y in (mk, qs))
         v, n = iv.paar(mk, qs, opt, keys, w)
         t, _ = iv.paar(mk, q, opt, keys, w)
-        assert iv.pm(t) in c7, ("Table C.7", m, iv.pm(t))
+        assert iv.pm(t) in c7, ("Table C.6", m, iv.pm(t))
+        v8, _ = iv.paar(mk, qs, opt, keys, w, 0.05 / 8)
         urteil.append((m, iv.verdict(v)))
+        acht.append((m, iv.verdict(v8)))
         print(f"| {m} | {len(j)} | {100 * sum(x['surplus'] for x in j) / o:.2f} | {100 * sum(float(res[x['round']][1][m, x['run']]) for x in j) / o:.2f} | "
-              f"{100 * sum(q[x['round']] for x in j) / o:.2f} | {iv.pm(v)} | {iv.pm(t)} |")
+              f"{100 * sum(q[x['round']] for x in j) / o:.2f} | {iv.pm(v)} | {iv.pm(v8)} | {iv.pm(t)} |")
     for art in ("above zero", "zero inside", "below zero"):
         x = [m for m, u in urteil if u == art]
-        print(f"market less queue with the same stated figures {art}: {len(x)} of 8 ({', '.join(x)})")
+        y = [m for m, u in acht if u == art]
+        print(f"market less queue with the same stated figures {art}: {len(x)} of 8 ({', '.join(x)}); all 8 tested at once: {len(y)} ({', '.join(y)})")
 
 
 if __name__ == "__main__":

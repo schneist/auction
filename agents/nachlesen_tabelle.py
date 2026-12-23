@@ -4,7 +4,7 @@
     python3 agents/nachlesen_tabelle.py [README] [--voll]
 
 agents/nachlesen/delta.json.gz holds what the second reading changes: per stored series the rows that become valid and the
-round-runs that become complete, and for Table 5 the clearings of these round-runs (`zerlegung_verlust.py rechnen` with
+round-runs that become complete, and for Table 3 the clearings of these round-runs (`zerlegung_verlust.py rechnen` with
 MELDEN_LESEN=letzte). They are put into a copy of agents/ in a temporary folder; the scripts of the tables run there and
 here. The stored series are not changed. The copy runs with python -O, because these scripts assert numbers of the draft.
 Printed: per table how many numbers change and by how much at most, where the order of the eight models changes, and the
@@ -62,9 +62,9 @@ def tables(agents, tmp, flags):
     (tmp / "z").mkdir()
     for f in (agents / "round62/zerlegung").glob("*-pivot.jsonl.gz"):
         (tmp / "z" / f.stem).write_text(gzip.open(f, "rt").read())
-    return {"Table 2": run("tabellen_artikel.py", "tab2"), "Table 3": run("tabellen_artikel.py", "tab3"),
-            "Table 3b": run("tabellen_artikel.py", "tab3b"), "Table 4": run("tabellen_artikel.py", "tab4"),
-            "Table 5": run("zerlegung_verlust.py", "tabelle", tmp / "z", "pivot"), "Table 6": run("vergleich67.py"),
+    return {"Table 8": run("tabellen_artikel.py", "tab2"), "Table 6": run("tabellen_artikel.py", "tab3"),
+            "Table 7": run("tabellen_artikel.py", "tab3b"), "Table 2": run("tabellen_artikel.py", "tab4"),
+            "Table 3": run("zerlegung_verlust.py", "tabelle", tmp / "z", "pivot"), "Table 9": run("vergleich67.py"),
             "trial 68": run("round68/vergleich68.py", tmp / "serie", tmp / "qwen4")}
 
 
@@ -93,13 +93,13 @@ def order(g, h):
 
 def compare(old, new):
     lines = ["| table | numbers | changed | largest change of a share or value, points | order of the eight changes in |", "|---|---|---|---|---|"]
-    for name in ("Table 2", "Table 3", "Table 3b", "Table 4", "Table 5", "Table 6"):
+    for name in ("Table 8", "Table 6", "Table 7", "Table 2", "Table 3", "Table 9"):
         a, b = NUM.findall(old[name]), NUM.findall(new[name])
         assert len(a) == len(b), name
         x, y = grid(old[name]), grid(new[name])
         assert x.keys() == y.keys(), name
         # columns that count (runs, round-runs) are no share or value
-        cols = [h for h in sorted({h for _, h in x}) if not (name in ("Table 4", "Table 5") and h == 1)]
+        cols = [h for h in sorted({h for _, h in x}) if not (name in ("Table 2", "Table 3") and h == 1)]
         big = max(((abs(x[m, h] - y[m, h]), m, h) for m, h in x if h in cols))
         moved = [str(h + 1) for h in cols if order(x, h) != order(y, h)]
         lines.append(f"| {name} | {len(a)} | {sum(p != q for p, q in zip(a, b))} | {big[0]:.2f} ({big[1]}, column {big[2] + 1}) | {('column ' + ', '.join(moved)) if moved else 'none'} |")
@@ -108,7 +108,7 @@ def compare(old, new):
 
 def statements(old, new):
     def row(t):
-        g2, g3, g4, g5 = grid(t["Table 2"]), grid(t["Table 3"]), grid(t["Table 4"]), grid(t["Table 5"])
+        g2, g3, g4, g5 = grid(t["Table 8"]), grid(t["Table 6"]), grid(t["Table 2"]), grid(t["Table 3"])
         v = [g4[m, 2] for m in EIGHT]
         small = [g2[m, 2] if (m, 2) in g2 else g3[m, 1] for m in EIGHT]
         s = [g4[m, 5] for m in EIGHT]
