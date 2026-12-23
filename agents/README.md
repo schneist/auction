@@ -6721,3 +6721,64 @@ with C or S here. Printed by `wahl_oder_meldung.py auswerten` (raw answers: `v71
 
 All 712 answers can be read. The series (80 rounds, three runs, 21264 calls) comes to 8.36 USD at the mean cost of a call and 11.06 USD at
 the dearest round of each model.
+
+## Trial 71, the series: choosing with room to reason (2026-12-23)
+
+21264 of 21264 calls answered, 8.1744 USD at the platform's price per token (amount named: 14 USD), 2056 s without sleep. The eight, arm R, 80 large
+rounds, three runs. Evaluation `round71/auswertung71.py`, committed (`e48ee53`) before an answer of the series was looked at; the last table (the pivot
+market) was added after the results. Dry run before: arm C's answers under the name R give R less C = 0 and R less S as C less S.
+Answers as read in `round71/serie.json.gz`, raw answers `v71.tgz` on `rohdaten`. Printed:
+
+arm R: 1920 round-runs, 21264 answers, 7 not readable; 8.1744 USD
+
+| model | pairs with C | R, % of optimum | C | R less C, points | for 8 at once | pairs with S | R less S | for 8 at once | R less true queue |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 237 in 80 rounds | 95.98 | 70.52 | +25.47 (+19.75 to +32.56) | +25.47 (+17.86 to +35.92) | 234 in 80 rounds | +26.77 (+17.75 to +37.46) | +26.77 (+15.11 to +42.09) | 0.00 (0.00 to 0.00) |
+| glm-5 | 210 in 80 rounds | 94.55 | 26.73 | +67.82 (+54.41 to +83.30) | +67.82 (+49.95 to +90.02) | 190 in 77 rounds | +6.91 (+2.00 to +13.74) | +6.91 (+0.85 to +17.12) | -1.48 (-2.47 to -0.66) |
+| deepseek-v3.2 | 236 in 80 rounds | 95.81 | 22.52 | +73.28 (+64.05 to +83.79) | +73.28 (+60.95 to +88.85) | 216 in 80 rounds | +32.75 (+23.15 to +44.73) | +32.75 (+20.26 to +50.15) | -0.16 (-0.35 to -0.02) |
+| qwen3-235b | 238 in 80 rounds | 95.96 | 26.19 | +69.76 (+55.11 to +86.96) | +69.76 (+49.98 to +95.05) | 225 in 80 rounds | +3.80 (+2.52 to +5.36) | +3.80 (+2.11 to +6.08) | -0.04 (-0.12 to 0.00) |
+| nova-pro | 240 in 80 rounds | 85.13 | 19.32 | +65.81 (+55.39 to +77.80) | +65.81 (+51.74 to +83.15) | 240 in 80 rounds | -8.29 (-12.02 to -5.08) | -8.29 (-13.72 to -3.97) | -10.85 (-14.66 to -7.61) |
+| mistral-large-3 | 237 in 80 rounds | 92.07 | 16.24 | +75.83 (+60.07 to +93.94) | +75.83 (+54.48 to +101.99) | 234 in 80 rounds | +8.23 (+5.09 to +11.59) | +8.23 (+3.95 to +13.06) | -3.91 (-5.64 to -2.44) |
+| gpt-oss-120b | 240 in 80 rounds | 94.85 | 93.90 | +0.95 (-0.35 to +2.45) | +0.95 (-0.81 to +3.10) | 229 in 80 rounds | +40.63 (+25.96 to +61.15) | +40.63 (+22.35 to +71.61) | -1.13 (-1.80 to -0.54) |
+| gemma3-27b | 240 in 80 rounds | 44.43 | 12.67 | +31.76 (+21.37 to +42.50) | +31.76 (+16.67 to +47.03) | 240 in 80 rounds | -50.95 (-69.54 to -36.73) | -50.95 (-78.42 to -32.65) | -51.55 (-70.13 to -37.34) |
+
+| model | R: best way | C: best way | R: "none" where no way was worth its price | C: the same | R: fastest way taken, where it was not the cheapest | C: the same |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 2658 of 2658 (100.0 %) | 2043 of 2655 (76.9 %) | 927 of 927 (100.0 %) | 561 of 932 (60.2 %) | 222 of 1158 (19.2 %) | 528 of 1382 (38.2 %) |
+| glm-5 | 2632 of 2654 (99.2 %) | 1357 of 2630 (51.6 %) | 908 of 925 (98.2 %) | 261 of 919 (28.4 %) | 229 of 1173 (19.5 %) | 907 of 1532 (59.2 %) |
+| deepseek-v3.2 | 2650 of 2658 (99.7 %) | 1206 of 2654 (45.4 %) | 922 of 928 (99.4 %) | 531 of 909 (58.4 %) | 223 of 1158 (19.3 %) | 468 of 879 (53.2 %) |
+| qwen3-235b | 2654 of 2658 (99.8 %) | 1525 of 2656 (57.4 %) | 926 of 927 (99.9 %) | 356 of 929 (38.3 %) | 222 of 1157 (19.2 %) | 753 of 1418 (53.1 %) |
+| nova-pro | 2429 of 2658 (91.4 %) | 1019 of 2658 (38.3 %) | 786 of 928 (84.7 %) | 397 of 918 (43.2 %) | 305 of 1230 (24.8 %) | 951 of 1147 (82.9 %) |
+| mistral-large-3 | 2587 of 2655 (97.4 %) | 1112 of 2658 (41.8 %) | 861 of 926 (93.0 %) | 132 of 938 (14.1 %) | 252 of 1204 (20.9 %) | 1203 of 1626 (74.0 %) |
+| gpt-oss-120b | 2641 of 2658 (99.4 %) | 2633 of 2658 (99.1 %) | 926 of 926 (100.0 %) | 921 of 926 (99.5 %) | 221 of 1145 (19.3 %) | 225 of 1142 (19.7 %) |
+| gemma3-27b | 1948 of 2658 (73.3 %) | 1035 of 2658 (38.9 %) | 318 of 951 (33.4 %) | 149 of 935 (15.9 %) | 469 of 1544 (30.4 %) | 1191 of 1517 (78.5 %) |
+
+Predictions, written before the first call; the six: glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gemma3-27b
+helps: 6 of 6 (glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gemma3-27b); reaches S (at most 5 points below): 4 of 6 (glm-5, deepseek-v3.2, qwen3-235b, mistral-large-3)
+row 2 holds
+the other two: kimi-k2.5 helps, reaches S; gpt-oss-120b no help shown, reaches S
+lower than C with 8 at once: none
+
+Decided on after the results: R against the pivot market with the figures the same model stated there (trials 62, 70: one round, one value, the mean of its runs)
+| model | R less pivot market | for 8 at once |
+|---|---|---|
+| kimi-k2.5 | +9.41 (+5.70 to +13.55) | +9.41 (+4.40 to +15.39) |
+| glm-5 | +20.20 (+12.49 to +29.67) | +20.20 (+10.05 to +33.91) |
+| deepseek-v3.2 | +14.45 (+7.86 to +22.27) | +14.45 (+5.80 to +25.85) |
+| qwen3-235b | +26.88 (+15.14 to +43.17) | +26.88 (+12.27 to +51.00) |
+| nova-pro | -13.04 (-17.00 to -9.57) | -13.04 (-18.82 to -8.34) |
+| mistral-large-3 | +17.55 (+10.56 to +25.85) | +17.55 (+8.35 to +29.60) |
+| gpt-oss-120b | +27.58 (+23.89 to +31.44) | +27.58 (+22.51 to +32.99) |
+| gemma3-27b | +3.66 (-13.16 to +21.58) | +3.66 (-19.53 to +29.73) |
+8 at once: above zero 6 (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, mistral-large-3, gpt-oss-120b); below zero 1 (nova-pro); zero inside 1 (gemma3-27b)
+
+- A77. With room to reason in writing before the answer, choosing reaches more than choosing without it for 7 of the eight, by 25.47 to 75.83 points of the optimum, also with all 8 tested at once; for gpt-oss-120b, which reasons in both arms, the interval holds zero (+0.95, -0.35 to +2.45). [Einheit: Anteil; Nenner: 80 Runden je Modell, 210 bis 240 Paare; Art: Befund; Vergleich: gleich (dieselben Fragen bis auf den Satz zur Antwort, dieselben Runden und Ankunftsfolgen; R lief etwa drei Stunden nach C)]
+- A78. With this room, choosing ends within 4 points of the queue whose buyers choose by their true figures for 6 of the eight (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, mistral-large-3, gpt-oss-120b), 10.85 points below it for nova-pro and 51.55 for gemma3-27b. [Einheit: Anteil; Nenner: 80 Runden je Modell; Art: Befund; Vergleich: gleich (dieselben Runden und Ankunftsfolgen)]
+- A79. Choosing with room ends above stating figures without room for 6 of the eight, by 3.80 to 40.63 points, and below it for nova-pro (-8.29) and gemma3-27b (-50.95); the same with all 8 tested at once. [Einheit: Anteil; Nenner: 77 bis 80 Runden je Modell, 190 bis 240 Paare; Art: Befund; Vergleich: ungleich (nur Arm R hat Platz zum Rechnen; Melden mit Platz ist in der Warteschlange nicht gemessen; der Text nennt es)]
+- A80. Choosing with room ends above the pivot market with the figures the same model stated there for 6 of the eight, by 9.41 to 27.58 points, below it for nova-pro (-13.04), and for gemma3-27b the interval holds zero; the same with all 8 tested at once. [Einheit: Anteil; Nenner: 80 Runden je Modell; Art: Befund; Vergleich: ungleich (Frage, Tag, Verfahren, Zahl der Aufträge je Frage und Platz zum Rechnen verschieden; nach den Ergebnissen beschlossen; der Text nennt beides)]
+- A81. Where no way was worth its price, arm R answers "none" in 84.7 to 100.0 % of the decisions for seven of the eight, and in 33.4 % for gemma3-27b (arm C: 14.1 to 60.2 % for the seven without gpt-oss-120b). [Einheit: Antworten; Nenner: 925 bis 951 Entscheidungen je Modell; Art: Befund; Vergleich: gleich (dieselben Fragen, soweit frühere Wahlen dieselben Wege offen lassen)]
+
+*Against the predictions.* Row 2 holds by its letter: room helps for 6 of the six, and 4 of them end at most 5 points below stating. Its reading ("letting a
+program calculate stays better") does not fit: these 4 end above stating, a case the rows did not foresee. The other reading of trial 70, a lean towards having the order
+done, is not needed for seven of the eight once they have room; the sentence also asks them to think, so room and the request to use it are not separated.
+

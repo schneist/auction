@@ -79,7 +79,17 @@ def main(path, supplement=None):
     print(f"row {held} holds")
     print(f"the other two: " + "; ".join(f"{m} {'helps' if f[m]['help'] else 'no help shown'}, {'reaches S' if f[m]['near'] else 'below S'}" for m in ta.ACHT if m not in SIX))
     print("lower than C with 8 at once: " + (", ".join(m for m in f if f[m]["worse"]) or "none"))
-    missing = [x for x in lines + second if x not in supplement.read_text()] if supplement else []
+    print("\nDecided on after the results: R against the pivot market with the figures the same model stated there (trials 62, 70: one round, one value, the mean of its runs)")
+    third = ["| model | R less pivot market | for 8 at once |", "|---|---|---|"]
+    side = {}
+    for m in ta.ACHT:
+        market = {k: sum(x for x, _ in v) / len(v) for k, v in iv.markt(iv.gross(m)["pivot"], m, "pivot").items()}
+        mine = a70.per_round(list(ok[m, "R"].values()), "surplus")
+        d = [iv.paar(mine, market, opt, keys, w, z)[0] for z in (0.05, 0.05 / 8)]
+        third.append(f"| {m} | {iv.pm(d[0])} | {iv.pm(d[1])} |")
+        side.setdefault(iv.verdict(d[1]), []).append(m)
+    print("\n".join(third) + "\n8 at once: " + "; ".join(f"{k} {len(v)} ({', '.join(v)})" for k, v in side.items()))
+    missing = [x for x in lines + second + third if x not in supplement.read_text()] if supplement else []
     if supplement:
         print(f"supplement: {len(missing)} lines missing" if missing else "supplement: the tables stand there as printed", file=sys.stderr)
     return 1 if missing else 0
