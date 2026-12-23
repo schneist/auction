@@ -4,9 +4,11 @@ before any of its answers was looked at; measures and predictions: ase knowledge
 
     python3 agents/round70/auswertung70.py packen OUT FILE.json.gz     every round-run with what was answered (no reasons)
     python3 agents/round70/auswertung70.py [FILE.json.gz]              tables and the rows of the predictions (default serie.json.gz)
+    python3 agents/round70/auswertung70.py zusatz OUTPUT [SUPPLEMENT]  the same tables cut to the columns of the supplement (S6), from
+                                                                       the output of the line above; exit 1 if a row is not in SUPPLEMENT
 
 Pairs: round and run with every answer readable in both arms; a round counts once, with the mean of its pairs; 95 %
-intervals from 2000 draws of the rounds (intervalle.py), and the same for 8 comparisons at once (Bonferroni).
+intervals from 40000 draws of the rounds (intervalle.py), and the same for 8 comparisons at once (Bonferroni).
 Checks: each round-run is played again from the answers kept and gives the surplus kept; nothing is above the optimum;
 an arm S whose figures are all true is the queue with true figures; the arm against itself is 0.
 """
@@ -133,9 +135,23 @@ def main(path):
     print(f"C helps for {len(helps)} of {len(f)}: {', '.join(helps) or 'none'}")
 
 
+def zusatz(output, supplement=None):
+    blocks = [[[c.strip() for c in x.strip("|").split("|")] for x in b.split("\n") if x.startswith("|")] for b in output.read_text().split("\n\n")]
+    first, second = next(b for b in blocks if b and len(b[0]) == 12), next(b for b in blocks if b and len(b[0]) == 10)
+    lines = []
+    for b, columns in ((first, (0, 1, 2, 3, 4, 5, 6)), (first, (0, 7, 8, 9, 10, 11)), (second, (0, 1, 2, 5, 9)), (second, (0, 6, 7, 8))):
+        lines += ["| " + " | ".join(row[c] for c in columns) + " |" if row[0] != "---" else "|" + "---|" * len(columns) for row in b] + [""]
+    print("\n".join(lines))
+    missing = [x for x in lines if x not in supplement.read_text()] if supplement else []
+    print(f"supplement: {len(missing)} lines missing" if missing else "supplement: the tables stand there as printed" if supplement else "", file=sys.stderr)
+    return 1 if missing else 0
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["packen"] and len(sys.argv) == 4:
         packen(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve())
+    elif sys.argv[1:2] == ["zusatz"] and len(sys.argv) in (3, 4):
+        sys.exit(zusatz(*map(Path, sys.argv[2:])))
     elif len(sys.argv) <= 2:
         main(Path(sys.argv[1]) if len(sys.argv) == 2 else HERE / "serie.json.gz")
     else:

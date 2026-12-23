@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does another question raise the surplus? The arms of Section 6.4 of the draft on the small rounds, pivot rule, all
 buyers of a round stating at once: surplus of the arm less that of the plain question, in points of the optimum, paired
-by round, each round once, 95 % intervals from 2000 draws of the rounds. No model calls.
+by round, each round once, 95 % intervals from 40000 draws of the rounds. No model calls.
 
     python3 agents/frage_ueberschuss.py
 
