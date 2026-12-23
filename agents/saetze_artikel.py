@@ -152,7 +152,7 @@ def saetze():
     entwurf = [
         ("1", f"in {opus_ohne} of {opus_n} answers, and gemini-neon-high, in {neon_u} of {neon_n}) state less than the worth"),
         ("Table 1", f"({faelle} of {alle} cases, stopped at its usage limit)"),
-        ("Table 8, caption", f"gemini-neon-high on the {neon_p} buyers it reached, {neon_n} of them where no payment is described"),
+        ("Table 9, caption", f"gemini-neon-high on the {neon_p} buyers it reached, {neon_n} of them where no payment is described"),
         ("6.1", f"state the given figures in every answer but {ZAHLWORT[sum(n - x for x, n in fuenf)]} "
                 f"(haiku {eig(mit, 'haiku', P)[0]} of {eig(mit, 'haiku', P)[1]} with the tool's text)"),
         ("6.1", f"its own orders in {spanne([eig(mit, 'haiku', x)[0] for x in kontrollen])} of {ein([eig(mit, 'haiku', x)[1] for x in kontrollen])} answers under all five"),

@@ -6,6 +6,7 @@ knowledge/o71/versuch-wahl-statt-meldung.md, addenda on trial 72.
     python3 agents/round72/auswertung72.py packen OUT FILE.json.gz     every round-run of T with what was answered (no reasoning)
     python3 agents/round72/auswertung72.py [FILE.json.gz [SUPPLEMENT]] tables and the rows of the predictions (default serie.json.gz);
                                                                        exit 1 if a row of a table is not in SUPPLEMENT
+    python3 agents/round72/auswertung72.py tabelle ARTICLE             Table 6 of the article alone; exit 1 if a row is not in ARTICLE
 
 T has two runs; R and S enter with their runs 1 and 2 only. Pairs, intervals and the correction for 8 comparisons as in
 round71/auswertung71.py: round and run with every answer readable in both arms, a round counts once, 40000 draws of the rounds.
@@ -29,7 +30,7 @@ import warteschlange_gemeldet as wg  # noqa: E402
 RUNS, STEP = (1, 2), 5
 
 
-def main(path, supplement=None):
+def main(path, supplement=None, article=None):
     read = lambda p: json.loads(gzip.decompress(p.read_bytes()))
     kept = read(path)
     assert all(c["arm"] == "T" and c["run"] in RUNS for c in kept) and len({(c["model"], c["round"], c["run"]) for c in kept}) == len(kept)
@@ -90,6 +91,18 @@ def main(path, supplement=None):
                      + " | ".join(f"{1000 * spent[m, a][0] / spent[m, a][1]:.3f}" for a in "CSRT") + " |")
     third.append("| all eight | | | | | | " + " | ".join(f"{1000 * sum(spent[m, a][0] for m in ta.ACHT) / sum(spent[m, a][1] for m in ta.ACHT):.3f}" for a in "CSRT") + " |")
     print("\n".join(third))
+    sure = lambda v8: "†" if v8[1] > 0 or v8[2] < 0 else ""
+    six = ["| model | choose | state | choose, with room | state, with room | with room: choose less state, points |", "|---" * 6 + "|"]
+    for m, row in zip(ta.ACHT, third[2:]):
+        R, T, S, C = [x.strip() for x in row.split("|")[2:6]]
+        d = pair(m, "R", "T")
+        six.append(f"| {m} | {C} | {S} | {R} | {T} | {iv.pm(d[2])}{sure(d[3])} |")
+    queue = [100 * sum(r["true"] for r in x) / sum(opt[r["round"]] for r in x) for x in ([r for r in rows if (r["model"], r["arm"]) == (m, "R")] for m in ta.ACHT)]
+    print(f"\nTable 6 of the article:\n" + "\n".join(six) + f"\nqueue with the true figures, the same round-runs: {min(queue):.2f} to {max(queue):.2f}")
+    if article:
+        missing = [x for x in six if x not in article.read_text()]
+        print(f"article: {len(missing)} lines missing" if missing else "article: Table 6 stands there as printed", file=sys.stderr)
+        return 1 if missing else 0
     missing = [x for x in first + second + third if x not in supplement.read_text()] if supplement else []
     if supplement:
         print(f"supplement: {len(missing)} lines missing" if missing else "supplement: the tables stand there as printed", file=sys.stderr)
@@ -99,6 +112,8 @@ def main(path, supplement=None):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["packen"] and len(sys.argv) == 4:
         a70.packen(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve())
+    elif sys.argv[1:2] == ["tabelle"] and len(sys.argv) == 3:
+        sys.exit(main(HERE / "serie.json.gz", article=Path(sys.argv[2])))
     elif len(sys.argv) <= 3:
         sys.exit(main(*(map(Path, sys.argv[1:]) if len(sys.argv) > 1 else (HERE / "serie.json.gz",))))
     else:

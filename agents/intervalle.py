@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""95 % intervals for Tables 2, 3, 4, 6, 7 and 8 of the article, and the surplus of the payment rules on the same rounds. No model calls.
+"""95 % intervals for Tables 2, 3, 4, 7, 8 and 9 of the article, and the surplus of the payment rules on the same rounds. No model calls.
 
     python3 agents/intervalle.py [README] [--letzte]
 
@@ -160,7 +160,7 @@ def tables(check=True):
     out["tab3"] = ["| model | own orders, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |", "|---|---|---|---|---|---|---|"]
     for m in ta.ACHT:
         own, loss = [eigen(d, m, "pivot", small, w) for d in three], [anteil(d, m, "pivot", small, w, True) for d in three]
-        assert [f"{v[0]:.1f}" for v in own] == [ta.anteil(d, m, "pivot") for d in three] and [f"{v[0]:.2f}" for v in loss] == [ta.verlust(d, m, "pivot") for d in three], ("second way: Table 6", m)
+        assert [f"{v[0]:.1f}" for v in own] == [ta.anteil(d, m, "pivot") for d in three] and [f"{v[0]:.2f}" for v in loss] == [ta.verlust(d, m, "pivot") for d in three], ("second way: Table 7", m)
         out["tab3"].append(f"| {m} | " + " | ".join([show(v) for v in own] + [show(v, 2) for v in loss]) + " |")
     out["tab3b"] = ["| model | own orders, %: neither | system text | room to reason | both |", "|---|---|---|---|---|"]
     for name, f, m in [(m, "serie", m) for m in ta.ACHT] + [("Qwen4-35B-A3B", "qwen4", "qwen4-35b")]:

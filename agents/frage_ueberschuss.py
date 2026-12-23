@@ -6,7 +6,7 @@ by round, each round once, 95 % intervals from 40000 draws of the rounds. No mod
     python3 agents/frage_ueberschuss.py
 
 Check: with one round-run of the plain question against itself every difference is 0; the mean loss of each arm over
-its round-runs is that of tabelle62/Table 6 (printed beside it for the reader to compare).
+its round-runs is that of tabelle62/Table 7 (printed beside it for the reader to compare).
 """
 import sys
 from pathlib import Path

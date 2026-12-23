@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Sections 6.4 and 6.1 of the article: the distance between Qwen4-35B-A3B run locally and the nearest of the eight under
-the pivot rule, in own orders of the valid answers, on the small rounds (Tables 8 and 6) and on the large rounds (Table 2),
+the pivot rule, in own orders of the valid answers, on the small rounds (Tables 9 and 7) and on the large rounds (Table 2),
 beside the interval of gemma3-27b in two ways (vergleich_gemma.py: 4.50 to 22.07 points on the small rounds).
 
     python3 agents/abstand_qwen4.py
 
-The shares come from tabellen_artikel.py (the same files as Tables 2, 6 and 8); "nearest" is the one of the eight with the
+The shares come from tabellen_artikel.py (the same files as Tables 2, 7 and 9); "nearest" is the one of the eight with the
 highest share. Second way (asserted): the small-round distance is the 26.66 points of the draft (195 of 221 against
 deepseek-v3.2, 133 of 216).
 """
