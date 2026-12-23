@@ -26,7 +26,7 @@ import tabellen_artikel as ta  # noqa: E402
 import wahl_oder_meldung as w70  # noqa: E402
 import warteschlange_gemeldet as wg  # noqa: E402
 
-KEYS = {"C": "choice", "S": "value"}
+KEYS = {"C": "choice", "R": "choice", "S": "value"}
 
 
 def packen(out, target):

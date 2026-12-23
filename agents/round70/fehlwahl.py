@@ -32,7 +32,7 @@ def one(args):
 
         def pick(i, ways):
             seq, a = rnd.sequence(i, ways, c["run"]), c["answers"][str(i)]
-            j, bad = w70.read(rnd, i, ways, seq, "C", json.dumps(a)) if a else (None, "none")
+            j, bad = w70.read(rnd, i, ways, seq, c["arm"], json.dumps(a)) if a else (None, "none")
             if bad:
                 return None
             t = rnd.true[i]
