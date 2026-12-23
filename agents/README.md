@@ -6617,7 +6617,8 @@ C helps for 1 of 8: gpt-oss-120b
 - A72. Where the cost of time changes the best way, C takes the best way in 34.1 to 77.5 % of the readable answers for seven of the eight, and in the other decisions in 35.3 to 76.8 %; gpt-oss-120b in 99.7 and 98.8 %. [Einheit: Anteil; Nenner: 646 bis 677 und 1967 bis 2012 Antworten je Modell; Art: Befund; Vergleich: ungleich (beide Gruppen von Entscheidungen haben verschiedene Auswahlen und Beträge; der Text vergleicht sie nicht)]
 - A73. S ends below the same queue with the true figures for each of the eight, by 0.60 to 41.60 points, with the whole interval below zero. [Einheit: Anteil; Nenner: 73 bis 80 Runden je Modell; Art: Befund; Vergleich: gleich (dieselben Runden und Ankunftsfolgen)]
 - A74. S ends above the pivot market with the figures these models stated there for 4 of the eight (glm-5, qwen3-235b, mistral-large-3, gemma3-27b), below it for 3 (kimi-k2.5, deepseek-v3.2, nova-pro), and for gpt-oss-120b the interval holds zero. [Einheit: Anteil; Nenner: 73 bis 80 Runden je Modell; Art: Befund; Vergleich: ungleich (Frage, Tag, Zahlungsregel, Zahl der Aufträge je Frage und Verfahren verschieden; der Text nennt es)]
-- A75. Seven of the eight choose badly in arm C, and gpt-oss-120b, the one that reasons before it answers, almost always takes the best way; read this way, the seven choose badly because the answer leaves them no room to calculate. Andere Lesart: they misread price and time, or avoid taking none. Probe: nicht getrennt; es fehlt Arm C mit Platz zum Rechnen vor der Antwort. Im Text: „read this way“. [Einheit: Antworten; Nenner: lesbare Antworten in Arm C, 2630 bis 2658 je Modell; Art: Lesart; Vergleich: gleich (dieselben Fragen)]
+- A75. The six that choose badly in arm C may do so because the answer leaves them no room to calculate; gpt-oss-120b, the one that reports reasoning before it answers, almost always takes the best way. Andere Lesart: they lean towards having the order done, and done fast (A76). Probe: nicht getrennt; es fehlt Arm C mit Platz zum Rechnen vor der Antwort. Im Text: „one reading is“. [Einheit: Antworten; Nenner: lesbare Antworten in Arm C, 2630 bis 2658 je Modell; Art: Lesart; Vergleich: gleich (dieselben Fragen)]
+- A76. Where no way was worth its price, the six (glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gemma3-27b) answered "none" in 14.1 to 58.4 % of the decisions, kimi-k2.5 in 60.2 % and gpt-oss-120b in 99.5 %; where the fastest way was not among the cheapest, nova-pro, mistral-large-3 and gemma3-27b took the fastest in 74.0 to 82.9 %. [Einheit: Antworten; Nenner: 909 bis 938 Entscheidungen je Modell ohne lohnenden Weg, 879 bis 1626 mit einem genommenen Weg, bei denen der schnellste nicht der billigste war; Art: Befund; Vergleich: gleich (dieselben Fragen, soweit frühere Wahlen dieselben Wege offen lassen; nach den Ergebnissen beschlossen)]
 
 Against the predictions: row 5 holds (C at least 5 points below S with the interval below zero, also for 8 at once, for at least 5 of the
 eight: 6). Rows 1 to 4 do not.
@@ -6668,3 +6669,30 @@ Table 5 of the article, `tabelle_warteschlangen.py`:
 | mistral-large-3 | 74.42 | -21.72 (-30.03 to -14.71) | +7.58 (+0.69 to +17.07) | -17.52 (-25.55 to -10.91)† |
 | gpt-oss-120b | 67.26 | -28.97 (-32.65 to -25.42) | +1.86 (+0.89 to +2.87)† | -1.82 (-4.15 to +0.31) |
 | gemma3-27b | 40.77 | -55.47 (-76.25 to -38.66) | +15.94 (-0.04 to +36.94) | -55.01 (-75.75 to -38.30)† |
+
+## Two additions on the reader's third report (2026-12-23)
+
+`round70/fehlwahl.py`: how arm C chooses (A76, Table S9). The reader's own replay gives the same figures. Counter-check: with `return 0` in place of
+the way chosen the script stops with "played again". Printed:
+
+| model | "none" where no way was worth its price | loss from ways taken that leave nothing or less | fastest way taken, where it was not the cheapest | cheapest way taken there |
+|---|---|---|---|---|
+| kimi-k2.5 | 561 of 932 (60.2 %) | 84.4 % | 528 of 1382 (38.2 %) | 789 of 1382 (57.1 %) |
+| glm-5 | 261 of 919 (28.4 %) | 86.6 % | 907 of 1532 (59.2 %) | 544 of 1532 (35.5 %) |
+| deepseek-v3.2 | 531 of 909 (58.4 %) | 42.4 % | 468 of 879 (53.2 %) | 333 of 879 (37.9 %) |
+| qwen3-235b | 356 of 929 (38.3 %) | 83.4 % | 753 of 1418 (53.1 %) | 562 of 1418 (39.6 %) |
+| nova-pro | 397 of 918 (43.2 %) | 57.7 % | 951 of 1147 (82.9 %) | 124 of 1147 (10.8 %) |
+| mistral-large-3 | 132 of 938 (14.1 %) | 86.0 % | 1203 of 1626 (74.0 %) | 370 of 1626 (22.8 %) |
+| gpt-oss-120b | 921 of 926 (99.5 %) | 45.6 % | 225 of 1142 (19.7 %) | 882 of 1142 (77.2 %) |
+| gemma3-27b | 149 of 935 (15.9 %) | 82.9 % | 1191 of 1517 (78.5 %) | 220 of 1517 (14.5 %) |
+
+best ways, as in auswertung70.py: kimi-k2.5 2043 of 2655, glm-5 1357 of 2630, deepseek-v3.2 1206 of 2654, qwen3-235b 1525 of 2656, nova-pro 1019 of 2658, mistral-large-3 1112 of 2658, gpt-oss-120b 2633 of 2658, gemma3-27b 1035 of 2658
+
+`durchschnitt_beispiel.py`: the pivot rule no longer makes the true worth a best answer for every buyer when the clearing uses average amounts
+for the costs of time. The first example in the order of the rounds, both statements calculated with the solver:
+
+```
+round klein-1p-grosser-rabatt-9 (number 20), buyer kunde-2: [{'id': 'o0', 'workflow': 'nur-bericht', 'value': 982, 'waiting': {'per': 1000, 'amount': 29}}]
+average amounts, true worths stated: pays 160, ends with -628; worth 1 stated: ends with 0
+true costs of time in the clearing: ends with 0; worth 1 stated: 0
+```
