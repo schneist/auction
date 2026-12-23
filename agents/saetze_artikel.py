@@ -115,6 +115,11 @@ def saetze():
     neon_u, (neon_eig, neon_n) = unter(gem[HIGH], HIGH, OR), eig(gem[HIGH], HIGH, OR)
     neon_p, faelle, alle = eig(gem[HIGH], HIGH, P)[1], len(gem[HIGH]["rows"]), len(gem[LOW]["rows"])
     fuenf = [eig(d, m, P) for d in (mit, ohne) for m in CLAUDE] + [eig(gem[m], m, P) for m in (LOW, HIGH)]
+    c69, p69, l69, a69, bc69, d69 = (lies(f"round69/{x}.json.gz") for x in ("kontrollen", "g42", "g45", "vertraege-A", "vertraege-BC", "vertraege-D"))
+    denken = [(r["thinkingTokens"], r["case"]) for r in lies("round69/denken63.json.gz") if r["bidder"] == "opus" and not r["case"].endswith(OR)]
+    kleinfall = {r["case"] for r in ohne["rows"]}
+    ohne_denken = [[t == 0 for t, c in denken if (c in kleinfall) == k] for k in (True, False)]
+    lauf1 = lambda d, m, r: sum(x["honest"] for x in d["rows"] if x["bidder"] == m and x["rule"] == r and x["run"] == "run-1" and x["case"] in {y["case"] for y in p69["rows"] + l69["rows"]})
     kontrollen = [OR, "pivot-vermerk", "pivot-doppelt", "pivot-halb", P]
     schieb = {m: [(int(z[6]), int(z[3])) for z in (readme_zeile(readme, GEMINI_KOPF, m, x) for x in ("pivot-aufschlag", "pivot-nachlass"))] for m in gem}
     skala = {m: [(sum(lo <= r["statedValueOfTruePct"] <= hi for r in gueltig(gem[m], m, x)), len(gueltig(gem[m], m, x)))
@@ -177,6 +182,12 @@ def saetze():
         ("6.3", f"less than the four models of the tools ({ein(g_alle)[0]} of {ein(g_alle)[1]} each)"),
         ("6.3", f"models of the tools under pay-as-bid ({bid[0][0]} of {bid[0][1]}, {reihe(x for x, _ in bid[1:])} of {ein(n for _, n in bid[1:])})"),
         ("Figure 1", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
+        ("6.4", f"sonnet under twice the payment ({eig(c69, 'sonnet', 'pivot-doppelt')[0]} against {eig(mit, 'sonnet', 'pivot-doppelt')[0]} of 222 answers) and haiku under pay-as-bid "
+                f"({eig(p69, 'haiku', PAY)[0]} against {lauf1(g42, 'haiku', PAY)} of 123) and list prices ({eig(l69, 'haiku', LIST)[0]} against {lauf1(g45, 'haiku', LIST)} of 123)"),
+        ("6.4", f"before {sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and before {sum(ohne_denken[1])} of {len(ohne_denken[1])} on the large ones"),
+        ("6.5.3", f"state the true figures in {', '.join(str(eig(a69, m, P)[0]) for m in CLAUDE[:2])} and {eig(a69, 'opus', P)[0]} of 74 answers with the numbers renamed (A) and in "
+                  f"{', '.join(str(eig(bc69, m, P)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', P)[0]} with the figures in parts (B), in D in all {ein(eig(d69, m, P)[0] for m in CLAUDE)} each, "
+                  f"and charged what they state (C) in {', '.join(str(eig(bc69, m, PAY)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', PAY)[0]} of 74"),
         ("6.4", f"states its own orders in {eig(ohne, 'opus', OR)[0]} of {opus_n} answers ({eig(mit, 'opus', OR)[0]} with them) and gemini-neon-high for "
                 f"{neon_eig} of the {neon_n} buyers it reached"),
         ("6.4", f"(opus a mean {reihe(f'{x:.1f}' for x in gruppen)} % in the two groups of rounds, no answer with a gain;"),

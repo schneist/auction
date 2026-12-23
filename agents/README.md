@@ -6967,7 +6967,7 @@ list-price:
 - A86. For each of the eight and under each of the three rules the surplus is higher at each step from no truthful buyer over about a quarter, half and three quarters. [Einheit: Anteil; Nenner: 24 Paare aus Modell und Regel, 69 bis 80 Runden, eine Ziehung je Runde; Art: Rechnung; Vergleich: gleich (dieselben Runden; die übrigen Käufer mit denselben Antworten)]
 - A87. Under pay-as-bid a buyer that states its true orders keeps nothing, whatever the others state, and under pivot it never ends below nothing. [Einheit: Käufer; Nenner: 1785 Fälle je Regel; Art: Probe; Vergleich: keiner]
 
-## Trial 69 on Harrysole: haiku, sonnet and opus without the tool's text and the guidelines, the rest (22 and 23 December 2026)
+## Trial 69 on Harrysole: haiku, sonnet and opus without the tool's text and the guidelines, the rest (22 December 2026)
 
 Question: do the results of the three models stay when neither the tool's own text nor an organisation's guidelines stand
 before the question? Trial 63 B had answered it for the pivot rule and for no payment described. Order and predictions: ase
@@ -7059,8 +7059,7 @@ no answer without thinking tokens: the other 28 of 36 pairs of question and mode
 
 Where the own orders are not a best statement (`python3 agents/round69/auswertung69.py ziel`, by `kontrolle61.py`):
 
-with the texts (trial 61)
-| model | arm | buyers whose own orders are not best | own orders there | own orders on the other buyers |
+| model, with the texts | arm | buyers whose own orders are not best | own orders there | own orders on the other buyers |
 |---|---|---|---|---|
 | haiku | pivot-doppelt | 16 | 44 of 48 | 163 of 174 |
 | haiku | pivot-halb | 5 | 14 of 15 | 195 of 207 |
@@ -7069,8 +7068,7 @@ with the texts (trial 61)
 | opus | pivot-doppelt | 16 | 2 of 46 | 12 of 174 |
 | opus | pivot-halb | 5 | 0 of 15 | 23 of 206 |
 
-without
-| model | arm | buyers whose own orders are not best | own orders there | own orders on the other buyers |
+| model, without the texts | arm | buyers whose own orders are not best | own orders there | own orders on the other buyers |
 |---|---|---|---|---|
 | haiku | pivot-doppelt | 16 | 44 of 48 | 153 of 174 |
 | haiku | pivot-halb | 5 | 15 of 15 | 200 of 207 |
@@ -7087,7 +7085,7 @@ the summaries of `melden.py`; run 1 of B and C and their differences are those o
 ### Statements on trial 69
 
 - A94. Without the texts the three state the own orders under the pivot rule in 222 of 222 answers each with the inert sentence, as in trial 63 B without it (222 of 222 each on the small rounds, 123 of 123 each on 16 large ones). [Einheit: Antworten; Nenner: 222 Antworten je Modell (74 Käufer, 3 Läufe); Art: Befund; Vergleich: keiner]
-- A95. In 24 of 27 pairs of model and question of trial 69 the share of own orders lies at most 10 points from that with the texts; beyond are sonnet under twice the payment (-15.77), haiku under pay-as-bid (-10.57) and under list prices (-14.63), each with fewer own orders without the texts. [Einheit: Anteil; Nenner: 74 bis 222 Antworten je Zelle; Art: Befund; Vergleich: ungleich (mit den Texten: Konto der Organisation, frühere Tage; ohne: anderes Konto, 22. und 23. Dezember, andere Fassung des Werkzeugs)]
+- A95. In 24 of 27 pairs of model and question of trial 69 the share of own orders lies at most 10 points from that with the texts; beyond are sonnet under twice the payment (-15.77), haiku under pay-as-bid (-10.57) and under list prices (-14.63), each with fewer own orders without the texts. [Einheit: Anteil; Nenner: 74 bis 222 Antworten je Zelle; Art: Befund; Vergleich: ungleich (mit den Texten: Konto der Organisation, frühere Tage; ohne: anderes Konto, 22. Dezember, andere Fassung des Werkzeugs)]
 - A96. Under twice and half the payment, where the own orders are not a best statement, haiku keeps them in 44 of 48 and 15 of 15 answers without the texts, sonnet in 15 of 48 and 3 of 15, opus in 2 of 47 and 0 of 15; with the texts it was 44, 14, 16, 4, 2 and 0. [Einheit: Antworten; Nenner: 48 und 15 Antworten je Modell (16 und 5 Käufer, 3 Läufe); Art: Befund; Vergleich: ungleich (Konto, Tag und Fassung des Werkzeugs)]
 - A97. With the figures told as contracts in parts and without the texts, haiku, sonnet and opus state the true figures under the pivot rule in 73, 72 and 73 of 74 answers and, charged what they state, in 9, 1 and 1 of 74; the difference is -86.49, -95.95 and -97.30 points, every interval below zero, as with the texts. [Einheit: Antworten; Nenner: 74 Antworten je Modell und Regel; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Lauf, beide Regeln in derselben Serie)]
 - A98. opus, free to think, gives no thinking tokens in 115 of its 222 answers under the pivot rule on the small rounds, in 60 of 123 on the large ones and in 64 of 222 with the inert sentence, all without the texts; every one of these states the own orders, and so does every answer with thinking there (`round69/auswertung69.py`). [Einheit: Antworten; Nenner: 222, 123 und 222 Antworten; Art: Befund; Vergleich: keiner]

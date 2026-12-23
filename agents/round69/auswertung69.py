@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Trial 69: haiku, sonnet and opus once more without their tool's system text and without an organisation's guidelines,
-on Harrysole (3624 calls, 22 and 23 December). What trial 63 B left out: the controls, the two other payment rules on 16
+on Harrysole (3624 calls, 22 December). What trial 63 B left out: the controls, the two other payment rules on 16
 large rounds, and the contracts of trial 67. Order and predictions: ase CLAUDE_O71_20261222.md, before the first call.
 
     python3 agents/round69/auswertung69.py packen EVAL RAW69 RAW63   EVAL/<part>/melden.json (melden.py and melden_gross.py
@@ -64,7 +64,8 @@ def ziel(files):
     notbest = kontrolle61.nicht_beste({"spec": spec, "rounds": melden.draw(spec)})
     old, new = (kontrolle61.ziel(d["rows"], notbest) for d in (ta.lies("round61/serie.json"), ta.lies("round69/kontrollen.json.gz")))
     assert "| haiku | pivot-doppelt | 16 | 44 of 48 |" in "\n".join(old), "second way: trial 61"
-    print("with the texts (trial 61)\n" + "\n".join(old) + "\n\nwithout\n" + "\n".join(new))
+    old, new = ([t[0].replace("| model |", f"| model, {w} |"), *t[1:]] for w, t in (("with the texts", old), ("without the texts", new)))
+    print("\n".join(old) + "\n\n" + "\n".join(new))
     return pruefen(files, old + new)
 
 
