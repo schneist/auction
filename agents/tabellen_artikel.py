@@ -72,8 +72,15 @@ def verlust(d, m, rule):
     return f"{100 - 100 * sum(x['surplus'] for x in j) / o:.2f}" if o else "–"
 
 
+def ohne_texte():
+    """haiku, sonnet and opus on the small rounds without the tool's text: trial 63 B (pivot, no payment) and trial 69 (the controls)."""
+    a, b = lies("round63/harrysole/melden-klein.json.gz"), lies("round69/kontrollen.json.gz")
+    assert not {r["rule"] for r in a["rows"]} & {r["rule"] for r in b["rows"]}, "a question in both trials"
+    return {"rows": a["rows"] + b["rows"], "joint": a["joint"] + b["joint"]}
+
+
 def tab2():
-    k61, k63 = lies("round61/serie.json"), lies("round63/harrysole/melden-klein.json.gz")
+    k61, k63 = lies("round61/serie.json"), ohne_texte()
     k62 = lies("round62/serie-small.json.gz")
     gem = {"gemini-hydrogen-low": lies("round62/gemini/hydrogen-low-fragen.json.gz"),
            "gemini-neon-high": lies("round62/gemini/neon-high-fragen.json.gz")}

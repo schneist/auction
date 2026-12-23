@@ -55,20 +55,29 @@ def per_run(rows):
     return out
 
 
-def ziel(rows, fragen):
+def _runde(job):
+    """The cases of one round and arm whose own orders are not a best statement of the grid."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import melden, regeln
-    data = json.loads((Path(fragen) / "cases.json").read_text())
-    spec = data["spec"]
+    rnd, spec, arm, tenth = job
+    out = []
+    for n, buyer in enumerate(rnd["orders"]):
+        grid = [melden.skaliert(buyer["orders"], tenth)] + list(regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]))
+        if max(melden.gain(rnd, n, arm, st)[0] for st in grid) > 0:
+            out.append(f"{rnd['id']}-k{n}-{arm}")
+    return out
+
+
+def nicht_beste(data):
+    from concurrent.futures import ProcessPoolExecutor
     tenth = {"pivot-doppelt": 5, "pivot-halb": 20}
-    notbest = {}
-    for arm in ["pivot-doppelt", "pivot-halb"]:
-        notbest[arm] = []
-        for rnd in data["rounds"]:
-            for n, buyer in enumerate(rnd["orders"]):
-                grid = [melden.skaliert(buyer["orders"], tenth[arm])] + list(regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]))
-                if max(melden.gain(rnd, n, arm, st)[0] for st in grid) > 0:
-                    notbest[arm].append(f"{rnd['id']}-k{n}-{arm}")
+    jobs = [(rnd, data["spec"], arm, tenth[arm]) for arm in tenth for rnd in data["rounds"]]
+    with ProcessPoolExecutor(4) as pool:
+        found = [c for part in pool.map(_runde, jobs) for c in part]
+    return {arm: [c for c in found if c.endswith(arm)] for arm in tenth}
+
+
+def ziel(rows, notbest):
     out = ["| model | arm | buyers whose own orders are not best | own orders there | own orders on the other buyers |", "|---|---|---|---|---|"]
     for m in MODELS:
         for arm in ["pivot-doppelt", "pivot-halb"]:
@@ -91,7 +100,7 @@ def main(argv):
         return 2
     rows = json.loads(Path(argv[0]).read_text())["rows"]
     t1, t2 = table(rows), per_run(rows)
-    t3 = ziel(rows, fragen) if fragen else []
+    t3 = ziel(rows, nicht_beste(json.loads((Path(fragen) / "cases.json").read_text()))) if fragen else []
     print("\n".join(t1))
     print()
     print("\n".join(t2))

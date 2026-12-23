@@ -144,7 +144,7 @@ def gross(m):
 
 def tables(check=True):
     out = {}
-    k61, k63, k62 = ta.lies("round61/serie.json"), ta.lies("round63/harrysole/melden-klein.json.gz"), ta.lies("round62/serie-small.json.gz")
+    k61, k63, k62 = ta.lies("round61/serie.json"), ta.ohne_texte(), ta.lies("round62/serie-small.json.gz")
     small = sorted({runde(r) for r in k62["rows"]})
     w = draws(len(small))
     assert len(small) == 30
