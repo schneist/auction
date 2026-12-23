@@ -187,7 +187,6 @@ def saetze():
                 f"{eig(gem[LOW], LOW, OR)[0]} of {eig(gem[LOW], LOW, OR)[1]})"),
         ("6.4", f"all five, called in the ways just counted, state the given figures in {'every answer' if sum(n - x for x, n in fuenf[3:]) == 0 else 'NOT every answer'}"),
         ("6.4", f"in the first trials ({eig(mit, 'opus', OR)[0]}) is not separated"),
-        ("6.4", "no payment described in {} of {} answers".format(*eig(agy, "claude-opus-5-5-low", OR))),
         ("6.5", f"in {reihe(x for x, _ in in_b)} of {ein(n for _, n in in_b)} answers, and in D in {reihe(x for x, _ in in_d)} of {ein(n for _, n in in_d)}"),
         ("6.5", f"they state them in {reihe(x for x, _ in in_a)} of {ein(n for _, n in in_a)}, against {spanne([eig(mit, m, P)[0] for m in CLAUDE])} with the figures given"),
         ("6.5", f"they state them in {in_c[0][0]} of {in_c[0][1]}, {in_c[1][0]} of {in_c[1][1]} and {in_c[2][0]} of {in_c[2][1]} valid answers"),
@@ -201,6 +200,7 @@ def saetze():
         ("6.5.3", f"there in at least {min(eig(d, m, P)[0] for d in (h67, a69, bc69) for m in CLAUDE)} of {ein(eig(d, m, P)[1] for d in (h67, a69, bc69) for m in CLAUDE)} answers"),
     ]
     zusatz = [
+        ("S1", "no payment described in {} of {} answers".format(*eig(agy, "claude-opus-5-5-low", OR))),
         ("S8", f"under the pivot rule in {ein(eig(ohne, m, P)[0] for m in CLAUDE)} of {ein(eig(ohne, m, P)[1] for m in CLAUDE)} answers each on the small rounds and in "
                 f"{ein(eig(og, m, P)[0] for m in CLAUDE)} of {ein(eig(og, m, P)[1] for m in CLAUDE)} each on {len({runde(r) for r in og['rows']})} large rounds; with them it was "
                 f"{spanne([eig(mit, m, P)[0] for m in CLAUDE])} of {ein(eig(mit, m, P)[1] for m in CLAUDE)} and "
