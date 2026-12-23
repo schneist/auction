@@ -29,5 +29,7 @@ say "read after the reasoning and a draft, every answer the best way" "$(awk -F'
 say "no other arm asked" "$(ls "$t/platz/glm-5" | grep -vc -- '-R-o')" 0
 ASE_KOSTEN=9 $p laufen "$t/platzT" 1 probe:T glm-5 > /dev/null; $p auswerten "$t/platzT" > "$t/l"
 say "arm T: stated after the reasoning and a draft, every answer the best way" "$(awk -F'|' '/^\| glm/ && $3 ~ /T/ && $5 == 89 && $6 == 89 && $7 == 89' "$t/l" | wc -l)" 1
+ASE_KOSTEN=9 $p laufen "$t/zwei" 2 probe glm-5 > /dev/null 2> "$t/e"
+say "a bare 2 is refused, it could mean two runs" "$?-$(grep -c 'say 1-2 for 2 runs or 2-2' "$t/e")-$(find "$t/zwei" -name result.json 2> /dev/null | wc -l)" 2-1-0
 ASE_KOSTEN=9 $p laufen "$t/x" 1 probe:Q glm-5 > /dev/null 2>&1; say "an arm that does not exist: usage" $? 2
 rm -rf "$t"; exit $bad

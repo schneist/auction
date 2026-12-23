@@ -35,6 +35,8 @@ SERIES = [
      [("v67.tgz", "serie/A/"), ("v67.tgz", "serie/BC/"), ("v67.tgz", "serie/D/"), ("v67.tgz", "serie/E/")]),
     ("System text and room to reason crossed", EIGHT, ["round68/serie-a?.json.gz"], None, "bill", [("v68.tgz", "serie/a")]),
     ("Section 6.3: choose or state, large rounds", EIGHT, ["round70/serie.json.gz"], None, "bill", [("v70.tgz", "")]),
+    ("Section 6.3: choose with room to reason", EIGHT, ["round71/serie.json.gz"], None, "bill", [("v71.tgz", "")]),
+    ("Section 6.3: state with room to reason", EIGHT, ["round72/serie.json.gz"], None, "bill", [("v72.tgz", "")]),
     ("Small and large rounds", "gemini-hydrogen-low", ["round62/gemini/hydrogen-low-fragen.json.gz", "round62/gemini/hydrogen-low-liste.json.gz", "round44/serie.json"], None, "none", []),
     ("Small rounds", "gemini-neon-high", ["round62/gemini/neon-high-*.json.gz"], None, "none", []),
     ("Small rounds, a second tool", "opus and sonnet at their low level", ["round66/harrysole/agy-serie-melden.json.gz"], None, "none", []),
@@ -58,7 +60,7 @@ def rows(files, skip, models, rule):
             sys.exit(f"kosten_artikel: no file {pattern}")
         for f in found:
             data = json.load(gzip.open(f) if f.endswith(".gz") else open(f))
-            if isinstance(data, list):  # trial 70: a line is a round-run, its cost that of all its calls
+            if isinstance(data, list):  # trials 70 to 72: a line is a round-run, its cost that of all its calls
                 out += [{"costUsd": c["usd"] / len(c["orders"])} for c in data for _ in c["orders"]]
             elif data.get("rows"):
                 out += [r for r in data["rows"] if r["run"] != skip and rule in (None, r["rule"]) and (r["bidder"] in C3 if models == CLAUDE else r["bidder"] not in C3)]

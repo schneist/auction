@@ -6805,6 +6805,65 @@ by `wahl_oder_meldung.py auswerten` for the 53 of 64 round-runs that ended (raw 
 4 of these answers cannot be read: they state a worth of 0, which the market does not take. Stating with room costs more than choosing with room, because the models write longer.
 Over all 682 answers: 682 answers, 0.5970 USD; mean per model times 886 orders: one run 6.29, two 12.57, three 18.86 USD.
 
+**The series** (2026-12-23): the eight, arm T, 80 large rounds, two runs instead of three because of the cost (told to the user before the start, amount named 15 USD), 14176 of 14176 calls answered,
+12.2504 USD at the platform's price per token. It came in two starts: the first was given `2`, which the script read as run 2 alone (2299 s); the second added run 1 (2378 s). The script now refuses a bare 2.
+Evaluation `round72/auswertung72.py`, committed (`7ef6546`) before an answer of the series was looked at; the last table was added after the results. Dry run before: arm S's answers
+under the name T give T less S = 0. R and S enter with their runs 1 and 2. Answers as read in `round72/serie.json.gz`, raw answers `v72.tgz` on `rohdaten`. Printed:
+
+arm T: 1280 round-runs, 14176 answers, 78 not readable; 12.2504 USD
+
+| model | pairs of R and T | R, % of optimum | T | R less T, points | for 8 at once | pairs of T and S | T less S | for 8 at once | T less true queue |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 155 in 80 rounds | 96.01 | 95.14 | +0.87 (+0.30 to +1.59) | +0.87 (+0.14 to +1.92) | 149 in 79 rounds | +26.00 (+15.79 to +37.86) | +26.00 (+12.80 to +43.27) | -0.87 (-1.59 to -0.30) |
+| glm-5 | 152 in 80 rounds | 94.87 | 84.56 | +10.32 (+6.02 to +15.54) | +10.32 (+4.67 to +18.24) | 124 in 73 rounds | -0.45 (-5.85 to +7.01) | -0.45 (-7.51 to +10.94) | -11.43 (-16.56 to -7.28) |
+| deepseek-v3.2 | 151 in 80 rounds | 95.81 | 87.99 | +7.81 (+5.61 to +10.29) | +7.81 (+4.91 to +11.42) | 138 in 80 rounds | +25.89 (+15.62 to +37.98) | +25.89 (+12.34 to +43.27) | -8.05 (-10.52 to -5.84) |
+| qwen3-235b | 155 in 80 rounds | 95.90 | 95.75 | +0.15 (0.00 to +0.36) | +0.15 (-0.04 to +0.46) | 147 in 79 rounds | +2.20 (+1.39 to +3.16) | +2.20 (+1.10 to +3.56) | -0.21 (-0.43 to -0.05) |
+| nova-pro | 158 in 80 rounds | 84.70 | 86.82 | -2.13 (-7.27 to +3.12) | -2.13 (-9.45 to +5.32) | 158 in 80 rounds | -6.25 (-10.47 to -2.95) | -6.25 (-12.48 to -1.94) | -9.17 (-13.41 to -5.97) |
+| mistral-large-3 | 123 in 71 rounds | 92.08 | 47.57 | +44.51 (+30.96 to +61.49) | +44.51 (+26.85 to +69.91) | 122 in 70 rounds | -33.87 (-52.11 to -18.31) | -33.87 (-61.01 to -13.09) | -48.70 (-66.01 to -34.90) |
+| gpt-oss-120b | 160 in 80 rounds | 94.65 | 87.43 | +7.22 (+3.41 to +12.06) | +7.22 (+2.39 to +14.32) | 152 in 79 rounds | +24.85 (+12.28 to +42.27) | +24.85 (+8.57 to +51.53) | -8.54 (-13.50 to -4.66) |
+| gemma3-27b | 149 in 79 rounds | 44.34 | 76.98 | -32.64 (-47.51 to -20.65) | -32.64 (-54.68 to -16.88) | 149 in 79 rounds | -18.70 (-24.11 to -14.04) | -18.70 (-26.54 to -12.46) | -19.15 (-24.53 to -14.49) |
+
+| model | T: all figures true | S: the same | T: cost of time stated as 0 | S: the same | T: median worth, % | S | T: best way | S | R: best way |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 1350 of 1767 (76.4 %) | 1324 of 1766 (75.0 %) | 260 of 1211 (21.5 %) | 299 of 1212 (24.7 %) | 100.0 | 100.0 | 1756 of 1767 (99.4 %) | 1632 of 1766 (92.4 %) | 1772 of 1772 (100.0 %) |
+| glm-5 | 1543 of 1766 (87.4 %) | 1566 of 1737 (90.2 %) | 84 of 1210 (6.9 %) | 80 of 1190 (6.7 %) | 100.0 | 100.0 | 1654 of 1766 (93.7 %) | 1682 of 1737 (96.8 %) | 1759 of 1770 (99.4 %) |
+| deepseek-v3.2 | 964 of 1763 (54.7 %) | 977 of 1759 (55.5 %) | 354 of 1206 (29.4 %) | 380 of 1204 (31.6 %) | 100.0 | 100.0 | 1670 of 1763 (94.7 %) | 1493 of 1759 (84.9 %) | 1767 of 1772 (99.7 %) |
+| qwen3-235b | 1664 of 1767 (94.2 %) | 1498 of 1763 (85.0 %) | 38 of 1210 (3.1 %) | 106 of 1206 (8.8 %) | 100.0 | 100.0 | 1761 of 1767 (99.7 %) | 1688 of 1763 (95.7 %) | 1769 of 1772 (99.8 %) |
+| nova-pro | 442 of 1770 (25.0 %) | 950 of 1772 (53.6 %) | 41 of 1212 (3.4 %) | 87 of 1214 (7.2 %) | 100.0 | 100.0 | 1616 of 1770 (91.3 %) | 1698 of 1772 (95.8 %) | 1616 of 1772 (91.2 %) |
+| mistral-large-3 | 891 of 1732 (51.4 %) | 1373 of 1770 (77.6 %) | 287 of 1182 (24.3 %) | 143 of 1213 (11.8 %) | 100.0 | 100.0 | 1390 of 1732 (80.3 %) | 1608 of 1770 (90.8 %) | 1726 of 1770 (97.5 %) |
+| gpt-oss-120b | 889 of 1772 (50.2 %) | 639 of 1763 (36.2 %) | 464 of 1214 (38.2 %) | 635 of 1205 (52.7 %) | 100.0 | 100.0 | 1699 of 1772 (95.9 %) | 1504 of 1763 (85.3 %) | 1759 of 1772 (99.3 %) |
+| gemma3-27b | 997 of 1761 (56.6 %) | 1621 of 1772 (91.5 %) | 74 of 1203 (6.2 %) | 0 of 1214 (0.0 %) | 100.0 | 100.0 | 1533 of 1761 (87.1 %) | 1751 of 1772 (98.8 %) | 1285 of 1772 (72.5 %) |
+
+Predictions, written before the first call:
+row 1: does not hold; R and T at most 5 points apart: 3 of 8 (kimi-k2.5, qwen3-235b, nova-pro)
+row 2: does not hold; R at least 5 points above T, clear: 4 of 8 (glm-5, deepseek-v3.2, mistral-large-3, gpt-oss-120b)
+row 3: does not hold; T at least 5 points above R, clear: 1 of 8 (gemma3-27b)
+row 4: holds
+room helps stating (T at least 5 points above S, clear): 3 of 8 (kimi-k2.5, deepseek-v3.2, gpt-oss-120b); harms it: 3 (nova-pro, mistral-large-3, gemma3-27b)
+
+Decided on after the results: every round-run, an answer that cannot be read leaves its order out; and what a call cost, USD for 1000 calls
+| model | R, % of optimum | T | S | C | not readable in T | cost: C | S | R | T |
+|---|---|---|---|---|---|---|---|---|---|
+| kimi-k2.5 | 95.96 | 94.91 | 69.69 | 69.84 | 5 | 0.319 | 0.476 | 0.531 | 1.664 |
+| glm-5 | 94.72 | 85.13 | 87.51 | 27.48 | 6 | 0.254 | 0.279 | 0.743 | 1.116 |
+| deepseek-v3.2 | 95.73 | 87.70 | 61.22 | 23.46 | 9 | 0.146 | 0.206 | 0.346 | 1.127 |
+| qwen3-235b | 95.90 | 95.63 | 93.20 | 28.22 | 5 | 0.061 | 0.068 | 0.184 | 1.072 |
+| nova-pro | 84.67 | 86.73 | 93.18 | 18.38 | 2 | 0.222 | 0.256 | 0.668 | 0.792 |
+| mistral-large-3 | 91.64 | 44.30 | 82.35 | 15.71 | 40 | 0.124 | 0.139 | 0.350 | 0.663 |
+| gpt-oss-120b | 94.65 | 87.43 | 61.65 | 93.45 | 0 | 0.107 | 0.267 | 0.155 | 0.357 |
+| gemma3-27b | 45.57 | 76.84 | 95.50 | 13.36 | 11 | 0.051 | 0.060 | 0.092 | 0.122 |
+| all eight | | | | | | 0.160 | 0.219 | 0.384 | 0.864 |
+
+- A88. With room to reason in both arms, choosing ends above stating for 5 of the eight (kimi-k2.5 0.87, gpt-oss-120b 7.22, deepseek-v3.2 7.81, glm-5 10.32, mistral-large-3 44.51 points), below it for gemma3-27b (-32.64), and for qwen3-235b and nova-pro the interval holds zero; the same with all 8 tested at once. [Einheit: Anteil; Nenner: 71 bis 80 Runden je Modell, 123 bis 160 Paare; Art: Befund; Vergleich: gleich (dieselben Runden, Ankunftsfolgen, Läufe und derselbe Satz zur Antwort; T lief einige Stunden nach R)]
+- A89. With room, stating ends within 4 points of the queue whose buyers choose by their true figures for 2 of the eight (kimi-k2.5 -0.87, qwen3-235b -0.21), and 8.05 to 48.70 points below it for the others; choosing with room did so for 6. [Einheit: Anteil; Nenner: 80 Runden, zwei Läufe (T), drei Läufe (R, Versuch 71); Art: Befund; Vergleich: gleich (dieselben Runden und Ankunftsfolgen)]
+- A90. Room to reason raises what stating reaches for 4 of the eight (qwen3-235b 2.20, gpt-oss-120b 24.85, deepseek-v3.2 25.89, kimi-k2.5 26.00 points), lowers it for 3 (nova-pro -6.25, gemma3-27b -18.70, mistral-large-3 -33.87), and for glm-5 the interval holds zero; the same with all 8 tested at once. [Einheit: Anteil; Nenner: 70 bis 80 Runden je Modell, 122 bis 158 Paare; Art: Befund; Vergleich: gleich (dieselbe Frage bis auf den Satz zur Antwort; T lief einige Stunden nach S)]
+- A91. Of the four ways (choose or state, without or with room) choosing with room has the highest surplus for 6 of the eight and stating without room for 2 (nova-pro, gemma3-27b); for qwen3-235b stating with room and for gpt-oss-120b choosing without room are not shown to be lower. [Einheit: Anteil; Nenner: 160 Runden-Läufe je Modell und Arm, unlesbare Antworten lassen den Auftrag aus; Art: Befund; Vergleich: gleich (dieselben Runden, Ankunftsfolgen und Läufe)]
+- A92. A call with room costs more: choosing 0.384 instead of 0.160 USD for 1000 calls, stating 0.864 instead of 0.219, over the eight. [Einheit: Aufrufe; Nenner: 14176 je Arm; Art: Befund; Vergleich: gleich (dieselben Modelle, Runden und Preise je Token)]
+- A93. With room, 3 of the eight state every figure of an order truly in at least 20 points fewer of their answers (mistral-large-3 51.4 instead of 77.6 %, nova-pro 25.0 instead of 53.6, gemma3-27b 56.6 instead of 91.5), the same 3 for which stating reaches less. [Einheit: Antworten; Nenner: 1732 bis 1772 je Modell und Arm; Art: Befund; Vergleich: gleich (dieselbe Frage bis auf den Satz zur Antwort)]
+
+*Against the predictions.* Row 4: neither "it hardly matters" (3 of 8) nor "choosing is better" (4 of 8, needed 5) nor "stating is better" (1 of 8) holds, so it is reported by model.
+The reading of trial 70, "let a program calculate", holds without room; with it, for gemma3-27b, and for nova-pro if it states without room.
+
 ## What a departing statement costs its own buyer (2026-12-23)
 
 `fehler_kosten.py`, no model call. The question, and a first calculation, come from the review session (ase `knowledge/o71/kosten-eigener-fehler.py`, `b9a97f7`);

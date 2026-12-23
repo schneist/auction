@@ -318,7 +318,10 @@ def laufen(argv):
         print(__doc__, file=sys.stderr)
         return 2
     out, models = Path(argv[0]).resolve(), argv[3:]
-    lo, _, hi = argv[1].partition("-")
+    lo, dash, hi = argv[1].partition("-")
+    if not dash and lo != "1":   # trial 72: "2" was meant as two runs and started run 2 only
+        print(f"wahl_oder_meldung: {lo} would be run number {lo} alone; say 1-{lo} for {lo} runs or {lo}-{lo} for that one run", file=sys.stderr)
+        return 2
     runs = range(int(lo), int(hi or lo) + 1)
     cfgs = {m: json.loads((HERE / "configs/bedrock" / f"{m}.json").read_text()) for m in models}
     clients = {m: bm.client(c) for m, c in cfgs.items()}

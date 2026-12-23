@@ -73,7 +73,24 @@ def main(path, supplement=None):
         print(f"row {row}: {'holds' if len(who[k]) >= 5 else 'does not hold'}; {text}: {len(who[k])} of 8 ({', '.join(who[k]) or 'none'})")
     print(f"row 4: {'does not hold' if any(len(who[k]) >= 5 for k in ('near', 'R', 'T')) else 'holds'}")
     print(f"room helps stating (T at least 5 points above S, clear): {len(who['room'])} of 8 ({', '.join(who['room']) or 'none'}); harms it: {len(who['harm'])} ({', '.join(who['harm']) or 'none'})")
-    missing = [x for x in first + second if x not in supplement.read_text()] if supplement else []
+    print("\nDecided on after the results: every round-run, an answer that cannot be read leaves its order out; and what a call cost, USD for 1000 calls")
+    third = ["| model | R, % of optimum | T | S | C | not readable in T | cost: C | S | R | T |", "|---" * 10 + "|"]
+    spent, chose = {}, {}
+    for c in read(HERE.parent / "round70/serie.json.gz") + read(HERE.parent / "round71/serie.json.gz") + kept:
+        if c["run"] in RUNS:
+            x = spent.setdefault((c["model"], c["arm"]), [0.0, 0])
+            x[0], x[1] = x[0] + c["usd"], x[1] + len(c["orders"])
+            if c["arm"] == "C":
+                chose.setdefault(c["model"], []).append(c)
+    share = lambda x: f"{100 * sum(r['surplus'] for r in x) / sum(opt[r['round']] for r in x):.2f}"
+    for m in ta.ACHT:
+        of = {a: [r for r in rows if (r["model"], r["arm"]) == (m, a)] for a in "RTS"} | {"C": chose[m]}
+        assert all(len(x) == 160 for x in of.values())
+        third.append(f"| {m} | " + " | ".join(share(of[a]) for a in "RTSC") + f" | {sum(x['bad'] is not None for r in of['T'] for x in r['seen'])} | "
+                     + " | ".join(f"{1000 * spent[m, a][0] / spent[m, a][1]:.3f}" for a in "CSRT") + " |")
+    third.append("| all eight | | | | | | " + " | ".join(f"{1000 * sum(spent[m, a][0] for m in ta.ACHT) / sum(spent[m, a][1] for m in ta.ACHT):.3f}" for a in "CSRT") + " |")
+    print("\n".join(third))
+    missing = [x for x in first + second + third if x not in supplement.read_text()] if supplement else []
     if supplement:
         print(f"supplement: {len(missing)} lines missing" if missing else "supplement: the tables stand there as printed", file=sys.stderr)
     return 1 if missing else 0
