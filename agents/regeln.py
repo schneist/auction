@@ -113,6 +113,8 @@ def cleared(bid_data, order_data):
     auction, bids, orders = load(bid_data, order_data)
     award = exchange.clear(auction, bids, orders, "r", "o")
     assert award["status"] == "optimal", award["status"]
+    issues = exchange.check_clearing(auction, bids, orders, "r", "o", award, "award")   # calls no solver (since 23 December, ase L#117)
+    assert not issues, ("the award passes the check without the solver", [i.render() for i in issues])
     return auction, bids, orders, award
 
 

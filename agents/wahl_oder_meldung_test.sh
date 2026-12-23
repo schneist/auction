@@ -31,5 +31,9 @@ ASE_KOSTEN=9 $p laufen "$t/platzT" 1 probe:T glm-5 > /dev/null; $p auswerten "$t
 say "arm T: stated after the reasoning and a draft, every answer the best way" "$(awk -F'|' '/^\| glm/ && $3 ~ /T/ && $5 == 89 && $6 == 89 && $7 == 89' "$t/l" | wc -l)" 1
 ASE_KOSTEN=9 $p laufen "$t/zwei" 2 probe glm-5 > /dev/null 2> "$t/e"
 say "a bare 2 is refused, it could mean two runs" "$?-$(grep -c 'say 1-2 for 2 runs or 2-2' "$t/e")-$(find "$t/zwei" -name result.json 2> /dev/null | wc -l)" 2-1-0
+ASE_KOSTEN=9 $p laufen "$t/s" 1 alle:R glm-5 > /dev/null 2> "$t/e"; say "no series without its probe" "$?-$(grep -c 'ASE_PROBE is not set' "$t/e")" 2-1
+ASE_KOSTEN=9 ASE_PROBE="$t/voll" $p laufen "$t/s" 1 alle:R glm-5 > /dev/null 2> "$t/e"; say "the probe of other arms does not do" "$?-$(grep -c 'missing: glm-5 R' "$t/e")" 2-1
+ASE_KOSTEN=0.01 ASE_PROBE="$t/platz" $p laufen "$t/s" 1-3 alle:R glm-5 > /dev/null 2> "$t/e"; say "more than the amount by the probe: not started" "$?-$(grep -c 'not started' "$t/e")-$(find "$t/s" -name result.json 2> /dev/null | wc -l)" 2-1-0
+ASE_KOSTEN=9 ASE_PROBE="$t/platz" $p laufen "$t/s" 1 alle:R glm-5 > /dev/null 2> "$t/e"; say "a series within the amount runs, and costs no more than projected" "$?-$(python3 -c 'import json,re,sys; print(json.load(open(sys.argv[1]))["usd"] <= float(re.search(r"probe: ([0-9.]+)", open(sys.argv[2]).read())[1]))' "$t/s/end.json" "$t/e")" 0-True
 ASE_KOSTEN=9 $p laufen "$t/x" 1 probe:Q glm-5 > /dev/null 2>&1; say "an arm that does not exist: usage" $? 2
 rm -rf "$t"; exit $bad

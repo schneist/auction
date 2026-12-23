@@ -7091,3 +7091,51 @@ the summaries of `melden.py`; run 1 of B and C and their differences are those o
 - A97. With the figures told as contracts in parts and without the texts, haiku, sonnet and opus state the true figures under the pivot rule in 73, 72 and 73 of 74 answers and, charged what they state, in 9, 1 and 1 of 74; the difference is -86.49, -95.95 and -97.30 points, every interval below zero, as with the texts. [Einheit: Antworten; Nenner: 74 Antworten je Modell und Regel; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Lauf, beide Regeln in derselben Serie)]
 - A98. opus, free to think, gives no thinking tokens in 115 of its 222 answers under the pivot rule on the small rounds, in 60 of 123 on the large ones and in 64 of 222 with the inert sentence, all without the texts; every one of these states the own orders, and so does every answer with thinking there (`round69/auswertung69.py`). [Einheit: Antworten; Nenner: 222, 123 und 222 Antworten; Art: Befund; Vergleich: keiner]
 - A99. haiku thinks in every answer without the texts and sonnet in all but one arm (`round69/auswertung69.py`): sonnet leaves it out in 34 of 74 answers when only asked to work the figures out (D), opus in 71 of 74. [Einheit: Antworten; Nenner: 74 Antworten je Modell in D; Art: Befund; Vergleich: keiner]
+
+## Every joint clearing behind the tables checked without the solver (2026-12-23)
+
+The article said that "every clearing is rechecked without the solver" (Section 4). That was not so: `exchange.clear` recomputes each
+award in exact integers, but `exchange.check_clearing`, which calls no solver, ran in the tests, in the application of Appendix C and in
+trial 51 only (found going through every sentence with "every", "all", "only" or "never", ase L#117). Two changes: `regeln.cleared`, which
+all scripts of the series use, now runs the check on every clearing and stops at an award that fails it; and `nachpruefung.py` solves the
+clearings in which all buyers of a round state at once again from the raw answers (branch `rohdaten`), with the check, and compares each
+surplus with the stored one. Its output, on 3 processes:
+
+```
+trial 42 large, pivot and pay-as-bid, tools: 80 rounds, 479 joint clearings, 319 different clearings checked without the solver
+trial 45 large, list prices, tools: 80 rounds, 240 joint clearings, 257 different clearings checked without the solver
+trial 62 large, pivot and pay-as-bid, the eight: 80 rounds, 3686 joint clearings, 3429 different clearings checked without the solver
+trial 62 large, list prices, the eight: 80 rounds, 1771 joint clearings, 1695 different clearings checked without the solver
+trial 61 small, tools: 30 rounds, 1347 joint clearings, 337 different clearings checked without the solver
+trial 62 small, the eight: 30 rounds, 4931 joint clearings, 2903 different clearings checked without the solver
+trial 64 small, costs of time explained: 30 rounds, 711 joint clearings, 512 different clearings checked without the solver
+trial 65 small, room to reason: 30 rounds, 1303 joint clearings, 1054 different clearings checked without the solver
+trial 67 small, contracts A: 30 rounds, 967 joint clearings, 564 different clearings checked without the solver
+trial 67 small, contracts B and C: 30 rounds, 1904 joint clearings, 1412 different clearings checked without the solver
+trial 67 small, pay-as-bid of the eight: 30 rounds, 700 joint clearings, 531 different clearings checked without the solver
+trial 68 small, crossed arm a0: 30 rounds, 1414 joint clearings, 913 different clearings checked without the solver
+trial 68 small, crossed arm a1: 30 rounds, 1435 joint clearings, 871 different clearings checked without the solver
+trial 68 small, crossed arm a2: 30 rounds, 1315 joint clearings, 1047 different clearings checked without the solver
+trial 68 small, crossed arm a3: 30 rounds, 1384 joint clearings, 990 different clearings checked without the solver
+together: 23587 joint clearings; every award passes check_clearing; surplus unlike the stored one: 0; 507 s
+```
+
+Not solved again: the series of the Gemini models and of Qwen4 and gemma3 locally, the costs of time taken out (trial 63), arm D of trial 67,
+the repetitions of trial 47, the arms without the tool's text (trials 63 B, 67 in the other account, 69), the queue (trials 70 to 72),
+and the clearings in which one buyer states and the others are true.
+
+Counter-check (ase L#108): with the surplus of an award raised by 1 the check stops the run (`WrongTotal`); with the stored surplus
+raised by 1 every joint clearing is listed as different.
+
+- A100. All 23587 joint clearings of 8 trials (42, 45, 61, 62, 64, 65, 67, 68) pass the check without the solver, and none has another surplus than the stored one (`nachpruefung.py`). [Einheit: Märkte (alle Käufer zugleich); Nenner: 23587; Art: Probe; Vergleich: gleich (dieselben Antworten, gespeicherter und neu gelöster Überschuss)]
+
+### A true figure in a question told in parts (trial 67, B)
+
+The article said that "the true figures appear nowhere in the question". `round67/zahlen_in_frage.py` on the 74 questions under the pivot rule:
+
+```
+figures of the 74 buyers: 180; equal to 1, which cannot be split: 2; of 2 or more and also a number of the buyer's own contracts: 1; also a number elsewhere in the question (prices, durations, limits): 7
+  own contracts: | grosser-rabatt-7-k2-pivot | waiting | 16 | - order "o1": one run of bericht. When it is done, the buyer's client pays the buyer 77 for it, and a second client buys a copy of the result for 37. For every started 1 s until it is done, the buyer owes the client a penalty of 16, and staff kept standing by for it costs the buyer another 7.
+```
+
+- A101. Of the 180 true figures of the 74 buyers 2 are 1 and cannot be split, and 8 others are also a number elsewhere in the question, 1 of them in the buyer's own contracts by chance (`round67/zahlen_in_frage.py`). [Einheit: Anteil der Zahlen; Nenner: 180; Art: Befund; Vergleich: keiner]

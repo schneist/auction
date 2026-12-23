@@ -10,6 +10,10 @@ question of S with the same sentence.
                                                                      with :R or :T only that arm (alle:R), without it C and S
     python3 agents/wahl_oder_meldung.py auswerten OUT                 table, cost, time, projection of the series
 
+ROUNDS alle needs ASE_PROBE=<OUT of the probe with the same models and arms>: the series is projected from it (the dearest round
+of each model and arm, ase L#96) and does not start if that is more than ASE_KOSTEN (ase L#119: the sums named before the probes
+of trials 71 and 72 were 31 USD for a series that cost 8.17, and 8.67 for one that the probe put at 18.86).
+
 One order at a time, in the drawn order of arrival (run i: the i-th of trial 40, for all models and both arms); a call
 per order that still has an open way. The ways stand in a drawn sequence, the same in C and S where the same ways are
 open. An answer that cannot be read leaves the order out. The surplus is counted with the true figures as in trial 40.
@@ -309,6 +313,26 @@ def cost_of(folder):
     return c
 
 
+ORDERS = 886   # of the 80 large rounds
+
+
+def usd(folder, chain):
+    """What the calls of one chain (a round-run of a model and arm) cost."""
+    return [kept(folder / chain["model"] / f"{chain['round']}-{chain['arm']}-o{y['order']}" / f"run-{chain['run']}")["total_cost_usd"] for y in chain["orders"]]
+
+
+def projection(folder, models, arms, runs):
+    """USD of `runs` runs of the series at the dearest round of each model and arm of the probe, or None with what it lacks."""
+    cost = {}
+    for p in sorted((folder / "chains").glob("*.json")):
+        c = json.loads(p.read_text())
+        cost.setdefault((c["model"], c["arm"]), []).append(usd(folder, c))
+    lack = [f"{m} {a}" for m in models for a in arms if (m, a) not in cost]
+    if lack:
+        return None, lack
+    return sum(max(sum(v) / len(v) for v in cost[m, a]) * ORDERS * runs for m in models for a in arms), []
+
+
 def laufen(argv):
     import bedrock_melden as bm
     limit = float(os.environ.get("ASE_KOSTEN") or 0)
@@ -323,6 +347,16 @@ def laufen(argv):
         print(f"wahl_oder_meldung: {lo} would be run number {lo} alone; say 1-{lo} for {lo} runs or {lo}-{lo} for that one run", file=sys.stderr)
         return 2
     runs = range(int(lo), int(hi or lo) + 1)
+    if which == "alle":
+        probe = os.environ.get("ASE_PROBE")
+        most, lack = projection(Path(probe).resolve(), models, arms, len(runs)) if probe else (None, ["ASE_PROBE is not set"])
+        if most is None:
+            print(f"wahl_oder_meldung: no series without its probe; missing: {', '.join(lack)}", file=sys.stderr)
+            return 2
+        print(f"projected from the probe: {most:.4f} USD at the dearest rounds, amount {limit}", file=sys.stderr)
+        if most > limit:
+            print("wahl_oder_meldung: more than the amount; not started. Ask again with this sum, or for fewer runs", file=sys.stderr)
+            return 2
     cfgs = {m: json.loads((HERE / "configs/bedrock" / f"{m}.json").read_text()) for m in models}
     clients = {m: bm.client(c) for m, c in cfgs.items()}
     (out / "chains").mkdir(parents=True, exist_ok=True)
@@ -383,7 +417,7 @@ def auswerten(argv):
     vgl = {f"{r['config']}-{r['round']}": r["exchange"] for r in json.loads((HERE / "round40/vergleich.json").read_text())["rounds"]}
     ch = [json.loads(p.read_text()) for p in sorted((out / "chains").glob("*.json"))]
     models = list(dict.fromkeys(c["model"] for c in ch))
-    per, total = 886 * 3, [0.0, 0.0]
+    per, total = ORDERS * 3, [0.0, 0.0]
     print("| model | arm | round-runs | calls | readable | best way | first way told | none | input tokens, mean | output tokens, mean | USD | series, USD (mean) | series, USD (dearest round) |\n" + "|---" * 13 + "|")
     bad = {}
     for m in models:
