@@ -7092,7 +7092,7 @@ the summaries of `melden.py`; run 1 of B and C and their differences are those o
 - A98. opus, free to think, gives no thinking tokens in 115 of its 222 answers under the pivot rule on the small rounds, in 60 of 123 on the large ones and in 64 of 222 with the inert sentence, all without the texts; every one of these states the own orders, and so does every answer with thinking there (`round69/auswertung69.py`). [Einheit: Antworten; Nenner: 222, 123 und 222 Antworten; Art: Befund; Vergleich: keiner]
 - A99. haiku thinks in every answer without the texts and sonnet in all but one arm (`round69/auswertung69.py`): sonnet leaves it out in 34 of 74 answers when only asked to work the figures out (D), opus in 71 of 74. [Einheit: Antworten; Nenner: 74 Antworten je Modell in D; Art: Befund; Vergleich: keiner]
 
-## Every joint clearing behind the tables checked without the solver (2026-12-23)
+## 23587 joint clearings checked without the solver (2026-12-23)
 
 The article said that "every clearing is rechecked without the solver" (Section 4). That was not so: `exchange.clear` recomputes each
 award in exact integers, but `exchange.check_clearing`, which calls no solver, ran in the tests, in the application of Appendix C and in
@@ -7122,7 +7122,8 @@ together: 23587 joint clearings; every award passes check_clearing; surplus unli
 
 Not solved again: the series of the Gemini models and of Qwen4 and gemma3 locally, the costs of time taken out (trial 63), arm D of trial 67,
 the repetitions of trial 47, the arms without the tool's text (trials 63 B, 67 in the other account, 69), the queue (trials 70 to 72),
-and the clearings in which one buyer states and the others are true.
+the clearings in which one buyer states and the others are true, and the calculations (average amounts, worths or costs of
+time alone, rounds with different models).
 
 Counter-check (ase L#108): with the surplus of an award raised by 1 the check stops the run (`WrongTotal`); with the stored surplus
 raised by 1 every joint clearing is listed as different.
@@ -7139,3 +7140,21 @@ figures of the 74 buyers: 180; equal to 1, which cannot be split: 2; of 2 or mor
 ```
 
 - A101. Of the 180 true figures of the 74 buyers 2 are 1 and cannot be split, and 8 others are also a number elsewhere in the question, 1 of them in the buyer's own contracts by chance (`round67/zahlen_in_frage.py`). [Einheit: Anteil der Zahlen; Nenner: 180; Art: Befund; Vergleich: keiner]
+
+### The eight and reasoning of their own
+
+The article says that seven of the eight report no reasoning. `nachdenken_acht.py` on the raw answers of trials 62, 64, 65, 67 and 68 (not
+of 63 and 70 to 72); the reader of the draft had counted the same with a script of its own:
+
+| model | answers | with reasoning reported |
+|---|---|---|
+| kimi-k2.5 | 10461 | 0 |
+| glm-5 | 10461 | 0 |
+| deepseek-v3.2 | 10461 | 0 |
+| qwen3-235b | 10461 | 0 |
+| nova-pro | 10461 | 0 |
+| mistral-large-3 | 10461 | 0 |
+| gpt-oss-120b | 10459 | 10459 |
+| gemma3-27b | 10461 | 0 |
+
+- A102. Seven of the eight report reasoning of their own in 0 of 10461 answers each, gpt-oss-120b in 10459 of 10459 (`nachdenken_acht.py`). [Einheit: Antworten; Nenner: 10461 je Modell, gpt-oss-120b 10459; Art: Befund; Vergleich: gleich (dieselben Versuche)]
