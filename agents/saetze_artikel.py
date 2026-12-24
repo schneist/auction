@@ -177,7 +177,7 @@ def saetze():
         ("6.3", f"gemini-hydrogen-low states a mean {mitte(gl, LOW, LIST, statistics.mean):.1f} % of the worth), haiku keeps them in {lst[0][0]} of {lst[0][1]}, and "
                 f"{spanne(sorted(verl_lst, key=float)[::len(verl_lst) - 1])} % is lost (gemini-hydrogen-low: {verl_lst[3]} %)"),
         ("6.3", f"({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements)"),
-        ("Figure 2", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
+        ("Figure 3", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
         ("6.4", f"{sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and {sum(ohne_denken[1])} of {len(ohne_denken[1])} on the large ones have no reasoning tokens"),
         ("6.4", f"states its own orders in {eig(ohne, 'opus', OR)[0]} of {opus_n} answers ({eig(mit, 'opus', OR)[0]} with them) and gemini-neon-high for "
                 f"{neon_eig} of the {neon_n} buyers it reached"),
