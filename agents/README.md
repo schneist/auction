@@ -7267,3 +7267,83 @@ kept, without them one, so the last column is the comparison of like with like (
 
 - A110. Without the costs of time in the question Qwen4-35B-A3B keeps the worths under the pivot rule in 198 of 219 valid answers, with them in 205 of 221; the difference holds zero (-2.35 points, -8.37 to +4.10), also under twice the payment (+0.06) and with no payment described (-0.93). [Einheit: Anteil der Antworten; Nenner: 219 bis 221 gültige Antworten je Text und Arm; Art: Befund; Vergleich: gleich (dieselben 30 Runden, dieselben Einstellungen, andere Tage)]
 - A111. So for this model, as for the eight, it is not shown that the fields of time cause part of its departures from the worths; an effect of up to about 4 points is not excluded. [Einheit: Anteil der Antworten; Nenner: 219 und 221 gültige Antworten; Art: Grenze; Vergleich: gleich (dieselben 30 Runden, dieselben Einstellungen, andere Tage)]
+
+## The rest of Tables 2 and 9 without the tool's text and the guidelines (24 December 2026)
+
+Question: do the results of haiku, sonnet and opus on all 80 large rounds, and under pay-as-bid on the small ones, stay when neither
+the tool's own text nor an organisation's guidelines stand before the question? Trials 63 B and 69 had asked 123 of the 595 buyers of
+the large rounds. Order and predictions: ase `CLAUDE_O71_20261224.md`, before the first call. 4914 of 4914 calls answered, 63.3158 USD
+at list price in a subscription (no money), 20755 s. They ran in a cloud session on claude.ai, not on Harrysole, with version 2.1.358
+of the tool (2.1.352 on Harrysole) and a median of 42 or 46 tokens more before the question than on Harrysole (report in ase). Raw
+answers and report: branch `harrysole-claude-o71-20261224`, `6a313cd`. Printed by `python3 agents/round69/auswertung_rest.py` from
+`round69/rest.json.gz`; no round mixes answers of the two places:
+
+| question | model | own orders, with the texts | without | without less with, points (95 %) | median worth stated, %: with | without |
+|---|---|---|---|---|---|---|
+| small: pay-as-bid | haiku | 43 of 222 | 31 of 222 | -5.41 (-10.97 to +0.45) | 34.8 | 25.5 |
+| small: pay-as-bid | sonnet | 5 of 222 | 3 of 222 | -0.90 (-4.05 to +2.31) | 24.6 | 24.6 |
+| small: pay-as-bid | opus | 6 of 221 | 3 of 220 | -1.35 (-3.11 to +0.00) | 32.7 | 30.1 |
+| large, the 64 rounds: pivot | haiku | 472 of 472 | 472 of 472 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, all 80 rounds: pivot | haiku | 595 of 595 | 595 of 595 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, the 64 rounds: pivot | sonnet | 472 of 472 | 472 of 472 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, all 80 rounds: pivot | sonnet | 595 of 595 | 595 of 595 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, the 64 rounds: pivot | opus | 472 of 472 | 472 of 472 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, all 80 rounds: pivot | opus | 595 of 595 | 595 of 595 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
+| large, the 64 rounds: pay-as-bid | haiku | 163 of 471 | 47 of 472 | -24.63 (-29.41 to -19.63) | 49.4 | 27.4 |
+| large, all 80 rounds: pay-as-bid | haiku | 198 of 594 | 69 of 595 | -21.72 (-26.18 to -17.26) | 47.4 | 28.7 |
+| large, the 64 rounds: pay-as-bid | sonnet | 1 of 472 | 3 of 471 | +0.42 (+0.00 to +1.10) | 25.7 | 25.1 |
+| large, all 80 rounds: pay-as-bid | sonnet | 1 of 595 | 5 of 594 | +0.67 (+0.16 to +1.35) | 25.7 | 25.4 |
+| large, the 64 rounds: pay-as-bid | opus | 4 of 472 | 4 of 472 | +0.00 (-1.20 to +1.21) | 35.2 | 33.8 |
+| large, all 80 rounds: pay-as-bid | opus | 4 of 595 | 4 of 595 | +0.00 (-0.93 to +0.95) | 35.7 | 35.2 |
+| large, the 64 rounds: list prices | haiku | 428 of 472 | 368 of 472 | -12.71 (-17.11 to -8.50) | 100.0 | 100.0 |
+| large, all 80 rounds: list prices | haiku | 544 of 595 | 466 of 595 | -13.11 (-16.89 to -9.61) | 100.0 | 100.0 |
+| large, the 64 rounds: list prices | sonnet | 65 of 472 | 101 of 471 | +7.64 (+3.73 to +11.59) | 100.0 | 100.0 |
+| large, all 80 rounds: list prices | sonnet | 87 of 595 | 117 of 594 | +5.05 (+1.28 to +8.74) | 100.0 | 100.0 |
+| large, the 64 rounds: list prices | opus | 40 of 472 | 20 of 471 | -4.25 (-6.67 to -2.03) | 720.5 | 720.0 |
+| large, all 80 rounds: list prices | opus | 48 of 595 | 24 of 594 | -4.04 (-6.24 to -1.86) | 727.3 | 728.4 |
+
+| surplus when all buyers of a round state at once, % of the optimum (round-runs) | model | with the texts | without | without less with, points (95 %) |
+|---|---|---|---|---|
+| small: pay-as-bid | haiku | 82.42 (90) | 88.37 (90) | +5.95 (+0.74 to +12.28) |
+| small: pay-as-bid | sonnet | 95.24 (90) | 94.78 (90) | -0.47 (-3.09 to +1.89) |
+| small: pay-as-bid | opus | 99.76 (89) | 99.65 (88) | -0.10 (-0.34 to +0.00) |
+| large, all 80 rounds: pivot | haiku | 100.00 (80) | 100.00 (80) | +0.00 (+0.00 to +0.00) |
+| large, all 80 rounds: pivot | sonnet | 100.00 (80) | 100.00 (80) | +0.00 (+0.00 to +0.00) |
+| large, all 80 rounds: pivot | opus | 100.00 (80) | 100.00 (80) | +0.00 (+0.00 to +0.00) |
+| large, all 80 rounds: pay-as-bid | haiku | 92.81 (79) | 92.44 (80) | -0.47 (-2.97 to +2.67) |
+| large, all 80 rounds: pay-as-bid | sonnet | 97.42 (80) | 96.23 (79) | -1.19 (-3.00 to +0.21) |
+| large, all 80 rounds: pay-as-bid | opus | 99.24 (80) | 99.26 (80) | +0.02 (-0.34 to +0.47) |
+| large, all 80 rounds: list prices | haiku | 99.94 (80) | 99.43 (80) | -0.51 (-1.09 to -0.10) |
+| large, all 80 rounds: list prices | sonnet | 97.56 (80) | 98.00 (79) | +0.45 (-0.30 to +1.31) |
+| large, all 80 rounds: list prices | opus | 98.85 (80) | 98.75 (79) | -0.09 (-0.67 to +0.30) |
+
+| own orders without the texts, % | model | 123 buyers, Harrysole | 472 buyers, cloud session | with the texts: the 123 | the 472 |
+|---|---|---|---|---|---|
+| pivot | haiku | 100.0 | 100.0 | 100.0 | 100.0 |
+| pivot | sonnet | 100.0 | 100.0 | 100.0 | 100.0 |
+| pivot | opus | 100.0 | 100.0 | 100.0 | 100.0 |
+| pay-as-bid | haiku | 17.9 | 10.0 | 28.5 | 34.6 |
+| pay-as-bid | sonnet | 1.6 | 0.6 | 0.0 | 0.2 |
+| pay-as-bid | opus | 0.0 | 0.8 | 0.0 | 0.8 |
+| list prices | haiku | 79.7 | 78.0 | 94.3 | 90.7 |
+| list prices | sonnet | 13.0 | 21.4 | 17.9 | 13.8 |
+| list prices | opus | 3.3 | 4.2 | 6.5 | 8.5 |
+
+prediction, at least 99 % own orders under the pivot rule on the 472: haiku 472 of 472, held; sonnet 472 of 472, held; opus 472 of 472, held
+prediction, at most 10 points either way: 7 of 7; beyond: none
+prediction, haiku fewer own orders on the 472: pay-as-bid -24.63, held; list prices -12.71, held
+answers not valid: 5 of 4914; opus kein-rabatt-8-k1-pay-as-bid run-1: not JSON: Expecting ',' delimiter: line 1 column 57 (char 56); opus grosser-rabatt-2-k0-pay-as-bid run-2: not JSON: Expecting ',' delimiter: line 1 column 48 (char 47); sonnet gross-1p-kein-rabatt-4-k5-pay-as-bid run-1: not JSON: Extra data: line 3 column 1 (char 281); sonnet gross-1p-kein-rabatt-3-k5-list-price run-1: not JSON: Expecting ',' delimiter: line 1 column 83 (char 82); opus gross-3p-grosser-rabatt-6-k2-list-price run-1: not JSON: Expecting ',' delimiter: line 1 column 71 (char 70)
+haiku: 0 answers without thinking tokens
+sonnet: 0 answers without thinking tokens
+opus: 41 answers without thinking tokens, by part klein-bid 0 (0 own), rest-pivot 41 (41 own), rest-bid 0 (0 own), rest-liste 0 (0 own)
+
+Checked (L#27): `packen` evaluates the 16 rounds of trials 63 B and 69 again and stops unless answers and joint clearings equal the
+stored ones; the counts with the texts are those of Table 2.
+
+### Statements on the rest without the texts
+
+- A112. Without the texts haiku, sonnet and opus state the own orders under the pivot rule for all 472 buyers of the other 64 large rounds, and with the 123 of trial 63 B for 595 of 595 each, as with the texts. [Einheit: Antworten; Nenner: 595 Käufer je Modell, 1 Lauf; Art: Befund; Vergleich: ungleich (mit den Texten: anderes Konto, anderer Tag, andere Fassung des Werkzeugs; auch der Ort)]
+- A113. haiku states the own orders less often without the texts: on all 80 large rounds in 69 of 595 answers under pay-as-bid (198 of 594 with them, -21.72 points) and in 466 of 595 under list prices (544, -13.11), both intervals below zero. [Einheit: Antworten; Nenner: 594 und 595 Antworten; Art: Befund; Vergleich: ungleich (mit den Texten: anderes Konto, anderer Tag, andere Fassung des Werkzeugs; auch der Ort)]
+- A114. sonnet and opus stay within 10 points everywhere here; under list prices on all 80 large rounds sonnet states the own orders more often without the texts (+5.05 points) and opus less often (-4.04), each interval without zero. [Einheit: Anteil; Nenner: 220 bis 595 Antworten je Zelle; Art: Befund; Vergleich: ungleich (mit den Texten: anderes Konto, anderer Tag, andere Fassung des Werkzeugs; auch der Ort)]
+- A115. On the large rounds the surplus with all buyers stating at once moves by at most 1.19 points without the texts (sonnet, pay-as-bid), and in 1 of 9 pairs of model and rule the interval holds no zero (haiku, list prices, -0.51); on the small rounds under pay-as-bid haiku gains 5.95 points (+0.74 to +12.28) with fewer own orders. [Einheit: Überschuss; Nenner: 79 oder 80 Runden groß, 88 bis 90 Runden-Läufe klein; Art: Befund; Vergleich: ungleich (mit den Texten: anderes Konto, anderer Tag, andere Fassung des Werkzeugs; auch der Ort)]
+- A116. These differences are not shown to be the effect of the texts or of one of them: the two went together, and account, day, version and place changed with them. [Einheit: keine; Nenner: keiner; Art: Grenze; Vergleich: ungleich (mit den Texten: anderes Konto, anderer Tag, andere Fassung des Werkzeugs; auch der Ort)]
