@@ -30,13 +30,13 @@ WEG = {"tool": "their providers' tools", "api": "a cloud API", "local": "locally
 DRAWS = 2000
 # label placement (dx, dy, anchor) from the point; set by looking at the rendered figure. LEITER: from the end of the
 # interval to the label, where the label has to stand away from its point
-LAGE = {("a", "nova-pro"): (-37, 6, "end"), ("a", "mistral-large-3"): (44, -47, "end"), ("a", "qwen3-235b"): (4, 38, "start"),
-        ("a", "glm-5"): (12, 24, "start"), ("a", "gpt-oss-120b"): (28, 101, "start"), ("a", "gemma3-27b"): (8, 124, "start"),
+LAGE = {("a", "nova-pro"): (-37, 6, "end"), ("a", "mistral-large-3"): (44, -47, "end"), ("a", "qwen3-235b"): (20, 122, "start"),
+        ("a", "glm-5"): (12, 107, "start"), ("a", "gpt-oss-120b"): (16, 137, "start"), ("a", "gemma3-27b"): (8, 144, "start"),
         ("a", "kimi-k2.5"): (4, -44, "end"), ("a", "deepseek-v3.2"): (10, 55, "start"), ("a", "Qwen4-35B-A3B"): (-72, 64, "start"),
         ("b", "nova-pro"): (-17, 4, "end"), ("b", "mistral-large-3"): (45, -43, "end"), ("b", "glm-5"): (0, -43, "middle"),
         ("b", "gpt-oss-120b"): (0, 38, "middle"), ("b", "qwen3-235b"): (19, 6, "start"), ("b", "gemma3-27b"): (21, 6, "start"),
         ("b", "deepseek-v3.2"): (8, 18, "start"), ("b", "kimi-k2.5"): (-8, -5, "end"), ("b", "Qwen4-35B-A3B"): (-52, 58, "start")}
-LEITER = {("a", "gpt-oss-120b")}
+LEITER = {("a", "gpt-oss-120b"), ("a", "glm-5"), ("a", "qwen3-235b")}
 SCHRIFT = 17  # at a width of 980 this is 8.3 pt in print, as in the other figures
 
 def runde_von(row):
