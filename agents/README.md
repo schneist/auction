@@ -5339,7 +5339,7 @@ from the branches `harrysole-gemini-o71-20261216` at `f36f225` and `harrysole-cl
 raw answers are still on those branches. `zeitfelder.py` on the large rounds of trial 62 under `pivot`: the cost of
 waiting stated as 0 in 0.2 to 67.4 % of its fields, the cost of being late in 2.4 to 58.8 % (per model in its output).
 
-**Figure 1 of the article** (2026-12-19): `abbildung1_neu.py OUT.json OUT.svg` draws per model as called the share of
+**Figure 1 of the article** (2026-12-19; Figure 2 since 2026-12-24, Figure 1 shows the course of a round): `abbildung1_neu.py OUT.json OUT.svg` draws per model as called the share of
 answers with the buyer's own orders under the pivot rule against the surplus all at once, panel a the 30 small rounds,
 panel b the 80 large rounds with the queue of trial 40 as a line; 95 % intervals from 2000 draws of the rounds with
 replacement. Second way: every point equals its share in Tables 2 to 4 of `tabellen_artikel.py` (asserted; counter-check

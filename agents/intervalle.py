@@ -18,7 +18,7 @@ time or a worth is understated under each rule. ways: gemma3-27b on the small ro
 
 Second way (L#27), asserted: every point of tab3, tab4 and tab5 is the number tabellen_artikel.py or zerlegung_verlust.py
 gives; where every answer of a model is valid under two rules, the paired difference is the difference in Table 2; the
-intervals of the pivot columns lie within 1.5 points of those of Figure 1 (abbildung1_neu.py, other draws).
+intervals of the pivot columns lie within 1.5 points of those of Figure 2 (abbildung1_neu.py, other draws).
 --letzte: the same with the second reading of the answers (nachlesen.py), in a copy of agents/; nothing else is checked
 there but the tables. With README, checks that every printed table line stands there (L#53). Exit 1 if not.
 """
@@ -189,7 +189,7 @@ def tables(check=True):
         if check:
             fig = abbildung1_neu.punkt(name, None, d["pivot"], m, "b")
             for v, a in ((own[0], "x"), (sur[0], "y")):
-                assert max(abs(v[1] - fig[a + "_lo"]), abs(v[2] - fig[a + "_hi"])) < 1.5, ("second way: Figure 1", m, v, fig)
+                assert max(abs(v[1] - fig[a + "_lo"]), abs(v[2] - fig[a + "_hi"])) < 1.5, ("second way: Figure 2", m, v, fig)
         out["tab4"].append(f"| {name} | " + " | ".join([show(v) for v in own] + [show(v, 2) for v in sur]) + " |")
         full = {r: markt(d[r], m, r) for r in RULES}
         opt = {k: next(iter({o for r in RULES for _, o in full[r].get(k, [])}), None) for k in large}
