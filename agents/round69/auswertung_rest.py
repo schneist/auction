@@ -83,8 +83,8 @@ def main(files):
     assert ta.eigen(g42, "haiku", "pay-as-bid") == "198 of 594" and ta.eigen(g45, "opus", "list-price") == "48 of 595", "second way: Table 2"
     pick = lambda rows, m, rule: [r for r in rows if r["bidder"] == m and r["rule"] == rule]
     t1 = ["| question | model | own orders, with the texts | without | without less with, points (95 %) | median worth stated, %: with | without |", "|---|---|---|---|---|---|---|"]
-    t2 = ["| surplus when all buyers of a round state at once, % of the optimum (round-runs) | model | with the texts | without | without less with, points (95 %) |", "|---|---|---|---|---|"]
-    t3 = ["| own orders without the texts, % | model | 123 buyers, Harrysole | 472 buyers, cloud session | with the texts: the 123 | the 472 |", "|---|---|---|---|---|---|"]
+    t2 = ["| question | model | surplus with the texts, % of the optimum (round-runs) | without | without less with, points (95 %) |", "|---|---|---|---|---|"]
+    t3 = ["| own orders without the texts, % | model | 123 buyers, author's computer | 472 buyers, cloud session | with the texts: the 123 | the 472 |", "|---|---|---|---|---|---|"]
     drin, haiku, pivot, gross = [], [], [], []
     pct = lambda rows: f"{100 * sum(r['honest'] for r in ok(rows)) / len(ok(rows)):.1f}"
     for (g, rule), teil in TEIL.items():

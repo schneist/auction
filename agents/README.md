@@ -7302,7 +7302,7 @@ answers and report: branch `harrysole-claude-o71-20261224`, `6a313cd`. Printed b
 | large, the 64 rounds: list prices | opus | 40 of 472 | 20 of 471 | -4.25 (-6.67 to -2.03) | 720.5 | 720.0 |
 | large, all 80 rounds: list prices | opus | 48 of 595 | 24 of 594 | -4.04 (-6.24 to -1.86) | 727.3 | 728.4 |
 
-| surplus when all buyers of a round state at once, % of the optimum (round-runs) | model | with the texts | without | without less with, points (95 %) |
+| question | model | surplus with the texts, % of the optimum (round-runs) | without | without less with, points (95 %) |
 |---|---|---|---|---|
 | small: pay-as-bid | haiku | 82.42 (90) | 88.37 (90) | +5.95 (+0.74 to +12.28) |
 | small: pay-as-bid | sonnet | 95.24 (90) | 94.78 (90) | -0.47 (-3.09 to +1.89) |
@@ -7317,7 +7317,7 @@ answers and report: branch `harrysole-claude-o71-20261224`, `6a313cd`. Printed b
 | large, all 80 rounds: list prices | sonnet | 97.56 (80) | 98.00 (79) | +0.45 (-0.30 to +1.31) |
 | large, all 80 rounds: list prices | opus | 98.85 (80) | 98.75 (79) | -0.09 (-0.67 to +0.30) |
 
-| own orders without the texts, % | model | 123 buyers, Harrysole | 472 buyers, cloud session | with the texts: the 123 | the 472 |
+| own orders without the texts, % | model | 123 buyers, author's computer | 472 buyers, cloud session | with the texts: the 123 | the 472 |
 |---|---|---|---|---|---|
 | pivot | haiku | 100.0 | 100.0 | 100.0 | 100.0 |
 | pivot | sonnet | 100.0 | 100.0 | 100.0 | 100.0 |
