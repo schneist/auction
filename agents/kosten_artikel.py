@@ -43,6 +43,7 @@ SERIES = [
     ("Small rounds", "gemini-neon-high", ["round62/gemini/neon-high-*.json.gz"], None, "none", []),
     ("Small rounds, a second tool", "opus and sonnet at their low level", ["round66/harrysole/agy-serie-melden.json.gz"], None, "none", []),
     ("Small rounds, author's computer", "Qwen4-35B-A3B", ["round62/llama/qwen4-35b-melden.json.gz"], None, "own", []),
+    ("Costs of time taken out, author's computer", "Qwen4-35B-A3B", ["round63/llama/qwen4-35b-ohne-zeit-melden.json.gz"], None, "own", []),
     ("Large rounds, author's computer: pivot", "Qwen4-35B-A3B", ["round62/llama/qwen4-gross/qwen4-35b-melden.json.gz"], None, "own", []),
     ("Small rounds, author's computer: pivot", "gemma3-27b", ["round62/llama/gemma3-27b-melden.json.gz"], None, "own", []),
     ("Large rounds, rented machines: three rules", "Qwen4-35B-A3B", ["round62/llama/qwen4-gross/qwen4-35b-ec2-v4?.json.gz"], None, "ec2a", []),

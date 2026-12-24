@@ -1,0 +1,11 @@
+Teil 1 (Ausfall des Rechners bei 25)
+START 2026-12-20T21:23:21+01:00, OHNE_WARTEN=1
+Teil 2 (abgebrochen mit lauf-abbrechen.sh am 22.12. um 22:22 Uhr zum Ausschalten, bei 419)
+START 2026-12-22T14:52:55+01:00, OHNE_WARTEN=1
+2026-12-22T18:59:25+01:00 Lauf 1 fertig in 14673 s, Ergebnisse: 222
+Teil 3 (serie-qwen4-v63a-3), dauer 14921 s, schlaf 0
+START 2026-12-23T09:50:27+01:00, OHNE_WARTEN=1
+2026-12-23T09:52:18+01:00 Lauf 1 fertig in 1 s, Ergebnisse: 419
+2026-12-23T10:16:28+01:00 Lauf 2 fertig in 1450 s, Ergebnisse: 444
+2026-12-23T13:59:04+01:00 Lauf 3 fertig in 13356 s, Ergebnisse: 666
+ENDE 2026-12-23T13:59:04+01:00 Exit 0, Ergebnisse 666 von 666, Fehler 0

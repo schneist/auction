@@ -7241,3 +7241,27 @@ counted from the answers with SCRATCH):
 
 - A108. On the small rounds the costs of time alone cost more than the worths alone with the whole interval above zero for one of the eight (gemma3-27b); for the other seven and over all eight (+5.19) the interval holds zero, so the draft's sentence that the finding does not rest on the names of the units was too strong. [Einheit: Betrag des Verlusts in % des Optimums; Nenner: Optimum der 30 kleinen Runden; Art: Befund; Vergleich: gleich (dieselben Runden, dieselben Meldungen)]
 - A109. Of the stated costs of waiting that depart from the true one, more than half are 0 for six of the eight by the points, for five with the whole interval above one half (not mistral-large-3, 47.2 to 58.1 %). [Einheit: Anteil der Felder; Nenner: 185 bis 788 abweichende Wartekosten je Modell; Art: Befund; Vergleich: keiner]
+
+## Trial 63 A with Qwen4-35B-A3B on Harrysole: the costs of time taken out (run 2026-12-20 to 23, read 2026-12-24)
+
+As pushed by the Harrysole session (auction branch `harrysole-llama-o71-20261218`, `2e904d4`): the questions of trial 63 A, three texts, three
+runs, 666 of 666 answers (`vollstaendig.py`), 0 USD, 11.94 hours in the calls, in three parts (`round63/llama/qwen4-35b-ohne-zeit-lauf.txt`:
+a power failure and one stop by hand). Settings as in trial 62 there (Q4_K_M, CPU only, thinking off, seed = run). No predictions
+were written for this series. The series with the costs of time ran on 18 and 19 December, so the days differ.
+
+`qwen4_ohne_zeit.py` (counts per round in `round63/llama/qwen4-35b-je-runde.json`; second way, asserted: own orders and valid answers
+from the two evaluations of `melden.py`, the worths kept from the JSON of each raw answer; 95 % intervals from drawing rounds again):
+
+| text | with the costs of time: valid | own orders | worths kept | without: valid | own orders | own orders, without less with | worths kept, without less with |
+|---|---|---|---|---|---|---|---|
+| pivot | 221 | 195 (88.2 %) | 205 (92.8 %) | 219 | 198 (90.4 %) | +2.18 (-3.15 to +7.89) | -2.35 (-8.37 to +4.10) |
+| pivot-doppelt | 220 | 185 (84.1 %) | 193 (87.7 %) | 221 | 194 (87.8 %) | +3.69 (-0.40 to +7.80) | +0.06 (-5.07 to +4.37) |
+| ohne-regel | 221 | 205 (92.8 %) | 210 (95.0 %) | 220 | 207 (94.1 %) | +1.33 (-3.93 to +6.45) | -0.93 (-5.65 to +3.65) |
+
+The session's table compared own orders with own orders (+2.2 points under `pivot`); with the costs of time these are three fields
+kept, without them one, so the last column is the comparison of like with like (as in trial 63 A for the eight).
+
+**What this series shows**
+
+- A110. Without the costs of time in the question Qwen4-35B-A3B keeps the worths under the pivot rule in 198 of 219 valid answers, with them in 205 of 221; the difference holds zero (-2.35 points, -8.37 to +4.10), also under twice the payment (+0.06) and with no payment described (-0.93). [Einheit: Anteil der Antworten; Nenner: 219 bis 221 gültige Antworten je Text und Arm; Art: Befund; Vergleich: gleich (dieselben 30 Runden, dieselben Einstellungen, andere Tage)]
+- A111. So for this model, as for the eight, it is not shown that the fields of time cause part of its departures from the worths; an effect of up to about 4 points is not excluded. [Einheit: Anteil der Antworten; Nenner: 219 und 221 gültige Antworten; Art: Grenze; Vergleich: gleich (dieselben 30 Runden, dieselben Einstellungen, andere Tage)]
