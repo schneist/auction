@@ -49,5 +49,5 @@ vorher 2026-12-24 06:10, Sitzung 2 %, Woche 25 %; Start 2026-12-24 06:47 (probe)
 Ende 2026-12-24 06:49, Exit 0; nachher: fehlt
 verbrauch-serie.txt:
 vorher 2026-12-24 06:50, Sitzung 4 %, Woche 25 %; Start 2026-12-24 06:50 (serie)
-Ende 2026-12-24 12:36, Exit 0; nachher: fehlt
+Ende 2026-12-24 12:36, Exit 0; nachher: 2026-12-24 12:51, Sitzung 40 %, Woche 41 %
 Prüfung: 9908 Dateien ohne Fund; Archiv SCRATCH/auction-ablage/agents/round69/harrysole-rest/rest-harrysole.tgz mit 9908 Dateien, 4926 result.json
