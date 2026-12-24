@@ -34,18 +34,20 @@ rest-bid sonnet 472 472 0 0 0 7.0633 8.8
 rest-bid opus 472 472 0 0 0 14.7702 10.8
 rest-bid alle usd 22.8592
 rest-bid vollstaendig.py Exit 0: cost a run, USD: 22.86; 22.86 in all (the sums of total_cost_usd of the results)
-rest-liste haiku 472 8 1 0 0 0.0105 10.2
-rest-liste sonnet 472 13 1 0 0 0.1599 7.5
-rest-liste opus 472 10 1 0 0 0.2406 8.5
-rest-liste alle usd 0.4109
-rest-liste vollstaendig.py Exit 1: missing: haiku run-1: 465, opus run-1: 463, sonnet run-1: 460 ; first: [('haiku', 'klein-1p-kein-rabatt-2-k1-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-2-k2-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-2-k3-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-2-k4-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-3-k0-list-price', 1)]
-serie zusammen usd 44.3893
+rest-liste haiku 472 472 0 0 0 0.5831 9.5
+rest-liste sonnet 472 472 0 0 0 6.0186 6.4
+rest-liste opus 472 472 0 0 0 12.7357 8.4
+rest-liste alle usd 19.3374
+rest-liste vollstaendig.py Exit 0: cost a run, USD: 19.34; 19.34 in all (the sums of total_cost_usd of the results)
+serie zusammen usd 63.3158
 == Läufe (.dauer / .schlaf / .fertig)
 o71-rest-probe2 dauer 106 s, schlaf 0, exit 0
+o71-rest-serie dauer 20755 s, schlaf 0, exit 0
 == Verbrauch
 verbrauch-probe.txt:
 vorher 2026-12-24 06:10, Sitzung 2 %, Woche 25 %; Start 2026-12-24 06:47 (probe)
 Ende 2026-12-24 06:49, Exit 0; nachher: fehlt
 verbrauch-serie.txt:
 vorher 2026-12-24 06:50, Sitzung 4 %, Woche 25 %; Start 2026-12-24 06:50 (serie)
-Prüfung: 7134 Dateien ohne Fund; Archiv SCRATCH/auction-ablage/agents/round69/harrysole-rest/rest-harrysole.tgz mit 7134 Dateien, 3541 result.json
+Ende 2026-12-24 12:36, Exit 0; nachher: fehlt
+Prüfung: 9908 Dateien ohne Fund; Archiv SCRATCH/auction-ablage/agents/round69/harrysole-rest/rest-harrysole.tgz mit 9908 Dateien, 4926 result.json
