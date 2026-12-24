@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 3 of the article (ase knowledge/o71/entwurf-paper1.md, after outline 3e; Figure 1 until 2026-12-24, then Figure 2 for part of that day): per model as called, the share of
+"""The points of Figure 3 of the article, drawn since 2026-12-24 by ase knowledge/o71/abbildung-modelle.py; the drawing here is the earlier one (ase knowledge/o71/entwurf-paper1.md, after outline 3e; Figure 1 until 2026-12-24, then Figure 2 for part of that day): per model as called, the share of
 answers with the buyer's own orders under the pivot rule (x) against the true surplus when all buyers of a round state
 at once, as a share of the optimum (y), with 95 % intervals from drawing the rounds again with replacement.
 

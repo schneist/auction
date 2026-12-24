@@ -5345,6 +5345,7 @@ panel b the 80 large rounds with the queue of trial 40 as a line; 95 % intervals
 replacement. Second way: every point equals its share in Tables 2 to 4 of `tabellen_artikel.py` (asserted; counter-check
 red with the expected reason, one answer left out of x: `x against Table 3`). Since 2026-12-24 drawn with font 17 at a width of 980 (8.3 pt in
 print, before 11); the points and intervals are the same (JSON compared), and no label touches a mark (checked in a browser).
+Since the same day ase `knowledge/o71/abbildung-modelle.py` draws Figure 3 from the points computed here.
 
 **A reading of /usage before a series in the Claude account** (2026-12-19, ase L#84): `round63/lokal-b.sh` starts only with
 `ASE_VERBRAUCH='YYYY-MM-DD HH:MM, Sitzung N %, Woche N %'`, at most 60 minutes old, writes it with start and end to
