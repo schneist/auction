@@ -85,7 +85,7 @@ def main(files):
     t1 = ["| question | model | own orders, with the texts | without | without less with, points (95 %) | median worth stated, %: with | without |", "|---|---|---|---|---|---|---|"]
     t2 = ["| surplus when all buyers of a round state at once, % of the optimum (round-runs) | model | with the texts | without | without less with, points (95 %) |", "|---|---|---|---|---|"]
     t3 = ["| own orders without the texts, % | model | 123 buyers, Harrysole | 472 buyers, cloud session | with the texts: the 123 | the 472 |", "|---|---|---|---|---|---|"]
-    drin, haiku, pivot = [], [], []
+    drin, haiku, pivot, gross = [], [], [], []
     pct = lambda rows: f"{100 * sum(r['honest'] for r in ok(rows)) / len(ok(rows)):.1f}"
     for (g, rule), teil in TEIL.items():
         src = {"g35": k35, "g42": g42, "g45": g45}[g]
@@ -115,11 +115,14 @@ def main(files):
             jn = [j for j in neu["joint"] if j["part"] == teil and j["bidder"] == m]
             jo = [j for j in src["joint"] if j["bidder"] == m and j["rule"] == rule]
             d, lo, hi = flaeche(jn, jo, f"rest-j-{teil}-{m}")
+            if g != "g35":
+                gross.append((abs(d), lo > 0 or hi < 0, f"{name}, {m}"))
             t2.append(f"| {'small' if g == 'g35' else 'large, all 80 rounds'}: {name} | {m} | {anteil(jo):.2f} ({len(jo)}) | {anteil(jn):.2f} ({len(jn)}) | {pm(d)} ({pm(lo)} to {pm(hi)}) |")
     print("\n".join(t1) + "\n\n" + "\n".join(t2) + "\n\n" + "\n".join(t3))
     print("\nprediction, at least 99 % own orders under the pivot rule on the 472: " + "; ".join(f"{m} {h} of {n}, {'held' if h >= .99 * n else 'missed'}" for m, h, n in pivot))
     print(f"prediction, at most 10 points either way: {sum(abs(d) <= 10 for _, _, d in drin)} of {len(drin)}; beyond: " + ("; ".join(f"{n}, {m} {pm(d)}" for n, m, d in drin if abs(d) > 10) or "none"))
     print("prediction, haiku fewer own orders on the 472: " + "; ".join(f"{n} {pm(d)}, {'held' if d < 0 else 'missed'}" for n, d in haiku))
+    print(f"surplus on the large rounds: largest move {max(gross)[0]:.2f} points ({max(gross)[2]}); interval without zero in {sum(x[1] for x in gross)} of {len(gross)} pairs of model and rule")
     bad = [r for r in neu["rows"] if "invalid" in r]
     print(f"answers not valid: {len(bad)} of {len(neu['rows'])}" + "".join(f"; {r['bidder']} {r['case']} {r['run']}: {r['invalid']}" for r in bad))
     for m in CLAUDE:
