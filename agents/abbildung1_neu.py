@@ -9,7 +9,7 @@ Panel a: the 30 small rounds (Table 8 of the article; every model as called that
 the 80 large rounds (Table 2), with the queue of trial 40 (first come, first served at list prices, buyers choosing by
 their true figures; 96.24 % of the optimum over the 80 rounds) as a reference line. x over the valid answers of the
 rounds drawn, y over the round-runs drawn in which every answer is valid (as in the tables). 2000 draws, one generator
-per point, seeded with its name; the interval is the 2.5 % and 97.5 % point. Colour = way of calling (three slots of the
+per point, seeded with its name; the interval is the 2.5 % and 97.5 % point. The font is 17 at a width of 980. Colour = way of calling (three slots of the
 reference palette of the dataviz skill, checked with its validator under all pairs; the contrast warning is met by a
 direct label at every point outside the cluster at 100 / 100).
 
@@ -28,13 +28,16 @@ import tabellen_artikel as ta  # noqa: E402
 FARBE = {"tool": "#257de0", "api": "#f47230", "local": "#00b894"}
 WEG = {"tool": "their providers' tools", "api": "a cloud API", "local": "locally, no text, no reasoning"}
 DRAWS = 2000
-# label placement (dx, dy, anchor) where the default (right of the point, above) would collide; set by looking at the
-# rendered figure
-LAGE = {("a", "nova-pro"): (8, 16, "start"), ("a", "Qwen4-35B-A3B"): (0, 66, "middle"), ("a", "kimi-k2.5"): (8, 14, "start"),
-        ("a", "gpt-oss-120b"): (-8, -6, "end"), ("a", "gemma3-27b"): (-8, 16, "end"),
-        ("b", "nova-pro"): (-8, -6, "end"), ("b", "mistral-large-3"): (8, 16, "start"), ("b", "gpt-oss-120b"): (-8, 16, "end"),
-        ("b", "Qwen4-35B-A3B"): (6, 30, "start")}
-
+# label placement (dx, dy, anchor) from the point; set by looking at the rendered figure. LEITER: from the end of the
+# interval to the label, where the label has to stand away from its point
+LAGE = {("a", "nova-pro"): (-37, 6, "end"), ("a", "mistral-large-3"): (44, -47, "end"), ("a", "qwen3-235b"): (4, 38, "start"),
+        ("a", "glm-5"): (12, 24, "start"), ("a", "gpt-oss-120b"): (28, 101, "start"), ("a", "gemma3-27b"): (8, 124, "start"),
+        ("a", "kimi-k2.5"): (4, -44, "end"), ("a", "deepseek-v3.2"): (10, 55, "start"), ("a", "Qwen4-35B-A3B"): (-72, 64, "start"),
+        ("b", "nova-pro"): (-17, 4, "end"), ("b", "mistral-large-3"): (45, -43, "end"), ("b", "glm-5"): (0, -43, "middle"),
+        ("b", "gpt-oss-120b"): (0, 38, "middle"), ("b", "qwen3-235b"): (19, 6, "start"), ("b", "gemma3-27b"): (21, 6, "start"),
+        ("b", "deepseek-v3.2"): (8, 18, "start"), ("b", "kimi-k2.5"): (-8, -5, "end"), ("b", "Qwen4-35B-A3B"): (-52, 58, "start")}
+LEITER = {("a", "gpt-oss-120b")}
+SCHRIFT = 17  # at a width of 980 this is 8.3 pt in print, as in the other figures
 
 def runde_von(row):
     return row.get("round") or row["case"].rsplit("-k", 1)[0]
@@ -110,50 +113,53 @@ def pruefen(out):
 
 
 def svg(out, queue):
-    W, H, PW, PH, L, T = 980, 470, 380, 330, 70, 50
+    W, H, PW, PH, L, T = 980, 660, 420, 500, 72, 42
     xmin, xmax, ymin, ymax = 0, 102, 10, 102
     def sx(panel, v):
-        return L + (0 if panel == "a" else PW + 90) + (v - xmin) / (xmax - xmin) * PW
+        return L + (0 if panel == "a" else PW + 52) + (v - xmin) / (xmax - xmin) * PW
     def sy(v):
         return T + (ymax - v) / (ymax - ymin) * PH
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="DejaVu Sans, Arial, sans-serif" font-size="11">',
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="DejaVu Sans, Arial, sans-serif" font-size="{SCHRIFT}">',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>']
     for panel, titel in (("a", "a  Small rounds (74 buyers)"), ("b", "b  Large rounds (595 buyers)")):
         x0 = sx(panel, 0)
-        s.append(f'<text x="{x0}" y="{T - 22}" font-size="13" font-weight="bold" fill="#191919">{titel}</text>')
+        s.append(f'<text x="{x0}" y="{T - 16}" font-size="19" font-weight="bold" fill="#191919">{titel}</text>')
         for v in range(0, 101, 20):
             s.append(f'<line x1="{sx(panel, v):.1f}" y1="{sy(ymin):.1f}" x2="{sx(panel, v):.1f}" y2="{sy(ymax):.1f}" stroke="#e5e5e5" stroke-width="1"/>')
-            s.append(f'<text x="{sx(panel, v):.1f}" y="{sy(ymin) + 16:.1f}" text-anchor="middle" fill="#666666">{v}</text>')
+            s.append(f'<text x="{sx(panel, v):.1f}" y="{sy(ymin) + 21:.1f}" text-anchor="middle" fill="#666666">{v}</text>')
         for v in range(10, 101, 10):
             s.append(f'<line x1="{sx(panel, 0):.1f}" y1="{sy(v):.1f}" x2="{sx(panel, 100):.1f}" y2="{sy(v):.1f}" stroke="#e5e5e5" stroke-width="1"/>')
-            s.append(f'<text x="{sx(panel, 0) - 6:.1f}" y="{sy(v) + 4:.1f}" text-anchor="end" fill="#666666">{v}</text>')
-        s.append(f'<text x="{sx(panel, 50):.1f}" y="{sy(ymin) + 34:.1f}" text-anchor="middle" fill="#191919">answers with the buyer\'s own orders, pivot rule (%)</text>')
-        s.append(f'<text transform="translate({sx(panel, 0) - 42:.1f},{sy(55):.1f}) rotate(-90)" text-anchor="middle" fill="#191919">surplus, all buyers at once (% of optimum)</text>')
+            s.append(f'<text x="{sx(panel, 0) - 6:.1f}" y="{sy(v) + 6:.1f}" text-anchor="end" fill="#666666">{v}</text>')
+        s.append(f'<text x="{sx(panel, 50):.1f}" y="{sy(ymin) + 46:.1f}" text-anchor="middle" fill="#191919">buyer\'s own orders stated, % of answers</text>')
+        if panel == "a":
+            s.append(f'<text transform="translate({sx(panel, 0) - 50:.1f},{sy(55):.1f}) rotate(-90)" text-anchor="middle" fill="#191919">surplus, all buyers at once, % of the optimum</text>')
     yq = sy(queue)
     s.append(f'<line x1="{sx("b", 0):.1f}" y1="{yq:.1f}" x2="{sx("b", 100):.1f}" y2="{yq:.1f}" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>')
-    s.append(f'<text x="{sx("b", 2):.1f}" y="{yq + 14:.1f}" fill="#666666">queue at list prices, true figures ({queue:.2f})</text>')
+    s.append(f'<text x="{sx("b", 2):.1f}" y="{yq + 19:.1f}" fill="#666666">queue, true figures ({queue:.2f})</text>')
     for p in out:
         c = FARBE[p["weg"]]
         s.append(f'<line x1="{sx(p["panel"], p["x_lo"]):.1f}" y1="{sy(p["y"]):.1f}" x2="{sx(p["panel"], p["x_hi"]):.1f}" y2="{sy(p["y"]):.1f}" stroke="{c}" stroke-width="1.5" opacity="0.7"/>')
         s.append(f'<line x1="{sx(p["panel"], p["x"]):.1f}" y1="{sy(p["y_lo"]):.1f}" x2="{sx(p["panel"], p["x"]):.1f}" y2="{sy(p["y_hi"]):.1f}" stroke="{c}" stroke-width="1.5" opacity="0.7"/>')
     for p in out:
         c = FARBE[p["weg"]]
-        s.append(f'<circle cx="{sx(p["panel"], p["x"]):.1f}" cy="{sy(p["y"]):.1f}" r="4.5" fill="{c}" stroke="#ffffff" stroke-width="2"/>')
+        s.append(f'<circle cx="{sx(p["panel"], p["x"]):.1f}" cy="{sy(p["y"]):.1f}" r="5.5" fill="{c}" stroke="#ffffff" stroke-width="2"/>')
     # labels: the cluster at 100 / 100 once per panel, every other point by name
     for panel in ("a", "b"):
         voll = [p["name"] for p in out if p["panel"] == panel and p["x"] >= 99 and p["y"] >= 99.9]
-        s.append(f'<text x="{sx(panel, 100) - 9:.1f}" y="{sy(100) + 4:.1f}" text-anchor="end" fill="#191919">{len(voll)} arms of the providers\' tools</text>')
+        s.append(f'<text x="{sx(panel, 100) - 12:.1f}" y="{sy(100) + 6:.1f}" text-anchor="end" fill="#191919">{len(voll)} arms</text>')
     for p in sorted(out, key=lambda q: -q["y"]):
         if p["x"] >= 99 and p["y"] >= 99.9:
             continue
         dx, dy, anchor = LAGE.get((p["panel"], p["name"]), (8, -6, "start"))
+        if (p["panel"], p["name"]) in LEITER:
+            s.append(f'<line x1="{sx(p["panel"], p["x"]):.1f}" y1="{sy(p["y_lo"]) + 2:.1f}" x2="{sx(p["panel"], p["x"]) + dx - 4:.1f}" y2="{sy(p["y"]) + dy - 7:.1f}" stroke="#666666" stroke-width="1"/>')
         s.append(f'<text x="{sx(p["panel"], p["x"]) + dx:.1f}" y="{sy(p["y"]) + dy:.1f}" text-anchor="{anchor}" fill="#191919">{p["name"]}</text>')
-    ky = H - 22
+    ky = H - 16
     kx = L
     for weg in ("tool", "api", "local"):
-        s.append(f'<circle cx="{kx}" cy="{ky - 4}" r="4.5" fill="{FARBE[weg]}" stroke="#ffffff" stroke-width="2"/>')
+        s.append(f'<circle cx="{kx}" cy="{ky - 6}" r="5.5" fill="{FARBE[weg]}" stroke="#ffffff" stroke-width="2"/>')
         s.append(f'<text x="{kx + 10}" y="{ky}" fill="#191919">called through {WEG[weg]}</text>' if weg != "local" else f'<text x="{kx + 10}" y="{ky}" fill="#191919">{WEG[weg]}</text>')
-        kx += 260
+        kx += {"tool": 348, "api": 252, "local": 0}[weg]
     s.append("</svg>")
     return "\n".join(s) + "\n"
 
