@@ -29,13 +29,17 @@ rest-pivot sonnet 472 472 0 0 0 4.1594 2.6
 rest-pivot opus 472 472 0 0 0 7.7396 3.3
 rest-pivot alle usd 12.1422
 rest-pivot vollstaendig.py Exit 0: cost a run, USD: 12.14; 12.14 in all (the sums of total_cost_usd of the results)
-rest-bid haiku 472 44 0 0 0 0.0936 17.9
-rest-bid sonnet 472 89 1 0 0 1.3197 8.8
-rest-bid opus 472 63 1 0 0 1.9626 11.5
-rest-bid alle usd 3.3758
-rest-bid vollstaendig.py Exit 1: missing: haiku run-1: 428, opus run-1: 410, sonnet run-1: 384 ; first: [('haiku', 'klein-1p-grosser-rabatt-0-k0-pay-as-bid', 1), ('haiku', 'klein-1p-grosser-rabatt-0-k1-pay-as-bid', 1), ('haiku', 'klein-1p-grosser-rabatt-0-k2-pay-as-bid', 1), ('haiku', 'klein-1p-grosser-rabatt-0-k3-pay-as-bid', 1), ('haiku', 'klein-1p-grosser-rabatt-0-k4-pay-as-bid', 1)]
-rest-liste nicht begonnen
-serie zusammen usd 24.4950
+rest-bid haiku 472 472 0 0 0 1.0257 17.7
+rest-bid sonnet 472 472 0 0 0 7.0633 8.8
+rest-bid opus 472 472 0 0 0 14.7702 10.8
+rest-bid alle usd 22.8592
+rest-bid vollstaendig.py Exit 0: cost a run, USD: 22.86; 22.86 in all (the sums of total_cost_usd of the results)
+rest-liste haiku 472 8 1 0 0 0.0105 10.2
+rest-liste sonnet 472 13 1 0 0 0.1599 7.5
+rest-liste opus 472 10 1 0 0 0.2406 8.5
+rest-liste alle usd 0.4109
+rest-liste vollstaendig.py Exit 1: missing: haiku run-1: 465, opus run-1: 463, sonnet run-1: 460 ; first: [('haiku', 'klein-1p-kein-rabatt-2-k1-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-2-k2-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-2-k3-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-2-k4-list-price', 1), ('haiku', 'klein-1p-kein-rabatt-3-k0-list-price', 1)]
+serie zusammen usd 44.3893
 == Läufe (.dauer / .schlaf / .fertig)
 o71-rest-probe2 dauer 106 s, schlaf 0, exit 0
 == Verbrauch
@@ -44,4 +48,4 @@ vorher 2026-12-24 06:10, Sitzung 2 %, Woche 25 %; Start 2026-12-24 06:47 (probe)
 Ende 2026-12-24 06:49, Exit 0; nachher: fehlt
 verbrauch-serie.txt:
 vorher 2026-12-24 06:50, Sitzung 4 %, Woche 25 %; Start 2026-12-24 06:50 (serie)
-Prüfung: 4626 Dateien ohne Fund; Archiv SCRATCH/auction-ablage/agents/round69/harrysole-rest/rest-harrysole.tgz mit 4626 Dateien, 2290 result.json
+Prüfung: 7134 Dateien ohne Fund; Archiv SCRATCH/auction-ablage/agents/round69/harrysole-rest/rest-harrysole.tgz mit 7134 Dateien, 3541 result.json
