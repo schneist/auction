@@ -117,6 +117,11 @@ def saetze():
     neon_p, faelle, alle = eig(gem[HIGH], HIGH, P)[1], len(gem[HIGH]["rows"]), len(gem[LOW]["rows"])
     fuenf = [eig(d, m, P) for d in (mit, ohne) for m in CLAUDE] + [eig(gem[m], m, P) for m in (LOW, HIGH)]
     c69, p69, l69, a69, bc69, d69 = (lies(f"round69/{x}.json.gz") for x in ("kontrollen", "g42", "g45", "vertraege-A", "vertraege-BC", "vertraege-D"))
+    rest = lies("round69/rest.json.gz")
+    r64 = [r for r in rest["rows"] if r["bidder"] == "opus" and r["part"] == "rest-pivot"]
+    voll = lambda m, r, alt: tuple(x + y for x, y in zip(eig(alt, m, r), eig(rest, m, r, lambda z: z["part"] != "klein-bid")))  # 16 + 64 rounds
+    opt80 = lambda r: [f"{100 * sum(j['surplus'] for j in js) / sum(j['honestSurplus'] for j in js):.2f}" for js in ([j for j in rest["joint"] if j["bidder"] == m and j["rule"] == r and j["part"] != "klein-bid"] for m in CLAUDE)]
+    assert len([j for j in rest["joint"] if j["bidder"] == "haiku" and j["rule"] == P and j["surplus"] == j["honestSurplus"]]) == 80 and set(opt80(P)) == {"100.00"}
     denken = [(r["thinkingTokens"], r["case"]) for r in lies("round69/denken63.json.gz") if r["bidder"] == "opus" and not r["case"].endswith(OR)]
     kleinfall = {r["case"] for r in ohne["rows"]}
     ohne_denken = [[t == 0 for t, c in denken if (c in kleinfall) == k] for k in (True, False)]
@@ -169,7 +174,10 @@ def saetze():
         ("6.1", f"gemini-hydrogen-low is at the best level in {paar(*schieb[LOW])} answers there ({paar(*skala[LOW]).split(' of ')[0]} under the scaled payments), "
                 f"gemini-neon-high in {paar(*schieb[HIGH])} ({paar(*skala[HIGH])})"),
         ("6.4", f"under the pivot rule in {ein(eig(ohne, m, P)[0] for m in CLAUDE)} of {ein(eig(ohne, m, P)[1] for m in CLAUDE)} answers each on the small rounds and in "
-                f"{ein(eig(og, m, P)[0] for m in CLAUDE)} of {ein(eig(og, m, P)[1] for m in CLAUDE)} each on {len({runde(r) for r in og['rows']})} large rounds. The other"),
+                f"{ein(voll(m, P, og)[0] for m in CLAUDE)} of {ein(voll(m, P, og)[1] for m in CLAUDE)} each on the large ones. The other"),
+        ("6.4", f"in {voll('haiku', PAY, p69)[0]} of {voll('haiku', PAY, p69)[1]} answers under pay-as-bid ({eig(g42, 'haiku', PAY)[0]} of {eig(g42, 'haiku', PAY)[1]} with them) and in "
+                f"{voll('haiku', LIST, l69)[0]} of {voll('haiku', LIST, l69)[1]} under list prices ({eig(g45, 'haiku', LIST)[0]})"),
+        ("6.1", f"under pay-as-bid they reach {reihe(opt80(PAY))} % and under list prices {reihe(opt80(LIST))} %"),
         ("6.3", f"under the pivot rule in all {sum(x for x, _ in g_alle)} cases"),
         ("6.3", f"(mean stated worth {reihe(f'{mitte(d, m, PAY, statistics.mean):.1f}' for d, m in werkzeug)} % of the true worth) and lose "
                 f"{spanne(sorted(verl_bid, key=float)[::len(verl_bid) - 1])} % of the surplus in one run"),
@@ -178,7 +186,7 @@ def saetze():
                 f"{spanne(sorted(verl_lst, key=float)[::len(verl_lst) - 1])} % is lost (gemini-hydrogen-low: {verl_lst[3]} %)"),
         ("6.3", f"({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements)"),
         ("Figure 3", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
-        ("6.4", f"{sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and {sum(ohne_denken[1])} of {len(ohne_denken[1])} on the large ones have no reasoning tokens"),
+        ("6.4", f"{sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and {sum(ohne_denken[1])} of {len(ohne_denken[1])} on 16 large ones have no reasoning tokens, on the other {len({runde(r) for r in r64})} large rounds {sum(r['thinkingTokens'] == 0 for r in r64)} of {len(r64)}"),
         ("6.4", f"states its own orders in {eig(ohne, 'opus', OR)[0]} of {opus_n} answers ({eig(mit, 'opus', OR)[0]} with them) and gemini-neon-high for "
                 f"{neon_eig} of the {neon_n} buyers it reached"),
         ("6.4", f"(opus a mean {reihe(f'{x:.1f}' for x in gruppen)} % in the two groups of rounds, no answer with a gain;"),

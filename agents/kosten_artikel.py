@@ -24,6 +24,7 @@ SERIES = [
     ("Tool's text and guidelines replaced, in the other account (Section 6.4)", CLAUDE, ["round63/harrysole/melden-klein.json.gz", "round63/harrysole/melden-gross.json.gz"], None, "list", []),
     ("Without the tool's text and guidelines: controls, two rules on 16 large rounds, contracts (S8)", CLAUDE,
      [f"round69/{x}.json.gz" for x in ("kontrollen", "g42", "g45", "vertraege-A", "vertraege-BC", "vertraege-D")], None, "list", []),
+    ("Without the tool's text and guidelines: the other 64 large rounds, three rules, and pay-as-bid on the small rounds (S13)", CLAUDE, ["round69/rest.json.gz"], None, "list", []),
     ("Small rounds: pay-as-bid (Table 9)", CLAUDE, ["round35/serie.json"], None, "list", [("v35.tgz", "v35/serie/")], "pay-as-bid"),
     ("Section 6.5.3: arms A to D", CLAUDE, ["round67/serie-A.json.gz", "round67/serie-BC.json.gz", "round67/serie-D.json.gz"], None, "list",
      [("v67.tgz", "serie/A/"), ("v67.tgz", "serie/BC/"), ("v67.tgz", "serie/D/")]),
