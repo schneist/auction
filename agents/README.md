@@ -7368,6 +7368,11 @@ a probe of 2 questions and before the series. Settings as in trial 62 there, wit
 | pivot | 98.61 | 92.17 | +6.45 (+0.40 to +14.29) | 28 |
 | pivot-doppelt | 89.97 | 82.57 | +7.40 (-6.57 to +23.66) | 30 |
 
+| text | reasoning on, surplus, % | off, run 1 | run 2 | run 3 | rounds of each run |
+|---|---|---|---|---|---|
+| pivot | 98.61 | 94.71 | 98.10 | 83.68 | 28, 28, 28 |
+| pivot-doppelt | 89.97 | 90.65 | 80.08 | 76.58 | 30, 29, 29 |
+
 | text | reasoning on: worth stated below 5 % of the true one | reasoning off |
 |---|---|---|
 | pivot | 5 of 72 | 1 of 221 |
@@ -7380,6 +7385,6 @@ raw answers: 148, own orders as stored; at the limit of 2048 tokens of reasoning
 
 - A117. With its built-in reasoning on and ended after 2048 tokens, Qwen4-35B-A3B states the own orders under the pivot rule in 59 of 72 valid answers (195 of 221 with it off) and under twice the payment in 56 of 74 (185 of 220); both intervals of the difference hold zero (-7.87 points, -17.81 to +1.96; -8.42, -19.86 to +2.19). [Einheit: Antworten; Nenner: 72 und 74 gültige Antworten gegen 221 und 220; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
 - A118. The median stated worth stays at 100.0 % under twice the payment, where about 50 % is best, so the reasoning did not lead most answers to the best level. [Einheit: Antworten; Nenner: 74 gültige Antworten; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
-- A119. The surplus with all buyers of a round stating at once is higher with the reasoning on under the pivot rule, 98.61 against 92.17 % of the optimum on the same 28 rounds (+6.45 points, +0.40 to +14.29), and under twice the payment the interval holds zero (+7.40, -6.57 to +23.66); this was calculated after the results were known and no prediction names it. [Einheit: Anteil am besten Überschuss; Nenner: 28 und 30 Runden; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
+- A119. The surplus with all buyers of a round stating at once is higher with the reasoning on under the pivot rule, 98.61 against 92.17 % of the optimum on the same 28 rounds (+6.45 points, +0.40 to +14.29), and under twice the payment the interval holds zero (+7.40, -6.57 to +23.66); the three runs without reasoning reach 94.71, 98.10 and 83.68 % under the pivot rule there, so most of the +6.45 comes from the third, and it is not read as an effect of the reasoning; this was calculated after the results were known and no prediction names it. [Einheit: Anteil am besten Überschuss; Nenner: 28 und 30 Runden; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
 - A120. All 148 answers reached the limit of 2048 tokens, so the series measures reasoning cut off by the server; without the limit neither of 2 probe questions had an answer after 12000 tokens. What reasoning to its own end would change is not measured. [Einheit: Antworten; Nenner: 148 Antworten und 2 Probefragen; Art: Grenze; Vergleich: keiner]
 - A121. Of the 3 readings written before the calls, the one that came by the points is the counter-assumption, both texts at most 10 points from the series without reasoning; the intervals reach -17.81 and -19.86, so neither a change nor its absence is shown. [Einheit: Antworten; Nenner: 72 und 74 gültige Antworten; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]

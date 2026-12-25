@@ -6,7 +6,7 @@ model with it off (trial 62): the 30 small rounds, the pivot rule and twice its 
 
 Own orders of the valid answers; the difference in points over the buyers with a valid answer in both arms, with 95 % intervals from
 drawing the rounds again (intervalle.py); the surplus when all buyers of a round state at once, over the rounds with every answer
-valid in both. Order and predictions: ase LLAMA_O71_20261217.md, Nachtrag 4, before the first call. Second way (L#27), asserted:
+valid in both, and the same per run of the series without reasoning. Order and predictions: ase LLAMA_O71_20261217.md, Nachtrag 4, before the first call. Second way (L#27), asserted:
 own orders and differences are those the session on the author's computer computed with its own script (vergleich_denken.py there).
 --roh: own orders once more from the JSON of each raw answer without melden.py, and how many answers reached the limit of the
 reasoning; FRAGEN holds the cases.json of the small rounds (v35/fragen on branch rohdaten), SERIE is the folder above qwen4-35b-denken2048/. --readme: the tables stand there as printed (L#53).
@@ -56,6 +56,7 @@ def main(argv):
     an, aus = lies(AN), lies(AUS)
     t = ["| text | reasoning on: own orders | reasoning off: own orders | on less off, points (95 %) | buyers | median worth stated, %: on | off |", "|---|---|---|---|---|---|---|"]
     u = ["| text | surplus, % of the optimum: reasoning on | off, same rounds | on less off, points (95 %) | rounds |", "|---|---|---|---|---|"]
+    je = ["| text | reasoning on, surplus, % | off, run 1 | run 2 | run 3 | rounds of each run |", "|---|---|---|---|---|---|"]
     n = ["| text | reasoning on: worth stated below 5 % of the true one | reasoning off |", "|---|---|---|"]
     for text in TEXTE:
         a, b = ([r for r in d["rows"] if r["rule"] == text and "invalid" not in r] for d in (an, aus))
@@ -82,8 +83,12 @@ def main(argv):
                  sum(j["surplus"] for j in jb if j["round"] == k), sum(j["honestSurplus"] for j in jb if j["round"] == k)] for k in rr}
         e = paar(s, iv.draws(len(s)))
         m = np.array(list(s.values()), float).sum(0)
+        l = {i: [j for j in jb if j["round"] in rr and j["run"] == f"run-{i}"] for i in (1, 2, 3)}
+        assert sum(j["surplus"] for x in l.values() for j in x) == m[2]
+        je.append(f"| {text} | {100 * m[0] / m[1]:.2f} | " + " | ".join(f"{100 * sum(j['surplus'] for j in x) / sum(j['honestSurplus'] for j in x):.2f}" for x in l.values())
+                 + " | " + ", ".join(str(len(x)) for x in l.values()) + " |")
         u.append(f"| {text} | {100 * m[0] / m[1]:.2f} | {100 * m[2] / m[3]:.2f} | {iv.pm(e)} | {len(rr)} |")
-    print("\n".join(t) + "\n\n" + "\n".join(u) + "\n\n" + "\n".join(n))
+    print("\n".join(t) + "\n\n" + "\n".join(u) + "\n\n" + "\n".join(je) + "\n\n" + "\n".join(n))
     print(f"\nanswers {len(an['rows'])}, not valid {sum('invalid' in r for r in an['rows'])}")
     if roh:
         rounds = {r["id"]: r for r in json.loads((roh[0] / "cases.json").read_text())["rounds"]}
@@ -100,7 +105,7 @@ def main(argv):
                 assert own == r["honest"], ("raw answer", r["case"], txt[:300], true)
         print(f"raw answers: {len(an['rows'])}, own orders as stored; at the limit of 2048 tokens of reasoning: {voll}")
     if readme:
-        missing = [x for x in t + u + n if x not in readme.read_text()]
+        missing = [x for x in t + u + je + n if x not in readme.read_text()]
         print(f"README: {len(missing)} lines missing, first {missing[0]}" if missing else "README: the tables stand there as printed")
         return 1 if missing else 0
     return 0
