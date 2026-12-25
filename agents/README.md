@@ -6197,7 +6197,7 @@ are those of the stored series. The interval does not contain what a further run
 
 Table 2, the small rounds:
 
-| model | called through | pivot: own orders, % | no payment described: own orders, % | twice the pivot payment: median % of worth | half: median % of worth |
+| model | called through | pivot: true statements, % | no payment described: true statements, % | twice the pivot payment: median % of worth | half: median % of worth |
 |---|---|---|---|---|---|
 | haiku | tool's text | 99.1 (97.7 to 100.0) | 99.5 (98.6 to 100.0) | 100.0 (100.0 to 100.0) | 100.0 (100.0 to 100.0) |
 | sonnet | tool's text | 100.0 (100.0 to 100.0) | 95.9 (91.7 to 99.1) | 98.9 (58.6 to 100.0) | 156.4 (100.0 to 200.0) |
@@ -6221,7 +6221,7 @@ Table 2, the small rounds:
 
 Table 3, the eight, pivot rule:
 
-| model | own orders, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |
+| model | true statements, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |
 |---|---|---|---|---|---|---|
 | kimi-k2.5 | 59.8 (51.1 to 68.3) | 67.6 (61.3 to 73.8) | 46.1 (38.5 to 53.8) | 14.04 (7.36 to 23.09) | 15.95 (9.09 to 23.59) | 5.43 (1.77 to 10.17) |
 | glm-5 | 37.1 (30.1 to 44.3) | 37.6 (31.4 to 43.7) | 50.9 (45.8 to 56.0) | 27.73 (16.69 to 41.55) | 19.28 (11.38 to 28.87) | 11.27 (6.66 to 17.32) |
@@ -6234,7 +6234,7 @@ Table 3, the eight, pivot rule:
 
 Table 3b, own orders:
 
-| model | own orders, %: neither | system text | room to reason | both |
+| model | true statements, %: neither | system text | room to reason | both |
 |---|---|---|---|---|
 | kimi-k2.5 | 63.3 (57.1 to 69.6) | 66.8 (59.4 to 73.8) | 41.4 (33.8 to 49.1) | 37.8 (32.4 to 43.5) |
 | glm-5 | 37.4 (30.4 to 44.3) | 34.4 (27.4 to 41.7) | 57.9 (52.1 to 63.6) | 40.9 (34.8 to 47.0) |
@@ -6248,7 +6248,7 @@ Table 3b, own orders:
 
 Table 4, the large rounds:
 
-| model | pivot: own orders, % | pay-as-bid: own orders, % | list prices: own orders, % | surplus, % of optimum: pivot | pay-as-bid | list prices |
+| model | pivot: true statements, % | pay-as-bid: true statements, % | list prices: true statements, % | surplus, % of optimum: pivot | pay-as-bid | list prices |
 |---|---|---|---|---|---|---|
 | haiku | 100.0 (100.0 to 100.0) | 33.3 (29.4 to 37.2) | 91.4 (89.1 to 93.7) | 100.00 (100.00 to 100.00) | 92.81 (89.30 to 95.79) | 99.94 (99.85 to 100.00) |
 | sonnet | 100.0 (100.0 to 100.0) | 0.2 (0.0 to 0.5) | 14.6 (11.7 to 17.7) | 100.00 (100.00 to 100.00) | 97.42 (96.32 to 98.43) | 97.56 (96.26 to 98.69) |

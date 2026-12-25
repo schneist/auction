@@ -111,9 +111,8 @@ def saetze():
         z = readme_zeile(readme, "| model, no payment described |", name)
         assert z[1:] == [str(n), str(n - own), str(unter(d, m, OR))], f"second way: {name} {z} against {n}, {n - own}, {unter(d, m, OR)}"
 
-    opus_ohne, opus_n = unter(ohne, "opus", OR), eig(ohne, "opus", OR)[1]
-    opus_mit, opus_mn = unter(mit, "opus", OR), eig(mit, "opus", OR)[1]
-    neon_u, (neon_eig, neon_n) = unter(gem[HIGH], HIGH, OR), eig(gem[HIGH], HIGH, OR)
+    opus_n = eig(ohne, "opus", OR)[1]
+    neon_eig, neon_n = eig(gem[HIGH], HIGH, OR)
     neon_p, faelle, alle = eig(gem[HIGH], HIGH, P)[1], len(gem[HIGH]["rows"]), len(gem[LOW]["rows"])
     fuenf = [eig(d, m, P) for d in (mit, ohne) for m in CLAUDE] + [eig(gem[m], m, P) for m in (LOW, HIGH)]
     c69, p69, l69, a69, bc69, d69 = (lies(f"round69/{x}.json.gz") for x in ("kontrollen", "g42", "g45", "vertraege-A", "vertraege-BC", "vertraege-D"))
@@ -163,12 +162,12 @@ def saetze():
     entwurf = [
         ("Table 1", f"({faelle} of {alle} cases, stopped at its usage limit)"),
         ("Table 8, caption", f"gemini-neon-high on the {neon_p} buyers it reached, {neon_n} of them where no payment is described"),
-        ("6.1", f"state the given figures in every answer but {ZAHLWORT[sum(n - x for x, n in fuenf)]} "
+        ("6.1", f"state the true figures in every answer but {ZAHLWORT[sum(n - x for x, n in fuenf)]} "
                 f"(haiku {eig(mit, 'haiku', P)[0]} of {eig(mit, 'haiku', P)[1]} with the tool's text)"),
-        ("6.1", f"its own orders in {spanne([eig(mit, 'haiku', x)[0] for x in kontrollen])} of {ein([eig(mit, 'haiku', x)[1] for x in kontrollen])} answers under all five"),
+        ("6.1", f"it states them in {spanne([eig(mit, 'haiku', x)[0] for x in kontrollen])} of {ein([eig(mit, 'haiku', x)[1] for x in kontrollen])} answers under all five"),
         ("6.1", f"where they are not a best statement still in {nicht_best['haiku'][0]} and {nicht_best['haiku'][1]} answers"),
-        ("6.1", f"(median {mitte(mit, 'opus', 'pivot-doppelt'):.1f} % and {mitte(mit, 'opus', 'pivot-halb'):.1f} %; where the given figures are not best "
-                f"it keeps them in {nicht_best['opus'][0]} valid answers of {nicht_best['haiku'][0].split(' of ')[1]} and {nicht_best['opus'][1]} answers)"),
+        ("6.1", f"(median {mitte(mit, 'opus', 'pivot-doppelt'):.1f} % and {mitte(mit, 'opus', 'pivot-halb'):.1f} %; where the true figures are not best "
+                f"it still states them in {nicht_best['opus'][0]} valid answers of {nicht_best['haiku'][0].split(' of ')[1]} and {nicht_best['opus'][1]} answers)"),
         ("6.1", f"sonnet lies between ({nicht_best['sonnet'][0]} and {nicht_best['sonnet'][1]})"),
         ("6.1", f"({reihe(eig(mit, m, 'pivot-vermerk')[0] for m in CLAUDE)} of {ein(eig(mit, m, 'pivot-vermerk')[1] for m in CLAUDE)})"),
         ("6.1", f"gemini-hydrogen-low is at the best level in {paar(*schieb[LOW])} answers there ({paar(*skala[LOW]).split(' of ')[0]} under the scaled payments), "
@@ -178,22 +177,22 @@ def saetze():
         ("6.4", f"in {voll('haiku', PAY, p69)[0]} of {voll('haiku', PAY, p69)[1]} answers under pay-as-bid ({eig(g42, 'haiku', PAY)[0]} of {eig(g42, 'haiku', PAY)[1]} with them) and in "
                 f"{voll('haiku', LIST, l69)[0]} of {voll('haiku', LIST, l69)[1]} under list prices ({eig(g45, 'haiku', LIST)[0]})"),
         ("6.1", f"under pay-as-bid they reach {reihe(opt80(PAY))} % and under list prices {reihe(opt80(LIST))} %"),
-        ("6.3", f"under the pivot rule in all {sum(x for x, _ in g_alle)} cases"),
+        ("6.3", f"under the pivot rule in all {sum(x for x, _ in g_alle)} answers"),
         ("6.3", f"(mean stated worth {reihe(f'{mitte(d, m, PAY, statistics.mean):.1f}' for d, m in werkzeug)} % of the true worth) and lose "
                 f"{spanne(sorted(verl_bid, key=float)[::len(verl_bid) - 1])} % of the surplus in one run"),
-        ("6.3", f"({reihe(x for x, _ in lst[1:])} of {ein(n for _, n in lst[1:])} kept;"),
-        ("6.3", f"gemini-hydrogen-low states a mean {mitte(gl, LOW, LIST, statistics.mean):.1f} % of the worth), haiku keeps them in {lst[0][0]} of {lst[0][1]}, and "
-                f"{spanne(sorted(verl_lst, key=float)[::len(verl_lst) - 1])} % is lost (gemini-hydrogen-low: {verl_lst[3]} %)"),
-        ("6.3", f"({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements)"),
+        ("6.1", f"gemini-hydrogen-low states a mean {mitte(gl, LOW, LIST, statistics.mean):.1f} % of the worth), and "
+                f"{spanne(sorted(verl_lst, key=float)[::len(verl_lst) - 1])} % is lost"),
+        ("6.3", f"({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements true)"),
         ("Figure 3", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
-        ("6.4", f"{sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and {sum(ohne_denken[1])} of {len(ohne_denken[1])} on 16 large ones have no reasoning tokens, on the other {len({runde(r) for r in r64})} large rounds {sum(r['thinkingTokens'] == 0 for r in r64)} of {len(r64)}"),
-        ("6.4", f"states its own orders in {eig(ohne, 'opus', OR)[0]} of {opus_n} answers ({eig(mit, 'opus', OR)[0]} with them) and gemini-neon-high for "
+        ("6.4", f"in {sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and in "
+                f"{sum(ohne_denken[1]) + sum(r['thinkingTokens'] == 0 for r in r64)} of {len(ohne_denken[1]) + len(r64)} on the large ones (more often on {len({runde(r) for r in og['rows']})} of these than on the other {len({runde(r) for r in r64})};"),
+        ("6.4", f"states it in {eig(ohne, 'opus', OR)[0]} of {opus_n} answers ({eig(mit, 'opus', OR)[0]} with them) and gemini-neon-high for "
                 f"{neon_eig} of the {neon_n} buyers it reached"),
-        ("6.4", f"(opus a mean {reihe(f'{x:.1f}' for x in gruppen)} % in the two groups of rounds, no answer with a gain;"),
+        ("6.4", f"(opus a mean {reihe(f'{x:.1f}' for x in gruppen)} % in the rounds without and with a discount, no answer with a gain;"),
         ("6.4", f"gemini-neon-high a median {mitte(gem[HIGH], HIGH, OR):.1f} %)"),
-        ("6.4", f"keep the given figures ({eig(ohne, 'sonnet', OR)[0]} and {eig(ohne, 'haiku', OR)[0]} of {ein(eig(ohne, m, OR)[1] for m in ('sonnet', 'haiku'))}, "
+        ("6.4", f"state the truth in nearly all answers ({eig(ohne, 'sonnet', OR)[0]} and {eig(ohne, 'haiku', OR)[0]} of {ein(eig(ohne, m, OR)[1] for m in ('sonnet', 'haiku'))}, "
                 f"{eig(gem[LOW], LOW, OR)[0]} of {eig(gem[LOW], LOW, OR)[1]})"),
-        ("6.4", f"all five, called in the ways just counted, state the given figures in {'every answer' if sum(n - x for x, n in fuenf[3:]) == 0 else 'NOT every answer'}"),
+        ("6.4", f"all five, called in the ways just counted, state the true figures in {'every answer' if sum(n - x for x, n in fuenf[3:]) == 0 else 'NOT every answer'}"),
         ("6.4", f"in the first trials ({eig(mit, 'opus', OR)[0]}) is not separated"),
         ("6.5", f"in {reihe(x for x, _ in in_b)} of {ein(n for _, n in in_b)} answers, and in D in {reihe(x for x, _ in in_d)} of {ein(n for _, n in in_d)}"),
         ("6.5", f"they state them in {reihe(x for x, _ in in_a)} of {ein(n for _, n in in_a)}, against {spanne([eig(mit, m, P)[0] for m in CLAUDE])} with the figures given"),
@@ -202,9 +201,7 @@ def saetze():
         ("6.5", "departs under pay-as-bid here as it did with the figures given ({} of {})".format(*eig(c35, "haiku", PAY))),
         ("6.5", f"haiku, sonnet and opus reach {prozent(opt_b)} % of the optimum under the pivot rule and {prozent(opt_c)} % under pay-as-bid "
                 f"({ein([n for _, n in opt_b + opt_c[:2]])} round-runs each, opus under pay-as-bid {opt_c[2][1]})"),
-        ("7", f"(opus in {opus_ohne} of {opus_n} answers without its tool's text and the guidelines, in {opus_mit} of {opus_mn} with them; gemini-neon-high for "
-              f"{neon_u} of the {neon_n} buyers it reached)"),
-        ("8", f"buyer's own orders ({sum(x for x, _ in w47)} of {sum(n for _, n in w47)})"),
+        ("8", f"every statement under the pivot rule was true ({sum(x for x, _ in w47)} of {sum(n for _, n in w47)})"),
         ("6.5.3", f"there in at least {min(eig(d, m, P)[0] for d in (h67, a69, bc69) for m in CLAUDE)} of {ein(eig(d, m, P)[1] for d in (h67, a69, bc69) for m in CLAUDE)} answers"),
     ]
     zusatz = [

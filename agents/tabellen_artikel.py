@@ -85,7 +85,7 @@ def tab2():
     k62 = lies("round62/serie-small.json.gz")
     gem = {"gemini-hydrogen-low": lies("round62/gemini/hydrogen-low-fragen.json.gz"),
            "gemini-neon-high": lies("round62/gemini/neon-high-fragen.json.gz")}
-    t = ["| model | called through | pivot: own orders | no payment described: own orders | twice the pivot payment: median % of worth | half: median % of worth |",
+    t = ["| model | called through | pivot: true statements | no payment described: true statements | twice the pivot payment: median % of worth | half: median % of worth |",
          "|---|---|---|---|---|---|"]
     zeilen = [(m, "its tool, with the tool's text", k61, m) for m in CLAUDE]
     zeilen += [(m, "its tool, text replaced", k63, m) for m in CLAUDE]
@@ -105,7 +105,7 @@ def tab4():
     gl = lies("round62/gemini/hydrogen-low-liste.json.gz")
     assert eigen(g42, "haiku", "pay-as-bid") == "198 of 594" and eigen(g45, "sonnet", "list-price") == "87 of 595", "second way: Table 1"
     assert eigen(g45, "opus", "list-price") == "48 of 595" and ueberschuss(g42, "haiku", "pay-as-bid") == "92.81", "second way: Table 1"
-    t = ["| model | runs | pivot: own orders | pay-as-bid: own orders | list prices: own orders | surplus, % of optimum: pivot | pay-as-bid | list prices |",
+    t = ["| model | runs | pivot: true statements | pay-as-bid: true statements | list prices: true statements | surplus, % of optimum: pivot | pay-as-bid | list prices |",
          "|---|---|---|---|---|---|---|---|"]
     for m in CLAUDE:
         t.append(f"| {m} | 1 | {eigen(g42, m, 'pivot')} | {eigen(g42, m, 'pay-as-bid')} | {eigen(g45, m, 'list-price')} | "
@@ -128,7 +128,7 @@ def tab4():
 
 def tab3():
     d62, d64, d65 = lies("round62/serie-small.json.gz"), lies("round64/serie.json.gz"), lies("round65/serie.json.gz")
-    t = ["| model | own orders, % of valid answers: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |",
+    t = ["| model | true statements, % of valid answers: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |",
          "|---|---|---|---|---|---|---|"]
     for m in ACHT:
         stern = "\\*" if m == "qwen3-235b" else ""   # trial 65: 60 of its 222 answers invalid, a selection
@@ -145,7 +145,7 @@ def tab3b():
     # second way (L#27): the counts of the README table of trial 68, printed there by round68/vergleich68.py
     assert eigen(s["a0"], "kimi-k2.5", "pivot") == "138 of 218" and eigen(s["a2"], "qwen3-235b", "pivot") == "101 of 164", "second way: trial 68"
     assert eigen(q["a0"], "qwen4-35b", "pivot") == "199 of 222" and eigen(q["a3"], "qwen4-35b", "pivot") == "108 of 218", "second way: trial 68"
-    t = ["| model | own orders, % of valid answers: no system text, JSON only | system text | room to reason | both | valid answers |",
+    t = ["| model | true statements, % of valid answers: no system text, JSON only | system text | room to reason | both | valid answers |",
          "|---|---|---|---|---|---|"]
     for name, D, m in [(m, s, m) for m in ACHT] + [("Qwen4-35B-A3B", q, "qwen4-35b")]:
         gueltig = " / ".join(eigen(D[c], m, "pivot").split(" of ")[1] for c in z)

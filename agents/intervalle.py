@@ -153,16 +153,16 @@ def tables(check=True):
     rows += [(m, "API", k62, m) for m in ta.ACHT] + [("Qwen4-35B-A3B", "locally", ta.lies("round62/llama/qwen4-35b-melden.json.gz"), "qwen4-35b")]
     agy = ta.lies("round66/harrysole/agy-serie-melden.json.gz")
     rows += [(m.replace("claude-", "").replace("-5-5-low", "-low"), "second tool, own agent", agy, m) for m in ("claude-opus-5-5-low", "claude-sonnet-5-5-low")]
-    out["tab2"] = ["| model | called through | pivot: own orders, % | no payment described: own orders, % | twice the pivot payment: median % of worth | half: median % of worth |", "|---|---|---|---|---|---|"]
+    out["tab2"] = ["| model | called through | pivot: true statements, % | no payment described: true statements, % | twice the pivot payment: median % of worth | half: median % of worth |", "|---|---|---|---|---|---|"]
     for name, way, d, m in rows:
         out["tab2"].append(f"| {name} | {way} | " + " | ".join([show(eigen(d, m, r, small, w)) for r in ("pivot", "ohne-regel")] + [show(median(d, m, r, small, w)) for r in ("pivot-doppelt", "pivot-halb")]) + " |")
     three = [k62, ta.lies("round64/serie.json.gz"), ta.lies("round65/serie.json.gz")]
-    out["tab3"] = ["| model | own orders, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |", "|---|---|---|---|---|---|---|"]
+    out["tab3"] = ["| model | true statements, %: JSON only | costs of time explained | room to reason | loss, % of optimum: JSON only | costs of time explained | room to reason |", "|---|---|---|---|---|---|---|"]
     for m in ta.ACHT:
         own, loss = [eigen(d, m, "pivot", small, w) for d in three], [anteil(d, m, "pivot", small, w, True) for d in three]
         assert [f"{v[0]:.1f}" for v in own] == [ta.anteil(d, m, "pivot") for d in three] and [f"{v[0]:.2f}" for v in loss] == [ta.verlust(d, m, "pivot") for d in three], ("second way: Table 7", m)
         out["tab3"].append(f"| {m} | " + " | ".join([show(v) for v in own] + [show(v, 2) for v in loss]) + " |")
-    out["tab3b"] = ["| model | own orders, %: neither | system text | room to reason | both |", "|---|---|---|---|---|"]
+    out["tab3b"] = ["| model | true statements, %: neither | system text | room to reason | both |", "|---|---|---|---|---|"]
     for name, f, m in [(m, "serie", m) for m in ta.ACHT] + [("Qwen4-35B-A3B", "qwen4", "qwen4-35b")]:
         out["tab3b"].append(f"| {name} | " + " | ".join(show(eigen(ta.lies(f"round68/{f}-{c}.json.gz"), m, "pivot", small, w)) for c in ("a0", "a1", "a2", "a3")) + " |")
 
@@ -175,7 +175,7 @@ def tables(check=True):
     large = sorted(vgl)
     w = draws(len(large))
     assert len(large) == 80
-    out["tab4"] = ["| model | pivot: own orders, % | pay-as-bid: own orders, % | list prices: own orders, % | surplus, % of optimum: pivot | pay-as-bid | list prices |", "|---|---|---|---|---|---|---|"]
+    out["tab4"] = ["| model | pivot: true statements, % | pay-as-bid: true statements, % | list prices: true statements, % | surplus, % of optimum: pivot | pay-as-bid | list prices |", "|---|---|---|---|---|---|---|"]
     out["rules"] = ["| model | pay-as-bid less pivot, points | rounds | list prices less pivot, points | rounds |", "|---|---|---|---|---|"]
     out["strict"] = ["| model | pay-as-bid less pivot, 16 at once | list prices less pivot, 16 at once |", "|---|---|---|"]
     out["queue"] = ["| model | pivot less queue, points | rounds | pay-as-bid less queue | rounds | list prices less queue | rounds |", "|---|---|---|---|---|---|---|"]
