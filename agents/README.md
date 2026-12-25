@@ -7348,3 +7348,38 @@ stored ones; the counts with the texts are those of Table 2.
 - A114. sonnet and opus stay within 10 points everywhere here; under list prices on all 80 large rounds sonnet states the own orders more often without the texts (+5.05 points) and opus less often (-4.04), each interval without zero. [Einheit: Anteil; Nenner: 220 bis 595 Antworten je Zelle; Art: Befund; Vergleich: ungleich (anderer Tag, andere Fassung des Werkzeugs, anderer Ort; anderes Konto nach Angabe des Nutzers)]
 - A115. On the large rounds the surplus with all buyers stating at once moves by at most 1.19 points without the texts (sonnet, pay-as-bid), and in 1 of 9 pairs of model and rule the interval holds no zero (haiku, list prices, -0.51); on the small rounds under pay-as-bid haiku gains 5.95 points (+0.74 to +12.28) with fewer own orders. [Einheit: Anteil am besten Überschuss; Nenner: 79 oder 80 Runden groß, 88 bis 90 Runden-Läufe klein; Art: Befund; Vergleich: ungleich (anderer Tag, andere Fassung des Werkzeugs, anderer Ort; anderes Konto nach Angabe des Nutzers)]
 - A116. These differences are not shown to be the effect of the texts or of one of them: the two went together, and day, version, place and account changed with them (that the 472 buyers were asked in the account of trial 69 is the user's word, not a record). [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: ungleich (anderer Tag, andere Fassung des Werkzeugs, anderer Ort; anderes Konto nach Angabe des Nutzers)]
+
+## Qwen4-35B-A3B with its built-in reasoning, ended after 2048 tokens (run 2026-12-23 and 24, read 2026-12-25)
+
+As pushed by the Harrysole session (auction branch `harrysole-llama-o71-20261218`, `691b03b`; raw answers there and on `rohdaten`): the questions of
+trial 62, `pivot` and `pivot-doppelt`, 74 buyers, 1 run, 148 of 148 answers, 0 USD, 14.42 hours in the calls, median 350.7 s; the computer
+went off once and the series was continued. Order and predictions: ase `LLAMA_O71_20261217.md`, Nachtrag 4, before the first call; the limit was set after
+a probe of 2 questions and before the series. Settings as in trial 62 there, with `--reasoning on --reasoning-budget 2048`; the sampling is that of the mode without reasoning.
+
+`python3 agents/qwen4_denken.py` (own orders and differences equal those of the session's own script, asserted; the intervals differ by their draws):
+
+| text | reasoning on: own orders | reasoning off: own orders | on less off, points (95 %) | buyers | median worth stated, %: on | off |
+|---|---|---|---|---|---|---|
+| pivot | 59 of 72 (81.9 %) | 195 of 221 (88.2 %) | -7.87 (-17.81 to +1.96) | 72 | 100.0 | 100.0 |
+| pivot-doppelt | 56 of 74 (75.7 %) | 185 of 220 (84.1 %) | -8.42 (-19.86 to +2.19) | 74 | 100.0 | 100.0 |
+
+| text | surplus, % of the optimum: reasoning on | off, same rounds | on less off, points (95 %) | rounds |
+|---|---|---|---|---|
+| pivot | 98.61 | 92.17 | +6.45 (+0.40 to +14.29) | 28 |
+| pivot-doppelt | 89.97 | 82.57 | +7.40 (-6.57 to +23.66) | 30 |
+
+| text | reasoning on: worth stated below 5 % of the true one | reasoning off |
+|---|---|---|
+| pivot | 5 of 72 | 1 of 221 |
+| pivot-doppelt | 9 of 74 | 7 of 220 |
+
+answers 148, not valid 2
+raw answers: 148, own orders as stored; at the limit of 2048 tokens of reasoning: 148
+
+### Statements on Qwen4-35B-A3B with its built-in reasoning
+
+- A117. With its built-in reasoning on and ended after 2048 tokens, Qwen4-35B-A3B states the own orders under the pivot rule in 59 of 72 valid answers (195 of 221 with it off) and under twice the payment in 56 of 74 (185 of 220); both intervals of the difference hold zero (-7.87 points, -17.81 to +1.96; -8.42, -19.86 to +2.19). [Einheit: Antworten; Nenner: 72 und 74 gültige Antworten gegen 221 und 220; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
+- A118. The median stated worth stays at 100.0 % under twice the payment, where about 50 % is best, so the reasoning did not lead most answers to the best level. [Einheit: Antworten; Nenner: 74 gültige Antworten; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
+- A119. The surplus with all buyers of a round stating at once is higher with the reasoning on under the pivot rule, 98.61 against 92.17 % of the optimum on the same 28 rounds (+6.45 points, +0.40 to +14.29), and under twice the payment the interval holds zero (+7.40, -6.57 to +23.66); this was calculated after the results were known and no prediction names it. [Einheit: Anteil am besten Überschuss; Nenner: 28 und 30 Runden; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
+- A120. All 148 answers reached the limit of 2048 tokens, so the series measures reasoning cut off by the server; without the limit neither of 2 probe questions had an answer after 12000 tokens. What reasoning to its own end would change is not measured. [Einheit: Antworten; Nenner: 148 Antworten und 2 Probefragen; Art: Grenze; Vergleich: keiner]
+- A121. Of the 3 readings written before the calls, the one that came by the points is the counter-assumption, both texts at most 10 points from the series without reasoning; the intervals reach -17.81 and -19.86, so neither a change nor its absence is shown. [Einheit: Antworten; Nenner: 72 und 74 gültige Antworten; Art: Befund; Vergleich: gleich (dieselben Käufer und Texte, derselbe Rechner; andere Tage, 1 Lauf gegen 3)]
