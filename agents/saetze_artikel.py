@@ -219,7 +219,7 @@ def saetze():
                 f"({eig(p69, 'haiku', PAY)[0]} against {lauf1(g42, 'haiku', PAY)} of 123) and list prices ({eig(l69, 'haiku', LIST)[0]} against {lauf1(g45, 'haiku', LIST)} of 123)"),
         ("S8", f"state the true figures in {', '.join(str(eig(a69, m, P)[0]) for m in CLAUDE[:2])} and {eig(a69, 'opus', P)[0]} of 74 answers with the numbers renamed (A) and in "
                   f"{', '.join(str(eig(bc69, m, P)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', P)[0]} with the figures in parts (B), in D in all {ein(eig(d69, m, P)[0] for m in CLAUDE)} each, "
-                  f"and charged what they state (C) in {', '.join(str(eig(bc69, m, PAY)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', PAY)[0]} of 74"),
+                  f"and under pay-as-bid (C) in {', '.join(str(eig(bc69, m, PAY)[0]) for m in CLAUDE[:2])} and {eig(bc69, 'opus', PAY)[0]} of 74"),
         ("S8", f"there in {reihe(eig(h67, m, P)[0] for m in CLAUDE)} of {ein(eig(h67, m, P)[1] for m in CLAUDE)} answers, against "
                 f"{reihe(eig(bc, m, P, eins)[0] for m in CLAUDE)} of {ein(eig(bc, m, P, eins)[1] for m in CLAUDE)} in run 1"),
         ("S8", f"they do so in {dort[0][0]} and {dort[1][0]} of {ein([dort[0][1], dort[1][1]])} and {dort[2][0]} of {dort[2][1]} (opus: the buyers valid in both accounts), "

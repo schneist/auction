@@ -93,7 +93,7 @@ def main(argv):
             for rule in regeln:
                 rows = zeilen(daten, rule, m)
                 assert len(rows) == 222 and len({kaeufer(r["case"]) for r in rows}) == 74, (name, m, rule, len(rows))
-    tabelle = ["| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, charged | C parts, charged |",
+    tabelle = ["| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, pay-as-bid | C parts, pay-as-bid |",
                "|---|---|---|---|---|---|---|"]
     for m in CLAUDE + ACHT:
         basis = zeilen(b61 if m in CLAUDE else b62, "pivot", m)
@@ -113,7 +113,7 @@ def main(argv):
         ag = differenz(basis, zeilen(arm["A"], "pivot", m), f"v67-ag-{m}")
         gg = differenz(basis, bezahlt, f"v67-gg-{m}")
         print(f"{m}: A less given {ag[0]:.2f} points ({ag[1]:.2f} to {ag[2]:.2f}, {ag[3]} buyers); "
-              f"given charged less given pivot {gg[0]:.2f} points ({gg[1]:.2f} to {gg[2]:.2f}, {gg[3]} buyers)")
+              f"given, pay-as-bid less given, pivot {gg[0]:.2f} points ({gg[1]:.2f} to {gg[2]:.2f}, {gg[3]} buyers)")
     print()
     for m in CLAUDE + ACHT:
         ba = differenz(zeilen(arm["A"], "pivot", m), zeilen(arm["BC"], "pivot", m), f"v67-ba-{m}")
@@ -121,7 +121,7 @@ def main(argv):
         print(f"{m}: B less A {ba[0]:.2f} points ({ba[1]:.2f} to {ba[2]:.2f}, {ba[3]} buyers); "
               f"C less B {cb[0]:.2f} points ({cb[1]:.2f} to {cb[2]:.2f}, {cb[3]} buyers)")
     print()
-    for m in ACHT:  # E and C ran on the same day: parts against given figures under the charged rule
+    for m in ACHT:  # E and C ran on the same day: parts against given figures under pay-as-bid
         ce = differenz(zeilen(arm["E"], "pay-as-bid", m), zeilen(arm["BC"], "pay-as-bid", m), f"v67-ce-{m}")
         print(f"{m}: C less E {ce[0]:.2f} points ({ce[1]:.2f} to {ce[2]:.2f}, {ce[3]} buyers)")
     if "--readme" in argv:

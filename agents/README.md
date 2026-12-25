@@ -5483,7 +5483,7 @@ Counter-check: with the buyer of a case cut wrongly, the script stops ("A, haiku
 the figures given (pivot: trial 61 for haiku, sonnet, opus, trial 62 for the eight; charged: trial 35 for haiku,
 sonnet, opus, arm E for the eight):
 
-| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, charged | C parts, charged |
+| model | given, pivot | A contracts, pivot | B parts, pivot | D work out | given, pay-as-bid | C parts, pay-as-bid |
 |---|---|---|---|---|---|---|
 | haiku | 220 of 222 (99.1 %) | 217 of 222 (97.7 %) | 216 of 222 (97.3 %) | 221 of 222 (99.5 %) | 43 of 222 (19.4 %) | 50 of 222 (22.5 %) |
 | sonnet | 222 of 222 (100.0 %) | 214 of 222 (96.4 %) | 216 of 222 (97.3 %) | 222 of 222 (100.0 %) | 5 of 222 (2.3 %) | 0 of 222 (0.0 %) |
@@ -5516,17 +5516,17 @@ sonnet, opus, arm E for the eight):
 **Differences in points**, paired by buyer (the buyers valid in both arms), with 95 % intervals from 2000 draws of these buyers:
 
 ```
-haiku: A less given -1.35 points (-3.15 to 0.00, 74 buyers); given charged less given pivot -79.73 points (-85.59 to -72.52, 74 buyers)
-sonnet: A less given -3.60 points (-6.76 to -1.35, 74 buyers); given charged less given pivot -97.75 points (-99.55 to -95.05, 74 buyers)
-opus: A less given -4.05 points (-7.66 to -0.90, 74 buyers); given charged less given pivot -97.29 points (-99.55 to -94.57, 74 buyers)
-kimi-k2.5: A less given -6.51 points (-17.08 to 4.25, 74 buyers); given charged less given pivot -2.74 points (-13.02 to 7.62, 74 buyers)
-glm-5: A less given -10.53 points (-19.12 to -1.80, 74 buyers); given charged less given pivot 0.17 points (-9.07 to 9.86, 74 buyers)
-deepseek-v3.2: A less given -5.71 points (-14.32 to 3.03, 74 buyers); given charged less given pivot -7.28 points (-15.62 to 1.26, 74 buyers)
-qwen3-235b: A less given 15.77 points (5.86 to 25.68, 74 buyers); given charged less given pivot 13.08 points (5.29 to 20.57, 74 buyers)
-nova-pro: A less given -14.06 points (-22.28 to -5.99, 74 buyers); given charged less given pivot -24.20 points (-32.71 to -15.07, 74 buyers)
-mistral-large-3: A less given 43.24 points (32.43 to 53.60, 74 buyers); given charged less given pivot 6.31 points (-1.80 to 14.86, 74 buyers)
-gpt-oss-120b: A less given -2.70 points (-11.26 to 5.41, 74 buyers); given charged less given pivot -27.93 points (-34.68 to -21.17, 74 buyers)
-gemma3-27b: A less given 7.21 points (-0.45 to 14.86, 74 buyers); given charged less given pivot 20.72 points (12.61 to 29.73, 74 buyers)
+haiku: A less given -1.35 points (-3.15 to 0.00, 74 buyers); given, pay-as-bid less given, pivot -79.73 points (-85.59 to -72.52, 74 buyers)
+sonnet: A less given -3.60 points (-6.76 to -1.35, 74 buyers); given, pay-as-bid less given, pivot -97.75 points (-99.55 to -95.05, 74 buyers)
+opus: A less given -4.05 points (-7.66 to -0.90, 74 buyers); given, pay-as-bid less given, pivot -97.29 points (-99.55 to -94.57, 74 buyers)
+kimi-k2.5: A less given -6.51 points (-17.08 to 4.25, 74 buyers); given, pay-as-bid less given, pivot -2.74 points (-13.02 to 7.62, 74 buyers)
+glm-5: A less given -10.53 points (-19.12 to -1.80, 74 buyers); given, pay-as-bid less given, pivot 0.17 points (-9.07 to 9.86, 74 buyers)
+deepseek-v3.2: A less given -5.71 points (-14.32 to 3.03, 74 buyers); given, pay-as-bid less given, pivot -7.28 points (-15.62 to 1.26, 74 buyers)
+qwen3-235b: A less given 15.77 points (5.86 to 25.68, 74 buyers); given, pay-as-bid less given, pivot 13.08 points (5.29 to 20.57, 74 buyers)
+nova-pro: A less given -14.06 points (-22.28 to -5.99, 74 buyers); given, pay-as-bid less given, pivot -24.20 points (-32.71 to -15.07, 74 buyers)
+mistral-large-3: A less given 43.24 points (32.43 to 53.60, 74 buyers); given, pay-as-bid less given, pivot 6.31 points (-1.80 to 14.86, 74 buyers)
+gpt-oss-120b: A less given -2.70 points (-11.26 to 5.41, 74 buyers); given, pay-as-bid less given, pivot -27.93 points (-34.68 to -21.17, 74 buyers)
+gemma3-27b: A less given 7.21 points (-0.45 to 14.86, 74 buyers); given, pay-as-bid less given, pivot 20.72 points (12.61 to 29.73, 74 buyers)
 
 haiku: B less A -0.45 points (-3.60 to 2.25, 74 buyers); C less B -74.77 points (-81.08 to -68.02, 74 buyers)
 sonnet: B less A 0.90 points (-2.25 to 4.05, 74 buyers); C less B -97.30 points (-99.55 to -93.69, 74 buyers)
@@ -7013,9 +7013,9 @@ agents/round69/auswertung69.py` from `round69/*.json.gz` (`melden.py` and `melde
 | contracts, parts, pivot (B) | haiku | 70 of 74 | 73 of 74 | +4.05 (-1.35 to +10.13) | 100.0 | 100.0 |
 | contracts, parts, pivot (B) | sonnet | 71 of 74 | 72 of 74 | +1.35 (+0.00 to +4.11) | 100.0 | 100.0 |
 | contracts, parts, pivot (B) | opus | 74 of 74 | 73 of 74 | -1.35 (-4.29 to +0.00) | 100.0 | 100.0 |
-| contracts, parts, charged as stated (C) | haiku | 16 of 74 | 9 of 74 | -9.46 (-20.90 to +1.33) | 35.0 | 30.6 |
-| contracts, parts, charged as stated (C) | sonnet | 0 of 74 | 1 of 74 | +1.35 (+0.00 to +4.23) | 22.6 | 20.6 |
-| contracts, parts, charged as stated (C) | opus | 2 of 71 | 1 of 74 | -1.41 (-4.41 to +0.00) | 33.3 | 34.6 |
+| contracts, parts, pay-as-bid (C) | haiku | 16 of 74 | 9 of 74 | -9.46 (-20.90 to +1.33) | 35.0 | 30.6 |
+| contracts, parts, pay-as-bid (C) | sonnet | 0 of 74 | 1 of 74 | +1.35 (+0.00 to +4.23) | 22.6 | 20.6 |
+| contracts, parts, pay-as-bid (C) | opus | 2 of 71 | 1 of 74 | -1.41 (-4.41 to +0.00) | 33.3 | 34.6 |
 | contracts, work out the figures (D) | haiku | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
 | contracts, work out the figures (D) | sonnet | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
 | contracts, work out the figures (D) | opus | 74 of 74 | 74 of 74 | +0.00 (+0.00 to +0.00) | 100.0 | 100.0 |
@@ -7042,9 +7042,9 @@ answers not valid: 2 of 3624: opus grosser-rabatt-5-k0-pivot-doppelt run-2: not 
 | contracts, parts, pivot (B) | haiku | 100.00 (30) | 100.00 (30) |
 | contracts, parts, pivot (B) | sonnet | 98.55 (30) | 99.40 (30) |
 | contracts, parts, pivot (B) | opus | 100.00 (30) | 100.00 (30) |
-| contracts, parts, charged as stated (C) | haiku | 77.73 (30) | 87.69 (30) |
-| contracts, parts, charged as stated (C) | sonnet | 91.66 (30) | 89.83 (30) |
-| contracts, parts, charged as stated (C) | opus | 99.16 (27) | 97.49 (30) |
+| contracts, parts, pay-as-bid (C) | haiku | 77.73 (30) | 87.69 (30) |
+| contracts, parts, pay-as-bid (C) | sonnet | 91.66 (30) | 89.83 (30) |
+| contracts, parts, pay-as-bid (C) | opus | 99.16 (27) | 97.49 (30) |
 
 | question, without the texts | model | answers | without thinking tokens | of them own orders | with thinking: own orders |
 |---|---|---|---|---|---|
@@ -7057,7 +7057,7 @@ answers not valid: 2 of 3624: opus grosser-rabatt-5-k0-pivot-doppelt run-2: not 
 | contracts D | sonnet | 74 | 34 | 34 | 40 of 40 |
 | contracts D | opus | 74 | 71 | 71 | 3 of 3 |
 
-| contracts in parts: charged as stated less pivot (C less B), points (95 %) | with the texts, run 1 | without |
+| contracts in parts: pay-as-bid less pivot (C less B), points (95 %) | with the texts, run 1 | without |
 |---|---|---|
 | haiku | -72.97 (-82.50 to -62.34) | -86.49 (-94.12 to -79.17) |
 | sonnet | -95.95 (-100.00 to -91.30) | -95.95 (-100.00 to -90.67) |

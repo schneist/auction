@@ -153,7 +153,7 @@ def main(files):
             ("large, 16 rounds: list prices", "list-price", lambda m, r: pick(g45, m, r, one, big), lambda m, r: pick(parts["g45"], m, r)),
             ("contracts, single amounts (A)", "pivot", lambda m, r: pick(v67["A"], m, r, one), lambda m, r: pick(parts["vertraege-A"], m, r)),
             ("contracts, parts, pivot (B)", "pivot", lambda m, r: pick(v67["BC"], m, r, one), lambda m, r: pick(parts["vertraege-BC"], m, r)),
-            ("contracts, parts, charged as stated (C)", "pay-as-bid", lambda m, r: pick(v67["BC"], m, r, one), lambda m, r: pick(parts["vertraege-BC"], m, r)),
+            ("contracts, parts, pay-as-bid (C)", "pay-as-bid", lambda m, r: pick(v67["BC"], m, r, one), lambda m, r: pick(parts["vertraege-BC"], m, r)),
             ("contracts, work out the figures (D)", "pivot", lambda m, r: pick(v67["D"], m, r, one), lambda m, r: pick(parts["vertraege-D"], m, r))]
     t1 = ["| question | model | own orders, with the texts | without | without less with, points (95 %) | median worth stated, %: with | without |", "|---|---|---|---|---|---|---|"]
     within = clear = cells = all_beyond = edge = 0
@@ -184,7 +184,7 @@ def main(files):
     assert len(rounds) == 16
     for name, rule, old, new, runs, rr in [("large, 16 rounds: pivot (trial 63 B)", "pivot", g42, g63, one, rounds), ("large, 16 rounds: pay-as-bid", "pay-as-bid", g42, parts["g42"], one, rounds), ("large, 16 rounds: list prices", "list-price", g45, parts["g45"], one, rounds),
                                            ("contracts, single amounts (A)", "pivot", v67["A"], parts["vertraege-A"], one, None), ("contracts, parts, pivot (B)", "pivot", v67["BC"], parts["vertraege-BC"], one, None),
-                                           ("contracts, parts, charged as stated (C)", "pay-as-bid", v67["BC"], parts["vertraege-BC"], one, None)]:
+                                           ("contracts, parts, pay-as-bid (C)", "pay-as-bid", v67["BC"], parts["vertraege-BC"], one, None)]:
         for m in CLAUDE:
             t2.append(f"| {name} | {m} | {surplus(old['joint'], m, rule, runs, rr)} | {surplus(new['joint'], m, rule)} |")
     print("\n" + "\n".join(t2))
@@ -212,7 +212,7 @@ def main(files):
             if null:
                 t3.append(f"| {name} | {m} | {len(v)} | {len(null)} | {sum(h is True for h in null)} | {sum(h is True for x, h in v if x)} of {len(v) - len(null)} |")
     print("\n" + "\n".join(t3))
-    t4 = ["| contracts in parts: charged as stated less pivot (C less B), points (95 %) | with the texts, run 1 | without |", "|---|---|---|"]
+    t4 = ["| contracts in parts: pay-as-bid less pivot (C less B), points (95 %) | with the texts, run 1 | without |", "|---|---|---|"]
     for m in CLAUDE:
         cells = []
         for w, d in (("with", v67["BC"]), ("without", parts["vertraege-BC"])):
