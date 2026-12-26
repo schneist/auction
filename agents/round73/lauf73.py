@@ -85,7 +85,7 @@ def main(argv):
             print("lauf73: no series without its probe (ASE_PROBE)", file=sys.stderr)
             return 2
         top, _, _ = projection(Path(os.environ["ASE_PROBE"]), n)
-        if sum(top.values()) > amount:
+        if round(sum(top.values()), 2) > amount:      # to the cent, as printed and told to the user; the guards end the runs at the amount
             print(f"lauf73: {sum(top.values()):.2f} USD projected at the dearest calls, amount {amount}; not started. Ask again with this sum, or for fewer runs", file=sys.stderr)
             return 2
         share = {a: amount * top[a] / sum(top.values()) for a in ARMS}
