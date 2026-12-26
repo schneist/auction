@@ -26,6 +26,7 @@ import tabellen_artikel as ta  # noqa: E402
 import vergleich67 as v67  # noqa: E402
 import vergleich_gemma as vg  # noqa: E402
 
+DRAWS = 5000
 TABLE5 = {"kimi-k2.5": "-9.66 (-13.75 to -6.00)", "nova-pro": "+1.94 (+0.43 to +3.47)", "gemma3-27b": "-55.47 (-76.25 to -38.66)"}
 
 
@@ -70,8 +71,8 @@ def diff(a, b, group, seed):
     t = [tuple(map(sum, zip(*x))) for x in g.values()]
     f = lambda s: 100 * sum(x[2] for x in s) / sum(x[3] for x in s) - 100 * sum(x[0] for x in s) / sum(x[1] for x in s)  # noqa: E731
     rng = random.Random(seed)
-    w = sorted(f([rng.choice(t) for _ in t]) for _ in range(5000))
-    return (f(t), w[125], w[4874]), len(t)
+    w = sorted(f([rng.choice(t) for _ in t]) for _ in range(DRAWS))
+    return (f(t), w[DRAWS // 40], w[DRAWS - DRAWS // 40 - 1]), len(t)
 
 
 def runden():
@@ -101,6 +102,7 @@ def runden():
         else:
             out.append(f"| {m} | {name} | {k[0]:+.2f} | {k[1]:.2f} to {k[2]:.2f} | {r[1]:.2f} to {r[2]:.2f} |")
     lines = [f"{same} of {len(pairs)} differences keep the side of zero they are on; the others:"] + out
+    print(f"intervals from {DRAWS} draws")
     print("largest gap between the rules, given against in parts: " + ", ".join(f"{m} {float(g):.2f}" for g, m in sorted(gaps, reverse=True)))
     return lines
 

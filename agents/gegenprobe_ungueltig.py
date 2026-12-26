@@ -150,7 +150,7 @@ def tabelle(files):
         P = lambda what, r="pivot", m=m: (lambda a: per(m, r, what, a))  # noqa: E731
         lines.append(f"| {m} | {pair('pay-as-bid less pivot', m, P('S', 'pay-as-bid'), P('S'))} | {pair('list prices less pivot', m, P('S', 'list-price'), P('S'))} | "
                      f"{pair('worths alone less costs of time alone', m, P('W'), P('T'))} | {pair('pivot less stated queue', m, P('S'), P('queue'))} | {pair('pivot less average amounts', m, P('S'), P('average'))} |")
-    print("\n".join(lines) + "\n")
+    print("\n".join(lines) + f"\n\n{len(ta.ACHT) * len(keys) * len(RUNS)} round-runs of the eight under each rule\n")
     for name, c in count.items():
         print(f"{name}: " + "; ".join(f"{u} {len(c.get(u, []))} ({', '.join(c.get(u, []))})" for u in ("below zero", "zero inside", "above zero")))
     lines.append(f"{len(flips)} of {len(article)} comparisons change the side of zero they are shown on:")
