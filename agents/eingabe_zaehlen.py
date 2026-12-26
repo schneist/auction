@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """How many stored calls through the Claude CLI had far more in front of the question than the others. No model calls.
 
-    python3 agents/eingabe_zaehlen.py [REF [ARCHIVE ...]]      REF: the git ref with agents/rohdaten (default origin/rohdaten)
+    python3 agents/eingabe_zaehlen.py [--artikel S] [REF [ARCHIVE ...]]
+
+REF: the git ref with agents/rohdaten (default origin/rohdaten). --artikel: the supplement S has to name every number of
+its sentences in S8 as counted here.
 
 Reads every result.json of the archives (and of archives inside them) without unpacking to disk. A call of the CLI has a
 session_id; its input is input + cache creation + cache read tokens. A group is an archive, the folder and the model; a call is
 far above if it has more than three times the median of its group (of its archive,
 where the group has fewer than 10 calls). Calls with more than one turn are counted apart: their
 input adds up over the turns. Occasion: Harrysole found 2 of 1701 calls of trial 63 B with the tool descriptions of the
-account's connectors in front (ase knowledge/o71/ANFRAGE_VORSPANN_KONNEKTOREN.md). Exit 1 if an archive cannot be read.
+account's connectors in front (ase knowledge/o71/ANFRAGE_VORSPANN_KONNEKTOREN.md). Exit 1 if an archive cannot be read or a sentence of S8 differs.
 """
 import io
 import json
@@ -50,6 +53,9 @@ def archive(ref, path):
 
 
 def main(argv):
+    article = None
+    if argv[:1] == ["--artikel"]:
+        article, argv = " ".join(Path(argv[1]).read_text().split()), argv[2:]
     ref = argv[0] if argv else "origin/rohdaten"
     paths = argv[1:] or [x for x in subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, "agents/rohdaten"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split() if x.endswith(".tgz")]
     with ProcessPoolExecutor(4) as pool:
@@ -73,6 +79,18 @@ def main(argv):
         for n, med, p in v:
             print(f"far above: {name}, {p}: {n} tokens, median {med:.0f}")
     print(f"{sum(map(len, high.values()))} of {sum(total.values())} calls of one turn far above, in {sum(1 for n in total.values() if n)} archives; {len(paths)} archives read")
+    if article is not None:
+        b = {p.split("/")[-4]: (n, med) for n, med, p in high["harrysole-20261219:claude-63b.tgz"]}
+        # the nine calls of the probe before the series lie in the same archive
+        series = total["harrysole-20261219:claude-63b.tgz"] - 9
+        wanted = [f"In {len(b)} of the {series} calls", f"{b['haiku'][0]} input tokens with haiku and {b['opus'][0]} with opus, where the medians are {b['haiku'][1]:.0f} and {b['opus'][1]:.0f}",
+                  f"Among the {sum(total.values())} stored calls", f"{len(high['harrysole-20261219:agy-66.tgz'])} of the {total['harrysole-20261219:agy-66.tgz']} at low effort"]
+        missing = [w for w in wanted if w not in article]
+        for w in missing:
+            print(f"not in the supplement: {w}")
+        assert sum(map(len, high.values())) == len(b) + 1, "S8 speaks of one more call"
+        if missing:
+            return 1
     return 0
 
 

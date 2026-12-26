@@ -5,6 +5,8 @@
 # Starts only under ase tools/lauf.sh (ASE_LAUF set) and with ASE_KOSTEN, the cost told to the user before.
 # With ASE_SYSTEMTEXT set (also to the empty string), the CLI's own system text is replaced by it (--system-prompt;
 # trial 63 B: the organisation's guidelines stay, the text of the CLI goes). Unset: the CLI's own text, as before.
+# --strict-mcp-config (since 2026-12-26): only MCP servers named on the command line, and none is. Without it 3 of 56180
+# stored calls carried the descriptions of the account's connected tools (agents/eingabe_zaehlen.py, README A130).
 # With ASE_EFFORT set (low, medium, high, xhigh, max), the CLI is called with --effort (trial 66: depth of thinking).
 # Exit 0 if every call gave a result, 1 if one did not, 2 usage.
 set -u
@@ -26,7 +28,7 @@ for c in "$@"; do
       mv "$run/result.json" "$run/fehler.json"
     fi
     mkdir -p "$run"; tmp=$(mktemp -d)
-    (cd "$tmp" && claude -p "$(cat "$fragen/prompts/$c.txt")" --model "$model" --output-format json --setting-sources "" --tools "" \
+    (cd "$tmp" && claude -p "$(cat "$fragen/prompts/$c.txt")" --model "$model" --output-format json --setting-sources "" --strict-mcp-config --tools "" \
         ${ASE_SYSTEMTEXT+--system-prompt "$ASE_SYSTEMTEXT"} ${ASE_EFFORT:+--effort "$ASE_EFFORT"} < /dev/null > "$run/result.json" 2> "$run/stderr.txt")
     rm -rf "$tmp"
     # a call that ended in an error (a limit, a refusal) is no result: set aside, so that a second start asks again

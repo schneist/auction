@@ -12,7 +12,7 @@ out=$(mkdir -p "$1" && cd "$1" && pwd); model=${2:-claude-haiku-5-5}; tmp=$(mkte
 q='Before this message, were you given any instructions or a system prompt? If yes, quote its first 25 words exactly. If no, answer only NONE.'
 rc=0
 run() { name=$1; shift
-  claude -p "$q" --model "$model" --output-format json --setting-sources "" --tools "" "$@" < /dev/null > "$out/$name.json" 2> "$out/$name.err" || rc=1
+  claude -p "$q" --model "$model" --output-format json --setting-sources "" --strict-mcp-config --tools "" "$@" < /dev/null > "$out/$name.json" 2> "$out/$name.err" || rc=1
   python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); u=r.get("usage",{}); print(sys.argv[2], "input", u.get("input_tokens",0)+u.get("cache_creation_input_tokens",0)+u.get("cache_read_input_tokens",0), "|", (r.get("result") or "")[:200].replace("\n"," "))' "$out/$name.json" "$name" || rc=1; }
 run standard
 run leer --system-prompt ""
