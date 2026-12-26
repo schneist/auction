@@ -18,15 +18,15 @@ def anders(text, muster, neu, ziel):
     t, n = re.subn(muster, neu, text, count=1)
     assert n == 1, f"probe: {muster} is not in the text"
     open(f"{d}/{ziel}", "w").write(t)
-anders(e, r"\(opus\s+in\s+\d+\s+of\s+\d+\s+answers", "(opus in 1 of 222 answers", "e.md")
+anders(e, r"states\s+it\s+in\s+\d+\s+of\s+222\s+answers\s+\(", "states it in 1 of 222 answers (", "e.md")
 anders(z, r"\(68 against", "(67 against", "z.md")
 anders(b, r"in \d+ of \d+ answers on 30", "in 1 of 1447 answers on 30", "b.md")
-anders(e, r"sonnet\s+lies\s+between", "sonnet sits between", "w.md")
+anders(e, r"opus\s+moves\s+to\s+the\s+best", "opus goes to the best", "w.md")
 E
-probe number 1 "draft, 7: not there with the numbers of the data" "$s" "$d/e.md" "$b" "$z"
+probe number 1 "draft, 6.4: not there with the numbers of the data" "$s" "$d/e.md" "$b" "$z"
 probe sheet 1 "information sheet, 2: not there with the numbers of the data" "$s" "$e" "$d/b.md" "$z"
 probe supplement 1 "supplement, S8: not there with the numbers of the data: sonnet under twice the payment (68 against" "$s" "$e" "$b" "$d/z.md"
-probe wording 1 "draft, 6.1: not there with the numbers of the data: sonnet lies between" "$s" "$d/w.md" "$b" "$z"
+probe wording 1 "draft, 6.5.1: not there with the numbers of the data: opus moves to the best" "$s" "$d/w.md" "$b" "$z"
 mkdir "$d/agents"; cp "$here"/*.py "$here/README.md" "$d/agents/"; for r in "$here"/round*/; do ln -s "${r%/}" "$d/agents/$(basename "$r")"; done
 rm "$d/agents/round67"; mkdir "$d/agents/round67"; for f in "$here"/round67/*; do ln -s "$f" "$d/agents/round67/"; done
 rm "$d/agents/round67/serie-D.json.gz"; python3 - "$here/round67/serie-D.json.gz" "$d/agents/round67/serie-D.json.gz" <<'E'
@@ -34,6 +34,6 @@ import gzip, json, sys
 x = json.load(gzip.open(sys.argv[1])); r = next(r for r in x["rows"] if r["bidder"] == "sonnet" and r["honest"]); r["honest"] = False
 gzip.open(sys.argv[2], "wt").write(json.dumps(x))
 E
-probe data 1 "and in D in 221, 221 and 222 of 222" "$d/agents/saetze_artikel.py" "$e" "$b" "$z"
+probe data 1 "work the figures out (D) they give them in 221, 221 and 222 of 222" "$d/agents/saetze_artikel.py" "$e" "$b" "$z"
 probe open 0 "that is not checked here:" "$s" "$e" "$b" "$z" --offen
 echo "saetze_artikel: $n probes green"

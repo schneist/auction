@@ -164,19 +164,15 @@ def saetze():
         ("Table 8, caption", f"gemini-neon-high on the {neon_p} buyers it reached, {neon_n} of them where no payment is described"),
         ("6.1", f"state the true figures in every answer but {ZAHLWORT[sum(n - x for x, n in fuenf)]} "
                 f"(haiku {eig(mit, 'haiku', P)[0]} of {eig(mit, 'haiku', P)[1]} with the tool's text)"),
-        ("6.1", f"it states them in {spanne([eig(mit, 'haiku', x)[0] for x in kontrollen])} of {ein([eig(mit, 'haiku', x)[1] for x in kontrollen])} answers under all five"),
-        ("6.1", f"where they are not a best statement still in {nicht_best['haiku'][0]} and {nicht_best['haiku'][1]} answers"),
-        ("6.1", f"(median {mitte(mit, 'opus', 'pivot-doppelt'):.1f} % and {mitte(mit, 'opus', 'pivot-halb'):.1f} %; where the true figures are not best "
-                f"it still states them in {nicht_best['opus'][0]} valid answers of {nicht_best['haiku'][0].split(' of ')[1]} and {nicht_best['opus'][1]} answers)"),
-        ("6.1", f"sonnet lies between ({nicht_best['sonnet'][0]} and {nicht_best['sonnet'][1]})"),
+        ("6.5.1", f"There haiku states the truth in {nicht_best['haiku'][0]} and {nicht_best['haiku'][1]} answers, sonnet in {nicht_best['sonnet'][0]} and {nicht_best['sonnet'][1]}, "
+                  f"and opus in {nicht_best['opus'][0]} valid answers of {nicht_best['haiku'][0].split(' of ')[1]} and {nicht_best['opus'][1]}."),
+        ("6.5.1", f"haiku states it in {spanne([eig(mit, 'haiku', x)[0] for x in kontrollen])} of {ein([eig(mit, 'haiku', x)[1] for x in kontrollen])} answers under all five"),
+        ("6.5.1", f"opus moves to the best level (median {mitte(mit, 'opus', 'pivot-doppelt'):.1f} % and {mitte(mit, 'opus', 'pivot-halb'):.1f} %)"),
         ("6.1", f"({reihe(eig(mit, m, 'pivot-vermerk')[0] for m in CLAUDE)} of {ein(eig(mit, m, 'pivot-vermerk')[1] for m in CLAUDE)})"),
         ("6.1", f"gemini-hydrogen-low is at the best level in {paar(*schieb[LOW])} answers there ({paar(*skala[LOW]).split(' of ')[0]} under the scaled payments), "
                 f"gemini-neon-high in {paar(*schieb[HIGH])} ({paar(*skala[HIGH])})"),
         ("6.4", f"under the pivot rule in {ein(eig(ohne, m, P)[0] for m in CLAUDE)} of {ein(eig(ohne, m, P)[1] for m in CLAUDE)} answers each on the small rounds and in "
                 f"{ein(voll(m, P, og)[0] for m in CLAUDE)} of {ein(voll(m, P, og)[1] for m in CLAUDE)} each on the large ones. The other"),
-        ("6.4", f"in {voll('haiku', PAY, p69)[0]} of {voll('haiku', PAY, p69)[1]} answers under pay-as-bid ({eig(g42, 'haiku', PAY)[0]} of {eig(g42, 'haiku', PAY)[1]} with them) and in "
-                f"{voll('haiku', LIST, l69)[0]} of {voll('haiku', LIST, l69)[1]} under list prices ({eig(g45, 'haiku', LIST)[0]})"),
-        ("6.1", f"under pay-as-bid they reach {reihe(opt80(PAY))} % and under list prices {reihe(opt80(LIST))} %"),
         ("6.3", f"under the pivot rule in all {sum(x for x, _ in g_alle)} answers"),
         ("6.3", f"(mean stated worth {reihe(f'{mitte(d, m, PAY, statistics.mean):.1f}' for d, m in werkzeug)} % of the true worth) and lose "
                 f"{spanne(sorted(verl_bid, key=float)[::len(verl_bid) - 1])} % of the surplus in one run"),
@@ -194,15 +190,9 @@ def saetze():
                 f"{eig(gem[LOW], LOW, OR)[0]} of {eig(gem[LOW], LOW, OR)[1]})"),
         ("6.4", f"all five, called in the ways just counted, state the true figures in {'every answer' if sum(n - x for x, n in fuenf[3:]) == 0 else 'NOT every answer'}"),
         ("6.4", f"in the first trials ({eig(mit, 'opus', OR)[0]}) is not separated"),
-        ("6.5", f"in {reihe(x for x, _ in in_b)} of {ein(n for _, n in in_b)} answers, and in D in {reihe(x for x, _ in in_d)} of {ein(n for _, n in in_d)}"),
-        ("6.5", f"they state them in {reihe(x for x, _ in in_a)} of {ein(n for _, n in in_a)}, against {spanne([eig(mit, m, P)[0] for m in CLAUDE])} with the figures given"),
+        ("6.5.3", f"they state the sums under the pivot rule in {reihe(x for x, _ in in_b)} of {ein(n for _, n in in_b)} answers"),
         ("6.5", f"they state them in {in_c[0][0]} of {in_c[0][1]}, {in_c[1][0]} of {in_c[1][1]} and {in_c[2][0]} of {in_c[2][1]} valid answers"),
-        ("6.5", f"C less B is {reihe(minus)} points; between"),
-        ("6.5", "departs under pay-as-bid here as it did with the figures given ({} of {})".format(*eig(c35, "haiku", PAY))),
-        ("6.5", f"haiku, sonnet and opus reach {prozent(opt_b)} % of the optimum under the pivot rule and {prozent(opt_c)} % under pay-as-bid "
-                f"({ein([n for _, n in opt_b + opt_c[:2]])} round-runs each, opus under pay-as-bid {opt_c[2][1]})"),
         ("8", f"every statement under the pivot rule was true ({sum(x for x, _ in w47)} of {sum(n for _, n in w47)})"),
-        ("6.5.3", f"there in at least {min(eig(d, m, P)[0] for d in (h67, a69, bc69) for m in CLAUDE)} of {ein(eig(d, m, P)[1] for d in (h67, a69, bc69) for m in CLAUDE)} answers"),
     ]
     zusatz = [
         ("S1", "no payment described in {} of {} answers".format(*eig(agy, "claude-opus-5-5-low", OR))),
@@ -221,6 +211,12 @@ def saetze():
                 f"{reihe(eig(bc, m, P, eins)[0] for m in CLAUDE)} of {ein(eig(bc, m, P, eins)[1] for m in CLAUDE)} in run 1"),
         ("S8", f"they do so in {dort[0][0]} and {dort[1][0]} of {ein([dort[0][1], dort[1][1]])} and {dort[2][0]} of {dort[2][1]} (opus: the buyers valid in both accounts), "
                 f"against {reihe(x for x, _ in hier)} in that run"),
+        ("S9", f"they state them in {reihe(x for x, _ in in_a)} of {ein(n for _, n in in_a)}, against {spanne([eig(mit, m, P)[0] for m in CLAUDE])} with the figures given"),
+        ("S9", f"C less B is {reihe(minus)} points; between"),
+        ("S9", "departs under pay-as-bid here as it did with the figures given ({} of {})".format(*eig(c35, "haiku", PAY))),
+        ("S9", f"haiku, sonnet and opus reach {prozent(opt_b)} % of the optimum under the pivot rule and {prozent(opt_c)} % under pay-as-bid "
+                f"({ein([n for _, n in opt_b + opt_c[:2]])} round-runs each, opus under pay-as-bid {opt_c[2][1]})"),
+        ("S9", f"work the figures out (D) they give them in {reihe(x for x, _ in in_d)} of {ein(n for _, n in in_d)}"),
         ("S10", f"larger model on {faelle} of {alle} small cases"),
     ]
     blatt = [
