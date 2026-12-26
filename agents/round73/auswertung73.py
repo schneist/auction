@@ -76,6 +76,9 @@ def main(argv):
     print("\n".join(a + [""] + b + ["", "Round-runs with every answer valid in brackets."] + [""] + c + ["", "Points of the optimum with 95 % intervals; [n]: rounds valid in both, where fewer than 80.", ""]))
     for name, s in signs.items():
         print(f"{name}: " + "; ".join(f"{k} {len(x)} ({', '.join(x)})" for k, x in s.items()))
+    usd = {arm: [r["costUsd"] for m in ta.ACHT for r in lies(folder, arm, m)["rows"] if r["bidder"] == m] for arm in ("melden", "rechnen", "gemeldet")}
+    cost = {arm: 1000 * sum(v) / len(v) for arm, v in usd.items()}
+    print("cost of 1000 calls, USD: " + ", ".join(f"{arm} {x:.2f}" for arm, x in cost.items()))
     missing = [z for z in a + b + c if readme is not None and z not in readme]
     for z in missing:
         print("not in the README:", z)

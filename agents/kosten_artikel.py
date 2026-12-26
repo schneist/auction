@@ -36,6 +36,7 @@ SERIES = [
     ("Room to reason", EIGHT, ["round65/serie.json.gz"], None, "bill", [("v65.tgz", "serie/")]),
     ("Section 6.5.3: arms A to E", EIGHT, ["round67/serie-A.json.gz", "round67/serie-BC.json.gz", "round67/serie-D.json.gz", "round67/serie-E.json.gz"], None, "bill",
      [("v67.tgz", "serie/A/"), ("v67.tgz", "serie/BC/"), ("v67.tgz", "serie/D/"), ("v67.tgz", "serie/E/")]),
+    ("Section 6.5.3: arms B, D and D' on the large rounds", EIGHT, ["round73/serie-*.json.gz"], None, "bill", [("v73.tgz", "v73/serie/")]),
     ("System text and room to reason crossed", EIGHT, ["round68/serie-a?.json.gz"], None, "bill", [("v68.tgz", "serie/a")]),
     ("Section 6.3: choose or state, large rounds", EIGHT, ["round70/serie.json.gz"], None, "bill", [("v70.tgz", "")]),
     ("Section 6.3: choose with room to reason", EIGHT, ["round71/serie.json.gz"], None, "bill", [("v71.tgz", "")]),
