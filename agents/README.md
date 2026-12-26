@@ -7451,3 +7451,36 @@ The second counts true statements under the pivot rule in rounds with and withou
 - A127. With the figures the eight give when asked only to work them out (arm D of trial 67), the pivot market of the small rounds reaches 99.43 to 100.00 % of the optimum for each of the eight, against 66.87 to 99.51 % with what they state when asked under the pivot rule about the same contracts (arm B); the difference lies above zero with its whole interval for 8 of 8, from +0.49 (+0.02 to +1.47) for mistral-large-3 to +32.25 (+12.45 to +57.67) for gemma3-27b. With all 8 comparisons at once the interval of mistral-large-3 reaches zero. The lowest round-run in D reaches 74.6 % of its optimum. Weiß ohne Frage: der Markt mit D die Art der Zeitkosten, nicht ihre Höhe; der Markt mit B dasselbe (derselbe Pivot-Markt, verschieden ist nur die Frage an die Agenten). [Einheit: Anteil (Überschuss in % des Optimums); Nenner: 84 bis 90 Rundenläufe je Modell in D, 77 bis 90 in B, 29 oder 30 Runden in beiden; Art: Rechnung; Vergleich: ungleich (D nennt weder Markt noch Ziel noch Zahlung; dieselbe Serie, dieselben Käufer und Verträge)]
 - A128. A127 is a calculation, not a trial of such a market: no agent in D was told that its figures would be used in one, each figure is the sum of at most two parts, and the rounds are the small ones; figures an agent has to estimate were not asked for. [Einheit: Runden; Nenner: 30 kleine Runden; Art: Grenze; Vergleich: keiner]
 - A129. On the large rounds the share of true statements under the pivot rule is lower in rounds with a discount than without for 3 of the eight (glm-5, deepseek-v3.2, gpt-oss-120b), higher for 1 (kimi-k2.5), and the interval holds zero for 4; so where the payment sentence says something that cannot happen, the eight as a group do not state the truth less often. What the sentence itself does is not measured, since every question has it and the two kinds of round differ in their suppliers too. Kann den Fall haben: jeder Käufer jeder Runde, in beiden Gruppen. [Einheit: Antworten; Nenner: 916 bis 927 gültige Antworten je Modell ohne Nachlass und 848 bis 858 mit; Art: Befund; Vergleich: ungleich (andere Runden und Käufer)]
+
+## What stood in front of the question, counted over the stored calls (2026-12-26, no model calls)
+
+Occasion: Harrysole found 2 calls of trial 63 B with about 86,000 input tokens (ase `knowledge/o71/ANFRAGE_VORSPANN_KONNEKTOREN.md`). `python3 agents/eingabe_zaehlen.py` reads every archive of `agents/rohdaten` on the branch `rohdaten` and counts the calls through the Claude CLI with more than three times the median input of their model (counter-test: with 300 times the median it finds none and ends red).
+
+| archive | calls of one turn | far above | largest input | calls of more turns |
+|---|---|---|---|---|
+| cloud-20261224-claude-rest | 4926 | 0 | 1708 | 0 |
+| harrysole-20261219:agy-66.tgz | 9 | 1 | 83779 | 0 |
+| harrysole-20261219:claude-63b.tgz | 1710 | 2 | 85930 | 0 |
+| harrysole-20261223-claude | 3651 | 0 | 1655 | 0 |
+| v35 | 2007 | 0 | 5225 | 0 |
+| v37 | 1332 | 0 | 5264 | 0 |
+| v38 | 1332 | 0 | 5321 | 0 |
+| v41 | 260 | 0 | 7199 | 1 |
+| v42 | 3666 | 0 | 5365 | 0 |
+| v45 | 1833 | 0 | 5389 | 0 |
+| v47 | 3321 | 0 | 5378 | 0 |
+| v50 | 2682 | 0 | 5415 | 0 |
+| v52 | 5148 | 0 | 5415 | 0 |
+| v53 | 5670 | 0 | 5416 | 0 |
+| v54 | 5670 | 0 | 5429 | 0 |
+| v55 | 1260 | 0 | 4674 | 0 |
+| v56 | 0 | 0 | 0 | 270 |
+| v57 | 0 | 0 | 0 | 450 |
+| v58 | 0 | 0 | 0 | 84 |
+| v60 | 5670 | 0 | 5440 | 0 |
+| v61 | 3345 | 0 | 5207 | 0 |
+| v67 | 2688 | 0 | 5303 | 0 |
+
+### Statement on what stood in front of the question
+
+- A130. Of 56180 stored calls of haiku, sonnet and opus with one turn, in 19 archives, 3 have more than three times the median input of their model: haiku (85930 tokens) and opus (85904) in trial 63 B, 2 of its 1701 calls, and haiku (83779) in the probe at low effort of trial 66, 1 of 9; all three are the case `kein-rabatt-0-k0-pivot`, run 1. By the CLI's transcripts, read by the session on Harrysole and not kept here, the descriptions of 80 tools of the account's connectors were in front. Both answers of trial 63 B give the true figures. Not counted: the 805 calls with more than one turn, whose input adds up over the turns, and series whose raw answers are not in an archive. [Einheit: Aufrufe; Nenner: 56180 Aufrufe mit einem Zug; Art: Befund; Vergleich: keiner]
