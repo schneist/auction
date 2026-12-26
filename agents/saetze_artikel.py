@@ -172,7 +172,7 @@ def saetze():
         ("6.1", f"gemini-hydrogen-low is at the best level in {paar(*schieb[LOW])} answers there ({paar(*skala[LOW]).split(' of ')[0]} under the scaled payments), "
                 f"gemini-neon-high in {paar(*schieb[HIGH])} ({paar(*skala[HIGH])})"),
         ("6.4", f"under the pivot rule in {ein(eig(ohne, m, P)[0] for m in CLAUDE)} of {ein(eig(ohne, m, P)[1] for m in CLAUDE)} answers each on the small rounds and in "
-                f"{ein(voll(m, P, og)[0] for m in CLAUDE)} of {ein(voll(m, P, og)[1] for m in CLAUDE)} each on the large ones. The other"),
+                f"{ein(voll(m, P, og)[0] for m in CLAUDE)} of {ein(voll(m, P, og)[1] for m in CLAUDE)} each on the large ones."),
         ("6.3", f"under the pivot rule in all {sum(x for x, _ in g_alle)} answers"),
         ("6.3", f"(mean stated worth {reihe(f'{mitte(d, m, PAY, statistics.mean):.1f}' for d, m in werkzeug)} % of the true worth) and lose "
                 f"{spanne(sorted(verl_bid, key=float)[::len(verl_bid) - 1])} % of the surplus in one run"),
@@ -191,7 +191,6 @@ def saetze():
         ("6.4", f"all five, called in the ways just counted, state the true figures in {'every answer' if sum(n - x for x, n in fuenf[3:]) == 0 else 'NOT every answer'}"),
         ("6.5.2", f"guidelines states it in {eig(ohne, 'opus', OR)[0]} of 222 answers ({eig(mit, 'opus', OR)[0]} with them)"),
         ("6.5.3", f"they state the sums under the pivot rule in {reihe(x for x, _ in in_b)} of {ein(n for _, n in in_b)} answers"),
-        ("6.5", f"they state them in {in_c[0][0]} of {in_c[0][1]}, {in_c[1][0]} of {in_c[1][1]} and {in_c[2][0]} of {in_c[2][1]} valid answers"),
         ("6.1", f"the pivot market stays at the optimum in every run ({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements true)"),
     ]
     zusatz = [
@@ -212,6 +211,7 @@ def saetze():
         ("S8", f"they do so in {dort[0][0]} and {dort[1][0]} of {ein([dort[0][1], dort[1][1]])} and {dort[2][0]} of {dort[2][1]} (opus: the buyers valid in both accounts), "
                 f"against {reihe(x for x, _ in hier)} in that run"),
         ("S9", f"they state them in {reihe(x for x, _ in in_a)} of {ein(n for _, n in in_a)}, against {spanne([eig(mit, m, P)[0] for m in CLAUDE])} with the figures given"),
+        ("S9", f"they state them in {in_c[0][0]} of {in_c[0][1]}, {in_c[1][0]} of {in_c[1][1]} and {in_c[2][0]} of {in_c[2][1]} valid answers"),
         ("S9", f"C less B is {reihe(minus)} points; between"),
         ("S9", "departs under pay-as-bid here as it did with the figures given ({} of {})".format(*eig(c35, "haiku", PAY))),
         ("S9", f"haiku, sonnet and opus reach {prozent(opt_b)} % of the optimum under the pivot rule and {prozent(opt_c)} % under pay-as-bid "

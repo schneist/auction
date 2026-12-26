@@ -119,7 +119,7 @@ TRUE = {("kimi-k2.5", "large"): (1215, 1764), ("mistral-large-3", "large"): (370
 def ausrechnen():
     d, b = v67.lesen("round67/serie-D.json.gz"), v67.lesen("round67/serie-BC.json.gz")
     out = ["| model | worked out only (D), % of the optimum | asked under the pivot rule (B), % of the optimum | D less B, points | rounds in both |", "|---|---|---|---|---|"]
-    signs = {}
+    signs, notes = {}, []
     for m in v67.CLAUDE + v67.ACHT:
         per, opt, cells = [], {}, []
         for x in (d, b):
@@ -139,8 +139,16 @@ def ausrechnen():
         assert len(keys) == 30
         v, n = iv.paar(*per, opt, keys, iv.draws(len(keys)))
         signs.setdefault(iv.verdict(v), []).append(m)
+        if m in v67.ACHT:
+            low = min((100 * y["surplus"] / y["honestSurplus"], y["round"], y["run"]) for y in d["joint"] if y["rule"] == "pivot" and y["bidder"] == m)
+            cost = [[-y["gain"] for y in v67.zeilen(x, "pivot", m) if y.get("gain", 0) < 0] for x in (d, b)]  # gain: against the true statement
+            assert all(y.get("gain", 0) <= 0 and not (y.get("honest") and y["gain"]) for x in (d, b) for y in v67.zeilen(x, "pivot", m)), ("Proposition 1", m)
+            u, _ = iv.paar(*per, opt, keys, iv.draws(len(keys)), 0.05 / 8)
+            notes.append(f"{m}: lowest round-run in D {low[0]:.1f} % ({low[1]}, {low[2]}); answers that cost their own buyer something, the others truthful: D {len(cost[0])} (at most {max(cost[0], default=0)}), B {len(cost[1])}; "
+                         f"with all 8 at once {iv.pm(u)}")
         out.append(f"| {m} | {cells[0]} | {cells[1]} | {iv.pm(v)} | {n} |")
     print("; ".join(f"{k}: {', '.join(x)}" for k, x in signs.items()))
+    print("\n".join(notes))
     return out
 
 
