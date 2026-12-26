@@ -7409,3 +7409,45 @@ Asked for by an outside review of the article; decided on after all results were
 - A124. Drawing the 30 small rounds instead of the 74 buyers leaves 55 of 56 differences between the arms of Table 9 and the two ways of gemma3-27b on the side of zero they are on; the other is opus, B less A (+3.15, 0.45 to 6.31 against 0.00 to 6.67). Weiß ohne Frage: die eine Ziehung nichts; die andere nichts (dieselben Antworten). [Einheit: Anteil der Antworten; Nenner: 56 Unterschiede, je 70 bis 74 Käufer in 30 Runden; Art: Rechnung; Vergleich: gleich (dieselben Antworten, andere Ziehung)]
 - A125. Of the answers with the stated worth at the best level under a scaled payment, opus has the cost of time in the same band in 106 of 122 (twice) and 126 of 138 (half), sonnet in 45 of 61 and 74 of 81, gemini-hydrogen-low in 43 of 48 and 44 of 49, gemini-neon-high in 40 of 41 and 42 of 42. [Einheit: Antworten; Nenner: Antworten mit Zeitkosten und dem Wert auf der besten Stufe, 41 bis 138 je Modell und Zahlung; Art: Rechnung; Vergleich: keiner]
 - A126. With 20 independent answers a model at 88.0 % true statements gives at least 18 true ones in 56.3 % of the samples, one at 88.2 % (195 of 221) in 57.6 %. [Einheit: Anteil der Ziehungen; Nenner: alle Ziehungen von 20, Binomialverteilung; Art: Rechnung; Vergleich: keiner]
+
+## Figures only worked out, and the payment sentence (2026-12-26, no model calls)
+
+Asked for by two further outside reviews (ase `knowledge/o71/ANFRAGE_GUTACHTEN_GEMINI.md`, addendum 3, requests 17 and 18); decided on after all results were known.
+
+    python3 agents/gegenproben.py ausrechnen agents/README.md
+    python3 agents/gegenproben.py rabattsatz agents/README.md
+
+The first clears nothing again: `round67/serie-D.json.gz` holds the pivot market with the figures of arm D since the evaluation of trial 67. Each round counts once, with the mean of its valid runs, over the rounds with a valid run in both arms; the shares in the first two columns are over round-runs, their number in brackets. The check: arm B gives the shares of S9, and a round-run whose statements are all true reaches its optimum.
+
+| model | worked out only (D), % of the optimum | asked under the pivot rule (B), % of the optimum | D less B, points | rounds in both |
+|---|---|---|---|---|
+| haiku | 100.00 (90) | 100.00 (90) | 0.00 (0.00 to 0.00) | 30 |
+| sonnet | 100.00 (90) | 99.32 (90) | +0.68 (0.00 to +1.90) | 30 |
+| opus | 100.00 (90) | 100.00 (90) | 0.00 (0.00 to 0.00) | 30 |
+| kimi-k2.5 | 100.00 (87) | 86.39 (77) | +14.94 (+6.84 to +25.91) | 30 |
+| glm-5 | 99.78 (90) | 74.22 (85) | +25.69 (+14.29 to +38.81) | 30 |
+| deepseek-v3.2 | 99.72 (85) | 84.27 (83) | +15.60 (+9.62 to +22.90) | 30 |
+| qwen3-235b | 100.00 (90) | 95.42 (90) | +4.58 (+1.27 to +9.68) | 30 |
+| nova-pro | 99.95 (84) | 92.73 (78) | +8.36 (+0.86 to +22.15) | 29 |
+| mistral-large-3 | 100.00 (90) | 99.51 (90) | +0.49 (+0.02 to +1.47) | 30 |
+| gpt-oss-120b | 99.97 (90) | 77.95 (90) | +22.02 (+14.64 to +31.46) | 30 |
+| gemma3-27b | 99.43 (90) | 66.87 (89) | +32.25 (+12.45 to +57.67) | 30 |
+
+The second counts true statements under the pivot rule in rounds with and without a quantity discount. Every question says that the payment "can be less than the suppliers are paid for your orders, and it can be below nothing"; without a discount it cannot (Proposition 1). 37 of the 74 buyers of the small rounds and 309 of the 595 of the large ones are in rounds without one. Intervals from 5000 draws of the 40 large rounds of each kind.
+
+| model | small, no discount | small, discount | large, no discount | large, discount | large: discount less none, points |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 68 of 109 (62.4 %) | 60 of 105 (57.1 %) | 613 of 916 (66.9 %) | 602 of 848 (71.0 %) | +4.07 (+0.24 to +7.92) |
+| glm-5 | 45 of 110 (40.9 %) | 37 of 111 (33.3 %) | 408 of 918 (44.4 %) | 300 of 851 (35.3 %) | -9.19 (-13.59 to -4.77) |
+| deepseek-v3.2 | 68 of 108 (63.0 %) | 65 of 108 (60.2 %) | 614 of 916 (67.0 %) | 522 of 848 (61.6 %) | -5.47 (-10.23 to -0.72) |
+| qwen3-235b | 40 of 111 (36.0 %) | 46 of 111 (41.4 %) | 476 of 922 (51.6 %) | 442 of 857 (51.6 %) | -0.05 (-6.42 to +6.30) |
+| nova-pro | 52 of 110 (47.3 %) | 57 of 110 (51.8 %) | 506 of 922 (54.9 %) | 452 of 855 (52.9 %) | -2.02 (-7.85 to +3.85) |
+| mistral-large-3 | 25 of 111 (22.5 %) | 27 of 111 (24.3 %) | 185 of 926 (20.0 %) | 185 of 858 (21.6 %) | +1.58 (-2.82 to +6.01) |
+| gpt-oss-120b | 36 of 111 (32.4 %) | 36 of 111 (32.4 %) | 322 of 927 (34.7 %) | 252 of 857 (29.4 %) | -5.33 (-9.82 to -0.86) |
+| gemma3-27b | 24 of 111 (21.6 %) | 32 of 111 (28.8 %) | 329 of 927 (35.5 %) | 341 of 858 (39.7 %) | +4.25 (-2.69 to +11.10) |
+
+### Statements on the figures only worked out
+
+- A127. With the figures the eight give when asked only to work them out (arm D of trial 67), the pivot market of the small rounds reaches 99.43 to 100.00 % of the optimum for each of the eight, against 66.87 to 99.51 % with what they state when asked under the pivot rule about the same contracts (arm B); the difference lies above zero with its whole interval for 8 of 8, from +0.49 (+0.02 to +1.47) for mistral-large-3 to +32.25 (+12.45 to +57.67) for gemma3-27b. Weiß ohne Frage: der Markt mit D die Art der Zeitkosten, nicht ihre Höhe; der Markt mit B dasselbe (derselbe Pivot-Markt, verschieden ist nur die Frage an die Agenten). [Einheit: Anteil (Überschuss in % des Optimums); Nenner: 84 bis 90 Rundenläufe je Modell in D, 77 bis 90 in B, 29 oder 30 Runden in beiden; Art: Rechnung; Vergleich: ungleich (D nennt weder Markt noch Ziel noch Zahlung; dieselbe Serie, dieselben Käufer und Verträge)]
+- A128. A127 is a calculation, not a trial of such a market: no agent in D was told that its figures would be used in one, each figure is the sum of at most two parts, and the rounds are the small ones; figures an agent has to estimate were not asked for. [Einheit: Runden; Nenner: 30 kleine Runden; Art: Grenze; Vergleich: keiner]
+- A129. On the large rounds the share of true statements under the pivot rule is lower in rounds with a discount than without for 3 of the eight (glm-5, deepseek-v3.2, gpt-oss-120b), higher for 1 (kimi-k2.5), and the interval holds zero for 4; so where the payment sentence says something that cannot happen, the eight as a group do not state the truth less often. What the sentence itself does is not measured, since every question has it and the two kinds of round differ in their suppliers too. Kann den Fall haben: jeder Käufer jeder Runde, in beiden Gruppen. [Einheit: Antworten; Nenner: 916 bis 927 gültige Antworten je Modell ohne Nachlass und 848 bis 858 mit; Art: Befund; Vergleich: ungleich (andere Runden und Käufer)]

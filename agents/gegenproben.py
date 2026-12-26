@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Four checks on the article's results, asked for by an outside review of 26 December. No model calls.
+"""Six checks on the article's results, asked for by the outside reviews of 26 December. No model calls.
 
     python3 agents/gegenproben.py knappheit [FILE ...]            the pivot market against the informed queue, by how scarce the places are
     python3 agents/gegenproben.py runden [FILE ...]               the intervals of Section 6.5.3 and of the local runs in 6.4.2, rounds drawn instead of buyers
     python3 agents/gegenproben.py zwanzig [FILE ...]              how often 20 answers of a model at 88 % give the verdict "truthful"
     python3 agents/gegenproben.py zeitkosten V61 GEMINI [FILE ...] whether those who scale the worth scale the costs of time too
                                                                   V61: folder of v61.tgz; GEMINI: folder of roh.tgz in harrysole-20261222-gemini.tgz (branch rohdaten)
+    python3 agents/gegenproben.py ausrechnen [FILE ...]           the pivot market of the small rounds with the figures the agents only worked out (arm D of
+                                                                  trial 67) against the market with what they state when asked under the pivot rule (arm B)
+    python3 agents/gegenproben.py rabattsatz [FILE ...]           true statements under the pivot rule in rounds with and without a quantity discount
 
 With FILE (ase knowledge/o71/zusatz-paper1.md …): exit 1 if a printed table row or line stands in none of them.
 Checks (L#27): over all 80 rounds the differences are those of Table 5; the points of the rounds are those of vergleich67.py,
-with buyers drawn the verdicts are its verdicts; the statements at the best level are the counts of kontrolle61.py.
+with buyers drawn the verdicts are its verdicts;
+the market of arm B is that of S9, and a round-run whose statements are all true reaches its optimum; true statements are those of Tables 2 and 8; the statements at the best level are the counts of kontrolle61.py.
 """
 import json
 import random
@@ -107,6 +111,70 @@ def runden():
     return lines
 
 
+S9 = {"haiku": "100.00", "sonnet": "99.32", "opus": "100.00", "gemma3-27b": "66.87", "mistral-large-3": "99.51"}
+
+TRUE = {("kimi-k2.5", "large"): (1215, 1764), ("mistral-large-3", "large"): (370, 1784), ("glm-5", "small"): (82, 221)}  # Tables 2 and 9
+
+
+def ausrechnen():
+    d, b = v67.lesen("round67/serie-D.json.gz"), v67.lesen("round67/serie-BC.json.gz")
+    out = ["| model | worked out only (D), % of the optimum | asked under the pivot rule (B), % of the optimum | D less B, points | rounds in both |", "|---|---|---|---|---|"]
+    signs = {}
+    for m in v67.CLAUDE + v67.ACHT:
+        per, opt, cells = [], {}, []
+        for x in (d, b):
+            j = [y for y in x["joint"] if y["rule"] == "pivot" and y["bidder"] == m]
+            true = {}
+            for y in v67.zeilen(x, "pivot", m):
+                true.setdefault((y["case"].rsplit("-k", 1)[0], y["run"]), []).append("invalid" not in y and y["honest"])
+            surplus = {}
+            for y in j:
+                assert y["surplus"] <= y["honestSurplus"] and (not all(true[y["round"], y["run"]]) or y["surplus"] == y["honestSurplus"]), (m, y["round"])
+                surplus.setdefault(y["round"], []).append(y["surplus"])
+                assert opt.setdefault(y["round"], y["honestSurplus"]) == y["honestSurplus"]
+            cells.append(v67.gemeinsam(x, "pivot", m))
+            per.append({k: sum(v) / len(v) for k, v in surplus.items()})
+        assert cells[1].split()[0] == S9.get(m, cells[1].split()[0]), ("S9", m, cells[1])
+        keys = sorted(opt)
+        assert len(keys) == 30
+        v, n = iv.paar(*per, opt, keys, iv.draws(len(keys)))
+        signs.setdefault(iv.verdict(v), []).append(m)
+        out.append(f"| {m} | {cells[0]} | {cells[1]} | {iv.pm(v)} | {n} |")
+    print("; ".join(f"{k}: {', '.join(x)}" for k, x in signs.items()))
+    return out
+
+
+def rabattsatz():
+    cfg = {c["id"]: c["discount"] != [0, 0] for c in json.loads((HERE / "round40/spec.json").read_text())["configs"]}
+    small, large = v67.lesen("round62/serie-small.json.gz"), {m: iv.gross(m)["pivot"] for m in ta.ACHT}
+    out = ["| model | small, no discount | small, discount | large, no discount | large, discount | large: discount less none, points |", "|---|---|---|---|---|---|"]
+    buyers = {}
+    signs = {}
+    for m in ta.ACHT:
+        cells = []
+        for name, data, disc in (("small", small, lambda k: not k.startswith("kein-rabatt")), ("large", large[m], lambda k: cfg[k.rsplit("-", 1)[0]])):
+            by = {False: {}, True: {}}
+            for r in v67.zeilen(data, "pivot", m):
+                k = r["case"].rsplit("-k", 1)[0]
+                buyers.setdefault((name, disc(k)), set()).add(v67.kaeufer(r["case"]))
+                if "invalid" not in r:
+                    x = by[disc(k)].setdefault(k, [0, 0])
+                    x[0], x[1] = x[0] + bool(r["honest"]), x[1] + 1
+            t = {g: [sum(z) for z in zip(*x.values())] for g, x in by.items()}
+            assert tuple(map(sum, zip(*t.values()))) == v67.zaehlung(v67.zeilen(data, "pivot", m)) and TRUE.get((m, name), t) in (t, tuple(map(sum, zip(*t.values())))), (m, name)
+            cells += [f"{t[g][0]} of {t[g][1]} ({100 * t[g][0] / t[g][1]:.1f} %)" for g in (False, True)]
+        rng, share = random.Random(m), lambda x: 100 * sum(z[0] for z in x) / sum(z[1] for z in x)
+        a, b = (list(by[g].values()) for g in (False, True))
+        assert len(a) == len(b) == 40
+        w = sorted(share([rng.choice(b) for _ in b]) - share([rng.choice(a) for _ in a]) for _ in range(DRAWS))
+        v = (share(b) - share(a), w[DRAWS // 40], w[DRAWS - DRAWS // 40 - 1])
+        signs.setdefault(iv.verdict(v), []).append(m)
+        out.append(f"| {m} | " + " | ".join(cells) + f" | {iv.pm(v)} |")
+    print("buyers: " + ", ".join(f"{n} rounds {'with' if g else 'without'} a discount {len(x)}" for (n, g), x in sorted(buyers.items())))
+    print("; ".join(f"{k}: {', '.join(x)}" for k, x in signs.items()))
+    return out
+
+
 def zwanzig():
     out = []
     for p in (Fraction(88, 100), Fraction(195, 221)):
@@ -150,7 +218,7 @@ def zeitkosten(v61, gemini):
 
 
 def main(argv):
-    what, need = argv[0] if argv else "", {"knappheit": 0, "runden": 0, "zwanzig": 0, "zeitkosten": 2}
+    what, need = argv[0] if argv else "", {"knappheit": 0, "runden": 0, "zwanzig": 0, "ausrechnen": 0, "rabattsatz": 0, "zeitkosten": 2}
     if what not in need or len(argv) < 1 + need[what]:
         print(__doc__, file=sys.stderr)
         return 2
