@@ -44,6 +44,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -97,6 +98,65 @@ def prompt(rnd, n, rule, cap=None, wording=None):
         "Answer with one JSON object of exactly this shape and nothing else:",
         melden.answer_shape(buyer["orders"]),
     ]) + "\n"
+
+
+# Trial 73: the contracts of trial 67 (melden.describe_lage, every figure from 2 on in two parts) on the large rounds
+LAGE_SAETZE = {
+    next(iter(melden.LAGE_SAETZE)): next(iter(melden.LAGE_SAETZE.values())),
+    "The buyer's orders, as they truly are, with the time of each stage at each supplier:":
+        "The buyer's orders and what its contracts say, with the time of each stage at each supplier:",
+}
+GEMELDET = ("A program will pass your figures on, as they are, to an exchange for agent work as the buyer's statement. The exchange "
+            "decides by the statements of all buyers which orders are done, when, and what each buyer pays.")
+
+
+def lage_prompt(rnd, n, rule, rechnen=False, gemeldet=False):
+    """Trial 73. B: the question of trial 42 with the buyer's orders told as contracts in parts (LAGE_SAETZE); every other
+    line as before. rechnen (D): only the buyer, its contracts and the request to work out the figures, as in trial 67.
+    gemeldet (D'): D and one more sentence (GEMELDET), which says that a program states the figures on an exchange."""
+    buyer = rnd["orders"][n]
+    alt = [planer.describe_order_ms(rnd, buyer["buyer"], o) for o in buyer["orders"]]
+    neu = [melden.describe_lage(o, rnd["lage"][f"{n}/{o['id']}"], "zusammen", zeit=lambda ms: f"{ms} ms") for o in buyer["orders"]]
+    if rechnen:
+        return "\n".join([
+            f"You act for the buyer \"{buyer['buyer']}\". Amounts are whole numbers in one unit; times are in milliseconds (ms).",
+            *([GEMELDET] if gemeldet else []),
+            "",
+            melden.LAGE_SAETZE["The buyer's orders, as they truly are:"],
+            *neu,
+            "",
+            melden.RECHNEN,
+            melden.answer_shape(buyer["orders"]),
+        ]) + "\n"
+    assert not gemeldet, "only with rechnen"
+    text = prompt(rnd, n, rule)
+    zeiten = [a[a.index(" Time of each stage: "):] for a in alt]
+    for a, b in list(LAGE_SAETZE.items()) + [(a, b + z) for a, b, z in zip(alt, neu, zeiten)]:
+        assert text.count(a) == 1, ("trial 73: a sentence to replace is not there once", a)
+        text = text.replace(a, b)
+    return text
+
+
+def probes_lage(rnd, n, rule, spec, text):
+    """Only the lines meant to change differ from the question of trial 42 (B) or from D (D'), and the figures of the
+    contracts, read back from the text, add up to the true ones."""
+    lines = text.split("\n")
+    if spec.get("gemeldet"):
+        other = lage_prompt(rnd, n, rule, rechnen=True).split("\n")
+        assert [x for x in lines if x != GEMELDET] == other and lines.count(GEMELDET) == 1, "D' is D and one sentence"
+    elif not spec.get("rechnen"):
+        other = prompt(rnd, n, rule).split("\n")
+        differ = [k for k, (a, b) in enumerate(zip(lines, other)) if a != b]
+        assert len(lines) == len(other) and len(differ) == 2 + len(rnd["orders"][n]["orders"]), ("trial 73: more than goal, heading and orders differ", rnd["id"], n)
+    if spec.get("rechnen"):
+        assert not re.search(r"supplier|goal|surplus", text) and (spec.get("gemeldet") or "exchange" not in text), "no market in D"
+    for o in rnd["orders"][n]["orders"]:
+        line, = [x for x in lines if x.startswith(f"- order \"{o['id']}\": ")]
+        for pattern, true in ((r"pays the buyer (\d+) for it(?:, and a second client buys a copy of the result for (\d+))?\.", o["value"]),
+                              (r"a penalty of (\d+)(?:, and staff kept standing by for it costs the buyer another (\d+))?\.", o.get("waiting", {}).get("amount")),
+                              (r"a penalty of (\d+), once(?:, and loses a follow-up order from that client worth (\d+) to the buyer)?\.", o.get("deadline", {}).get("lateCost"))):
+            found = re.findall(pattern, line)
+            assert [sum(int(x) for x in f if x) for f in found] == ([true] if true is not None else []), ("trial 73: the contract does not give the true figure", rnd["id"], n, o["id"], pattern)
 
 
 _CLEARED = {}
@@ -252,6 +312,9 @@ def fragen(spec, out):
     probes_who_pays(rounds, spec)
     if spec.get("wording"):
         probes_wording(rounds, spec)
+    if spec.get("lage"):
+        assert spec["lage"] == "zusammen" and not (spec.get("cap") or spec.get("wording")), "trial 73 changes one thing"
+        rounds = melden.lage_teile(rounds, spec["lageSeed"])
     cases = []
     (out / "prompts").mkdir(parents=True, exist_ok=True)
     for rnd in rounds:
@@ -259,7 +322,11 @@ def fragen(spec, out):
             for rule in spec["rules"]:
                 case = f"{rnd['id']}-k{n}-{rule}"
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})
-                text = prompt(rnd, n, rule, spec.get("cap"), spec.get("wording"))
+                if spec.get("lage"):
+                    text = lage_prompt(rnd, n, rule, bool(spec.get("rechnen")), bool(spec.get("gemeldet")))
+                    probes_lage(rnd, n, rule, spec, text)
+                else:
+                    text = prompt(rnd, n, rule, spec.get("cap"), spec.get("wording"))
                 if spec.get("wording"):                           # trial 54: only the line of the rule differs from the question without a wording
                     lines, plain = text.split("\n"), prompt(rnd, n, rule, spec.get("cap")).split("\n")
                     differ = [k for k, (a, b) in enumerate(zip(lines, plain)) if a != b]

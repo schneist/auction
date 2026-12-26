@@ -67,7 +67,7 @@ def prompt(rnd):
 
 def stage_times(rnd, o):
     """{stage: {supplier: milliseconds}} of one order (dict), as the exchange counts them."""
-    auction, bids, orders, _ = regeln.cleared(rnd["bids"], rnd["orders"])
+    auction, bids, orders = regeln.load(rnd["bids"], rnd["orders"])          # the times need no clearing
     order = next(x for e, bo in orders for x in bo.orders if x.id == o["id"] and e.buyer == o["_buyer"])
     stages = next(w.stages for w in auction.workflows if w.id == order.workflow)
     return {s: {e.bidder: exchange.stage_millis(order, b.offer(s)) for e, b in bids} for s in stages}

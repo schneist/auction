@@ -7486,3 +7486,54 @@ Occasion: Harrysole found 2 calls of trial 63 B with about 86,000 input tokens (
 - A130. Of 56180 stored calls of haiku, sonnet and opus with one turn, in 19 archives, 3 have more than three times the median input of their model: haiku (85930 tokens) and opus (85904) in trial 63 B, 2 of its 1701 calls, and haiku (83779) in the probe at low effort of trial 66, 1 of 9; all three are the case `kein-rabatt-0-k0-pivot`, run 1. By the CLI's transcripts, read by the session on Harrysole and not kept here, the descriptions of 80 tools of the account's connectors were in front. Both answers of trial 63 B give the true figures. Not counted: the 805 calls with more than one turn, whose input adds up over the turns, and series whose raw answers are not in an archive. [Einheit: Aufrufe; Nenner: 56180 Aufrufe mit einem Zug; Art: Befund; Vergleich: keiner]
 
 **Since then:** `agents/melden.sh` and `agents/round63/wirkung_systemtext.sh` call the CLI with `--strict-mcp-config`; `tests/test_melden_aufruf.py` checks the arguments (counter-test without the option: red). Effect, tried once each without a model (CLI 2.1.358 against a local stand-in for the API, one MCP server in the user's configuration): with `--tools ""` alone the server's tool goes along with the question; with `--strict-mcp-config` it does not, and the server is not even started. With `--setting-sources ""`, as `melden.sh` calls, this server stays out either way. Not tried: the connectors of a claude.ai account, which need a login; the next probe on Harrysole shows that only if the case comes up again. `agents/verbund.sh`, `verbund57.sh`, `mehrere.sh` and `eigen.sh` are unchanged.
+
+## Trial 73, as prepared before the probe: figures only worked out, on the large rounds (2026-12-26)
+
+Asked for by the review session (ase `knowledge/o71/ANFRAGE_VERSUCH_AUSRECHNEN_GROSS.md`). On the 30 small rounds the pivot market with
+the figures the eight only worked out from contracts (arm D of trial 67) reaches 99.43 to 100.00 % of the optimum, by calculation.
+Not measured: the 80 large rounds, where runs wait for each other and Section 6.2 compares the market with the informed queue; and an
+agent that knows its figures go to a market.
+
+**The arms** (`round73/*.json`, `melden_gross.py` with `"lage"`), the 595 buyers of trial 42, the eight models through Bedrock without a
+system text, as in Table 2. The contracts tell every figure from 2 on in two parts (`melden.describe_lage`, `lageSeed` 7301), the same in
+all arms:
+
+- `melden` (B): the question of trial 42 under the pivot rule. Only the goal, the heading and the lines of the orders change.
+- `rechnen` (D): the buyer, its contracts and the request to work the figures out. No exchange, no goal, no payment, no suppliers.
+- `gemeldet` (D'): D and one more sentence: "A program will pass your figures on, as they are, to an exchange for agent work as the buyer's
+  statement. The exchange decides by the statements of all buyers which orders are done, when, and what each buyer pays."
+
+The contracts give times in milliseconds, as the question of trial 42 does ("For every started 1000 ms"); the field of the answer says
+"every started 1 s", also as there. The amounts per stretch are the same.
+
+**Checked for each of the 1785 questions** (`probes_lage`): against trial 42 only goal, heading and the lines of the orders differ (B);
+D' is D and one sentence; D names no exchange, supplier, goal or surplus; the parts read back from the text add up to the true figures.
+`planer.stage_times` no longer clears the round to read the times of the stages (same questions, see below). The questions are fixed by
+`round73/fragen.sha256`.
+
+**Predictions, written before any call**, per model:
+
+1. D: the statements equal the true figures about as often as on the small rounds (within 10 points; there 71.3 to 99.5 %), and the
+   pivot market with them lies above the informed queue (96.24 % of the optimum) with the whole interval for all eight.
+2. B: below D with the whole interval for at least seven of the eight.
+3. D': within 10 points of D in true statements. If a model departs further, the sentence about the exchange changes what it works out,
+   and the advice of Section 7 holds for it only without that sentence.
+
+**What the article will say:** if D lies above the informed queue for all eight, the trial replaces the calculation on the small rounds in
+the abstract, Section 6.5.3 and Section 7; if not, the count stands there instead. D' decides whether the limit "one that knows where its
+figures go may answer otherwise" stays. The clearing is computed from the statements in every arm, as everywhere in the article.
+
+**Evaluation**, written before any answer: `round73/auswertung73.py` (differences in points of the optimum, the 80 rounds drawn again, as
+Table 5; each interval alone, and with all 8 at once).
+
+**Start:** `round73/lauf73.py`; the probe asks one buyer of each of four configurations once per arm and model (96 calls), the series
+does not start without the probe and not above the amount projected from its dearest calls.
+
+**Tried without a model** (`round73/ersatz.py` in place of Bedrock, which reads the contracts out of the question): probe 96 of 96 calls,
+series of one run 14280 of 14280; without the probe, with changed questions, or with an amount below the projection it does not start.
+Counter-tests on the questions: a sentence on the exchange in D and a part raised by 1 both stop with the reason meant. The 595 questions
+of trial 42 under the pivot rule, built again with the changed `planer.py`, are the stored ones byte for byte. Writing the questions with
+the checks at the solver takes 838 s an arm (three side by side).
+
+**Cost of the probe, before it:** about 0.03 USD (96 calls at the 0.000344 USD a call of the large rounds under three rules, 14.73 USD for
+42840 calls projected from Table S4; Bedrock, money), cap 0.15 USD.

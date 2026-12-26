@@ -375,8 +375,8 @@ def lage_teile(rounds, seed):
     return rounds
 
 
-def describe_lage(o, parts, art):
-    """The line of an order as a contract. art "einfach" tells every figure whole, "zusammen" in its parts."""
+def describe_lage(o, parts, art, zeit=seconds):
+    """The line of an order as a contract. art "einfach" tells every figure whole, "zusammen" in its parts. zeit: how a time is written."""
     stages = {w["id"]: w["stages"] for w in regeln.AUCTION["workflows"]}[o["workflow"]]
     p = {k: ([sum(v)] if art == "einfach" else v) for k, v in parts.items()}
     v = p["value"]
@@ -384,11 +384,11 @@ def describe_lage(o, parts, art):
     text += f", and a second client buys a copy of the result for {v[1]}." if len(v) == 2 else "."
     if "waiting" in o:
         w = p["waiting"]
-        text += f" For every started {seconds(o['waiting']['per'])} until it is done, the buyer owes the client a penalty of {w[0]}"
+        text += f" For every started {zeit(o['waiting']['per'])} until it is done, the buyer owes the client a penalty of {w[0]}"
         text += f", and staff kept standing by for it costs the buyer another {w[1]}." if len(w) == 2 else "."
     elif "deadline" in o:
         lc = p["lateCost"]
-        text += f" If it takes longer than {seconds(o['deadline']['max'])}, the buyer owes the client a penalty of {lc[0]}, once"
+        text += f" If it takes longer than {zeit(o['deadline']['max'])}, the buyer owes the client a penalty of {lc[0]}, once"
         text += f", and loses a follow-up order from that client worth {lc[1]} to the buyer." if len(lc) == 2 else "."
     else:
         text += " The client does not mind how long it takes."
