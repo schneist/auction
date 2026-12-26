@@ -189,10 +189,10 @@ def saetze():
         ("6.4", f"state the truth in nearly all answers ({eig(ohne, 'sonnet', OR)[0]} and {eig(ohne, 'haiku', OR)[0]} of {ein(eig(ohne, m, OR)[1] for m in ('sonnet', 'haiku'))}, "
                 f"{eig(gem[LOW], LOW, OR)[0]} of {eig(gem[LOW], LOW, OR)[1]})"),
         ("6.4", f"all five, called in the ways just counted, state the true figures in {'every answer' if sum(n - x for x, n in fuenf[3:]) == 0 else 'NOT every answer'}"),
-        ("6.4", f"in the first trials ({eig(mit, 'opus', OR)[0]}) is not separated"),
+        ("6.5.2", f"guidelines states it in {eig(ohne, 'opus', OR)[0]} of 222 answers ({eig(mit, 'opus', OR)[0]} with them)"),
         ("6.5.3", f"they state the sums under the pivot rule in {reihe(x for x, _ in in_b)} of {ein(n for _, n in in_b)} answers"),
         ("6.5", f"they state them in {in_c[0][0]} of {in_c[0][1]}, {in_c[1][0]} of {in_c[1][1]} and {in_c[2][0]} of {in_c[2][1]} valid answers"),
-        ("8", f"every statement under the pivot rule was true ({sum(x for x, _ in w47)} of {sum(n for _, n in w47)})"),
+        ("6.1", f"the pivot market stays at the optimum in every run ({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements true)"),
     ]
     zusatz = [
         ("S1", "no payment described in {} of {} answers".format(*eig(agy, "claude-opus-5-5-low", OR))),
