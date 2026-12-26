@@ -7537,3 +7537,11 @@ the checks at the solver takes 838 s an arm (three side by side).
 
 **Cost of the probe, before it:** about 0.03 USD (96 calls at the 0.000344 USD a call of the large rounds under three rules, 14.73 USD for
 42840 calls projected from Table S4; Bedrock, money), cap 0.15 USD.
+
+**Probe** (2026-12-26, `v73-probe`, 31 s): 96 of 96 calls answered, 0.0304 USD (Bedrock, by tariff from tokens; about 0.03 had been named,
+0.15 was the cap). Two answers are not valid: nova-pro in B, and kimi-k2.5 in D' (its JSON twice). True statements of the valid answers,
+four buyers per model: B 5 of 31, D 27 of 32, D' 27 of 31. The wrong ones in D and D' are sums added wrongly, as in trial 67; no sign of a
+question read in a way not meant. No series is judged by these counts.
+
+**Cost of the series, from the probe** (`lauf73.py hochrechnen`; every call at the dearest of its arm and model, and at the mean): three runs,
+42840 calls, 16.85 and 13.59 USD; one run, 14280 calls, 5.62 and 4.53 USD. The amount asked for is the one at the dearest call.
