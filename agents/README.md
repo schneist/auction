@@ -7545,3 +7545,114 @@ question read in a way not meant. No series is judged by these counts.
 
 **Cost of the series, from the probe** (`lauf73.py hochrechnen`; every call at the dearest of its arm and model, and at the mean): three runs,
 42840 calls, 16.85 and 13.59 USD; one run, 14280 calls, 5.62 and 4.53 USD. The amount asked for is the one at the dearest call.
+
+## Trial 73: figures only worked out, on the 80 large rounds, eight models, three runs (2026-12-26)
+
+The series as prepared above (`v73-serie`, 3723 s, sleep 0; auction `6a5c9de`): `vollstaendig.py` 14280 of 14280 in each arm; 11.96 USD (6.05, 2.90
+and 3.01 from its second lines; 16.85 had been named and was the cap). `melden_gross.py auswerten` for every arm and model (exit 3 where
+answers are not valid), kept as `round73/serie-<arm>.json.gz`. Raw answers `rohdaten/v73.tgz`. The first start stopped before any call: the
+projection was 16.855 USD, printed as 16.85; the start now compares to the cent, the guards kept the amount.
+
+`python3 agents/round73/auswertung73.py` prints ("given": trial 62, the figures given, asked under the pivot rule on 16 December, Table 3):
+
+| model | true statements: given | contracts, on the exchange (B) | only worked out (D) | worked out, told of the exchange (D') |
+|---|---|---|---|---|
+| kimi-k2.5 | 1215 of 1764 (68.9 %) | 640 of 1734 (36.9 %) | 1700 of 1754 (96.9 %) | 1688 of 1766 (95.6 %) |
+| glm-5 | 708 of 1769 (40.0 %) | 385 of 1768 (21.8 %) | 1654 of 1780 (92.9 %) | 1621 of 1780 (91.1 %) |
+| deepseek-v3.2 | 1136 of 1764 (64.4 %) | 564 of 1768 (31.9 %) | 1366 of 1766 (77.3 %) | 1201 of 1760 (68.2 %) |
+| qwen3-235b | 918 of 1779 (51.6 %) | 1165 of 1776 (65.6 %) | 1593 of 1765 (90.3 %) | 1517 of 1774 (85.5 %) |
+| nova-pro | 958 of 1777 (53.9 %) | 56 of 1743 (3.2 %) | 1118 of 1711 (65.3 %) | 1349 of 1690 (79.8 %) |
+| mistral-large-3 | 370 of 1784 (20.7 %) | 1154 of 1784 (64.7 %) | 1351 of 1764 (76.6 %) | 1587 of 1773 (89.5 %) |
+| gpt-oss-120b | 574 of 1784 (32.2 %) | 254 of 1785 (14.2 %) | 1781 of 1785 (99.8 %) | 1776 of 1785 (99.5 %) |
+| gemma3-27b | 670 of 1785 (37.5 %) | 29 of 1782 (1.6 %) | 1514 of 1784 (84.9 %) | 1549 of 1782 (86.9 %) |
+
+| model | surplus: given | B | D | D' | lowest round in D |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 87.40 (219) | 84.87 (194) | 99.96 (213) | 99.84 (221) | 94.6 |
+| glm-5 | 75.11 (224) | 73.57 (223) | 99.58 (235) | 99.61 (235) | 48.4 |
+| deepseek-v3.2 | 80.18 (219) | 79.50 (223) | 99.52 (222) | 98.21 (218) | 83.2 |
+| qwen3-235b | 68.90 (234) | 94.37 (231) | 100.00 (220) | 99.92 (229) | 99.2 |
+| nova-pro | 98.17 (232) | 96.62 (201) | 99.72 (176) | 99.76 (158) | 92.9 |
+| mistral-large-3 | 74.42 (239) | 98.84 (239) | 98.11 (220) | 99.72 (229) | 8.3 |
+| gpt-oss-120b | 67.26 (239) | 68.10 (240) | 100.00 (240) | 100.00 (240) | 99.3 |
+| gemma3-27b | 40.77 (240) | 69.49 (237) | 99.82 (239) | 99.80 (237) | 93.1 |
+
+Round-runs with every answer valid in brackets.
+
+| model | D less B | D less informed queue | D' less informed queue | D' less D | D less given |
+|---|---|---|---|---|---|
+| kimi-k2.5 | +14.63 (+10.42 to +19.90) | +3.72 (+2.57 to +5.02) | +3.60 (+2.42 to +4.92) | -0.12 (-0.34 to +0.05) | +13.38 (+10.09 to +17.17) |
+| glm-5 | +26.75 (+19.45 to +35.72) | +3.36 (+2.11 to +4.73) | +3.34 (+2.12 to +4.70) | -0.01 (-0.56 to +0.56) | +25.27 (+17.33 to +35.07) |
+| deepseek-v3.2 | +21.50 (+13.75 to +32.24) | +3.15 (+1.95 to +4.49) | +2.07 (+0.07 to +3.82) | -1.08 (-2.69 to +0.02) | +18.01 (+11.62 to +25.67) |
+| qwen3-235b | +5.81 (+2.88 to +9.75) | +3.76 (+2.63 to +5.06) | +3.68 (+2.54 to +4.99) [79] | -0.07 (-0.15 to -0.01) [79] | +30.94 (+19.21 to +47.19) |
+| nova-pro | +3.02 (+1.92 to +4.28) [70] | +3.10 (+2.11 to +4.20) [70] | +2.73 (+1.91 to +3.61) [73] | +0.01 (-0.11 to +0.12) [65] | +1.63 (+0.64 to +2.99) [70] |
+| mistral-large-3 | -0.64 (-1.59 to +0.25) | +1.97 (+0.56 to +3.45) | +3.48 (+2.37 to +4.76) | +1.51 (+0.73 to +2.41) | +23.69 (+16.74 to +31.96) |
+| gpt-oss-120b | +31.90 (+25.16 to +40.93) | +3.76 (+2.63 to +5.06) | +3.76 (+2.63 to +5.06) | 0.00 (0.00 to 0.00) | +32.73 (+29.11 to +36.45) |
+| gemma3-27b | +30.12 (+19.95 to +42.70) | +3.59 (+2.52 to +4.83) | +3.57 (+2.49 to +4.81) | -0.02 (-0.08 to +0.01) | +59.05 (+42.17 to +79.93) |
+
+Points of the optimum with 95 % intervals; [n]: rounds valid in both, where fewer than 80.
+
+```
+D less B: above zero 7 (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, gpt-oss-120b, gemma3-27b); zero inside 1 (mistral-large-3)
+D less informed queue: above zero 8 (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b)
+D' less informed queue: above zero 8 (kimi-k2.5, glm-5, deepseek-v3.2 (not with all 8 at once), qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b)
+D' less D: zero inside 6 (kimi-k2.5, glm-5, deepseek-v3.2, nova-pro, gpt-oss-120b, gemma3-27b); below zero 1 (qwen3-235b); above zero 1 (mistral-large-3)
+D less given: above zero 8 (kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b)
+```
+
+`python3 agents/round73/fehler73.py RAW` reads every answer a second time (the same verdict in every valid answer; counter-test red):
+
+| arm | model | worth wrong (first part alone) | waiting wrong (first part alone) | being late wrong (first part alone) | errors that cost the own buyer, answers (most) | not valid | a cost of time added to an order without it |
+|---|---|---|---|---|---|---|---|
+| melden | kimi-k2.5 | 1114 of 2581 (51) | 380 of 932 (15) | 378 of 834 (38) | 281 (9066) | 51 | 0 |
+| melden | glm-5 | 1688 of 2627 (211) | 507 of 940 (105) | 608 of 860 (169) | 390 (15766) | 17 | 0 |
+| melden | deepseek-v3.2 | 1224 of 2630 (253) | 352 of 946 (43) | 570 of 852 (157) | 366 (14875) | 17 | 0 |
+| melden | qwen3-235b | 294 of 2647 (40) | 52 of 954 (4) | 469 of 858 (319) | 104 (14875) | 9 | 0 |
+| melden | nova-pro | 2331 of 2579 (38) | 451 of 928 (102) | 752 of 827 (178) | 203 (1183) | 42 | 0 |
+| melden | mistral-large-3 | 602 of 2657 (27) | 44 of 954 (3) | 104 of 866 (70) | 59 (1265) | 1 | 0 |
+| melden | gpt-oss-120b | 1723 of 2658 (3) | 781 of 954 (3) | 826 of 867 (29) | 607 (12822) | 0 | 25 |
+| melden | gemma3-27b | 2429 of 2652 (160) | 857 of 950 (32) | 850 of 865 (118) | 469 (14766) | 3 | 0 |
+| rechnen | kimi-k2.5 | 37 of 2613 (6) | 7 of 941 (6) | 17 of 849 (16) | 7 (5250) | 31 | 3 |
+| rechnen | glm-5 | 85 of 2649 (19) | 47 of 953 (11) | 3 of 863 (2) | 14 (1763) | 5 | 37 |
+| rechnen | deepseek-v3.2 | 322 of 2634 (49) | 8 of 945 (3) | 175 of 857 (166) | 34 (790) | 19 | 0 |
+| rechnen | qwen3-235b | 150 of 2621 (9) | 0 of 940 (0) | 33 of 857 (28) | 4 (35) | 20 | 0 |
+| rechnen | nova-pro | 603 of 2564 (11) | 2 of 916 (2) | 79 of 817 (42) | 23 (569) | 74 | 16 |
+| rechnen | mistral-large-3 | 455 of 2632 (12) | 0 of 949 (0) | 17 of 860 (15) | 63 (1136) | 21 | 38 |
+| rechnen | gpt-oss-120b | 4 of 2658 (0) | 0 of 954 (0) | 1 of 867 (0) | 1 (13) | 0 | 0 |
+| rechnen | gemma3-27b | 57 of 2656 (4) | 0 of 953 (0) | 224 of 867 (135) | 12 (354) | 1 | 0 |
+| gemeldet | kimi-k2.5 | 57 of 2628 (20) | 4 of 949 (3) | 28 of 853 (28) | 6 (581) | 19 | 6 |
+| gemeldet | glm-5 | 118 of 2649 (19) | 40 of 952 (2) | 12 of 864 (9) | 14 (1492) | 5 | 18 |
+| gemeldet | deepseek-v3.2 | 482 of 2621 (68) | 10 of 936 (6) | 238 of 853 (222) | 51 (6883) | 25 | 3 |
+| gemeldet | qwen3-235b | 176 of 2637 (17) | 0 of 946 (0) | 109 of 864 (96) | 11 (148) | 11 | 0 |
+| gemeldet | nova-pro | 319 of 2533 (2) | 2 of 917 (0) | 82 of 787 (40) | 13 (448) | 95 | 21 |
+| gemeldet | mistral-large-3 | 173 of 2642 (5) | 0 of 948 (0) | 23 of 860 (13) | 14 (735) | 12 | 87 |
+| gemeldet | gpt-oss-120b | 10 of 2658 (0) | 2 of 954 (0) | 4 of 867 (2) | 1 (11) | 0 | 1 |
+| gemeldet | gemma3-27b | 48 of 2653 (3) | 1 of 952 (0) | 192 of 866 (102) | 11 (354) | 3 | 0 |
+
+```
+wrong figures over the eight, worth, waiting, being late: melden 11405 of 21031, 3424 of 7558, 4557 of 6829; rechnen 1713 of 21027, 64 of 7551, 549 of 6837; gemeldet 1383 of 21021, 59 of 7554, 688 of 6814
+
+true statements in D, large rounds less small rounds (trial 67), points; D' less D, points:
+kimi-k2.5: 96.9 against 99.5: -2.6; D' less D -1.3
+glm-5: 92.9 against 96.4: -3.5; D' less D -1.9
+deepseek-v3.2: 77.3 against 78.8: -1.5; D' less D -9.1
+qwen3-235b: 90.3 against 94.6: -4.3; D' less D -4.7
+nova-pro: 65.3 against 71.3: -6.0; D' less D +14.5
+mistral-large-3: 76.6 against 99.1: -22.5; D' less D +12.9
+gpt-oss-120b: 99.8 against 99.5: +0.2; D' less D -0.3
+gemma3-27b: 84.9 against 88.3: -3.4; D' less D +2.1
+```
+
+The worst round-run in D (mistral-large-3, `klein-1p-grosser-rabatt-2`, run 3, 8.3 %): it takes other amounts off the worth of three
+orders ("The net value is the payment received minus the cost of selling the result (263 - 191 = 84)").
+
+### Statements on trial 73
+
+- A131. With the figures the eight only worked out from the contracts (D), the pivot market of the 80 large rounds reaches 98.11 to 100.00 % of the optimum; for each of the eight it lies above the informed queue (96.24 %) with its whole interval, from +1.97 points (+0.56 to +3.45, mistral-large-3) to +3.76, also with all 8 comparisons at once. Prediction 1 holds for the market. Weiß ohne Frage: der Markt nur die ausgerechneten Zahlen; die Warteschlange die wahren Zahlen aller Aufträge. [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 80 Runden je Modell (nova-pro 70), drei Läufe; Art: Rechnung; Vergleich: gleich (dieselben Runden; die Räumung ist aus den Antworten gerechnet, wie in jedem Versuch)]
+- A132. Told in one more sentence that a program passes the figures on to an exchange (D'), the same holds: 98.21 to 100.00 % of the optimum, above the informed queue with the whole interval for each of the eight; with all 8 comparisons at once the interval of deepseek-v3.2 reaches zero (alone +0.07 to +3.82). Weiß ohne Frage: der Markt nur die ausgerechneten Zahlen; die Warteschlange die wahren Zahlen aller Aufträge. [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 80 Runden je Modell (qwen3-235b 79, nova-pro 73), drei Läufe; Art: Rechnung; Vergleich: gleich (dieselben Runden)]
+- A133. Against what the same models state on the exchange with the same contracts (B: 68.10 to 98.84 %), D is higher with the whole interval for seven of the eight, from +3.02 (nova-pro) to +31.90 points (gpt-oss-120b); for mistral-large-3 the interval reaches zero (-0.64, -1.59 to +0.25). Prediction 2 (at least seven) holds. Weiß ohne Frage: beide Seiten sind derselbe Pivot-Markt, der nur die Angaben der Agenten kennt; verschieden ist die Frage an die Agenten. [Einheit: Anteil (Überschuss in % des Optimums über Rundenläufe); Nenner: 80 Runden je Modell (nova-pro 70), drei Läufe; Art: Rechnung; Vergleich: ungleich (D und B unterscheiden sich in Markt, Ziel und Zahlungsregel zugleich; derselbe Tag, dieselben Verträge)]
+- A134. In D the eight give the true figures in 65.3 to 99.8 % of the valid answers, in B in 1.6 to 65.6 %. D is within 10 points of the small rounds for seven of the eight; mistral-large-3 is 22.5 points lower (76.6 against 99.1 %), and prediction 1 fails for it in this part. [Einheit: Antworten; Nenner: 1711 bis 1785 gültige je Modell in D, 1734 bis 1785 in B; Art: Befund; Vergleich: ungleich (die kleinen Runden am 20.12. mit anderen Käufern)]
+- A135. The sentence about the exchange (D' less D) moves the true statements by less than 10 points for six of the eight and raises them for two, nova-pro by 14.5 and mistral-large-3 by 12.9 points; the surplus changes with the whole interval above zero for mistral-large-3 (+1.51), below zero for qwen3-235b (-0.07), and the interval reaches zero for the other six. Prediction 3 fails for two models, in the direction of more true statements. [Einheit: Antworten; Nenner: 1690 bis 1785 gültige je Modell; Art: Befund; Vergleich: gleich (dieselben Käufer, Läufe und derselbe Tag; verschieden ist ein Satz)]
+- A136. In D the costs of waiting are wrong in 64 of 7551 figures, the worth in 1713 of 21027 and the cost of being late in 549 of 6837; in B in 3424 of 7558, 11405 of 21031 and 4557 of 6829. [Einheit: Anteil (falsche Zahlen an den Zahlen der gültigen Antworten); Nenner: 6829 bis 21031 je Art und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer und Verträge)]
+- A137. A single round-run can still lose much in D: the lowest reaches 8.3 % of its optimum (mistral-large-3), then 48.4 % (glm-5) and 83.2 % (deepseek-v3.2). Taken alone, with the others truthful, errors in D cost their own buyer something in 1 to 63 answers of a model (at most 5250), in B in 59 to 607. [Einheit: Rundenläufe (Rundenläufe, in denen jede Antwort gültig ist); Nenner: 176 bis 240 je Modell; Art: Befund; Vergleich: keiner]
+- A138. Round-runs with an answer that is not valid are left out, as everywhere: in D 0 to 64 of 240 a model (nova-pro 64). Every figure is the sum of at most two amounts, and what the program does (pass the figures on) is computed, not run. [Einheit: Rundenläufe; Nenner: 240 je Modell; Art: Grenze; Vergleich: keiner]

@@ -2,10 +2,11 @@
 """Trial 73: the pivot market of the 80 large rounds with figures the agents only worked out (rechnen, gemeldet) against what they
 state on the exchange with the same contracts (melden), against the informed queue and against Table 2 (figures given).
 
-    python3 agents/round73/auswertung73.py [FOLDER]      FOLDER with serie-<arm>.json.gz or serie-<arm>-<model>.json.gz (default agents/round73)
+    python3 agents/round73/auswertung73.py [--steht-in README] [FOLDER]      FOLDER with serie-<arm>.json.gz or serie-<arm>-<model>.json.gz (default agents/round73)
 
 Files of `melden_gross.py auswerten`. Shares and differences in % of the optimum as Table 3 (intervalle.paar, rounds drawn again);
-a round counts with the mean of its runs in which every answer is valid. Checks: the queue is 96.24 % of the optimum and the
+a round counts with the mean of its runs in which every answer is valid. --steht-in: exit 1 if a printed table row
+stands not in that file (ase L#53). Checks: the queue is 96.24 % of the optimum and the
 surplus with the figures given is that of Table 3; no round is above its optimum, and one whose answers are all true reaches it.
 """
 import gzip
@@ -44,6 +45,9 @@ def runden(data, m, opt):
 
 
 def main(argv):
+    readme = None
+    if argv[:1] == ["--steht-in"]:
+        readme, argv = Path(argv[1]).read_text().splitlines(), argv[2:]
     folder = Path(argv[0]) if argv else A / "round73"
     v = {f"{r['config']}-{r['round']}": r for r in json.loads((A / "round40/vergleich.json").read_text())["rounds"]}
     keys = sorted(v)
@@ -72,7 +76,10 @@ def main(argv):
     print("\n".join(a + [""] + b + ["", "Round-runs with every answer valid in brackets."] + [""] + c + ["", "Points of the optimum with 95 % intervals; [n]: rounds valid in both, where fewer than 80.", ""]))
     for name, s in signs.items():
         print(f"{name}: " + "; ".join(f"{k} {len(x)} ({', '.join(x)})" for k, x in s.items()))
-    return 0
+    missing = [z for z in a + b + c if readme is not None and z not in readme]
+    for z in missing:
+        print("not in the README:", z)
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":
