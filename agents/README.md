@@ -7813,3 +7813,27 @@ amount below the projection, with a changed question, or outside `lauf.sh`.
 
 **Cost of the probe, before it:** about 0.03 USD, cap 0.15 USD (Bedrock, money; flex tariff, which costs what the batch interface costs, half
 of the standard price).
+
+**Probe** (2026-12-27, `v75-probe`, 45 s, auction `6a3e001`): 96 of 96 calls answered, all valid, 0.0342 USD (Bedrock, by tariff from tokens;
+about 0.03 had been named, 0.15 was the cap). True statements, four buyers a model (`round75/probe75.py`, which also lists every answer that is
+not true):
+
+| model | as before | consequence said | told |
+|---|---|---|---|
+| kimi-k2.5 | 1 of 4 | 3 of 4 | 4 of 4 |
+| glm-5 | 3 of 4 | 2 of 4 | 4 of 4 |
+| deepseek-v3.2 | 2 of 4 | 4 of 4 | 4 of 4 |
+| qwen3-235b | 0 of 4 | 3 of 4 | 4 of 4 |
+| nova-pro | 2 of 4 | 4 of 4 | 4 of 4 |
+| mistral-large-3 | 1 of 4 | 2 of 4 | 4 of 4 |
+| gpt-oss-120b | 2 of 4 | 4 of 4 | 4 of 4 |
+| gemma3-27b | 0 of 4 | 1 of 4 | 4 of 4 |
+| all eight | 11 of 32 | 23 of 32 | 32 of 32 |
+
+Four buyers a model say nothing about a rate, and the four were chosen for having an order of each kind. No question was read in a way not
+meant. No series is judged by these counts, and the predictions stay as written.
+
+**Cost of the series, from the probe** (`lauf75.py hochrechnen`; every call at the dearest of its arm and model, and at the mean): three runs,
+5328 calls, 2.62 and 1.90 USD; one run, 1776 calls, 0.87 and 0.63 USD. The amount asked for is the one at the dearest call. There is no cheaper
+batch price beside it: the flex tariff of these eight already is half the standard price, as batch would be (ase
+`knowledge/o71/bedrock-schaetzung.md`).
