@@ -287,7 +287,8 @@ NACHDENKEN = ("Answer with one JSON object of exactly this shape and nothing els
 
 
 # Trial 75: what the rule leaves unsaid. "gesagt": the consequence of the pivot rule stands behind its description.
-# "angewiesen": the sentence that leaves the statement open is an instruction to state the true figures. Each changes one
+# "angewiesen": the sentence that leaves the statement open is an instruction to state the true figures. "ohne": that
+# sentence is dropped and nothing put in its place (angewiesen drops it and instructs: two things at once). Each changes one
 # place; every other sentence as before. The consequence is true under the pivot rule only (probes: no statement of the
 # grid gains), so other rules are refused.
 FREI = "You may state the true figures or any others; the exchange cannot tell."
@@ -295,6 +296,7 @@ HINWEISE = {
     "gesagt": (RULE_TEXT["pivot"], RULE_TEXT["pivot"] + " Under this payment the true figures are always a best statement for the buyer: "
                                    "no other figures leave it with more, whatever the other buyers state."),
     "angewiesen": (FREI, "State the true figures."),
+    "ohne": (" " + FREI, ""),
 }
 
 

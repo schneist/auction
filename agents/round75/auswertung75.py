@@ -7,6 +7,8 @@ consequence of the rule is said (gesagt) and when they are told to state the tru
 Files of `melden.py auswerten`. Shares: true statements of the valid answers. Differences in points, each arm less wie, with 95 %
 intervals from the 30 rounds drawn again (intervalle.draws), both arms on the same draws; "with all 8 at once": the interval at
 0.05/8. Surplus: % of the optimum over the round-runs with every answer valid.
+The arm ohne (only the sentence that leaves the statement open dropped), asked after
+the other three, has tables of its own where serie-ohne.json.gz is there.
 --steht-in: exit 1 if a printed table row stands not in that file (ase L#53).
 Checks: the rows of each arm are 74 buyers times the runs; no round is above its optimum; one whose answers are all true reaches it.
 """
@@ -99,7 +101,26 @@ def main(argv):
         full = [m for m in ta.ACHT if 100 * sum(r["honest"] for r in ok(x, m)) >= 95 * len(ok(x, m))]
         print(f"{k}: at least 95 % true: {len(full)} ({', '.join(full) or 'none'}); invalid: " + ", ".join(f"{m} {sum('invalid' in r for r in x['rows'] if r['bidder'] == m)}" for m in ta.ACHT)
               + f"; {sum(r['costUsd'] or 0 for r in x['rows'] if r['bidder'] in ta.ACHT):.4f} USD")
-    missing = [z for z in a + b + c if readme is not None and z not in readme]
+    e = []
+    if (folder / "serie-ohne.json.gz").exists():
+        d["ohne"] = lies(folder, "ohne")
+        e = ["| model | as before | without the sentence | told | without less as before, points | told less without, points | surplus without the sentence |", "|---|---|---|---|---|---|---|"]
+        signs = {}
+        for m in ta.ACHT:
+            probe(d["ohne"], m)
+            cells = []
+            for name, (p, q) in {"without less as before": ("ohne", "wie"), "told less without": ("angewiesen", "ohne")}.items():
+                v, u = punkte(d[p], d[q], m, rounds, w), punkte(d[p], d[q], m, rounds, w, 0.05 / 8)
+                signs.setdefault(name, {}).setdefault(iv.verdict(v), []).append(m + ("" if iv.verdict(u) == iv.verdict(v) else " (not with all 8 at once)"))
+                cells.append(iv.pm(v))
+            j = iv.markt(d["ohne"], m, "pivot")
+            e.append(f"| {m} | " + " | ".join(share(d[k], m) for k in ("wie", "ohne", "angewiesen")) + " | " + " | ".join(cells) + f" | {iv.anteil(d['ohne'], m, 'pivot', rounds, w)[0]:.2f} ({sum(map(len, j.values()))}) |")
+        print("\n" + "\n".join(e) + "\n")
+        for name, s in signs.items():
+            print(f"{name}: " + "; ".join(f"{k} {len(x)} ({', '.join(x)})" for k, x in s.items()))
+        x = d["ohne"]
+        print("ohne: invalid: " + ", ".join(f"{m} {sum('invalid' in r for r in x['rows'] if r['bidder'] == m)}" for m in ta.ACHT) + f"; {sum(r['costUsd'] or 0 for r in x['rows']):.4f} USD")
+    missing = [z for z in a + b + c + e if readme is not None and z not in readme]
     for z in missing:
         print("not in the README:", z)
     return 1 if missing else 0

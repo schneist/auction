@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Trial 75: the pivot question of the small rounds in three wordings, the eight models through Bedrock, under the cost guard.
+"""Trial 75: the pivot question of the small rounds in four wordings, the eight models through Bedrock, under the cost guard.
 
     python3 agents/round75/lauf75.py fragen FRAGEN               writes FRAGEN/<arm>/ from round75/<arm>.json and checks them (no model)
-    python3 agents/round75/lauf75.py probe OUT FRAGEN            four buyers, once per arm and model: 96 calls
+    python3 agents/round75/lauf75.py probe OUT FRAGEN            four buyers, once per arm and model
     python3 agents/round75/lauf75.py hochrechnen OUT N           from the probe in OUT: tokens and the cost of a series of N runs
     python3 agents/round75/lauf75.py serie OUT FRAGEN N          all 74 buyers, N runs; needs ASE_PROBE=<OUT of the probe>
+    --arme A,B behind probe, hochrechnen or serie: only these arms (default: all; the probe has 32 calls an arm)
 
-Arms: wie (the question of trial 62), gesagt (the consequence of the rule behind it), angewiesen (told to state the true figures).
+Arms: wie (the question of trial 62), gesagt (the consequence of the rule behind it), angewiesen (told to state the true figures),
+ohne (only the sentence that leaves the statement open is dropped).
 The questions are checked against round75/fragen.sha256. OUT/<arm>/<model>/<case>/run-<i>/result.json as bedrock_melden.sh writes it.
 Start under ase tools/lauf.sh with ASE_KOSTEN_USD, the amount told to the user. The series is projected from the probe at the dearest
 call of each arm and model (ase L#96) and does not start above the amount (L#119); one guard per arm, the amount shared as projected.
@@ -27,7 +29,7 @@ sys.path[:0] = [str(A.parent), str(A), str(A / "round73")]
 import melden  # noqa: E402
 from lauf73 import MODELS, digest, results  # noqa: E402
 
-ARMS = ("wie", "gesagt", "angewiesen")
+ARMS = ("wie", "gesagt", "angewiesen", "ohne")
 BUYERS = 74
 PROBE = ("kein-rabatt-0-k0-pivot", "kein-rabatt-5-k0-pivot", "grosser-rabatt-6-k2-pivot", "grosser-rabatt-8-k0-pivot")
 
@@ -78,6 +80,13 @@ def projection(out, runs):
 
 
 def main(argv):
+    global ARMS
+    if len(argv) > 2 and argv[-2] == "--arme":
+        chosen, argv = tuple(argv[-1].split(",")), argv[:-2]
+        if argv[:1] == ["fragen"] or not set(chosen) <= set(ARMS):
+            print(__doc__, file=sys.stderr)
+            return 2
+        ARMS = chosen
     if len(argv) == 2 and argv[0] == "fragen":
         f = Path(argv[1])
         for a in ARMS:
