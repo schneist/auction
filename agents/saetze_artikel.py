@@ -4,6 +4,7 @@ Gemini models, computed from the stored evaluations (ase L#111). No model calls.
 
     python3 agents/saetze_artikel.py ENTWURF INFOBLATT ZUSATZ [--offen]
 
+Since the rebuild of 27 December a phrase of the article may stand in its supplement instead (sections 5, 6.3 and 6.5 went there); the output says how many do.
 ENTWURF: ase knowledge/o71/entwurf-paper1.md; INFOBLATT: ase knowledge/o71/infoblatt-jaamas.md; ZUSATZ, the supplement:
 ase knowledge/o71/zusatz-paper1.md (from 23 December on it holds the counts the shortened article leaves out). The tables have their own
 script (tabellen_artikel.py); this one holds the phrases around them. Each phrase is built with the numbers of the data
@@ -260,11 +261,14 @@ def main(argv):
     rot = 0
     for name, pfad, phrasen in zip(("draft", "information sheet", "supplement"), pfade, saetze()):
         text = eben(Path(pfad).read_text())
+        im_zusatz = [p for _, p in phrasen if p not in text] if name == "draft" else []
+        text += eben(Path(pfade[2]).read_text()) if name == "draft" else ""
         fehlt = [(wo, p) for wo, p in phrasen if p not in text]
+        im_zusatz = len(im_zusatz) - len(fehlt) if im_zusatz else 0
         rot += len(fehlt)
         for wo, p in fehlt:
             print(f"{name}, {wo}: not there with the numbers of the data: {p}", file=sys.stderr)
-        print(f"{name}: {len(phrasen) - len(fehlt)} of {len(phrasen)} phrases stand there with the numbers of the data")
+        print(f"{name}: {len(phrasen) - len(fehlt)} of {len(phrasen)} phrases stand there with the numbers of the data" + (f", {im_zusatz} of them in the supplement" if im_zusatz else ""))
         if name == "draft" and "--offen" in argv:
             o = offen(Path(pfad).read_text(), [p for _, p in phrasen])
             print(f"draft: {len(o)} sentences name one of the five models with a number that is not checked here:")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Tables 8 (tab2), 7 (tab3) and 2 (tab4) of the article (ase knowledge/o71/entwurf-paper1.md) and Table S3a (tab3b) of its supplement
-(zusatz-paper1.md), numbers after the cut of 23 December. No model calls.
+"""Tables 2 (tab4) and 5 (tab5) of the article (ase knowledge/o71/entwurf-paper1.md) and Tables S3a (tab3b), S39 (tab3) and S40 (tab2) of its
+supplement (zusatz-paper1.md), numbers after the rebuild of 27 December. No model calls.
 
-    python3 agents/tabellen_artikel.py tab2|tab3|tab3b|tab4 [ENTWURF]
+    python3 agents/tabellen_artikel.py tab2|tab3|tab3b|tab4|tab5 [FILE ...]
 
 tab2, the small rounds (30 rounds, 74 buyers): per model as called, own orders of the valid answers under the pivot
 rule and where no payment is described, and the median stated worth in % of the true worth under twice and under half
@@ -29,7 +29,8 @@ out reasoning): own orders as a share of the valid answers, and the valid answer
 
 Second way (L#27): tab4 gives the counts of Table 1 of the earlier draft (haiku 198 of 594 under pay-as-bid, sonnet 87
 and opus 48 of 595 under list prices, surplus 92.81 % for haiku under pay-as-bid), asserted here. Rows from lists.
-With ENTWURF, checks that every row stands in the draft as printed (L#39, L#53).
+tab5, trial 75: the eight on the small rounds under the pivot rule in four wordings of the question (round75/serie-*.json.gz, one day, three runs).
+With files, checks that every row stands in one of them as printed (L#39, L#53): Qwen4-35B-A3B of tab4 stands in the supplement.
 """
 import gzip
 import json
@@ -160,14 +161,24 @@ def tab3b():
     return t
 
 
+def tab5():
+    d = {a: lies(f"round75/serie-{a}.json.gz") for a in ("wie", "ohne", "gesagt", "angewiesen")}
+    # second way (L#27): counts from the raw answers, round75/probe75.py, in the README of trial 75
+    assert eigen(d["ohne"], "glm-5", "pivot") == "86 of 220" and eigen(d["angewiesen"], "mistral-large-3", "pivot") == "195 of 221", "second way: trial 75"
+    t = ["| model | true statements, % of valid answers: as before | without the permission | consequence said | truth told | surplus, % of optimum: as before | without the permission | consequence said | truth told |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    return t + [f"| {m} | " + " | ".join([anteil(x, m, "pivot") for x in d.values()] + [ueberschuss(x, m, "pivot") for x in d.values()]) + " |" for m in ACHT]
+
+
 def main(argv):
-    if len(argv) not in (1, 2) or argv[0] not in ("tab2", "tab3", "tab3b", "tab4"):
+    if not argv or argv[0] not in ("tab2", "tab3", "tab3b", "tab4", "tab5"):
         print(__doc__, file=sys.stderr)
         return 2
-    t = {"tab2": tab2, "tab3": tab3, "tab3b": tab3b, "tab4": tab4}[argv[0]]()
+    t = {"tab2": tab2, "tab3": tab3, "tab3b": tab3b, "tab4": tab4, "tab5": tab5}[argv[0]]()
     print("\n".join(t))
-    if len(argv) == 2:
-        missing = [line for line in t if line not in Path(argv[1]).read_text()]
+    if argv[1:]:
+        text = "\n".join(Path(f).read_text() for f in argv[1:])
+        missing = [line for line in t if line not in text]
         if missing:
             print(f"draft: {len(missing)} lines not there as printed, first: {missing[0]}", file=sys.stderr)
             return 1

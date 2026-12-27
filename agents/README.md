@@ -8051,6 +8051,7 @@ difference every round once, with the mean of its valid runs. For kimi-k2.5, tol
 
 - A426. With the consequence said, the surplus rises for 4 of the eight with the whole interval (kimi-k2.5, qwen3-235b, nova-pro, gpt-oss-120b); for the other four zero is inside, for gemma3-27b too, whose surplus reads lower (63.03 against 69.36 %). [Einheit: Runden; Nenner: 83 bis 90 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag)]
 - A427. Without the permission the surplus rises for 5 of the eight with the whole interval (deepseek-v3.2, qwen3-235b, mistral-large-3, gpt-oss-120b, gemma3-27b), and the instruction adds to that for each of the eight. [Einheit: Runden; Nenner: 83 bis 90 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag)]
+- A428. Unter der Anweisung nennen alle acht die wahren Zahlen häufiger als in jeder der drei anderen Fassungen, mit dem ganzen Intervall. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm, 8 Modelle; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
 
 ## Trial 76, three wordings on the large rounds, as prepared before the probe (2026-12-27)
 
@@ -8097,3 +8098,8 @@ calls) and the probe about 0.03 USD, by tariff from tokens, money over AWS; the 
 **What the article will use, whatever comes out:** Table 2 stays with the three runs of the main trial; the three arms stand together in one table,
 with `wie` of the same day beside them. If P1 fails, the text says that the day matters. The main evaluation counts a round-run only when every
 answer in it is valid, as elsewhere.
+
+**The probe (2026-12-27, 30 s, approved with at most 0.06 USD).** 96 of 96 calls answered and valid, 0.0323 USD (by tariff from tokens, money over
+AWS, flex tariff). True statements of 32 per arm (4 buyers, 8 models): `wie` 10, `ohne` 18, `angewiesen` 30. Four buyers a model say nothing about a
+single model. Projected from the probe (`round76/lauf76.py hochrechnen`), two runs, 28560 calls: 9.60 USD at the mean call, 10.92 USD at the
+dearest call of each model and arm (`wie` 3.43, `ohne` 3.60, `angewiesen` 3.90); one run 4.80 and 5.46. The series is not started; the user decides.

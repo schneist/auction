@@ -17,6 +17,7 @@ surplus is above the optimum; over the round-runs with every answer valid the di
 (printed as "article" and looked for in the files); every model and rule has three runs in each of the 80 rounds.
 """
 import json
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
@@ -159,7 +160,7 @@ def tabelle(files):
         text = "\n".join(Path(f).read_text() for f in files)
         assert "\n### S15" in text, "the supplement's S15 is not among the files"
         missing = [x for x in lines if x.startswith("| ") and x not in text]
-        rest = "".join(t.split("\n### S15")[0] for t in (Path(f).read_text() for f in files))   # not where the new figures stand
+        rest = re.sub(r"(?s)\n### S15.*?(?=\n### S16)", "", text)   # not where the new figures stand
         strange = [x for x in article if x[2] not in rest]
         c2 = [y for y in rest.split("\n") if y.startswith("| ")]   # Table C.2 weighs round-runs, not rounds: other figures, the same side of zero
         strange = [x for x in strange if x[0] != "worths alone less costs of time alone" or not any(y.startswith(f"| {x[1]} |") and y.endswith(f"| {x[3]} |") for y in c2)]
