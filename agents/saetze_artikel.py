@@ -180,8 +180,6 @@ def saetze():
                 f"{spanne(sorted(verl_lst, key=float)[::len(verl_lst) - 1])} % is lost"),
         ("6.3", f"({sum(x for x, _ in w47)} of {sum(n for _, n in w47)} statements true)"),
         ("Figure 3", f"gemini-neon-high on {len(reached)} rounds, {len(ganz)} of them with every buyer"),
-        ("6.4", f"in {sum(ohne_denken[0])} of its {len(ohne_denken[0])} answers under the pivot rule on the small rounds and in "
-                f"{sum(ohne_denken[1]) + sum(r['thinkingTokens'] == 0 for r in r64)} of {len(ohne_denken[1]) + len(r64)} on the large ones (more often on {len({runde(r) for r in og['rows']})} of these than on the other {len({runde(r) for r in r64})};"),
         ("6.4", f"states it in {eig(ohne, 'opus', OR)[0]} of {opus_n} answers ({eig(mit, 'opus', OR)[0]} with them) and gemini-neon-high for "
                 f"{neon_eig} of the {neon_n} buyers it reached"),
         ("6.4", f"(opus a mean {reihe(f'{x:.1f}' for x in gruppen)} % in the rounds without and with a discount, no answer with a gain;"),
@@ -217,6 +215,9 @@ def saetze():
         ("S9", f"haiku, sonnet and opus reach {prozent(opt_b)} % of the optimum under the pivot rule and {prozent(opt_c)} % under pay-as-bid "
                 f"({ein([n for _, n in opt_b + opt_c[:2]])} round-runs each, opus under pay-as-bid {opt_c[2][1]})"),
         ("S9", f"work the figures out (D) they give them in {reihe(x for x, _ in in_d)} of {ein(n for _, n in in_d)}"),
+        ("S13", f"opus reports no reasoning tokens in {sum(r['thinkingTokens'] == 0 for r in r64)} of its {len(r64)} answers under the pivot rule here"),
+        ("S13", f"on the {len({runde(r) for r in og['rows']})} rounds of S8 it was {sum(ohne_denken[1])} of {len(ohne_denken[1])}, together "
+                f"{sum(ohne_denken[1]) + sum(r['thinkingTokens'] == 0 for r in r64)} of {len(ohne_denken[1]) + len(r64)}; on the small rounds {sum(ohne_denken[0])} of {len(ohne_denken[0])}"),
         ("S10", f"larger model on {faelle} of {alle} small cases"),
     ]
     blatt = [
