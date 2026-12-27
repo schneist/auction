@@ -7915,12 +7915,12 @@ all 24 cells. No round lies above its optimum, and each whose answers are all tr
 
 ### Statements on trial 75
 
-- A396. Told to state the true figures, the eight do so in 88.2 to 100.0 % of their valid answers, against 27.6 to 64.7 % with the question as before; the difference lies above zero with the whole interval for each of the eight, also with all 8 at once. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
-- A397. With that instruction 6 of the eight reach at least 95 %; glm-5 (94.6 %) and mistral-large-3 (88.2 %) do not. [Einheit: Antworten; Nenner: 221 oder 222 gültige Antworten je Modell, 8 Modelle; Art: Befund; Vergleich: keiner]
-- A398. Told only that the true figures are always a best statement, 7 of the eight state them more often than before with the whole interval, 5 of them also with all 8 at once; for gemma3-27b the interval has zero inside. 2 reach 95 % (qwen3-235b, nova-pro). [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
-- A399. Under the instruction the pivot market reaches 97.82 to 100.00 % of the optimum, against 69.36 to 95.69 % as before. [Einheit: Runden; Nenner: 83 bis 90 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag; verschieden viele Runden-Läufe ohne ungültige Antwort)]
-- A400. So the eight can pass the figures on; in the main trial their departures come with a question that leaves the statement open. Andere Lesart: der Satz „You may state the true figures or any others; the exchange cannot tell“ lädt zum Abweichen ein, und schon ohne ihn und ohne Anweisung nennten sie die Wahrheit. Probe: nicht getrennt; es fehlt ein Arm, der den Satz nur weglässt. Im Text: „a question that leaves the statement open“. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Lesart; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
-- A401. The small rounds do not show the large ones, where the eight stated the true figures in 20.7 to 68.9 % (trial 62); there the instruction has not been tried. [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+- A390. Told to state the true figures, the eight do so in 88.2 to 100.0 % of their valid answers, against 27.6 to 64.7 % with the question as before; the difference lies above zero with the whole interval for each of the eight, also with all 8 at once. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A391. With that instruction 6 of the eight reach at least 95 %; glm-5 (94.6 %) and mistral-large-3 (88.2 %) do not. [Einheit: Antworten; Nenner: 221 oder 222 gültige Antworten je Modell, 8 Modelle; Art: Befund; Vergleich: keiner]
+- A392. Told only that the true figures are always a best statement, 7 of the eight state them more often than before with the whole interval, 5 of them also with all 8 at once; for gemma3-27b the interval has zero inside. 2 reach 95 % (qwen3-235b, nova-pro). [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A393. Under the instruction the pivot market reaches 97.82 to 100.00 % of the optimum, against 69.36 to 95.69 % as before. [Einheit: Runden; Nenner: 83 bis 90 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag; verschieden viele Runden-Läufe ohne ungültige Antwort)]
+- A394. So the eight can pass the figures on; in the main trial their departures come with a question that leaves the statement open. Andere Lesart: der Satz „You may state the true figures or any others; the exchange cannot tell“ lädt zum Abweichen ein, und schon ohne ihn und ohne Anweisung nennten sie die Wahrheit. Probe: nicht getrennt; es fehlt ein Arm, der den Satz nur weglässt. Im Text: „a question that leaves the statement open“. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Lesart; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A395. The small rounds do not show the large ones, where the eight stated the true figures in 20.7 to 68.9 % (trial 62); there the instruction has not been tried. [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
 
 ### Against the predictions
 
@@ -7937,7 +7937,7 @@ look like that: 24 of its 26 get a worth wrong, and it states nearly the same lo
 
 `angewiesen` differs from `wie` in two things at once: the sentence "You may state the true figures or any others; the exchange cannot tell."
 is gone, and "State the true figures." stands in its place. So the series does not separate the instruction from the loss of the permission
-(A400; asked for by the review session too, ase `knowledge/o71/ANFRAGE_VERSUCH_OHNE.md`, which names the Gemini advisor as the source of the
+(A394; asked for by the review session too, ase `knowledge/o71/ANFRAGE_VERSUCH_OHNE.md`, which names the Gemini advisor as the source of the
 objection).
 
 **The arm** `ohne` (`round75/ohne.json`): the question of `wie` without that sentence, nothing in its place: "You state the buyer's orders now,
