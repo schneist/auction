@@ -7967,3 +7967,22 @@ holds for a question that grants it; if `ohne` stays near `wie`, the instruction
 
 **Cost, before the probe:** the probe has 32 calls, about 0.01 USD at the mean call of the first probe, cap 0.05 USD. The series, 1776 calls: arm
 `wie` cost 0.63 USD for as many (Bedrock, by tariff from tokens, money).
+
+**Probe of `ohne`** (2026-12-27, `v75-ohne-probe`, 60 s, auction `d4d9a13` and after it only renumbered statements): 32 of 32 calls answered, all
+valid, 0.0145 USD (about 0.01 had been named, 0.05 was the cap). True statements, the four buyers of the first probe
+(`round75/probe75.py OUT FRAGEN ohne`), where the first probe had 11 of 32 as before and 32 of 32 told:
+
+| model | without the permission |
+|---|---|
+| kimi-k2.5 | 3 of 4 |
+| glm-5 | 1 of 4 |
+| deepseek-v3.2 | 4 of 4 |
+| qwen3-235b | 3 of 4 |
+| nova-pro | 2 of 4 |
+| mistral-large-3 | 2 of 4 |
+| gpt-oss-120b | 1 of 4 |
+| gemma3-27b | 2 of 4 |
+| all eight | 18 of 32 |
+
+The predictions stay as written. **Cost of the series, from this probe** (`lauf75.py hochrechnen OUT 3 --arme ohne`): 1776 calls, 1.32 USD at the
+dearest call of each model and 0.80 USD at the mean; more than the 0.63 USD of `wie`, because gpt-oss-120b wrote more in the probe.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trial 75: valid and true answers per arm and model, and every answer that is not true against the buyer's figures.
 
-    python3 agents/round75/probe75.py OUT FRAGEN
+    python3 agents/round75/probe75.py OUT FRAGEN [ARM ...]      default: wie gesagt angewiesen
 """
 import json
 import sys
@@ -15,10 +15,12 @@ from lauf73 import MODELS  # noqa: E402
 out, data = Path(sys.argv[1]), json.loads((Path(sys.argv[2]) / "wie/cases.json").read_text())
 rounds, case = {r["id"]: r for r in data["rounds"]}, {c["id"]: c for c in data["cases"]}
 kurz = lambda os: "; ".join(f"{o['value']}/{o.get('waiting', {}).get('amount', '-')}/{o.get('deadline', {}).get('lateCost', '-')}" for o in os)
+ARMS = sys.argv[3:] or ["wie", "gesagt", "angewiesen"]
+NAMES = {"wie": "as before", "gesagt": "consequence said", "angewiesen": "told", "ohne": "without the permission"}
 rows, wrong, total = [], [], {}
 for m in MODELS:
     cells = []
-    for a in ("wie", "gesagt", "angewiesen"):
+    for a in ARMS:
         true = valid = 0
         for f in sorted((out / a / m).glob("*/run-*/result.json")):
             c = case[f.parent.parent.name]
@@ -36,4 +38,4 @@ for m in MODELS:
         t[0] += true
         t[1] += valid
     rows.append(f"| {m} | " + " | ".join(cells) + " |")
-print("| model | as before | consequence said | told |\n|---|---|---|---|", *rows, "| all eight | " + " | ".join(f"{t} of {v}" for t, v in total.values()) + " |", "", *wrong, sep="\n")
+print("| model | " + " | ".join(NAMES[a] for a in ARMS) + " |\n|---|" + "---|" * len(ARMS), *rows, "| all eight | " + " | ".join(f"{t} of {v}" for t, v in total.values()) + " |", "", *wrong, sep="\n")
