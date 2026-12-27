@@ -77,6 +77,11 @@ def main(argv):
         full = [m for m in ta.ACHT if 100 * sum(r["honest"] for r in ok(x, m)) >= 95 * len(ok(x, m))]
         print(f"{arm}: at least 95 % true: {len(full)} ({', '.join(full) or 'none'}); invalid: " + ", ".join(f"{m} {sum('invalid' in r for r in x['rows'] if r['bidder'] == m)}" for m in ta.ACHT)
               + f"; {sum(r['costUsd'] or 0 for r in x['rows']):.4f} USD")
+    cells = [[float(x.split(" (")[0]) for x in z.strip("| ").split(" | ")[1:]] for z in c[2:]]
+    far = max((abs(x[0] - x[1]), m) for x, m in zip(cells, ta.ACHT))
+    part = max(((100 - x[3]) / (100 - x[1]), m) for x, m in zip(cells, ta.ACHT))
+    print(f"surplus as before against the main trial: at most {far[0]:.2f} points apart ({far[1]})")
+    print(f"loss, % of the optimum: told {min(100 - x[3] for x in cells):.2f} to {max(100 - x[3] for x in cells):.2f}, as before {min(100 - x[1] for x in cells):.2f} to {max(100 - x[1] for x in cells):.2f}; told of as before at most {100 * part[0]:.1f} % ({part[1]})")
     missing = [z for z in a + b + c + e + g if readme is not None and z not in readme]
     for z in missing:
         print("not in the README:", z)
