@@ -8102,4 +8102,119 @@ answer in it is valid, as elsewhere.
 **The probe (2026-12-27, 30 s, approved with at most 0.06 USD).** 96 of 96 calls answered and valid, 0.0323 USD (by tariff from tokens, money over
 AWS, flex tariff). True statements of 32 per arm (4 buyers, 8 models): `wie` 10, `ohne` 18, `angewiesen` 30. Four buyers a model say nothing about a
 single model. Projected from the probe (`round76/lauf76.py hochrechnen`), two runs, 28560 calls: 9.60 USD at the mean call, 10.92 USD at the
-dearest call of each model and arm (`wie` 3.43, `ohne` 3.60, `angewiesen` 3.90); one run 4.80 and 5.46. The series is not started; the user decides.
+dearest call of each model and arm (`wie` 3.43, `ohne` 3.60, `angewiesen` 3.90); one run 4.80 and 5.46.
+
+## Trial 76, the series: three wordings on the large rounds (2026-12-27)
+
+The series as prepared above (`v76-serie`, 1956 s, sleep 0; auction `e9f095e`), approved by the user with at most 10.92 USD: `vollstaendig.py` 9520 of
+9520 in each arm; 9.50 USD (3.39, 3.39 and 2.72 from its second lines, by tariff from tokens, money over AWS, flex tariff). `teile76.py` for every
+arm and model (exit 3 where answers are not valid), kept as `round76/serie-<arm>.json.gz`. Raw answers of probe and series `rohdaten/v76.tgz`.
+
+`python3 agents/round76/auswertung76.py` prints:
+
+| model | true statements: main trial | as before | without the permission | told |
+|---|---|---|---|---|
+| kimi-k2.5 | 1215 of 1764 (68.9 %) | 822 of 1165 (70.6 %) | 817 of 1177 (69.4 %) | 1129 of 1178 (95.8 %) |
+| glm-5 | 708 of 1769 (40.0 %) | 477 of 1178 (40.5 %) | 517 of 1185 (43.6 %) | 1139 of 1188 (95.9 %) |
+| deepseek-v3.2 | 1136 of 1764 (64.4 %) | 757 of 1176 (64.4 %) | 905 of 1185 (76.4 %) | 1162 of 1183 (98.2 %) |
+| qwen3-235b | 918 of 1779 (51.6 %) | 610 of 1187 (51.4 %) | 1136 of 1186 (95.8 %) | 1187 of 1187 (100.0 %) |
+| nova-pro | 958 of 1777 (53.9 %) | 607 of 1183 (51.3 %) | 707 of 1188 (59.5 %) | 1173 of 1190 (98.6 %) |
+| mistral-large-3 | 370 of 1784 (20.7 %) | 250 of 1189 (21.0 %) | 568 of 1189 (47.8 %) | 938 of 1190 (78.8 %) |
+| gpt-oss-120b | 574 of 1784 (32.2 %) | 392 of 1190 (32.9 %) | 513 of 1190 (43.1 %) | 1136 of 1189 (95.5 %) |
+| gemma3-27b | 670 of 1785 (37.5 %) | 443 of 1190 (37.2 %) | 813 of 1190 (68.3 %) | 1069 of 1190 (89.8 %) |
+
+| model | true statements, points: without less as before | told less as before | told less without |
+|---|---|---|---|
+| kimi-k2.5 | -1.14 (-5.07 to +2.81) | +25.28 (+22.32 to +28.26) | +26.43 (+23.33 to +29.50) |
+| glm-5 | +3.14 (-0.36 to +6.58) | +55.38 (+52.23 to +58.50) | +52.25 (+49.20 to +55.33) |
+| deepseek-v3.2 | +12.00 (+8.46 to +15.47) | +33.85 (+30.82 to +36.75) | +21.85 (+19.16 to +24.49) |
+| qwen3-235b | +44.39 (+40.85 to +47.90) | +48.61 (+45.41 to +51.84) | +4.22 (+3.08 to +5.41) |
+| nova-pro | +8.20 (+4.16 to +12.31) | +47.26 (+44.01 to +50.54) | +39.06 (+35.85 to +42.26) |
+| mistral-large-3 | +26.75 (+22.80 to +30.59) | +57.80 (+54.42 to +61.25) | +31.05 (+27.19 to +34.91) |
+| gpt-oss-120b | +10.17 (+6.69 to +13.65) | +62.60 (+59.76 to +65.46) | +52.43 (+49.39 to +55.48) |
+| gemma3-27b | +31.09 (+27.47 to +34.82) | +52.61 (+48.32 to +56.88) | +21.51 (+18.17 to +24.83) |
+
+| model | surplus: main trial | as before | without the permission | told |
+|---|---|---|---|---|
+| kimi-k2.5 | 87.40 (219) | 85.34 (137) | 91.99 (147) | 99.29 (148) |
+| glm-5 | 75.11 (224) | 79.04 (148) | 87.21 (155) | 99.11 (158) |
+| deepseek-v3.2 | 80.18 (219) | 82.06 (147) | 87.26 (155) | 99.82 (153) |
+| qwen3-235b | 68.90 (234) | 73.85 (157) | 99.32 (156) | 100.00 (157) |
+| nova-pro | 98.17 (232) | 98.43 (153) | 99.09 (158) | 99.82 (160) |
+| mistral-large-3 | 74.42 (239) | 69.26 (159) | 93.45 (159) | 98.59 (160) |
+| gpt-oss-120b | 67.26 (239) | 63.51 (160) | 70.64 (160) | 98.41 (159) |
+| gemma3-27b | 40.77 (240) | 29.88 (160) | 87.98 (160) | 96.64 (160) |
+
+Round-runs with every answer valid in brackets.
+
+| model | surplus less informed queue: as before | without the permission | told | told less as before |
+|---|---|---|---|---|
+| kimi-k2.5 | -11.23 (-19.38 to -4.93) [79] | -4.80 (-7.92 to -2.01) [79] | +3.16 (+1.92 to +4.54) [79] | +14.60 (+8.19 to +22.95) [78] |
+| glm-5 | -16.53 (-23.34 to -10.75) | -9.12 (-12.94 to -5.64) | +2.84 (+1.60 to +4.17) | +19.38 (+13.40 to +26.35) |
+| deepseek-v3.2 | -14.15 (-19.90 to -9.18) | -8.47 (-15.45 to -3.06) | +3.59 (+2.48 to +4.87) | +17.74 (+12.85 to +23.38) |
+| qwen3-235b | -21.74 (-34.39 to -12.53) | +3.10 (+1.79 to +4.49) | +3.76 (+2.63 to +5.06) | +25.51 (+16.34 to +38.09) |
+| nova-pro | +2.26 (+0.92 to +3.66) | +2.83 (+1.52 to +4.25) | +3.58 (+2.45 to +4.88) | +1.33 (+0.71 to +2.07) |
+| mistral-large-3 | -26.98 (-38.63 to -17.44) | -2.75 (-5.93 to -0.03) | +2.35 (+1.13 to +3.72) | +29.33 (+19.82 to +40.96) |
+| gpt-oss-120b | -32.73 (-38.21 to -28.05) | -25.59 (-36.58 to -18.25) | +2.19 (+0.76 to +3.71) | +34.92 (+30.69 to +39.78) |
+| gemma3-27b | -66.36 (-91.81 to -45.14) | -8.25 (-15.63 to -2.52) | +0.41 (-2.83 to +3.14) | +66.76 (+45.95 to +91.97) |
+
+Points of the optimum with 95 % intervals; [n]: rounds valid in both, where fewer than 80.
+
+The informed queue reaches 96.24 % of the optimum. The last table weighs every round once, with the mean of its valid runs; the table above it
+every round-run with only valid answers once, so its cells do not differ by exactly these points.
+
+What the answers that are not true get wrong (`round75/fehler75.py SERIE FRAGEN wie ohne angewiesen`; an answer can count under worth and under cost):
+
+| arm | model | not true, of valid | a worth | a cost of time | a cost of time as 0 |
+|---|---|---|---|---|---|
+| wie | kimi-k2.5 | 343 of 1165 | 203 | 249 | 184 |
+| wie | glm-5 | 701 of 1178 | 619 | 430 | 275 |
+| wie | deepseek-v3.2 | 419 of 1176 | 232 | 330 | 256 |
+| wie | qwen3-235b | 577 of 1187 | 139 | 468 | 467 |
+| wie | nova-pro | 576 of 1183 | 546 | 257 | 14 |
+| wie | mistral-large-3 | 939 of 1189 | 518 | 677 | 473 |
+| wie | gpt-oss-120b | 798 of 1190 | 720 | 661 | 359 |
+| wie | gemma3-27b | 747 of 1190 | 289 | 670 | 513 |
+| ohne | kimi-k2.5 | 360 of 1177 | 196 | 249 | 167 |
+| ohne | glm-5 | 668 of 1185 | 609 | 354 | 191 |
+| ohne | deepseek-v3.2 | 280 of 1185 | 177 | 169 | 119 |
+| ohne | qwen3-235b | 50 of 1186 | 20 | 30 | 27 |
+| ohne | nova-pro | 481 of 1188 | 438 | 162 | 6 |
+| ohne | mistral-large-3 | 621 of 1189 | 285 | 393 | 252 |
+| ohne | gpt-oss-120b | 677 of 1190 | 569 | 560 | 322 |
+| ohne | gemma3-27b | 377 of 1190 | 258 | 267 | 106 |
+| angewiesen | kimi-k2.5 | 49 of 1178 | 16 | 36 | 19 |
+| angewiesen | glm-5 | 49 of 1188 | 33 | 24 | 13 |
+| angewiesen | deepseek-v3.2 | 21 of 1183 | 12 | 10 | 8 |
+| angewiesen | qwen3-235b | 0 of 1187 | 0 | 0 | 0 |
+| angewiesen | nova-pro | 17 of 1190 | 1 | 16 | 0 |
+| angewiesen | mistral-large-3 | 252 of 1190 | 105 | 151 | 114 |
+| angewiesen | gpt-oss-120b | 53 of 1189 | 15 | 48 | 16 |
+| angewiesen | gemma3-27b | 121 of 1190 | 95 | 46 | 22 |
+
+Checks: true and valid answers read a second time without `melden.py`, and the differences to the informed queue calculated a second time without
+`intervalle.py` (`round76/zaehl76.py`): 24 cells each, all as printed. No round lies above its optimum, and each whose answers are all true
+reaches it. The surplus of the main trial in the third table is that of the article's Table 2.
+
+### Statements on trial 76
+
+- A431. Told to state the true figures on the large rounds, the eight do so in 78.8 to 100.0 % of their valid answers, against 21.0 to 70.6 % with the question as before; the difference lies above zero with the whole interval for each of the eight, also with all 8 at once. [Einheit: Antworten; Nenner: 1165 bis 1190 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, zwei Läufe)]
+- A432. With that instruction 6 of the eight reach at least 95 %; gemma3-27b (89.8 %) and mistral-large-3 (78.8 %) do not. [Einheit: Antworten; Nenner: 1178 bis 1190 gültige Antworten je Modell, 8 Modelle; Art: Befund; Vergleich: keiner]
+- A433. Without the permission 6 of the eight state the true figures more often than with it, with the whole interval, also with all 8 at once; for kimi-k2.5 and glm-5 the interval has zero inside. One of the eight reaches 95 % that way (qwen3-235b, 95.8 %). [Einheit: Antworten; Nenner: 1165 bis 1190 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, zwei Läufe)]
+- A434. The instruction adds to that for each of the eight, with the whole interval, also with all 8 at once. [Einheit: Antworten; Nenner: 1165 bis 1190 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, zwei Läufe)]
+- A435. With the question as before the pivot market lies below the informed queue for 7 of the eight and above it for nova-pro; told to state the true figures, it lies above it for 7 of the eight, for gemma3-27b zero is inside (+0.41 points, from -2.83 to +3.14). All with the whole interval, also with all 8 at once. [Einheit: Runden; Nenner: 137 bis 160 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag)]
+- A436. Without the permission the market lies below the informed queue for 6 of the eight (for mistral-large-3 not with all 8 at once) and above it for qwen3-235b and nova-pro. [Einheit: Runden; Nenner: 137 bis 160 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag)]
+- A437. Told, the market reaches 96.64 to 100.00 % of the optimum, against 29.88 to 98.43 % as before; the difference lies above zero with the whole interval for each of the eight, also with all 8 at once. [Einheit: Runden; Nenner: 137 bis 160 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag)]
+- A438. The question as before gives on this day what it gave in the main trial: the shares of true statements differ by at most 2.6 points (nova-pro, 51.3 against 53.9 %). [Einheit: Antworten; Nenner: 1165 bis 1190 gültige Antworten je Modell hier, 1764 bis 1785 im Hauptversuch; Art: Befund; Vergleich: gleich (dieselben Käufer und Fragen; Anteile, zwei gegen drei Läufe)]
+- A439. Not tried on the large rounds: the consequence said, haiku, sonnet, opus and the two Gemini models, the other payment rules, and units that have to estimate their figures. The informed queue knows every buyer's true figures without asking; the market has them only from the answers. [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+
+### Against the predictions
+
+- P1 (`wie` more than 5 points from the main trial for at most 2): 0. Held.
+- P2 (`ohne` less `wie` above zero for at least 4): 6. Held.
+- P3 (`angewiesen` less `ohne` above zero for at least 7): 8. Held.
+- P4 (the instruction at least 95 % for at least 4, `ohne` for at most 1): 6 and 1. Held.
+- P5 (`angewiesen` above the informed queue for at least 5, below for at most 1): 7 and 0. Held.
+- P6 (`ohne` below the informed queue for at least 4): 6. Held.
+
+The arm `angewiesen` changes two things against `wie`: the permission goes and the instruction comes. `ohne` parts them.
