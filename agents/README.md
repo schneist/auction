@@ -7986,3 +7986,45 @@ valid, 0.0145 USD (about 0.01 had been named, 0.05 was the cap). True statements
 
 The predictions stay as written. **Cost of the series, from this probe** (`lauf75.py hochrechnen OUT 3 --arme ohne`): 1776 calls, 1.32 USD at the
 dearest call of each model and 0.80 USD at the mean; more than the 0.63 USD of `wie`, because gpt-oss-120b wrote more in the probe.
+
+### The series of `ohne` (2026-12-27)
+
+`v75-ohne-serie`, 408 s, sleep 0, auction `50ade56`: `vollstaendig.py` 1776 of 1776; 0.65 USD (its second line; 1.32 had been named and was the
+cap). Asked on the day of the other three arms, between 17:17 and 17:24 UTC. Kept as `round75/serie-ohne.json.gz`, raw answers
+`rohdaten/v75-ohne.tgz`. `python3 agents/round75/auswertung75.py` prints:
+
+| model | as before | without the sentence | told | without less as before, points | told less without, points | surplus without the sentence |
+|---|---|---|---|---|---|---|
+| kimi-k2.5 | 143 of 221 (64.7 %) | 157 of 216 (72.7 %) | 219 of 222 (98.6 %) | +7.98 (+0.53 to +15.67) | +25.96 (+19.23 to +32.58) | 90.81 (84) |
+| glm-5 | 78 of 221 (35.3 %) | 86 of 220 (39.1 %) | 209 of 221 (94.6 %) | +3.80 (-4.40 to +11.94) | +55.48 (+47.11 to +63.15) | 79.41 (88) |
+| deepseek-v3.2 | 125 of 215 (58.1 %) | 188 of 221 (85.1 %) | 219 of 222 (98.6 %) | +26.93 (+19.75 to +34.21) | +13.58 (+8.69 to +18.35) | 97.27 (89) |
+| qwen3-235b | 84 of 221 (38.0 %) | 189 of 222 (85.1 %) | 221 of 221 (100.0 %) | +47.13 (+38.24 to +56.34) | +14.86 (+9.70 to +20.37) | 96.30 (90) |
+| nova-pro | 116 of 217 (53.5 %) | 120 of 222 (54.1 %) | 222 of 222 (100.0 %) | +0.60 (-8.15 to +9.23) | +45.95 (+37.75 to +53.95) | 99.47 (90) |
+| mistral-large-3 | 61 of 221 (27.6 %) | 116 of 222 (52.3 %) | 195 of 221 (88.2 %) | +24.65 (+17.38 to +32.26) | +35.98 (+29.33 to +42.77) | 97.67 (90) |
+| gpt-oss-120b | 86 of 222 (38.7 %) | 95 of 222 (42.8 %) | 219 of 222 (98.6 %) | +4.05 (-3.60 to +12.28) | +55.86 (+47.55 to +63.56) | 86.09 (90) |
+| gemma3-27b | 69 of 222 (31.1 %) | 126 of 222 (56.8 %) | 220 of 222 (99.1 %) | +25.68 (+16.24 to +35.21) | +42.34 (+32.42 to +52.38) | 89.71 (90) |
+
+What the answers that are not true get wrong (`round75/fehler75.py OUT FRAGEN ohne`):
+
+| arm | model | not true, of valid | a worth | a cost of time | a cost of time as 0 |
+|---|---|---|---|---|---|
+| ohne | kimi-k2.5 | 59 of 216 | 43 | 32 | 27 |
+| ohne | glm-5 | 134 of 220 | 126 | 69 | 52 |
+| ohne | deepseek-v3.2 | 33 of 221 | 21 | 20 | 13 |
+| ohne | qwen3-235b | 33 of 222 | 10 | 24 | 24 |
+| ohne | nova-pro | 102 of 222 | 100 | 48 | 0 |
+| ohne | mistral-large-3 | 106 of 222 | 77 | 38 | 33 |
+| ohne | gpt-oss-120b | 127 of 222 | 102 | 97 | 56 |
+| ohne | gemma3-27b | 96 of 222 | 55 | 70 | 49 |
+
+The counts of true and valid answers, taken a second time from the raw answers (`round75/probe75.py`), are the same for each of the eight.
+
+### Statements on the fourth arm
+
+- A407. Without the sentence of the permission, 5 of the eight state the true figures more often than with it, with the whole interval, 4 of them also with all 8 at once; for glm-5, nova-pro and gpt-oss-120b the interval has zero inside. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A408. The instruction adds to that for each of the eight, with the whole interval, also with all 8 at once: 88.2 to 100.0 % true against 39.1 to 85.1 % without the permission. [Einheit: Antworten; Nenner: 216 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A409. Without the permission none of the eight reaches 95 %; the highest are deepseek-v3.2 and qwen3-235b with 85.1 %. So the departures of the main trial are not the work of that sentence alone. [Einheit: Antworten; Nenner: 216 bis 222 gültige Antworten je Modell; Art: Befund; Vergleich: keiner]
+- A410. This answers the other reading named in A405 for the small rounds: leaving the sentence out is not enough for the truth, and the sentence has a part of the departures for 5 of the eight. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A411. How much of the 20.7 to 68.9 % of the large rounds hangs on the sentence is not measured; the large rounds have been asked with it only. [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+
+Against the predictions: P5 (at least 4 of the eight above zero): 5, held. P6 (at least 6): 8, held. P7 (at most 2 at 95 %): 0, held.
