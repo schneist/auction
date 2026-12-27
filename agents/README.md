@@ -7754,3 +7754,16 @@ Against the predictions: P1 came by the point estimates (haiku 4.05 points away;
 reasoning. P3 came. Checks: with the arms swapped, a worth read wrongly or a row changed in the supplement, `artikel74.py` stops.
 
 **For the next paid series:** the provider's batch interface costs half per token. A series that is not in a hurry names both prices before the user is asked.
+
+## How the rounds are drawn, and an interval for a distance (2026-12-27, no model calls)
+
+Occasion: a review of the article found that the ranges of the generator stand nowhere, and that the distance between Qwen4-35B-A3B and the nearest of the eight has no interval. `generator_artikel.py` draws
+the rounds of trials 35 and 42 again, checks each drawn number against the ranges written down by hand and prints the counts of S16 of the supplement; `abstand_qwen4.py` now also draws the intervals. In the questions of trial 42 (`v42.tgz`, 611 files under the pivot rule) 447 of 886 orders have a stage whose time is not a whole second, and the largest is 192308 ms, as the script says.
+
+### What the counts show
+
+- A150. On the large rounds 447 of 886 orders carry a longer time than the one drawn for the supplier, because it is divided by a drawn rate of success; the question gives each order its own times. [Einheit: Aufträge; Nenner: 886 Aufträge der 80 großen Runden; Art: Probe; Vergleich: keiner]
+- A151. The article said that durations lie between 5 and 120 s; for these 447 orders the longest stage told in a question takes 192.3 s, for the others 120.0 s. [Einheit: Sekunden je Schritt; Nenner: 886 Aufträge der 80 großen Runden; Art: Probe; Vergleich: gleich (dieselben Runden)]
+- A152. On the small rounds the distance between Qwen4-35B-A3B (195 of 221) and deepseek-v3.2 (133 of 216) is 26.66 points (19.44 to 33.95), and it is 13.15 points (3.28 to 22.93) larger than what the way of calling moves gemma3-27b (86 of 222 locally, 56 of 222 through the cloud API). [Einheit: Anteil der gültigen Antworten; Nenner: gültige Antworten der 30 kleinen Runden unter Pivot, drei Läufe; Art: Befund; Vergleich: ungleich (zwei Modelle, und ein Modell auf zwei Wegen, dieselben Runden, 5000 Mal gezogen)]
+
+Checks: with another seed, a wider range of times, the wrong count in a sentence, or every answer counted as true, the scripts stop.
