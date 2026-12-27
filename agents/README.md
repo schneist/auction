@@ -8218,3 +8218,38 @@ reaches it. The surplus of the main trial in the third table is that of the arti
 - P6 (`ohne` below the informed queue for at least 4): 6. Held.
 
 The arm `angewiesen` changes two things against `wie`: the permission goes and the instruction comes. `ohne` parts them.
+
+### Added for the article (2026-12-27, after the results)
+
+`auswertung76.py` prints one table more, the surplus of the three wordings against each other:
+
+| model | surplus: without less as before | told less without |
+|---|---|---|
+| kimi-k2.5 | +6.18 (+0.37 to +13.45) [78] | +8.09 (+5.40 to +11.16) [78] |
+| glm-5 | +7.41 (+1.51 to +13.93) | +11.97 (+8.99 to +15.29) |
+| deepseek-v3.2 | +5.68 (-0.62 to +11.91) | +12.06 (+6.82 to +18.98) |
+| qwen3-235b | +24.85 (+15.69 to +37.42) | +0.66 (+0.10 to +1.41) |
+| nova-pro | +0.58 (-0.07 to +1.28) | +0.75 (+0.34 to +1.27) |
+| mistral-large-3 | +24.23 (+15.17 to +35.53) | +5.10 (+2.67 to +8.09) |
+| gpt-oss-120b | +7.13 (-4.09 to +16.10) | +27.79 (+20.67 to +38.44) |
+| gemma3-27b | +58.10 (+40.32 to +79.01) | +8.66 (+3.30 to +15.66) |
+
+A buyer whose answer is invalid stays away, its round counts (`round76/ungueltig76.py`, as `gegenprobe_ungueltig.py` for Tables 2 to 4; 114
+round-runs cleared again, 41 with only valid answers give the stored surplus):
+
+| model | round-runs with an invalid answer: as before, without the permission, truth told | less the informed queue: as before | without the permission | truth told | truth told less as before |
+|---|---|---|---|---|---|
+| kimi-k2.5 | 23, 13, 12 | -11.54 (-18.08 to -6.35) | -5.05 (-8.15 to -2.27) | +2.13 (+0.63 to +3.72) | +13.68 (+8.46 to +20.29) |
+| glm-5 | 12, 5, 2 | -18.81 (-26.58 to -12.29) | -9.48 (-13.21 to -6.05) | +2.89 (+1.66 to +4.20) | +21.70 (+14.95 to +29.71) |
+| deepseek-v3.2 | 13, 5, 7 | -17.41 (-24.06 to -11.74) | -9.14 (-16.08 to -3.75) | +2.89 (+1.56 to +4.29) | +20.30 (+14.47 to +27.12) |
+| qwen3-235b | 3, 4, 3 | -22.26 (-34.86 to -13.10) | +2.78 (+1.38 to +4.24) | +3.54 (+2.30 to +4.92) | +25.81 (+16.64 to +38.37) |
+| nova-pro | 7, 2, 0 | +1.61 (+0.05 to +3.13) | +2.53 (+1.09 to +4.04) | +3.58 (+2.45 to +4.88) | +1.98 (+1.14 to +3.01) |
+| mistral-large-3 | 1, 1, 0 | -26.97 (-38.61 to -17.42) | -2.87 (-6.06 to -0.15) | +2.35 (+1.13 to +3.72) | +29.32 (+19.81 to +40.96) |
+| gpt-oss-120b | 0, 0, 1 | -32.73 (-38.21 to -28.05) | -25.59 (-36.58 to -18.25) | +2.08 (+0.70 to +3.52) | +34.81 (+30.54 to +39.70) |
+| gemma3-27b | 0, 0, 0 | -66.36 (-91.81 to -45.14) | -8.25 (-15.63 to -2.52) | +0.41 (-2.83 to +3.14) | +66.76 (+45.95 to +91.97) |
+
+Read as the last whole JSON object instead of first brace to last (`round76/nachlesen76.py`), 61 more answers are valid and no share of true
+statements moves by more than 0.36 points (kimi-k2.5, as before).
+
+- A440. Without the permission the market reaches more than with it for 5 of the eight with the whole interval (kimi-k2.5, glm-5, qwen3-235b, mistral-large-3, gemma3-27b; the first two not with all 8 at once), and the instruction adds to that for each of the eight, also with all 8 at once. [Einheit: Runden; Nenner: 137 bis 160 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag)]
+- A441. If a buyer with an invalid answer stays away and its round counts, none of the 32 comparisons changes whether and on which side a difference is shown. [Einheit: Runden; Nenner: 160 Runden-Läufe je Modell und Arm, 8 Modelle mal 4 Vergleiche; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag)]

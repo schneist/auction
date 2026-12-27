@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Tables 2 (tab4) and 5 (tab5) of the article (ase knowledge/o71/entwurf-paper1.md) and Tables S3a (tab3b), S39 (tab3) and S40 (tab2) of its
+"""Tables 2 (tab4) and 5 (tab5) of the article (ase knowledge/o71/entwurf-paper1.md) and Tables S3a (tab3b), S39 (tab3), S40 (tab2) and S44 (tab5b) of its
 supplement (zusatz-paper1.md), numbers after the rebuild of 27 December. No model calls.
 
-    python3 agents/tabellen_artikel.py tab2|tab3|tab3b|tab4|tab5 [FILE ...]
+    python3 agents/tabellen_artikel.py tab2|tab3|tab3b|tab4|tab5|tab5b [FILE ...]
 
 tab2, the small rounds (30 rounds, 74 buyers): per model as called, own orders of the valid answers under the pivot
 rule and where no payment is described, and the median stated worth in % of the true worth under twice and under half
@@ -29,12 +29,15 @@ out reasoning): own orders as a share of the valid answers, and the valid answer
 
 Second way (L#27): tab4 gives the counts of Table 1 of the earlier draft (haiku 198 of 594 under pay-as-bid, sonnet 87
 and opus 48 of 595 under list prices, surplus 92.81 % for haiku under pay-as-bid), asserted here. Rows from lists.
-tab5, trial 75: the eight on the small rounds under the pivot rule in four wordings of the question (round75/serie-*.json.gz, one day, three runs).
+tab5, trial 76: the eight on the 80 large rounds under the pivot rule in three wordings of the question (one day, two runs), read from what
+round76/auswertung76.py prints; † where the interval holds no zero with all 8 at once either.
+tab5b, trial 75: the eight on the small rounds in four wordings (round75/serie-*.json.gz, one day, three runs).
 With files, checks that every row stands in one of them as printed (L#39, L#53): Qwen4-35B-A3B of tab4 stands in the supplement.
 """
 import gzip
 import json
 import statistics
+import subprocess
 import sys
 from pathlib import Path
 
@@ -162,6 +165,27 @@ def tab3b():
 
 
 def tab5():
+    out = subprocess.run([sys.executable, str(HERE / "round76/auswertung76.py")], capture_output=True, text=True, check=True).stdout
+    block = lambda head: {z.split(" | ")[0].strip("| "): [c.strip(" |") for c in z.split(" | ")[1:]] for z in out[out.index(head):].split("\n\n")[0].split("\n")[2:]}
+    share, queue = block("| model | true statements: main trial"), block("| model | surplus less informed queue")
+    d, some = {a: lies(f"round76/serie-{a}.json.gz") for a in ("wie", "ohne", "angewiesen")}, {}
+    for a in d:
+        line = next(z for z in out.split("\n") if z.startswith(f"surplus: {a} less informed queue: "))
+        some[a] = {m for m in ACHT if f"{m} (not with all 8 at once)" in line}
+    t = ["| model | true statements, % of valid answers: as before | without the permission | truth told | market less the informed queue, points: as before | without the permission | truth told |", "|---|---|---|---|---|---|---|"]
+    for m in ACHT:
+        p = [anteil(d[a], m, "pivot") for a in d]
+        assert all(f"({x} %)" in c for x, c in zip(p, share[m][1:])), ("second way: trial 76", m)
+        q = []
+        for a, c in zip(d, queue[m]):
+            c = c.split(" [")[0]
+            low, high = (float(x) for x in c[c.index("(") + 1:-1].split(" to "))
+            q.append(c + ("†" if (low > 0 or high < 0) and m not in some[a] else ""))
+        t.append(f"| {m} | " + " | ".join(p + q) + " |")
+    return t
+
+
+def tab5b():
     d = {a: lies(f"round75/serie-{a}.json.gz") for a in ("wie", "ohne", "gesagt", "angewiesen")}
     # second way (L#27): counts from the raw answers, round75/probe75.py, in the README of trial 75
     assert eigen(d["ohne"], "glm-5", "pivot") == "86 of 220" and eigen(d["angewiesen"], "mistral-large-3", "pivot") == "195 of 221", "second way: trial 75"
@@ -171,10 +195,10 @@ def tab5():
 
 
 def main(argv):
-    if not argv or argv[0] not in ("tab2", "tab3", "tab3b", "tab4", "tab5"):
+    if not argv or argv[0] not in ("tab2", "tab3", "tab3b", "tab4", "tab5", "tab5b"):
         print(__doc__, file=sys.stderr)
         return 2
-    t = {"tab2": tab2, "tab3": tab3, "tab3b": tab3b, "tab4": tab4, "tab5": tab5}[argv[0]]()
+    t = {"tab2": tab2, "tab3": tab3, "tab3b": tab3b, "tab4": tab4, "tab5": tab5, "tab5b": tab5b}[argv[0]]()
     print("\n".join(t))
     if argv[1:]:
         text = "\n".join(Path(f).read_text() for f in argv[1:])

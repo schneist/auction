@@ -43,6 +43,7 @@ def main(argv):
     b = ["| model | true statements, points: " + " | ".join(PAIRS) + " |", "|---|---|---|---|"]
     c = ["| model | surplus: main trial | as before | without the permission | told |", "|---|---|---|---|---|"]
     e = ["| model | surplus less informed queue: as before | without the permission | told | told less as before |", "|---|---|---|---|---|"]
+    g = ["| model | surplus: without less as before | told less without |", "|---|---|---|"]
     signs = {}
 
     def cell(name, m, value, at_once, n=80):
@@ -64,14 +65,19 @@ def main(argv):
             (z, n), (u, _) = iv.paar(p, q, opt, keys, w), iv.paar(p, q, opt, keys, w, 0.05 / 8)
             cells.append(cell(name, m, z, u, n))
         e.append(f"| {m} | " + " | ".join(cells) + " |")
-    print("\n".join(a + [""] + b + [""] + c + ["", "Round-runs with every answer valid in brackets.", ""] + e + ["", "Points of the optimum with 95 % intervals; [n]: rounds valid in both, where fewer than 80.", ""]))
+        cells = []
+        for name, p, q in (("surplus: without less as before", "ohne", "wie"), ("surplus: told less without", "angewiesen", "ohne")):
+            (z, n), (u, _) = iv.paar(x[p][0], x[q][0], opt, keys, w), iv.paar(x[p][0], x[q][0], opt, keys, w, 0.05 / 8)
+            cells.append(cell(name, m, z, u, n))
+        g.append(f"| {m} | " + " | ".join(cells) + " |")
+    print("\n".join(a + [""] + b + [""] + c + ["", "Round-runs with every answer valid in brackets.", ""] + e + [""] + g + ["", "Points of the optimum with 95 % intervals; [n]: rounds valid in both, where fewer than 80.", ""]))
     for name, s in signs.items():
         print(f"{name}: " + "; ".join(f"{k} {len(x)} ({', '.join(x)})" for k, x in s.items()))
     for arm, x in d.items():
         full = [m for m in ta.ACHT if 100 * sum(r["honest"] for r in ok(x, m)) >= 95 * len(ok(x, m))]
         print(f"{arm}: at least 95 % true: {len(full)} ({', '.join(full) or 'none'}); invalid: " + ", ".join(f"{m} {sum('invalid' in r for r in x['rows'] if r['bidder'] == m)}" for m in ta.ACHT)
               + f"; {sum(r['costUsd'] or 0 for r in x['rows']):.4f} USD")
-    missing = [z for z in a + b + c + e if readme is not None and z not in readme]
+    missing = [z for z in a + b + c + e + g if readme is not None and z not in readme]
     for z in missing:
         print("not in the README:", z)
     return 1 if missing else 0
