@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 A = Path(__file__).resolve().parent.parent
-ARMS = ("melden", "rechnen", "gemeldet")
+ROUND, ARMS = "round73", ("melden", "rechnen", "gemeldet")          # trial 76 sets its own (round76/lauf76.py)
 MODELS = ("kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b")
 PROBE_CONFIGS = ("klein-1p-kein-rabatt", "klein-3p-grosser-rabatt", "gross-1p-grosser-rabatt", "gross-3p-kein-rabatt")
 
@@ -62,7 +62,7 @@ def main(argv):
         top, mean, rows = projection(Path(argv[1]), int(argv[2]))
         print("| arm | model | input tokens, mean | output tokens, mean | output tokens, most | probe, USD |\n|---|---|---|---|---|---|", *rows, sep="\n")
         spent = sum(x["total_cost_usd"] for a in ARMS for m in MODELS for x in results(Path(argv[1]), a, m))
-        print(f"probe: {spent:.4f} USD; series of {argv[2]} runs ({595 * int(argv[2]) * 24} calls): {sum(mean.values()):.2f} USD at the mean call, {sum(top.values()):.2f} USD at the dearest; by arm at the dearest: "
+        print(f"probe: {spent:.4f} USD; series of {argv[2]} runs ({595 * int(argv[2]) * len(ARMS) * len(MODELS)} calls): {sum(mean.values()):.2f} USD at the mean call, {sum(top.values()):.2f} USD at the dearest; by arm at the dearest: "
               + ", ".join(f"{a} {top[a]:.2f}" for a in ARMS))
         return 0
     if not (len(argv) == 3 and argv[0] == "probe" or len(argv) == 4 and argv[0] == "serie" and argv[3].isdigit()):
@@ -72,12 +72,12 @@ def main(argv):
         print("lauf73: start it under ase tools/lauf.sh, with ASE_KOSTEN_USD = the amount told to the user", file=sys.stderr)
         return 2
     art, out, fragen, amount, n = argv[0], Path(argv[1]).resolve(), Path(argv[2]).resolve(), float(os.environ["ASE_KOSTEN_USD"]), int(argv[3]) if argv[0] == "serie" else 1
-    want = dict(reversed(x.split()) for x in (A / "round73/fragen.sha256").read_text().splitlines())
+    want = dict(reversed(x.split()) for x in (A / ROUND / "fragen.sha256").read_text().splitlines())
     for a in ARMS:
         if digest(fragen / a) != want[a]:
-            print(f"lauf73: {fragen / a}: not the questions of round73/fragen.sha256", file=sys.stderr)
+            print(f"lauf73: {fragen / a}: not the questions of {ROUND}/fragen.sha256", file=sys.stderr)
             return 2
-    data = json.loads((fragen / "melden/cases.json").read_text())
+    data = json.loads((fragen / ARMS[0] / "cases.json").read_text())
     cases = probe_cases(data) if art == "probe" else [c["id"] for c in data["cases"]]
     share = {a: amount / len(ARMS) for a in ARMS}
     if art == "serie":

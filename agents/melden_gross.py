@@ -67,7 +67,13 @@ AT_LIST = ("what the suppliers ask at their prices without a discount for quanti
            "suppliers are paid their prices, with the discount where one applies; what a discount saves, the exchange keeps.")
 
 
-def prompt(rnd, n, rule, cap=None, wording=None):
+def prompt(rnd, n, rule, cap=None, wording=None, hinweis=None):
+    """hinweis (trial 76): the one change of melden.HINWEISE, as trial 75 on the small rounds."""
+    if hinweis:
+        assert rule == "pivot" and not (cap or wording), "trial 76 changes one thing, under the pivot rule"
+        text, (alt, neu) = prompt(rnd, n, rule), melden.HINWEISE[hinweis]
+        assert text.count(alt) == 1, ("trial 76: the place to change is not there once", hinweis)
+        return text.replace(alt, neu)
     buyer = rnd["orders"][n]
     others = len(rnd["orders"]) - 1
     placed = [d["bidder"] for d in rnd["bids"] if vergleich.places_of(d)]
@@ -312,6 +318,7 @@ def fragen(spec, out):
     probes_who_pays(rounds, spec)
     if spec.get("wording"):
         probes_wording(rounds, spec)
+    assert not (spec.get("hinweis") and spec.get("lage")), "trial 76 changes one thing"
     if spec.get("lage"):
         assert spec["lage"] == "zusammen" and not (spec.get("cap") or spec.get("wording")), "trial 73 changes one thing"
         rounds = melden.lage_teile(rounds, spec["lageSeed"])
@@ -326,7 +333,7 @@ def fragen(spec, out):
                     text = lage_prompt(rnd, n, rule, bool(spec.get("rechnen")), bool(spec.get("gemeldet")))
                     probes_lage(rnd, n, rule, spec, text)
                 else:
-                    text = prompt(rnd, n, rule, spec.get("cap"), spec.get("wording"))
+                    text = prompt(rnd, n, rule, spec.get("cap"), spec.get("wording"), spec.get("hinweis"))
                 if spec.get("wording"):                           # trial 54: only the line of the rule differs from the question without a wording
                     lines, plain = text.split("\n"), prompt(rnd, n, rule, spec.get("cap")).split("\n")
                     differ = [k for k, (a, b) in enumerate(zip(lines, plain)) if a != b]
@@ -336,10 +343,13 @@ def fragen(spec, out):
     return rounds, cases
 
 
-def probes(rounds, spec):
+def probes(rounds, spec, only=None):
+    """only: this buyer of each round (trial 76 runs the checks buyer by buyer, several at a time)."""
     assert list(spec["rules"]) == [r for r in melden.RULES if r in spec["rules"]], "rules in the order of RULES"
     for rnd in rounds:
         for n, buyer in enumerate(rnd["orders"]):
+            if only is not None and n != only:
+                continue
             for rule in spec["rules"]:
                 assert gain(rnd, n, rule, buyer["orders"])[0] == 0, ("probe: the own orders gain nothing", rnd["id"], n, rule)
             grid = list(regeln.statements(buyer["orders"], spec["valueTenths"], spec["waitingTenths"]))

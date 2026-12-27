@@ -120,7 +120,22 @@ def main(argv):
             print(f"{name}: " + "; ".join(f"{k} {len(x)} ({', '.join(x)})" for k, x in s.items()))
         x = d["ohne"]
         print("ohne: invalid: " + ", ".join(f"{m} {sum('invalid' in r for r in x['rows'] if r['bidder'] == m)}" for m in ta.ACHT) + f"; {sum(r['costUsd'] or 0 for r in x['rows']):.4f} USD")
-    missing = [z for z in a + b + c + e if readme is not None and z not in readme]
+    f = ["| model | surplus: said less as before | without less as before | told less without |", "|---|---|---|---|"] if e else []
+    signs = {}
+    for m in ta.ACHT if e else ():
+        j = {k: iv.markt(x, m, "pivot") for k, x in d.items()}
+        opt = {k: v[0][1] for x in j.values() for k, v in x.items()}
+        mean = {k: {r: sum(s for s, _ in v) / len(v) for r, v in x.items()} for k, x in j.items()}
+        cells = []
+        for name, (p, q) in {"said less as before": ("gesagt", "wie"), "without less as before": ("ohne", "wie"), "told less without": ("angewiesen", "ohne")}.items():
+            (v, n), (u, _) = (iv.paar(mean[p], mean[q], {r: opt.get(r, 0) for r in rounds}, rounds, w, x) for x in (0.05, 0.05 / 8))
+            signs.setdefault("surplus, " + name, {}).setdefault(iv.verdict(v), []).append(m + ("" if iv.verdict(u) == iv.verdict(v) else " (not with all 8 at once)"))
+            cells.append(iv.pm(v) + (f" [{n}]" if n < 30 else ""))
+        f.append(f"| {m} | " + " | ".join(cells) + " |")
+    print("\n" + "\n".join(f) + "\n")
+    for name, s in signs.items():
+        print(f"{name}: " + "; ".join(f"{k} {len(x)} ({', '.join(x)})" for k, x in s.items()))
+    missing = [z for z in a + b + c + e + f if readme is not None and z not in readme]
     for z in missing:
         print("not in the README:", z)
     return 1 if missing else 0
