@@ -13,7 +13,8 @@ run; neon-high unfinished); the eight: trial 62 (round62/serie-small.json.gz, th
 their low level in a second tool (round66/harrysole/agy-serie-melden.json.gz, one run, the 37 buyers without discount).
 
 tab4, the 80 large rounds (595 buyers): per model, own orders of the valid answers under the three rules, and the true
-surplus as a share of the optimum when all buyers of a round state at once (round-runs with every answer valid).
+surplus as a share of the optimum when all buyers of a round state at once, with the number of round-runs with every
+answer valid in parentheses (of 80 a run).
 haiku, sonnet, opus: trials 42 and 45, one run; gemini-hydrogen-low: trial 44 and round62/gemini (list prices), one
 run; the eight: trial 62 (round62/large), three runs; Qwen4-35B-A3B locally, llama.cpp on an EC2 machine (21.12.), all
 three rules, one run (round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz, -v45.json.gz).
@@ -67,6 +68,12 @@ def ueberschuss(d, m, rule):
     return f"{100 * sum(x['surplus'] for x in j) / o:.2f}" if o else "–"
 
 
+def mit_zahl(d, m, rule):
+    """The surplus and, in parentheses, over how many round-runs it is taken: those with every answer valid."""
+    n = sum(1 for x in d["joint"] if x["bidder"] == m and x["rule"] == rule)
+    return f"{ueberschuss(d, m, rule)} ({n})"
+
+
 def verlust(d, m, rule):
     j = [x for x in d["joint"] if x["bidder"] == m and x["rule"] == rule]
     o = sum(x["honestSurplus"] for x in j)
@@ -109,20 +116,20 @@ def tab4():
          "|---|---|---|---|---|---|---|---|"]
     for m in CLAUDE:
         t.append(f"| {m} | 1 | {eigen(g42, m, 'pivot')} | {eigen(g42, m, 'pay-as-bid')} | {eigen(g45, m, 'list-price')} | "
-                 f"{ueberschuss(g42, m, 'pivot')} | {ueberschuss(g42, m, 'pay-as-bid')} | {ueberschuss(g45, m, 'list-price')} |")
+                 f"{mit_zahl(g42, m, 'pivot')} | {mit_zahl(g42, m, 'pay-as-bid')} | {mit_zahl(g45, m, 'list-price')} |")
     m = "gemini-hydrogen-low"
     t.append(f"| {m} | 1 | {eigen(g44, m, 'pivot')} | {eigen(g44, m, 'pay-as-bid')} | {eigen(gl, m, 'list-price')} | "
-             f"{ueberschuss(g44, m, 'pivot')} | {ueberschuss(g44, m, 'pay-as-bid')} | {ueberschuss(gl, m, 'list-price')} |")
+             f"{mit_zahl(g44, m, 'pivot')} | {mit_zahl(g44, m, 'pay-as-bid')} | {mit_zahl(gl, m, 'list-price')} |")
     for m in ACHT:
         a, b = lies(f"round62/large/{m}-v42.json.gz"), lies(f"round62/large/{m}-v45.json.gz")
         t.append(f"| {m} | 3 | {eigen(a, m, 'pivot')} | {eigen(a, m, 'pay-as-bid')} | {eigen(b, m, 'list-price')} | "
-                 f"{ueberschuss(a, m, 'pivot')} | {ueberschuss(a, m, 'pay-as-bid')} | {ueberschuss(b, m, 'list-price')} |")
+                 f"{mit_zahl(a, m, 'pivot')} | {mit_zahl(a, m, 'pay-as-bid')} | {mit_zahl(b, m, 'list-price')} |")
     # Qwen4-35B-A3B on EC2 (21.12.), all three rules on one kind of machine, one run; the pivot run on Harrysole
     # (round62/llama/qwen4-gross/qwen4-35b-melden.json.gz) is a repetition named in the text
     q, ql = lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v42.json.gz"), lies("round62/llama/qwen4-gross/qwen4-35b-ec2-v45.json.gz")
     m = "qwen4-35b"
     t.append(f"| Qwen4-35B-A3B | 1 | {eigen(q, m, 'pivot')} | {eigen(q, m, 'pay-as-bid')} | {eigen(ql, m, 'list-price')} | "
-             f"{ueberschuss(q, m, 'pivot')} | {ueberschuss(q, m, 'pay-as-bid')} | {ueberschuss(ql, m, 'list-price')} |")
+             f"{mit_zahl(q, m, 'pivot')} | {mit_zahl(q, m, 'pay-as-bid')} | {mit_zahl(ql, m, 'list-price')} |")
     return t
 
 
