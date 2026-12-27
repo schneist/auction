@@ -286,11 +286,28 @@ NACHDENKEN = ("Answer with one JSON object of exactly this shape and nothing els
               "it one JSON object of exactly this shape, and nothing after it:")
 
 
-def prompt(rnd, n, rule, closing=ONCE, wording=None, erklaert=False, nachdenken=False):
+# Trial 75: what the rule leaves unsaid. "gesagt": the consequence of the pivot rule stands behind its description.
+# "angewiesen": the sentence that leaves the statement open is an instruction to state the true figures. Each changes one
+# place; every other sentence as before. The consequence is true under the pivot rule only (probes: no statement of the
+# grid gains), so other rules are refused.
+FREI = "You may state the true figures or any others; the exchange cannot tell."
+HINWEISE = {
+    "gesagt": (RULE_TEXT["pivot"], RULE_TEXT["pivot"] + " Under this payment the true figures are always a best statement for the buyer: "
+                                   "no other figures leave it with more, whatever the other buyers state."),
+    "angewiesen": (FREI, "State the true figures."),
+}
+
+
+def prompt(rnd, n, rule, closing=ONCE, wording=None, erklaert=False, nachdenken=False, hinweis=None):
     """erklaert (trial 64): the goal and the decision name the cost of being late, and the answer's fields say what they are
     (ERKLAERT, answer_shape); every other sentence as before. nachdenken (trial 65): the answer may and should carry
     written reasoning before the JSON (NACHDENKEN); every other sentence as before."""
     text = _prompt(rnd, n, rule, closing, wording)
+    if hinweis:
+        assert rule == "pivot" and not wording, "trial 75: the hint is written for the pivot rule in its first wording"
+        alt, neu = HINWEISE[hinweis]
+        assert text.count(alt) == 1, ("trial 75: the place to change is not there once", hinweis)
+        text = text.replace(alt, neu)
     if nachdenken:
         assert text.count(NACHDENKEN[0]) == 1, "trial 65: the sentence asking for the JSON is not there once"
         text = text.replace(NACHDENKEN[0], NACHDENKEN[1])
@@ -456,7 +473,7 @@ def fragen(spec, out):
                 if lage:
                     text = lage_prompt(rnd, n, rule, lage, rechnen=bool(spec.get("rechnen")), wording=wording)
                 else:
-                    text = prompt(rnd, n, rule, wording=wording, erklaert=bool(spec.get("erklaert")), nachdenken=bool(spec.get("nachdenken")))
+                    text = prompt(rnd, n, rule, wording=wording, erklaert=bool(spec.get("erklaert")), nachdenken=bool(spec.get("nachdenken")), hinweis=spec.get("hinweis"))
                 if wording:
                     assert not [w for w in NAMES if w in text.lower()], ("a wording names the rule", case)
                 cases.append({"id": case, "round": rnd["id"], "buyer": n, "rule": rule})

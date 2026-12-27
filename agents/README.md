@@ -7769,3 +7769,47 @@ the rounds of trials 35 and 42 again, checks each drawn number against the range
 With the nearest of the eight chosen anew in each draw of rounds the two intervals are 17.40 to 31.73 and 0.48 to 21.54.
 
 Checks: with another seed, a wider range of times, the wrong count in a sentence, or every answer counted as true, the scripts stop.
+
+## Trial 75, as prepared before the probe: the consequence of the rule said, and the true figures asked for (2026-12-27)
+
+In the main trial the eight models get the buyer's true figures and the pivot rule, and "You may state the true figures or any others; the
+exchange cannot tell". Nowhere were they told that the truth is a best answer, nor told to state it (looked for in the question texts and in
+this file, 2026-12-27; ase `knowledge/o71/ANFRAGE_LINIE.md`, A383). So it is open whether they depart from the truth because nobody says what
+follows from the rule. The user approved the trial on the small rounds and its probe on 27.12.
+
+**The arms** (`round75/*.json`, `melden.py` with `"hinweis"`), the 74 buyers of the 30 small rounds under the pivot rule, the eight models
+through Bedrock as in trial 62, no system text:
+
+- `wie`: the question of trial 62, byte for byte (74 of 74 files equal to the stored ones), asked again on the day of the others.
+- `gesagt`: behind the description of the payment stands "Under this payment the true figures are always a best statement for the buyer: no
+  other figures leave it with more, whatever the other buyers state."
+- `angewiesen`: "State the true figures." in place of "You may state the true figures or any others; the exchange cannot tell."
+
+**Checked** (`lauf75.py fragen`): each arm differs from `wie` in the one place meant; the sentence of `gesagt` is true on the grid: 2937
+statements of the 74 buyers, against the others' own orders and against all their figures halved or doubled, none gains. Counter-tests, each
+red with the reason meant: a second change in the text ("another place differs"); the check under half the payment, where the truth is not a
+best answer ("the sentence of gesagt is false").
+
+**Predictions, written before any call**, per model, the rounds drawn again:
+
+1. `gesagt` less `wie`: more true statements, with the whole interval above zero for at least 6 of the eight.
+2. `angewiesen`: at least 95 % of the valid answers true for at least 6 of the eight.
+3. `angewiesen` less `gesagt`: more true statements with the whole interval for at least 4 of the eight.
+4. `wie` lies within 10 points of trial 62 for every model; if not, the comparison with trial 62 is dropped and `wie` alone is the base.
+
+**What the article will say:** if `gesagt` brings a model to at least 95 %, for that model the rule was not enough and the rule with its
+consequence was; if only `angewiesen` does, telling it to be truthful was needed; what stays below 95 % under `angewiesen` is no choice of
+figures under the rule but a failure to pass figures on. The counts stand in the article whichever way they fall. The small rounds do not
+show the large ones.
+
+**Evaluation**, written before any answer: `round75/auswertung75.py`.
+
+**Start:** `round75/lauf75.py`; the probe asks 4 buyers once per arm and model (96 calls), the series does not start without the probe and not
+above the amount projected from its dearest calls.
+
+**Tried without a model** (`round75/ersatz.py`, which halves every worth unless told to state the true figures): probe 96 of 96, series of one
+run 592 of 592 an arm; the evaluation gives 0 % true in `wie` and `gesagt`, 100 % in `angewiesen`. Not started without the probe, with an
+amount below the projection, with a changed question, or outside `lauf.sh`.
+
+**Cost of the probe, before it:** about 0.03 USD, cap 0.15 USD (Bedrock, money; flex tariff, which costs what the batch interface costs, half
+of the standard price).
