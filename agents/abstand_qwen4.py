@@ -11,7 +11,7 @@ deepseek-v3.2, 133 of 216).
 
 Then, on the small rounds, an interval of that distance and of the distance less what the way of calling moves gemma3-27b, from drawing
 the 30 rounds again, and the same from drawing the 74 buyers (5000 draws each). Second way (asserted): the points without a draw are
-26.66 and 13.51, the counts divided. With a file: exit 1 if one of the four intervals does not stand in it.
+26.66 and 13.51, the counts divided. With a file: exit 1 if one of the six intervals does not stand in it.
     python3 agents/abstand_qwen4.py [ZUSATZ]
 """
 import random
@@ -73,6 +73,27 @@ def intervalle(key, seed, n=5000):
     return len(units), out
 
 
+def neu_gewaehlt(n=5000, seed=3):
+    """Rounds drawn again, and in each draw the nearest of the eight chosen anew (deepseek-v3.2 was chosen after the results)."""
+    k62, qwen, gemma = (ta.lies(f) for f in ("round62/serie-small.json.gz", "round62/llama/qwen4-35b-melden.json.gz", "round62/llama/gemma3-27b-melden.json.gz"))
+
+    def key(r):
+        return r["case"].rsplit("-k", 1)[0]
+    q, g = je(qwen, "qwen4-35b", key), je(gemma, gemma["rows"][0]["bidder"], key)
+    acht = {m: je(k62, m, key) for m in ta.ACHT}
+    units, rnd = sorted(q), random.Random(seed)
+
+    def share(x, draw):
+        return 100 * sum(x[u][0] for u in draw if u in x) / sum(x[u][1] for u in draw if u in x)
+    a, b = [], []
+    for _ in range(n):
+        draw = [rnd.choice(units) for _ in units]
+        weit = share(q, draw) - max(share(x, draw) for x in acht.values())
+        a.append(weit)
+        b.append(weit - share(g, draw) + share(acht["gemma3-27b"], draw))
+    return [f"{sorted(z)[int(0.025 * n)]:.2f} to {sorted(z)[int(0.975 * n) - 1]:.2f}" for z in (a, b)]
+
+
 def main():
     k62 = ta.lies("round62/serie-small.json.gz")
     klein = abstand("small rounds", zaehlung(ta.lies("round62/llama/qwen4-35b-melden.json.gz"), "qwen4-35b"),
@@ -89,10 +110,13 @@ def main():
         assert n == {"rounds": 30, "buyers": 74}[name], (name, n)
         print(f"{name} drawn again ({n}): distance {weite}; less the way of calling {rest}")
         texte += [weite, rest]
+    neu = neu_gewaehlt()
+    print(f"nearest of the eight chosen anew in each draw of rounds: distance {neu[0]}; less the way of calling {neu[1]}")
+    texte += neu
     if len(sys.argv) > 1:
         text = " ".join(Path(sys.argv[1]).read_text().split())
         fehlt = [t for t in texte if t not in text]
-        print("\n".join(f"not in {sys.argv[1]}: {t}" for t in fehlt) or "all four intervals stand there")
+        print("\n".join(f"not in {sys.argv[1]}: {t}" for t in fehlt) or "all six intervals stand there")
         return 1 if fehlt else 0
     return 0
 
