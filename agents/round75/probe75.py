@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trial 75, the probe: valid and true answers per arm and model, and every answer that is not true against the buyer's figures.
+"""Trial 75: valid and true answers per arm and model, and every answer that is not true against the buyer's figures.
 
     python3 agents/round75/probe75.py OUT FRAGEN
 """

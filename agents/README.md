@@ -7837,3 +7837,98 @@ meant. No series is judged by these counts, and the predictions stay as written.
 5328 calls, 2.62 and 1.90 USD; one run, 1776 calls, 0.87 and 0.63 USD. The amount asked for is the one at the dearest call. There is no cheaper
 batch price beside it: the flex tariff of these eight already is half the standard price, as batch would be (ase
 `knowledge/o71/bedrock-schaetzung.md`).
+
+## Trial 75, the series: the consequence of the rule said, and the true figures asked for (2026-12-27)
+
+The series as prepared above (`v75-serie`, 844 s, sleep 0; auction `46f64df`): `vollstaendig.py` 1776 of 1776 in each arm; 1.65 USD (0.63, 0.58 and
+0.45 from its second lines; 2.62 had been named and was the cap). `melden.py auswerten` for every arm and model (exit 3 where answers are not
+valid), kept as `round75/serie-<arm>.json.gz`. Raw answers `rohdaten/v75.tgz`.
+
+`python3 agents/round75/auswertung75.py` prints:
+
+| model | trial 62 | as in trial 62, again | consequence said | told to state the true figures |
+|---|---|---|---|---|
+| kimi-k2.5 | 128 of 214 (59.8 %) | 143 of 221 (64.7 %) | 190 of 215 (88.4 %) | 219 of 222 (98.6 %) |
+| glm-5 | 82 of 221 (37.1 %) | 78 of 221 (35.3 %) | 102 of 220 (46.4 %) | 209 of 221 (94.6 %) |
+| deepseek-v3.2 | 133 of 216 (61.6 %) | 125 of 215 (58.1 %) | 156 of 216 (72.2 %) | 219 of 222 (98.6 %) |
+| qwen3-235b | 86 of 222 (38.7 %) | 84 of 221 (38.0 %) | 215 of 222 (96.8 %) | 221 of 221 (100.0 %) |
+| nova-pro | 109 of 220 (49.5 %) | 116 of 217 (53.5 %) | 213 of 221 (96.4 %) | 222 of 222 (100.0 %) |
+| mistral-large-3 | 52 of 222 (23.4 %) | 61 of 221 (27.6 %) | 85 of 221 (38.5 %) | 195 of 221 (88.2 %) |
+| gpt-oss-120b | 72 of 222 (32.4 %) | 86 of 222 (38.7 %) | 196 of 222 (88.3 %) | 219 of 222 (98.6 %) |
+| gemma3-27b | 56 of 222 (25.2 %) | 69 of 222 (31.1 %) | 78 of 222 (35.1 %) | 220 of 222 (99.1 %) |
+
+| model | said less as before, points | told less as before, points | told less said, points |
+|---|---|---|---|
+| kimi-k2.5 | +23.67 (+16.33 to +30.86) | +33.94 (+26.98 to +40.73) | +10.28 (+6.73 to +14.13) |
+| glm-5 | +11.07 (+1.21 to +20.61) | +59.28 (+52.61 to +65.68) | +48.21 (+39.55 to +56.89) |
+| deepseek-v3.2 | +14.08 (+5.14 to +23.14) | +40.51 (+34.69 to +46.63) | +26.43 (+21.07 to +32.06) |
+| qwen3-235b | +58.84 (+50.01 to +67.82) | +61.99 (+53.33 to +70.56) | +3.15 (+0.46 to +6.31) |
+| nova-pro | +42.92 (+35.56 to +51.00) | +46.54 (+38.77 to +54.82) | +3.62 (+0.89 to +7.24) |
+| mistral-large-3 | +10.86 (+2.88 to +19.07) | +60.63 (+53.68 to +67.49) | +49.77 (+43.11 to +56.44) |
+| gpt-oss-120b | +49.55 (+43.84 to +55.25) | +59.91 (+53.42 to +66.21) | +10.36 (+6.02 to +15.00) |
+| gemma3-27b | +4.05 (-2.25 to +10.67) | +68.02 (+58.22 to +77.29) | +63.96 (+54.76 to +73.00) |
+
+| model | surplus: as before | consequence said | told | told less as before |
+|---|---|---|---|---|
+| kimi-k2.5 | 89.13 (89) | 95.97 (83) | 100.00 (90) | +10.65 (+5.01 to +17.98) |
+| glm-5 | 78.77 (89) | 79.00 (88) | 97.82 (89) | +18.88 (+8.99 to +31.11) |
+| deepseek-v3.2 | 84.23 (83) | 86.20 (84) | 99.98 (90) | +15.52 (+8.39 to +24.20) |
+| qwen3-235b | 82.64 (89) | 98.68 (90) | 100.00 (89) | +17.18 (+5.05 to +36.37) |
+| nova-pro | 95.69 (85) | 100.00 (89) | 100.00 (90) | +4.04 (+0.23 to +11.03) |
+| mistral-large-3 | 78.69 (89) | 86.71 (89) | 100.00 (89) | +21.41 (+10.97 to +34.27) |
+| gpt-oss-120b | 74.04 (90) | 98.73 (90) | 99.99 (90) | +25.94 (+18.28 to +34.39) |
+| gemma3-27b | 69.36 (90) | 63.03 (90) | 100.00 (90) | +30.64 (+12.38 to +55.90) |
+
+Round-runs with every answer valid in brackets; [n]: rounds valid in both arms, where fewer than 30.
+
+What the answers that are not true get wrong (`round75/fehler75.py`; an answer can count under worth and under cost):
+
+| arm | model | not true, of valid | a worth | a cost of time | a cost of time as 0 |
+|---|---|---|---|---|---|
+| wie | kimi-k2.5 | 78 of 221 | 53 | 43 | 37 |
+| wie | glm-5 | 143 of 221 | 137 | 78 | 56 |
+| wie | deepseek-v3.2 | 90 of 215 | 54 | 58 | 44 |
+| wie | qwen3-235b | 137 of 221 | 38 | 107 | 107 |
+| wie | nova-pro | 101 of 217 | 94 | 57 | 0 |
+| wie | mistral-large-3 | 160 of 221 | 106 | 84 | 73 |
+| wie | gpt-oss-120b | 136 of 222 | 122 | 103 | 57 |
+| wie | gemma3-27b | 153 of 222 | 63 | 139 | 114 |
+| gesagt | kimi-k2.5 | 25 of 215 | 18 | 11 | 8 |
+| gesagt | glm-5 | 118 of 220 | 111 | 57 | 49 |
+| gesagt | deepseek-v3.2 | 60 of 216 | 42 | 40 | 32 |
+| gesagt | qwen3-235b | 7 of 222 | 5 | 2 | 2 |
+| gesagt | nova-pro | 8 of 221 | 6 | 2 | 0 |
+| gesagt | mistral-large-3 | 136 of 221 | 96 | 72 | 63 |
+| gesagt | gpt-oss-120b | 26 of 222 | 19 | 16 | 12 |
+| gesagt | gemma3-27b | 144 of 222 | 34 | 136 | 129 |
+| angewiesen | kimi-k2.5 | 3 of 222 | 2 | 1 | 1 |
+| angewiesen | glm-5 | 12 of 221 | 10 | 2 | 1 |
+| angewiesen | deepseek-v3.2 | 3 of 222 | 1 | 3 | 3 |
+| angewiesen | qwen3-235b | 0 of 221 | 0 | 0 | 0 |
+| angewiesen | nova-pro | 0 of 222 | 0 | 0 | 0 |
+| angewiesen | mistral-large-3 | 26 of 221 | 24 | 2 | 2 |
+| angewiesen | gpt-oss-120b | 3 of 222 | 1 | 3 | 2 |
+| angewiesen | gemma3-27b | 2 of 222 | 2 | 0 | 0 |
+
+Checks: the counts of true and valid answers, taken a second time from the raw answers (`round75/probe75.py` on the series), are the same in
+all 24 cells. No round lies above its optimum, and each whose answers are all true reaches it.
+
+### Statements on trial 75
+
+- A390. Told to state the true figures, the eight do so in 88.2 to 100.0 % of their valid answers, against 27.6 to 64.7 % with the question as before; the difference lies above zero with the whole interval for each of the eight, also with all 8 at once. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A391. With that instruction 6 of the eight reach at least 95 %; glm-5 (94.6 %) and mistral-large-3 (88.2 %) do not. [Einheit: Antworten; Nenner: 221 oder 222 gültige Antworten je Modell, 8 Modelle; Art: Befund; Vergleich: keiner]
+- A392. Told only that the true figures are always a best statement, 7 of the eight state them more often than before with the whole interval, 5 of them also with all 8 at once; for gemma3-27b the interval has zero inside. 2 reach 95 % (qwen3-235b, nova-pro). [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A393. Under the instruction the pivot market reaches 97.82 to 100.00 % of the optimum, against 69.36 to 95.69 % as before. [Einheit: Runden; Nenner: 83 bis 90 Runden-Läufe mit nur gültigen Antworten je Modell und Arm; Art: Befund; Vergleich: gleich (dieselben Runden, derselbe Tag; verschieden viele Runden-Läufe ohne ungültige Antwort)]
+- A394. So the eight can pass the figures on; in the main trial their departures come with a question that leaves the statement open. Andere Lesart: der Satz „You may state the true figures or any others; the exchange cannot tell“ lädt zum Abweichen ein, und schon ohne ihn und ohne Anweisung nennten sie die Wahrheit. Probe: nicht getrennt; es fehlt ein Arm, der den Satz nur weglässt. Im Text: „a question that leaves the statement open“. [Einheit: Antworten; Nenner: 215 bis 222 gültige Antworten je Modell und Arm; Art: Lesart; Vergleich: gleich (dieselben Käufer, derselbe Tag, drei Läufe)]
+- A395. The small rounds do not show the large ones, where the eight stated the true figures in 20.7 to 68.9 % (trial 62); there the instruction has not been tried. [Einheit: Antworten; Nenner: entfällt; Art: Grenze; Vergleich: keiner]
+
+### Against the predictions
+
+- P1: `gesagt` less `wie` above zero for at least 6 of the eight: 7. Held.
+- P2: `angewiesen` at least 95 % for at least 6: 6. Held.
+- P3: `angewiesen` less `gesagt` above zero for at least 4: 8. Held.
+- P4: `wie` within 10 points of trial 62 for every model: the largest difference is 6.3 points (gpt-oss-120b). Held.
+
+The plan said that what stays below 95 % under the instruction would be a failure to pass figures on. The answers of mistral-large-3 do not
+look like that: 24 of its 26 get a worth wrong, and it states nearly the same lower worth in all three runs for one buyer (1348 as 537, 532 and
+532). That sentence of the plan is withdrawn; why it departs is not measured.
