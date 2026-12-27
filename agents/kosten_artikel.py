@@ -29,6 +29,7 @@ SERIES = [
     ("Section 6.5.3: arms A to D", CLAUDE, ["round67/serie-A.json.gz", "round67/serie-BC.json.gz", "round67/serie-D.json.gz"], None, "list",
      [("v67.tgz", "serie/A/"), ("v67.tgz", "serie/BC/"), ("v67.tgz", "serie/D/")]),
     ("Section 6.5.3: arms B and C in the other account", CLAUDE, ["round67/serie-harrysole.json.gz"], None, "list", []),
+    ("Without the tool, through its provider's API (Section 6.4.2)", CLAUDE, ["round74/serie-an.json.gz", "round74/serie-aus.json.gz"], None, "api", [("v74.tgz", "serie/")]),
     ("Small rounds: seven texts", EIGHT, ["round62/serie-small.json.gz"], None, "bill", [("v62.tgz", "serie/", False)]),
     ("Large rounds: three rules (Table 2)", EIGHT, ["round62/large/*.json.gz"], None, "bill", [("v62.tgz", "serie/", True)]),
     ("Costs of time taken out", EIGHT, ["round63/serie-ohne-zeit.json.gz"], None, "bill", [("v63.tgz", "serie-a/")]),
@@ -106,8 +107,8 @@ def main(argv):
             sys.exit(f"kosten_artikel: {part}: a cost where none is expected")
         lines.append(f"| {part} | {models} | {len(rs)} | {shown} |")
         jobs.append((part, models == CLAUDE, len(rs), usd, [(opts.get("--raw"), a[0], a[1], skip, a[2] if len(a) > 2 else None, rule) for a in archives]))
-    names = {"list": "sum, list price", "bill": "sum, the platform's price per token", "ec2": "sum, rented machines"}
-    for g in ("list", "bill", "ec2"):
+    names = {"list": "sum, list price", "bill": "sum, the platform's price per token", "api": "sum, the provider's price per token", "ec2": "sum, rented machines"}
+    for g in ("list", "bill", "api", "ec2"):
         n, u = total[g]
         lines.append(f"| **{names[g]}** | | {n} | {'about ' if g == 'ec2' else ''}{u:.1f} |")
     print("\n".join(lines))

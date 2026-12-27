@@ -7726,3 +7726,31 @@ python3 agents/round74/lauf74.py hochrechnen V74/probe 3                        
 PYTHON=… ASE_PROBE=V74/probe ASE_KOSTEN_USD=<amount> ASE/tools/lauf.sh v74-serie V74/log python3 agents/round74/lauf74.py serie V74/serie V74/fragen 3
 python3 agents/round74/auswertung74.py packen V74/serie V74/fragen agents/round74 && python3 agents/round74/auswertung74.py tabelle agents/round74
 ```
+
+**Results** (2026-12-27; run by the session on the author's computer, ase `CLAUDE_O71_20261227.md`; evaluation from its branch `harrysole-claude-o71-20261227`,
+raw answers `v74.tgz` on `rohdaten`). Probe: 6 of 6 answers, 0.0273 USD, every setting accepted, nothing against a series. Series: 1332 answers of 1332, none invalid,
+5.70 USD where the probe had projected 6.05. Printed by `round74/artikel74.py`, which reads the figures of every answer a second time without `melden.py` and judges none otherwise:
+
+| model | called through | true statements | surplus, % of optimum (round-runs) | reports no reasoning | text before the JSON object | neither | input tokens, median | output tokens, median |
+|---|---|---|---|---|---|---|---|---|
+| haiku | its tool, text replaced | 222 of 222 | 100.00 (90) | 0 | 0 | 0 | 1335 | 372 |
+| haiku | API, reasoning on | 213 of 222 | 98.89 (90) | 0 | 0 | 0 | 766 | 536 |
+| haiku | API, reasoning off | 222 of 222 | 100.00 (90) | 222 | 4 | 218 | 764 | 110 |
+| sonnet | its tool, text replaced | 222 of 222 | 100.00 (90) | 0 | 0 | 0 | 1314 | 226 |
+| sonnet | API, reasoning on | 222 of 222 | 100.00 (90) | 222 | 222 | 0 | 766 | 335 |
+| sonnet | API, reasoning off | 222 of 222 | 100.00 (90) | 222 | 222 | 0 | 764 | 225 |
+| opus | its tool, text replaced | 222 of 222 | 100.00 (90) | 115 | 0 | 115 | 1311 | 134 |
+| opus | API, reasoning on | 222 of 222 | 100.00 (90) | 2 | 2 | 0 | 766 | 224 |
+| opus | API, low effort | 222 of 222 | 100.00 (90) | 162 | 161 | 1 | 766 | 246 |
+
+- A144. Without the tool, through the API of their provider, sonnet and opus state the true figures in 444 of 444 answers each and haiku in 435 of 444; in the tool it is 222 of 222 each. [Einheit: Antworten; Nenner: 1332 über die API, 666 im Werkzeug; Art: Befund; Vergleich: ungleich (Werkzeug, Text davor, Tag und Rechner wechseln zusammen; gesagt ist nur, dass die wahren Angaben ohne das Werkzeug bleiben)]
+- A145. haiku with reasoning on, through the API, states them in 213 of 222 (95.9 %), 4.05 points less than in the tool (1.43 to 6.76), and its market reaches 98.89 % of the optimum. Kann den Fall haben: jede der 222 Antworten im Werkzeug; jede der 222 über die API (dieselben 74 Käufer). [Einheit: Anteil der Antworten; Nenner: 222 Antworten, 74 Käufer, drei Läufe; Art: Befund; Vergleich: gleich (dieselben Käufer, dieselbe Zahl der Läufe)]
+- A146. haiku with reasoning off states them in 222 of 222; 218 of these answers report no reasoning and have no text before the JSON object. [Einheit: Antworten; Nenner: 222; Art: Befund; Vergleich: keiner]
+- A147. In 6 of haiku's 9 departures an order is stated at a worth of 1. By their one-sentence reasons these keep out orders that would lose money, and the other 3 are to get an order done. [Einheit: Antworten; Nenner: 9 Abweichungen; Art: Befund; Vergleich: keiner]
+- A148. sonnet reports no reasoning in any of its 444 answers through the API and writes text before the JSON object in every one, so the two arms do not measure its reasoning; opus at low effort reports none in 162 of 222 and writes text before in 161 of them, so the one answer with neither says nothing. [Einheit: Antworten; Nenner: 444 und 222; Art: Befund; Vergleich: keiner]
+- A149. On the small rounds the gap between haiku and the eight does not rest on the tool, on the text it puts before the question or on built-in reasoning: haiku without all three still states the true figures in 222 of 222, the eight in 23.4 to 61.6 % of their valid answers. What still differs is the model, the platform that serves it and the settings that go with a call (effort, sampling defaults). Andere Lesart: Die Plattform oder ihre Einstellungen machen den Rest, nicht das Modell. Probe: nicht getrennt; es fehlt haiku über die Cloud-Plattform der acht oder eines der acht über einen anderen Weg. Im Text: „What is left are the models, the platforms that serve them and the settings of a call; these we cannot separate.“ [Einheit: Anteil der Antworten; Nenner: 222 Antworten je Modell; Art: Lesart; Vergleich: ungleich (andere Modelle, andere Plattform, andere Tage; genau das sagt der Satz)]
+
+Against the predictions: P1 came by the point estimates (haiku 4.05 points away; its interval reaches 6.76, beyond the 5). P2 did not come: haiku stays at 222 of 222 without
+reasoning. P3 came. Checks: with the arms swapped, a worth read wrongly or a row changed in the supplement, `artikel74.py` stops.
+
+**For the next paid series:** the provider's batch interface costs half per token. A series that is not in a hurry names both prices before the user is asked.
