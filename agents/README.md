@@ -7673,3 +7673,56 @@ article found this by a clearing of its own before the script was written; its p
 | mistral-large-3 | 1, 20, 11 | 98.78 | 97.05 | 99.03 | +0.81 (-0.65 to +2.34) | +2.79 (+1.61 to +4.09) | -1.74 (-2.81 to -0.73) |
 | gpt-oss-120b | 0, 0, 0 | 68.10 | 100.00 | 100.00 | +3.76 (+2.63 to +5.06) | +3.76 (+2.63 to +5.06) | +31.90 (+25.16 to +40.93) |
 | gemma3-27b | 3, 1, 3 | 69.76 | 99.79 | 99.60 | +3.56 (+2.48 to +4.80) | +3.36 (+2.24 to +4.63) | +30.03 (+19.87 to +42.65) |
+
+## Trial 74, as prepared before the probe: haiku, sonnet and opus through the API of their provider, without the tool (2026-12-27)
+
+Asked for by the review session (ase `knowledge/o71/ANFRAGE_API_OHNE_WERKZEUG.md`); the user agreed to the script and to trying it without
+a model. No model has been called. haiku, sonnet and opus were asked through the tool of their provider, thinking, the eight through an API:
+model and way of calling are not separated. In the tool thinking cannot be switched off.
+
+**The arms**, on the 74 buyers of the 30 small rounds, the question of trial 62 under the pivot rule, three runs (1332 calls). Sent are the
+question, the model, `max_tokens` 16000 and the settings of the arm (`configs/anbieter/`); no system text, tool, cache or other model to fall back on.
+
+| arm | haiku | sonnet | opus |
+|---|---|---|---|
+| `an`: thinking on | `adaptive`, effort `medium` | `adaptive`, effort `medium` | `adaptive`, effort `medium` |
+| `aus`: thinking off | `disabled`, effort `medium` | `between_tools`, effort `medium` | `adaptive`, effort `low`: less thinking, not off |
+
+Compared are `an` with the same questions in the tool (trial 63 B, `round63/harrysole/melden-klein.json.gz`): the tool, the text before
+the question, the day and the machine differ together; and `aus` with `an`: only the thinking (opus: the effort) differs.
+
+- A142. The tool asks the three models with thinking on (`adaptive`) and effort `medium` when no effort is named: all 12 requests of version 2.1.358, called as `melden.sh` does and caught by a stand-in on the same machine without a model, carried both. Trial 63 B ran with version 2.1.352; that version was not looked at. [Einheit: Aufrufe; Nenner: 12 Anfragen, 4 je Modell; Art: Befund; Vergleich: keiner]
+- A143. Before any call, without a probe: at most about 6.29 USD for the series (haiku 0.15, sonnet 2.24, opus 3.89) and 0.04 USD for the probe. Basis: the tokens of the same questions in the tool in trial 63 B at the prices of the API, nothing cached, both arms as if thinking; the text the tool puts before the question is still in it. Billing: money, through the API of the provider. The probe replaces the number. [Einheit: Betrag (USD); Nenner: 1332 Aufrufe; Art: Rechnung; Vergleich: keiner]
+
+A143 is printed by `round74/lauf74.py anhalt`; two answers of trial 63 B with the descriptions of connected tools before the question (A130)
+are left out. The prices are those of the provider's reference of 2026-12-10 (`preisQuelle`); the API's own reply gives the tokens, thinking counted apart
+(`usage.output_tokens_details.thinking_tokens`, package `anthropic` 2.25.0).
+
+**Predictions, written before any call**, per model:
+
+- P1: `an`: true statements within 5 points of the tool (222 of 222 for each of the three). If so, the tool is not what sets the three apart.
+- P2: `aus`: haiku falls below 90 % true statements, sonnet does not. If both stay at 99 % or more, thinking is not what sets them apart either.
+- P3: opus at effort `low`: within 5 points of `an`; in the tool it already answered 115 of the 222 without thinking, and all 222 are true.
+
+**The scripts.** `anbieter_melden.py` (started by `anbieter_melden.sh`) makes the calls with the provider's package for Python and keeps the
+layout of `melden.sh`. It stops all calls at an error every call would meet (400, 401, 403, 404, another model answering) and keeps its wording.
+A declined or cut-off answer is an answer that is not valid and is not asked again. The access comes from the environment or the sign-in of the
+machine; printed is only where from. `round74/lauf74.py`: probe (6 calls), projection, series under the cost guard; it does not start a series above the amount
+told to the user, without its probe, or if haiku or sonnet thought with thinking off. `round74/auswertung74.py`: the tables.
+
+**Tried without a model:** `anbieter_melden_test.sh` runs the real package against `round74/ersatz74.py`: 25 probes green (what is sent, in full,
+for each model and arm; the whole way with right answers; halved, unreadable, declined and cut-off answers; errors; rate limit; no access in any file).
+Counter-tests, each red with the reason named before: a system text goes along; the stop is ignored; another model's answer is taken; the output
+is charged at the input price; a cut-off answer counts as valid; thinking in the arm without it is overlooked; the access is written to a result.
+`auswertung74.py` clears equal statements of a round once: on 74 answers of trial 63 B the same `melden.json` as `melden.py` alone.
+
+**On the machine with the access** (`PYTHON`: a Python with the package, for instance `python3 -m venv ~/venv74 && ~/venv74/bin/pip install anthropic==2.25.0`):
+
+```
+PYTHON=~/venv74/bin/python agents/anbieter_melden_test.sh                                    # no model, no cost
+python3 agents/melden.py fragen agents/round74/spec.json V74/fragen
+PYTHON=… ASE_KOSTEN_USD=<amount> ASE/tools/lauf.sh v74-probe V74/log python3 agents/round74/lauf74.py probe V74/probe V74/fragen
+python3 agents/round74/lauf74.py hochrechnen V74/probe 3                                     # then ask for the series with this amount
+PYTHON=… ASE_PROBE=V74/probe ASE_KOSTEN_USD=<amount> ASE/tools/lauf.sh v74-serie V74/log python3 agents/round74/lauf74.py serie V74/serie V74/fragen 3
+python3 agents/round74/auswertung74.py packen V74/serie V74/fragen agents/round74 && python3 agents/round74/auswertung74.py tabelle agents/round74
+```

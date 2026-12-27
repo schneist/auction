@@ -1,0 +1,25 @@
+{
+ "model": "claude-sonnet-5-5",
+ "maxTokens": 16000,
+ "preisIn": 2,
+ "preisOut": 10,
+ "preisQuelle": "Preisliste der Modelle im Skill claude-api, Version 2.1.358, Stand der Referenz 2026-12-10 (USD je Million Tokens)",
+ "arme": {
+  "an": {
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "medium"
+   }
+  },
+  "aus": {
+   "thinking": {
+    "type": "between_tools"
+   },
+   "output_config": {
+    "effort": "medium"
+   }
+  }
+ }
+}
