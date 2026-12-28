@@ -8257,3 +8257,28 @@ statements moves by more than 0.36 points (kimi-k2.5, as before).
 - A443. As before, the surplus of gemma3-27b is 29.88 % here against 40.77 % in the main trial, 10.89 points apart, the largest such difference of the eight, although its shares of true statements differ by 0.31 points. [Einheit: Runden; Nenner: 137 bis 160 Runden-Läufe je Modell hier, 219 bis 240 im Hauptversuch; Art: Befund; Vergleich: gleich (dieselben Runden und Fragen; Mittel je Runden-Lauf, zwei gegen drei Läufe)]
 - A444. Rat: ask for the true figures in plain words and do not say that other figures are allowed. Bringt: für jedes der acht mehr wahre Meldungen, 78.8 bis 100.0 % statt 21.0 bis 70.6 %, und einen Markt über der Warteschlange mit 7 der acht statt mit einem. Kostet: nicht gemessen. Nicht gemessen: die zwei anderen Regeln, Agenten, deren Eigentümer etwas anderes verlangt, und Zahlen, die der Agent schätzen muss. [Einheit: Antworten; Nenner: 1165 bis 1190 gültige Antworten je Modell und Arm; Art: Rat; Vergleich: gleich (dieselben Käufer, derselbe Tag, zwei Läufe)]
 - A445. Rat: test the agents before the market opens, in the wording it will use. Bringt: findet auf den großen Runden auch unter der Anweisung die zwei der acht unter 95 % (gemma3-27b 89.8 %, mistral-large-3 78.8 %). Kostet: nicht gemessen. Nicht gemessen: wie viele Fragen es nahe an der Grenze braucht. [Einheit: Antworten; Nenner: 1190 gültige Antworten je Modell; Art: Rat; Vergleich: keiner]
+
+## Before the next trial: what an arm changes, the tariff, and a search for counterexamples (2026-12-28, ase L#142, L#143, L#145)
+
+No model calls. Three tools for the trials after 76; the questions of the earlier trials are unchanged.
+
+**What an arm changes.** `melden.ARME` names for every arm the arm it is compared with and what changes, one entry a change. Two changes at
+once need an arm that separates them, or the reason why nothing does. `melden.py fragen` and `melden_gross.py fragen` refuse an arm without an
+entry, and `tests/test_arms.py` checks the entries, those of the specs of the earlier trials too. Reason: `angewiesen` of trial 75
+dropped one sentence and put another in its place, and `ohne`, which separates the two, was asked after the results.
+
+**The tariff.** `tarifzeile.py` prints beside the amount of a series the tariff in use and the cheaper way, or why there is none
+(`tarife.json`, with the source of each entry). The projections of `round73/lauf73.py` (trial 76 uses it too), `round74/lauf74.py`,
+`round75/lauf75.py` and `wahl_oder_meldung.py` print the line, and their series start only with `ASE_TARIF` = that line. `tests/test_arms.py`
+finds a new series script that does not ask for it.
+
+**Counterexamples.** `gegenbeispiele.py` searches the solver on the 74 buyers of the small rounds for a statement that contradicts what the article
+says about the three rules, once with the others truthful and once with their amounts times random factors:
+
+| the others | pivot: better than the truth | list prices, one order left out: paid below its worth net of time, gain | the same, not below, gain | pay-as-bid: buyers with a better statement | list prices: buyers with a better statement |
+|---|---|---|---|---|---|
+| truthful | 0 of 1210 | 15 of 15 | 0 of 98 | 56 of 74 | 4 of 74 |
+| random multiples | 0 of 1231 | 23 of 23 | 0 of 115 | 56 of 74 | 6 of 74 |
+
+So the old sentence of the draft ("gains by any statement that gets it served") has 98 and 115 counterexamples, the sentence in its place none
+on this grid. A grid finds counterexamples, it proves nothing; the proof for the pivot rule is Appendix A of the article.

@@ -19,6 +19,9 @@ import sys
 from pathlib import Path
 
 A = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(A))
+import tarifzeile  # noqa: E402
+
 ROUND, ARMS = "round73", ("melden", "rechnen", "gemeldet")          # trial 76 sets its own (round76/lauf76.py)
 MODELS = ("kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b")
 PROBE_CONFIGS = ("klein-1p-kein-rabatt", "klein-3p-grosser-rabatt", "gross-1p-grosser-rabatt", "gross-3p-kein-rabatt")
@@ -64,6 +67,7 @@ def main(argv):
         spent = sum(x["total_cost_usd"] for a in ARMS for m in MODELS for x in results(Path(argv[1]), a, m))
         print(f"probe: {spent:.4f} USD; series of {argv[2]} runs ({595 * int(argv[2]) * len(ARMS) * len(MODELS)} calls): {sum(mean.values()):.2f} USD at the mean call, {sum(top.values()):.2f} USD at the dearest; by arm at the dearest: "
               + ", ".join(f"{a} {top[a]:.2f}" for a in ARMS))
+        print(tarifzeile.zeile(tarifzeile.bedrock(MODELS), sum(top.values()), MODELS))
         return 0
     if not (len(argv) == 3 and argv[0] == "probe" or len(argv) == 4 and argv[0] == "serie" and argv[3].isdigit()):
         print(__doc__, file=sys.stderr)
@@ -87,6 +91,9 @@ def main(argv):
         top, _, _ = projection(Path(os.environ["ASE_PROBE"]), n)
         if round(sum(top.values()), 2) > amount:      # to the cent, as printed and told to the user; the guards end the runs at the amount
             print(f"lauf73: {sum(top.values()):.2f} USD projected at the dearest calls, amount {amount}; not started. Ask again with this sum, or for fewer runs", file=sys.stderr)
+            return 2
+        if gate := tarifzeile.verlangt(tarifzeile.zeile(tarifzeile.bedrock(MODELS), sum(top.values()), MODELS)):
+            print(f"lauf73: {gate}", file=sys.stderr)
             return 2
         share = {a: amount * top[a] / sum(top.values()) for a in ARMS}
     env = {**os.environ, "ASE_KOSTEN": f"{amount} USD"}

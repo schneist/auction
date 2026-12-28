@@ -25,6 +25,7 @@ from pathlib import Path
 A = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(A))
 import tabellen_artikel as ta  # noqa: E402
+import tarifzeile  # noqa: E402
 
 ARMS, MODELS = ("an", "aus"), ("haiku", "sonnet", "opus")
 NAME = {"an": "thinking on", "aus": "thinking off (opus: low effort)"}
@@ -98,6 +99,7 @@ def main(argv):
         print("| arm | model | input tokens | in the tool | more there | output tokens | of these thinking | thinking block | ended with | USD |\n|---|---|---|---|---|---|---|---|---|---|", *rows, sep="\n")
         print(f"probe: {sum(x['total_cost_usd'] for a in ARMS for m in MODELS for x in results(Path(argv[1]), a, m)):.4f} USD; series of {argv[2]} runs ({74 * int(argv[2]) * 6} calls) at the calls of the probe: "
               f"{sum(top.values()):.2f} USD ({', '.join(f'{NAME[a]} {top.get(a, 0):.2f}' for a in ARMS)}); money, through the API of the provider")
+        print(tarifzeile.zeile("anbieter", sum(top.values())))
         print("against a series: " + ("; ".join(gegen) or "nothing"))
         return 1 if gegen else 0
     if not (len(argv) == 3 and argv[0] == "probe" or len(argv) == 4 and argv[0] == "serie" and argv[3].isdigit()):
@@ -122,6 +124,7 @@ def main(argv):
             gegen.append("the probe is of the stand-in, not of the API")
         if round(sum(top.values()), 2) > amount:
             gegen.append(f"{sum(top.values()):.2f} USD projected, amount {amount}: ask again with this sum, or for fewer runs")
+        gegen += filter(None, [tarifzeile.verlangt(tarifzeile.zeile("anbieter", sum(top.values())))])
         if gegen:
             print("lauf74: not started: " + "; ".join(gegen), file=sys.stderr)
             return 2

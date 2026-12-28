@@ -1,0 +1,23 @@
+{
+ "bedrock:flex": {
+  "tariff": "flex, half the standard price per token",
+  "because": "the batch interface costs the same as flex, and the two halves do not add up",
+  "source": "AWS Price List, 11 and 15 December 2026; ase knowledge/o71/bedrock-schaetzung.md"
+ },
+ "bedrock:default": {
+  "tariff": "standard",
+  "because": "the price list names neither a flex nor a batch price for these models",
+  "except": {"llama4-maverick": {"way": "the batch interface", "factor": 0.5}},
+  "source": "AWS Price List, 11 and 15 December 2026; configs/bedrock/<model>.json, preisQuelle; ase knowledge/o71/bedrock-schaetzung.md"
+ },
+ "anbieter": {
+  "tariff": "standard price of the provider's API",
+  "cheaper": {"way": "the provider's batch interface (not built here; answers can take hours)", "factor": 0.5},
+  "source": "agents/README.md, trial 74, For the next paid series"
+ },
+ "konto": {
+  "tariff": "list price as a measure of the account's limit, no bill",
+  "because": "a subscription is not billed by the token",
+  "source": "ase CLAUDE.md, L#92"
+ }
+}

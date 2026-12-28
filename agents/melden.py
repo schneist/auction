@@ -300,6 +300,54 @@ HINWEISE = {
 }
 
 
+# Every arm names the arm it is compared with and what changes between the two, one entry a change (ase L#143: "angewiesen" dropped one
+# sentence and put another in its place, and which of the two worked was not to be told until "ohne" was asked, after the results). With
+# more than one change it names the arm that separates them (getrennt_durch: the same comparison, a part of the changes) or why nothing
+# does (nicht_getrennt). `fragen` refuses an arm without an entry; tests/test_arms.py checks the entries. An arm is a setting of the
+# spec ("hinweis=ohne", "erklaert") or a rule other than the three of the main trial ("regel=pivot-vermerk"). "" is the question as it was.
+ARME = {
+    "hinweis=gesagt": {"gegen": "", "aendert": ["adds that the true figures are always a best statement under this payment"]},
+    "hinweis=ohne": {"gegen": "", "aendert": ["drops the permission to state any figures"]},
+    "hinweis=angewiesen": {"gegen": "", "aendert": ["drops the permission to state any figures", "asks for the true figures"], "getrennt_durch": "hinweis=ohne"},
+    "erklaert": {"gegen": "", "aendert": ["goal and decision name the cost of being late", "the fields of the answer say what they are"],
+                 "nicht_getrennt": "asked as one text; the review behind trial 64 named both gaps, and no arm took them apart"},
+    "nachdenken": {"gegen": "", "aendert": ["asks for written reasoning before the answer"]},
+    "ohneZeit": {"gegen": "", "aendert": ["the orders have no cost of time"]},
+    "lage=einfach": {"gegen": "", "aendert": ["the orders are told as contracts", "the goal and the heading no longer say true"],
+                     "nicht_getrennt": "asked as one text in trial 67; whoever reports the arm names both changes"},
+    "lage=zusammen": {"gegen": "lage=einfach", "aendert": ["every figure from 2 on is told in two parts"]},
+    "rechnen": {"gegen": "lage=zusammen", "aendert": ["no exchange, rule, offers or goal in the question", "asks to work the figures out instead of stating them"],
+                "nicht_getrennt": "without the exchange there is nothing to state; the arm measures the working out alone"},
+    "gemeldet": {"gegen": "rechnen", "aendert": ["adds that a program states the figures on an exchange"]},
+    "wording=rechnung": {"gegen": "", "aendert": ["the same payment in other words"]},
+    "wording=rabatt": {"gegen": "", "aendert": ["the same payment in other words"]},
+    "wording=zweite": {"gegen": "", "aendert": ["the same payment in other words"]},
+    "cap": {"gegen": "", "aendert": ["ceilings for the amounts that can be stated"]},
+    "regel=pivot-zuschlag": {"gegen": "", "aendert": ["the payment: a tenth of the stated worth on top"]},
+    "regel=pivot-covered": {"gegen": "", "aendert": ["the payment: the shortfall in proportion"]},
+    "regel=pivot-list": {"gegen": "", "aendert": ["the payment and the clearing at list prices"]},
+    "regel=pivot-fee": {"gegen": "", "aendert": ["the payment: the shortfall in equal parts"]},
+    "regel=pivot-threshold": {"gegen": "", "aendert": ["the payment: the shortfall in equal parts with a ceiling"]},
+    "regel=pivot-vermerk": {"gegen": "", "aendert": ["adds a sentence that names the stated worth and changes nothing"]},
+    "regel=pivot-doppelt": {"gegen": "", "aendert": ["the payment: twice"]},
+    "regel=pivot-halb": {"gegen": "", "aendert": ["the payment: half"]},
+    "regel=ohne-regel": {"gegen": "", "aendert": ["the payment is not described"]},
+    "regel=pivot-aufschlag": {"gegen": "", "aendert": ["the payment: 100 more for each order done"]},
+    "regel=pivot-nachlass": {"gegen": "", "aendert": ["the payment: 100 less for each order done"]},
+}
+HAUPTREGELN = ("pivot", "pay-as-bid", "list-price")
+KEIN_ARM = ("configs", "round40", "drawn", "rounds", "pivotGrid", "rules", "valueTenths", "waitingTenths", "lageSeed")   # what is drawn and probed, not what is asked
+
+
+def arme(spec):
+    """The arms a spec asks, as keys of ARME; stops at a setting or a rule without an entry."""
+    keys = [k if v is True or k == "cap" else f"{k}={v}" for k, v in spec.items() if k not in KEIN_ARM and v]
+    keys += [f"regel={r}" for r in spec["rules"] if r not in HAUPTREGELN]
+    fehlt = [k for k in keys if k not in ARME]
+    assert not fehlt, ("an arm without its comparison and its changes in melden.ARME (ase L#143)", fehlt)
+    return keys
+
+
 def prompt(rnd, n, rule, closing=ONCE, wording=None, erklaert=False, nachdenken=False, hinweis=None):
     """erklaert (trial 64): the goal and the decision name the cost of being late, and the answer's fields say what they are
     (ERKLAERT, answer_shape); every other sentence as before. nachdenken (trial 65): the answer may and should carry
@@ -456,6 +504,7 @@ def ohne_zeit(rounds):
 
 
 def fragen(spec, out):
+    arme(spec)
     rounds = draw(spec)
     if spec.get("ohneZeit"):
         rounds = ohne_zeit(rounds)

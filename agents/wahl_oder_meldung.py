@@ -40,6 +40,7 @@ sys.path[:0] = [str(HERE.parent), str(HERE)]
 import melden  # noqa: E402
 import planer  # noqa: E402
 import regeln  # noqa: E402
+import tarifzeile  # noqa: E402
 import vergleich  # noqa: E402
 import warteschlange_gemeldet as wg  # noqa: E402
 from auction.order import waiting_cost  # noqa: E402
@@ -357,6 +358,9 @@ def laufen(argv):
         if most > limit:
             print("wahl_oder_meldung: more than the amount; not started. Ask again with this sum, or for fewer runs", file=sys.stderr)
             return 2
+        if gate := tarifzeile.verlangt(tarifzeile.zeile(tarifzeile.bedrock(models), most, models)):
+            print(f"wahl_oder_meldung: {gate}", file=sys.stderr)
+            return 2
     cfgs = {m: json.loads((HERE / "configs/bedrock" / f"{m}.json").read_text()) for m in models}
     clients = {m: bm.client(c) for m, c in cfgs.items()}
     (out / "chains").mkdir(parents=True, exist_ok=True)
@@ -443,6 +447,7 @@ def auswerten(argv):
     calls = sum(len(x["orders"]) for x in ch)
     sec = sorted(x["seconds"] for x in ch)
     print(f"\ncalls {calls}; USD {cost_of(out):.4f}; one series of {per} orders a model and arm, {len(models)} models: {total[0]:.2f} USD at the mean, {total[1]:.2f} USD at the dearest round of each")
+    print(tarifzeile.zeile(tarifzeile.bedrock(models), total[1], models))
     print(f"seconds a round-run: median {sec[len(sec) // 2]}, longest {sec[-1]}; end: {(out / 'end.json').read_text().strip() if (out / 'end.json').exists() else 'still running'}")
     print("not readable: " + ("; ".join(f"{m} {a} {w}: {len(v)} ({', '.join(v[:3])})" for (m, a, w), v in bad.items()) or "none"))
     assert all(x["surplus"] <= vgl[x["round"]] for x in ch), "above the optimum"

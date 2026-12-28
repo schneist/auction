@@ -64,7 +64,9 @@ lauf probe "$t/p" "$t/f" > "$t/aus" 2>&1 || rot "probe: $(tail -3 "$t/aus")"
 python3 "$here/round74/lauf74.py" hochrechnen "$t/p" 3 > "$t/hoch" || rot "projection of a good probe: $(tail -1 "$t/hoch")"; ok
 ASE_PROBE="$t/p" USD=0.01 lauf serie "$t/s0" "$t/f" 3 2> "$t/err" && rot "a series above the amount started"; grep -q "ask again with this sum" "$t/err" || rot "reason of the amount"; ok
 (unset ANBIETER_ERSATZ; ASE_PROBE="$t/p" lauf serie "$t/s0" "$t/f" 3 2> "$t/err") && rot "a series with the probe of the stand-in started"; grep -q "of the stand-in" "$t/err" || rot "reason of the stand-in"; ok
-ASE_PROBE="$t/p" WORKERS=4 lauf serie "$t/s" "$t/f" 1 > "$t/aus" 2>&1 || rot "series: $(tail -3 "$t/aus")"
+ASE_PROBE="$t/p" lauf serie "$t/s0" "$t/f" 1 2> "$t/err" && rot "a series without its tariff started"; grep -q "no series without its tariff.*batch interface.* USD instead of " "$t/err" || rot "reason of the tariff"; ok
+tarif=$(python3 "$here/round74/lauf74.py" hochrechnen "$t/p" 1 | grep '^tariff: ')
+ASE_TARIF="$tarif" ASE_PROBE="$t/p" WORKERS=4 lauf serie "$t/s" "$t/f" 1 > "$t/aus" 2>&1 || rot "series: $(tail -3 "$t/aus")"
 for y in an aus; do python3 "$here/vollstaendig.py" "$t/f" "$t/s/$y" 1 haiku sonnet opus > "$t/aus" || rot "not complete: $(cat "$t/aus")"; done
 python3 "$here/round74/auswertung74.py" packen "$t/s" "$t/f" "$t/z" > "$t/aus" || rot "evaluation of right answers: $(cat "$t/aus")"
 python3 "$here/round74/auswertung74.py" tabelle "$t/z" > "$t/tab" || rot "table"

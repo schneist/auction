@@ -307,6 +307,7 @@ def gain(rnd, n, rule, stated):
 
 
 def fragen(spec, out):
+    melden.arme(spec)
     spec40 = json.loads((HERE.parent / spec["round40"]).read_text())
     rounds = planer.draw_gross(spec40)
     if spec.get("rounds"):
