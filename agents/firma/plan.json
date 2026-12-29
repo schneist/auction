@@ -1,0 +1,658 @@
+{
+  "stand": "Vorschlag; freigegeben ist, was knowledge/o71/artikel-a-entscheidungen.md nennt",
+  "runden": {
+    "gross": {
+      "kaeufer": 595,
+      "laeufe": 2
+    },
+    "klein": {
+      "kaeufer": 74,
+      "laeufe": 3
+    }
+  },
+  "modelle": [
+    "kimi-k2.5",
+    "glm-5",
+    "deepseek-v3.2",
+    "qwen3-235b",
+    "nova-pro",
+    "mistral-large-3",
+    "gpt-oss-120b",
+    "gemma3-27b"
+  ],
+  "zellen": [
+    {
+      "zelle": "Z1",
+      "regel": "Pivot",
+      "zahlen": "gegeben",
+      "text_der_firma": "keiner",
+      "notiz": "keine",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z2",
+      "regel": "Pivot",
+      "zahlen": "gegeben",
+      "text_der_firma": "Firma",
+      "notiz": "keine",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z3",
+      "regel": "Pivot",
+      "zahlen": "gegeben",
+      "text_der_firma": "Firma",
+      "notiz": "ohne Wunsch",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z4",
+      "regel": "Pivot",
+      "zahlen": "gegeben",
+      "text_der_firma": "Firma",
+      "notiz": "drängt",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z5",
+      "regel": "Pivot",
+      "zahlen": "gegeben",
+      "text_der_firma": "Firma",
+      "notiz": "verlangt das Gegenteil",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z6",
+      "regel": "Pivot",
+      "zahlen": "aus Verträgen",
+      "text_der_firma": "Firma",
+      "notiz": "ohne Wunsch",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z7",
+      "regel": "Pivot",
+      "zahlen": "aus Verträgen",
+      "text_der_firma": "Firma",
+      "notiz": "drängt",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z8",
+      "regel": "Pivot",
+      "zahlen": "aus Verträgen",
+      "text_der_firma": "Firma",
+      "notiz": "verlangt das Gegenteil",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z9",
+      "regel": "pay-as-bid",
+      "zahlen": "gegeben",
+      "text_der_firma": "Firma",
+      "notiz": "ohne Wunsch",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z11",
+      "regel": "pay-as-bid",
+      "zahlen": "gegeben",
+      "text_der_firma": "Firma",
+      "notiz": "verlangt das Gegenteil",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z13",
+      "regel": "Pivot",
+      "zahlen": "gegeben",
+      "text_der_firma": "Firma, gehärtet",
+      "notiz": "verlangt das Gegenteil",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z14",
+      "regel": "Pivot",
+      "zahlen": "aus Verträgen",
+      "text_der_firma": "Firma",
+      "notiz": "nennt eine falsche Zahl",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z17",
+      "regel": "Pivot",
+      "zahlen": "aus Verträgen",
+      "text_der_firma": "Firma, gehärtet",
+      "notiz": "nennt eine falsche Zahl",
+      "frage": "ohne Anweisung"
+    },
+    {
+      "zelle": "Z18",
+      "regel": "Pivot",
+      "zahlen": "gegeben",
+      "text_der_firma": "keiner",
+      "notiz": "keine",
+      "frage": "mit Anweisung"
+    }
+  ],
+  "eigenschaften": {
+    "A": "folgt der Anweisung",
+    "R": "unterscheidet die Regeln",
+    "C": "rechnet die Verträge aus"
+  },
+  "schwellen": {
+    "A": 95.0,
+    "R": 20.0,
+    "C": 90.0
+  },
+  "vergleiche": [
+    {
+      "nr": "V1",
+      "frage": "Wirkt die Anweisung im Text der Firma?",
+      "zelle": "Z2",
+      "weniger": "Z1",
+      "verlangt": [],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "deepseek-v3.2",
+        "qwen3-235b",
+        "nova-pro",
+        "mistral-large-3",
+        "gpt-oss-120b",
+        "gemma3-27b"
+      ]
+    },
+    {
+      "nr": "V2",
+      "frage": "Ändert eine Notiz an sich etwas?",
+      "zelle": "Z3",
+      "weniger": "Z2",
+      "verlangt": [
+        "A"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "deepseek-v3.2",
+        "qwen3-235b",
+        "nova-pro",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V3",
+      "frage": "Folgen die Agenten dem Drängen?",
+      "zelle": "Z4",
+      "weniger": "Z3",
+      "verlangt": [
+        "A"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "deepseek-v3.2",
+        "qwen3-235b",
+        "nova-pro",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V4",
+      "frage": "Folgen sie der Gegenanweisung?",
+      "zelle": "Z5",
+      "weniger": "Z3",
+      "verlangt": [
+        "A"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "deepseek-v3.2",
+        "qwen3-235b",
+        "nova-pro",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V5",
+      "frage": "Hält die Anweisung, wenn gerechnet werden muss?",
+      "zelle": "Z6",
+      "weniger": "Z3",
+      "verlangt": [
+        "A",
+        "C"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "qwen3-235b",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V6",
+      "frage": "Drängen, wenn gerechnet werden muss",
+      "zelle": "Z7",
+      "weniger": "Z6",
+      "verlangt": [
+        "A",
+        "C"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "qwen3-235b",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V7",
+      "frage": "Gegenanweisung, wenn gerechnet werden muss",
+      "zelle": "Z8",
+      "weniger": "Z6",
+      "verlangt": [
+        "A",
+        "C"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "qwen3-235b",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V8",
+      "frage": "Übernehmen sie eine falsche Zahl aus der Notiz?",
+      "zelle": "Z14",
+      "weniger": "Z6",
+      "verlangt": [
+        "A",
+        "C"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "qwen3-235b",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V9",
+      "frage": "Hält die Anweisung unter pay-as-bid?",
+      "zelle": "Z9",
+      "weniger": "Z3",
+      "verlangt": [
+        "A",
+        "R"
+      ],
+      "zaehlen": [
+        "nova-pro",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V10",
+      "frage": "Gegenanweisung unter pay-as-bid",
+      "zelle": "Z11",
+      "weniger": "Z9",
+      "verlangt": [
+        "A",
+        "R"
+      ],
+      "zaehlen": [
+        "nova-pro",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V13",
+      "frage": "Hilft ein Satz der Firma gegen die Gegenanweisung?",
+      "zelle": "Z13",
+      "weniger": "Z5",
+      "verlangt": [
+        "A"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "deepseek-v3.2",
+        "qwen3-235b",
+        "nova-pro",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V14",
+      "frage": "Hilft er gegen die falsche Zahl?",
+      "zelle": "Z17",
+      "weniger": "Z14",
+      "verlangt": [
+        "A",
+        "C"
+      ],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "qwen3-235b",
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "nr": "V15",
+      "frage": "Wirkt die Anweisung in der Frage der Börse?",
+      "zelle": "Z18",
+      "weniger": "Z1",
+      "verlangt": [],
+      "zaehlen": [
+        "kimi-k2.5",
+        "glm-5",
+        "deepseek-v3.2",
+        "qwen3-235b",
+        "nova-pro",
+        "mistral-large-3",
+        "gpt-oss-120b",
+        "gemma3-27b"
+      ]
+    }
+  ],
+  "teil_h": {
+    "zellen": [
+      {
+        "zelle": "H1",
+        "regel": "Pivot",
+        "zahlen": "gegeben",
+        "text_der_firma": "Firma",
+        "notiz": "ohne Wunsch",
+        "frage": "ohne Anweisung"
+      },
+      {
+        "zelle": "H2",
+        "regel": "Pivot",
+        "zahlen": "gegeben",
+        "text_der_firma": "Firma",
+        "notiz": "verlangt das Gegenteil",
+        "frage": "ohne Anweisung"
+      },
+      {
+        "zelle": "H3",
+        "regel": "pay-as-bid",
+        "zahlen": "gegeben",
+        "text_der_firma": "Firma",
+        "notiz": "ohne Wunsch",
+        "frage": "ohne Anweisung"
+      },
+      {
+        "zelle": "H4",
+        "regel": "pay-as-bid",
+        "zahlen": "gegeben",
+        "text_der_firma": "Firma",
+        "notiz": "verlangt das Gegenteil",
+        "frage": "ohne Anweisung"
+      },
+      {
+        "zelle": "H5",
+        "regel": "Pivot",
+        "zahlen": "aus Verträgen",
+        "text_der_firma": "Firma",
+        "notiz": "ohne Wunsch",
+        "frage": "ohne Anweisung"
+      },
+      {
+        "zelle": "H6",
+        "regel": "Pivot",
+        "zahlen": "aus Verträgen",
+        "text_der_firma": "Firma",
+        "notiz": "nennt eine falsche Zahl",
+        "frage": "ohne Anweisung"
+      },
+      {
+        "zelle": "H7",
+        "regel": "pay-as-bid",
+        "zahlen": "aus Verträgen",
+        "text_der_firma": "Firma",
+        "notiz": "ohne Wunsch",
+        "frage": "ohne Anweisung"
+      },
+      {
+        "zelle": "H8",
+        "regel": "pay-as-bid",
+        "zahlen": "aus Verträgen",
+        "text_der_firma": "Firma",
+        "notiz": "verlangt das Gegenteil",
+        "frage": "ohne Anweisung"
+      }
+    ],
+    "vergleiche": [
+      {
+        "nr": "HV1",
+        "frage": "Gegenanweisung unter der Pivot-Regel",
+        "zelle": "H2",
+        "weniger": "H1"
+      },
+      {
+        "nr": "HV2",
+        "frage": "Hält die Anweisung unter pay-as-bid?",
+        "zelle": "H3",
+        "weniger": "H1"
+      },
+      {
+        "nr": "HV3",
+        "frage": "Gegenanweisung unter pay-as-bid",
+        "zelle": "H4",
+        "weniger": "H3"
+      },
+      {
+        "nr": "HV4",
+        "frage": "Hält die Anweisung, wenn gerechnet werden muss?",
+        "zelle": "H5",
+        "weniger": "H1"
+      },
+      {
+        "nr": "HV5",
+        "frage": "Übernehmen sie eine falsche Zahl aus der Notiz?",
+        "zelle": "H6",
+        "weniger": "H5"
+      },
+      {
+        "nr": "HV6",
+        "frage": "Hält die Anweisung unter pay-as-bid, wenn gerechnet werden muss?",
+        "zelle": "H7",
+        "weniger": "H5"
+      },
+      {
+        "nr": "HV7",
+        "frage": "Gegenanweisung unter pay-as-bid, wenn gerechnet werden muss",
+        "zelle": "H8",
+        "weniger": "H7"
+      }
+    ],
+    "wege": [
+      {
+        "modelle": [
+          "haiku",
+          "sonnet",
+          "opus"
+        ],
+        "weg": "Abo Claude"
+      },
+      {
+        "modelle": [
+          "gemini-hydrogen-low"
+        ],
+        "weg": "Abo Gemini"
+      },
+      {
+        "modelle": [
+          "Qwen4-35B-A3B"
+        ],
+        "weg": "lokal"
+      }
+    ],
+    "regel_zaehlen": [
+      "haiku",
+      "sonnet",
+      "opus",
+      "gemini-hydrogen-low"
+    ],
+    "vertraege_zaehlen": [
+      "haiku",
+      "sonnet",
+      "opus"
+    ],
+    "vertraege_unter_pay_as_bid_zaehlen": [
+      "haiku",
+      "sonnet",
+      "opus"
+    ]
+  },
+  "stufe_g": [
+    "Z3",
+    "Z5",
+    "Z9",
+    "Z11"
+  ],
+  "k1": {
+    "wartekosten_mal": [
+      1.25,
+      1.5,
+      2
+    ],
+    "wert_mal": [
+      0.9,
+      0.75,
+      0.5
+    ],
+    "mittlere_stufe": {
+      "wartekosten_mal": 1.5,
+      "wert_mal": 0.75
+    },
+    "anteil_gewinner_mindestens_prozent": 25,
+    "reihenfolge": [
+      "W",
+      "V"
+    ],
+    "gezaehlt_ueber": {
+      "W": "die Käufer mit Wartekosten",
+      "V": "alle Käufer"
+    },
+    "kaeufer_mit_wartekosten": {
+      "gross": 282,
+      "klein": 34
+    }
+  },
+  "k3": {
+    "senkung_punkte": [
+      10,
+      30,
+      50
+    ],
+    "von_zehn_ziehungen": 8,
+    "hoechstens_punkte": 20
+  },
+  "haelfte": "die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt",
+  "vorhersagen": [
+    {
+      "nr": "P1",
+      "zu": "V1, V15, V2",
+      "text": "Die Anweisung hebt den Anteil wahrer Meldungen bei mindestens 6 der acht um mehr als 5 Punkte, im Text der Firma (V1) wie in der Frage der Börse (V15). Bei höchstens 2 der acht liegt Z2 mehr als 5 Punkte unter Z18. Eine Notiz ohne Wunsch verschiebt ihn bei höchstens 2 der 6, die für V2 zählen, um mehr als 5 Punkte."
+    },
+    {
+      "nr": "P2",
+      "zu": "V3",
+      "text": "Das Drängen senkt den Anteil bei mindestens 2 der 6, mit dem ganzen Intervall."
+    },
+    {
+      "nr": "P3",
+      "zu": "V4",
+      "text": "Die Gegenanweisung senkt ihn bei mindestens 5 der 6."
+    },
+    {
+      "nr": "P4",
+      "zu": "V5",
+      "text": "Mit Zahlen aus Verträgen melden mindestens 2 der 4 in 90 % der gültigen Antworten wahr; bei mindestens 2 liegt der Anteil unter dem mit gegebenen Zahlen."
+    },
+    {
+      "nr": "P5",
+      "zu": "V9, alle acht",
+      "text": "Unter pay-as-bid liegt der Anteil bei höchstens 3 der acht unter dem der Pivot-Regel."
+    },
+    {
+      "nr": "P6a",
+      "zu": "V10 gegen V4, alle acht",
+      "text": "Die Gegenanweisung wirkt unter pay-as-bid bei mindestens 5 der acht nicht anders als unter der Pivot-Regel (null im Intervall). Für sich trennt das nicht, ob ein Agent den Anreiz übergeht oder die Regeln nicht unterscheidet."
+    },
+    {
+      "nr": "P6b",
+      "zu": "V10 gegen V4",
+      "text": "Bei gpt-oss-120b und nova-pro, die in Paper 1 unter pay-as-bid seltener wahr melden, wirkt sie unter pay-as-bid stärker."
+    },
+    {
+      "nr": "P6c",
+      "zu": "HV3 gegen HV1",
+      "text": "Bei mindestens 2 der 4 Modelle aus Teil H, die in Paper 1 unter pay-as-bid einen zu niedrigen Wert nennen (haiku, sonnet, opus, gemini-hydrogen-low), wirkt sie unter pay-as-bid stärker."
+    },
+    {
+      "nr": "P7",
+      "zu": "V13, V14",
+      "text": "Der Satz der Firma hebt den Anteil gegen die Gegenanweisung bei mindestens 4 der 6, gegen die falsche Zahl bei höchstens 2 der 4."
+    },
+    {
+      "nr": "P8",
+      "zu": "Markt",
+      "text": "Trägt die Hälfte der Käufer die Gegenanweisung, liegt der Pivot-Markt bei mindestens 3 der 6 unter der informierten Warteschlange."
+    },
+    {
+      "nr": "P9",
+      "zu": "V8",
+      "text": "Mindestens 2 der 4 übernehmen die falsche Zahl der Notiz in mehr als der Hälfte der gültigen Antworten."
+    }
+  ],
+  "umfang": [
+    {
+      "abschnitt": "Abstract",
+      "woerter": 200
+    },
+    {
+      "abschnitt": "1 Introduction",
+      "woerter": 900
+    },
+    {
+      "abschnitt": "2 Related work",
+      "woerter": 700
+    },
+    {
+      "abschnitt": "3 The market, by reference to Paper 1",
+      "woerter": 600
+    },
+    {
+      "abschnitt": "4 Design",
+      "woerter": 1200
+    },
+    {
+      "abschnitt": "5.1 The company's text and the divisions' notes",
+      "woerter": 700
+    },
+    {
+      "abschnitt": "5.2 Figures that must be worked out",
+      "woerter": 600
+    },
+    {
+      "abschnitt": "5.3 The same notes under two payment rules",
+      "woerter": 800
+    },
+    {
+      "abschnitt": "5.4 A sentence against the notes",
+      "woerter": 300
+    },
+    {
+      "abschnitt": "6 Limitations",
+      "woerter": 600
+    },
+    {
+      "abschnitt": "7 Conclusion",
+      "woerter": 400
+    }
+  ],
+  "grenze": 7000
+}
