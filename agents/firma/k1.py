@@ -2,7 +2,7 @@
 """K1 (ase plan-folgeartikel.md, 3.5): does the note that asks for the opposite pay for the buyer, and in which Fassung?
 
     python3 agents/firma/k1.py            all buyers of both sets of rounds; writes agents/firma/k1.json, k1.md and fassung.txt
-    python3 agents/firma/k1.py --teil N   N buyers of each configuration, only the times (for the projection); writes nothing
+    python3 agents/firma/k1.py --teil N   N buyers of each configuration, the times (for the projection) and the checks; writes nothing
 
 One buyer states otherwise, the others the truth. Two rules, one clearing per statement: the rule enters only through the payment.
 Checks (L#27, L#33): under the pivot rule no buyer gains (Proposition 1); under pay-as-bid none loses; the truth leaves exactly 0 under
@@ -94,7 +94,11 @@ def main(argv):
         jobs = [j for k in by for j in by[k][:: max(1, len(by[k]) // int(argv[1]))][:int(argv[1])]]
         with ProcessPoolExecutor(4) as ex:
             zeit = {}
-            for j, (_, s) in zip(jobs, ex.map(kaeufer, jobs)):
+            for j, (r, s) in zip(jobs, ex.map(kaeufer, jobs)):
+                bad = [(k, x) for k, x in r["gewinn"].items() if x["pivot"] > 0 or x["pay-as-bid"] < 0]
+                if bad:
+                    print(f"k1: a case against the two statements: {r['runde']} buyer {r['kaeufer']} {bad[0]}", file=sys.stderr)
+                    return 1
                 zeit.setdefault(j[0] + " " + j[1]["id"].rsplit("-", 1)[0], []).append(s)
         ganz = 0
         for k, s in zeit.items():

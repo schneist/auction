@@ -2,6 +2,7 @@
 """K2 (ase plan-folgeartikel.md, 3.5): what the market can lose when buyers state as the note of the chosen Fassung asks. No model calls.
 
     python3 agents/firma/k2.py            reads fassung.txt; writes agents/firma/k2.json and k2.md
+    python3 agents/firma/k2.py --nur F    the same for Fassung F (W or V), only printed
     python3 agents/firma/k2.py --teil N   N rounds of each configuration in both Fassungen, only the times; writes nothing
 
 Markets: all buyers follow; the half of plan.json (even numbers in the order of the round, from 0), the main measure; the other half.
@@ -77,11 +78,15 @@ def main(argv):
             ganz = sum(len(by[k]) * sum(x) / len(x) for (g, k), x in zeit.items() if g == f)
             print(f"{f}: projected {ganz:.0f} s of one core, {ganz / 4:.0f} s on 4; longest round {max(max(x) for (g, _), x in zeit.items() if g == f):.1f} s")
         return 0
-    fassung = (FIRMA / "fassung.txt").read_text().split()[0]
+    nur = argv[1] if argv[:1] == ["--nur"] else None
+    fassung = nur or (FIRMA / "fassung.txt").read_text().split()[0]
     jobs = sorted(((s, r, fassung) for s in rr for r in rr[s]), key=lambda j: -len(j[1]["orders"]))
     with ProcessPoolExecutor(4) as ex:
         rows = sorted((r for r, _ in ex.map(runde, jobs)), key=lambda r: (r["satz"], r["runde"]))
     text = "\n".join(auswerten(rows, fassung)) + "\n"
+    if nur:
+        print(text)
+        return 0
     (FIRMA / "k2.json").write_text(json.dumps(rows, ensure_ascii=False).replace('}, {"satz"', '},\n{"satz"') + "\n")
     (FIRMA / "k2.md").write_text(text)
     print(text)
