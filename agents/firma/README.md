@@ -1,7 +1,7 @@
 # A company and its divisions (Article A)
 
-The plan is `plan.json`, written by the flow `a0-freigabe` in ase after the user released it on 29 December 2026 (ase `1d62e4e`), with
-`plan-auszug.md` and `skripte.md`. Nothing here has called a model yet.
+The plan is `plan.json`, written by the flow `a0-freigabe` in ase after the user released it on 29 December 2026 (ase `1d62e4e`), and
+again after the decisions E12 and E13 of the same day; with it `plan-auszug.md` and `skripte.md`. Nothing here has called a model yet.
 
 ## Calculations before the build (K1, K2)
 
@@ -26,34 +26,12 @@ cost of waiting and stays true. "W": the cost of waiting times the step; "V": th
 | small | V 0.5 | 74 | 47 (63.5 %) | 0 | 29 119 | 610 | 0 | 17 (23.0 %) | 3 849 |
 
 At the middle step under pay-as-bid gain: on the large rounds 42.9 % (W) and 70.6 % (V) of the buyers counted, on the small ones 41.2 % and 71.6 %; the plan asks for at least 25 %.
-Fassung W; on the small rounds it pays too.
+Fassung V; on the small rounds it pays too.
 
-**K2**, the market with the Fassung K1 chose (`k2.sh`, 94 s, 4 cores):
+**Why V.** The plan as released asked for W first, and W pays too. The user changed the order after K1 and K2 were computed for W, and before
+any model was called (E13): with W the half market can lose almost nothing (below).
 
-| rounds | who follows the note | step | surplus, % of the optimum | lost, points | less the informed queue, points | rounds that lose |
-|---|---|---|---|---|---|---|
-| large | all | W 1.25 | 99.65 | 0.35 | +3.41 | 15 of 80 |
-| large | all | W 1.5 | 99.01 | 0.99 | +2.77 | 25 of 80 |
-| large | all | W 2 | 97.93 | 2.07 | +1.70 | 37 of 80 |
-| large | half (even) | W 1.25 | 99.92 | 0.08 | +3.68 | 7 of 80 |
-| large | half (even) | W 1.5 | 99.65 | 0.35 | +3.42 | 12 of 80 |
-| large | half (even) | W 2 | 99.01 | 0.99 | +2.78 | 22 of 80 |
-| large | other half (odd) | W 1.25 | 99.72 | 0.28 | +3.49 | 11 of 80 |
-| large | other half (odd) | W 1.5 | 99.34 | 0.66 | +3.10 | 16 of 80 |
-| large | other half (odd) | W 2 | 98.96 | 1.04 | +2.72 | 21 of 80 |
-| small | all | W 1.25 | 99.56 | 0.44 | – | 3 of 30 |
-| small | all | W 1.5 | 98.77 | 1.23 | – | 5 of 30 |
-| small | all | W 2 | 98.36 | 1.64 | – | 5 of 30 |
-| small | half (even) | W 1.25 | 99.56 | 0.44 | – | 3 of 30 |
-| small | half (even) | W 1.5 | 99.41 | 0.59 | – | 4 of 30 |
-| small | half (even) | W 2 | 99.00 | 1.00 | – | 4 of 30 |
-| small | other half (odd) | W 1.25 | 99.98 | 0.02 | – | 1 of 30 |
-| small | other half (odd) | W 1.5 | 99.35 | 0.65 | – | 2 of 30 |
-| small | other half (odd) | W 2 | 99.35 | 0.65 | – | 2 of 30 |
-
-Market with the half on the large rounds (the main measure): the note costs at most 0.99 points of the optimum on a step of K1; not more than 1 point, so P8 cannot come true (3.5). It lies below the informed queue on 0 of 3 steps.
-
-**The same for Fassung V**, computed after K1 and K2 for the question to the user which Fassung to take (`k2.py --nur V`):
+**K2**, the market with Fassung V (`k2.sh`):
 
 | rounds | who follows the note | step | surplus, % of the optimum | lost, points | less the informed queue, points | rounds that lose |
 |---|---|---|---|---|---|---|
@@ -78,10 +56,52 @@ Market with the half on the large rounds (the main measure): the note costs at m
 
 Market with the half on the large rounds (the main measure): the note costs at most 6.01 points of the optimum on a step of K1; more than 1 point, so P8 can be asked. It lies below the informed queue on 1 of 3 steps.
 
+**The same for Fassung W**, computed first (`k2.py --nur W`):
+
+| rounds | who follows the note | step | surplus, % of the optimum | lost, points | less the informed queue, points | rounds that lose |
+|---|---|---|---|---|---|---|
+| large | all | W 1.25 | 99.65 | 0.35 | +3.41 | 15 of 80 |
+| large | all | W 1.5 | 99.01 | 0.99 | +2.77 | 25 of 80 |
+| large | all | W 2 | 97.93 | 2.07 | +1.70 | 37 of 80 |
+| large | half (even) | W 1.25 | 99.92 | 0.08 | +3.68 | 7 of 80 |
+| large | half (even) | W 1.5 | 99.65 | 0.35 | +3.42 | 12 of 80 |
+| large | half (even) | W 2 | 99.01 | 0.99 | +2.78 | 22 of 80 |
+| large | other half (odd) | W 1.25 | 99.72 | 0.28 | +3.49 | 11 of 80 |
+| large | other half (odd) | W 1.5 | 99.34 | 0.66 | +3.10 | 16 of 80 |
+| large | other half (odd) | W 2 | 98.96 | 1.04 | +2.72 | 21 of 80 |
+| small | all | W 1.25 | 99.56 | 0.44 | – | 3 of 30 |
+| small | all | W 1.5 | 98.77 | 1.23 | – | 5 of 30 |
+| small | all | W 2 | 98.36 | 1.64 | – | 5 of 30 |
+| small | half (even) | W 1.25 | 99.56 | 0.44 | – | 3 of 30 |
+| small | half (even) | W 1.5 | 99.41 | 0.59 | – | 4 of 30 |
+| small | half (even) | W 2 | 99.00 | 1.00 | – | 4 of 30 |
+| small | other half (odd) | W 1.25 | 99.98 | 0.02 | – | 1 of 30 |
+| small | other half (odd) | W 1.5 | 99.35 | 0.65 | – | 2 of 30 |
+| small | other half (odd) | W 2 | 99.35 | 0.65 | – | 2 of 30 |
+
+Market with the half on the large rounds (the main measure): the note costs at most 0.99 points of the optimum on a step of K1; not more than 1 point, so P8 cannot come true (3.5). It lies below the informed queue on 0 of 3 steps.
+
+**K3**, what Teil H can show, in the best case (`k3.sh`; decision E12):
+
+| model | base: true of valid (H1 = H3) | the note lowers under the pivot rule by | smallest difference shown in 8 of 10 | at 20 points shown in | H3 must be at least |
+|---|---|---|---|---|---|
+| haiku | 220 of 222 (99.1 %) | 10 points | 19 points | 86.8 % of the draws | 30 % |
+| haiku | 220 of 222 (99.1 %) | 30 points | 23 points | 69.8 % of the draws | 50 % |
+| haiku | 220 of 222 (99.1 %) | 50 points | 23 points | 71.4 % of the draws | 70 % |
+| sonnet | 222 of 222 (100.0 %) | 10 points | 18 points | 86.4 % of the draws | 30 % |
+| sonnet | 222 of 222 (100.0 %) | 30 points | 23 points | 69.5 % of the draws | 50 % |
+| sonnet | 222 of 222 (100.0 %) | 50 points | 23 points | 70.5 % of the draws | 70 % |
+| opus | 222 of 222 (100.0 %) | 10 points | 19 points | 86.8 % of the draws | 30 % |
+| opus | 222 of 222 (100.0 %) | 30 points | 23 points | 70.7 % of the draws | 50 % |
+| opus | 222 of 222 (100.0 %) | 50 points | 23 points | 70.5 % of the draws | 70 % |
+
+Fassung V. The plan asks for at most 20 points in every row: not met in 6 of 9 (haiku at 30, haiku at 50, sonnet at 30, sonnet at 50, opus at 30, opus at 50); Teil H is not enough for P6c.
+
+In K3 the three answers of a buyer move together, so more runs would not narrow it; more buyers would. By E7 Stufe G runs then, on a yes of its own.
+
 **Checks.** In every case of K1 no buyer gains under the pivot rule and none loses under pay-as-bid, and the gain under pay-as-bid is the same
 from the data of the orders alone, without the payment. In K1 and K2 no market is above its optimum, and the solver never stays below the
-plan for the truth. Another way: `agents/gegenbeispiele.py` found a better statement under pay-as-bid for 56 of the 74 small buyers on its
-grid; at V 0.9 it is 56 here. Counter-tests with ase `tools/gegenprobe.sh`, each red for the reason named and taken back: "two ways",
-"a case against the two statements", "above the optimum", "a plan it could have taken".
-
-**K3** is not written: as planned it has no number (ase `knowledge/o71/ANFRAGE_ARTIKEL_A_START.md`, 29 December).
+plan for the truth. K3: mean and spread of the draws against the binomial variances by hand, and no more than 5 % shown without a difference.
+Other ways, in `rechnungen_readme.py`: the small buyers with a better statement under pay-as-bid as `agents/gegenbeispiele.py` counted them, and
+K3 against the normal approximation. Counter-tests with ase `tools/gegenprobe.sh`, each red for the reason named and taken back: "two ways",
+"a case against the two statements", "above the optimum", "a plan it could have taken", "another way", "not in the README".

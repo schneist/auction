@@ -529,12 +529,12 @@
     },
     "anteil_gewinner_mindestens_prozent": 25,
     "reihenfolge": [
-      "W",
-      "V"
+      "V",
+      "W"
     ],
     "gezaehlt_ueber": {
-      "W": "die Käufer mit Wartekosten",
-      "V": "alle Käufer"
+      "V": "alle Käufer",
+      "W": "die Käufer mit Wartekosten"
     },
     "kaeufer_mit_wartekosten": {
       "gross": 282,
@@ -548,7 +548,35 @@
       50
     ],
     "von_zehn_ziehungen": 8,
-    "hoechstens_punkte": 20
+    "hoechstens_punkte": 20,
+    "grundlage": {
+      "versuch": 35,
+      "datei": "agents/round35/serie.json",
+      "regel": "pivot",
+      "modelle": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "laeufe": 3
+    },
+    "h3": "wie H1",
+    "folgt": "je Käufer mit der angenommenen Wahrscheinlichkeit, in allen Läufen gleich, unabhängig zwischen den Käufern und zwischen den Regeln",
+    "schritt_punkte": 1,
+    "ziehungen_mindestens": 500,
+    "runden_ziehungen_mindestens": 1000
+  },
+  "regelvergleich": {
+    "platz_punkte": 20,
+    "ausgaenge": [
+      "stärker",
+      "nicht entscheidbar",
+      "nicht stärker"
+    ],
+    "vorhersagen": [
+      "P6b",
+      "P6c"
+    ]
   },
   "haelfte": "die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt",
   "vorhersagen": [
