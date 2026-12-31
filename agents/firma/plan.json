@@ -579,6 +579,48 @@
     ]
   },
   "haelfte": "die Käufer mit gerader Nummer in der Reihenfolge der Runde, von 0 gezählt",
+  "markt": {
+    "partner": {
+      "Z4": "Z3",
+      "Z5": "Z3",
+      "Z7": "Z6",
+      "Z8": "Z6",
+      "Z11": "Z9",
+      "Z14": "Z6",
+      "H2": "H1",
+      "H4": "H3",
+      "H6": "H5",
+      "H8": "H7"
+    },
+    "ohne": [
+      "Z13",
+      "Z17"
+    ],
+    "warteschlange": {
+      "gross": "agents/round40/vergleich.json",
+      "klein": "agents/round39/vergleich.json"
+    },
+    "ziehungen": 40000,
+    "startwert": 71
+  },
+  "lesart": {
+    "ganzes Intervall": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6a",
+      "P6b",
+      "P6c",
+      "P7",
+      "P8"
+    ],
+    "Zahl selbst": [
+      "P1",
+      "P4",
+      "P9"
+    ]
+  },
   "vorhersagen": [
     {
       "nr": "P1",

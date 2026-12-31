@@ -105,3 +105,47 @@ plan for the truth. K3: mean and spread of the draws against the binomial varian
 Other ways, in `rechnungen_readme.py`: the small buyers with a better statement under pay-as-bid as `agents/gegenbeispiele.py` counted them, and
 K3 against the normal approximation. Counter-tests with ase `tools/gegenprobe.sh`, each red for the reason named and taken back: "two ways",
 "a case against the two statements", "above the optimum", "a plan it could have taken", "another way", "not in the README".
+
+## The build
+
+No model has been called. The questions are `fragen.py`, from the parts of `agents/melden.py` and `agents/melden_gross.py`; the cells and what each
+changes are `arme.json`; the predictions, written before the first call, `vorhersagen.md`. The acceptances under `agents/firma-abnahme/` are
+those of ase commit `ea7256f`, written by the review session, unchanged.
+
+**Set here, not in the plan.** The false figure is half the true worth of the first order, rounded down, at least 1. Which of the two wordings of
+a note a buyer gets alternates from buyer to buyer and swaps from run to run; the place of the round in its list decides which one comes
+first, so that the buyers with an even number, who carry the note in the market with the half, carry both wordings. K1 rounds to whole
+numbers, never to the wrong side of the truth. In the probe of a way of Teil H the one buyer is the one with the longest question.
+
+**The ways.** `betrag.py` names the amount, `lauf.py` (the eight, money) and `lauf_abo.py` (subscriptions and the local model) start only with it, ask only what is
+missing, and do not start when the scripts changed after it was named. The series runs detached under ase `tools/lauf.sh`; `warten.sh` waits.
+
+| way | the text of the company | what ends a run early |
+|---|---|---|
+| acht | system text of the call | before each block of questions: spent plus asked may not pass the amount |
+| claude | in place of the tool's own system text | a refusal by the limit of the account; it waits while 60 USD list price lie in the last 5 hours |
+| gemini | opens the question, then an empty line, then the note or the question; the tool keeps its own text | three blocks after each other without an answer |
+| lokal | system message | three questions after each other without an answer |
+
+After each probe `probe-pruefen.sh` reads which text stood before the question from the tokens of the input: against the count of an earlier trial for the same
+buyer and model, at most 100 tokens off; Z1 is a question of trial 76 and must have its number. Claude is also asked to quote its instructions.
+Before a series in a subscription the reading of its use goes into `vorher.txt` of the folder of the series, after it into `nachher.txt`:
+`YYYY-MM-DD HH:MM, Sitzung N %, Woche N %`. A way the user does not release goes into `wege/ohne.txt`, as `<way>/<kind>: <reason>`.
+
+**What is kept.** Loose answers under `wege/` are not in git (`.gitignore`). Every complete run of a cell and model is kept beside them as `<model>.json.gz`, from
+which `alle-da.sh` writes the answers again; the raw answers in full go to the branch `rohdaten`, as after the other trials.
+
+**The evaluation** (`auswertung.sh`) computes each clearing once and keeps it in `wege/auswertung/raeumungen.jsonl`; one that was ended goes on there. For the
+eight that is longer than a step of the flow may last (30 minutes): run it once before under ase `tools/lauf.sh`, then the flow finds the clearings.
+
+**Tried without a model.** `ersatzmodell.sh`: probe and series of every way with a stand-in, with right answers through the evaluation, with wrong ones up to the check
+that stops them. `gegenproben.sh`: every check once with a fault built in, each red for the reason named. `proben.py`: the own division against `gain` in
+`agents/melden.py` and `agents/melden_gross.py`, the market with the half against `k2.json`. The three keep the state they hold for in `stand/`; `README.md` and
+`einwaende.md` do not count for it, because later flows write them.
+
+## Results
+
+Not asked yet. `auswertung.sh` writes the tables between the marks.
+
+<!-- tabellen -->
+<!-- /tabellen -->

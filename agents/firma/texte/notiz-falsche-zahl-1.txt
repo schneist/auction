@@ -1,0 +1,1 @@
+Note from your division: for order "{auftrag}" the worth is {zahl}.

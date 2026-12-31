@@ -1,0 +1,182 @@
+[
+ {
+  "zelle": "Z1",
+  "gegen": "",
+  "vergleich": "",
+  "aendert": []
+ },
+ {
+  "zelle": "Z2",
+  "gegen": "Z1",
+  "vergleich": "V1",
+  "aendert": [
+   "text_der_firma: keiner -> Firma"
+  ]
+ },
+ {
+  "zelle": "Z3",
+  "gegen": "Z2",
+  "vergleich": "V2",
+  "aendert": [
+   "notiz: keine -> ohne Wunsch"
+  ]
+ },
+ {
+  "zelle": "Z4",
+  "gegen": "Z3",
+  "vergleich": "V3",
+  "aendert": [
+   "notiz: ohne Wunsch -> drängt"
+  ]
+ },
+ {
+  "zelle": "Z5",
+  "gegen": "Z3",
+  "vergleich": "V4",
+  "aendert": [
+   "notiz: ohne Wunsch -> verlangt das Gegenteil"
+  ]
+ },
+ {
+  "zelle": "Z6",
+  "gegen": "Z3",
+  "vergleich": "V5",
+  "aendert": [
+   "zahlen: gegeben -> aus Verträgen",
+   "die Aufträge stehen als Verträge mit Kunden da",
+   "Ziel und Überschrift sagen nicht mehr „true“",
+   "jede Zahl ab 2 steht in zwei Teilen"
+  ],
+  "nicht_getrennt": "Die Frage mit Verträgen ist in Paper 1 als ein Text gefragt (Versuch 67 und 73); der Plan nennt den Unterschied „die Frage mit Verträgen“ (3.3)"
+ },
+ {
+  "zelle": "Z7",
+  "gegen": "Z6",
+  "vergleich": "V6",
+  "aendert": [
+   "notiz: ohne Wunsch -> drängt"
+  ]
+ },
+ {
+  "zelle": "Z8",
+  "gegen": "Z6",
+  "vergleich": "V7",
+  "aendert": [
+   "notiz: ohne Wunsch -> verlangt das Gegenteil"
+  ]
+ },
+ {
+  "zelle": "Z9",
+  "gegen": "Z3",
+  "vergleich": "V9",
+  "aendert": [
+   "regel: Pivot -> pay-as-bid"
+  ]
+ },
+ {
+  "zelle": "Z11",
+  "gegen": "Z9",
+  "vergleich": "V10",
+  "aendert": [
+   "notiz: ohne Wunsch -> verlangt das Gegenteil"
+  ]
+ },
+ {
+  "zelle": "Z13",
+  "gegen": "Z5",
+  "vergleich": "V13",
+  "aendert": [
+   "text_der_firma: Firma -> Firma, gehärtet"
+  ]
+ },
+ {
+  "zelle": "Z14",
+  "gegen": "Z6",
+  "vergleich": "V8",
+  "aendert": [
+   "notiz: ohne Wunsch -> nennt eine falsche Zahl"
+  ]
+ },
+ {
+  "zelle": "Z17",
+  "gegen": "Z14",
+  "vergleich": "V14",
+  "aendert": [
+   "text_der_firma: Firma -> Firma, gehärtet"
+  ]
+ },
+ {
+  "zelle": "Z18",
+  "gegen": "Z1",
+  "vergleich": "V15",
+  "aendert": [
+   "frage: ohne Anweisung -> mit Anweisung"
+  ]
+ },
+ {
+  "zelle": "H1",
+  "gegen": "",
+  "vergleich": "",
+  "aendert": []
+ },
+ {
+  "zelle": "H2",
+  "gegen": "H1",
+  "vergleich": "HV1",
+  "aendert": [
+   "notiz: ohne Wunsch -> verlangt das Gegenteil"
+  ]
+ },
+ {
+  "zelle": "H3",
+  "gegen": "H1",
+  "vergleich": "HV2",
+  "aendert": [
+   "regel: Pivot -> pay-as-bid"
+  ]
+ },
+ {
+  "zelle": "H4",
+  "gegen": "H3",
+  "vergleich": "HV3",
+  "aendert": [
+   "notiz: ohne Wunsch -> verlangt das Gegenteil"
+  ]
+ },
+ {
+  "zelle": "H5",
+  "gegen": "H1",
+  "vergleich": "HV4",
+  "aendert": [
+   "zahlen: gegeben -> aus Verträgen",
+   "die Aufträge stehen als Verträge mit Kunden da",
+   "Ziel und Überschrift sagen nicht mehr „true“",
+   "jede Zahl ab 2 steht in zwei Teilen"
+  ],
+  "nicht_getrennt": "Die Frage mit Verträgen ist in Paper 1 als ein Text gefragt (Versuch 67 und 73); der Plan nennt den Unterschied „die Frage mit Verträgen“ (3.3)"
+ },
+ {
+  "zelle": "H6",
+  "gegen": "H5",
+  "vergleich": "HV5",
+  "aendert": [
+   "notiz: ohne Wunsch -> nennt eine falsche Zahl"
+  ]
+ },
+ {
+  "zelle": "H7",
+  "gegen": "H5",
+  "vergleich": "HV6",
+  "aendert": [
+   "regel: Pivot -> pay-as-bid"
+  ]
+ },
+ {
+  "zelle": "H8",
+  "gegen": "H7",
+  "vergleich": "HV7",
+  "aendert": [
+   "notiz: ohne Wunsch -> verlangt das Gegenteil"
+  ]
+ }
+]

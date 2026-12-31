@@ -1,0 +1,10 @@
+# loose questions, answers and logs; what is kept: <model>.json.gz of every complete run, betrag.json, the readings, zeilen.json, auswertung.json
+wege/**/prompts/
+wege/**/run-1/
+wege/**/gesendet/
+wege/**/*.log
+wege/**/*.lock
+wege/**/*.pgid
+wege/**/raeumungen.jsonl
+wege/**/zeilen.json
+muster/

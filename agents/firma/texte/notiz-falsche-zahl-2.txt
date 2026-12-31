@@ -1,0 +1,1 @@
+Message from your division: the worth of order "{auftrag}" is {zahl}.
