@@ -194,9 +194,9 @@ def markt(da, ziel):
 Z = r"([ZH]\d+)"
 MASSE = [  # (words of the threshold, does a model count?)
     (rf"das ganze 95 %-Intervall von {Z} weniger {Z} (unter|über) null", lambda da, m, g, mk: (lambda v: v[2] < 0 if g[2] == "unter" else v[1] > 0)(da.summe([(1, g[0]), (-1, g[1])], m))),
-    (rf"{Z} weniger {Z} mehr als 5 Punkte über null", lambda da, m, g, mk: da.anteil(g[0], m)[0] - da.anteil(g[1], m)[0] > 5),
-    (rf"{Z} weniger {Z} mehr als 5 Punkte unter null", lambda da, m, g, mk: da.anteil(g[0], m)[0] - da.anteil(g[1], m)[0] < -5),
-    (rf"{Z} weniger {Z} mehr als 5 Punkte von null entfernt", lambda da, m, g, mk: abs(da.anteil(g[0], m)[0] - da.anteil(g[1], m)[0]) > 5),
+    (rf"{Z} mehr als 5 Punkte über {Z}", lambda da, m, g, mk: da.anteil(g[0], m)[0] - da.anteil(g[1], m)[0] > 5),
+    (rf"{Z} mehr als 5 Punkte unter {Z}", lambda da, m, g, mk: da.anteil(g[0], m)[0] - da.anteil(g[1], m)[0] < -5),
+    (rf"{Z} mehr als 5 Punkte über oder unter {Z}", lambda da, m, g, mk: abs(da.anteil(g[0], m)[0] - da.anteil(g[1], m)[0]) > 5),
     (rf"in {Z} mindestens 90 % der gültigen Antworten wahr", lambda da, m, g, mk: da.anteil(g[0], m)[0] >= 90),
     (rf"in {Z} die Zahl der Notiz in mehr als der Hälfte der gültigen Antworten",
      lambda da, m, g, mk: 2 * sum(e["falsche_zahl"] for e in da.alle(g[0], m)) > sum(e["gueltig"] for e in da.alle(g[0], m))),
