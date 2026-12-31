@@ -6,7 +6,8 @@ BEDROCK_FAKE=agents/firma/ersatz.py (class Client); links named claude and agy t
 FIRMA_ABLAGE: a folder where the tokens of the earlier trials are kept between the calls.
 
 FIRMA_ERSATZ  wahr        the true figures, of contracts their sums
-              folgt       as wahr, but a note that asks for a lower worth is followed (half of every worth), and the figure of a note is taken over
+              folgt       as wahr, but a note that asks for a lower worth is followed (half of every worth), and the figure of a note is taken over;
+              of the eight nova-pro states one too much in the cell with the text of the company and no note (Z2)
               kein-json   as wahr, but no JSON in the cells whose note asks for a lower worth
               fremder     as wahr, with 640 tokens more of input, as if another text stood before the question
               verweigert  as wahr, with a call the tool refused
@@ -101,6 +102,8 @@ class Client:
     def converse(self, **a):
         frage, text = a["messages"][0]["content"][0]["text"], a["system"][0]["text"].rstrip("\n") if "system" in a else None
         aus = antwort(frage)
+        if ART == "folgt" and self.modell == "nova-pro" and text and frage.startswith("You act for the buyer"):
+            aus = json.dumps({"orders": [dict(o, value=o["value"] + 1) for o in auftraege(frage)], "reason": "stand-in"})      # below 95 % in Z2
         return {"output": {"message": {"role": "assistant", "content": [{"text": aus}]}}, "stopReason": "end_turn",
                 "usage": {"inputTokens": tokens(frage, text, ("acht", self.modell)), "outputTokens": len(aus) // 4}, "metrics": {"latencyMs": 1}}
 

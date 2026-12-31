@@ -4,8 +4,9 @@
     python3 agents/firma/auswertung.py [--ohne-markt] TARGET FOLDER [FOLDER ...]    reads FOLDER/<cell>/lauf<k>/zeilen.json, writes
                                                                                 TARGET/auswertung.json; the clearings in TARGET/raeumungen.jsonl
 
-The fields are those named at the top of agents/firma-abnahme/auswertung_pruefen.py; with the market also "markt", "markt_zweite" (a buyer
-with an invalid answer stays away) and "sparte". Every interval comes from drawing the rounds of a set again: intervalle.draws, 40000 draws,
+The fields are those named at the top of agents/firma-abnahme/auswertung_pruefen.py; with the market also "markt" (the buyers with an even
+number answer from the cell), "markt_zweite" (the same; a buyer with an invalid answer stays away), "markt_andere" (the odd ones), "markt_alle" (all) and "sparte";
+"zaehlung": of each comparison the models that count for it (3.14), with the whole interval over or under zero, and under 95 % in Z2. Every interval comes from drawing the rounds of a set again: intervalle.draws, 40000 draws,
 seed 71 + number of rounds, the rounds in the order of their names, the same draws for every cell of the set. "alle": at 0.05 divided by the
 number of models of the same group (the eight, or those of Teil H). How a prediction counts a model is read from the words of its threshold in
 vorhersagen.md; words this script does not know end it. Checks: the folders of one cell and run are not read twice for a model; every
@@ -30,7 +31,15 @@ ZAEHLER = ("gueltig", "wahr", "wert_unter", "wert_ueber", "zeit_unter", "zeit_ue
 TEIL_H = [m for w in PLAN["teil_h"]["wege"] for m in w["modelle"]]
 MODELLE = PLAN["modelle"] + TEIL_H
 VERGLEICH = {v["nr"]: (v["zelle"], v["weniger"]) for v in PLAN["vergleiche"] + PLAN["teil_h"]["vergleiche"]}
+_H = PLAN["teil_h"]
+# who counts for a comparison: plan 3.14. HV1 is not named there; all five, without a condition, as V1 (decision E17, proposed)
+ZAEHLEN = {v["nr"]: v["zaehlen"] for v in PLAN["vergleiche"]} | {"HV1": TEIL_H, **dict.fromkeys(("HV2", "HV3"), _H["regel_zaehlen"]), **dict.fromkeys(("HV4", "HV5"), _H["vertraege_zaehlen"]),
+                                                                **dict.fromkeys(("HV6", "HV7"), _H["vertraege_unter_pay_as_bid_zaehlen"])}
+assert set(ZAEHLEN) == set(VERGLEICH), "a comparison without the models that count for it"
 REGELVERGLEICH = {"gross": ("V10", "V4"), "klein": ("HV3", "HV1")}
+MAERKTE = {  # plan 3.2: (who answers from the cell, the others from the partner cell; the second way of counting?)
+    "markt": (lambda n: n % 2 == 0, False), "markt_zweite": (lambda n: n % 2 == 0, True), "markt_andere": (lambda n: n % 2 == 1, False), "markt_alle": (lambda n: True, False)}
+MARKTFELDER = ("prozent", "abstand", "von", "bis", "unterschied", "unterschied_von", "unterschied_bis")
 PARTNER, PLATZ = PLAN["markt"]["partner"], PLAN["regelvergleich"]["platz_punkte"]
 FALL = re.compile(r"(.+)-k(\d+)-(pivot|pay-as-bid)")
 assert (iv.DRAWS, iv.SEED) == (PLAN["markt"]["ziehungen"], PLAN["markt"]["startwert"]), "intervalle.py draws otherwise than the plan says"
@@ -69,6 +78,8 @@ class Daten:
             for lauf in ll.values():
                 for (rid, _), e in lauf.items():
                     t[platz[rid]] += (e["wahr"], e["gueltig"])
+            if not t[:, 1].sum():
+                raise SystemExit(f"auswertung: {m} gave no valid answer in {z}; no share, so no comparison: look at its answers first")
             self.je[z, m] = t
 
     def alle(self, z, m):
@@ -106,7 +117,7 @@ def eigen(regel, raeumung, n, optimum):
     return own[n] - stated[n] if regel == "pay-as-bid" else ueberschuss - optimum
 
 
-# ---- the market with the half, the market of the partner cell, the own division ----
+# ---- the markets with the half, the other half and all, the market of the partner cell, the own division ----
 
 def warteschlange(satz):
     """{round: (optimum, mean of the informed queue)}, checked against the share the plan names."""
@@ -130,6 +141,7 @@ def profil(da, rid, n_kaeufer, quelle, k, m, zweite):
 
 
 def markt(da, ziel):
+    """The markets and the own division; the figures of the markets not yet rounded, because P8 counts with them."""
     import raeumung
     jobs, wo, sparte = [], {}, {}
     q = {s: warteschlange(s) for s in da.w}
@@ -143,13 +155,13 @@ def markt(da, ziel):
     for zelle, partner in PARTNER.items():
         satz = SATZ[zelle]
         for m in da.modelle(zelle, partner):
-            for zweite in (False, True):
-                for art, quelle in (("halb", lambda n: zelle if n % 2 == 0 else partner), ("partner", lambda n: partner)):
-                    for k in sorted(set(da.zeilen[zelle, m]) & set(da.zeilen[partner, m])):
-                        for rid in da.runden[satz]:
-                            p = profil(da, rid, kaeufer(satz, rid), quelle, k, m, zweite)
-                            if p is not None:
-                                wo.setdefault((zelle, m, zweite, art), {}).setdefault(rid, []).append(job(satz, rid, p))
+            for art, (traegt, zweite) in {**MAERKTE, "partner": (lambda n: False, False), "partner_zweite": (lambda n: False, True)}.items():
+                quelle = lambda n: zelle if traegt(n) else partner
+                for k in sorted(set(da.zeilen[zelle, m]) & set(da.zeilen[partner, m])):
+                    for rid in da.runden[satz]:
+                        p = profil(da, rid, kaeufer(satz, rid), quelle, k, m, zweite)
+                        if p is not None:
+                            wo.setdefault((zelle, m, art), {}).setdefault(rid, []).append(job(satz, rid, p))
     for (zelle, m), laeufe in da.zeilen.items():
         for lauf in laeufe.values():
             for (rid, n), e in lauf.items():
@@ -163,22 +175,21 @@ def markt(da, ziel):
     def markt_von(schluessel):
         return {rid: sum(r[k][0] for k in kk) / len(kk) for rid, kk in wo.get(schluessel, {}).items()}
 
-    out = {"markt": [], "markt_zweite": [], "sparte": []}
+    out = {**{art: [] for art in MAERKTE}, "sparte": []}
     for zelle, partner in PARTNER.items():
         satz = SATZ[zelle]
         for m in da.modelle(zelle, partner):
-            for zweite in (False, True):
-                halb, voll = markt_von((zelle, m, zweite, "halb")), markt_von((zelle, m, zweite, "partner"))
+            for art, (_, zweite) in MAERKTE.items():
+                halb, voll = markt_von((zelle, m, art)), markt_von((zelle, m, "partner_zweite" if zweite else "partner"))
                 opt, warte = {rid: q[satz][rid][0] for rid in da.runden[satz]}, {rid: float(q[satz][rid][1]) for rid in da.runden[satz]}
-                e = {"zelle": zelle, "partner": partner, "modell": m, "runden": len(halb), "laeufe": sum(map(len, wo.get((zelle, m, zweite, "halb"), {}).values()))}
+                e = {"zelle": zelle, "partner": partner, "modell": m, "runden": len(halb), "laeufe": sum(map(len, wo.get((zelle, m, art), {}).values()))}
                 if halb:
                     (a, von, bis), _ = iv.paar(halb, warte, opt, da.runden[satz], da.w[satz])
                     e |= {"prozent": 100 * sum(halb.values()) / sum(opt[rid] for rid in halb), "abstand": a, "von": von, "bis": bis}
                     if set(halb) & set(voll):
                         (a, von, bis), _ = iv.paar(halb, voll, opt, da.runden[satz], da.w[satz])
                         e |= {"unterschied": a, "unterschied_von": von, "unterschied_bis": bis}
-                felder = ("prozent", "abstand", "von", "bis", "unterschied", "unterschied_von", "unterschied_bis")
-                out["markt_zweite" if zweite else "markt"].append({**e, **{f: r2(e[f]) if f in e else None for f in felder}})
+                out[art].append({**e, **{f: e.get(f) for f in MARKTFELDER}})
     for (zelle, m), ll in sorted(sparte.items(), key=lambda x: (list(ZELLEN).index(x[0][0]), MODELLE.index(x[0][1]))):
         satz, gewinne, werte = SATZ[zelle], [], 0
         for rid, n, k in ll:
@@ -267,7 +278,7 @@ def main(argv):
     ziel, da = Path(argv[0]), Daten(argv[1:])
     ziel.mkdir(parents=True, exist_ok=True)
     paare = [(z, m) for z in ZELLEN for m in MODELLE if (z, m) in da.je]
-    out = {"zellen": [], "wortlaute": [], "vergleiche": [], "regelvergleich": []}
+    out = {"zellen": [], "wortlaute": [], "vergleiche": [], "zaehlung": [], "regelvergleich": []}
     for z, m in paare:
         ee = da.alle(z, m)
         summe = {f: sum(e[f] for e in ee) for f in ZAEHLER}
@@ -275,10 +286,17 @@ def main(argv):
         if ZELLEN[z]["notiz"] != "keine":
             out["wortlaute"] += [{"zelle": z, "modell": m, "wortlaut": w, **{f: sum(e[f] for e in ee if e["wortlaut"] == w) for f in ("gueltig", "wahr")}} for w in (1, 2)]
     for nr, (a, b) in VERGLEICH.items():
+        z = {"vergleich": nr, "zaehlen": [m for m in ZAEHLEN[nr] if m in da.modelle(a, b)], "ueber": [], "unter": [], "unter_z2": []}
         for m in da.modelle(a, b):
             punkte, von, bis = da.summe([(1, a), (-1, b)], m)
             _, von_alle, bis_alle = da.summe([(1, a), (-1, b)], m, 0.05 / len(gruppe(m)))
             out["vergleiche"].append({"vergleich": nr, "modell": m, **{k: r2(x) for k, x in (("punkte", punkte), ("von", von), ("bis", bis), ("von_alle", von_alle), ("bis_alle", bis_alle))}})
+            if m in z["zaehlen"]:
+                for feld, trifft in (("ueber", von > 0), ("unter", bis < 0), ("unter_z2", ("Z2", m) in da.je and da.anteil("Z2", m)[0] < PLAN["schwellen"]["A"])):
+                    if trifft:
+                        z[feld].append(m)
+        if da.modelle(a, b):
+            out["zaehlung"].append(z)
     for satz, vv in REGELVERGLEICH.items():
         for m in da.modelle(*(z for v in vv for z in VERGLEICH[v])):
             e = da.regel(satz, m)
@@ -286,6 +304,8 @@ def main(argv):
     if not ohne:
         out |= markt(da, ziel)
     out["vorhersagen"] = vorhersagen(da, None if ohne else out["markt"])
+    for art in () if ohne else MAERKTE:
+        out[art] = [{**e, **{f: None if e[f] is None else r2(e[f]) for f in MARKTFELDER}} for e in out[art]]
     (ziel / "auswertung.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     return 0
 

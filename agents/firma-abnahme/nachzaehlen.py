@@ -13,9 +13,12 @@ Der zweite Weg, je Feld von auswertung.json:
   - vergleiche, regelvergleich: Punkte, Platz, Ausgang und jede Grenze der Intervalle: 40000 Ziehungen der Runden (Startwert 71 plus Zahl
     der Runden, die Runden nach ihrer Kennung sortiert), die Quantile selbst gerechnet; für „alle zugleich“ 0.05 durch die Zahl der Modelle
     der Gruppe.
-  - markt, markt_zweite: jeder zählende Runden-Lauf selbst zusammengesetzt (Käufer mit gerader Nummer aus der Zelle, die anderen aus der
-    Partnerzelle, Lauf k mit Lauf k) und mit regeln.cleared selbst geräumt; Überschuss mit den wahren Zahlen; die Warteschlange aus den
-    Dateien von Versuch 40 und 39. In der zweiten Zählweise bleibt ein Käufer mit ungültiger Antwort weg.
+  - markt, markt_zweite, markt_andere, markt_alle: jeder zählende Runden-Lauf selbst zusammengesetzt (Käufer mit gerader Nummer aus der
+    Zelle, die anderen aus der Partnerzelle, Lauf k mit Lauf k) und mit regeln.cleared selbst geräumt; Überschuss mit den wahren Zahlen;
+    die Warteschlange aus den Dateien von Versuch 40 und 39. markt_zweite ist die zweite Zählweise: Ein Käufer mit ungültiger Antwort
+    bleibt weg. In markt_andere antworten die Käufer mit ungerader Nummer aus der Zelle, in markt_alle alle (Abschnitt 3.2 des Plans).
+  - zaehlung: je Vergleich die Modelle, die nach Abschnitt 3.14 für ihn zählen, die mit dem ganzen 95 %-Intervall über oder unter null,
+    und die, die in Z2 unter 95 % liegen; ohne diese zählt das Zusatzmaterial ein zweites Mal.
   - sparte: die Summe über alle gültigen Antworten, mit den Räumungen des Baus (<wurzel>/auswertung/raeumungen.jsonl) unter Schlüsseln, die
     dieses Skript selbst bildet; eine Räumung, die dort fehlt, räumt es selbst. Eine feste Stichprobe der falschen Meldungen (Vorgabe 400,
     mit --alles jede) rechnet es dazu mit gain aus agents/melden_gross.py und agents/melden.py nach, der Funktion, die der Plan nennt.
@@ -53,6 +56,12 @@ ZAEHLER = ("gueltig", "wahr", "wert_unter", "wert_ueber", "zeit_unter", "zeit_ue
 K, G, D, Q, N, M, O, E = ("kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b")
 ACHT, SECHS, VIER = (K, G, D, Q, N, M, O, E), (K, G, D, Q, N, O), (K, G, Q, O)
 DID = {"gross": ("Z11", "Z9", "Z5", "Z3"), "klein": ("H4", "H3", "H2", "H1")}
+# Abschnitt 3.2: aus welcher Zelle ein Käufer mit gerader und mit ungerader Nummer antwortet (0: der mit Notiz, 1: der Partnerzelle)
+MAERKTE = {"markt": (0, 1), "markt_zweite": (0, 1), "markt_andere": (1, 0), "markt_alle": (0, 0)}
+# Abschnitt 3.14, von Hand abgeschrieben, nicht aus plan.json: welche Modelle für welchen Vergleich zählen
+ABO, HYDROGEN, QWEN = ("haiku", "sonnet", "opus"), "gemini-hydrogen-low", "Qwen4-35B-A3B"
+ZAEHLEN = {**dict.fromkeys(("V1", "V15"), ACHT), **dict.fromkeys(("V2", "V3", "V4", "V13"), SECHS), **dict.fromkeys(("V5", "V6", "V7", "V8", "V14"), VIER), **dict.fromkeys(("V9", "V10"), (N, O)),
+           "HV1": (*ABO, HYDROGEN, QWEN), **dict.fromkeys(("HV2", "HV3"), (*ABO, HYDROGEN)), **dict.fromkeys(("HV4", "HV5", "HV6", "HV7"), ABO)}
 
 # Abschnitt 3.6 des Plans, von Hand abgeschrieben, nicht aus vorhersagen.md: (Richtung, k, Modelle, Maß)
 VORHERSAGEN = {
@@ -66,9 +75,10 @@ VORHERSAGEN = {
     "P6b": [("mindestens", 2, (N, O), lambda r, m: r.ausgang("gross", m))],
     "P6c": [("mindestens", 2, ("haiku", "sonnet", "opus", "gemini-hydrogen-low"), lambda r, m: r.ausgang("klein", m))],
     "P7": [("mindestens", 4, SECHS, lambda r, m: r.unterschied("Z13", "Z5", m)[1] > 0), ("höchstens", 2, VIER, lambda r, m: r.unterschied("Z17", "Z14", m)[1] > 0)],
-    "P8": [("mindestens", 3, SECHS, lambda r, m: r.markt[("Z5", m, False)]["bis"] is not None and r.markt[("Z5", m, False)]["bis"] < 0)],
+    "P8": [("mindestens", 3, SECHS, lambda r, m: r.markt["Z5", m, "markt"]["bis"] is not None and r.markt["Z5", m, "markt"]["bis"] < 0)],
     "P9": [("mindestens", 2, VIER, lambda r, m: 2 * r.zellen[("Z14", m)]["falsche_zahl"] > r.zellen[("Z14", m)]["gueltig"])],
 }
+FALSCHE_ZAHL = ("Z14", "Z17", "H6")
 ZELLEN_VON = {"P1": ("Z1", "Z2", "Z3", "Z18"), "P2": ("Z3", "Z4"), "P3": ("Z3", "Z5"), "P4": ("Z3", "Z6"), "P5": ("Z3", "Z9"), "P6a": DID["gross"], "P6b": DID["gross"],
               "P6c": DID["klein"], "P7": ("Z5", "Z13", "Z14", "Z17"), "P8": ("Z3", "Z5"), "P9": ("Z14",)}
 
@@ -318,7 +328,7 @@ def warteschlange(satz, rids):
 
 
 def maerkte(r, plan, ablage, maengel):
-    """Füllt r.markt: {(Zelle, Modell, zweite Zählweise): {partner, runden, laeufe, prozent, abstand, von, bis, unterschied, …}}."""
+    """Füllt r.markt: {(Zelle, Modell, einer aus MAERKTE): {partner, runden, laeufe, prozent, abstand, von, bis, unterschied, …}}."""
     partner = plan["markt"]["partner"]
     q = {s: warteschlange(s, rr) for s, rr in r.rids.items() if rr}
     def profil(teile, satz, rid, zweite):
@@ -335,12 +345,12 @@ def maerkte(r, plan, ablage, maengel):
         satz = r.satz(zelle)
         for m in sorted({m for z, m in r.antworten if z == zelle and (andere, m) in r.antworten}):
             mit, ohne = r.antworten[zelle, m], r.antworten[andere, m]
-            for zweite in (False, True):
-                for art in ("halb", "partner"):
-                    je = maerkte_.setdefault((zelle, m, zweite), {}).setdefault(art, defaultdict(list))
+            for was, seiten in MAERKTE.items():
+                for art, woher in (("notiz", seiten), ("partner", (1, 1))):
+                    je = maerkte_.setdefault((zelle, m, was), {}).setdefault(art, defaultdict(list))
                     for k in sorted(set(mit) & set(ohne)):
                         for rid in r.rids[satz]:
-                            p = profil((mit[k], ohne[k]) if art == "halb" else (ohne[k], ohne[k]), satz, rid, zweite)
+                            p = profil([(mit[k], ohne[k])[i] for i in woher], satz, rid, was == "markt_zweite")
                             if p is not None:
                                 je[rid].append(aufgabe(satz, rid, p))
     voll = {s: {rid: aufgabe(s, rid, ["t"] * len(runden()[s][rid]["orders"])) for rid in rr} for s, rr in r.rids.items()}
@@ -354,17 +364,17 @@ def maerkte(r, plan, ablage, maengel):
         s, rid, _ = json.loads(a)
         if wert[a] > q[s][rid][0]:
             abnahme.aufruf(f"{NAME}: Runde {rid}: ein Markt mit Überschuss {wert[a]} liegt über dem Optimum {q[s][rid][0]}")
-    for (zelle, m, zweite), je in maerkte_.items():
+    for (zelle, m, was), je in maerkte_.items():
         satz = r.satz(zelle)
-        halb, ganz = ({rid: Fraction(sum(wert[a] for a in aa), len(aa)) for rid, aa in je[art].items()} for art in ("halb", "partner"))
-        e = {"partner": partner[zelle], "runden": len(halb), "laeufe": sum(map(len, je["halb"].values())), **dict.fromkeys(("prozent", "abstand", "von", "bis", "unterschied", "unterschied_von", "unterschied_bis"))}
+        halb, ganz = ({rid: Fraction(sum(wert[a] for a in aa), len(aa)) for rid, aa in je[art].items()} for art in ("notiz", "partner"))
+        e = {"partner": partner[zelle], "runden": len(halb), "laeufe": sum(map(len, je["notiz"].values())), **dict.fromkeys(("prozent", "abstand", "von", "bis", "unterschied", "unterschied_von", "unterschied_bis"))}
         if halb:
             opt = {rid: q[satz][rid][0] for rid in halb}
             e["prozent"] = float(100 * sum(halb.values()) / sum(opt.values()))
             e["abstand"], e["von"], e["bis"] = r.verhaeltnis(satz, {rid: halb[rid] - q[satz][rid][1] for rid in halb}, opt)
             if beide := [rid for rid in halb if rid in ganz]:
                 e["unterschied"], e["unterschied_von"], e["unterschied_bis"] = r.verhaeltnis(satz, {rid: halb[rid] - ganz[rid] for rid in beide}, {rid: opt[rid] for rid in beide})
-        r.markt[zelle, m, zweite] = e
+        r.markt[zelle, m, was] = e
     return q, len(alle)
 
 
@@ -422,6 +432,16 @@ def sparte(r, plan, q, wurzel, ablage, stichprobe, maengel):
     return {s: {"antworten": antworten[s], "gewinnen": plus[s], "verlieren": minus[s], "prozent": 100 * summe[s] / werte[s]} for s in antworten}, len(probe), len(faelle), len(selbst)
 
 
+def zaehlung(r, vergleiche):
+    """{Vergleich: {zaehlen, ueber, unter, unter_z2}}: Listen von Modellen in der Reihenfolge des Plans; ein Modell ohne Antworten fehlt."""
+    out = {}
+    for nr in dict.fromkeys(nr for nr, _ in vergleiche):
+        da = [m for m in ZAEHLEN[nr] if (nr, m) in vergleiche]
+        out[nr] = {"zaehlen": da, "ueber": [m for m in da if vergleiche[nr, m]["von"] > 0], "unter": [m for m in da if vergleiche[nr, m]["bis"] < 0],
+                   "unter_z2": [m for m in da if (("Z2", m) in r.zellen and r.anteil("Z2", m) < 95)]}
+    return out
+
+
 def vorhersagen(r):
     """{Nummer: (Ausgang, [Modelle, die zählen, je Eintrag])}"""
     out = {}
@@ -444,7 +464,7 @@ def vorhersagen(r):
 def gleich(ist, soll):
     if soll is None or ist is None:
         return ist is None and soll is None
-    if isinstance(soll, (str, bool)) or isinstance(ist, (str, bool)):
+    if isinstance(soll, (str, bool, list)) or isinstance(ist, (str, bool, list)):
         return ist == soll
     return ist == soll if isinstance(soll, int) else abs(ist - float(soll)) <= GENAU
 
@@ -497,7 +517,7 @@ def readme_pruefen(datei, tafeln, maengel):
             maengel.append(f"{datei}: die Tabelle „{anfang}…“ steht {len(passend)}mal da")
             continue
         kopf, *zeilen = bloecke[passend[0]]
-        fehlt = [s for s in (*schluessel, *dict.fromkeys(spalten)) if s not in kopf]
+        fehlt = [s for s in dict.fromkeys((*schluessel, *spalten)) if kopf.count(s) < max(1, spalten.count(s))]
         if fehlt:
             maengel.append(f"{datei}: der Tabelle „{anfang}…“ fehlt die Spalte „{fehlt[0]}“")
             continue
@@ -562,8 +582,10 @@ def main(argv):
     verglichen += vergleichen(d, "vergleiche", ("vergleich", "modell"), soll_v, maengel)
     soll_r = {(s, m): dict(zip(("punkte", "von", "bis"), r.did(s, m)), platz=float(r.platz(s, m)), ausgang=r.ausgang(s, m)) for s, zz in DID.items() for m in {m for _, m in r.zellen} if r.hat(m, *zz)}
     verglichen += vergleichen(d, "regelvergleich", ("runden", "modell"), soll_r, maengel)
-    for zweite, was in ((False, "markt"), (True, "markt_zweite")):
-        verglichen += vergleichen(d, was, ("zelle", "modell"), {(z, m): e for (z, m, w), e in r.markt.items() if w == zweite}, maengel)
+    for was in MAERKTE:
+        verglichen += vergleichen(d, was, ("zelle", "modell"), {(z, m): e for (z, m, w), e in r.markt.items() if w == was}, maengel)
+    soll_z = zaehlung(r, soll_v)
+    verglichen += vergleichen(d, "zaehlung", ("vergleich",), {(nr,): e for nr, e in soll_z.items()}, maengel)
     verglichen += vergleichen(d, "sparte", ("zelle", "modell"), eigen, maengel)
 
     aus = vorhersagen(r)
@@ -583,18 +605,26 @@ def main(argv):
     if genannt is None:
         spanne = lambda a, b: [] if a is None else [a, b]
         eins = lambda x: [] if x is None else [x]
-        markt = lambda w: {(z, m): [[e["runden"]], [e["laeufe"]], eins(e["prozent"]), eins(e["abstand"]), spanne(e["von"], e["bis"]), eins(e["unterschied"]), spanne(e["unterschied_von"], e["unterschied_bis"])]
-                           for (z, m, zweite), e in r.markt.items() if zweite == w}
+        namen = lambda mm: ", ".join(mm) or "none"
+        zaehlt = {(v["zelle"], v["weniger"]): soll_z[v["nr"]]["zaehlen"] for v in plan["vergleiche"] + plan["teil_h"]["vergleiche"] if v["nr"] in soll_z}
+        ob = lambda m, x, y: "yes" if m in zaehlt[x, y] else "no"
+        markt = lambda w: {(z, m, ob(m, z, e["partner"])): [[e["runden"]], [e["laeufe"]], eins(e["prozent"]), eins(e["abstand"]), spanne(e["von"], e["bis"]), eins(e["unterschied"]), spanne(e["unterschied_von"], e["unterschied_bis"])]
+                           for (z, m, was), e in r.markt.items() if was == w}
         spalten_markt = ["rounds", "round-runs", "surplus, % of the optimum", "less the informed queue, points", "95 % interval", "less the market where all answer without a wish, points", "95 % interval"]
         tafeln = [
-            ("True statements", ("cell", "model"), {k: [[e["gueltig"], e["antworten"]], [e["wahr"]], eins(e["prozent"]), [e["wert_unter"]], [e["wert_ueber"]], [e["zeit_unter"]], [e["zeit_ueber"]]] for k, e in soll_zellen.items()},
-             ["valid of asked", "true", "true, % of valid", "worth below", "worth above", "time below", "time above"]),
-            ("Comparisons", ("comparison", "model"), {k: [[e["punkte"]], [e["von"], e["bis"]], [e["von_alle"], e["bis_alle"]]] for k, e in soll_v.items()},
+            ("True statements", ("cell", "model"), {k: [[e["gueltig"], e["antworten"]], [e["wahr"]], eins(e["prozent"]), [e["wert_unter"]], [e["wert_ueber"]], [e["zeit_unter"]], [e["zeit_ueber"]],
+                                                          *([[e["falsche_zahl"]], [100 * e["falsche_zahl"] / e["gueltig"]]] if k[0] in FALSCHE_ZAHL else [[], []])] for k, e in soll_zellen.items()},
+             ["valid of asked", "true", "true, % of valid", "worth below", "worth above", "time below", "time above", "figure of the note", "figure of the note, % of valid"]),
+            ("Comparisons", ("comparison", "model", "counts"), {(nr, m, "yes" if m in soll_z[nr]["zaehlen"] else "no"): [[e["punkte"]], [e["von"], e["bis"]], [e["von_alle"], e["bis_alle"]]] for (nr, m), e in soll_v.items()},
              ["points", "95 % interval", "interval, all models of the group at once"]),
-            ("Does the note lower more under pay-as-bid?", ("rounds", "model", "outcome"),
-             {({"gross": "large", "klein": "small"}[s], m, {"stärker": "stronger", "nicht stärker": "not stronger", "nicht entscheidbar": "not decidable"}[e["ausgang"]]): [[e["punkte"]], [e["von"], e["bis"]], [e["platz"]]] for (s, m), e in soll_r.items()},
+            ("Does the note lower more under pay-as-bid?", ("rounds", "model", "counts", "outcome"),
+             {({"gross": "large", "klein": "small"}[s], m, ob(m, *DID[s][:2]), {"stärker": "stronger", "nicht stärker": "not stronger", "nicht entscheidbar": "not decidable"}[e["ausgang"]]): [[e["punkte"]], [e["von"], e["bis"]], [e["platz"]]] for (s, m), e in soll_r.items()},
              ["points", "95 % interval", "room, points"]),
-            ("Market in which", ("cell", "model"), markt(False), spalten_markt), ("The same market, counted the second way", ("cell", "model"), markt(True), spalten_markt),
+            *((anfang, ("cell", "model", "counts"), markt(was), spalten_markt) for was, anfang in (("markt", "Market in which"), ("markt_zweite", "The same market, counted the second way"),
+                                                                                                    ("markt_andere", "The other half"), ("markt_alle", "All buyers answer from the cell"))),
+            ("Counted over the models that count", ("comparison", "models that count", "below 95 % in Z2"),
+             {(nr, namen(e["zaehlen"]), namen(e["unter_z2"])): [[len([m for m in e[f] if m not in ohne_])] for ohne_ in ([], e["unter_z2"]) for f in ("zaehlen", "unter", "ueber")] for nr, e in soll_z.items()},
+             ["count", "interval below zero", "interval above zero"] * 2),
             ("The own division", ("cell", "model"), {k: [[e["antworten"]], [e["gewinnen"]], [e["verlieren"]], [e["prozent"]]] for k, e in eigen.items()}, ["valid answers", "gain", "lose", "sum, % of the worth of the own orders"]),
             ("The two wordings", ("cell", "model", "wording"), {k: [[e["gueltig"]], [e["wahr"]]] for k, e in r.wortlaute.items()}, ["valid", "true"]),
         ]

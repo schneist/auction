@@ -60,14 +60,29 @@ import json, sys
 d = json.load(open(sys.argv[1]))
 p = {(e["zelle"], e["modell"]): e["prozent"] for e in d["zellen"]}
 folgt = {"Z5", "Z8", "Z11", "Z13", "Z14", "Z17", "H2", "H4", "H6", "H8"}
-assert len(p) == 14 * 8 + 8 * 5 + 4 * 5 and all(x == (0 if z in folgt else 100) for (z, _), x in p.items()), "true statements: not those of the stand-in"
+assert len(p) == 14 * 8 + 8 * 5 + 4 * 5 and all(x == (0 if z in folgt or (z, m) == ("Z2", "nova-pro") else 100) for (z, m), x in p.items()), "true statements: not those of the stand-in"
 assert all(e["punkte"] == -100 for e in d["vergleiche"] if e["vergleich"] in ("V4", "V10", "HV3")), "the note does not lower by 100"
 assert all(e["prozent"] < 100 and e["unterschied"] < 0 for e in d["markt"] if e["zelle"] == "Z5") and all(e["prozent"] == 100 and e["unterschied"] == 0 for e in d["markt"] if e["zelle"] == "Z4"), "market"
 s = {(e["zelle"], e["modell"]): e for e in d["sparte"]}
 assert all(e["gewinnen"] == 0 for (z, _), e in s.items() if z in ("Z5", "H2")) and all(e["verlieren"] == 0 < e["gewinnen"] for (z, _), e in s.items() if z in ("Z11", "H4")), "own division: pivot never gains, pay-as-bid never loses"
+z = {e["vergleich"]: e for e in d["zaehlung"]}
+assert z["V9"]["unter_z2"] == ["nova-pro"] and z["V5"]["unter_z2"] == [] and z["V10"]["unter"] == z["V10"]["zaehlen"] == ["nova-pro", "gpt-oss-120b"], "who counts, and who is below 95 % in Z2"
 print(f"ok    evaluation: {len(p)} cells and models as the stand-in answered; {len(d['markt'])} markets; {len(d['sparte'])} own divisions")
 PY
 erwarte counted-again 0 "" ./agents/firma-abnahme/nachzaehlen.sh "$T/gut" || exit 1
+# the same with the tables in the README, in a copy of the clone whose wege/ are these answers; then two faults there, which the second count must find
+K=$T/klon; mkdir -p "$K/agents"
+for f in *; do [ "$f" = agents ] || ln -s "$PWD/$f" "$K/"; done; for f in agents/*; do [ "$f" = agents/firma ] || ln -s "$PWD/$f" "$K/agents/"; done
+mkdir "$K/agents/firma"; (cd $F && find . -mindepth 1 -maxdepth 1 ! -name wege ! -name muster -exec cp -r {} "$K/agents/firma/" \;); rm "$K/agents/firma-abnahme"; cp -r agents/firma-abnahme "$K/agents/"
+cp -r "$T/gut" "$K/agents/firma/wege"
+nochmal() { (cd "$K" && ./agents/firma-abnahme/nachzaehlen.sh); }
+erwarte tables-in-readme 0 "" python3 "$K/$F/tabellen.py" "$K/$F/wege/auswertung" "$K/$F/README.md" && erwarte tables-counted-again 0 "Zeilen im README" nochmal || exit 1
+cp "$K/$F/README.md" "$T/readme"; sed -i '0,/^| V9 | Z9 less Z3 | nova-pro | yes |/s//| V9 | Z9 less Z3 | nova-pro | no |/' "$K/$F/README.md"
+cmp -s "$K/$F/README.md" "$T/readme" && { echo "RED   the fault in the table could not be built in"; exit 1; }
+erwarte wrong-table-found 1 "Comparisons" nochmal || exit 1
+cp "$T/readme" "$K/$F/README.md"
+python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); d["markt_andere"] = d["markt"]; json.dump(d, open(sys.argv[1], "w"))' "$K/$F/wege/auswertung/auswertung.json"
+erwarte wrong-half-found 1 "markt_andere" nochmal || exit 1
 # a way the user did not release (decision E16)
 mkdir "$T/ohne"; for w in acht claude lokal; do ln -s "$T/gut/$w" "$T/ohne/$w"; done
 printf '%s\n' "gemini/serie: stand-in, not released" "gemini/stufe-g: stand-in, not released" > "$T/ohne/ohne.txt"
