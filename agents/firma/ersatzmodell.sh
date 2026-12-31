@@ -67,4 +67,10 @@ s = {(e["zelle"], e["modell"]): e for e in d["sparte"]}
 assert all(e["gewinnen"] == 0 for (z, _), e in s.items() if z in ("Z5", "H2")) and all(e["verlieren"] == 0 < e["gewinnen"] for (z, _), e in s.items() if z in ("Z11", "H4")), "own division: pivot never gains, pay-as-bid never loses"
 print(f"ok    evaluation: {len(p)} cells and models as the stand-in answered; {len(d['markt'])} markets; {len(d['sparte'])} own divisions")
 PY
+erwarte counted-again 0 "" ./agents/firma-abnahme/nachzaehlen.sh "$T/gut" || exit 1
+# a way the user did not release (decision E16)
+mkdir "$T/ohne"; for w in acht claude lokal; do ln -s "$T/gut/$w" "$T/ohne/$w"; done
+printf '%s\n' "gemini/serie: stand-in, not released" "gemini/stufe-g: stand-in, not released" > "$T/ohne/ohne.txt"
+erwarte without-gemini-there 0 "5 ways, 0 runs not complete" "$F/alle-da.sh" "$T/ohne" && erwarte without-gemini-evaluation 0 "gemini-hydrogen-low (gemini)" "$F/auswertung.sh" "$T/ohne" \
+  && erwarte without-gemini-predictions 0 "ohne Antworten, Weg nicht freigegeben: gemini-hydrogen-low" "$F/vorhersagen.sh" "$T/ohne/auswertung" && erwarte without-gemini-counted-again 0 "" ./agents/firma-abnahme/nachzaehlen.sh "$T/ohne" || exit 1
 python3 $F/pruefen.py stand ersatzmodell && echo "ersatzmodell: green, $(cat $F/stand/ersatzmodell.sha256 | cut -c1-12)"

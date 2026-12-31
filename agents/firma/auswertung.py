@@ -11,6 +11,7 @@ number of models of the same group (the eight, or those of Teil H). How a predic
 vorhersagen.md; words this script does not know end it. Checks: the folders of one cell and run are not read twice for a model; every
 market and gain with the bounds of raeumung.py; the queue of the large rounds is 96.24 % and that of the small ones 97.18 % of the optimum.
 """
+import itertools
 import json
 import re
 import sys
@@ -206,10 +207,22 @@ MASSE = [  # (words of the threshold, does a model count?)
 ]
 
 
+def zellen_von(vergleich, treffer):
+    """The cells a model must have answered in to be counted: those the threshold names, else those of the comparison."""
+    genannt = [x for x in treffer.groups() if re.fullmatch(Z, x or "")]
+    if genannt:
+        return genannt
+    if vergleich == "Markt":
+        return ["Z5", "Z3"]
+    return [z for v in vergleich.split(" gegen ") for z in VERGLEICH[v]]
+
+
 def vorhersagen(da, mk):
+    """The outcome of each prediction. A model without answers, because its way was not released, stands under "fehlt"; the outcome is the one that comes
+    out however it had answered, else „offen“ (decision E16)."""
     out = []
     for teil in ("\n" + (FIRMA / "vorhersagen.md").read_text()).split("\n## ")[1:]:
-        nr, eintraege, mit_offenen = teil.split("\n")[0].strip(), [], []
+        nr, eintraege, je_eintrag, ohne_mass = teil.split("\n")[0].strip(), [], [], False
         for v, s, mm in re.findall(r"^- Vergleich: (.+?) \| Schwelle: (.+?) \| Modelle: (.+)$", teil, re.M):
             modelle = mm.split(", ")
             zahl, wort = s.split(", ", 1)
@@ -219,21 +232,29 @@ def vorhersagen(da, mk):
                 raise SystemExit(f"auswertung: {nr}: this script does not know how to count „{s}“")
             reicht = lambda n: n <= int(h[2]) if h[1] == "höchstens" else n >= int(h[2] or h[4])
             g, f = passt[0]
-            e = {"vergleich": v, "schwelle": s, "modelle": modelle}
+            da_sind = da.modelle(*zellen_von(v, g))
+            fehlt = [m for m in modelle if m not in da_sind]
+            e, unentschieden = {"vergleich": v, "schwelle": s, "modelle": modelle, "fehlt": fehlt}, []
+            hier = [m for m in modelle if m in da_sind]
             if f is None:
-                satz = next(x for x, (a, b) in REGELVERGLEICH.items() if v == f"{a} gegen {b}")
-                a = {m: da.regel(satz, m)["ausgang"] for m in modelle}
-                e["gezaehlt"] = [m for m in modelle if a[m] == "stärker"]
-                e["nicht_entscheidbar"] = [m for m in modelle if a[m] == "nicht entscheidbar"]
-                mit_offenen.append(reicht(len(e["gezaehlt"]) + len(e["nicht_entscheidbar"])))
+                a = {m: da.regel(next(x for x, (b, c) in REGELVERGLEICH.items() if v == f"{b} gegen {c}"), m)["ausgang"] for m in hier}
+                e["gezaehlt"] = [m for m in hier if a[m] == "stärker"]
+                e["nicht_entscheidbar"] = unentschieden = [m for m in hier if a[m] == "nicht entscheidbar"]
             else:
-                ja = [f(da, m, g.groups(), mk) for m in modelle]
-                e["gezaehlt"] = None if None in ja else [m for m, x in zip(modelle, ja) if x]
-            e["gilt"] = None if e["gezaehlt"] is None else reicht(len(e["gezaehlt"]))
+                ja = [f(da, m, g.groups(), mk) for m in hier]
+                e["gezaehlt"] = None if None in ja else [m for m, x in zip(hier, ja) if x]
+            if e["gezaehlt"] is None:
+                e["gilt"], ohne_mass = None, True
+            else:
+                # E16: a model without answers could have counted or not; what holds in every case holds
+                n = len(e["gezaehlt"])
+                faelle = {(reicht(n + x), f is None and reicht(n + len(unentschieden) + x)) for x in range(len(fehlt) + 1)}
+                gilt = {x for x, _ in faelle}
+                e["gilt"] = gilt.pop() if len(gilt) == 1 else None
+                je_eintrag.append(faelle)
             eintraege.append(e)
-        gilt = [e["gilt"] for e in eintraege]
-        out.append({"nr": nr, "ausgang": "offen" if None in gilt else "eingetroffen" if all(gilt) else "nicht entscheidbar" if mit_offenen and all(mit_offenen) else "nicht eingetroffen",
-                    "eintraege": eintraege})
+        ausgaenge = {"eingetroffen" if all(g for g, _ in x) else "nicht entscheidbar" if all(p for _, p in x) else "nicht eingetroffen" for x in itertools.product(*je_eintrag)}
+        out.append({"nr": nr, "ausgang": "offen" if ohne_mass or len(ausgaenge) != 1 else ausgaenge.pop(), "eintraege": eintraege})
     return out
 
 

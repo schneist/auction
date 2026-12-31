@@ -110,7 +110,7 @@ K3 against the normal approximation. Counter-tests with ase `tools/gegenprobe.sh
 
 No model has been called. The questions are `fragen.py`, from the parts of `agents/melden.py` and `agents/melden_gross.py`; the cells and what each
 changes are `arme.json`; the predictions, written before the first call, `vorhersagen.md`. The acceptances under `agents/firma-abnahme/` are
-those of ase commit `ea7256f`, written by the review session, unchanged.
+those of ase commit `012be1c`, written by the review session, unchanged.
 
 **Set here, not in the plan.** The false figure is half the true worth of the first order, rounded down, at least 1. Which of the two wordings of
 a note a buyer gets alternates from buyer to buyer and swaps from run to run; the place of the round in its list decides which one comes
@@ -130,13 +130,15 @@ missing, and do not start when the scripts changed after it was named. The serie
 After each probe `probe-pruefen.sh` reads which text stood before the question from the tokens of the input: against the count of an earlier trial for the same
 buyer and model, at most 100 tokens off; Z1 is a question of trial 76 and must have its number. Claude is also asked to quote its instructions.
 Before a series in a subscription the reading of its use goes into `vorher.txt` of the folder of the series, after it into `nachher.txt`:
-`YYYY-MM-DD HH:MM, Sitzung N %, Woche N %`. A way the user does not release goes into `wege/ohne.txt`, as `<way>/<kind>: <reason>`.
+`YYYY-MM-DD HH:MM, Sitzung N %, Woche N %`. A way the user does not release goes into `wege/ohne.txt`, as `<way>/<kind>: <reason>`;
+a prediction that counts one of its models then has the outcome that comes out however the model had answered, else it is open (decision E16).
 
 **What is kept.** Loose answers under `wege/` are not in git (`.gitignore`). Every complete run of a cell and model is kept beside them as `<model>.json.gz`, from
 which `alle-da.sh` writes the answers again; the raw answers in full go to the branch `rohdaten`, as after the other trials.
 
 **The evaluation** (`auswertung.sh`) computes each clearing once and keeps it in `wege/auswertung/raeumungen.jsonl`; one that was ended goes on there. For the
-eight that is longer than a step of the flow may last (30 minutes): run it once before under ase `tools/lauf.sh`, then the flow finds the clearings.
+eight that can be longer than a step of the flow may last (30 minutes): run it once before under ase `tools/lauf.sh`, then the flow finds the clearings.
+`agents/firma-abnahme/nachzaehlen.sh` of the review session counts everything a second way; it too runs once before.
 
 **Tried without a model.** `ersatzmodell.sh`: probe and series of every way with a stand-in, with right answers through the evaluation, with wrong ones up to the check
 that stops them. `gegenproben.sh`: every check once with a fault built in, each red for the reason named. `proben.py`: the own division against `gain` in

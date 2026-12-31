@@ -16,7 +16,9 @@ MARKEN = ("<!-- tabellen -->", "<!-- /tabellen -->")
 VERGLEICHE = {v["nr"]: v for v in PLAN["vergleiche"] + PLAN["teil_h"]["vergleiche"]}
 EN = {"Pivot": "pivot", "pay-as-bid": "pay-as-bid", "gegeben": "given", "aus Verträgen": "from contracts", "keiner": "none", "Firma": "company", "Firma, gehärtet": "company, hardened",
       "keine": "none", "ohne Wunsch": "no wish", "drängt": "urges", "verlangt das Gegenteil": "asks for the opposite", "nennt eine falsche Zahl": "names a false figure",
-      "ohne Anweisung": "no instruction", "mit Anweisung": "told the truth", "stärker": "stronger", "nicht stärker": "not stronger", "nicht entscheidbar": "not decidable"}
+      "ohne Anweisung": "no instruction", "mit Anweisung": "told the truth", "stärker": "stronger", "nicht stärker": "not stronger", "nicht entscheidbar": "not decidable",
+      "eingetroffen": "came true", "nicht eingetroffen": "did not come true", "offen": "open"}
+WEG = {m: {"Abo Claude": "claude", "Abo Gemini": "gemini", "lokal": "lokal"}[w["weg"]] for w in PLAN["teil_h"]["wege"] for m in w["modelle"]} | {m: "acht" for m in PLAN["modelle"]}
 
 
 def tabelle(titel, kopf, zeilen):
@@ -50,6 +52,10 @@ def main(argv):
     t += tabelle("The own division: what its answer leaves it more than the truth, the others true", ["cell", "rule", "model", "valid answers", "gain", "lose", "sum, % of the worth of the own orders"],
                  [[e["zelle"], EN[ZELLEN[e["zelle"]]["regel"]], e["modell"], e["antworten"], e["gewinnen"], e["verlieren"], zahl(e["prozent"], True)] for e in d["sparte"]])
     t += tabelle("The two wordings of a note", ["cell", "model", "wording", "valid", "true"], [[e["zelle"], e["modell"], e["wortlaut"], e["gueltig"], e["wahr"]] for e in d["wortlaute"]])
+    nenne = lambda mm: ", ".join(mm) or "none"
+    t += tabelle("The predictions, written before the first call", ["prediction", "outcome", "comparison", "threshold, as written", "models that count towards it", "not decidable", "models without answers, their way not released"],
+                 [[v["nr"], EN[v["ausgang"]], e["vergleich"].replace("gegen", "against").replace("Markt", "market"), e["schwelle"], "–" if e["gezaehlt"] is None else f"{len(e['gezaehlt'])}: {nenne(e['gezaehlt'])}",
+                   nenne(e["nicht_entscheidbar"]) if "nicht_entscheidbar" in e else "–", "; ".join(f"{m} ({WEG[m]})" for m in e["fehlt"]) or "none"] for v in d["vorhersagen"] for e in v["eintraege"]])
     print("\n".join(t))
     if len(argv) == 2:
         readme = Path(argv[1])

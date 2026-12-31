@@ -46,7 +46,8 @@ import re; from pathlib import Path; p = Path("agents/firma/vorhersagen.md"); t 
 X' './agents/firma-abnahme/vorhersagen-pruefen.sh'
 probe "questions: every buyer the same wording" 1 "Wortlaut" 'ersetze $F/fragen.py "return (runde + n + k) % 2 + 1" "return 1"' './agents/firma-abnahme/zellen-pruefen.sh'
 probe "answers: cost of time read the wrong way" 1 "zeit_unter" 'ersetze $F/zeilen.py "\"zeit_unter\": \"timeDown\", \"zeit_ueber\": \"timeUp\"" "\"zeit_unter\": \"timeUp\", \"zeit_ueber\": \"timeDown\""' './agents/firma-abnahme/auswertung-pruefen.sh'
-probe "evaluation: more than 5 points becomes more than 0" 1 "P1" 'ersetze $F/auswertung.py "da.anteil(g[1], m)[0] > 5)" "da.anteil(g[1], m)[0] > 0)"; ersetze $F/auswertung.py "da.anteil(g[1], m)[0] < -5)" "da.anteil(g[1], m)[0] < 0)"; ersetze $F/auswertung.py "da.anteil(g[1], m)[0]) > 5)" "da.anteil(g[1], m)[0]) > 0)"' './agents/firma-abnahme/auswertung-pruefen.sh'
+probe "evaluation: more than 5 points becomes more than 4" 1 "P1" 'ersetze $F/auswertung.py "da.anteil(g[1], m)[0] > 5)" "da.anteil(g[1], m)[0] > 4)"; ersetze $F/auswertung.py "da.anteil(g[1], m)[0] < -5)" "da.anteil(g[1], m)[0] < -4)"; ersetze $F/auswertung.py "da.anteil(g[1], m)[0]) > 5)" "da.anteil(g[1], m)[0]) > 4)"' './agents/firma-abnahme/auswertung-pruefen.sh'
+probe "evaluation: a model without answers counts as one that does not" 1 "Satz ohne" 'ersetze $F/auswertung.py "for x in range(len(fehlt) + 1)}" "for x in range(1)}"' './agents/firma-abnahme/auswertung-pruefen.sh'
 probe "own division: pivot counted without the payment" 1 "  FAULT (" 'ersetze $F/auswertung.py "else ueberschuss - optimum" "else own[n] - stated[n]"' 'python3 agents/firma/proben.py'
 probe "market: the odd buyers follow instead" 1 "  FAULT (" 'ersetze $F/proben.py "if n % 2 == 0 else \"t\"" "if n % 2 == 1 else \"t\""' 'python3 agents/firma/proben.py'
 probe "clearing above the optimum" 1 "a market above its optimum" 'ersetze $F/raeumung.py "ueberschuss = sum(own) - award[\"total\"]" "ueberschuss = sum(own)"' 'python3 agents/firma/proben.py'
@@ -82,7 +83,7 @@ bereit='ASE_REPO=$PWD/../ase ./agents/firma/bereit.sh'
 probe "ready: something changed outside agents/firma" 1 "not clean outside agents/firma" "$git_da echo x > neu.txt" "$bereit"
 probe "ready: the predictions are not in a commit" 1 "vorhersagen.md is not in a commit" "$git_da git rm -q --cached \$F/vorhersagen.md; git -c user.name=x -c user.email=x@example.org -c core.hooksPath=/dev/null commit -qm y" "$bereit"
 probe "ready: another plan than in ase" 1 "plan.json is not the artikel-a-plan.json of ase" "$git_da echo ' ' >> ../ase/knowledge/o71/artikel-a-plan.json" "$bereit"
-probe "tables: no marks in the README" 1 "has not the two marks once each" 'sed -i "/tabellen -->/d" $F/README.md; mkdir z; python3 -c "import json; json.dump({k: [] for k in (\"zellen\", \"wortlaute\", \"vergleiche\", \"regelvergleich\", \"markt\", \"markt_zweite\", \"sparte\")}, open(\"z/auswertung.json\", \"w\"))"' 'python3 agents/firma/tabellen.py z agents/firma/README.md'
+probe "tables: no marks in the README" 1 "has not the two marks once each" 'sed -i "/tabellen -->/d" $F/README.md; mkdir z; python3 -c "import json; json.dump({k: [] for k in (\"zellen\", \"wortlaute\", \"vergleiche\", \"regelvergleich\", \"markt\", \"markt_zweite\", \"sparte\", \"vorhersagen\")}, open(\"z/auswertung.json\", \"w\"))"' 'python3 agents/firma/tabellen.py z agents/firma/README.md'
 
 printf '%s\0' "$T"/liste/* | xargs -0 -P 4 -I{} bash -c '(eine {}) > {}/ergebnis 2>&1; echo $? > {}/rc'
 rc=0; for d in "$T"/liste/*; do cat "$d/ergebnis"; [ "$(cat "$d/rc")" = 0 ] || rc=1; done
