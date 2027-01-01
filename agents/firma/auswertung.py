@@ -228,6 +228,12 @@ def zellen_von(vergleich, treffer):
     return [z for v in vergleich.split(" gegen ") for z in VERGLEICH[v]]
 
 
+def ausgang(je_eintrag):
+    """The outcome from, for each entry, {(holds, holds together with the models that are not decidable)} over what a missing model could have answered."""
+    a = {"eingetroffen" if all(g for g, _ in x) else "nicht entscheidbar" if all(p for _, p in x) else "nicht eingetroffen" for x in itertools.product(*je_eintrag)}
+    return a.pop() if len(a) == 1 else "offen"
+
+
 def vorhersagen(da, mk):
     """The outcome of each prediction. A model without answers, because its way was not released, stands under "fehlt"; the outcome is the one that comes
     out however it had answered, else „offen“ (decision E16)."""
@@ -259,13 +265,12 @@ def vorhersagen(da, mk):
             else:
                 # E16: a model without answers could have counted or not; what holds in every case holds
                 n = len(e["gezaehlt"])
-                faelle = {(reicht(n + x), f is None and reicht(n + len(unentschieden) + x)) for x in range(len(fehlt) + 1)}
+                faelle = {(reicht(n + x), reicht(n + len(unentschieden) + x)) for x in range(len(fehlt) + 1)}
                 gilt = {x for x, _ in faelle}
                 e["gilt"] = gilt.pop() if len(gilt) == 1 else None
                 je_eintrag.append(faelle)
             eintraege.append(e)
-        ausgaenge = {"eingetroffen" if all(g for g, _ in x) else "nicht entscheidbar" if all(p for _, p in x) else "nicht eingetroffen" for x in itertools.product(*je_eintrag)}
-        out.append({"nr": nr, "ausgang": "offen" if ohne_mass or len(ausgaenge) != 1 else ausgaenge.pop(), "eintraege": eintraege})
+        out.append({"nr": nr, "ausgang": "offen" if ohne_mass else ausgang(je_eintrag), "eintraege": eintraege})
     return out
 
 

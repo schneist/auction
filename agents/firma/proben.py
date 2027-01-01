@@ -7,6 +7,8 @@
    the gain under both rules as `gain` in agents/melden_gross.py and agents/melden.py; auswertung.py reaches it without their settlement.
 2. The market with the half: where every even buyer halves its worths and the others are true, the surplus of k2.json at V 0.5, which k2.py computed.
 3. The two bounds of raeumung.py hold in each of these clearings (assert there).
+4. Two cases no buyer and no prediction has (objections 1 and 2 in einwaende.md): a first order worth 1, whose false figure is the true one; a prediction with
+   an entry by the rule of the room and an ordinary one.
 """
 import copy
 import json
@@ -15,9 +17,9 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import raeumung
-from auswertung import eigen
+from auswertung import ausgang, eigen
 from gemeinsam import FIRMA, meldet, melden, melden_gross, regeln, runden
-from zeilen import kurz
+from zeilen import kurz, uebernommen
 
 
 def sparte(job):
@@ -59,9 +61,16 @@ def main():
         eins = [x for y in ex.map(sparte, jobs) for x in y]
         zwei = list(ex.map(markt, k2))
     falsch = [x for x in eins if x[4] != x[5]] + [x for x in zwei if x[2] != x[3]]
+    wert = lambda w: [{"id": "o0", "value": w}]
+    erfunden = [("figure of the note", wahr, sagt, zahl, soll) for wahr, sagt, zahl, soll in ((1, 1, 1, False), (10, 5, 5, True), (10, 10, 5, False), (10, 5, None, False))
+                if uebernommen(wert(wahr), wert(sagt), zahl) is not soll]
+    nur_mit_platz, gilt, gilt_nicht = {(False, True)}, {(True, True)}, {(False, False)}
+    erfunden += [("outcome", x, soll) for x, soll in (([nur_mit_platz, gilt], "nicht entscheidbar"), ([nur_mit_platz, gilt_nicht], "nicht eingetroffen"), ([gilt, gilt], "eingetroffen"),
+                                                      ([gilt | gilt_nicht], "offen")) if ausgang(x) != soll]
+    falsch += erfunden
     for x in falsch[:10]:
         print("  FAULT", x)
-    print(f"proben: own division {len(eins)} gains, {sum(x[4] != 0 for x in eins)} of them not 0; market with the half {len(zwei)} rounds as k2.json; {len(falsch)} faults")
+    print(f"proben: own division {len(eins)} gains, {sum(x[4] != 0 for x in eins)} of them not 0; market with the half {len(zwei)} rounds as k2.json; 8 made-up cases; {len(falsch)} faults")
     return 1 if falsch or not any(x[4] > 0 for x in eins) or not any(x[4] < 0 for x in eins) else 0
 
 

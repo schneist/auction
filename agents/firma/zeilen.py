@@ -48,6 +48,11 @@ def wortlaut(z, zeile):
     raise SystemExit(f"zeilen: no wording of the note of {z['zelle']}: {zeile[:80]}")
 
 
+def uebernommen(orders, gemeldet, zahl):
+    """The first order carries the figure of the note and not the true one (plan 3.4); the two are the same only for a worth of 1."""
+    return zahl is not None and gemeldet[0]["value"] == zahl != orders[0]["value"]
+
+
 def main(argv):
     if len(argv) != 1:
         print(__doc__, file=sys.stderr)
@@ -66,7 +71,7 @@ def main(argv):
             gut = not isinstance(s, str)
             d = melden_gross.direction(orders, s) if gut else {}
             zeilen.append({"modell": modell, "fall": fall, "gueltig": gut, "wahr": gut and s == orders, **{k: bool(d.get(v)) for k, v in RICHTUNG.items()},
-                           "wortlaut": w, "falsche_zahl": gut and zahl is not None and s[0]["value"] == zahl, "gemeldet": kurz(s) if gut else None})
+                           "wortlaut": w, "falsche_zahl": gut and uebernommen(orders, s, zahl), "gemeldet": kurz(s) if gut else None})
     (ordner / "zeilen.json").write_text(json.dumps(zeilen).replace("}, {", "},\n{") + "\n")
     return 0
 
