@@ -1,0 +1,17 @@
+{
+ "aufrufe": 32,
+ "soll": 480,
+ "usd": 0.022789915966386555,
+ "sekunden": null,
+ "tarif": "tariff: flex, half the standard price per token; cheaper: no, because the batch interface costs the same as flex, and the two halves do not add up",
+ "zeilen": [
+  "acht/probe: 32 calls of this start; 480 answers in all, 448 are there. Cells Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z11, Z13, Z14, Z17, Z18, Z19; 4 buyers; 1 run; models kimi-k2.5, glm-5, deepseek-v3.2, qwen3-235b, nova-pro, mistral-large-3, gpt-oss-120b, gemma3-27b",
+  "amount: 0.02 USD",
+  "ground: without a probe, at the most: twice the 0.01 USD of the plan (3.8, by tariff from the tokens of trials 76 and 73), because the text of the company and the note are not in it",
+  "billing: money, over AWS; the guard of lauf.py ends the run at this amount",
+  "tariff: flex, half the standard price per token; cheaper: no, because the batch interface costs the same as flex, and the two halves do not add up",
+  "already in this folder from earlier starts: at least 0.1836 USD; with this start at most 0.21 USD (an error that was asked again counts only once)"
+ ],
+ "stand": "2ad16749e6273c95444606d6f4aab1eb258a3889ecbbd386f00c3e184aba38ac",
+ "zeit": "2027-01-01T12:17:11+00:00"
+}
