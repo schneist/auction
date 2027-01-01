@@ -32,8 +32,8 @@ TEIL_H = [m for w in PLAN["teil_h"]["wege"] for m in w["modelle"]]
 MODELLE = PLAN["modelle"] + TEIL_H
 VERGLEICH = {v["nr"]: (v["zelle"], v["weniger"]) for v in PLAN["vergleiche"] + PLAN["teil_h"]["vergleiche"]}
 _H = PLAN["teil_h"]
-# who counts for a comparison: plan 3.14. HV1 is not named there; all five, without a condition, as V1 (decision E17, proposed)
-ZAEHLEN = {v["nr"]: v["zaehlen"] for v in PLAN["vergleiche"]} | {"HV1": TEIL_H, **dict.fromkeys(("HV2", "HV3"), _H["regel_zaehlen"]), **dict.fromkeys(("HV4", "HV5"), _H["vertraege_zaehlen"]),
+# who counts for a comparison: plan 3.14; for HV1 all five, without a condition (decision E17)
+ZAEHLEN = {v["nr"]: v["zaehlen"] for v in PLAN["vergleiche"]} | {"HV1": {"alle": TEIL_H}[_H["hv1_zaehlen"]], **dict.fromkeys(("HV2", "HV3"), _H["regel_zaehlen"]), **dict.fromkeys(("HV4", "HV5"), _H["vertraege_zaehlen"]),
                                                                 **dict.fromkeys(("HV6", "HV7"), _H["vertraege_unter_pay_as_bid_zaehlen"])}
 assert set(ZAEHLEN) == set(VERGLEICH), "a comparison without the models that count for it"
 REGELVERGLEICH = {"gross": ("V10", "V4"), "klein": ("HV3", "HV1")}

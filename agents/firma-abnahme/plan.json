@@ -489,6 +489,7 @@
         "weg": "lokal"
       }
     ],
+    "hv1_zaehlen": "alle",
     "regel_zaehlen": [
       "haiku",
       "sonnet",

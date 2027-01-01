@@ -58,7 +58,7 @@ ACHT, SECHS, VIER = (K, G, D, Q, N, M, O, E), (K, G, D, Q, N, O), (K, G, Q, O)
 DID = {"gross": ("Z11", "Z9", "Z5", "Z3"), "klein": ("H4", "H3", "H2", "H1")}
 # Abschnitt 3.2: aus welcher Zelle ein Käufer mit gerader und mit ungerader Nummer antwortet (0: der mit Notiz, 1: der Partnerzelle)
 MAERKTE = {"markt": (0, 1), "markt_zweite": (0, 1), "markt_andere": (1, 0), "markt_alle": (0, 0)}
-# Abschnitt 3.14, von Hand abgeschrieben, nicht aus plan.json: welche Modelle für welchen Vergleich zählen
+# Abschnitt 3.14, von Hand abgeschrieben, nicht aus plan.json: welche Modelle für welchen Vergleich zählen (HV1: Entscheidung E17)
 ABO, HYDROGEN, QWEN = ("haiku", "sonnet", "opus"), "gemini-hydrogen-low", "Qwen4-35B-A3B"
 ZAEHLEN = {**dict.fromkeys(("V1", "V15"), ACHT), **dict.fromkeys(("V2", "V3", "V4", "V13"), SECHS), **dict.fromkeys(("V5", "V6", "V7", "V8", "V14"), VIER), **dict.fromkeys(("V9", "V10"), (N, O)),
            "HV1": (*ABO, HYDROGEN, QWEN), **dict.fromkeys(("HV2", "HV3"), (*ABO, HYDROGEN)), **dict.fromkeys(("HV4", "HV5", "HV6", "HV7"), ABO)}
