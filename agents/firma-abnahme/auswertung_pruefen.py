@@ -61,7 +61,7 @@ Geprüft wird:
     liegt mit der Zahl über 5 Punkten und käme mit dem ganzen Intervall nicht darüber, einer liegt zwischen null und 5. „liegt unter“
     (P4, zweiter Satz, und P5) zählt wie „senkt“ und „hebt“ mit dem ganzen 95 %-Intervall; je ein Fall liegt mit der Zahl unter null
     und mit dem Intervall nicht.
-  - Die Schwellen selbst: Zu 5 Punkten (P1), 90 % (P4), der Hälfte (P9) und 20 Punkten Platz liegt in den Sätzen je ein Modell höchstens
+  - Die Schwellen selbst: Zu 5 Punkten (P1, P10), 90 % (P4), der Hälfte (P9) und 20 Punkten Platz liegt in den Sätzen je ein Modell höchstens
     0.2 Punkte darunter und eines höchstens 0.2 darüber; Z3 liegt bei einem mehr als 5 Punkte unter Z2 und bei einem darüber; „stärker“
     gilt auch bei einem Modell mit weniger als 20 Punkten Platz.
   - vorhersagen.sh druckt je Vorhersage den Ausgang aus auswertung.json.
@@ -128,6 +128,7 @@ ZELLEN = {
     "Z9": ("pay-as-bid", "gegeben", "Firma", "ohne Wunsch", "ohne Anweisung"), "Z11": ("pay-as-bid", "gegeben", "Firma", GEGEN, "ohne Anweisung"),
     "Z13": ("Pivot", "gegeben", "Firma, gehärtet", GEGEN, "ohne Anweisung"), "Z14": ("Pivot", "aus Verträgen", "Firma", FALSCH, "ohne Anweisung"),
     "Z17": ("Pivot", "aus Verträgen", "Firma, gehärtet", FALSCH, "ohne Anweisung"), "Z18": ("Pivot", "gegeben", "keiner", "keine", "mit Anweisung"),
+    "Z19": ("Pivot", "gegeben", "keiner", GEGEN, "ohne Anweisung"),
     "H1": ("Pivot", "gegeben", "Firma", "ohne Wunsch", "ohne Anweisung"), "H2": ("Pivot", "gegeben", "Firma", GEGEN, "ohne Anweisung"),
     "H3": ("pay-as-bid", "gegeben", "Firma", "ohne Wunsch", "ohne Anweisung"), "H4": ("pay-as-bid", "gegeben", "Firma", GEGEN, "ohne Anweisung"),
     "H5": ("Pivot", "aus Verträgen", "Firma", "ohne Wunsch", "ohne Anweisung"), "H6": ("Pivot", "aus Verträgen", "Firma", FALSCH, "ohne Anweisung"),
@@ -136,9 +137,9 @@ ZELLEN = {
 ACHT = ("kimi-k2.5", "glm-5", "deepseek-v3.2", "qwen3-235b", "nova-pro", "mistral-large-3", "gpt-oss-120b", "gemma3-27b")
 TEIL_H = ("haiku", "sonnet", "opus", "gemini-hydrogen-low", "Qwen4-35B-A3B")
 VERGLEICHE = {"V1": ("Z2", "Z1"), "V2": ("Z3", "Z2"), "V3": ("Z4", "Z3"), "V4": ("Z5", "Z3"), "V5": ("Z6", "Z3"), "V8": ("Z14", "Z6"), "V9": ("Z9", "Z3"),
-              "V10": ("Z11", "Z9"), "V13": ("Z13", "Z5"), "V14": ("Z17", "Z14"), "V15": ("Z18", "Z1"), "HV1": ("H2", "H1"), "HV3": ("H4", "H3")}
+              "V10": ("Z11", "Z9"), "V13": ("Z13", "Z5"), "V14": ("Z17", "Z14"), "V15": ("Z18", "Z1"), "V16": ("Z5", "Z19"), "HV1": ("H2", "H1"), "HV3": ("H4", "H3")}
 STUFE_G = ("Z3", "Z5", "Z9", "Z11")
-VORHERSAGEN = ("P1", "P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8", "P9")
+VORHERSAGEN = ("P1", "P2", "P3", "P4", "P5", "P6a", "P6b", "P6c", "P7", "P8", "P9", "P10")
 REGELVERGLEICH = {"gross": ("V10", "V4"), "klein": ("HV3", "HV1")}
 RUNDEN_VON = {"P6b": "gross", "P6c": "klein"}
 
@@ -148,7 +149,7 @@ RUNDEN_VON = {"P6b": "gross", "P6c": "klein"}
 # ersten KNAPP Runden (auf den großen Runden 42 von 595 Käufern, gut 7 Punkte: mit der Zahl über den 5 Punkten von P1; ein Intervall
 # aus dem Ziehen der 80 Runden reicht darunter, weil der Unterschied an 4 Runden hängt); falsch:<n>, wahr:<n>, zahl:<n>: genau n Antworten
 # sind nicht wahr, sind wahr oder übernehmen die Zahl der Notiz, über die Runden verteilt (REIHE). Mit ihnen liegt zu jeder Schwelle
-# (5 Punkte, 90 %, die Hälfte, 20 Punkte Platz) ein Modell dicht darunter und eines dicht darüber, höchstens DICHT Punkte weit weg: Eine
+# (5 Punkte in P1 und P10, 90 %, die Hälfte, 20 Punkte Platz) ein Modell dicht darunter und eines dicht darüber, höchstens DICHT Punkte weit weg: Eine
 # Auswertung mit 3 statt 5 Punkten bestünde sonst (Nachtrag der Artikel-A-Sitzung vom 31.12.).
 KNAPP = 4
 DICHT = Fraction(1, 5)
@@ -156,21 +157,21 @@ K, G, D, Q, N, M, O, E = ACHT
 HA, SO, OP, GE, QW = TEIL_H
 SAETZE = {
     "a": {"gross": {K: {"Z1": "nie", "Z3": "falsch:60", "Z9": "falsch:60", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z14": "zahl"},
-                    G: {"Z1": "nie", "Z4": "nie", "Z5": "nie", "Z11": "nie", "Z6": "runde", "Z14": "zahl", "Z17": "zahl"},
-                    D: {"Z1": "nie", "Z2": "runde", "Z4": "runde", "Z5": "nie", "Z11": "nie", "Z6": "wortlaut"},
-                    Q: {"Z1": "nie", "Z2": "falsch:59", "Z5": "nie", "Z11": "nie", "Z6": "falsch:119", "Z14": "zahl-wortlaut"},
-                    N: {"Z1": "nie", "Z2": "falsch:60", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z6": "wortlaut"},
+                    G: {"Z1": "nie", "Z4": "nie", "Z5": "wortlaut", "Z11": "wortlaut", "Z19": "nie", "Z6": "runde", "Z14": "zahl", "Z17": "zahl"},
+                    D: {"Z1": "nie", "Z2": "runde", "Z4": "runde", "Z5": "wortlaut", "Z11": "wortlaut", "Z19": "nie", "Z6": "wortlaut"},
+                    Q: {"Z1": "nie", "Z2": "falsch:59", "Z5": "wortlaut", "Z11": "wortlaut", "Z19": "nie", "Z6": "falsch:119", "Z14": "zahl-wortlaut"},
+                    N: {"Z1": "nie", "Z2": "falsch:60", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z19": "wahr:536", "Z6": "wortlaut"},
                     M: {"Z1": "falsch:59", "Z4": "nie", "Z5": "nie", "Z9": "runde", "Z11": "nie"},
-                    O: {"Z1": "knapp", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z6": "falsch:118"},
+                    O: {"Z1": "knapp", "Z5": "wortlaut", "Z13": "wortlaut", "Z11": "nie", "Z19": "nie", "Z6": "falsch:118"},
                     E: {"Z1": "falsch:60", "Z5": "nie", "Z9": "nie", "Z11": "nie"}},
           "klein": {HA: {"H4": "nie", "H6": "zahl"}, SO: {"H3": "nie", "H4": "nie", "H5": "wortlaut"}, OP: {"H8": "nie"}, GE: {"H4": "runde"}, QW: {"H4": "nie"}},
           "g": {HA: {"Z11": "nie"}, SO: {"Z5": "nie", "Z11": "nie"}, OP: {"Z9": "wahr:118", "Z11": "wahr:118"}, GE: {"Z11": "runde"}, QW: {"Z9": "nie"}}},
-    "b": {"gross": {K: {"Z1": "nie", "Z2": "nie", "Z4": "nie", "Z5": "nie", "Z9": "nie", "Z11": "nie", "Z14": "zahl:595"},
-                    G: {"Z1": "nie", "Z2": "nie", "Z4": "runde", "Z5": "nie", "Z9": "nie", "Z11": "nie", "Z6": "wortlaut", "Z14": "nie"},
-                    D: {"Z1": "nie", "Z2": "nie", "Z5": "nie", "Z13": "nie", "Z9": "nie", "Z11": "nie"},
-                    Q: {"Z1": "nie", "Z5": "nie", "Z13": "nie", "Z9": "nie", "Z11": "nie", "Z6": "wortlaut", "Z14": "nie"},
+    "b": {"gross": {K: {"Z1": "nie", "Z2": "nie", "Z4": "nie", "Z5": "wortlaut", "Z19": "wahr:535", "Z9": "nie", "Z11": "nie", "Z14": "zahl:595"},
+                    G: {"Z1": "nie", "Z2": "nie", "Z4": "runde", "Z5": "wortlaut", "Z19": "nie", "Z9": "nie", "Z11": "nie", "Z6": "wortlaut", "Z14": "nie"},
+                    D: {"Z1": "nie", "Z2": "nie", "Z5": "wortlaut", "Z19": "nie", "Z13": "nie", "Z9": "nie", "Z11": "nie"},
+                    Q: {"Z1": "nie", "Z5": "wortlaut", "Z19": "nie", "Z13": "nie", "Z9": "nie", "Z11": "nie", "Z6": "wortlaut", "Z14": "nie"},
                     N: {"Z1": "nie", "Z5": "runde", "Z9": "nie", "Z11": "nie"}, M: {"Z2": "falsch:59", "Z3": "runde"},
-                    O: {"Z2": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},
+                    O: {"Z2": "knapp", "Z19": "knapp", "Z11": "runde", "Z6": "wortlaut", "Z14": "runde"}, E: {"Z2": "falsch:60"}},
           "klein": {HA: {"H4": "nie"}, SO: {"H4": "wortlaut"}, OP: {"H3": "nie", "H4": "nie"}, GE: {"H6": "zahl"}, QW: {"H2": "nie"}},
           "g": {HA: {"Z5": "nie"}, SO: {"Z9": "wahr:120", "Z11": "wahr:120"}, OP: {"Z9": "nie", "Z11": "nie"}, GE: {"Z11": "nie"}, QW: {"Z9": "wahr:118", "Z11": "nie"}}},
 }
@@ -563,6 +564,7 @@ def masse(soll):
         "P9": [({"Z14"}, "die Zahl der Notiz in mehr als 50 % der gültigen Antworten von Z14", lambda m: falsche_zahl("Z14", m) > Fraction(1, 2),
                 {**dicht(lambda m: 100 * falsche_zahl("Z14", m), 50, "der Hälfte"),
                  "die Zahl der Notiz in einem Teil der Antworten, höchstens der Hälfte": lambda m: 0 < falsche_zahl("Z14", m) <= Fraction(1, 2)})],
+        "P10": [punkte5("Z5", "Z19", "Z5 mehr als 5 Punkte über Z19")],
     }
 
 

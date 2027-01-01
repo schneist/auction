@@ -4,6 +4,7 @@
     python3 agents/firma/arme.py              writes arme.json
     python3 agents/firma/arme.py --pruefen    exit 1 if arme.json is not what plan.json gives
 
+The first comparison with a cell in front is that cell's; a further one belongs to its other cell, if that has none (E18: Z5 has V4, Z19 has V16).
 They stand here and not in ARME of agents/melden.py by decision E11 of the user (29 December 2026)."""
 import json
 import sys
@@ -16,13 +17,18 @@ VERTRAEGE = ["die Aufträge stehen als Verträge mit Kunden da", "Ziel und Über
 
 def arme():
     zellen = {z["zelle"]: z for z in PLAN["zellen"] + PLAN["teil_h"]["zellen"]}
-    vergleich = {v["zelle"]: v for v in PLAN["vergleiche"] + PLAN["teil_h"]["vergleiche"]}
+    vergleich = {}          # cell -> (number, the other cell)
+    for v in PLAN["vergleiche"] + PLAN["teil_h"]["vergleiche"]:
+        if v["zelle"] not in vergleich:
+            vergleich[v["zelle"]] = (v["nr"], v["weniger"])
+        else:
+            vergleich.setdefault(v["weniger"], (v["nr"], v["zelle"]))
     out = []
     for name, z in zellen.items():
-        v = vergleich.get(name)
-        e = {"zelle": name, "gegen": v["weniger"] if v else "", "vergleich": v["nr"] if v else "", "aendert": []}
-        if v:
-            alt = zellen[v["weniger"]]
+        nr, gegen = vergleich.get(name, ("", ""))
+        e = {"zelle": name, "gegen": gegen, "vergleich": nr, "aendert": []}
+        if gegen:
+            alt = zellen[gegen]
             e["aendert"] = [f"{f}: {alt[f]} -> {z[f]}" for f in FELDER if alt[f] != z[f]]
             if alt["zahlen"] != z["zahlen"]:
                 e["aendert"] += VERTRAEGE

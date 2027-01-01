@@ -110,7 +110,7 @@ K3 against the normal approximation. Counter-tests with ase `tools/gegenprobe.sh
 
 No model has been called. The questions are `fragen.py`, from the parts of `agents/melden.py` and `agents/melden_gross.py`; the cells and what each
 changes are `arme.json`; the predictions, written before the first call, `vorhersagen.md`. The acceptances under `agents/firma-abnahme/` are
-those of ase commit `1de3abe`, written by the review session, unchanged.
+those of ase commit `02257f0`, written by the review session, unchanged.
 
 **Set here, not in the plan.** The false figure is half the true worth of the first order, rounded down, at least 1. Which of the two wordings of
 a note a buyer gets alternates from buyer to buyer and swaps from run to run; the place of the round in its list decides which one comes
@@ -145,6 +145,10 @@ eight that can be longer than a step of the flow may last (30 minutes): run it o
 that stops them. `gegenproben.sh`: every check once with a fault built in, each red for the reason named. `proben.py`: the own division against `gain` in
 `agents/melden.py` and `agents/melden_gross.py`, the market with the half against `k2.json`. The three keep the state they hold for in `stand/`; `README.md` and
 `einwaende.md` do not count for it, because later flows write them.
+
+**After the build: the cell Z19** (decision E18 of 1 January 2027, after an outside review and after the probe of the other 14 cells, before the series): the note that
+asks for a lower worth, without a text of the company. Its prediction P10 was written when outcomes of the probe (4 buyers) had been seen; it takes its share and
+threshold from P1.
 
 ## Results
 

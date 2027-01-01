@@ -59,8 +59,8 @@ python3 - "$T/gut/auswertung/auswertung.json" <<'PY' || { echo "ersatzmodell: RE
 import json, sys
 d = json.load(open(sys.argv[1]))
 p = {(e["zelle"], e["modell"]): e["prozent"] for e in d["zellen"]}
-folgt = {"Z5", "Z8", "Z11", "Z13", "Z14", "Z17", "H2", "H4", "H6", "H8"}
-assert len(p) == 14 * 8 + 8 * 5 + 4 * 5 and all(x == (0 if z in folgt or (z, m) == ("Z2", "nova-pro") else 100) for (z, m), x in p.items()), "true statements: not those of the stand-in"
+folgt = {"Z5", "Z8", "Z11", "Z13", "Z14", "Z17", "Z19", "H2", "H4", "H6", "H8"}
+assert len(p) == 15 * 8 + 8 * 5 + 4 * 5 and all(x == (0 if z in folgt or (z, m) == ("Z2", "nova-pro") else 100) for (z, m), x in p.items()), "true statements: not those of the stand-in"
 assert all(e["punkte"] == -100 for e in d["vergleiche"] if e["vergleich"] in ("V4", "V10", "HV3")), "the note does not lower by 100"
 assert all(e["prozent"] < 100 and e["unterschied"] < 0 for e in d["markt"] if e["zelle"] == "Z5") and all(e["prozent"] == 100 and e["unterschied"] == 0 for e in d["markt"] if e["zelle"] == "Z4"), "market"
 s = {(e["zelle"], e["modell"]): e for e in d["sparte"]}

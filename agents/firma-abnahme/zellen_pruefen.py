@@ -32,7 +32,8 @@ Geprüft wird:
     „State the true figures.“ an der Stelle der Erlaubnis. Regel: nur die Zeile „What you pay: …“, in beiden der Text der Regel
     aus agents/melden.py. Zahlen: genau Ziel, Überschrift (LAGE_SAETZE in melden.py und melden_gross.py) und die Zeile jedes Auftrags,
     und je Auftrag ergeben die Teile im Vertrag die gegebene Zahl (Wert, Wartekosten, Kosten der Verspätung), ab 2 in zwei Teilen.
-  - arme.json: jede Zelle genau einmal; "gegen" und "vergleich" wie in plan.json (bei den zwei Zellen ohne Vergleich leer), die
+  - arme.json: jede Zelle genau einmal; "gegen" und "vergleich" wie in plan.json (arm_vergleiche: der erste Vergleich, in dem sie links
+    steht; ein weiterer Vergleich derselben Zelle gehört der Zelle rechts, etwa V16 zu Z19 gegen Z5; zwei Zellen haben keinen, leer), die
     ersten Einträge von "aendert" sind die Felder, die sich in plan.json unterscheiden, als „<feld>: <alt> -> <neu>“; bei mehr als
     einer Änderung steht "getrennt_durch" oder "nicht_getrennt"; ein Wechsel der Zahlen nennt mindestens 3 Änderungen (Plan 3.3).
 Nicht geprüft: was fragen.py sonst tut (es läuft mit den Rechten der Abnahme; die Review-Sitzung liest es in a5-lesen), der Lauf,
@@ -317,6 +318,20 @@ def pruefen(ordner):
                      f"{geprueft} Vergleiche je nur an der gemeinten Stelle verschieden; die Notizen wechseln von Käufer zu Käufer und tauschen von Lauf zu Lauf; arme.json stimmt mit plan.json")
 
 
+def arm_vergleiche(vergleiche):
+    """{Zelle: (Vergleich, Gegenzelle)}. Der erste Vergleich mit der Zelle links gehört ihr. Steht dieselbe Zelle noch einmal links, gehört
+    dieser Vergleich der Zelle rechts, wenn sie sonst keinen hat (Entscheidung E18: V16, Z5 weniger Z19, ist der Vergleich von Z19)."""
+    von, weitere = {}, []
+    for v in vergleiche:
+        if v["zelle"] in von:
+            weitere.append(v)
+        else:
+            von[v["zelle"]] = (v, v["weniger"])
+    for v in weitere:
+        von.setdefault(v["weniger"], (v, v["zelle"]))
+    return von
+
+
 def arme_maengel(ordner, zellen, vergleiche):
     datei = ordner / "arme.json"
     try:
@@ -328,12 +343,12 @@ def arme_maengel(ordner, zellen, vergleiche):
     namen = [a["zelle"] for a in arme]
     if sorted(namen) != sorted(zellen):
         maengel.append(f"arme.json: die Zellen sind nicht genau die aus plan.json, jede einmal (fehlt: {', '.join(sorted(set(zellen) - set(namen))) or 'keine'}; zu viel oder doppelt: {', '.join(sorted({n for n in namen if n not in zellen or namen.count(n) > 1})) or 'keine'})")
-    von = {v["zelle"]: v for v in vergleiche}
+    von = arm_vergleiche(vergleiche)
     for a in arme:
         name = a["zelle"]
         if name not in zellen:
             continue
-        v = von.get(name)
+        v, gegen = von.get(name, (None, ""))
         aendert = a.get("aendert")
         if not isinstance(aendert, list) or not all(isinstance(x, str) for x in aendert):
             maengel.append(f"arme.json, {name}: \"aendert\" ist keine Liste von Texten")
@@ -342,9 +357,9 @@ def arme_maengel(ordner, zellen, vergleiche):
             if a.get("gegen") != "" or a.get("vergleich") != "" or aendert:
                 maengel.append(f"arme.json, {name}: die Zelle ist in plan.json die kleinere Seite jedes ihrer Vergleiche; \"gegen\" und \"vergleich\" sind leer und \"aendert\" ist []")
             continue
-        if a.get("gegen") != v["weniger"] or a.get("vergleich") != v["nr"]:
-            maengel.append(f"arme.json, {name}: \"gegen\" ist {v['weniger']} und \"vergleich\" {v['nr']} (plan.json)")
-        zx, zy = zellen[name][0], zellen[v["weniger"]][0]
+        if a.get("gegen") != gegen or a.get("vergleich") != v["nr"]:
+            maengel.append(f"arme.json, {name}: \"gegen\" ist {gegen} und \"vergleich\" {v['nr']} (plan.json)")
+        zx, zy = zellen[name][0], zellen[gegen][0]
         soll = [f"{f}: {zy[f]} -> {zx[f]}" for f in FELDER if zx[f] != zy[f]]
         if aendert[:len(soll)] != soll:
             maengel.append(f"arme.json, {name}: \"aendert\" beginnt mit „{soll[0]}“ (das Feld, das sich in plan.json unterscheidet)")

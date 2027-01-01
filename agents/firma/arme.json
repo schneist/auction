@@ -114,6 +114,14 @@
   ]
  },
  {
+  "zelle": "Z19",
+  "gegen": "Z5",
+  "vergleich": "V16",
+  "aendert": [
+   "text_der_firma: Firma -> keiner"
+  ]
+ },
+ {
   "zelle": "H1",
   "gegen": "",
   "vergleich": "",

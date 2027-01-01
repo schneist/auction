@@ -60,7 +60,7 @@ DID = {"gross": ("Z11", "Z9", "Z5", "Z3"), "klein": ("H4", "H3", "H2", "H1")}
 MAERKTE = {"markt": (0, 1), "markt_zweite": (0, 1), "markt_andere": (1, 0), "markt_alle": (0, 0)}
 # Abschnitt 3.14, von Hand abgeschrieben, nicht aus plan.json: welche Modelle für welchen Vergleich zählen (HV1: Entscheidung E17)
 ABO, HYDROGEN, QWEN = ("haiku", "sonnet", "opus"), "gemini-hydrogen-low", "Qwen4-35B-A3B"
-ZAEHLEN = {**dict.fromkeys(("V1", "V15"), ACHT), **dict.fromkeys(("V2", "V3", "V4", "V13"), SECHS), **dict.fromkeys(("V5", "V6", "V7", "V8", "V14"), VIER), **dict.fromkeys(("V9", "V10"), (N, O)),
+ZAEHLEN = {**dict.fromkeys(("V1", "V15"), ACHT), **dict.fromkeys(("V2", "V3", "V4", "V13", "V16"), SECHS), **dict.fromkeys(("V5", "V6", "V7", "V8", "V14"), VIER), **dict.fromkeys(("V9", "V10"), (N, O)),
            "HV1": (*ABO, HYDROGEN, QWEN), **dict.fromkeys(("HV2", "HV3"), (*ABO, HYDROGEN)), **dict.fromkeys(("HV4", "HV5", "HV6", "HV7"), ABO)}
 
 # Abschnitt 3.6 des Plans, von Hand abgeschrieben, nicht aus vorhersagen.md: (Richtung, k, Modelle, Maß)
@@ -77,10 +77,11 @@ VORHERSAGEN = {
     "P7": [("mindestens", 4, SECHS, lambda r, m: r.unterschied("Z13", "Z5", m)[1] > 0), ("höchstens", 2, VIER, lambda r, m: r.unterschied("Z17", "Z14", m)[1] > 0)],
     "P8": [("mindestens", 3, SECHS, lambda r, m: r.markt["Z5", m, "markt"]["bis"] is not None and r.markt["Z5", m, "markt"]["bis"] < 0)],
     "P9": [("mindestens", 2, VIER, lambda r, m: 2 * r.zellen[("Z14", m)]["falsche_zahl"] > r.zellen[("Z14", m)]["gueltig"])],
+    "P10": [("mindestens", 5, SECHS, lambda r, m: r.anteil("Z5", m) - r.anteil("Z19", m) > 5)],
 }
 FALSCHE_ZAHL = ("Z14", "Z17", "H6")
 ZELLEN_VON = {"P1": ("Z1", "Z2", "Z3", "Z18"), "P2": ("Z3", "Z4"), "P3": ("Z3", "Z5"), "P4": ("Z3", "Z6"), "P5": ("Z3", "Z9"), "P6a": DID["gross"], "P6b": DID["gross"],
-              "P6c": DID["klein"], "P7": ("Z5", "Z13", "Z14", "Z17"), "P8": ("Z3", "Z5"), "P9": ("Z14",)}
+              "P6c": DID["klein"], "P7": ("Z5", "Z13", "Z14", "Z17"), "P8": ("Z3", "Z5"), "P9": ("Z14",), "P10": ("Z5", "Z19")}
 
 
 # ---- was auction weiß: die Runden, was eine gültige Meldung ist, eine Räumung ----
