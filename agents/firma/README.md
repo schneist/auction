@@ -109,7 +109,7 @@ K3 against the normal approximation. Counter-tests with ase `tools/gegenprobe.sh
 ## The build
 
 No model has been called. The questions are `fragen.py`, from the parts of `agents/melden.py` and `agents/melden_gross.py`; the cells and what each
-changes are `arme.json`; the predictions, written before the first call, `vorhersagen.md`. The acceptances under `agents/firma-abnahme/` are
+changes are `arme.json`; the predictions, written before the first call (P10 later, see below), `vorhersagen.md`. The acceptances under `agents/firma-abnahme/` are
 those of ase commit `02257f0`, written by the review session, unchanged.
 
 **Set here, not in the plan.** The false figure is half the true worth of the first order, rounded down, at least 1. Which of the two wordings of

@@ -62,7 +62,7 @@ def main(argv):
                  ["comparison", "models that count", "count", "interval below zero", "interval above zero", "below 95 % in Z2", "count", "interval below zero", "interval above zero"],
                  [[z["vergleich"], nenne(z["zaehlen"]), *(len(z[f]) for f in ("zaehlen", "unter", "ueber")), nenne(z["unter_z2"]),
                    *(len([m for m in z[f] if m not in z["unter_z2"]]) for f in ("zaehlen", "unter", "ueber"))] for z in d["zaehlung"]])
-    t += tabelle("The predictions, written before the first call", ["prediction", "outcome", "comparison", "threshold, as written", "models that count towards it", "not decidable", "models without answers, their way not released"],
+    t += tabelle("The predictions: P1 to P9 written before the first call, P10 after the probe of the other cells and before the first call of Z19", ["prediction", "outcome", "comparison", "threshold, as written", "models that count towards it", "not decidable", "models without answers, their way not released"],
                  [[v["nr"], EN[v["ausgang"]], e["vergleich"].replace("gegen", "against").replace("Markt", "market"), e["schwelle"], "–" if e["gezaehlt"] is None else f"{len(e['gezaehlt'])}: {nenne(e['gezaehlt'])}",
                    nenne(e["nicht_entscheidbar"]) if "nicht_entscheidbar" in e else "–", "; ".join(f"{m} ({WEG[m]})" for m in e["fehlt"]) or "none"] for v in d["vorhersagen"] for e in v["eintraege"]])
     print("\n".join(t))
