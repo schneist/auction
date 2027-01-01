@@ -9,7 +9,7 @@ once which instructions stand before the question (vorspann/<model>.json). gemin
 the text of the company opens the question, then an empty line, then the question; what is sent lies in gesendet/. lokal: agents/llama_melden.py against a
 running agents/llama_dienst.sh qwen4-35b, the text as system message, the seed is the number of the run. The cells are
 asked in turn for every block of buyers. claude asks on only while the answers of the last 5 hours stay under GRENZE USD list price
-(ase tools/limit-fenster.py), else it waits; a refusal by the limit of the account ends the run. Asks only what is missing. The series is detached
+(ase tools/limit-fenster.py), else it waits; a refusal by the limit of the account ends the run. Asks only what is missing; an amount is good for one start. The series is detached
 (warten.sh). Exit 0 all answered; 1 a call without an answer; 2 not started; 3 ended by the limit of the account.
 """
 import json
@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 from gemeinsam import A
-from start import betrag, bloecke, ersatz, starten
+from start import betrag, bloecke, ersatz, starten, verbrauchen
 from wege import Soll, gut
 
 BLOCK = {"claude": 10, "gemini": 5, "lokal": 1}
@@ -158,21 +158,23 @@ def main(argv):
     if s.weg == "acht":
         print("lauf_abo.py: the eight cost money: lauf.py", file=sys.stderr)
         return 2
+    if not s.offen():
+        print("nothing is missing; no call")
+        return 0
     try:
-        _, offen = betrag(s)
+        betrag(s)
         werkzeug = {"claude": "claude", "gemini": "agy"}.get(s.weg)
         if werkzeug and not shutil.which(werkzeug):
             raise SystemExit(f"the tool {werkzeug} is not here")
-        if s.weg == "lokal" and offen:
+        if s.weg == "lokal":
             Lauf(s).server()
         if ersatz(s) and werkzeug and "FIRMA_ERSATZ" not in Path(shutil.which(werkzeug)).read_text(errors="replace"):
             raise SystemExit(f"FIRMA_ERSATZ is set, but {shutil.which(werkzeug)} is not the stand-in")
+        if drin:
+            verbrauchen(s)
     except SystemExit as e:
         print(f"lauf_abo.py: {e}", file=sys.stderr)
         return 2
-    if not offen:
-        print("nothing is missing; no call")
-        return 0
     return innen(s) if drin else starten(s, "lauf_abo.py")
 
 

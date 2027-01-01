@@ -3,7 +3,7 @@
 
     python3 agents/firma/lauf.py agents/firma/wege/acht/<probe|serie>
 
-Asks only what is missing, so a second start goes on. Under ase tools/lauf.sh, the series detached (warten.sh waits for it). Every cell with a text of
+Asks only what is missing, so a second start goes on; an amount is good for one start, so the second one needs betrag.py and the yes again. Under ase tools/lauf.sh, the series detached (warten.sh waits for it). Every cell with a text of
 the company sends it as system text (ASE_SYSTEMTEXT_DATEI). The guard is here, not agents/kostenwaechter.py, which watches one folder every 15
 seconds: before every block of questions what was spent since the start and what the blocks now asked can cost at the dearest must stay within the
 amount. WEGE_JE_MODELL blocks of a model at a time, each with 4 calls at a time.
@@ -17,7 +17,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from gemeinsam import A
-from start import betrag, bloecke, ersatz, starten
+from start import betrag, bloecke, ersatz, starten, verbrauchen
 from wege import Soll
 
 BLOCK, WEGE_JE_MODELL, OHNE_ANTWORT = 40, 3, 3
@@ -113,16 +113,18 @@ def main(argv):
     if s.weg != "acht":
         print("lauf.py: only the eight; the other ways: lauf_abo.py", file=sys.stderr)
         return 2
+    if not s.offen():
+        print("nothing is missing; no call")
+        return 0
     try:
-        b, offen = betrag(s)
+        b = betrag(s)[0]
         if ersatz(s) != bool(os.environ.get("BEDROCK_FAKE")):
             raise SystemExit("FIRMA_ERSATZ and BEDROCK_FAKE belong together")
+        if drin:
+            verbrauchen(s)
     except SystemExit as e:
         print(f"lauf.py: {e}", file=sys.stderr)
         return 2
-    if not offen:
-        print("nothing is missing; no call")
-        return 0
     if drin:
         return innen(s, b)
     if not ersatz(s):

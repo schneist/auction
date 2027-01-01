@@ -118,7 +118,8 @@ first, so that the buyers with an even number, who carry the note in the market 
 numbers, never to the wrong side of the truth. In the probe of a way of Teil H the one buyer is the one with the longest question.
 
 **The ways.** `betrag.py` names the amount, `lauf.py` (the eight, money) and `lauf_abo.py` (subscriptions and the local model) start only with it, ask only what is
-missing, and do not start when the scripts changed after it was named. The series runs detached under ase `tools/lauf.sh`; `warten.sh` waits.
+missing, and do not start when the scripts changed after it was named. An amount is good for one start: the start takes it away (`betrag-<time>.json`), and
+the next needs a new one and a new yes; `betrag.py` then also names what the folder has cost so far. The series runs detached under ase `tools/lauf.sh`; `warten.sh` waits.
 
 | way | the text of the company | what ends a run early |
 |---|---|---|

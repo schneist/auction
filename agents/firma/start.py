@@ -24,8 +24,23 @@ def ersatz(s):
     return True
 
 
+def verbrauchte(s):
+    """The amounts of this folder that a start has used, the oldest first."""
+    return sorted(s.ordner.glob("betrag-*.json"))
+
+
+def verbrauchen(s):
+    """An amount is good for one start: the start that is about to call takes betrag.json away, in one step, so that of two starts one gets it."""
+    try:
+        (s.ordner / "betrag.json").rename(s.ordner / f"betrag-{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%S%f}.json")
+    except OSError:
+        raise SystemExit("no start: another start has used this amount; name it again") from None
+
+
 def betrag(s):
     """The amount named before this start; ends the start without it."""
+    if not (s.ordner / "betrag.json").exists() and verbrauchte(s):
+        raise SystemExit(f"no start: the amount was used by an earlier start; name it again: python3 agents/firma/betrag.py {s.ordner}, then the yes of the user")
     try:
         b = json.loads((s.ordner / "betrag.json").read_text())
     except (OSError, ValueError):

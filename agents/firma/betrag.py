@@ -6,7 +6,7 @@
 A probe: from earlier series (plan-folgeartikel.md 3.8 and 3.12), said as such. A series: only from its complete probe, at the dearest call of
 each cell and model (acht) or of each model (claude), times the calls that are missing. For acht money over AWS; for claude the
 list price as a measure of the account's limit; for gemini calls and tokens, the limit is not measured; for lokal the duration, by ase tools/dauer-hochrechnen.py for
-each kind of question. Writes <folder>/betrag.json, without which lauf.py and lauf_abo.py do not start. Exit 1: the amount cannot be named.
+each kind of question. Writes <folder>/betrag.json, without which lauf.py and lauf_abo.py do not start; it is good for one start. Exit 1: the amount cannot be named.
 """
 import datetime
 import json
@@ -30,6 +30,17 @@ LOKAL = {"probe": 59.1, "probe-g": 59.1}                                        
 
 def art(zelle):
     return ZELLEN[zelle]["zahlen"]
+
+
+def ausgegeben(s):
+    """USD of every answer and error that lies in the folder."""
+    usd = 0.0
+    for f in s.ordner.glob("*/lauf*/*/*/run-1/*.json"):
+        try:
+            usd += json.loads(f.read_text()).get("total_cost_usd") or 0
+        except (ValueError, OSError):
+            pass
+    return usd
 
 
 def rechne(s):
@@ -96,6 +107,10 @@ def rechne(s):
             out["sekunden"] = sum(fragen[a] * sum(t) / len(t) for a, t in gruppen.items())
             grund = "seconds of the probe for each kind of question; " + gesagt
         zeilen += [f"duration: {out['sekunden'] / 3600:.1f} hours on this computer", f"ground: {grund}", "billing: none; computing time"]
+    schon = ausgegeben(s)
+    if schon and s.weg in ("acht", "claude"):
+        zeilen.append(f"already in this folder from earlier starts: at least {schon:.4f} USD" + (" as a measure of the limit" if s.weg == "claude" else f"; with this start at most {schon + out['usd']:.2f} USD")
+                      + " (an error that was asked again counts only once)")
     if out["aufrufe"] == 0:
         zeilen.append("nothing is missing: this start asks no model")
     return {**out, "zeilen": zeilen}
