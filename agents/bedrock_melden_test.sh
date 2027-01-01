@@ -51,4 +51,20 @@ echo "Du bist ein Agent." > "$t/sys.txt"; h=$(sha256sum "$t/sys.txt" | cut -d' '
 ASE_SYSTEMTEXT_DATEI="$t/sys.txt" ASE_LAUF=1 ASE_KOSTEN=test "$here/bedrock_melden.sh" 1 "$t/out3" "$t/fragen" test-fake a 2> /dev/null
 tail -1 "$t/log" | grep -q '"system": \[{"text": "Du bist ein Agent.\\n"}\]' || { echo "test: der Systemtext ging nicht mit"; tail -1 "$t/log"; exit 1; }
 grep -q "\"systemtext_sha256\": \"$h\"" "$t/out3/test-fake/a/run-1/result.json" || { echo "test: sha256 des Systemtexts fehlt im Ergebnis"; exit 1; }
-echo "bedrock_melden: 13 Proben grün"
+# Artikel A, Probe der acht (1.1.2027): ein Lese-Timeout hat response None; er darf die übrigen Aufrufe des Blocks nicht mitnehmen
+cat > "$t/fake2.py" <<'F'
+class Abgelaufen(Exception):
+    response = None
+class Client:
+    def __init__(self, cfg): pass
+    def converse(self, **a):
+        if "Frage 2" in a["messages"][0]["content"][0]["text"]:
+            raise Abgelaufen("Read timeout on endpoint URL")
+        return {"output": {"message": {"content": [{"text": "{}"}]}}, "stopReason": "end_turn", "usage": {"inputTokens": 1, "outputTokens": 1}}
+F
+for i in $(seq 1 20); do echo "Frage $i." | sed 's/Frage 2[.]$/Frage 2/; s/Frage \(1[0-9]\|20\)/Nummer \1/' > "$t/fragen/prompts/t$i.txt"; done
+BEDROCK_FAKE="$t/fake2.py" ASE_LAUF=1 ASE_KOSTEN=test "$here/bedrock_melden.sh" 1 "$t/out4" "$t/fragen" test-fake $(seq -f 't%g' 1 20) 2> "$t/err4"; rc=$?
+n=$(find "$t/out4" -name result.json | wc -l)
+[ $rc = 1 ] && [ "$n" = 19 ] || { echo "test: nach einem Lese-Timeout $n von 19 Antworten, Exit $rc"; tail -1 "$t/err4"; exit 1; }
+grep -q '"code": "Abgelaufen"' "$t/out4/test-fake/t2/run-1/fehler.json" || { echo "test: der Lese-Timeout steht nicht in fehler.json"; exit 1; }
+echo "bedrock_melden: 15 Proben grün"

@@ -52,7 +52,7 @@ def client(cfg):
 
 
 def fehlercode(e):
-    return getattr(e, "response", {}).get("Error", {}).get("Code") or type(e).__name__
+    return (getattr(e, "response", None) or {}).get("Error", {}).get("Code") or type(e).__name__
 
 
 def ein_aufruf(cl, cfg, prompt, run):
