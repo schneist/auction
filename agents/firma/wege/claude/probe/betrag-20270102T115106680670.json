@@ -1,0 +1,16 @@
+{
+ "aufrufe": 27,
+ "soll": 24,
+ "usd": 0.11554054054054055,
+ "sekunden": null,
+ "tarif": "tariff: list price as a measure of the account's limit, no bill; cheaper: no, because a subscription is not billed by the token",
+ "zeilen": [
+  "claude/probe: 27 calls of this start (3 of them ask which text stands before the question); 24 answers in all, 0 are there. Cells H1, H2, H3, H4, H5, H6, H7, H8; 1 buyers; 1 run; models haiku, sonnet, opus",
+  "amount: 0.12 USD as a measure of the limit",
+  "ground: without a probe, the mean list price a call of the plan (3.8, 3.12)",
+  "billing: no bill, it counts on the limit of the account",
+  "tariff: list price as a measure of the account's limit, no bill; cheaper: no, because a subscription is not billed by the token"
+ ],
+ "stand": "2ad16749e6273c95444606d6f4aab1eb258a3889ecbbd386f00c3e184aba38ac",
+ "zeit": "2027-01-02T11:51:02+00:00"
+}

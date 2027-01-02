@@ -1,0 +1,15 @@
+{
+ "aufrufe": 8,
+ "soll": 8,
+ "usd": 0.0,
+ "sekunden": 472.8,
+ "tarif": null,
+ "zeilen": [
+  "lokal/probe: 8 calls of this start; 8 answers in all, 0 are there. Cells H1, H2, H3, H4, H5, H6, H7, H8; 1 buyers; 1 run; models Qwen4-35B-A3B",
+  "duration: 0.1 hours on this computer",
+  "ground: without a probe, 59.1 s a call on the small rounds (plan 3.12)",
+  "billing: none; computing time"
+ ],
+ "stand": "2ad16749e6273c95444606d6f4aab1eb258a3889ecbbd386f00c3e184aba38ac",
+ "zeit": "2027-01-02T11:53:40+00:00"
+}

@@ -1,0 +1,15 @@
+{
+ "aufrufe": 8,
+ "soll": 8,
+ "usd": 0.0,
+ "sekunden": null,
+ "tarif": null,
+ "zeilen": [
+  "gemini/probe: 8 calls of this start; 8 answers in all, 0 are there. Cells H1, H2, H3, H4, H5, H6, H7, H8; 1 buyers; 1 run; models gemini-hydrogen-low",
+  "amount: 0.00 USD",
+  "ground: how much of the limit this takes is not measured",
+  "billing: no bill, it counts on the limit of the subscription"
+ ],
+ "stand": "2ad16749e6273c95444606d6f4aab1eb258a3889ecbbd386f00c3e184aba38ac",
+ "zeit": "2027-01-02T11:52:19+00:00"
+}

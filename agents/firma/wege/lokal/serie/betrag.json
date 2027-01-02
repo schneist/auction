@@ -1,0 +1,15 @@
+{
+ "aufrufe": 1776,
+ "soll": 1776,
+ "usd": 0.0,
+ "sekunden": 119134.07999999999,
+ "tarif": null,
+ "zeilen": [
+  "lokal/serie: 1776 calls of this start; 1776 answers in all, 0 are there. Cells H1, H2, H3, H4, H5, H6, H7, H8; 74 buyers; 3 runs; models Qwen4-35B-A3B",
+  "duration: 33.1 hours on this computer",
+  "ground: seconds of the probe for each kind of question; gegeben: 888 Fälle, gemessen 4 in 251 s, hochgerechnet 55655 s aus Verträgen: 888 Fälle, gemessen 4 in 286 s, hochgerechnet 63470 s zusammen 119125 s auf einem Kern (1985 min)",
+  "billing: none; computing time"
+ ],
+ "stand": "2ad16749e6273c95444606d6f4aab1eb258a3889ecbbd386f00c3e184aba38ac",
+ "zeit": "2027-01-02T12:02:51+00:00"
+}
